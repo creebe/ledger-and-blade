@@ -2,6 +2,18 @@
 
 Newest first. Each entry says what changed for a player, why (quoting the owner's feedback where it came from playtesting), and what was and wasn't checked. The live site is https://creebe.github.io/ledger-and-blade/ and is only republished on the owner's word; each entry notes whether it is live.
 
+## v0.17.0 (2026-11-28): Playtest notes
+The owner: "pause the game and leave comments that you can read... share my thoughts as I see things happen in real time and with real context during play." They chose the share menu, and no separate playtest copy of the game.
+- **A Note button, off by default.** Turn it on from Menu › Display › Playtest notes. A small Note tab then sits on the left edge of the screen, over every screen, panel, scene and confirmation. It can be dragged up or down and stays clear of the top bar and End Week, notch included.
+- **Write a note anywhere.** Tapping the tab opens a note over whatever is on screen, and the game waits behind it. Save keeps the note, Cancel throws it away, and Back keeps the draft for later. You land exactly where you were.
+- **Context is recorded automatically:** the version, week and date; the tab and the open panels; an open scene's ID (`scene/node`), its text and the choices shown; the contract being prepped and the plan as it stands; the treasury, loan due, next Date, squads away and roster in brief. The IDs match `docs/story/README.md`.
+- **The notes list** (Menu › Open the notes): edit or delete each note; Copy all as Markdown; Share through the phone's share menu, or as a `.md` file; Delete all asks first. An option, off by default, attaches the save code to new notes, so main can load the exact moment through Menu › Transfer › Import.
+- **Storage.** Notes are kept on the device in their own storage, apart from the game and its saves. No save change.
+- How main reads a pasted note and loads its save: `docs/playtest-notes.md`.
+- **Checked:** main re-ran `npm run check` (91 tests, story checker clean) and the build on the merged result. The fingerprint matches main, so the rules are unchanged. Playwright at 360 and 390 px in both themes: the tab and the note sheet over a scene, the prep sheet and a confirmation, and Copy all read back from the clipboard. UI and writing reviewers.
+- **Not checked:** a real phone, so not the iOS share sheet, the clipboard in the installed app, or tap against drag on the tab.
+- **Live** (deployed on the owner's word, 2026-11-28).
+
 ## v0.16.1 (2026-11-28): The owner's edits to the opening and the silver
 The owner edited the story document by hand, rewriting lines in the opening walk round the hall and in the Crown's silver. Their wording goes in as written.
 - **A Charter and a Debt is shorter.** The opening no longer says what the Weighhouse loan paid for, and each backer's line stops after who paid for the charter. Jory's tour drops several of his asides (the leak in the roof, "I'd find them work", the chairs, the roof eating the money), says "show you round", and ends the notice board with "Try to get them ready so they all make it back home." The narrator's how-to lines are shorter: badly hurt people "must rest", and the board says only that you pick a job and the people for it. The two free-Arcanist results are shorter as well.

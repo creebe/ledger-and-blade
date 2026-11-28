@@ -5,6 +5,10 @@ What's next, what's open, and what to watch after each release. Main keeps this 
 ## Expeditions: progress
 Done: engine and Field UI (v0.13.0), story bible and export (v0.13.1), Act I payoffs (v0.13.2), six full sites (v0.14.0), feud and Legend balance (v0.14.1). Remaining items are under "Expeditions: still to do" below; the safe-short-trip income loop is still worth watching in the economy workstream.
 
+## To watch from v0.17.0 (live since 2026-11-28)
+- Playtest notes on the iPhone: does Share open the share sheet, does Copy all work, and does dragging the Note tab ever count as a tap?
+- When the owner sends notes, read them with `docs/playtest-notes.md`, and load the save code if one is attached.
+
 ## To watch from v0.16.0 (live since 2026-11-28)
 - Do the odds feel right in play, and do they update smoothly on the iPhone while you change the plan?
 - Door scenes aren't in the estimate. Follow-up: recompute the odds after a door scene, while the player can still withdraw.
