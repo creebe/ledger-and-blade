@@ -316,20 +316,21 @@ The distant sites add road weeks there and back (`road_out`, `road_on`, `road_ba
 
 ## 7. Writing rules
 
-### Sounding like people, not like a machine
+### Plain writing (the owner's rules, 2026-11-29)
 
-Run `npm run style` to flag the habits below. It's advisory: a flag is a prompt to look again, not an automatic fail.
+The owner's first playtest with notes (v0.17.0) rejected the old "dry wit" style outright: "AI nonsense", "fluffy, meaningless nonsense", "Stoopppp", "please stop with these negation statements. They're exhausting and off-putting." These rules replace it, and they outrank everything else in this section.
 
-- **No neat morals.** Don't end a scene on a maxim ("The ledger is the only weapon that never dulls"). Stop when the useful part is over.
-- **No narrated subtext.** Not "she says pleasantly, and means something else entirely". Write the line so the reader gets it, or leave it ambiguous.
-- **People talk like people.** Short, plain, sometimes clumsy. They hedge, joke badly, mention practical things (four clerks and a dog), and don't speak in quotable epigrams.
-- **Break the rhythm.** Avoid lists of exactly three and paired sentences of matching length. Vary: one long sentence, then two short ones, or a list of two or four.
-- **Specific, slightly odd details over symbolic ones.** Not a porter spitting at the bank's carriage. Vorn spotting a spelling mistake on your notice board, and later fixing it with her own pen.
-- **One simile per scene, at most,** and only if it's something that speaker would actually say.
-- **No stock adverbs on dialogue** (pleasantly, thinly, dryly, kindly).
-- **No dramatic pauses** ("a beat", "for a long moment").
-- **Touchstone: *Darkest Dungeon*.** Borrow its grim, dry wit, its strong concrete verbs, and its sense that every win costs something. Keep our tone a notch lighter and more human, since this is a city of debts, not a crypt.
-- **Complete sentences.** Don't lean on clipped fragments for punch ("Steel. Blood. Debt."). A short sentence now and then is fine, but it should still be a sentence. Get variety from mixing long and short sentences, not from chopping them up.
+- **Every sentence must tell the player something they need:** what happened, what it costs, who wants what, or what they can do. If a sentence is only there for flavor or atmosphere, cut it. ("Wat is offered a herring for nothing and takes it." "The first soldier calls the step." Both go.)
+- **No quirky asides or "telling details".** No dogs that might be a joke, no landladies who decide not to see things, no one "minding their own business very hard", and no spelling mistakes on the notice board. Write what happens, plainly.
+- **No tacked-on ", and ..." clauses.** Don't end a sentence with ", and [a little extra observation]" ("and it goes in deep", "and the first guard does not let them finish", "and she's been reading the notice board while she waited"). One idea per sentence. Join two clauses with "and" only when both carry real information.
+- **No negation statements.** Say what someone does, not what they don't do: "Nils attacks first", not "Nils does not wait". Avoid "nobody", "does not", "doesn't", "never" and "not" as a way of describing something. Use them only when the fact itself is negative ("The Weighhouse won't wait past week 6").
+- **No narrated subtext or character commentary.** No "she's the kind of person who...", "she says it the way a clerk reads out a date", "she doesn't smile, so it's hard to tell". Give the line and let it stand.
+- **No pauses or beats.** No "You don't answer straight away", "a beat", or "for a long moment".
+- **Explanations are plain.** Rules, prices and politics are said in ordinary words a player understands on first read. Say "50% more" or "half price", never "half as much again". Name the effect on the player: "Iron costs 50% more this year."
+- **Titles and labels say what they mean.** A start option's title and text must tell the player what changes in their game. No mood phrases ("A coin nobody trusts", or "Business as usual" with "which is quite enough").
+- **Complete, plain sentences.** No clipped fragments for punch, no lists of three for rhythm, no stock dialogue adverbs, no neat morals, and at most one simile per scene.
+- **Dialogue is short and direct.** People say what they want and why. Keep each speaker's register (below), but a register is word choice and manner, never padding.
+
 - **Characters have their own registers:** Vorn is clipped and practical, Fenn is tired and polite, Marta is chatty and folksy, Dagny is blunt and swears a little. Coster is fussy about exact amounts, Brune is brisk and practical, Pask never answers a question directly, Mayne is loud and friendly, Plaice reads clauses aloud, Lady Aske is charming and vague about money, and Jory only ever makes remarks, though he may say plainly how serious the risks are; he never coaches.
 
 

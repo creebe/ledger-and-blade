@@ -43,7 +43,8 @@ Deploying is the manual "Test & deploy to GitHub Pages" workflow, only on the ow
   - `npm run story` must report zero violations, zero unreached nodes and no unused facts.
   - Update `docs/STORY.md` (the story bible) in the same pull request.
 - **Writing.** Follow `docs/STORY.md` §7:
-  - plain, natural speech in complete sentences, with dry, grim wit (Darkest Dungeon as the touchstone, a notch lighter);
+  - plain, direct sentences in which every sentence tells the player something they need (the owner rejected the old "dry wit" style as "AI nonsense");
+  - no flavor asides, no tacked-on ", and ..." clauses, no negation statements ("does not wait"), no narrated subtext, no pauses;
   - no fragment crutches;
   - no lists of three for rhythm, no stock dialogue adverbs, no narrated subtext, no neat morals;
   - every character keeps their own register.
