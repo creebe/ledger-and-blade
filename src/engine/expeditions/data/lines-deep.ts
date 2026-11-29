@@ -23,7 +23,7 @@ export const DEEP_LINES: Record<string, string[]> = {
     "They walk along the quay edge between bollards. {a} keeps away from the water.",
     "They pass a row of bonded warehouses. Each door has a new padlock on it.",
     "A lighter with no lamp passes close by in the dark. The squad keeps still until it is gone.",
-    "{a} steps over a sleeping porter on the quay.",
+    "{a} leads them along the quay past the moored lighters.",
   ],
   room_quays: [
     "They come into a warehouse with its doors propped open, full of crates marked for Port Anselm.",
@@ -33,7 +33,7 @@ export const DEEP_LINES: Record<string, string[]> = {
   find_quays: [
     "{a} finds {g} hidden behind a stack of crates.",
     "In a lighter tied up at the steps, under a tarpaulin, {a} finds {g}.",
-    "{a} prises the lid off a crate marked 'NAILS' and finds {g}.",
+    "{a} prises the lid off a crate and finds {g}.",
   ],
   goalroom_quays: [
     "They reach the bonded warehouse the job named. Hired guards stand at the door.",
@@ -78,19 +78,19 @@ export const DEEP_LINES: Record<string, string[]> = {
   ],
   'enter_rookeries': [
     "They climb into the Rookeries by a back stair behind the tanneries. The courts are six stories high and full of people.",
-    "They reach the Rookeries, a maze of rented rooms. People stop talking as the squad passes.",
-    "{a} leads them in under an archway into the Rookeries. The people ahead go quiet as they come.",
+    "They reach the Rookeries, a maze of rented rooms.",
+    "{a} leads them in under an archway into the Rookeries.",
   ],
   passage_rookeries: [
-    "They cross a crowded court where six families are cooking on one fire.",
-    "They go up one stair, across a roof and down another stair, because that is the only way through. {a} keeps their eyes on the next step.",
-    "A child follows them for three courts and asks for a penny. {a} pays.",
+    "They push through a crowded court.",
+    "They go up one stair, across a roof and down another stair, because that is the only way through.",
+    "They cut through three courts, one after another. {a} leads.",
     "They squeeze through a gap between two houses. {a} has to go sideways.",
   ],
   room_rookeries: [
     "They come into a court with a pump in the middle and shut doors on every side.",
     "The stair opens onto a long room under the roof where people sleep in rows.",
-    "They come out into a yard full of chained handcarts. A man there says he is guarding them.",
+    "They come out into a yard full of chained handcarts.",
   ],
   find_rookeries: [
     "{a} finds {g} under a loose floorboard in an empty room.",
@@ -106,7 +106,7 @@ export const DEEP_LINES: Record<string, string[]> = {
     "{a} searches the back room of the yard and comes out with {g}. {b} holds the lamp.",
   ],
   camp_rookeries: [
-    "They rent a room in the Rookeries for the night. It costs them more than it should.",
+    "They rent a room in the Rookeries for the night and bar the door.",
     "They camp on a flat roof with their backs to a chimney.",
   ],
   // the boss
@@ -148,7 +148,7 @@ export const DEEP_LINES: Record<string, string[]> = {
   passage_sump: [
     "They wade along a drowned gallery with the roof just above the lamps. {a} is shivering.",
     "The water drops away for a stretch, and they slog through deep mud instead.",
-    "They pass an old pump fixed to the wall. Something has nested in it.",
+    "They pass an old pump fixed to the wall.",
     "Something moves past {a}'s legs in the water and swims on.",
   ],
   room_sump: [
@@ -190,7 +190,7 @@ export const DEEP_LINES: Record<string, string[]> = {
     "They walk along the silver gallery past fresh pick marks. Somebody has worked this vein all week.",
     "Candles burn in niches along this stretch of the gallery. Somebody lives close by.",
     "There is a chalk line across the floor with MOYLE written beside it. {a} steps over it.",
-    "They pass a row of picks hung on the wall, each with a name burned into the handle.",
+    "They pass a row of picks hung on the wall. The claim-jumpers are close.",
   ],
   room_trevick: [
     "They come into a wide working with a windlass and a pile of sacks waiting to go up.",
@@ -212,7 +212,7 @@ export const DEEP_LINES: Record<string, string[]> = {
   ],
   camp_trevick: [
     "They camp in Trevick's old office. {b} bars the door.",
-    "They make camp in a dead working off the silver gallery. The glittering walls keep them awake.",
+    "They make camp in a dead working off the silver gallery.",
   ],
   'boss_sight:kell': [
     "At the end of the Trevick level Gaffer Moyle sits in a carved chair with a keg of powder beside it. Moyle stands up and lights a candle.",
@@ -259,9 +259,9 @@ export const DEEP_LINES: Record<string, string[]> = {
   ],
   passage_pans: [
     "They walk along the top of a pan wall with brine on both sides.",
-    "{a} touches the salt crust with a wet finger. It stings.",
+    "{a} tests the salt crust before each step.",
     "They pass a boiling hut with a fire lit under a great iron pan. Whoever lit it is close by.",
-    "A salty wind blows across the Pans. Everybody's lips crack by the second wall.",
+    "They cross the Pans into a salty wind.",
   ],
   room_pans: [
     "They come to a crossing of four pan walls, with a sluice gate and a hut beside it.",
@@ -305,7 +305,7 @@ export const DEEP_LINES: Record<string, string[]> = {
   ],
   passage_withies: [
     "They follow a path of cut willow laid over the mud. It sinks under their feet.",
-    "A heron bursts out of the channel beside them. {a} nearly falls in.",
+    "{a} slips on the bank of a channel and nearly falls in.",
     "They cross a channel on a fallen willow. {a} crawls over first.",
     "The path splits three ways around a stand of willow. {a} picks the middle one.",
   ],
@@ -359,7 +359,7 @@ export const DEEP_LINES: Record<string, string[]> = {
   ],
   'boss_won:saltfens': [
     "The Dean is dead. The Withies are safe to cross.",
-    "It is over. {a} sits down on the Dean's body to rest.",
+    "It is over. {a} sits down to rest.",
   ],
   dean_after: [
     "The Dean's wallow has new tenants: two younger boars.",
@@ -378,10 +378,10 @@ export const DEEP_LINES: Record<string, string[]> = {
     "They follow the line of stones across the heather.",
     "They pass the bones of a cow by the road, picked clean. Something up here hunts.",
     "The road dips into a peat hag, and they wade through black water to the knees.",
-    "A drover's dog runs alongside them for a mile, then turns back.",
+    "They walk for a mile beside a drystone wall.",
   ],
   room_brannock: [
-    "They come to a sheepfold of piled stone, with a gate made of a bed frame.",
+    "They come to a sheepfold of piled stone.",
     "The road crosses a beck by a ford of flat stones, with a shepherd's hut on the far side.",
     "They reach a ring of old stones on a rise, with the whole moor in view below.",
   ],
@@ -450,7 +450,7 @@ export const DEEP_LINES: Record<string, string[]> = {
   room_skell: [
     "They come to a stretch of the road where the slopes close in. Somebody has piled stones across it to make a wall.",
     "The road opens into a hollow where the drovers rested their herds. There are tents in it.",
-    "They reach an old Crown milestone. The distances have been chiseled off.",
+    "They reach an old Crown milestone beside the road.",
   ],
   find_skell: [
     "{a} finds {g} in a soldier's pack left by the road.",
@@ -467,7 +467,7 @@ export const DEEP_LINES: Record<string, string[]> = {
   ],
   camp_skell: [
     "They camp in the lee of a boulder in the pass, out of the wind.",
-    "They make camp in the old sentry post. {a} sleeps with a hand on their weapon.",
+    "They make camp in the old sentry post. {a} takes the first watch.",
   ],
   'boss_sight:drovers': [
     "The old toll house at Skell Gap has the Ninth's colors over the door. Sergeant Abner Crewe comes out under them with his men and demands the toll.",
@@ -508,7 +508,7 @@ export const DEEP_LINES: Record<string, string[]> = {
     "They walk the bridge road between the houses. The boards creak at every step.",
     "{a} finds a hole in the rotten floor over deep water. They step around it.",
     "They go through a house because the road is blocked.",
-    "A shutter bangs in the wind behind them, and {a} draws their weapon.",
+    "They pass a row of shuttered houses. {a} keeps a weapon drawn.",
   ],
   room_bridge: [
     "They come into a chandler's shop on the bridge. The stock is on the shelves, and half the floor is gone.",
@@ -555,12 +555,12 @@ export const DEEP_LINES: Record<string, string[]> = {
   ],
   enter_holms: [
     "They take a punt out to the Holms, the islands in the middle of the mere. The water around them is very deep.",
-    "The Holms come out of the mist one at a time. There is a ruined chapel on the nearest.",
+    "They reach the Holms. There is a ruined chapel on the nearest island.",
     "{a} poles them out to the first of the Holms over deep water.",
   ],
   passage_holms: [
     "They wade from one island to the next across a bar of gravel. The cold water numbs their legs.",
-    "They walk along the shore of an island, under alder trees full of cormorants.",
+    "They walk along the shore of an island, under the alders.",
     "The path goes past a ruined chapel with no roof. Somebody has been sleeping in it.",
     "Something big turns over in the water beside the island and goes down again.",
   ],
@@ -584,10 +584,10 @@ export const DEEP_LINES: Record<string, string[]> = {
   ],
   camp_holms: [
     "They camp in the ruined chapel, with a fire in the nave.",
-    "They make camp on the largest island, under the alders. {a} keeps watch on the water. Twice in the night something big moves close to the shore.",
+    "They make camp on the largest island, under the alders. {a} keeps watch and twice sees something big move close to the shore.",
   ],
   'boss_sight:harrowmere': [
-    "The water off the far Holms goes still. Then something longer than the punt rises under it. Old Gullet, the great pike, is hunting them.",
+    "Something longer than the punt rises in the water off the far Holms. Old Gullet, the great pike, is hunting them.",
     "A shape as long as a boat moves in the deep water off the island. Old Gullet is coming for them.",
   ],
   bailiff_hit: [
@@ -618,7 +618,7 @@ export const DEEP_LINES: Record<string, string[]> = {
   // ===================================================================
   enter_burrows: [
     "They leave the road and go into the Burrows: miles of dunes and marram grass, with old wrecks half buried in the sand.",
-    "The road runs out into soft sand at the edge of the Burrows. Blown sand gets into everything, and {a} stops to empty a boot.",
+    "The road runs out into soft sand at the edge of the Burrows. {a} is slowed by the sand.",
     "They climb the first dune and see the Burrows stretching to the sea, with wrecks along the beach.",
   ],
   passage_burrows: [
@@ -659,14 +659,14 @@ export const DEEP_LINES: Record<string, string[]> = {
   ],
   enter_strand: [
     "They come into Port Anselm along the Strand, past the customs sheds and Ostrander's warehouses. The bank's ships are anchored offshore.",
-    "They reach the Strand, a mile of sheds and warehouses on the waterfront. Clerks count everything that moves.",
+    "They reach the Strand, a mile of sheds and warehouses on the waterfront. Customs clerks watch from the sheds.",
     "They walk onto the Strand. {a} sees the bank's ships riding at anchor.",
   ],
   passage_strand: [
     "They walk along the waterfront past the customs sheds. A clerk at a window writes down their description.",
     "They go down a rope walk, a shed a quarter of a mile long.",
     "They pass a warehouse with Ostrander's mark on the door and a guard on the roof.",
-    "{a} buys a fried fish from a stall and is charged duty on it.",
+    "{a} leads them past the fish stalls toward the warehouses.",
   ],
   room_strand: [
     "They come into a customs yard full of crates waiting for their duty to be paid.",
@@ -688,7 +688,7 @@ export const DEEP_LINES: Record<string, string[]> = {
   ],
   camp_strand: [
     "They camp in an empty net loft above the fish market.",
-    "They rent one room at an inn on the Strand and share a bed. They sleep badly.",
+    "They rent one room at an inn on the Strand.",
   ],
   sight_tidewaiter: [
     "{m} steps out of a customs shed with a lantern and a ledger, and asks for their papers. The squad has none.",
@@ -709,7 +709,7 @@ export const DEEP_LINES: Record<string, string[]> = {
   ],
   tull_crit: ["Mags Tull hooks {t} by the belt and drags them into the surf."],
   kill_tull: [
-    "Mags Tull falls on the beach and stays down. Her lantern is still burning on the rock.",
+    "Mags Tull falls on the beach and stays down.",
     "Mags Tull drops her hook, wades into the sea and swims away. The squad lets her go.",
   ],
   'boss_won:anselm': [
@@ -730,7 +730,7 @@ export const DEEP_LINES: Record<string, string[]> = {
   ],
   wreck_empty: [
     "There is a wreck on the beach, picked clean long ago.",
-    "{a} climbs over a wreck and finds only sand and a crab.",
+    "{a} climbs over a wreck and finds it empty.",
   ],
 
   // ---- curiosities beyond Old Pellam ----

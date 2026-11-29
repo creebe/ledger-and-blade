@@ -35,12 +35,12 @@ export const SITE_LINES: Record<string, string[]> = {
   ],
   road_home: [
     "They come in through the gate at dusk and carry the haul up Tallow Street. Jory meets them at the hall door with the ledger open.",
-    "The squad walks back into Varrow with the job done. {a} goes straight to the Copper Kettle.",
-    "They are home. {a} sits down in the hall doorway and takes their boots off.",
+    "The squad walks back into Varrow with the job done. {a} hands the haul over to Jory.",
+    "They are home. {a} carries the haul into the hall.",
   ],
   road_home_lost: [
-    "What is left of the squad limps back in through the gate. People on Tallow Street stop to count them.",
-    "They come home late and short of people. Jory meets them at the door and leaves the ledger for later.",
+    "What is left of the squad limps back in through the gate and up Tallow Street.",
+    "They come home late and short of people. Jory meets them at the door.",
     "{a} brings the survivors back into Varrow. They have only their bandages to show for the trip.",
   ],
 
@@ -53,12 +53,12 @@ export const SITE_LINES: Record<string, string[]> = {
   'setout_short:overland': [
     "They reach {p} and stop at the edge to look it over. {a} goes first.",
     "{a} drops the pack at the start of the work. {b} counts the water skins.",
-    "They are at {p} at last. {b} wants to rest first, but the others want to start.",
+    "They are at {p} at last. {b} brings up the rear.",
   ],
   'setout_medium:town': [
     "The squad goes out into Varrow for two weeks of work, with {a} in front and {b} carrying most of the food.",
     "{a} leads them down Tallow Street and into the Lower Town.",
-    "They take two weeks' food and a list of addresses from Jory. {b} reads it twice and keeps it safe.",
+    "They take two weeks' food and a list of addresses from Jory. {b} carries the list.",
   ],
   'setout_medium:overland': [
     "They reach {p} with two weeks of work ahead and food for about that long. {a} leads off.",
@@ -67,7 +67,7 @@ export const SITE_LINES: Record<string, string[]> = {
   ],
   'setout_long:town': [
     "This is three weeks of work in the city. The squad leaves the hall with {a} in front.",
-    "{a} leads them out with as much as they can carry. People on the street watch them go.",
+    "{a} leads them out with as much as they can carry.",
     "They go out into Varrow for the long job. Jory writes all their names into the ledger.",
   ],
   'setout_long:overland': [
@@ -79,7 +79,7 @@ export const SITE_LINES: Record<string, string[]> = {
     "Another crew has been asking questions in these streets this week. The people who might have talked have already been paid to stay quiet.",
     'Another crew worked these streets this week. They paid people to keep quiet, so there is less to learn here.',
   ],
-  'rival_ahead_hobbs:town': ["Hobb's people came through a few days ago. Half the street owes them money now, and the rest are afraid of them."],
+  'rival_ahead_hobbs:town': ["Hobb's people came through a few days ago. Most of the street owes them money, so people here will say little."],
   'rival_ahead:overland': [
     "Somebody has been through here this week. There are fresh hoof prints and a cold fire, and the easy finds are gone.",
     'Another crew came this way a few days ago. They took the easy finds and left the gates open.',
@@ -95,8 +95,8 @@ export const SITE_LINES: Record<string, string[]> = {
     "The lamps go up. Anyone watching can now see where they are.",
   ],
   'lamps_lit:town': [
-    "They light the lamps. People close their shutters as the squad passes.",
-    "The lamps go up. A dog starts barking two streets over.",
+    "They light the lamps. People in the street can see them now.",
+    "The lamps go up. The squad is easy to spot from the windows.",
   ],
   'scout_cache:overland': [
     "{a} stops at a cairn by the path, moves two stones and finds {g} under them.",
@@ -108,12 +108,12 @@ export const SITE_LINES: Record<string, string[]> = {
   enter_lowertown: [
     "They go down the hill into the Lower Town, where the streets narrow and the gutters are full.",
     "They reach the Lower Town. People on the street keep away from the squad.",
-    "They come down the back stairs into the Lower Town. People take their washing in as they pass.",
+    "They come down the back stairs into the Lower Town.",
   ],
   passage_lowertown: [
-    "They cut through a cooper's yard. The cooper watches them all the way across with a mallet in hand.",
+    "They cut through a cooper's yard to reach the back streets.",
     "They go along a back alley between two warehouses. {a} watches the doorways.",
-    "They climb a set of back stairs. A door opens on the landing and shuts again.",
+    "They climb a set of back stairs to the next street.",
     "They cross the fish market as it closes and head for the back streets.",
   ],
   room_lowertown: [
@@ -146,13 +146,13 @@ export const SITE_LINES: Record<string, string[]> = {
     "Kell's upper galleries were cut a century ago and left when the silver ran deeper. Rats live in them now.",
   ],
   passage_workings: [
-    "They follow an old tramway into the hill. {a} trips on the rusted rails.",
+    "They follow an old tramway into the hill. {a} leads.",
     "The gallery shrinks until they are walking bent double. {a} is getting tired.",
     "They pass a ladder going down into a flooded shaft. They keep well away from the edge.",
     "They walk past an old face covered in pick marks and keep going deeper.",
   ],
   room_workings: [
-    "They come into a chamber where the miners kept their tools. Most of the tools are rusted to the wall.",
+    "They come into a chamber where the miners kept their tools.",
     "The gallery opens into an old stope, high and dark, with a heap of spoil in the middle.",
     "There is a side gallery here with a door on it.",
   ],
@@ -167,7 +167,7 @@ export const SITE_LINES: Record<string, string[]> = {
   ],
   goal_workings: [
     "At the end of the gallery {a} finds {g}, stacked under a tarpaulin.",
-    "{a} loads {g} into the packs while the props groan overhead.",
+    "{a} loads {g} into the packs.",
   ],
   camp_workings: [
     "They camp in a dry gallery near the adit, within sight of daylight.",
@@ -177,7 +177,7 @@ export const SITE_LINES: Record<string, string[]> = {
   // ---- the reed paths (the Saltfens) ----
   enter_reeds: [
     "The path goes into the Saltfens on planks laid end to end. The reeds close over their heads within twenty yards.",
-    "They are in the reeds now. The water under the planks is brown and warm, and the flies find them at once.",
+    "They are in the reeds now, walking on planks over open water.",
     "The road ends at a cutter's hut. After that the path is planks laid over the reeds.",
   ],
   passage_reeds: [
@@ -194,7 +194,7 @@ export const SITE_LINES: Record<string, string[]> = {
   find_reeds: [
     "{a} cuts {g} from the edge of the pans, up to the elbows in brine.",
     "{a} finds {g} in a cutter's lean-to, dried and tied up for market.",
-    "{a} wades out and comes back with {g} and a leech on each leg.",
+    "{a} wades out into a pool and comes back with {g}.",
   ],
   goalroom_reeds: [
     "The place the job named is a salt-house on stilts at the end of the path. Smoke is coming out of the chimney.",
@@ -205,21 +205,21 @@ export const SITE_LINES: Record<string, string[]> = {
     "{a} packs {g} away.",
   ],
   camp_reeds: [
-    "They camp on a hummock with their boots off and their feet up on the packs.",
+    "They camp on a hummock of dry ground.",
     "They camp in a cutter's hut on stilts.",
   ],
 
   // ---- the hill road (Drover's Road) ----
   enter_hillroad: [
-    "The Drover's Road climbs out of the valley between stone walls. There are sheep on both sides.",
+    "The Drover's Road climbs out of the valley between stone walls.",
     "They are up in the hills now. The road is rutted and slow going.",
     "The road narrows as it climbs. The valley below is empty for miles.",
   ],
   passage_hillroad: [
     "They walk all morning between stone walls.",
-    "The road crosses a ford with the water up to their knees. The far bank is all mud.",
+    "The road crosses a ford with the water up to their knees.",
     "They pass a shepherd's hut with the roof fallen in.",
-    "There is an empty gibbet at the crossroads. {a} takes the left-hand road.",
+    "They reach a crossroads. {a} takes the left-hand road.",
   ],
   room_hillroad: [
     "There is a drovers' inn at the top of the climb, with the shutters closed and the door open.",
@@ -241,7 +241,7 @@ export const SITE_LINES: Record<string, string[]> = {
   ],
   camp_hillroad: [
     "They camp behind a wall out of the wind and take turns at the watch.",
-    "They sleep in a ruined fold with a fire in the corner. The wind gets in through the gaps in the stones.",
+    "They sleep in a ruined fold with a fire in the corner.",
   ],
 
   // ---- the lake shore (Harrowmere) ----
@@ -252,7 +252,7 @@ export const SITE_LINES: Record<string, string[]> = {
   ],
   passage_shore: [
     "They walk the shingle between the boathouses and the water.",
-    "They go under the old bridge, where the water slaps against the piers.",
+    "They go under the old bridge and along the shore.",
     "They cross a jetty with half its planks missing. {a} goes first and tests each step.",
     "They follow the shore past nets drying on poles.",
   ],
@@ -286,8 +286,8 @@ export const SITE_LINES: Record<string, string[]> = {
     "The road to Anselm is flat and open. Anyone can see them coming for miles.",
   ],
   passage_wenmouth: [
-    "They cross the Wenmouth ford with the packs held over their heads. {a} loses a boot to the current and gets it back.",
-    "The road runs between the dunes and the marsh. {a} has sand in their eyes by noon.",
+    "They cross the Wenmouth ford with the packs held over their heads.",
+    "The road runs between the dunes and the marsh. {a} sets the pace.",
     "They pass a line of the bank's carts going the other way, empty, with guards on the tailboards.",
     "They walk past a milestone that says Anselm is nine miles off.",
   ],
@@ -377,12 +377,12 @@ export const SITE_LINES: Record<string, string[]> = {
   ],
   sight_rioter: [
     "A crowd comes round the corner with stones in their hands. {m} is at the front, shouting about the price of bread.",
-    "{m} prises a cobblestone out of the road. There are more rioters behind, and they are angry.",
+    "{m} prises a cobblestone out of the road. There are more rioters behind them.",
   ],
 
   // ---- people: anyone armed without lines of their own ----
   sight_people: [
-    "{m} steps out with friends, and the friends are armed.",
+    "{m} steps out with armed friends.",
     "People come out to meet them with their weapons drawn. {m} shouts at the squad to stop.",
     '"That\'s far enough," says {m}. The rest of them spread out behind.',
     "There are armed people waiting for them.",
@@ -412,7 +412,7 @@ export const SITE_LINES: Record<string, string[]> = {
     "{a} puts {m} down for good.",
     "{m} drops their weapon and puts both hands up. {a} lets them go.",
     "{m} sees the fight is lost and runs.",
-    "{a} knocks {m} senseless into the mud.",
+    "{a} knocks {m} senseless.",
     "{m} sits down hard and gives up.",
     "{a} gets {m} on the ground, and {m} stays there.",
   ],
@@ -457,7 +457,7 @@ export const SITE_LINES: Record<string, string[]> = {
   hard_words: [
     "{a} tells {m} that the guild knows where they live. {m} stops to think about it.",
     '"Is this worth what they\'re paying you?" {a} asks {m}. {m} lowers the blade to think about it.',
-    "{a} calls {m} by the wrong name, and {m} stops to argue.",
+    "{a} shouts that the watch is coming, and {m} stops to look.",
     "{a} tells {m} that the others have left them at the front to die. {m} looks round to check.",
   ],
   hard_words_miss: [
@@ -479,7 +479,7 @@ export const SITE_LINES: Record<string, string[]> = {
   parley_ok: [
     "{a} talks to {m} about wages and risk. In the end {m} and the rest decide to leave.",
     "{a} asks {m} how much they are being paid. They agree it is too little, and they leave.",
-    "{a} steps forward with empty hands and tells them a story. {m} and the rest stand aside.",
+    "{a} steps forward with empty hands and offers to let them leave. {m} and the rest stand aside.",
   ],
   parley_bribe: [
     "{a} counts some of the coin they found into {m}'s hand. The other side takes it and goes home.",
@@ -488,7 +488,7 @@ export const SITE_LINES: Record<string, string[]> = {
   ],
   parley_fail: [
     "{a} starts to talk, and {m} attacks.",
-    "{a} offers {m} a way out. {m} laughs, and that is the end of the talking.",
+    "{a} offers {m} a way out. {m} laughs and attacks.",
     "{a} tries talking to {m}, and it fails.",
   ],
   regen: [
@@ -503,7 +503,7 @@ export const SITE_LINES: Record<string, string[]> = {
   ],
   'strongbox_pick:under': [
     "{a} picks the lock on an Assay strongbox.",
-    "{a} gets an old Assay strongbox open with a pin, and leaves the brass seal whole.",
+    "{a} gets an old Assay strongbox open with a pin.",
   ],
 
   // ---- traps ----
@@ -573,7 +573,7 @@ export const SITE_LINES: Record<string, string[]> = {
     "The wind takes {a}'s arrow wide of {m}.",
   ],
   'shot_miss:town': [
-    "{a}'s arrow skips off a wall and goes through a shutter.",
+    "{a}'s arrow skips off a wall.",
     "{a} shoots, and {m} moves at the last moment.",
     "{a} takes a poor shot and misses.",
     "{a}'s arrow sticks in a doorpost beside {m}.",
@@ -693,13 +693,13 @@ export const SITE_LINES: Record<string, string[]> = {
     "There's no fever this time. {a} is too spent to fight the change, so it comes at once.",
   ],
   'change_deep_lungs:saltfens': [
-    "They breathe slow and deep. The fen air stops catching in their throat.",
+    "They breathe slow and deep now. They take half the Exposure and tire more slowly.",
   ],
   'change_iron_bones:saltfens': [
-    "Their bones grow heavier and harder to bruise. Something in the fen water has gone into the marrow.",
+    "Their bones have gone heavy and hard. They can take more damage and are more likely to survive going down.",
   ],
   'change_sink_sense:saltfens': [
-    "They sense danger a moment before it comes. The fen has taught them its habits.",
+    "They sense danger a moment before it comes. They spot traps and avoid wanderers much better.",
   ],
 
   'fever_start:overland': [
@@ -713,13 +713,13 @@ export const SITE_LINES: Record<string, string[]> = {
     "There's no fever this time. {a} is too spent to fight the change, so it comes at once.",
   ],
   'change_deep_lungs:overland': [
-    "They breathe slow and deep. Bad air stops catching in their throat.",
+    "They breathe slow and deep now. They take half the Exposure and tire more slowly.",
   ],
   'change_iron_bones:overland': [
-    "Their bones grow heavier and harder to bruise. Something they breathed in out here has gone into the marrow.",
+    "Their bones grow heavy and hard. They can take more damage and are more likely to survive going down.",
   ],
   'change_sink_sense:overland': [
-    "They sense danger a moment before it comes.",
+    "They sense danger a moment before it comes. They spot traps and avoid wanderers much better.",
   ],
   'fever_start:town': [
     "{a} catches the Sink fever from the Lower Town's water. They fight worse and tire faster until it breaks.",
@@ -732,36 +732,36 @@ export const SITE_LINES: Record<string, string[]> = {
     "There's no fever this time. {a} is too spent to fight the change, so it comes at once.",
   ],
   'change_deep_lungs:town': [
-    "They breathe slow and deep. The smoke of the Lower Town stops catching in their throat.",
+    "They breathe slow and deep now. They take half the Exposure and tire more slowly.",
   ],
   'change_iron_bones:town': [
-    "Their bones grow heavier and harder to bruise. Something in the Lower Town's water has gone into the marrow.",
+    "Their bones have grown heavy and hard. They can take more damage and are more likely to survive going down.",
   ],
   'change_sink_sense:town': [
-    "They sense danger a moment before it comes. The Lower Town has taught them its habits.",
+    "They can tell when something nearby is about to move. They spot traps and avoid wanderers much better.",
   ],
 
   // ---- the dark, food and camps ----
   'dark_room:town': [
     "In the dark, {a} hears footsteps close by.",
-    "Somebody brushes {a}'s arm in the dark. They keep moving.",
-    "Without the lamps they walk with a hand on the shoulder in front. {a} counts doorways to keep their place.",
+    "{a} stumbles in the dark and is tiring.",
+    "Without the lamps they walk with a hand on the shoulder in front. {a} is tiring.",
   ],
   'dark_room:overland': [
     "In the dark, {a} hears something moving alongside them.",
-    "{a} walks into a tree in the dark.",
-    "Without the lamps they walk with a hand on the shoulder in front. {a} counts steps to keep their place.",
+    "{a} trips over roots in the dark and is tiring.",
+    "Without the lamps they walk with a hand on the shoulder in front. {a} is getting tired.",
   ],
   'meal:town': [
     "They stop and eat cold bread and hard cheese on a doorstep.",
-    "They eat standing up in an alley. {a} shares out an onion.",
+    "They eat standing up in an alley. {a} hands out the food.",
     "They buy hot pies from a stall and eat them walking.",
     "They share out bread and the end of a sausage.",
   ],
   'meal:overland': [
     "They stop and eat cold bread and hard cheese.",
     "They eat sitting on the packs out of the wind.",
-    "They eat standing up. {a} shares out an onion.",
+    "They eat standing up. {a} hands out the food.",
     "They share out bread and the end of a sausage.",
   ],
   'camp_hurt:town': [
@@ -834,11 +834,11 @@ export const SITE_LINES: Record<string, string[]> = {
   ],
   'turn_back:kell': [
     "The climb back out of the mine is long, and they keep looking behind them.",
-    "They retrace their steps up the galleries, moving quietly.",
+    "They retrace their steps up the galleries.",
   ],
   'turn_back:overland': [
     "They turn back and watch behind them the whole way.",
-    "They retrace their steps out of {p}, moving quietly.",
+    "They retrace their steps out of {p}.",
   ],
   'turn_back:town': [
     "They turn back up the hill and keep to the busy streets.",
@@ -846,19 +846,19 @@ export const SITE_LINES: Record<string, string[]> = {
   ],
   'home_short:town': [
     "They come back up Tallow Street in the evening, filthy and with the job done.",
-    "The squad goes straight past the hall door and into the Copper Kettle.",
+    "The squad comes back to the hall on Tallow Street with the job done.",
   ],
   'home_short:overland': [
     "They come out of {p} with the job done and turn for Varrow.",
     "The job is done. They shoulder the packs and start for home.",
   ],
   'home_medium:town': [
-    "Two weeks after they went out, the squad comes back in through the hall door. Jory counts them, and they are all there.",
-    "They come back to the hall after two weeks. Jory makes them take their boots off at the door.",
+    "Two weeks after they went out, the squad comes back in through the hall door. Jory counts them in.",
+    "They come back to the hall after two weeks. Jory writes their return in the ledger.",
   ],
   'home_medium:overland': [
     "Two weeks after they went in, the squad comes out of {p} and takes the road home.",
-    "They put {p} behind them. Somebody counts heads, and they are all there.",
+    "They put {p} behind them and take the road home.",
   ],
   'home_long:town': [
     "Three weeks after they went out, the squad walks back into the hall. Jory writes them down.",

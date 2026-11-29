@@ -46,30 +46,30 @@ export const LINES: Record<string, string[]> = {
   lamps_lit: [
     'They light the lamps.',
     'The lamps go up. They light about four yards ahead.',
-    'They light the lamps. The flames burn blue down here.',
+    'They light the lamps and go on.',
   ],
 
   // ---- passages ----
   passage_culverts: [
-    'The drain here is so low that everyone stoops. {a} hits their head twice.',
-    'They wade through a junction where four drains meet. One of them runs warm.',
-    'They pass through a cellar whose stairs were bricked up from above. Names are carved into the wall.',
+    'The drain here is so low that everyone has to stoop. {a} goes first.',
+    'They wade through a junction where four drains meet.',
+    'They pass through a cellar whose stairs were bricked up from above.',
     'The drain narrows to a pipe they have to crawl through. {a} goes first.',
     'They squeeze past an old sluice wheel that has rusted solid.',
-    'They walk a stretch of dry brick under the Copper Kettle. They can hear the singing through the ceiling.',
+    'They walk a stretch of dry brick under the Copper Kettle.',
   ],
   passage_streets: [
     "They walk down the middle of a buried street, past a baker's sign.",
-    'They cross a square with a dry fountain. Someone has stacked bones in the basin.',
+    'They cross a square with a dry fountain in the middle.',
     'A fallen roof beam blocks the street. They go through a house to get round it.',
-    "{a} finds a child's shoe on a doorstep and leaves it there.",
+    '{a} leads them along a row of houses filled with silt.',
     'They go along an arcade of shops with the shutters down. Silt fills them to the counters.',
-    'They cross a little bridge over a culvert that used to be the river. The water under it is black.',
+    'They cross a little bridge over a culvert that used to be the river.',
   ],
   passage_sink: [
     'The spill runs along a channel in the crust. Everybody steps over it carefully.',
     'They pass an old college sluice gate, jammed half open.',
-    'The crystal floor rings when they walk on it. {a} tries to step quietly.',
+    '{a} leads them across a floor of crystal that rings under their boots.',
     'They go through a gallery of dead pipes, each one stained a different color. The air stings the eyes.',
     'They walk past a wall of broken glassware that has melted into one block.',
   ],
@@ -135,7 +135,7 @@ export const LINES: Record<string, string[]> = {
   ],
   goal_sink: [
     'In the ashes where the Kiln Engine stood, {a} finds {g}, still warm. They wrap it in a wet blanket to carry it.',
-    'They search the wreck of the Kiln Engine and take {g}. The college will want it back.',
+    'They search the wreck of the Kiln Engine and take {g}.',
   ],
 
   // ---- monsters come into view ----
@@ -155,7 +155,7 @@ export const LINES: Record<string, string[]> = {
     'Someone throws a stone, and then the grubbers attack out of a side tunnel.',
   ],
   sight_eel: [
-    'The flooded cellar is very still. Then an eel rises out of the water.',
+    'An eel rises out of the water in a flooded cellar.',
     'Something long and gray turns over in the water beside the path. It is an eel, longer than a cart.',
   ],
   sight_spider: [
@@ -180,7 +180,7 @@ export const LINES: Record<string, string[]> = {
     'An Assay engine with a brass plate on its chest comes straight for them.',
   ],
   boss_sight: [
-    'At the bottom of the Sink the Kiln Engine walks out of its own glow. It is the size of a chapel, with fire behind the grilles in its chest.',
+    'At the bottom of the Sink the Kiln Engine walks toward them. It is the size of a chapel, with fire behind the grilles in its chest.',
     'The Kiln Engine turns toward the lamps. The college built it to burn the spill. It burns anything it can reach.',
   ],
   ambush: [
@@ -362,7 +362,7 @@ export const LINES: Record<string, string[]> = {
     'Someone puts a bandage on {a}.',
   ],
   bandage_chaplain: [
-    "{t} cleans and bandages {a} properly, the way they teach it at Saint Oda's.",
+    '{t} cleans and bandages {a} properly.',
     '{t} bandages {a}. A chaplain gets twice the use out of a bandage.',
     '{t} sits {a} down on a step and bandages them properly.',
   ],
@@ -431,7 +431,7 @@ export const LINES: Record<string, string[]> = {
   kill_spider: ['{m} curls its legs in and dies.', '{a} splits {m} open.'],
   kill_hog: ['{m} goes down with a crash.', '{a} kills {m} at last.'],
   kill_crab: ['{a} cracks {m} open.', "{m}'s legs fold up under it."],
-  kill_seep: ['{m} stops moving and hardens.', '{a} breaks {m} apart, and the pieces crust over.'],
+  kill_seep: ['{m} stops moving and hardens.', '{a} breaks {m} apart.'],
   kill_engine: ['{m} stops in the middle of a movement and falls over.', '{a} smashes something inside {m}, and it winds down.'],
   kill_kiln: [
     "{a} breaks the Kiln Engine's firebox, and the fire inside it goes out.",
@@ -441,7 +441,7 @@ export const LINES: Record<string, string[]> = {
   fight_won: [
     'The fight is over. They catch their breath and check each other for wounds.',
     'The last of them goes down. The fight is won.',
-    'The fight is over. The room goes quiet.',
+    'The fight is over. They rest for a minute.',
     'They wipe their blades and count the bandages.',
     'They win. They take a moment to recover.',
     'The fight is over. Everybody checks their wounds.',
@@ -497,7 +497,7 @@ export const LINES: Record<string, string[]> = {
   meal: [
     'They stop and eat cold bread and hard cheese.',
     'They eat sitting on a step.',
-    'They eat standing up. {a} shares an onion.',
+    'They eat standing up. {a} hands out the food.',
     'They share out bread and the end of a sausage.',
   ],
   hungry: [
@@ -513,7 +513,7 @@ export const LINES: Record<string, string[]> = {
   camp_sink: ['They make camp on a ledge above the spill, where the air is cleaner.', 'They camp in an old college storeroom.'],
   camp_hurt: ['They are too hurt to go on, so they make camp where they are.', 'Too many of them are hurt. They stop and make camp in the open.'],
   camp_fed: [
-    'They eat hot food for the first time in days, and {a} falls asleep sitting up.',
+    "They eat hot food for the first time in days. {a} sees to everyone's cuts before they sleep.",
     'They get a small fire going under a pot. They see to their wounds and sleep.',
     'They eat and sleep in turns. {a} takes the first watch.',
   ],
@@ -589,13 +589,13 @@ export const LINES: Record<string, string[]> = {
   still_bad: ['{a} tastes what is dripping out of an old college still. It is poison and burns their throat.'],
 
   // ---- turning back and going home ----
-  retreat_cautious: ['The orders say to turn back when it goes wrong, and it has gone wrong. They turn back.', '{a} calls it. They are going home.'],
+  retreat_cautious: ['Their orders are to turn back when things go wrong. They turn back.', '{a} calls it. They are going home.'],
   retreat_steady: ['Too many of them are hurt now. They turn round.', '{a} looks at the state of the squad and says it is time to go home.'],
-  retreat_stubborn: ['Even these orders have a limit. They turn back with what is left of them.', 'Half the squad is down. They turn round.'],
+  retreat_stubborn: ['Too many of them are down, even for these orders. They turn back.', 'Half the squad is down. They turn round.'],
   turn_back: ['They climb back up, watching behind them.', 'They retrace their steps.'],
   climb_back: ['They climb back up toward the Lower Town with full packs.', 'They climb back up with what they found.'],
   home_short: ['They come up out of the Culverts onto Tallow Street.', 'The squad climbs out of the culvert and goes into the Copper Kettle.'],
-  home_medium: ['Two weeks after they went down, the squad climbs out into daylight.', 'They come back up out of Pellam. The porters at the top count them. Everyone is there.'],
+  home_medium: ['Two weeks after they went down, the squad climbs out into daylight.', 'They come back up out of Pellam. The porters at the top count them in.'],
   home_long: [
     'Three weeks after they went down, the squad walks into the hall on Tallow Street. Jory writes their return in the ledger.',
     'They come out of Old Pellam into the light after three weeks below.',
@@ -687,7 +687,7 @@ export const LINES: Record<string, string[]> = {
     'Their eyes have gone pale. They see well in the dark now.',
   ],
   change_thick_hide: [
-    'Their skin has thickened like boiled leather. It works as extra armor.',
+    'Their skin has thickened and gone stiff. It works as extra armor.',
   ],
   change_quick_blood: [
     'Their blood runs fast now. Venom and bleeding wear off quickly, and bandages heal them more.',
