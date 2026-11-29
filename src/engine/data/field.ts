@@ -132,7 +132,7 @@ export const FIELD_EVENTS: EventDef[] = [
     member: onRoad,
     text: (_s, m) => `A carter limps into the yard on a broken leg while ${first(m)} is loading up. He says bandits overturned his wagon two days ago, a mile out on the road the squad is about to take.`,
     choices: [
-      { label: 'Help him', detail: '−3 supplies. Renown +1, the squad feels good about it (morale).', requires: { supplies: 3 }, effects: { supplies: -3, renown: 1, mission: { fatigue: 5 }, log: 'Before they set out, they splinted a carter\'s leg, and they righted his wagon on the way past.' }, resultText: 'The squad splints his leg and rights his wagon. He promises to tell everyone at the market.' },
+      { label: 'Help him', detail: '−3 supplies. Renown +1. Squad fatigue +5.', requires: { supplies: 3 }, effects: { supplies: -3, renown: 1, mission: { fatigue: 5 }, log: 'Before they set out, they splinted a carter\'s leg, and they righted his wagon on the way past.' }, resultText: 'The squad splints his leg and rights his wagon. He promises to tell everyone at the market.' },
       { label: 'Leave him', effects: {}, resultText: 'The squad leaves without him.' },
     ],
   },

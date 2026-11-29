@@ -549,7 +549,7 @@ export function weeklyWar(state: GameState) {
       r.active = true;
       r.dormantUntil = undefined;
       setFeud(state, id, 40);
-      addDispatch(state, 'rival', 'A new Master Assayer', ['The Exchequer has appointed a new head of the Assay Office. She knows what happened to Plaice, and the Office is back in business.']);
+      addDispatch(state, 'rival', 'A new Master Assayer', ['The Exchequer has appointed a new head of the Assay Office. She knows what happened to Plaice. The Office is back in business.']);
     }
     if (!r.active) continue;
     raiseFeud(state, id, feudDrift(state, id));

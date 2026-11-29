@@ -144,7 +144,7 @@ function isbetChoices(): EventChoice[] {
       label: 'Tell Marta about this',
       detail: 'Marta +20, Isbet −30. The Hobbs ease off a little.',
       effects: { flag: 'isbet_betrayed', rivalAggression: -0.1, npc: { id: 'marta', attitude: 20 }, npcs: [{ id: 'isbet', attitude: -30 }] },
-      resultText: 'You send Marta a short note. She replies with a cake and a card that says "Thank you, dear." Isbet stops speaking to you.',
+      resultText: 'You send Marta a short note. She replies with a cake and a card that says "Thank you, dear." Isbet stops going to the Copper Kettle when your people are there.',
     },
     {
       label: 'No arrangement',
@@ -443,7 +443,7 @@ export const CAST_STORY: EventDef[] = [
           check: { approach: 'guile', difficulty: 15 },
           effects: { crowns: -25, heat: 2, flags: ['assay_active', 'assay_licensed'] },
           failEffects: { heat: 6, flag: 'assay_active', rival: 'assay', rivalAggression: 0.2, npc: { id: 'plaice', attitude: -20 } },
-          resultText: 'He puts the coins in his satchel and writes "licensed" next to your name, in pencil.',
+          resultText: 'He pockets the coins and writes "licensed" next to your name.',
           failText: 'He gives the coins back and writes down how many there were. "Thank you for the evidence."',
         },
         s.influence >= 3 && {
@@ -736,7 +736,7 @@ export const CAST_RANDOM: EventDef[] = [
             : '"I hear you kept your doors shut during the bread riot. That was sensible. I wish I could have done the same."') ,
     choices: [
       { label: 'Write back', detail: 'Fenn +5', effects: { npc: { id: 'fenn', attitude: 5 } }, resultText: 'You write a short reply. A week later he writes back.' },
-      { label: 'File it', effects: {}, resultText: 'Jory files it under F.' },
+      { label: 'File it', effects: {}, resultText: 'Jory files the letter.' },
     ],
   },
   {

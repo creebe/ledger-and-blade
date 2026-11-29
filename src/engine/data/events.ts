@@ -258,7 +258,7 @@ const CORE_STORY: EventDef[] = [
     chance: 0.5,
     title: 'Hobb & Daughters',
     text: (s) =>
-      "Marta Hobb lets herself in, leaning on a black umbrella, with two of her daughters behind her. Hobb & Daughters have collected debts in Varrow for thirty years, and Marta does the talking.\n\n" +
+      "Marta Hobb lets herself in, leaning on a black umbrella, with two of her daughters behind her. Hobb & Daughters have collected debts in Varrow for thirty years.\n\n" +
       (s.factions.ostranders.standing >= 8
         ? '"Now, I hear you\'ve been doing little jobs for the bank," she says, sitting down. "Those used to be my little jobs. I thought we should have a chat before anybody gets upset."\n\n'
         : '"I like to call on the new guilds," she says, sitting down. "Most of them close within the year, so I say hello early."\n\n') +
@@ -510,8 +510,8 @@ const CORE_STORY: EventDef[] = [
         s.flags.weights_failed && "Hesketh's bushels are still short, and the bakers have given up on you.",
         s.flags.isbet_betrayed && s.npcs.isbet?.status === 'alive' && "Isbet Hobb avoids the Copper Kettle on the nights your people are there.",
         s.flags.tapestry_sold && 'The Siege of Carrow hangs in a wool merchant\'s house in Harrowmere, and the Exchequer has a little more to pay the bank with.',
-        s.flags.tapestry_lost && 'The Siege of Carrow was lost on the road to Harrowmere.',
-        s.flags.aske_plate_lost && "Lady Aske's family silver was lost on the way out of the city. She tells everyone the assessors took it.",
+        s.flags.tapestry_lost && 'The Siege of Carrow is gone, and the Crown got little or nothing for it.',
+        s.flags.aske_plate_lost && "Lady Aske has lost her family silver. She tells everyone the assessors took it.",
       ].filter(Boolean);
       return (
         `Half a year has passed since the Exchequer sealed your charter. ${silver}` +
@@ -618,8 +618,8 @@ const WORLD_EVENTS: EventDef[] = [
     member: (_s, m) => m.status === 'idle',
     text: (_s, m) => `A letter comes for ${m?.name}. Their mother is ill in Harrowmere, and the physician wants paying before he'll come out.`,
     choices: (_s, m) => [
-      { label: 'Pay the physician', detail: `−20 crowns. ${first(m)}: loyalty +20, morale +10`, requires: { crowns: 20 }, effects: { crowns: -20, member: { loyalty: 20, morale: 10 } }, resultText: `${first(m)} thanks you, and works twice as hard that week.` },
-      { label: 'Give them time off', detail: `${first(m)}: fully rested, but the worry wears them down (health −20)`, effects: { member: { fatigue: -100, health: -20, morale: 5 } }, resultText: 'They ride to Harrowmere and come back a week later, worn out but grateful.' },
+      { label: 'Pay the physician', detail: `−20 crowns. ${first(m)}: loyalty +20, morale +10`, requires: { crowns: 20 }, effects: { crowns: -20, member: { loyalty: 20, morale: 10 } }, resultText: `${first(m)} thanks you and sends the money home.` },
+      { label: 'Give them time off', detail: `${first(m)}: fatigue cleared, health −20, morale +5`, effects: { member: { fatigue: -100, health: -20, morale: 5 } }, resultText: 'They ride to Harrowmere to see their mother. The journey wears them down, but they come back grateful.' },
       { label: 'The guild needs them here', detail: `${first(m)}: loyalty −8, morale −12`, effects: { member: { loyalty: -8, morale: -12 } }, resultText: 'They stay, but they resent it and keep worrying about their mother.' },
     ],
   },
@@ -743,7 +743,7 @@ const WORLD_EVENTS: EventDef[] = [
     condition: (s) => seasonOf(s.week) === 'Summer',
     text: "It's Saint Oda's feast, when the guilds of Varrow are expected to be generous in public.",
     choices: [
-      { label: 'Host a feast', detail: '−40 crowns, Renown +3, morale +10', requires: { crowns: 40 }, effects: { crowns: -40, renown: 3, morale: 10, standing: { lowertown: 3 } }, resultText: 'The hall is full until dawn. The Lower Town enjoys the feast.' },
+      { label: 'Host a feast', detail: '−40 crowns, Renown +3, morale +10, Lower Town +3', requires: { crowns: 40 }, effects: { crowns: -40, renown: 3, morale: 10, standing: { lowertown: 3 } }, resultText: 'The hall is full until dawn. The Lower Town enjoys the feast.' },
       { label: 'Give your people the day off', detail: 'morale +5', effects: { morale: 5 }, resultText: 'Your people rest for the day.' },
     ],
   },

@@ -244,7 +244,7 @@ export const SITE_CONTRACTS: ContractTemplate[] = [
     type: 'Salvage',
     titles: ['Ambergris', 'What the Sea Brings'],
     patrons: ['weighhouse'],
-    description: 'A perfumer on Quay Street will pay well for two lumps of ambergris from the Burrows. Keep its value from the wreckers.',
+    description: 'A perfumer on Quay Street will pay well for two lumps of ambergris from the Burrows. Don\'t let the wreckers learn what it is worth.',
     regions: ['anselm'],
     phases: [P('The Burrows', 'Off the road and into the dunes.', 0.8)],
     baseReward: 230,

@@ -353,7 +353,7 @@ export const JORY: HallLine[] = [
   { id: 'j_candles', text: 'Jory says there are fewer than sixty crowns in the strongbox.', when: (s) => s.crowns < 60, weight: 3 },
   { id: 'j_loan', text: 'Jory reminds you that the Weighhouse payment is due this week.', when: (s) => s.loans.some((l) => l.dueWeek - s.week <= 1 && loanStillDue(l) > 0), weight: 2 },
   { id: 'j_watch', text: "Jory says a man from the watch has walked past the hall four times today. The guild's Heat is drawing attention.", when: (s) => s.heat >= 40, weight: 3 },
-  { id: 'j_renown', text: "Jory says people have started spelling the guild's name right in their letters. The guild is becoming known.", when: (s) => s.renown >= 15 },
+  { id: 'j_renown', text: "Jory says more people in Varrow know the guild's name now. Its renown is growing.", when: (s) => s.renown >= 15 },
   { id: 'j_candle', text: 'Jory has left a candle burning in the hall for the dead.', when: (s) => s.members.some((m) => m.status === 'dead' && (m.diedWeek ?? -99) >= s.week - 1), weight: 4 },
   { id: 'j_pegs', text: 'Jory says the hall is crowded. More people means a bigger wage bill.', when: (s) => crew(s).length >= 8 },
   { id: 'j_stores', text: 'Jory says the stores are low. Soon there will be too few supplies to feed everyone at home.', when: (s) => s.supplies < home(s).length * 2, weight: 2 },

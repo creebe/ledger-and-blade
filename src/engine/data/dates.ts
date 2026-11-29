@@ -93,7 +93,7 @@ export const DATES: DateDef[] = [
     ],
     reward: { standing: { exchequer: 5 }, influence: 2 },
     cost: { standing: { exchequer: -3 } },
-    met: "Ledger & Blade is on the Exchequer's list, just below a firm of rat-catchers.",
+    met: "Ledger & Blade is on the Exchequer's list of guilds fit for Crown work.",
     missed: 'The list went to the Lord Treasurer without the guild on it.',
   },
   {

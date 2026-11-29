@@ -203,7 +203,7 @@ describe('engine', () => {
     s.flags.tapestry_lost = true;
     s.npcs.isbet.status = 'dead';
     const later = typeof def.text === 'function' ? def.text(s) : def.text;
-    expect(later).toContain('lost on the road to Harrowmere');
+    expect(later).toContain('the Crown got little or nothing for it');
     expect(later).not.toContain('Isbet');
   });
 

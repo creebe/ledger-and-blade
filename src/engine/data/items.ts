@@ -21,7 +21,7 @@ const list: ItemDef[] = [
   { id: 'gambeson', name: 'Gambeson', slot: 'armor', price: 18, weight: 'light', protection: 2, description: 'Quilted linen. Light and quiet.' },
   { id: 'leather_jack', name: 'Leather Jack', slot: 'armor', price: 20, weight: 'light', protection: 2, description: 'Boiled leather. Flexible and silent.' },
   { id: 'fine_doublet', name: 'Fine Doublet', slot: 'armor', price: 40, weight: 'light', protection: 1, bonus: { guile: 2 }, description: 'Good clothes. Guile +2.' },
-  { id: 'mail_hauberk', name: 'Mail Hauberk', slot: 'armor', price: 55, weight: 'medium', protection: 4, description: 'Riveted mail. Noisy when you move.' },
+  { id: 'mail_hauberk', name: 'Mail Hauberk', slot: 'armor', price: 55, weight: 'medium', protection: 4, description: 'Riveted mail. It makes noise when you move.' },
   { id: 'brigandine', name: 'Brigandine', slot: 'armor', price: 85, weight: 'medium', protection: 5, description: 'Plates riveted inside cloth. Quieter than mail.' },
   { id: 'plate_harness', name: 'Plate Harness', slot: 'armor', price: 160, weight: 'heavy', protection: 8, description: 'Near-proof against blades. Hard to sneak or march in.' },
 

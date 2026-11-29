@@ -49,7 +49,7 @@ export const BACKERS: Record<BackerId, Backer> = {
   college: {
     id: 'college',
     name: 'Disgraced Arcanists',
-    text: 'Two Arcanists expelled from the college after a fire bought the charter. You start with an Arcanist, a Chaplain and spare reagents. The Assay Office remembers the fire.',
+    text: 'Two Arcanists bought the charter after the college expelled them over a fire. You start with an Arcanist, a Chaplain and spare reagents. The Assay Office remembers the fire.',
     roster: [{ profession: 'arcanist' }, { profession: 'chaplain' }, { profession: 'vanguard' }, { profession: 'scout' }],
     crowns: 300,
     loan: 800,

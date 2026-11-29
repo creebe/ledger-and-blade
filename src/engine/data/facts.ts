@@ -96,7 +96,7 @@ export type NpcStatus = 'alive' | 'dead' | 'gone';
 
 export const NPCS: Record<NpcId, { name: string; role: string; faction: string }> = {
   vorn: { name: 'Factor Maelis Vorn', role: "Runs Ostrander's office on Quay Street. She tells you the truth, but she works for the bank.", faction: 'ostranders' },
-  fenn: { name: 'Lord Treasurer Aubrey Fenn', role: 'Head of the Exchequer. He has run out of good options and is trying the bad ones.', faction: 'exchequer' },
+  fenn: { name: 'Lord Treasurer Aubrey Fenn', role: 'Head of the Exchequer. He is running out of ways to make the Crown\'s payments.', faction: 'exchequer' },
   marta: { name: 'Marta Hobb', role: 'Has run Hobb & Daughters for thirty years. She remembers the names of everyone she deals with.', faction: 'hobbs' },
   isbet: { name: 'Isbet Hobb', role: "Marta's eldest daughter and heir. She speaks mostly in prices and figures.", faction: 'hobbs' },
   dagny: { name: 'Dagny Fell', role: "A carrier in the Porters' Fraternity who hears the dock news first.", faction: 'lowertown' },
@@ -104,7 +104,7 @@ export const NPCS: Record<NpcId, { name: string; role: string; faction: string }
   brune: { name: 'Sister Agathe Brune', role: "Almoner of Saint Oda's. She runs the almshouse and needs money and supplies for it.", faction: 'oda' },
   aske: { name: 'Lady Honora Aske', role: 'Head of one of the Fourteen. Her castle is pledged to the bank.', faction: 'fourteen' },
   pask: { name: 'Wenna Pask', role: 'Runs the low-tide market on the river flats, where things that fell off barges are sold.', faction: 'mudlarks' },
-  mayne: { name: 'Captain Rufus Mayne', role: 'Commands the Ninth. He was a sergeant at Cassel Ford, and he is always recruiting.', faction: 'ninth' },
+  mayne: { name: 'Captain Rufus Mayne', role: 'Commands the Ninth. He was a sergeant at Cassel Ford. He is always recruiting.', faction: 'ninth' },
   plaice: { name: 'Master Assayer Corwin Plaice', role: 'Runs the Assay Office. He enforces the licensing rules clause by clause.', faction: 'assay' },
   jory: { name: 'Jory Abbot', role: 'The hall\'s clerk. He came with the building and has kept its books through three guildmasters.', faction: 'guild' },
 };

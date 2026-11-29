@@ -94,6 +94,6 @@ export const APPROACH_INFO: Record<Approach, { name: string; icon: string; blurb
   assault: { name: 'Assault', icon: '⚔', blurb: 'Brute force. Every member fights, so numbers and good weapons matter.' },
   stealth: { name: 'Stealth', icon: '☾', blurb: 'Staying unseen. The clumsiest member drags everyone down. Heavy armor makes noise.' },
   guile: { name: 'Guile', icon: '✒', blurb: 'Talk, bribe, deceive. The best talker leads and the rest support.' },
-  endurance: { name: 'Endurance', icon: '⛰', blurb: 'Hard roads, cold and hunger. Everyone must keep up. Fatigue hurts.' },
+  endurance: { name: 'Endurance', icon: '⛰', blurb: 'Getting through hard roads, cold and hunger. Every member has to keep up, so fatigue hurts the whole squad.' },
   arcana: { name: 'Arcana', icon: '✶', blurb: 'Spellwork. Only trained Arcanists and Chaplains contribute fully.' },
 };
