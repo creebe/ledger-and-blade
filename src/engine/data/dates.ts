@@ -66,15 +66,15 @@ export const DATES: DateDef[] = [
     once: true,
     npcs: ['coster'],
     text: () =>
-      "Coster's clerk comes for the first payment on the guild's note. Coster does not expect it to be late, and he has said so in writing.",
+      "Coster's clerk comes for the first payment on the guild's note.",
     available: (s) => s.week <= 2 && s.loans.length > 0 && s.loans[0].dueWeek - s.week >= 3,
     due: (s) => s.loans[0]?.dueWeek,
     targets: (s) => [{ kind: 'loanPaid' }, { kind: 'crowns', at: round10(weeklyCosts(s)) }],
     reward: { standing: { weighhouse: 4 }, influence: 1 },
     cost: { renown: -2 }, // a missed payment already costs Weighhouse standing
-    met: 'The clerk counted the payment twice and initialed the receipt in two places. Coster sends word that the sum was correct to the penny, and that he has noted the date.',
-    missed: 'The clerk went back to the Weighhouse with less than he came for. Coster has written the guild into his book in red ink, which he keeps for this.',
-    gone: "Coster's clerk did not come. The Weighhouse masters are going through Coster's own books, and the guild's payment goes to them as usual.",
+    met: 'The clerk counted the payment twice and signed the receipt. Coster sends word that the sum was correct to the penny.',
+    missed: 'The clerk went back to the Weighhouse with less than he came for. Coster has marked the guild as a late payer.',
+    gone: "Coster's clerk stayed away. The Weighhouse masters are going through Coster's own books, so the guild pays them as usual.",
   },
   {
     id: 'exchequer_list',
@@ -85,7 +85,7 @@ export const DATES: DateDef[] = [
     once: true,
     lead: [4, 5],
     text: () =>
-      "Fenn's clerks are drawing up a list of the chartered guilds fit for Crown work. They will judge the guild by what it has done, which so far is not much.",
+      "Fenn's clerks are drawing up a list of the chartered guilds fit for Crown work. They will judge the guild by the contracts it finishes and the renown it gains.",
     available: (s) => s.week <= 9,
     targets: () => [
       { kind: 'contracts', count: 2 },
@@ -93,8 +93,8 @@ export const DATES: DateDef[] = [
     ],
     reward: { standing: { exchequer: 5 }, influence: 2 },
     cost: { standing: { exchequer: -3 } },
-    met: "Ledger & Blade is on the Exchequer's list, just below a firm of rat-catchers. Fenn's clerks have the guild's charter number on file now.",
-    missed: 'The list went to the Lord Treasurer without the guild on it. Jory checked, and the rat-catchers made it.',
+    met: "Ledger & Blade is on the Exchequer's list of guilds fit for Crown work.",
+    missed: 'The list went to the Lord Treasurer without the guild on it.',
   },
   {
     id: 'council_vote',
@@ -103,14 +103,14 @@ export const DATES: DateDef[] = [
     weight: 3,
     cooldown: 8,
     text: () =>
-      "The nine seats vote at the end of the season. The aldermen remember which guilds backed the winning side, and they keep a list of the charter numbers of the ones that didn't.",
+      "The nine seats vote at the end of the season. Guilds that backed the winning side gain favor with the aldermen. Guilds that backed the losing side lose it.",
     available: (s) => s.council.agenda.length > 0 && s.council.voteWeek !== undefined && s.council.voteWeek - s.week >= 2,
     due: (s) => s.council.voteWeek,
     targets: () => [{ kind: 'council' }],
     reward: { influence: 2, renown: 1 },
     cost: { renown: -2 },
-    met: 'The guild backed a winner, and the aldermen noticed. Two of them now say the guild\'s name correctly.',
-    missed: "The votes went the other way, or the guild never said which way it wanted them. Either way, two aldermen have stopped answering the guild's letters.",
+    met: 'The guild backed a winner. The aldermen will remember it.',
+    missed: "The votes went the other way, or the guild took no side. Two aldermen have stopped answering the guild's letters.",
   },
   {
     id: 'treasurer_visit',
@@ -122,7 +122,7 @@ export const DATES: DateDef[] = [
     lead: [5, 6],
     weight: 3,
     text: () =>
-      'The silver reached the coast, and Fenn is coming to see the hall for himself. He would like to find a guild the Crown can go on being seen with, which means good standing with the Exchequer and not much Heat.',
+      'The silver reached the coast, and Fenn is coming to see the hall for himself. He wants a guild the Crown can be seen with: good standing with the Exchequer and low Heat.',
     available: (s) => !!s.flags.silver_delivered,
     targets: () => [
       { kind: 'standing', faction: 'exchequer', at: 10 },
@@ -130,8 +130,8 @@ export const DATES: DateDef[] = [
     ],
     reward: { influence: 3, standing: { exchequer: 4 } },
     cost: { standing: { exchequer: -4 } },
-    met: 'Fenn stayed an hour and drank the bad wine without comment. On his way out he left a letter of introduction, and apologized for it being so short.',
-    missed: "Fenn kept his visit short and his coat on. His secretary took notes, and you'd rather not know what they say.",
+    met: 'Fenn stayed an hour. On his way out he left a letter of introduction.',
+    missed: 'Fenn kept his visit short. His secretary took notes on everything that was wrong.',
   },
   {
     id: 'vorn_books',
@@ -143,7 +143,7 @@ export const DATES: DateDef[] = [
     lead: [4, 6],
     weight: 2,
     text: (s) =>
-      `Vorn wants to see the guild's books before the bank sends more work. She has asked for them clean, with a balance she can take seriously: at least ${setAt(s, 'vorn_books', 'crowns', round10(Math.max(450, weeklyCosts(s) * 5)))} crowns.`,
+      `Vorn wants to see the guild's books before the bank sends more work. She wants low Heat and a balance of at least ${setAt(s, 'vorn_books', 'crowns', round10(Math.max(450, weeklyCosts(s) * 5)))} crowns.`,
     available: (s) => !!s.flags.ostranders_open && s.week >= 8,
     targets: (s) => [
       { kind: 'crowns', at: round10(Math.max(450, weeklyCosts(s) * 5)) },
@@ -152,7 +152,7 @@ export const DATES: DateDef[] = [
     reward: { crowns: 80, standing: { ostranders: 5 } },
     cost: { standing: { ostranders: -5 } },
     met: 'Vorn read every page and corrected two sums in your favor. A retainer came the next morning, with a note from her that said "Adequate."',
-    missed: "Vorn closed the ledger after the third page and said the bank would be in touch. She didn't take a copy.",
+    missed: 'Vorn closed the ledger after the third page and said the bank would be in touch.',
   },
   {
     id: 'oda_fair',
@@ -163,7 +163,7 @@ export const DATES: DateDef[] = [
     npcs: ['brune'],
     lead: [4, 6],
     text: () =>
-      "The almshouse holds its fair on the green, and every guild in Varrow is expected to send food and be seen sending it. Sister Brune keeps a list of who gave what, and the Lower Town reads it.",
+      "The almshouse holds its fair on the green, and every guild in Varrow is expected to send food. Sister Brune posts a list of who gave what. The Lower Town reads it.",
     available: (s) => !!s.flags.met_oda,
     targets: (s) => [
       { kind: 'supplies', at: 30 },
@@ -171,8 +171,8 @@ export const DATES: DateDef[] = [
     ],
     reward: { supplies: -15, renown: 3, standing: { oda: 5, lowertown: 2 } },
     cost: { standing: { oda: -3 } },
-    met: "The guild's carts reached the green before the Weighhouse's did. Sister Brune wrote the guild's name at the top of her list, then crossed it out and wrote it bigger.",
-    missed: 'The fair went on without much from the guild. Sister Brune wrote its name near the bottom of her list, just under a baker who sent one loaf.',
+    met: "The guild's carts reached the green before the Weighhouse's did. Sister Brune put the guild's name at the top of her list.",
+    missed: 'The guild sent too little to the fair. Sister Brune put its name near the bottom of her list.',
   },
   {
     id: 'auditors',
@@ -182,13 +182,13 @@ export const DATES: DateDef[] = [
     cooldown: 24,
     lead: [3, 5],
     text: () =>
-      'The Exchequer is sending auditors round the chartered guilds, starting with the ones people complain about. The guild came up.',
+      'The Exchequer is sending auditors round the chartered guilds, starting with the ones people complain about. Your guild is on their list. Bring your Heat down before they arrive.',
     available: (s) => s.heat >= 20,
     targets: (s) => [{ kind: 'heatBelow', below: Math.max(10, s.heat - 8) }],
     reward: { standing: { exchequer: 3 }, influence: 1 },
     cost: { heat: 5, standing: { exchequer: -3 } },
-    met: 'The auditors found the guild dull, which was the idea. They left early to audit someone more interesting.',
-    missed: 'The auditors found enough to write down and more to ask about. They took two of the ledgers away and gave a receipt for one.',
+    met: 'The auditors found nothing worth reporting and left early.',
+    missed: 'The auditors found plenty to write down. They took two of the ledgers away with them.',
   },
   {
     id: 'porters_feast',
@@ -198,16 +198,16 @@ export const DATES: DateDef[] = [
     cooldown: 30,
     lead: [4, 6],
     text: (s) =>
-      `The porters eat together a few times a year, and they only invite people they trust to carry something heavy. ${alive(s, 'dagny') && (s.flags.dagny_friend || s.flags.dagny_contact) ? 'Dagny says the guild might be asked.' : 'The guild has not been asked yet.'}`,
+      `The porters hold a feast a few times a year and invite only people they trust. Raise your standing with the Lower Town to be asked. ${alive(s, 'dagny') && (s.flags.dagny_friend || s.flags.dagny_contact) ? 'Dagny says the guild might be asked.' : ''}`.trim(),
     available: (s) => s.week >= 8 && s.clocks.unrest < 80,
     targets: (s) => [{ kind: 'standing', faction: 'lowertown', at: Math.min(45, s.factions.lowertown.standing + 6) }],
     reward: { standing: { lowertown: 3 }, intel: 2, morale: 3 },
     cost: { standing: { lowertown: -3 } },
-    met: "The guild was asked, and went. Nobody made a speech. Two porters told your people things about the docks you'd have paid for.",
-    missed: 'The feast went ahead without the guild. Word from the docks is that the porters roasted two pigs, and nobody mentioned the guild once.',
+    met: 'The guild was asked, and went. Two porters told your people useful things about the docks.',
+    missed: 'The feast went ahead without the guild.',
     cancel: {
       when: (s) => s.clocks.unrest >= 85,
-      text: 'The feast was called off. The Lower Town is too angry this season to sit down together, even to eat.',
+      text: 'The feast was called off. Unrest in the Lower Town is too high this season.',
     },
   },
   {
@@ -219,14 +219,14 @@ export const DATES: DateDef[] = [
     npcs: ['coster'],
     lead: [5, 6],
     text: () =>
-      "Coster reviews every note on his books twice a year, with his brass balance on the desk. If the guild has paid the Weighhouse well since the last review, he lowers the rate, and if it hasn't, he raises it and explains why at length.",
+      "Coster reviews every note on his books twice a year. If the guild has repaid enough since the last review, he lowers the interest rate. If it hasn't, he raises it.",
     available: (s) => s.week >= 14 && s.loans.length > 0 && s.loans[0].principal >= 200,
     targets: () => [{ kind: 'repaid', amount: 100 }],
     reward: { loanRate: -0.002, standing: { weighhouse: 2 } },
     cost: { loanRate: 0.001 },
-    met: 'Coster weighed the payments on his balance and, after a long sigh, lowered the rate on the note.',
-    missed: "Coster raised the rate on the note. He was very sorry about it, and he wrote the new figure down before he said so.",
-    gone: "The review was called off. The Weighhouse masters are going through Coster's own books this month, and nobody has time for the guild's.",
+    met: 'Coster checked the payments and lowered the rate on the note.',
+    missed: 'Coster raised the rate on the note.',
+    gone: "The review was called off. The Weighhouse masters are going through Coster's own books this month.",
   },
   {
     id: 'muster',
@@ -236,13 +236,13 @@ export const DATES: DateDef[] = [
     cooldown: 30,
     lead: [5, 6],
     text: () =>
-      'Every so often the Crown counts the swords for hire in Varrow, on the green, in public. The free companies send their best and stand up straight.',
+      'Every so often the Crown counts the swords for hire in Varrow, in public on the green. A guild that turns up in strength gains renown.',
     available: (s) => s.week >= 10,
     targets: (s) => [{ kind: 'members', count: Math.max(Math.min(5, rosterCap(s)), Math.min(rosterCap(s), living(s).length + 1)), seniors: 2 }],
     reward: { renown: 3, influence: 1 },
     cost: { renown: -2 },
-    met: 'The officers counted the guild and wrote it down near the top. Two children followed your people home, which Jory says is how fame starts.',
-    missed: "The guild looked thin on the green next to the free companies. The officers counted it anyway, without much interest.",
+    met: 'The officers counted the guild and wrote it down near the top of their list.',
+    missed: 'The guild looked thin on the green next to the free companies.',
   },
   {
     id: 'winter_stores',
@@ -251,14 +251,14 @@ export const DATES: DateDef[] = [
     cooldown: 40,
     npcs: ['jory'],
     text: (s) =>
-      `Jory has pinned a note to the larder door. Winter closes the roads and drives up the price of bread, and he would like ${setAt(s, 'winter_stores', 'supplies', Math.max(20, living(s).length * 4))} supplies in store before it does.`,
+      `Jory has pinned a note to the larder door. Supplies cost more in winter, so he wants ${setAt(s, 'winter_stores', 'supplies', Math.max(20, living(s).length * 4))} supplies in store before it does.`,
     available: (s) => seasonOf(s.week) === 'Autumn' && seasonWeek(s.week) <= 8,
     due: (s) => s.week + (12 - seasonWeek(s.week)),
     targets: (s) => [{ kind: 'supplies', at: Math.max(20, living(s).length * 4) }],
     reward: { morale: 4 },
     cost: { morale: -4 },
-    met: "The stores are full, and the hall smells of smoked fish. Jory has hung the onions from the rafters, where he says the rats can't reach them.",
-    missed: 'Winter came before the stores were full. Jory has started counting the bread out loud at supper.',
+    met: 'The stores are full for the winter.',
+    missed: 'Winter came before the stores were full. Jory is rationing the bread.',
   },
   {
     id: 'hobbs_wager',
@@ -269,20 +269,20 @@ export const DATES: DateDef[] = [
     npcs: ['marta'],
     lead: [4, 5],
     text: () =>
-      "Marta Hobb has told half the Copper Kettle that her daughters will be better known than your guild by the end of the month. She has put twenty crowns on it with the landlord.",
+      "Marta Hobb has bet twenty crowns at the Copper Kettle that her firm will have more renown than your guild by the end of the month.",
     available: (s) => s.week >= 12 && s.rivals.hobbs.active && !hobbsAtWar(s),
     targets: () => [{ kind: 'renownAbove', rival: 'hobbs' }],
     reward: { renown: 3, influence: 1 },
     cost: { renown: -2 },
-    met: "Marta paid her bets in full and sent the guild a cake. The cake was very good, and the note with it said she'd win the next one.",
-    missed: 'Marta collected on her wager in the Copper Kettle, loudly, while two of your people were drinking there.',
+    met: "Marta paid her bets in full and sent the guild a cake, with a note saying she'd win the next one.",
+    missed: 'Marta collected on her wager in the Copper Kettle, in front of two of your people.',
     cancel: {
       when: (s) => !alive(s, 'marta') || hobbsAtWar(s),
       text: (s) =>
         alive(s, 'marta')
-          ? 'Marta has called off her wager. Nobody bets on a guild her firm is at war with.'
+          ? 'Marta has called off her wager now that her firm is at war with yours.'
           : alive(s, 'isbet')
-          ? 'With Marta dead, the wager is off. Isbet paid back all thirty-one bets herself and kept a receipt for each.'
+          ? 'With Marta dead, the wager is off. Isbet paid back all the bets herself.'
           : "With Marta dead, the wager is off. Her younger daughters paid back the bets on their way to the coast.",
     },
   },

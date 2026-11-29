@@ -24,7 +24,7 @@ function NewGuild({ onBack, onPrologue }: { onBack: () => void; onPrologue: () =
   return (
     <div className="title-screen new-guild">
       <h1>A New Guild</h1>
-      <p className="tagline">Every charter starts somewhere different.</p>
+      <p className="tagline">Each new guild gets a different start.</p>
       <div className="start-card">
         <p className="start-label">Backed by</p>
         <h3>{backer.name}</h3>
@@ -91,7 +91,7 @@ export function Title() {
       </button>
       <div className="title-art">⚖⚔</div>
       <h1>Ledger &amp; Blade</h1>
-      <p className="tagline">The realm owes a fortune. Everyone needs a blade. Keep your books balanced.</p>
+      <p className="tagline">Run a guild for hire in a city sinking in debt.</p>
       <div className="title-actions">
         {auto && (
           <button className="btn primary block" onClick={continueGame}>
@@ -150,7 +150,7 @@ export function GameOver() {
       <h1>The Ledger Closes</h1>
       <p>{g.gameOver!.text}</p>
       <p className="muted small">
-        Your guild lasted until {dateLabel(g.gameOver!.week)}. Renown {g.renown}. {dead === 1 ? '1 member' : `${dead} members`} fell in your service. {g.history.length === 1 ? '1 mission' : `${g.history.length} missions`} completed.
+        Your guild lasted until {dateLabel(g.gameOver!.week)}. Renown {g.renown}. {dead === 1 ? '1 member' : `${dead} members`} died in your service. {g.history.length === 1 ? '1 mission' : `${g.history.length} missions`} completed.
       </p>
       <div className="title-actions">
         <button className="btn primary block" onClick={quit}>

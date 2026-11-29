@@ -116,7 +116,7 @@ export function RealmScreen() {
 
       {tab === 'debt' && (
       <Section title="The Debt" guide="clocks">
-        <p className="small muted">The realm's crisis moves every week, with or without you. Contracts and choices push these clocks.</p>
+        <p className="small muted">These clocks move a little every week on their own. Contracts and choices push them further.</p>
         <div className="clocks">
           {(Object.keys(CLOCKS) as ClockId[]).map((c) => {
             const v = g.clocks[c];
@@ -177,7 +177,7 @@ export function RealmScreen() {
                   confirm({
                     title: `Court ${f.name}?`,
                     body: [
-                      `You call in favors, send gifts and attend the right dinners. Standing with ${f.name} rises by 6 (now ${v}).`,
+                      `You call in favors and send gifts. Standing with ${f.name} rises by 6 (now ${v}).`,
                       id === 'ostranders' && !g.flags.ostranders_open ? 'This also tells Factor Vorn you are open to bank work.' : 'You can court each faction once a week.',
                     ],
                     cost: `Costs ${PETITION_COST} Influence · you have ${g.influence}`,
@@ -202,12 +202,12 @@ export function RealmScreen() {
       >
         <Meter value={g.heat} tone={g.heat >= 60 ? 'bad' : g.heat >= 30 ? 'mid' : 'good'} />
         <p className="small">
-          Heat {g.heat}/100. Shady work draws the Exchequer's attention. Above 30, audits start; above 80, Exchequer standing falls weekly; at 100, your charter is in danger.
+          Heat {g.heat}/100. Shady work raises Heat. Above 30, audits start; above 80, Exchequer standing falls weekly; at 100, your charter is in danger.
         </p>
         <Btn className="btn ghost small" blocked={g.heat === 0 ? 'No Heat to cool.' : short(g, 'influence', HEAT_COST, 'Greasing palms')} onClick={() =>
             confirm({
               title: 'Grease some palms?',
-              body: [`A few quiet payments to the right Exchequer clerks. Heat falls from ${g.heat} to ${Math.max(0, g.heat - 12)}.`],
+              body: [`You pay off Exchequer clerks. Heat falls from ${g.heat} to ${Math.max(0, g.heat - 12)}.`],
               cost: `Costs ${HEAT_COST} Influence · you have ${g.influence}`,
               confirmLabel: `Spend ${HEAT_COST} Influence`,
               onConfirm: () => act((d) => coolHeat(d)) && notify(`Heat ${g.heat} → ${Math.max(0, g.heat - 12)}`),
@@ -225,7 +225,7 @@ export function RealmScreen() {
           <p className="small">
             <Icon name="guard" size={14} /> Hall defense: {Math.round(hallDefense(g) * 100)}% · {guards(g).length} on guard · Spymaster's Den level {level(g, 'den')}
           </p>
-          <p className="tiny muted">Assign members to Guard the hall to stop thieves, arsonists and knives in the night. A Den helps catch spies.</p>
+          <p className="tiny muted">Assign members to Guard the hall to stop thieves, arsonists and attackers. A Den helps catch spies.</p>
           <Btn
             className="btn ghost small"
             blocked={short(g, 'intel', SWEEP_COST, 'A search')}
@@ -312,10 +312,10 @@ function RivalCard({ id }: { id: RivalId }) {
               onClick={() =>
                 confirm({
                   title: `Counter ${info.name}?`,
-                  body: [counter.label + '.', 'Their plan for this week will come to nothing.'],
+                  body: [counter.label + '.', 'Their plan for this week fails.'],
                   cost: counter.influence ? `Costs ${counter.influence} Influence · you have ${g.influence}` : counter.intel ? `Costs ${counter.intel} Intel · you have ${g.intel}` : `Costs ${counter.crowns} crowns · you have ${g.crowns}`,
                   confirmLabel: 'Counter them',
-                  onConfirm: () => act((d) => counterRivalPlan(d, id)) && notify('Countered. Their plan for this week is foiled.'),
+                  onConfirm: () => act((d) => counterRivalPlan(d, id)) && notify('Countered. Their plan for this week fails.'),
                 })
               }
             >

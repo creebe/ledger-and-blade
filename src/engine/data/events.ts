@@ -39,8 +39,8 @@ export interface EventDef {
 const BACKER_LINE: Record<string, string> = {
   veterans: 'Four old soldiers paid for the charter out of their back pay.',
   merchant: 'A wool merchant on the Weighhouse paid for the charter.',
-  coop: "The porters and small trades of the Lower Town paid for the charter, in coins so small that the Exchequer's clerk spent a morning counting them.",
-  college: 'Two Arcanists who were thrown out of the college after the fire paid for the charter with what they had left.',
+  coop: "The porters and small trades of the Lower Town paid for the charter.",
+  college: 'Two Arcanists who were thrown out of the college after the fire paid for the charter.',
 };
 
 const living = (s: GameState) => s.members.filter((m) => m.status !== 'dead' && m.status !== 'left');
@@ -89,7 +89,7 @@ const CORE_STORY: EventDef[] = [
     text: (s) =>
       `The Exchequer's seal is still warm on your charter. As of this morning, Ledger & Blade may take paid work anywhere in the realm. It is also ${s.loans[0]?.principal ?? 800} crowns in debt to the Weighhouse.\n\n` +
       `${BACKER_LINE[s.start?.backer ?? 'merchant']}\n\n` +
-      "The Exchequer man who brought the charter glances at the empty weapon racks. \"Quarter-day's in a few weeks,\" he says, as everyone in Varrow does lately. \"Good luck.\"\n\n" +
+      "The Exchequer man who brought the charter glances at the empty weapon racks. \"Quarter-day's in a few weeks,\" he says. \"Good luck.\"\n\n" +
       'The hall came with a clerk, Jory Abbot, who has kept its books through three guildmasters. He offers to show you round.',
     choices: [
       { label: 'Let Jory show you round', effects: {}, next: 'people', resultText: '' },
@@ -133,7 +133,7 @@ const CORE_STORY: EventDef[] = [
         text:
           'By the door there is a notice board with nothing on it but a nail. "Work gets pinned there," Jory says. "Debts to chase and wagons to guard, mostly. Now and then something in the tunnels under the Lower Town that needs clearing out."\n\n' +
           'You pick a job and the people for it.\n\n' +
-          '"Try to get them ready so they all make it back home." He looks at the empty board, and then goes on.',
+          '"Try to get them ready so they all make it back home."',
         choices: [{ label: "That's the hall, then", detail: 'Jobs are on Contracts, and squads that are out are on the Field', effects: {}, next: 'start', resultText: '' }],
       },
       start: {
@@ -144,7 +144,7 @@ const CORE_STORY: EventDef[] = [
             label: 'Arm the guild',
             detail: 'Gain a Mail Hauberk and 2 Fire Oils',
             effects: { flag: 'start_arms' },
-            resultText: 'You visit the armorers on Anvil Row. Your people will at least look the part.',
+            resultText: 'You buy a mail hauberk and two flasks of fire oil on Anvil Row.',
           },
           // the college backers already brought one Arcanist, so theirs is a second
           s.start?.backer === 'college'
@@ -164,7 +164,7 @@ const CORE_STORY: EventDef[] = [
             label: 'Keep the coin',
             detail: '+80 crowns',
             effects: { crowns: 80 },
-            resultText: 'You put it in the strongbox under the stairs. Eighty crowns is eighty crowns.',
+            resultText: 'You put the eighty crowns in the strongbox under the stairs.',
           },
         ],
       },
@@ -178,49 +178,49 @@ const CORE_STORY: EventDef[] = [
     chance: 0.6,
     title: "A Visitor from Ostrander's",
     text:
-      "There's a woman from Ostrander's in your front room. She got there before you were up, and she's been reading the notice board while she waited.\n\n" +
-      '"Maelis Vorn. I run the bank\'s office on Quay Street." She nods at the board. "You\'ve spelled \'carriage\' wrong."',
+      "There's a woman from Ostrander's in your front room. You catch her reading the notice board.\n\n" +
+      '"Maelis Vorn. I run the bank\'s office on Quay Street. I have work for you."',
     choices: [
       { label: 'Hear her out', effects: {}, next: 'pitch', resultText: '' },
       {
         label: 'Show her the door',
         detail: "Ostrander's −10, Lower Town +6",
         effects: { standing: { ostranders: -10, lowertown: 6 }, npc: { id: 'vorn', attitude: -15 } },
-        resultText: "She goes without arguing. By evening half the Lower Town has heard you threw the bank's woman out, and people you've never met are buying your crew drinks.",
+        resultText: "She leaves without arguing. By evening the Lower Town has heard that you threw the bank's agent out. They like you for it.",
       },
     ],
     nodes: {
       pitch: {
         speaker: 'Factor Vorn',
         text:
-          '"We\'re owed money all over this city. Three hundred-odd debts at last count, and I\'ve got four clerks and a dog to chase them." She doesn\'t smile, so it\'s hard to tell if the dog is a joke.\n\n' +
-          '"Most of it is knocking on doors and carrying things out. We pay when the job\'s done, and we pay better than the Exchequer. Which, to be fair, isn\'t hard."',
+          '"We\'re owed money all over this city. Three hundred debts at last count, and I have four clerks to chase them."\n\n' +
+          '"Most of the work is knocking on doors and carrying things out. We pay when the job\'s done, and we pay better than the Exchequer."',
         choices: vornQuestions,
       },
       people: {
         speaker: 'Factor Vorn',
         text:
-          '"Nobody gets hurt, if I can help it. They lose whatever they put up against the loan. Sometimes that\'s a loom. Sometimes it\'s the house."\n\n' +
-          '"I know how it looks. But if the Crown stops paying, the treaty lets the bank close the river, and then everyone down there loses something. I\'d rather it was looms."',
+          '"I keep people from getting hurt where I can. They lose whatever they put up against the loan. Sometimes that\'s a loom. Sometimes it\'s the house."\n\n' +
+          '"If the Crown stops paying, the treaty lets the bank close the river. Then everyone down there loses something. I\'d rather they lost looms."',
         choices: vornQuestions,
       },
       hobbs: {
         speaker: 'Factor Vorn',
         text:
-          '"We do use them. Marta charges whatever she likes, her girls are rough with people, and when a street riots, it\'s the bank\'s name on the stones." She picks a bit of lint off her sleeve. "I\'d like someone else on the list."\n\n' +
-          '"She won\'t be happy about it, by the way. Better you hear that from me."',
+          '"We use them. Marta charges what she likes and her girls are rough with people. When a street riots, it\'s the bank\'s name on the stones. I\'d like someone else on the list."\n\n' +
+          '"Marta will be angry about it. Better you hear that from me."',
         choices: (s) => [...vornQuestions(s)],
       },
       want: {
         speaker: 'Factor Vorn',
         text:
-          'You don\'t answer straight away, and she\'s the kind of person who fills a gap. "Getting paid. And something to hold in case we aren\'t: the Anselm tolls, the Kell silver warrants."\n\n' +
-          '"And if the Crown does miss a payment, the treaty says we get to write the next one." She says it the way a clerk reads out a date, then moves straight on to rates.',
+          '"Getting paid. And something to hold in case we aren\'t: the Anselm tolls and the Kell silver warrants."\n\n' +
+          '"If the Crown misses a payment, the treaty lets us write the next one." Then she moves on to rates.',
         choices: vornQuestions,
       },
       want_fail: {
         speaker: 'Factor Vorn',
-        text: '"To be repaid," she says. "It\'s a bank." She waits to see if you had a real question.',
+        text: '"To be repaid," she says. "It\'s a bank. Do you have a real question?"',
         choices: vornQuestions,
       },
       terms: {
@@ -230,14 +230,14 @@ const CORE_STORY: EventDef[] = [
           {
             label: "We'll work for the bank.",
             detail: "Ostrander's +10, Lower Town −5. Unlocks bank contracts.",
-            effects: { standing: { ostranders: 10, lowertown: -5 }, flag: 'ostranders_open', flags: ['vorn_fixed_board'], npc: { id: 'vorn', attitude: 15 } },
-            resultText: '"Good. You\'ll have something by the end of the week." On her way out she stops at the notice board and fixes your spelling with her own pen.',
+            effects: { standing: { ostranders: 10, lowertown: -5 }, flag: 'ostranders_open', npc: { id: 'vorn', attitude: 15 } },
+            resultText: '"Good. You\'ll have your first job by the end of the week."',
           },
           {
             label: "We'll take your jobs case by case.",
             detail: "Ostrander's +3. Unlocks bank contracts.",
             effects: { standing: { ostranders: 3 }, flag: 'ostranders_open', npc: { id: 'vorn', attitude: 5 } },
-            resultText: '"That\'s what most people say at first." She writes something in a small book and leaves.',
+            resultText: '"That\'s what most people say at first." She writes it down in a small book and leaves.',
           },
           {
             label: 'Not today.',
@@ -258,34 +258,34 @@ const CORE_STORY: EventDef[] = [
     chance: 0.5,
     title: 'Hobb & Daughters',
     text: (s) =>
-      "Marta Hobb lets herself in, leaning on a black umbrella she doesn't need, with two of her daughters behind her. Hobb & Daughters have been collecting debts in Varrow for thirty years, and Marta has done most of the talking for all of them.\n\n" +
+      "Marta Hobb lets herself in, leaning on a black umbrella, with two of her daughters behind her. Hobb & Daughters have collected debts in Varrow for thirty years.\n\n" +
       (s.factions.ostranders.standing >= 8
-        ? '"Now, I hear you\'ve been doing little jobs for the bank," she says, settling into your best chair. "Those used to be my little jobs. I thought we should have a chat before anybody gets upset."\n\n'
-        : '"I like to call on the new guilds," she says, settling into your best chair. "Most of them don\'t last the year, and I like to have said hello."\n\n') +
+        ? '"Now, I hear you\'ve been doing little jobs for the bank," she says, sitting down. "Those used to be my little jobs. I thought we should have a chat before anybody gets upset."\n\n'
+        : '"I like to call on the new guilds," she says, sitting down. "Most of them close within the year, so I say hello early."\n\n') +
       '"So here\'s my offer. You pay me a quarter of what your contracts bring in, and my girls leave your work alone. Everybody stays friends."',
     speaker: 'Marta Hobb',
     choices: [
       { label: "What's in it for me, exactly?", effects: {}, next: 'details', resultText: '' },
-      { label: 'Refuse politely', detail: 'Hobbs become more aggressive.', effects: { rivalAggression: 0.15, npc: { id: 'marta', attitude: -5 } }, resultText: '"Suit yourself, dear." She takes her time getting up, and Isbet holds the door for her.' },
+      { label: 'Refuse politely', detail: 'Hobbs become more aggressive.', effects: { rivalAggression: 0.15, npc: { id: 'marta', attitude: -5 } }, resultText: '"Suit yourself, dear." She leaves with her daughters.' },
     ],
     nodes: {
       details: {
         speaker: 'Marta Hobb',
         text:
-          '"Peace and quiet, dear. My girls stop bidding against you. And I play cards with two of the Weighhouse aldermen, who aren\'t very fond of you at the moment. I could fix that."\n\n' +
-          'Her eldest, Isbet, has wandered over to your weapon rack and is turning one of your swords over in her hands, checking the edge.',
+          '"Peace and quiet, dear. My girls stop bidding against you. And I play cards with two of the Weighhouse aldermen, who think poorly of you at the moment. I could fix that."\n\n' +
+          'Her eldest daughter, Isbet, is at your weapon rack, checking the edge on one of your swords.',
         choices: [
           {
             label: 'Sell her the share',
             detail: '+150 crowns now, Weighhouse +6. She takes 25% of all contract pay. Renown −3. The Hobbs compete far less.',
             effects: { crowns: 150, renown: -3, rivalRenown: 5, rivalAggression: -0.35, flag: 'hobbs_share', standing: { weighhouse: 6 }, npc: { id: 'marta', attitude: 15 } },
-            resultText: 'Marta counts out the coins herself, one at a time, and has Isbet write you a receipt. It\'s quiet at supper that night.',
+            resultText: 'Marta counts out the coins herself and has Isbet write you a receipt.',
           },
           {
             label: 'Refuse politely',
             detail: 'Hobbs become more aggressive.',
             effects: { rivalAggression: 0.15, npc: { id: 'marta', attitude: -5 } },
-            resultText: '"Suit yourself, dear." She takes her time getting up, and Isbet holds the door for her.',
+            resultText: '"Suit yourself, dear." She leaves with her daughters.',
           },
           {
             label: 'Humiliate her in front of her daughters',
@@ -293,8 +293,8 @@ const CORE_STORY: EventDef[] = [
             check: { approach: 'guile', difficulty: 13 },
             effects: { renown: 4, rivalAggression: 0.2, feud: 25, npc: { id: 'marta', attitude: -25 } },
             failEffects: { renown: -2, rivalAggression: 0.35, feud: 15, npc: { id: 'marta', attitude: -10 } },
-            resultText: 'You say something about the umbrella that makes her youngest daughter snort before she can stop herself. Marta doesn\'t laugh. By evening the line is being repeated in taverns all along the river.',
-            failText: 'Marta laughs, leans over and pats your hand. That\'s the part people repeat for the rest of the week.',
+            resultText: 'You make a joke about the umbrella, and her youngest daughter laughs at it. By evening the joke is being repeated in taverns all along the river. Marta will remember this.',
+            failText: 'Marta laughs and pats your hand. People repeat that story all week, and you come off worse in it.',
           },
         ],
       },
@@ -309,7 +309,7 @@ const CORE_STORY: EventDef[] = [
     condition: (s) => s.clocks.unrest >= 31 || s.week >= 7,
     title: 'Bread and Stones',
     text:
-      "The grain levy came in at dawn. By noon the Lower Town had overturned two bakers' carts and broken most of the Weighhouse windows. Now there are porters at your door asking for help, and an Exchequer clerk behind them holding a purse.",
+      "The grain levy came in at dawn. By noon the Lower Town had overturned two bakers' carts and broken most of the Weighhouse windows. Porters are at your door asking for help. Behind them, an Exchequer clerk is offering a purse to whoever clears the square.",
     choices: [
       {
         label: 'Feed them from the guild stores',
@@ -317,7 +317,7 @@ const CORE_STORY: EventDef[] = [
         requires: { supplies: 8 },
         effects: { supplies: -8, standing: { lowertown: 10 }, clocks: { unrest: -5 }, renown: 1, flag: 'riot_fed' },
         next: 'dagny',
-        resultText: 'Your people hand out loaves from the stores, and the crowd in the street thins out as word gets round.',
+        resultText: 'Your people hand out bread from the stores. The crowd in the street thins out as word gets round.',
       },
       {
         label: 'Pay the bakers to open their ovens',
@@ -325,7 +325,7 @@ const CORE_STORY: EventDef[] = [
         requires: { crowns: 35 },
         effects: { crowns: -35, standing: { lowertown: 8 }, clocks: { unrest: -4 }, flag: 'riot_fed' },
         next: 'dagny',
-        resultText: 'You pay three bakeries to keep their ovens going all afternoon. It turns out to be hard to throw stones with your mouth full.',
+        resultText: 'You pay three bakeries to keep their ovens going all afternoon. Once people have bread, the crowd breaks up.',
       },
       {
         label: 'Take the Exchequer\'s purse and clear the square',
@@ -338,15 +338,15 @@ const CORE_STORY: EventDef[] = [
         label: 'Bar the doors',
         detail: 'Unrest +4.',
         effects: { clocks: { unrest: 4 } },
-        resultText: 'You lock up and wait. It\'s over by nightfall, the city is angrier than before, and your crew spent the day listening to it through the shutters.',
+        resultText: 'You lock up and wait. The riot is over by nightfall, and the city is angrier than before.',
       },
     ],
     nodes: {
       dagny: {
         speaker: 'Dagny Fell, Porters\' Fraternity',
         text:
-          'One of the porters stays behind when the rest have gone, a big woman with a cargo hook hanging from her belt.\n\n' +
-          '"Dagny Fell. I carry for the Fraternity." She looks round your hall. "Nobody feeds us for free, so what do you want for it?"',
+          'One of the porters stays behind when the rest have gone, a big woman with a cargo hook on her belt.\n\n' +
+          '"Dagny Fell. I carry for the Fraternity. Anyone who feeds us wants something for it. So what do you want?"',
         choices: [
           {
             label: '"Your ears on the docks."',
@@ -358,12 +358,12 @@ const CORE_STORY: EventDef[] = [
             label: '"Nothing. Eat."',
             detail: 'Lower Town +4',
             effects: { standing: { lowertown: 4 }, flag: 'dagny_friend', npc: { id: 'dagny', attitude: 25 } },
-            resultText: 'She looks at you as if you\'ve said something stupid, then laughs. "You\'re mad. All right." By the end of the week she has told the story in every tavern on the river.',
+            resultText: 'She laughs. "You\'re mad. All right." By the end of the week she has told the story in every tavern on the river.',
           },
         ],
       },
       square: {
-        text: 'The bread market is packed. A stone bounces off somebody\'s shield, and the crowd pushes forward to see what you\'ll do about it.',
+        text: 'The bread market is packed. Someone throws a stone at your people. The crowd pushes forward.',
         choices: [
           {
             label: 'Hold the line without drawing blood',
@@ -371,14 +371,14 @@ const CORE_STORY: EventDef[] = [
             check: { approach: 'endurance', difficulty: 9 },
             effects: { clocks: { unrest: -2 }, standing: { exchequer: 3 }, flag: 'riot_held' },
             failEffects: { wounds: 20, clocks: { unrest: 2 }, flag: 'riot_broken' },
-            resultText: 'Your people lock shields and stand there taking the shoving until the crowd gets bored and goes home. Nobody swings a cudgel. Even the porters admit it took some nerve.',
-            failText: 'The line gives way. One of yours ends up on the ground under a lot of boots before you get things back in hand.',
+            resultText: 'Your people lock shields and take the shoving until the crowd goes home. No one is hurt. The porters respect you for it.',
+            failText: 'The line gives way. One of your people is trampled before you get the crowd under control.',
           },
           {
             label: 'Break them up',
             detail: 'Exchequer +5, Lower Town −6, Unrest +3, Heat +3',
             effects: { standing: { exchequer: 5, lowertown: -6 }, clocks: { unrest: 3 }, heat: 3, flag: 'riot_broken' },
-            resultText: 'It\'s over in a few minutes, and the Exchequer clerk is delighted. The Lower Town knows exactly whose cudgels they were.',
+            resultText: 'You clear the square in a few minutes. The Exchequer clerk is pleased, and the Lower Town knows it was your guild.',
           },
         ],
       },
@@ -401,24 +401,24 @@ const CORE_STORY: EventDef[] = [
       route: {
         speaker: 'Lord Treasurer Fenn',
         text:
-          '"My clerks know the route. So does the guard captain, and so does Vorn, because the bank insists on knowing everything." He rubs his eyes. "If someone wanted to rob it, they\'d try the ford at Wenmouth. You can\'t see that stretch of road from either bank."',
+          '"My clerks know the route. So does the guard captain, and so does Vorn, because the bank insists on knowing everything. If someone wanted to rob it, they\'d try the ford at Wenmouth. You can\'t see that stretch of road from either bank."',
         choices: (s) => summonsChoices(s),
       },
       stakes: {
         speaker: 'Lord Treasurer Fenn',
         text:
-          'You tell him what Vorn said about the bank writing the next treaty. Fenn puts his pen down.\n\n' +
-          '"That explains a few things." He looks at you properly for the first time. "Thank you. I won\'t forget that."',
+          'You tell him what Vorn said about the bank writing the next treaty.\n\n' +
+          '"That explains a few things," Fenn says. "Thank you. I won\'t forget that."',
         choices: (s) => summonsChoices(s),
       },
       pay: {
         speaker: 'Lord Treasurer Fenn',
-        text: '"Two hundred and twenty crowns. It comes out of whatever\'s left after the payment, and I should warn you there isn\'t much left after the payment."',
+        text: '"Two hundred and twenty crowns. It comes out of what\'s left after the payment, and there isn\'t much left."',
         choices: (s) => summonsChoices(s),
       },
       pay_ok: {
         speaker: 'Lord Treasurer Fenn',
-        text: '"All right, two hundred and eighty. Please don\'t mention it to the guard captain." He writes it down himself.',
+        text: '"All right, two hundred and eighty. Please don\'t mention it to the guard captain."',
         choices: (s) => summonsChoices(s),
       },
       pay_fail: {
@@ -439,17 +439,17 @@ const CORE_STORY: EventDef[] = [
     title: 'Quarter Day',
     text: (s) =>
       s.flags.silver_delivered
-        ? 'At noon the cathedral bells ring to say the payment has been received at Port Anselm. The realm has paid its way for one more quarter.\n\nA royal courier brings you a letter from Fenn, written in his own hand. He wants to thank you, and he has something to offer.'
+        ? 'At noon the cathedral bells ring to say the payment has reached Port Anselm. The Crown has paid for one more quarter.\n\nA courier brings you a letter from Fenn. He thanks you and offers you a reward.'
         : s.flags.silver_lost
-          ? 'Noon comes and the bells stay quiet. For the first time in twenty-two years, the Crown has missed a payment to Ostrander\'s.\n\nBy evening the bank\'s clerks are going door to door with lists, and a note from Vorn asks whether you have a minute.' +
+          ? 'At noon there are no bells. For the first time in twenty-two years, the Crown has missed a payment to Ostrander\'s.\n\nBy evening the bank\'s clerks are going door to door with lists. A note from Vorn asks to see you.' +
             (s.flags.vorn_honest ? ' At the bottom she has written, "I did tell you which stretch of road to watch."' : '') +
-            (s.flags.vorn_told ? ' You remember giving her the date the wagons would leave, and wonder who she gave it to.' : '')
-          : 'At noon the bells ring. The payment reached Port Anselm, carried by Hobb & Daughters, and the criers are making a great deal of Marta\'s name.\n\nThat night somebody slips a note under your door. The wagons reached the coast a good deal lighter than they were when they left.',
+            (s.flags.vorn_told ? ' You gave her the date the wagons would leave. She may have passed it on.' : '')
+          : 'At noon the bells ring. Hobb & Daughters carried the payment to Port Anselm, and the criers are praising Marta.\n\nThat night someone slips a note under your door: the wagons reached the coast with less silver than they left with.',
     choices: (s) =>
       s.flags.silver_delivered
         ? [
-            { label: 'Accept a purse from the Crown', detail: '+100 crowns', effects: { crowns: 100 }, resultText: 'Fenn has found it somewhere. You suspect it\'s his own money.' },
-            { label: 'Accept a Crown writ of good conduct', detail: 'Heat −20, Exchequer +6', effects: { heat: -20, standing: { exchequer: 6 } }, resultText: 'You hang the writ by the door, and the watch starts nodding to your people in the street.' },
+            { label: 'Accept a purse from the Crown', detail: '+100 crowns', effects: { crowns: 100 }, resultText: 'Fenn sends a hundred crowns, probably from his own pocket.' },
+            { label: 'Accept a Crown writ of good conduct', detail: 'Heat −20, Exchequer +6', effects: { heat: -20, standing: { exchequer: 6 } }, resultText: 'You hang the writ by the door. The watch treats your people with more respect.' },
             { label: 'Ask for a seat at the Exchequer\'s table', detail: 'Influence +4', effects: { influence: 4, flag: 'fenn_ally' }, resultText: '"Done," Fenn writes back. "I\'m afraid you\'ll find it\'s mostly arguing about money."' },
           ]
         : s.flags.silver_lost
@@ -458,15 +458,15 @@ const CORE_STORY: EventDef[] = [
                 label: 'Offer the bank your services',
                 detail: "Ostrander's +8, Lower Town −6. Unlocks bank contracts.",
                 effects: { standing: { ostranders: 8, lowertown: -6 }, flag: 'ostranders_open' },
-                resultText: 'Vorn doesn\'t seem surprised to see you. "Good. We\'re about to be very busy."',
+                resultText: 'Vorn expected you. "Good. We\'re about to be very busy."',
               },
               {
                 label: 'Swear to the Lower Town',
                 detail: "Lower Town +8, Ostrander's −8",
                 effects: { standing: { lowertown: 8, ostranders: -8 } },
-                resultText: 'You send Vorn\'s note back unopened, with a loaf of bread. The Lower Town hears about it within the hour.',
+                resultText: 'You send Vorn\'s note back with a loaf of bread. The Lower Town hears about it within the hour.',
               },
-              { label: 'Stay out of it', effects: {}, resultText: 'You stay in, like most of the city. Nobody sleeps much.' },
+              { label: 'Stay out of it', effects: {}, resultText: 'You stay out of it, like most of the city.' },
             ]
           : [
               {
@@ -474,9 +474,9 @@ const CORE_STORY: EventDef[] = [
                 detail: 'Spend 3 Intel. Exchequer +10, Hobb & Daughters lose renown.',
                 requires: { intel: 3 },
                 effects: { intel: -3, standing: { exchequer: 10 }, rivalRenown: -6 },
-                resultText: 'Your evidence goes to Fenn, and Marta Hobb pays back every coin with interest. She also sends you a cake, which nobody eats.',
+                resultText: 'Your evidence goes to Fenn, and Marta Hobb pays back every coin with interest.',
               },
-              { label: 'Let it go', effects: {}, resultText: 'You let it go. There will be other fights.' },
+              { label: 'Let it go', effects: {}, resultText: 'You let it go.' },
             ],
   },
   {
@@ -501,22 +501,22 @@ const CORE_STORY: EventDef[] = [
         s.flags.aske_plate_saved && "Two hundred years of Aske silver is sitting under straw in a barn on the Drover's Road.",
         s.flags.aske_betrayed && 'The Fourteen have stopped inviting your guild to anything.',
         s.flags.tapestry_bought && 'The Siege of Carrow hangs in your hall, and visitors stop to look at it.',
-        s.flags.isbet_pact && 'Isbet Hobb keeps her half of the beer mat in her purse.',
+        s.flags.isbet_pact && 'Isbet Hobb is keeping to your pact.',
         s.flags.coster_exposed && 'Alderman Coster has left Varrow.',
         s.flags.coster_job && s.flags.weights_exposed && "Hesketh's bushels are full measure again, and the bakers know who to thank.",
         s.flags.coster_terms && !s.flags.coster_exposed && 'Coster still mentions the twenty crowns he took off your note, usually when he wants something.',
         s.flags.silver_abandoned && "The Crown's wagons waited at Wenmouth ford for an escort that never came.",
-        s.flags.fenn_ally && "You sit at the Exchequer's table on Thursdays. Fenn was right about the arguing.",
-        s.flags.weights_failed && "Hesketh's bushels are still short, and the bakers have stopped asking you about it.",
-        s.flags.isbet_betrayed && s.npcs.isbet?.status === 'alive' && "Isbet Hobb has stopped going to the Copper Kettle on the nights your people are there.",
+        s.flags.fenn_ally && "You sit at the Exchequer's table on Thursdays. As Fenn said, it's mostly arguing about money.",
+        s.flags.weights_failed && "Hesketh's bushels are still short, and the bakers have given up on you.",
+        s.flags.isbet_betrayed && s.npcs.isbet?.status === 'alive' && "Isbet Hobb avoids the Copper Kettle on the nights your people are there.",
         s.flags.tapestry_sold && 'The Siege of Carrow hangs in a wool merchant\'s house in Harrowmere, and the Exchequer has a little more to pay the bank with.',
-        s.flags.tapestry_lost && "Somewhere between here and Harrowmere, the Siege of Carrow is keeping somebody's hay dry.",
-        s.flags.aske_plate_lost && 'Lady Aske tells everyone the assessors took her silver, which is nearly true.',
+        s.flags.tapestry_lost && 'The Siege of Carrow is gone, and the Crown got little or nothing for it.',
+        s.flags.aske_plate_lost && "Lady Aske has lost her family silver. She tells everyone the assessors took it.",
       ].filter(Boolean);
       return (
         `Half a year has passed since the Exchequer sealed your charter. ${silver}` +
         (people.length ? `\n\n${people.join(' ')}` : '') +
-        "\n\nThis is where the prototype's scripted story ends for now. Contracts, rivals, the Council and the Debt all carry on, and so does the guild."
+        "\n\nThis is where the scripted story ends for now. Contracts, rivals, the Council and the Debt carry on. You can keep playing."
       );
     },
     choices: [{ label: 'Continue', effects: {}, resultText: 'Back to work.' }],
@@ -556,7 +556,7 @@ function summonsChoices(s: GameState): EventChoice[] {
         ? "Adds \"The Crown's Last Silver\". Fenn's tip reveals one of its dangers."
         : "Adds the story contract \"The Crown's Last Silver\".",
       effects: { unlockContract: 'silver_convoy', standing: { exchequer: 3 }, flag: 'silver_accepted', ...(s.flags.fenn_route ? { revealContract: 'silver_convoy' } : {}) },
-      resultText: '"Thank you." He looks very tired. "Pick your people carefully. Somebody out there knows the route."',
+      resultText: '"Thank you. Pick your people carefully. Somebody out there knows the route."',
     },
     {
       label: 'Decline',
@@ -580,11 +580,11 @@ const WORLD_EVENTS: EventDef[] = [
     cooldown: 6,
     member: (_s, m) => m.status === 'idle',
     text: (_s, m) =>
-      `${m?.name} has put a Weighhouse clerk through the front window of the Copper Kettle.${m?.traits.includes('hotheaded') ? ' Nobody who knows them is surprised.' : ''} The clerk wants compensation, and the watch would like a word.`,
+      `${m?.name} has thrown a Weighhouse clerk through the front window of the Copper Kettle.${m?.traits.includes('hotheaded') ? ' It is their temper again.' : ''} The clerk wants compensation, and the watch wants to talk to you.`,
     choices: (_s, m) => [
-      { label: 'Pay the damages', detail: '−25 crowns', requires: { crowns: 25 }, effects: { crowns: -25 }, resultText: 'You pay the glazier and the clerk, and the watch loses interest.' },
-      { label: `Dock ${first(m)}'s wages`, detail: `${first(m)}: loyalty −12. Weighhouse +2`, effects: { member: { loyalty: -12 }, standing: { weighhouse: 2 } }, resultText: 'They take it without arguing, but they don\'t like it.' },
-      { label: `Stand by ${first(m)}`, detail: `Weighhouse −4, Heat +3. ${first(m)}: loyalty +10. Everyone: morale +4`, effects: { standing: { weighhouse: -4 }, heat: 3, morale: 4, member: { loyalty: 10 } }, resultText: 'Your crew cheer. The Weighhouse sends a letter.' },
+      { label: 'Pay the damages', detail: '−25 crowns', requires: { crowns: 25 }, effects: { crowns: -25 }, resultText: 'You pay the glazier and the clerk, and the watch drops the matter.' },
+      { label: `Dock ${first(m)}'s wages`, detail: `${first(m)}: loyalty −12. Weighhouse +2`, effects: { member: { loyalty: -12 }, standing: { weighhouse: 2 } }, resultText: 'They accept it, but they resent it.' },
+      { label: `Stand by ${first(m)}`, detail: `Weighhouse −4, Heat +3. ${first(m)}: loyalty +10. Everyone: morale +4`, effects: { standing: { weighhouse: -4 }, heat: 3, morale: 4, member: { loyalty: 10 } }, resultText: 'Your crew cheer. The Weighhouse sends a letter of complaint.' },
     ],
   },
   {
@@ -597,17 +597,17 @@ const WORLD_EVENTS: EventDef[] = [
     text: (_s, m) =>
       `${m?.name} catches you in the counting-room. "I've bled for this guild${m && m.missions > 0 ? ` on ${m.missions} contract${m.missions > 1 ? 's' : ''}` : ''}, and I hear Hobb's people get two crowns a week more than I do."`,
     choices: (_s, m) => [
-      { label: 'Grant the raise', detail: `${first(m)}: wage +2/week, loyalty +15`, effects: { member: { wage: 2, loyalty: 15 } }, resultText: 'They nod and go back to work, looking pleased with themselves.' },
+      { label: 'Grant the raise', detail: `${first(m)}: wage +2/week, loyalty +15`, effects: { member: { wage: 2, loyalty: 15 } }, resultText: 'They go back to work pleased.' },
       {
         label: 'Bargain',
         detail: 'Guile check. Success: +1 wage, loyalty +10. Failure: loyalty −10.',
         check: { approach: 'guile', difficulty: 12 },
         effects: { member: { wage: 1, loyalty: 10 } },
         failEffects: { member: { loyalty: -10 } },
-        resultText: 'You meet in the middle. Neither of you is entirely happy, which is probably fair.',
-        failText: 'You push too hard, and they walk out halfway through your sentence.',
+        resultText: 'You settle on half the raise.',
+        failText: 'You push too hard. They walk out angry.',
       },
-      { label: 'Refuse', detail: `${first(m)}: loyalty −15`, effects: { member: { loyalty: -15 } }, resultText: '"Fine," they say, and leave without closing the door.' },
+      { label: 'Refuse', detail: `${first(m)}: loyalty −15`, effects: { member: { loyalty: -15 } }, resultText: '"Fine," they say, and walk out.' },
     ],
   },
   {
@@ -618,9 +618,9 @@ const WORLD_EVENTS: EventDef[] = [
     member: (_s, m) => m.status === 'idle',
     text: (_s, m) => `A letter comes for ${m?.name}. Their mother is ill in Harrowmere, and the physician wants paying before he'll come out.`,
     choices: (_s, m) => [
-      { label: 'Pay the physician', detail: `−20 crowns. ${first(m)}: loyalty +20, morale +10`, requires: { crowns: 20 }, effects: { crowns: -20, member: { loyalty: 20, morale: 10 } }, resultText: `${first(m)} doesn't say much about it, but they work twice as hard that week.` },
-      { label: 'Give them time off', detail: `${first(m)}: fully rested, but the worry wears them down (health −20)`, effects: { member: { fatigue: -100, health: -20, morale: 5 } }, resultText: 'They ride for Harrowmere and come back a week later, thin and grateful.' },
-      { label: 'The guild needs them here', detail: `${first(m)}: loyalty −8, morale −12`, effects: { member: { loyalty: -8, morale: -12 } }, resultText: 'They stay, but you catch them reading the letter again at supper.' },
+      { label: 'Pay the physician', detail: `−20 crowns. ${first(m)}: loyalty +20, morale +10`, requires: { crowns: 20 }, effects: { crowns: -20, member: { loyalty: 20, morale: 10 } }, resultText: `${first(m)} thanks you and sends the money home.` },
+      { label: 'Give them time off', detail: `${first(m)}: fatigue cleared, health −20, morale +5`, effects: { member: { fatigue: -100, health: -20, morale: 5 } }, resultText: 'They ride to Harrowmere to see their mother. The journey wears them down, but they come back grateful.' },
+      { label: 'The guild needs them here', detail: `${first(m)}: loyalty −8, morale −12`, effects: { member: { loyalty: -8, morale: -12 } }, resultText: 'They stay, but they resent it and keep worrying about their mother.' },
     ],
   },
   {
@@ -632,13 +632,13 @@ const WORLD_EVENTS: EventDef[] = [
     member: (s, m) => m.status === 'idle' && m.missions > 0 && s.members.some((d) => d.status === 'dead' && (d.diedWeek ?? -99) >= s.week - 6),
     text: (s, m) => {
       const dead = s.members.filter((d) => d.status === 'dead').sort((a, b) => (b.diedWeek ?? 0) - (a.diedWeek ?? 0))[0];
-      return `${m?.name} hasn't slept properly since ${dead?.name ?? 'the funeral'} died. You keep finding them in the hall after midnight, cleaning a blade that's already clean.`;
+      return `${m?.name} has slept badly since ${dead?.name ?? 'the funeral'} died, and sits up in the hall most nights.`;
     },
     choices: (s, m) => [
       ...(living(s).some((x) => x.profession === 'chaplain' && x.id !== m?.id)
-        ? [{ label: 'Send the Chaplain to talk with them', detail: `${first(m)}: morale +18`, effects: { member: { morale: 18 } }, resultText: `They talk until it gets light. The next morning ${first(m)} eats breakfast for the first time in a week.` }]
+        ? [{ label: 'Send the Chaplain to talk with them', detail: `${first(m)}: morale +18`, effects: { member: { morale: 18 } }, resultText: `They talk until dawn. ${first(m)} feels better for it.` }]
         : []),
-      { label: 'Drink with them', detail: `${first(m)}: morale +10. Might pick up a habit.`, effects: { member: { morale: 10, trait: 'drunkard' } }, resultText: 'You drink to the dead until the candles go out, and neither of you is much use the next morning.' },
+      { label: 'Drink with them', detail: `${first(m)}: morale +10. Might pick up a habit.`, effects: { member: { morale: 10, trait: 'drunkard' } }, resultText: 'You drink to the dead together until late. It helps for now.' },
       { label: 'Tell them to toughen up', detail: `${first(m)}: morale −10, loyalty −5, but they might come out Brave`, effects: { member: { morale: -10, loyalty: -5, trait: 'brave' } }, resultText: "They take it badly. A few days later they're the first one up for drill." },
     ],
   },
@@ -651,11 +651,11 @@ const WORLD_EVENTS: EventDef[] = [
     member: (_s, m) => m.status === 'idle' && ['envoy', 'infiltrator', 'scout'].includes(m.profession),
     text: (s, m) => {
       const c = s.board.find((x) => x.hidden.some((h) => !h.revealed));
-      return `${m?.name} comes back from the taverns smelling of cheap ale. "I heard something about that job, '${c?.title}'. Want me to go back and dig?"`;
+      return `${m?.name} comes back from the taverns. "I heard something about that job, '${c?.title}'. Want me to go back and dig?"`;
     },
     choices: (_s, m) => [
-      { label: 'Dig', detail: `Reveals a hidden tag. ${first(m)}: fatigue +15`, effects: { revealContract: 'any', member: { fatigue: 15, xp: 1 } }, resultText: 'They go back out that night and come home with a name and a story.' },
-      { label: 'Not now', effects: {}, resultText: 'They shrug and go back to the tavern anyway.' },
+      { label: 'Dig', detail: `Reveals a hidden tag. ${first(m)}: fatigue +15`, effects: { revealContract: 'any', member: { fatigue: 15, xp: 1 } }, resultText: 'They go back out that night and find out more about the job.' },
+      { label: 'Not now', effects: {}, resultText: 'They leave it.' },
     ],
   },
   {
@@ -666,7 +666,7 @@ const WORLD_EVENTS: EventDef[] = [
     cooldown: 6,
     condition: (s) => !!s.flags.dagny_contact,
     speaker: 'Dagny Fell',
-    text: 'A porter\'s boy brings round a scrap of sacking with a few words chalked on it, and Dagny\'s mark underneath.',
+    text: 'A porter\'s boy brings you a note from Dagny.',
     choices: [{ label: 'Read it', detail: '+2 Intel', effects: { intel: 2 }, resultText: 'It\'s mostly dock gossip, but some of it is useful.' }],
   },
   {
@@ -674,10 +674,10 @@ const WORLD_EVENTS: EventDef[] = [
     title: 'A Mudlark Informant',
     weight: 2,
     cooldown: 4,
-    text: 'A girl from the river, maybe ten years old and filthy to the knees, says she\'ll tell you what she\'s heard on the docks if you make it worth her while.',
+    text: 'A mudlark girl, about ten years old, offers to tell you what she\'s heard on the docks if you pay her.',
     choices: [
-      { label: 'Pay her', detail: '−15 crowns, +3 Intel', requires: { crowns: 15 }, effects: { crowns: -15, intel: 3 }, resultText: 'She talks fast, and she knows things a ten-year-old shouldn\'t.' },
-      { label: 'Send her off', effects: {}, resultText: 'She shrugs and goes off to find someone who will pay. Possibly Marta Hobb.' },
+      { label: 'Pay her', detail: '−15 crowns, +3 Intel', requires: { crowns: 15 }, effects: { crowns: -15, intel: 3 }, resultText: 'She knows more than you expected.' },
+      { label: 'Send her off', effects: {}, resultText: 'She goes to sell it to someone else, perhaps Marta Hobb.' },
     ],
   },
   {
@@ -688,7 +688,7 @@ const WORLD_EVENTS: EventDef[] = [
     text: "A widow from the Lower Town is waiting at your gate. The bank's collectors took her husband's tools last month, and she has three children to feed.",
     choices: [
       { label: 'Give supplies', detail: '−6 Supplies, Lower Town +4, Renown +1', requires: { supplies: 6 }, effects: { supplies: -6, standing: { lowertown: 4 }, renown: 1 }, resultText: 'She thanks you and goes. By the weekend half the street knows about it.' },
-      { label: 'Turn her away', detail: 'Lower Town −1', effects: { standing: { lowertown: -1 } }, resultText: 'She goes without arguing. Your gatekeeper watches her all the way down the street.' },
+      { label: 'Turn her away', detail: 'Lower Town −1', effects: { standing: { lowertown: -1 } }, resultText: 'She goes. The street hears that you turned her away.' },
     ],
   },
   {
@@ -709,7 +709,7 @@ const WORLD_EVENTS: EventDef[] = [
         resultText: 'By the end of the afternoon the clerks are apologizing for wasting your time.',
         failText: 'The clerks write down everything you say and ask to see the stores.',
       },
-      { label: 'Stonewall', detail: 'Exchequer −8', effects: { standing: { exchequer: -8 } }, resultText: 'They leave with nothing, and they make a note of that too.' },
+      { label: 'Stonewall', detail: 'Exchequer −8', effects: { standing: { exchequer: -8 } }, resultText: 'They leave with nothing, and they write down that you refused.' },
     ],
   },
   {
@@ -717,10 +717,10 @@ const WORLD_EVENTS: EventDef[] = [
     title: 'An Assay-Peddler',
     weight: 1.5,
     cooldown: 8,
-    text: 'A peddler with an Assay Office license that expired last spring offers you a fire-keyed focus for well under the going price. He doesn\'t say where he got it, and you don\'t ask.',
+    text: 'A peddler with an Assay Office license that expired last spring offers you a fire-keyed focus for well under the going price. It is probably stolen.',
     choices: [
-      { label: 'Buy it', detail: '−55 crowns, gain an Ember Focus, Heat +2', requires: { crowns: 55 }, effects: { crowns: -55, grantItem: 'ember_focus', heat: 2 }, resultText: 'It works perfectly, which somehow makes it more suspicious.' },
-      { label: 'Decline', effects: {}, resultText: 'He tries the guild across the street.' },
+      { label: 'Buy it', detail: '−55 crowns, gain an Ember Focus, Heat +2', requires: { crowns: 55 }, effects: { crowns: -55, grantItem: 'ember_focus', heat: 2 }, resultText: 'The focus works.' },
+      { label: 'Decline', effects: {}, resultText: 'He goes to try another guild.' },
     ],
   },
   {
@@ -732,7 +732,7 @@ const WORLD_EVENTS: EventDef[] = [
     text: "A kid from the Lower Town, sixteen at most, has heard about your guild and wants in. They'll work for a bed and a small wage.",
     choices: [
       { label: 'Take them in', detail: 'A free recruit joins', effects: { freeRecruit: true, standing: { lowertown: 2 } }, resultText: "They're green, but they turn up early every day." },
-      { label: 'Send them home', effects: {}, resultText: 'They leave disappointed, and try Hobb & Daughters next.' },
+      { label: 'Send them home', effects: {}, resultText: 'They leave to try Hobb & Daughters instead.' },
     ],
   },
   {
@@ -743,8 +743,8 @@ const WORLD_EVENTS: EventDef[] = [
     condition: (s) => seasonOf(s.week) === 'Summer',
     text: "It's Saint Oda's feast, when the guilds of Varrow are expected to be generous in public.",
     choices: [
-      { label: 'Host a feast', detail: '−40 crowns, Renown +3, morale +10', requires: { crowns: 40 }, effects: { crowns: -40, renown: 3, morale: 10, standing: { lowertown: 3 } }, resultText: 'The hall is full until dawn, and somebody breaks a bench.' },
-      { label: 'Give your people the day off', detail: 'morale +5', effects: { morale: 5 }, resultText: 'Most of them sleep until noon.' },
+      { label: 'Host a feast', detail: '−40 crowns, Renown +3, morale +10, Lower Town +3', requires: { crowns: 40 }, effects: { crowns: -40, renown: 3, morale: 10, standing: { lowertown: 3 } }, resultText: 'The hall is full until dawn. The Lower Town enjoys the feast.' },
+      { label: 'Give your people the day off', detail: 'morale +5', effects: { morale: 5 }, resultText: 'Your people rest for the day.' },
     ],
   },
   {
@@ -758,7 +758,7 @@ const WORLD_EVENTS: EventDef[] = [
     text: 'Vorn offers to buy part of your Weighhouse loan. The bank would pay off 200 crowns of it. In return, she says, the bank would expect "first refusal" on your time.',
     choices: [
       { label: 'Accept', detail: "Loan −200, Ostrander's +5, Weighhouse −8, Lower Town −4", effects: { flag: 'bank_paid_loan', standing: { ostranders: 5, weighhouse: -8, lowertown: -4 } }, resultText: 'Your debt is lighter, and you now owe some of it to the bank.' },
-      { label: 'Decline', detail: "Ostrander's −2", effects: { standing: { ostranders: -2 } }, resultText: '"Fine," says Vorn, and writes something in her small book.' },
+      { label: 'Decline', detail: "Ostrander's −2", effects: { standing: { ostranders: -2 } }, resultText: '"Fine," says Vorn. She writes it down in her small book.' },
     ],
   },
 ];

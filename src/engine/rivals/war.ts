@@ -67,12 +67,12 @@ export function raiseFeud(state: GameState, id: RivalId, amount: number) {
       after > before ? `${name}: ${STAGES[after].toLowerCase()}` : `${name}: things have cooled`,
       [
         after === 2
-          ? `It is open war with ${name}. Expect raids, fire and knives, and expect the Exchequer to blame you for all of it.`
+          ? `It is open war with ${name}. They may raid your stores, burn your workshops or murder your people. Open war also raises your Heat every week.`
           : after === 1 && before === 2
-            ? `${name} have stopped sending knives. It is still a feud, though, and they will keep going after your jobs and your stores.`
+            ? `${name} have stopped trying to kill your people. It is still a feud, so they will keep going after your jobs and your stores.`
             : after === 1
-              ? `What was business with ${name} has become personal. They will start going after your jobs, your stores and your people.`
-              : `${name} have stopped treating you as an enemy, for now.`,
+              ? `You are now feuding with ${name}. They will start going after your jobs, your stores and your people.`
+              : `${name} are no longer feuding with you.`,
       ],
     );
   }
@@ -200,14 +200,14 @@ export function operationOptions(state: GameState, id: RivalId): OpOption[] {
       label: 'Offer a truce',
       detail: 'Guile check. Success: Feud −30 and no hostile moves by either side for 8 weeks. Failure: Feud +5.',
       cost: { influence: 3 },
-      blocked: stage < 1 ? 'There is nothing to make peace about yet.' : truce ? 'You already have a truce.' : undefined,
+      blocked: stage < 1 ? 'You are not feuding with them yet.' : truce ? 'You already have a truce.' : undefined,
     },
     {
       kind: 'tribute',
       label: 'Pay them off',
-      detail: 'Feud −25. It works, and everyone hears that it works.',
+      detail: 'Feud −25. The whole city hears that you paid.',
       cost: { crowns: 60 + Math.round(r.feud ?? 0) },
-      blocked: stage < 1 ? 'There is nothing to pay for yet.' : undefined,
+      blocked: stage < 1 ? 'You are not feuding with them yet.' : undefined,
     },
     {
       kind: 'pact',
@@ -256,7 +256,7 @@ export function runOperation(state: GameState, id: RivalId, kind: OpKind): strin
     case 'smear':
       r.renown = Math.max(0, r.renown - 4);
       raiseFeud(state, id, 8);
-      addDispatch(state, 'rival', `Stories about ${name}`, ['Your people spend a week buying drinks and telling stories. Their renown −4.']);
+      addDispatch(state, 'rival', `Stories about ${name}`, ['Your people spent the week telling stories about them in the taverns. Their renown −4.']);
       break;
     case 'poach': {
       const m = createMember(state, pick(state, POACH_PROFS[id]), 2);
@@ -268,7 +268,7 @@ export function runOperation(state: GameState, id: RivalId, kind: OpKind): strin
       state.members.push(m);
       r.strength = Math.max(0, r.strength - 1);
       raiseFeud(state, id, 10);
-      addDispatch(state, 'roster', `${m.name} leaves ${name} for you`, [`They are good, they know it, and they will want to be paid like it. Loyalty has to be earned.`]);
+      addDispatch(state, 'roster', `${m.name} leaves ${name} for you`, [`They are skilled and their wage is high. Their loyalty starts low.`]);
       break;
     }
     case 'intercept':
@@ -285,17 +285,17 @@ export function runOperation(state: GameState, id: RivalId, kind: OpKind): strin
         setFeud(state, id, (r.feud ?? 0) - 30);
         r.truceUntil = state.week + 8;
         if (r.plan && r.plan.kind !== 'contract') r.plan = { kind: 'none', revealed: true, countered: false };
-        addDispatch(state, 'rival', `A truce with ${name}`, [`${c.who ?? 'Your envoy'} and their people shook hands in the back of the Copper Kettle. Neither side moves against the other until week ${r.truceUntil}.`]);
+        addDispatch(state, 'rival', `A truce with ${name}`, [`${c.who ?? 'Your envoy'} agreed a truce with them at the Copper Kettle. Neither side will move against the other until week ${r.truceUntil}.`]);
       } else {
         raiseFeud(state, id, 5);
-        addDispatch(state, 'rival', `${name} refuse a truce`, ['They listened, laughed, and sent your envoy home.']);
+        addDispatch(state, 'rival', `${name} refuse a truce`, ['They turned your envoy down.']);
       }
       break;
     }
     case 'tribute':
       r.crowns += opt.cost.crowns ?? 0;
       setFeud(state, id, (r.feud ?? 0) - 25);
-      addDispatch(state, 'rival', `You paid off ${name}`, ['The money changes hands in a back room. The pressure eases, and half the city hears the price.']);
+      addDispatch(state, 'rival', `You paid off ${name}`, ['You paid them to ease off. The feud cools, and the city hears what you paid.']);
       break;
     case 'pact': {
       const other = (Object.keys(state.rivals) as RivalId[]).find((o) => o !== id && state.rivals[o].active && feudStage(state, o) >= 1)!;
@@ -321,7 +321,7 @@ function operationContract(state: GameState, id: RivalId, kind: 'intercept' | 'r
   c.threat = clamp(Math.round(2 + r.strength / 4 + (kind === 'kill' ? 3 : kind === 'raid' ? 1 : 0)), 2, 9);
   if (kind === 'intercept') {
     c.title = `Beat ${name} to a job`;
-    c.description = `${name} have a collection lined up on the Drover's Road. Get there first, do the job yourselves, and send them home empty-handed.`;
+    c.description = `${name} have a collection lined up on the Drover's Road. Get there first and take the job and its pay.`;
     c.reward = 70 + Math.round(r.renown * 3);
   } else if (kind === 'raid') {
     c.title = `Raid ${SHIPMENT[id]}`;
@@ -331,7 +331,7 @@ function operationContract(state: GameState, id: RivalId, kind: 'intercept' | 'r
   } else {
     const who = target ? NPCS[target].name : name;
     c.title = `The death of ${who}`;
-    c.description = `${who} has to die, somewhere quiet, in a way nobody can prove. If it goes wrong, everyone will know who sent you.`;
+    c.description = `Kill ${who} quietly, so it can't be proved. If it goes wrong, everyone will know who sent you.`;
     c.reward = 0;
   }
   return c;
@@ -348,16 +348,16 @@ export function resolveOperation(state: GameState, c: Contract, won: boolean, su
     if (won) {
       r.crowns = Math.max(0, r.crowns - c.reward);
       r.renown = Math.max(0, r.renown - 3);
-      summary.push(`${name} lost the job, and renown with it. Heat +5`);
-    } else summary.push(`${name} know who tried. Heat +3`);
+      summary.push(`${name} lost the job and some renown. Heat +5`);
+    } else summary.push(`You missed the job, and ${name} know it was you. Heat +3`);
   } else if (op.kind === 'raid') {
     raiseFeud(state, op.rival, 20);
     state.heat = clamp(state.heat + (won ? 10 : 6), 0, 100);
     if (won) {
       r.crowns = Math.max(0, r.crowns - c.reward);
       r.strength = Math.max(0, r.strength - 1);
-      summary.push(`${name} are poorer and angrier. Heat +10`);
-    } else summary.push(`The raid failed, and ${name} know exactly who to blame. Heat +6`);
+      summary.push(`${name} lost money and strength, and the feud is worse. Heat +10`);
+    } else summary.push(`The raid failed, and ${name} know it was you. Heat +6`);
   } else if (op.kind === 'kill') {
     if (won && op.target && state.npcs[op.target].status === 'alive') {
       state.npcs[op.target].status = 'dead';
@@ -368,12 +368,12 @@ export function resolveOperation(state: GameState, c: Contract, won: boolean, su
       afterLeaderDies(state, op.rival, op.target);
     } else if (op.target && state.npcs[op.target].status !== 'alive') {
       // somebody else got there while the squad was away
-      summary.push(`By the time the squad got there, ${NPCS[op.target].name} was already beyond their reach.`);
+      summary.push(`${NPCS[op.target].name} was already dead when the squad got there.`);
     } else {
       raiseFeud(state, op.rival, 20);
       r.aggression = clamp(r.aggression + 0.3, 0, 1);
       state.heat = clamp(state.heat + 10, 0, 100);
-      summary.push(`The attempt failed. ${op.target ? NPCS[op.target].name : name} survived, and will not forget. Heat +10`);
+      summary.push(`The attempt failed. ${op.target ? NPCS[op.target].name : name} survived, and they will be more aggressive now. Heat +10`);
     }
   }
 }
@@ -387,25 +387,25 @@ export function afterLeaderDies(state: GameState, id: RivalId, who: NpcId) {
       r.aggression = 0.75;
       r.renown = Math.max(0, r.renown - 5);
       addDispatch(state, 'rival', 'Isbet Hobb runs the firm now', [
-        'Marta Hobb was buried at Saint Oda\'s with her umbrella. Isbet stood at the graveside and looked at your people the whole time. The firm is hers now, and she has no interest in being friends.',
+        'Marta Hobb was buried at Saint Oda\'s. Isbet runs the firm now, and she is more aggressive than her mother was.',
       ]);
     } else if (heir === 'marta') {
       r.aggression = 1;
-      addDispatch(state, 'rival', 'Marta Hobb buries her daughter', ['Marta does not send a cake this time. Her other daughters have been seen buying crossbows.']);
+      addDispatch(state, 'rival', 'Marta Hobb buries her daughter', ['Marta is out for revenge. Hobb & Daughters are now as aggressive as they can be.']);
     } else {
       r.active = false;
       delete state.flags.hobbs_share;
-      addDispatch(state, 'rival', 'Hobb & Daughters closes its doors', ['With Marta and Isbet both dead, the younger daughters sell the firm\'s debts to the bank and leave for the coast. Nobody collects for the Hobbs any more.']);
+      addDispatch(state, 'rival', 'Hobb & Daughters closes its doors', ['With Marta and Isbet both dead, the younger daughters sell the firm\'s debts to the bank and leave for the coast. Hobb & Daughters is finished as a rival.']);
     }
   } else if (id === 'ninth') {
     r.active = false;
     for (const m of living(state)) if (m.traits.includes('veteran')) m.loyalty = clamp(m.loyalty - 12, 0, 100);
-    addDispatch(state, 'rival', 'The Ninth break up', ['Without Mayne the company falls apart within a week. The veterans in your guild are quiet at supper, and some of them look at you differently.']);
+    addDispatch(state, 'rival', 'The Ninth break up', ['Without Mayne the company falls apart within a week. The veterans in your guild liked him. Their loyalty to you falls.']);
   } else {
     r.active = false;
     r.dormantUntil = state.week + 12;
     applyStanding(state, 'exchequer', -10);
-    addDispatch(state, 'rival', 'The Assay Office is in disarray', ['Master Assayer Plaice was found in the river. The Exchequer has opened an inquiry, and the Office will take a season to appoint his successor. Exchequer −10.']);
+    addDispatch(state, 'rival', 'The Assay Office is in disarray', ['Master Assayer Plaice was found in the river. The Exchequer has opened an inquiry. The Office will be inactive for 12 weeks while it appoints his successor. Exchequer −10.']);
   }
 }
 
@@ -454,11 +454,11 @@ export function describeHostile(state: GameState, _id: RivalId, kind: HostileKin
     case 'theft':
       return 'They are planning to rob your stores.';
     case 'bribe':
-      return `They have been talking to ${m?.name ?? 'one of your people'} about money.`;
+      return `They are trying to bribe ${m?.name ?? 'one of your people'} to leave you.`;
     case 'arson':
       return 'They are planning to set fire to your workshops.';
     case 'murder':
-      return `They have hired a knife for ${m?.name ?? 'one of your people'}.`;
+      return `They have hired someone to kill ${m?.name ?? 'one of your people'}.`;
   }
 }
 
@@ -476,19 +476,19 @@ export function executeHostile(state: GameState, id: RivalId, kind: HostileKind,
       if (!ms) return;
       // the trip itself is sealed: they wait on the road home, and the homecoming settles it
       ms.ambush = id;
-      addDispatch(state, 'rival', `${name} are waiting for your squad`, [`Word is that ${name}'s people are watching the road home from ${ms.contract.region}. Squad ${ms.number} will have to get past them.`]);
+      addDispatch(state, 'rival', `${name} are waiting for your squad`, [`${name}'s people are watching the road home from ${ms.contract.region}. Squad ${ms.number} will have to fight past them.`]);
       return;
     }
     case 'theft': {
       if (chance(state, defense)) {
-        addDispatch(state, 'rival', 'Thieves driven off', [`Your guards caught ${name}'s people at the back door of the stores and sent them off with bruises.`]);
+        addDispatch(state, 'rival', 'Thieves driven off', [`Your guards caught ${name}'s people at the back door of the stores and drove them off.`]);
         return;
       }
       const supplies = Math.min(state.supplies, randInt(state, 5, 12));
       const crowns = Math.min(Math.max(0, state.crowns), randInt(state, 25, 60));
       state.supplies -= supplies;
       if (crowns) spend(state, 'Theft', crowns);
-      addDispatch(state, 'rival', 'Your stores were robbed', [`Somebody got into the stores in the night and took ${supplies} supplies and ${crowns} crowns from the strongbox. Jory found ${name}'s mark chalked on the door.`]);
+      addDispatch(state, 'rival', 'Your stores were robbed', [`${name}'s people broke into the stores in the night. They took ${supplies} supplies and ${crowns} crowns.`]);
       return;
     }
     case 'bribe': {
@@ -504,14 +504,14 @@ export function executeHostile(state: GameState, id: RivalId, kind: HostileKind,
     }
     case 'arson': {
       if (chance(state, defense)) {
-        addDispatch(state, 'rival', 'A fire put out', [`Your guards caught a man with a lamp and a jar of oil by the workshop door. He works for ${name}, and he says so quite quickly.`]);
+        addDispatch(state, 'rival', 'A fire put out', [`Your guards caught a man with a jar of oil at the workshop door. He works for ${name}.`]);
         return;
       }
       for (const k of Object.keys(state.materials) as (keyof GameState['materials'])[]) state.materials[k] = Math.floor(state.materials[k] / 2);
       state.craftQueue = [];
       if (state.construction) state.construction.progress = 0;
       spend(state, 'Repairs', 50);
-      addDispatch(state, 'rival', 'Fire in the workshops', [`The workshops burned for an hour before the bucket line got it out. Half your materials are gone, the work in progress is lost, and the repairs cost 50 crowns. Nobody doubts who set it.`]);
+      addDispatch(state, 'rival', 'Fire in the workshops', [`${name} set fire to your workshops. Half your materials are gone and the work in progress is lost. The repairs cost 50 crowns.`]);
       return;
     }
     case 'murder': {
@@ -520,7 +520,7 @@ export function executeHostile(state: GameState, id: RivalId, kind: HostileKind,
       if (chance(state, defense)) {
         const g = guards(state)[0];
         if (g) g.health = clamp(g.health - 15, 5, 100);
-        addDispatch(state, 'rival', 'A knife in the night', [`Someone came for ${m.name} in the night. ${g ? `${g.name} was on watch and fought them off, and took a cut doing it.` : 'The hall was ready for them, and they ran.'}`]);
+        addDispatch(state, 'rival', 'A knife in the night', [`Someone came for ${m.name} in the night. ${g ? `${g.name} was on watch and fought them off, but was hurt.` : 'Your guards drove them off.'}`]);
         return;
       }
       m.health -= 60;
@@ -530,10 +530,10 @@ export function executeHostile(state: GameState, id: RivalId, kind: HostileKind,
         m.diedWeek = state.week;
         m.causeOfDeath = `Murdered by agents of ${name}`;
         mournLegend(state, m);
-        addDispatch(state, 'rival', `${m.name} was murdered`, [`${m.name} was found in the alley behind the Copper Kettle. Everyone knows who paid for it.`]);
+        addDispatch(state, 'rival', `${m.name} was murdered`, [`${m.name} was found dead in the alley behind the Copper Kettle. ${name} paid for it.`]);
       } else {
         m.status = 'recovering';
-        addDispatch(state, 'rival', `${m.name} was attacked`, [`${m.name} was stabbed on the way home and barely made it back to the hall.`]);
+        addDispatch(state, 'rival', `${m.name} was attacked`, [`${m.name} was stabbed on the way home and is badly hurt.`]);
       }
       return;
     }
@@ -549,7 +549,7 @@ export function weeklyWar(state: GameState) {
       r.active = true;
       r.dormantUntil = undefined;
       setFeud(state, id, 40);
-      addDispatch(state, 'rival', 'A new Master Assayer', ['The Assay Office has a new head, appointed by the Exchequer. She has read the file on Plaice, and she has read the file on you.']);
+      addDispatch(state, 'rival', 'A new Master Assayer', ['The Exchequer has appointed a new head of the Assay Office. She knows what happened to Plaice. The Office is back in business.']);
     }
     if (!r.active) continue;
     raiseFeud(state, id, feudDrift(state, id));
@@ -557,14 +557,14 @@ export function weeklyWar(state: GameState) {
     if (r.theirSpy && chance(state, spyCatch(state))) {
       r.theirSpy = false;
       raiseFeud(state, id, 5);
-      addDispatch(state, 'rival', `A spy for ${RIVALS[id].name} caught`, ['A new cook had been reading your ledgers when nobody was looking. Your people put him on a barge downriver.']);
+      addDispatch(state, 'rival', `A spy for ${RIVALS[id].name} caught`, ['A new cook had been reading your ledgers. Your people sent him away, so you stop losing Intel to them.']);
     }
     if (r.theirSpy) state.intel = Math.max(0, state.intel - 1);
     if (r.ourSpy) {
       if (chance(state, 0.04)) {
         r.ourSpy = false;
         raiseFeud(state, id, 8);
-        addDispatch(state, 'rival', `Your spy in ${RIVALS[id].name} was found out`, ['They will not be sending any more reports.']);
+        addDispatch(state, 'rival', `Your spy in ${RIVALS[id].name} was found out`, ['You no longer get their plans each week.']);
       } else state.intel += 1;
     }
   }
@@ -584,7 +584,7 @@ export function sweepForSpies(state: GameState): string | undefined {
     raiseFeud(state, id, 5);
   }
   addDispatch(state, 'rival', 'The hall is searched', [
-    found.length ? `You found ${found.length === 1 ? 'a spy' : 'spies'} working for ${found.map((id) => RIVALS[id].name).join(' and ')}, and sent them packing.` : 'Your people turned the hall upside down and found nobody. That may mean nobody is there.',
+    found.length ? `You found ${found.length === 1 ? 'a spy' : 'spies'} working for ${found.map((id) => RIVALS[id].name).join(' and ')}, and sent them packing.` : 'Your people searched the hall and found no spies. There may be none.',
   ]);
   return undefined;
 }

@@ -224,7 +224,7 @@ export function ArmoryScreen() {
                         onClick={() =>
                           useStore.getState().confirm({
                             title: `Sell ${def.name}?`,
-                            body: [holder ? `${holder.name} is using it, and will be left without it.` : 'It goes back to the market for half its price.'],
+                            body: [holder ? `${holder.name} is using it and will be left without it.` : 'It goes back to the market for half its price.'],
                             cost: `+${crowns(Math.round(def.price * SELL_RATE))}`,
                             confirmLabel: 'Sell',
                             danger: !!holder,

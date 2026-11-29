@@ -18,7 +18,7 @@ const list: TraitDef[] = [
   { id: 'steady', name: 'Steady', description: 'Endurance +1.', bonus: { endurance: 1 } },
   { id: 'silver_tongue', name: 'Silver Tongue', description: 'Guile +2.', bonus: { guile: 2 } },
   { id: 'veteran', name: 'Veteran of the Lost War', description: 'Assault and Endurance +1. Wage +2.', bonus: { assault: 1, endurance: 1 }, wage: 2 },
-  { id: 'drunkard', name: 'Drunkard', description: 'Endurance -1. Cheerful, though.', bonus: { endurance: -1 }, negative: true },
+  { id: 'drunkard', name: 'Drunkard', description: 'Endurance -1.', bonus: { endurance: -1 }, negative: true },
   { id: 'frail', name: 'Frail', description: 'Endurance -1. Recovers slowly.', bonus: { endurance: -1 }, negative: true },
   { id: 'lower_born', name: 'Lower Town Born', description: 'Guile +1 in Varrow. Loyal to the Lower Town.', bonus: { guile: 1 } },
   { id: 'bookish', name: 'Bookish', description: 'Arcana +1, Assault -1.', bonus: { arcana: 1, assault: -1 } },

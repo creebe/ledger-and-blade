@@ -140,8 +140,8 @@ export function RosterScreen() {
       </Section>
 
       <Section title="Hiring Hall" guide="hiring">
-        <p className="muted small">New faces arrive each week. Lower Town standing affects their quality and sign-on fee.</p>
-        {g.recruits.length === 0 && <Empty>No one is looking for work.</Empty>}
+        <p className="muted small">New recruits arrive each week. Your Lower Town standing sets their quality and sign-on fee.</p>
+        {g.recruits.length === 0 && <Empty>No recruits this week.</Empty>}
         {g.recruits.map((r, i) => {
           const m = r.member;
           return (
@@ -191,7 +191,7 @@ export function RosterScreen() {
       </Section>
 
       {fallen.length > 0 && (
-        <Section title="Gone but not forgotten">
+        <Section title="Former members">
           {fallen.map((m) => (
             <p key={m.id} className="small muted alert-row">
               <Icon name={m.status === 'dead' ? 'skull' : 'exit'} size={14} />

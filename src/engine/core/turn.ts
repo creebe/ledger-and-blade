@@ -163,7 +163,7 @@ function homePhase(s: GameState) {
       const c = m.fever.change;
       m.fever = undefined;
       if (!m.changes.includes(c)) m.changes.push(c);
-      addDispatch(s, 'roster', `${m.name} is over the fever`, [`The Sink fever breaks, and ${m.name.split(' ')[0]} is back on their feet with something new: ${CHANGES[c].name.toLowerCase()}. ${CHANGES[c].text}`]);
+      addDispatch(s, 'roster', `${m.name} is over the fever`, [`${m.name.split(' ')[0]} has recovered from the Sink fever. It left a lasting change: ${CHANGES[c].name.toLowerCase()}. ${CHANGES[c].text}`]);
       continue;
     }
     m.health = clamp(m.health + homeHeal(s, m), 0, 100);
@@ -286,7 +286,7 @@ function economyPhase(s: GameState) {
       m.morale = clamp(m.morale - 10, 0, 100);
       m.fatigue = clamp(m.fatigue + 10, 0, 100);
     }
-    addDispatch(s, 'warning', 'Short of supplies', [hungry === 1 ? '1 member went hungry this week. Morale suffers.' : `${hungry} members went hungry this week. Morale suffers.`]);
+    addDispatch(s, 'warning', 'Short of supplies', [hungry === 1 ? '1 member went hungry this week. Their morale fell.' : `${hungry} members went hungry this week. Their morale fell.`]);
   }
   for (const loan of s.loans) {
     loan.principal *= 1 + loan.weeklyRate * modProduct(s, 'loanRate');
@@ -303,7 +303,7 @@ function economyPhase(s: GameState) {
       if (due > 0 && s.crowns < due && s.missions.some((m) => !m.report && m.returnWeek > s.week) && (loan.waited ?? 0) < 3) {
         loan.waited = (loan.waited ?? 0) + 1;
         loan.dueWeek += 1;
-        addDispatch(s, 'economy', 'The Weighhouse waits', [`The payment of ${due} crowns is due, and a squad is still away. The Weighhouse agrees to wait a week for them, and writes to say so. It wants paying in week ${loan.dueWeek}, and ${loan.waited === 3 ? 'it will not wait again' : 'it will wait at most three weeks in all'}.`]);
+        addDispatch(s, 'economy', 'The Weighhouse waits', [`The payment of ${due} crowns is due, and a squad is still away. The Weighhouse will wait one week for it. The payment is now due in week ${loan.dueWeek}. ${loan.waited === 3 ? 'It will not wait again.' : 'It will wait at most three weeks in all.'}`]);
         continue;
       }
       // the schedule keeps its old rhythm (weeks spent waiting come off the next interval), but never less than two weeks' grace
@@ -328,7 +328,7 @@ function economyPhase(s: GameState) {
         loan.principal += 20;
         applyStanding(s, loan.lender, -8);
         addDispatch(s, 'warning', 'Missed loan payment!', [
-          `You could not pay the ${due} crowns ${credit ? `still due (${credit} of the ${full} were paid early)` : 'due'}. A 20-crown penalty was added, and the Weighhouse is displeased.`,
+          `You could not pay the ${due} crowns ${credit ? `still due (${credit} of the ${full} were paid early)` : 'due'}. A 20-crown penalty was added to the loan. Weighhouse standing −8.`,
           `Missed payments: ${loan.missed} of 3. At 3, your assets will be seized. The next payment is due in week ${nextDue}.`,
         ]);
       }
@@ -346,7 +346,7 @@ function economyPhase(s: GameState) {
       m.loyalty = clamp(m.loyalty - (m.traits.includes('greedy') ? 20 : 10), 0, 100);
     }
     addDispatch(s, 'warning', 'The guild is in the red', [
-      `Your coffers are empty and wages went unpaid. Loyalty is falling. Weeks in the red: ${s.insolventWeeks} of 4.`,
+      `You couldn't pay wages this week, so everyone's loyalty fell. Weeks in the red: ${s.insolventWeeks} of 4. At 4, the guild goes bankrupt.`,
     ]);
   } else {
     s.insolventWeeks = 0;
@@ -365,7 +365,7 @@ function memberPhase(s: GameState) {
       m.status = 'left';
       m.causeOfDeath = 'Deserted';
       m.loadout = { consumables: [] };
-      addDispatch(s, 'roster', `${m.name} has deserted`, ['They left in the night.']);
+      addDispatch(s, 'roster', `${m.name} has deserted`, ['Their loyalty was too low, so they left the guild.']);
     }
   }
 }
@@ -407,7 +407,7 @@ function checkGameOver(s: GameState): boolean {
     s.gameOver = {
       reason: 'bankrupt',
       week: s.week,
-      text: 'The Weighhouse bailiffs arrive at dawn with a writ. The hall, the armory and the sign over the door are seized. Ledger & Blade is finished.',
+      text: 'The Weighhouse bailiffs come with a writ and seize the hall and everything in it. Ledger & Blade is finished.',
     };
     return true;
   }
@@ -415,12 +415,12 @@ function checkGameOver(s: GameState): boolean {
     s.gameOver = {
       reason: 'charter',
       week: s.week,
-      text: 'A herald nails the Exchequer\'s writ to your door: your charter is revoked. Without it, every contract is a crime. The guild disbands.',
+      text: 'The Exchequer revokes your charter. Without a charter the guild can\'t take contracts, so it disbands.',
     };
     return true;
   }
   if (living(s).length === 0 && s.crowns < 40) {
-    s.gameOver = { reason: 'collapse', week: s.week, text: 'No one is left to answer the door. The guild is a name on an old ledger.' };
+    s.gameOver = { reason: 'collapse', week: s.week, text: 'Everyone in the guild is dead or gone, and there is no money to hire more. The guild is finished.' };
     return true;
   }
   return false;

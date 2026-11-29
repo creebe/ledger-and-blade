@@ -49,7 +49,7 @@ function DecreeCard({ g, item }: { g: GameState; item: AgendaItem }) {
     const spec = {
       influence: { title: `Lobby ${name}`, body: `Call in favors and make your case. ${name} moves one step ${toward}.`, cost: `Costs ${c.influence} Influence · you have ${g.influence}` },
       intel: { title: `Blackmail ${name}`, body: `Use what your informants know. ${name} moves one step ${toward}, but standing with them falls by 4.`, cost: `Costs ${c.intel} Intel · you have ${g.intel}` },
-      crowns: { title: `Bribe ${name}`, body: `Quiet purses for the right aldermen. ${name} moves one step ${toward}. Heat +3.`, cost: `Costs ${c.crowns} crowns · you have ${g.crowns}` },
+      crowns: { title: `Bribe ${name}`, body: `You pay the right aldermen. ${name} moves one step ${toward}. Heat +3.`, cost: `Costs ${c.crowns} crowns · you have ${g.crowns}` },
     }[method];
     useStore.getState().confirm({
       title: spec.title,
@@ -130,7 +130,7 @@ function DecreeCard({ g, item }: { g: GameState; item: AgendaItem }) {
           );
         })}
       </div>
-      {item.player === 0 && <p className="tiny muted">Take a stance to lobby. Factions on your side when the vote passes your way will thank you; the ones you beat will remember.</p>}
+      {item.player === 0 && <p className="tiny muted">Take a stance to lobby. Factions on your side gain standing with you, more if you win. Factions you outvote lose standing.</p>}
     </div>
   );
 }

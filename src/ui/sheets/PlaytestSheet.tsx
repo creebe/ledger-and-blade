@@ -129,7 +129,7 @@ export function PlaytestSheet() {
         </Btn>
       </div>
       {notes.length === 0 ? (
-        <Empty>There are no notes yet. Turn on the Note button, then tap it during play whenever something catches your eye. Each note records the moment it was written in.</Empty>
+        <Empty>There are no notes yet. Turn on the Note button, then tap it during play whenever you want to note something. Each note records the moment it was written in.</Empty>
       ) : (
         [...notes].reverse().map((n) => <NoteCard key={n.id} n={n} i={notes.indexOf(n)} />)
       )}

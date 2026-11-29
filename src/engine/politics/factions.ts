@@ -12,12 +12,12 @@ export function odaHeal(s: GameState): number {
 export function factionPerks(s: GameState) {
   if ((s.factions.fourteen?.standing ?? 0) >= 25 && s.week % 4 === 0) {
     s.influence += 1;
-    addDispatch(s, 'politics', 'A word from the Fourteen', ['One of the old families mentioned your guild favorably at court. Influence +1.']);
+    addDispatch(s, 'politics', 'A word from the Fourteen', ['One of the old families spoke well of your guild at court. Influence +1.']);
   }
   if ((s.factions.mudlarks?.standing ?? 0) <= -25 && s.supplies >= 4 && chance(s, 0.25)) {
     const lost = Math.min(s.supplies, randInt(s, 2, 5));
     s.supplies -= lost;
-    addDispatch(s, 'warning', 'Something went missing', [`The back door of the stores was found open this morning, and ${lost} supplies have gone. Nobody on the river saw a thing.`]);
+    addDispatch(s, 'warning', 'Something went missing', [`${lost} supplies were stolen from the stores. The Mudlarks dislike you, and this is their doing.`]);
   }
 }
 

@@ -47,7 +47,7 @@ Every conversation node in every story beat was reached.
 - **ostrander_agent/root**: Hear her out (194) · Show her the door (206)
 - **ostrander_agent/pitch**: Let's talk terms. (48) · Why not hire Hobb & Daughters? They do this already. (47) · What happens to the people you collect from? (56) · What does the bank really want from Varrow? (43)
 - **ostrander_agent/terms**: We'll work for the bank. (78) · We'll take your jobs case by case. (64) · Not today. (52)
-- **coster_interest/root**: You'll have your forty-eight. (192) · What's the job? (208)
+- **coster_interest/root**: We'll pay on time. (192) · What's the job? (208)
 - **hobbs_arrive/root**: What's in it for me, exactly? (196) · Refuse politely (204)
 - **hobbs_arrive/details**: Sell her the share (62) · Humiliate her in front of her daughters (69) · Refuse politely (65)
 - **bread_riot/root**: Take the Exchequer's purse and clear the square (104) · Pay the bakers to open their ovens (85) · Bar the doors (116) · Feed them from the guild stores (95)
@@ -111,7 +111,6 @@ Every conversation node in every story beat was reached.
 | silver_abandoned | 4% | Accepted the commission but never sent the convoy. |
 | fenn_ally | 4% | Took a seat at the Exchequer table after the payment. |
 | bank_paid_loan | 2% | Let Ostrander's buy part of the guild's Weighhouse note. |
-| vorn_fixed_board | 20% | Vorn fixed the spelling on your notice board herself. |
 | vorn_told | 17% | Told Vorn when the silver wagons would leave. |
 | vorn_honest | 2% | Asked Vorn straight out whether the bank wants the silver to fail. |
 | riot_fed | 45% | Fed the bread riot (supplies or bakers). |

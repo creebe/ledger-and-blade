@@ -18,7 +18,7 @@ Each character gets:
 - **Want:** a quiet, profitable collection. A riot is bad for business, and so is a guild that grows too strong.
 - **Register:** clipped and practical. She corrects people's arithmetic without meaning it as an insult.
 - **New scenes:**
-  1. *The Notice Board* (Act I, around week 11). She drops by, notices a spelling mistake on your contract board and fixes it with her own pen. She asks, casually, how the silver job is going. You can lie, tell her, or ask why she wants to know.
+  1. *Vorn Asks About the Silver* (Act I, around week 11; first proposed as *The Notice Board*, and the spelling correction was cut in v0.18.0 at the owner's request). She calls in and asks when the silver leaves. You can lie, tell her, or ask why she wants to know.
   2. *Refinancing* (Act I end). She offers to buy your 800-crown loan from the Weighhouse at a lower rate. You'd save money and owe the bank instead of the merchants.
   3. *The Next Treaty* (Act II). If you learned what the bank wants (`vorn_slip`), she knows you know. She asks you to keep it quiet, and offers something real for it.
 

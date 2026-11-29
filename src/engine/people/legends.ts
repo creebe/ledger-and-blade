@@ -46,9 +46,9 @@ export interface Signature {
 export const SIGNATURES: Record<string, Signature> = {
   front_rank: { id: 'front_rank', name: 'Front rank', text: 'Everyone in the squad fights better with them along: aim +4 each.', approach: 'assault', bonus: 1.5 },
   quiet_feet: { id: 'quiet_feet', name: 'Quiet feet', text: 'They teach the squad where to step, so it slips past wanderers more often.', approach: 'stealth', bonus: 1.5 },
-  known_face: { id: 'known_face', name: 'A known face', text: 'People open doors for them: an Envoy in the same squad talks people round more often.', approach: 'guile', bonus: 1.5 },
-  keeps_walking: { id: 'keeps_walking', name: 'Keeps them walking', text: 'Nobody wants to be the one who stopped first, so the whole squad tires a little slower.', approach: 'endurance', bonus: 1.5 },
-  steady_hands: { id: 'steady_hands', name: 'Steady hands', text: 'Their calm spreads to the spellwork: an Arcanist in the same squad hits harder.', approach: 'arcana', bonus: 1.5 },
+  known_face: { id: 'known_face', name: 'A known face', text: 'People trust them, so an Envoy in the same squad talks people round more often.', approach: 'guile', bonus: 1.5 },
+  keeps_walking: { id: 'keeps_walking', name: 'Keeps them walking', text: 'The squad keeps pace with them, so everyone tires a little slower.', approach: 'endurance', bonus: 1.5 },
+  steady_hands: { id: 'steady_hands', name: 'Steady hands', text: 'An Arcanist in the same squad hits harder.', approach: 'arcana', bonus: 1.5 },
   nobody_dies: { id: 'nobody_dies', name: 'Nobody dies today', text: 'They watch everyone\'s back: anyone in the squad who goes down is likelier to live.' },
   worth_the_fee: { id: 'worth_the_fee', name: 'Worth the fee', text: 'Patrons pay more to have them: +10% pay on any job they go on.' },
   draws_a_crowd: { id: 'draws_a_crowd', name: 'Draws a crowd', text: 'Every job they finish is talked about: Renown +1 on any success.' },
@@ -191,15 +191,15 @@ function reachTier(state: GameState, m: Member, tier: number) {
     m.wage += 2;
     m.loyalty = clamp(m.loyalty + 5, 0, 100);
     addDispatch(state, 'roster', `${m.name} is renowned`, [
-      `Half of Varrow has heard of ${first}, and the other half has heard a version of it. Renown +2.`,
-      `Fame has a price: ${first}'s wage rises by 2 a week. Rival guilds will start making offers.`,
+      `${first} is famous across Varrow now. Renown +2, and ${first}'s loyalty +5.`,
+      `${first}'s wage rises by 2 a week. Rival guilds may try to hire them away.`,
     ]);
   } else if (tier === 3) {
     state.renown += 4;
     m.wage += 3;
     addDispatch(state, 'roster', `${m.name} has become a legend`, [
-      `Children in the Lower Town play at being ${first}. Renown +4, and ${first}'s wage rises by 3 a week.`,
-      'The street is deciding what to call them.',
+      `${first} is a legend in Varrow. Renown +4, and ${first}'s wage rises by 3 a week.`,
+      'Choose the name the city will know them by.',
     ]);
     state.pendingLegends = [...(state.pendingLegends ?? []), m.id];
   }
@@ -214,8 +214,8 @@ export function mournLegend(state: GameState, m: Member) {
   state.renown += legend ? 2 : 1;
   addDispatch(state, 'roster', `Varrow mourns ${m.epithet ?? m.name}`, [
     legend
-      ? `${first} is dead. The Copper Kettle has hung black crepe over the door, and strangers stop your people in the street to say they are sorry. Everyone: morale −15.`
-      : `${first} is dead, and people you have never met are asking how it happened. Everyone: morale −8.`,
+      ? `${first} is dead, and the whole city mourns them. Everyone in the guild: morale −15.`
+      : `${first} is dead, and the city is talking about it. Everyone in the guild: morale −8.`,
   ]);
 }
 
@@ -228,8 +228,8 @@ export function legendTalk(state: GameState): string | undefined {
   const who = m.epithet ?? m.name;
   const frames = [
     `In the Copper Kettle they are still telling the story of ${feat.text}.`,
-    `A ballad-seller on the river steps has a new song about ${who}. It gets the facts wrong, but it sells.`,
-    `Somebody asked a porter on Fish Quay whether ${who} is real. The porter said yes, and told them ${feat.text}.`,
+    `A ballad-seller on the river steps is selling a new song about ${who}.`,
+    `The porters on Fish Quay tell newcomers ${feat.text}.`,
   ];
   return pick(state, frames);
 }

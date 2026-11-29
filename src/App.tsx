@@ -51,8 +51,8 @@ function TopBar() {
     { icon: 'sack', name: 'Supplies', value: g.supplies, label: `Supplies. ${living(g).filter((m) => m.status !== 'mission').length} eaten per week at home; squads carry their own.` },
     { icon: 'eye', name: 'Intel', value: g.intel, label: 'Intel. Reveal hidden tags and rival plans.' },
     { icon: 'seal', name: 'Influence', value: g.influence, label: 'Influence. Court factions and cool Heat.' },
-    { icon: 'star', name: 'Renown', value: g.renown, label: 'Renown. Better contracts and goods; rivals take note.' },
-    { icon: 'flame', name: 'Heat', value: g.heat, label: 'Heat. Legal exposure from shady work.', tone: g.heat >= 60 ? 'bad' : g.heat >= 30 ? 'mid' : '' },
+    { icon: 'star', name: 'Renown', value: g.renown, label: 'Renown. Brings better contracts and goods. Rivals react to it.' },
+    { icon: 'flame', name: 'Heat', value: g.heat, label: 'Heat. Shady work raises it; high Heat brings audits.', tone: g.heat >= 60 ? 'bad' : g.heat >= 30 ? 'mid' : '' },
   ];
   // floating +/- numbers whenever a resource changes
   const prev = useRef<Record<string, number> | null>(null);

@@ -60,16 +60,16 @@ const ORDER_ROWS: { key: keyof StandingOrders; title: string; options: { value: 
     title: 'Heal first',
     options: [
       { value: 'worst', label: 'Worst hurt', text: 'Bandages and dressings go to whoever is worst off.' },
-      { value: 'front', label: 'Front line', text: 'Keep the people in front standing, and the rest wait.' },
-      { value: 'back', label: 'Back line', text: 'Keep the casters and shooters up, and the front looks after itself.' },
+      { value: 'front', label: 'Front line', text: 'Bandages and dressings go to the people in front first.' },
+      { value: 'back', label: 'Back line', text: 'Bandages and dressings go to the casters and shooters first.' },
     ],
   },
   {
     key: 'wanderers',
     title: 'Wandering monsters',
     options: [
-      { value: 'avoid', label: 'Avoid them', text: 'Hide and let them pass. A Scout, an Infiltrator and soft boots help; plate and the dark do not. Fail and they ambush you.' },
-      { value: 'fight', label: 'Fight them', text: 'Go and meet them. More loot, experience and renown, and more wounds.' },
+      { value: 'avoid', label: 'Avoid them', text: 'Hide and let them pass. A Scout, an Infiltrator or soft boots make it easier. Plate armor and darkness make it harder. If hiding fails, they ambush you.' },
+      { value: 'fight', label: 'Fight them', text: 'Go and meet them. You get more loot, experience and renown, but more wounds.' },
     ],
   },
   {
@@ -77,7 +77,7 @@ const ORDER_ROWS: { key: keyof StandingOrders; title: string; options: { value: 
     title: 'Camp',
     options: [
       { value: 'sites', label: 'At camp sites', text: 'Only at the safe places on the route.' },
-      { value: 'hurt', label: 'When hurt', text: 'Also stop wherever the squad is badly hurt. It costs food, and something may find you.' },
+      { value: 'hurt', label: 'When hurt', text: 'Also stop wherever the squad is badly hurt. Each stop costs food and can be attacked.' },
     ],
   },
   {
@@ -168,7 +168,7 @@ export function PrepSheet({ contractId }: { contractId: string }) {
       body: [
         `${squad.map(first).join(', ')}: ${info.goalText}. They should be away about ${info.weeks === 1 ? 'a week' : `${info.weeks} weeks`}, and leave the yard at the end of this one.`,
         `Their wages while away: about ${wages} crowns.`,
-        'Once they leave, nobody can send them orders. The standing orders are all they have.',
+        'Once they leave, you can\'t send them new orders. They follow their standing orders.',
       ],
       cost: cost ? `${cost} crowns of supplies to buy · treasury ${g.crowns} → ${g.crowns - cost}` : undefined,
       confirmLabel: 'Set out',
@@ -236,14 +236,14 @@ export function PrepSheet({ contractId }: { contractId: string }) {
           </span>
           {c.hidden.some((h) => !h.revealed) && (
             <span className="tiny muted x-reveal-hint">
-              A dashed “?” is a danger nobody has confirmed. Tap one to learn which it is for {revealCost(g)} Intel (you have {g.intel}), or give a member the Scout order on the Roster and they'll report back at the end of the week.
+              A dashed “?” is a danger you haven't confirmed yet. Tap one to learn which it is for {revealCost(g)} Intel (you have {g.intel}), or give a member the Scout order on the Roster and they'll report back at the end of the week.
             </span>
           )}
         </div>
       </Section>
 
       <Section title={`The squad, front to back (${size.min === size.max ? size.max : `${size.min} to ${size.max}`})`}>
-        <p className="tiny muted">Positions 1 and 2 are in front: they can reach with a blade, and most enemies hit them. Bows and spells work from further back. Tap a member to change their gear.</p>
+        <p className="tiny muted">Positions 1 and 2 are in front. They can fight with blades. Most enemies attack them. Bows and spells work from further back. Tap a member to change their gear.</p>
         {Array.from({ length: size.max }, (_, i) => {
           const m = squad[i];
           const ok = m ? DELVER_PROFS[m.profession].ranks.includes(i + 1) : true;
@@ -373,7 +373,7 @@ export function PrepSheet({ contractId }: { contractId: string }) {
       </Section>
 
       <Section title="Standing orders">
-        <p className="tiny muted">Nobody can send orders once they've gone. These are what the squad will do.</p>
+        <p className="tiny muted">The squad follows these orders once it leaves. You can't change them after that.</p>
         {ORDER_ROWS.map((row) => {
           const cur = row.options.find((o) => o.value === plan.orders[row.key])!;
           return (

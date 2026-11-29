@@ -107,7 +107,7 @@ function rivalLobbying(s: GameState) {
     const f = pick(s, targets);
     item.positions[f] = clamp(item.positions[f] + bank, -1, 1) as Stance;
     addDispatch(s, 'rival', 'Hobb & Daughters work the Council', [
-      `Marta Hobb was seen dining with ${factionName(f)}. They now lean ${item.positions[f] > 0 ? 'toward' : item.positions[f] < 0 ? 'against' : 'to neither side of'} ${DECREE_BY_ID[item.id].title}.`,
+      `Marta Hobb has been lobbying ${factionName(f)}. They now lean ${item.positions[f] > 0 ? 'toward' : item.positions[f] < 0 ? 'against' : 'to neither side of'} ${DECREE_BY_ID[item.id].title}.`,
     ]);
     return; // one move a week
   }
@@ -138,7 +138,7 @@ function resolve(s: GameState) {
         if (original === item.player) applyStanding(s, f, won ? 2 : 1);
         else if (won) applyStanding(s, f, -3); // you beat them
       }
-      lines.push(`  You ${won ? 'won' : 'lost'} this one${won ? ' (Influence +1, Renown +1)' : ''}. Factions on your side remember it, and so do the ones you beat.`);
+      lines.push(`  You ${won ? 'won' : 'lost'} this one${won ? ' (Influence +1, Renown +1)' : ''}. ${won ? 'Factions that voted with you like you more, and the ones you beat like you less.' : 'Factions that voted with you like you a little more.'}`);
     }
   }
   s.council.agenda = [];

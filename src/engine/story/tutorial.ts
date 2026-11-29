@@ -56,8 +56,8 @@ export function claimNote(s: GameState, id: string): string | undefined {
     t.finished = true;
     reward(s, FINAL_REWARD);
     addDispatch(s, 'story', 'Every note complete', [
-      "You've run contracts, read the odds, kitted out and ordered your people, dealt with the city and the Council, and started building.",
-      `The Weighhouse sends a small purse for a guild that looks like it might last. +${FINAL_REWARD.crowns} crowns.`,
+      "You have finished every note in the guide.",
+      `The Weighhouse sends a purse to reward a guild that looks likely to last. +${FINAL_REWARD.crowns} crowns.`,
     ]);
   }
   return undefined;

@@ -24,7 +24,7 @@ export const FACILITIES: Record<FacilityId, FacilityDef> = {
     id: 'hall',
     name: 'Great Hall',
     icon: 'hall',
-    blurb: 'Bunks, benches and a long table. Room for more members.',
+    blurb: 'Bunks and a long table. Each level gives room for more members.',
     start: 1,
     levels: [
       { crowns: 0, materials: {}, weeks: 0, upkeep: 0, effect: 'Room for 7 members.' },
@@ -48,7 +48,7 @@ export const FACILITIES: Record<FacilityId, FacilityDef> = {
     id: 'stillroom',
     name: 'Stillroom',
     icon: 'flask',
-    blurb: 'Distill reagents into oils, salts, draughts and, in time, keyed foci.',
+    blurb: 'Turn reagents into oils, salts and draughts. At level 3, keyed foci.',
     start: 0,
     levels: [
       { crowns: 120, materials: { timber: 5, reagents: 4 }, weeks: 2, upkeep: 3, effect: 'Brew fire oil, frost salts, draughts, remedies and smoke. 2 a week.' },
@@ -65,14 +65,14 @@ export const FACILITIES: Record<FacilityId, FacilityDef> = {
     levels: [
       { crowns: 140, materials: { timber: 8, leather: 4 }, weeks: 3, upkeep: 3, effect: '+5 health a week for members at home.' },
       { crowns: 280, materials: { timber: 10, reagents: 6 }, weeks: 4, upkeep: 5, effect: '+9 health a week.' },
-      { crowns: 520, materials: { reagents: 12, timber: 10 }, weeks: 5, upkeep: 7, effect: '+13 health a week, and fatigue falls faster.' },
+      { crowns: 520, materials: { reagents: 12, timber: 10 }, weeks: 5, upkeep: 7, effect: '+13 health a week. Fatigue also falls faster.' },
     ],
   },
   yard: {
     id: 'yard',
     name: 'Training Yard',
     icon: 'train',
-    blurb: 'Pells, butts and a sand ring. Training is faster and cheaper.',
+    blurb: 'Training is faster and cheaper.',
     start: 0,
     levels: [
       { crowns: 100, materials: { timber: 10 }, weeks: 2, upkeep: 2, effect: 'Training takes 3 weeks per point (instead of 4).' },
@@ -84,7 +84,7 @@ export const FACILITIES: Record<FacilityId, FacilityDef> = {
     id: 'den',
     name: "Spymaster's Den",
     icon: 'eye',
-    blurb: 'A back room, paid ears and a ledger of secrets.',
+    blurb: 'Paid informers bring in Intel every week.',
     start: 0,
     levels: [
       { crowns: 160, materials: { timber: 6 }, weeks: 3, upkeep: 4, effect: '+1 Intel a week.' },
@@ -96,7 +96,7 @@ export const FACILITIES: Record<FacilityId, FacilityDef> = {
     id: 'stables',
     name: 'Stables',
     icon: 'road',
-    blurb: 'Horses and a wagon. Squads travel faster, and spend less on the road.',
+    blurb: 'Horses and a wagon. Squads travel faster.',
     start: 0,
     levels: [
       { crowns: 200, materials: { timber: 12, leather: 6 }, weeks: 3, upkeep: 5, effect: 'Return trips are 1 week shorter.' },
@@ -107,7 +107,7 @@ export const FACILITIES: Record<FacilityId, FacilityDef> = {
     id: 'muster',
     name: 'Muster room',
     icon: 'people',
-    blurb: 'A back room with a long table, pegs for packs and a map of everywhere the guild sends people.',
+    blurb: 'A planning room. Lets a third squad be out at once.',
     start: 0,
     levels: [{ crowns: 220, materials: { timber: 10, iron: 4 }, weeks: 3, upkeep: 4, effect: 'A third squad can be out at once.' }],
   },

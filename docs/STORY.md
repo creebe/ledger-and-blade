@@ -71,7 +71,7 @@ Every faction and rival has a face. Each character has a want that is reasonable
 
 | Id | Character | Who they are | Voice | Canon so far |
 |---|---|---|---|---|
-| `vorn` | **Factor Maelis Vorn**, Ostrander's | Runs the bank's office on Quay Street | Clipped and practical; corrects spelling; honest in a way that is not the same as being on your side | Offers bank work. May let slip the bank wants to write the next treaty. Visits about the silver's timing (*The Notice Board*). Offers to buy part of your loan. |
+| `vorn` | **Factor Maelis Vorn**, Ostrander's | Runs the bank's office on Quay Street | Clipped and practical; honest in a way that is not the same as being on your side | Offers bank work. May let slip the bank wants to write the next treaty. Visits about the silver's timing (*Vorn Asks About the Silver*). Offers to buy part of your loan. |
 | `fenn` | **Lord Treasurer Aubrey Fenn**, Exchequer | Runs the treasury | Tired and polite; apologizes before asking | Commissions the Crown's silver. Writes after the bread riot. Asks you to sell the last tapestry, the Siege of Carrow. |
 | `marta` | **Marta Hobb**, Hobb & Daughters | Head of the firm for thirty years | Chatty and folksy; remembers your members' mothers | Offers to buy a quarter share. Sends a cake when a member reaches level 3. |
 | `isbet` | **Isbet Hobb** | Marta's eldest daughter and heir | Says little, mostly numbers | Offers a private split of the river work behind Marta's back. Audits the share and offers to sell it back. *(Draft: a rival in her own right in Act II.)* |
@@ -82,7 +82,7 @@ Every faction and rival has a face. Each character has a want that is reasonable
 | `mayne` | **Captain Rufus Mayne**, the Ninth | Was a sergeant at Cassel Ford | Loud, friendly, always recruiting | Tries to hire your best fighter. Knows any Cassel Ford veteran in your roster. Comes to the hall for the Ninth's colors if a squad brings them home (*The Ninth's Colors*, §5d). |
 | `plaice` | **Master Assayer Corwin Plaice**, Assay Office | Licenses all magic in Varrow | Pedantic and patient; quotes clauses | Inspects the guild and offers a license. |
 | `aske` | **Lady Honora Aske**, the Fourteen | Head of a founding family; castle pledged to the bank | Charming and careless with money | Asks you to move the family silver before the assessors arrive. |
-| `jory` | **Jory Abbot**, the guild | The hall's clerk through three guildmasters | Dry; gives advice only as remarks. He may say plainly how serious the risks are, but never coaches | Shows a new guildmaster round the hall in `charter` (wages, the loan, the empty notice board). Remarks in the week report ("In the hall"). Asks how to record the dead. |
+| `jory` | **Jory Abbot**, the guild | The hall's clerk through three guildmasters | Plain; gives advice only as remarks. He may say plainly how serious the risks are, but never coaches | Shows a new guildmaster round the hall in `charter` (wages, the loan, the empty notice board). Remarks in the week report ("In the hall"). Asks how to record the dead. |
 
 
 ---
@@ -102,7 +102,7 @@ Weeks are windows. A beat fires on a random week inside its window, or at the en
 | 7 | `pask_chain` Under the Chain | 6–10 | — | — | Pask |
 | 8 | `brune_salts` Fever Salts | 8–11 | — | — | Brune |
 | 9 | `mayne_offer` An Offer for Your Best | 10–14 | — | An idle fighter or senior member | Mayne |
-| 10 | `vorn_board` The Notice Board | 10–14 | 2, 6 | Silver accepted and not yet resolved | Vorn |
+| 10 | `vorn_board` Vorn Asks About the Silver | 10–14 | 2, 6 | Silver accepted and not yet resolved | Vorn |
 | 11 | `dagny_brother` Dagny Asks | 11–15 | 5 | Met Dagny | Dagny |
 | 12 | `isbet_kettle` The Copper Kettle | 12–16 | 4 | — | Isbet |
 | 13 | `quarter_day` Quarter Day | 9–18 | 6 | The silver's fate is known | (varies) |
@@ -132,17 +132,27 @@ Only one beat fires a week. Beats whose window closes first are checked first (`
 - **7. Pask.** Buy through her (`met_mudlarks`, `pask_deal`: Mudlarks +22, Heat +4), buy one cartload, report her (`pask_reported`: Mudlarks −30, which brings thefts), or say no. Her opening line changes with how you handled the riot (`riot_fed`, `riot_broken`).
 - **8. Brune.** Fetch the salts (`met_oda`, `salts_accepted`, story contract *Salts for Saint Oda's*: `salts_delivered` / `salts_failed`), give 40 crowns, or refuse. You can ask about the bank's donations (`brune_q_bank`).
 - **9. Mayne.** Picks your most senior idle fighter. Ask about the Ninth (`mayne_q_ford`). Match his offer (wage +2), let the member decide (they leave if loyalty < 50), or hold them to contract. Any choice sets `ninth_active`.
-- **10. Vorn's notice board.** Her greeting depends on `vorn_fixed_board`. Tell her the convoy's timing (`vorn_told`: the convoy gains a Soldiers danger), lie (Guile), ask whether the bank wants it to fail (needs `vorn_slip` or `vorn_q_want`; sets `vorn_honest`, reveals a convoy danger), or refuse.
+- **10. Vorn asks about the silver.** Tell her the convoy's timing (`vorn_told`: the convoy gains a Soldiers danger), lie (Guile), ask whether the bank wants it to fail (needs `vorn_slip` or `vorn_q_want`; sets `vorn_honest`, reveals a convoy danger), or refuse.
 - **11. Dagny.** Take the story contract *Ansel Fell at the Chain* (`ansel_freed` / `ansel_lost`), ask Pask for the chain-house plan (needs `pask_deal`), pay his fine (−90 crowns, `ansel_freed`), or refuse (her dock tips stop: clears `dagny_contact`).
 - **12. Isbet.** Agree to the split (`isbet_pact`: the Hobbs contest far less river work) or tell Marta (`isbet_betrayed`).
 - **14. Plaice.** Buy the license (`assay_licensed`), bribe him (Guile), have the Exchequer stay it (Influence), or take your chances. Any choice sets `assay_active`.
 - **15. Fenn's tapestry.** Opening changes with the silver's fate. Carry it to Harrowmere (story contract: `tapestry_sold` / `tapestry_lost`), lend the Crown 150 and hang it in your hall (`tapestry_bought`), or refuse.
 - **16. Aske.** Move the silver (`met_fourteen`, illegal story contract: `aske_plate_saved` / `aske_plate_lost`), tell the assessors (`aske_betrayed`), or stay out.
-- **17. Half a Year.** Summarizes the silver and the other threads that resolved. Every Act I outcome has a line here, including the ones nothing else reacts to: `silver_abandoned` (the Crown's wagons waited at Wenmouth ford for an escort that never came), `fenn_ally` (the guild sits at the Exchequer's table on Thursdays), `weights_failed`, `isbet_betrayed` (Isbet stops going to the Copper Kettle when your people are there; only while she is alive), `tapestry_sold`, `tapestry_lost` and `aske_plate_lost`.
+- **17. Half a Year.** Summarizes the silver and the other threads that resolved. Every Act I outcome has a line here, including the ones nothing else reacts to: `silver_abandoned` (the Crown's wagons waited at Wenmouth ford for an escort that never came), `fenn_ally` (the guild sits at the Exchequer's table on Thursdays), `weights_failed`, `isbet_betrayed` (Isbet avoids the Copper Kettle when your people are there; only while she is alive), `tapestry_sold`, `tapestry_lost` and `aske_plate_lost`.
 
 **Follow-ups** (random events that fire once, when their conditions hold): `marta_cake` (a member reaches level 3; the card depends on Marta's attitude), `hobbs_audit` (`hobbs_share`: buy it back for 250), `coster_bank` (`bank_paid_loan`), `pask_strongbox` (met Pask, not reported: buy `coster_ledger`), `coster_page` (`coster_ledger`: lean on him for loan −150, expose him (`coster_exposed`), or sell the page to Vorn), `brune_donation` (met Brune and bank work open), `fenn_letter` (text depends on the riot flags), `jory_page` (after the first death).
 
 **Story contracts** carry their own outcome facts (`successFlag`, `failFlag`, `expireFlags` in `contracts.ts`), so a contract that is accepted and never sent still resolves the story.
+
+### Plain-writing pass (v0.18.0)
+
+Every scene was rewritten to §7's plain-writing rules. The beats, choices, effects and facts are unchanged except where listed here.
+
+- **Vorn's spelling is gone.** `ostrander_agent` opens "You catch her reading the notice board." She no longer corrects the board, and the fact `vorn_fixed_board` is retired (an old save may still carry it; nothing reads it). Beat 10 is now *Vorn Asks About the Silver*, with one greeting for everyone. The dog and the clerk-reading-a-date line are cut.
+- **Cut as flavor, with no story effect:** Marta's cake in Quarter Day; the bench, the gatekeeper and other random-event asides; Aske's hem and the carriage horse; Brune's chairs and cold hands; Pask's boots and bell (she still offers tea); Coster's velvet box; Plaice's satchel and the extra crown for the wax (the effects never charged it); Mayne's cuff; Fenn's "no title" sign-off; Jory's ink remark.
+- **Said plainly now:** the bread riot breaks up once people have bread; the peddler's focus is "probably stolen"; Half a Year's `tapestry_lost` line says the Siege of Carrow is gone and the Crown got little or nothing for it, and `aske_plate_lost` says Aske has lost her silver and blames the assessors (both lines hold whether the contract failed on the road or expired unsent), and `isbet_pact` says Isbet is keeping to the pact. Telling Marta (`isbet_betrayed`) has Isbet stop going to the Copper Kettle when your people are there, matching Half a Year; she still speaks to you in *Isbet Checks the Books*. Pask's answers to "why us" are questions, which keeps her register.
+- **Small corrections to match the game:** returning the Ninth's colors has the Ninth drink to your guild (the old line had three of them ask to join, which never happened); hanging them has Mayne sound out two of your people (the Ninth grow more aggressive). Coster's "You'll have your forty-eight" is now "We'll pay on time", since the amount varies with the start.
+- **Story contracts:** descriptions say who wants what done and why (`bread_convoy` is the model). `false_weights`'s expire title is "Hesketh replaced his measures". `last_tapestry` names Fenn as the seller.
 
 ### Facts that can never be true together
 
@@ -157,7 +167,7 @@ Not story beats: they fire **at the door of an expedition**, as a squad sets out
   - *The Crown's Wagons* (`silver_abandoned`, a squad bound for Port Anselm): the Crown's empty wagons are still at Wenmouth ford, with an Exchequer clerk living in one because nobody told him to come back. Bringing him home: Exchequer +3, Fenn's attitude up, the squad a little more tired.
   - *An Exchequer Writ* (`fenn_ally`): Fenn sends a writ letting the squad change horses at the Crown's post-houses. Taking it: the squad arrives fresher, Lower Town −2 for riding with the Crown's colors.
 
-What they change (a harder road, a guide, a bonus, a delay) is folded in before the trip is sealed. They are covered by the story checker. Characters who can appear: **Isbet Hobb** leads the rival squad in *Hobb's People Are Packing* (attitude falls if you sabotage her camp). If you told Marta about her offer (`isbet_betrayed`), she sends the guild her mother's regards and nothing else (only while Marta is alive), and rides past the hall door without turning her head. **Fenn** sends the writ and is thanked for in *The Crown's Wagons*.
+What they change (a harder road, a guide, a bonus, a delay) is folded in before the trip is sealed. They are covered by the story checker. Characters who can appear: **Isbet Hobb** leads the rival squad in *Hobb's People Are Packing* (attitude falls if you sabotage her camp). If you told Marta about her offer (`isbet_betrayed`), she sends the guild her mother's regards (only while Marta is alive), and if the guild lets the Hobbs go first she rides past the hall door without looking at it. **Fenn** sends the writ and is thanked for in *The Crown's Wagons*.
 
 ## 5c. Dates (Canon)
 
@@ -185,7 +195,7 @@ A **Date** is a day on the guild's calendar, three to six weeks ahead, that the 
 | Before the Snow | Jory | Autumn, weeks 1–8 | Four weeks of food in store | — |
 | Marta Hobb's Wager | Marta | Week 12+, the Hobbs active, not at open war | Renown above the Hobbs' | Called off if Marta dies or the feud turns to open war |
 
-**Writing.** A Date's text is one or two sentences in the narrator's voice. It says who is coming and what they will judge, and never explains the world. Jory only ever makes remarks. The met and missed lines report what happened, in the dry register of the week report, and promise nothing the stakes don't give.
+**Writing.** A Date's text is one or two sentences in the narrator's voice. It says who is coming and what they will judge, and never explains the world. Jory only ever makes remarks. The met and missed lines say plainly what happened and what it cost, and promise only what the stakes give.
 
 ## 5d. Expeditions (Canon from v0.13.0)
 
