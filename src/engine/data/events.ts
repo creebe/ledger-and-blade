@@ -178,49 +178,49 @@ const CORE_STORY: EventDef[] = [
     chance: 0.6,
     title: "A Visitor from Ostrander's",
     text:
-      "There's a woman from Ostrander's in your front room. She got there before you were up, and she's been reading the notice board while she waited.\n\n" +
-      '"Maelis Vorn. I run the bank\'s office on Quay Street." She nods at the board. "You\'ve spelled \'carriage\' wrong."',
+      "There's a woman from Ostrander's in your front room. You catch her reading the notice board.\n\n" +
+      '"Maelis Vorn. I run the bank\'s office on Quay Street. I have work for you."',
     choices: [
       { label: 'Hear her out', effects: {}, next: 'pitch', resultText: '' },
       {
         label: 'Show her the door',
         detail: "Ostrander's −10, Lower Town +6",
         effects: { standing: { ostranders: -10, lowertown: 6 }, npc: { id: 'vorn', attitude: -15 } },
-        resultText: "She goes without arguing. By evening half the Lower Town has heard you threw the bank's woman out, and people you've never met are buying your crew drinks.",
+        resultText: "She leaves without arguing. By evening the Lower Town has heard that you threw the bank's agent out, and they like you for it.",
       },
     ],
     nodes: {
       pitch: {
         speaker: 'Factor Vorn',
         text:
-          '"We\'re owed money all over this city. Three hundred-odd debts at last count, and I\'ve got four clerks and a dog to chase them." She doesn\'t smile, so it\'s hard to tell if the dog is a joke.\n\n' +
-          '"Most of it is knocking on doors and carrying things out. We pay when the job\'s done, and we pay better than the Exchequer. Which, to be fair, isn\'t hard."',
+          '"We\'re owed money all over this city. Three hundred debts at last count, and I have four clerks to chase them."\n\n' +
+          '"Most of the work is knocking on doors and carrying things out. We pay when the job\'s done, and we pay better than the Exchequer."',
         choices: vornQuestions,
       },
       people: {
         speaker: 'Factor Vorn',
         text:
-          '"Nobody gets hurt, if I can help it. They lose whatever they put up against the loan. Sometimes that\'s a loom. Sometimes it\'s the house."\n\n' +
-          '"I know how it looks. But if the Crown stops paying, the treaty lets the bank close the river, and then everyone down there loses something. I\'d rather it was looms."',
+          '"I keep people from getting hurt where I can. They lose whatever they put up against the loan. Sometimes that\'s a loom. Sometimes it\'s the house."\n\n' +
+          '"If the Crown stops paying, the treaty lets the bank close the river. Then everyone down there loses something. I\'d rather they lost looms."',
         choices: vornQuestions,
       },
       hobbs: {
         speaker: 'Factor Vorn',
         text:
-          '"We do use them. Marta charges whatever she likes, her girls are rough with people, and when a street riots, it\'s the bank\'s name on the stones." She picks a bit of lint off her sleeve. "I\'d like someone else on the list."\n\n' +
-          '"She won\'t be happy about it, by the way. Better you hear that from me."',
+          '"We use them. Marta charges what she likes and her girls are rough with people. When a street riots, it\'s the bank\'s name on the stones. I\'d like someone else on the list."\n\n' +
+          '"Marta will be angry about it. Better you hear that from me."',
         choices: (s) => [...vornQuestions(s)],
       },
       want: {
         speaker: 'Factor Vorn',
         text:
-          'You don\'t answer straight away, and she\'s the kind of person who fills a gap. "Getting paid. And something to hold in case we aren\'t: the Anselm tolls, the Kell silver warrants."\n\n' +
-          '"And if the Crown does miss a payment, the treaty says we get to write the next one." She says it the way a clerk reads out a date, then moves straight on to rates.',
+          '"Getting paid. And something to hold in case we aren\'t: the Anselm tolls and the Kell silver warrants."\n\n' +
+          '"If the Crown misses a payment, the treaty lets us write the next one." Then she moves on to rates.',
         choices: vornQuestions,
       },
       want_fail: {
         speaker: 'Factor Vorn',
-        text: '"To be repaid," she says. "It\'s a bank." She waits to see if you had a real question.',
+        text: '"To be repaid," she says. "It\'s a bank. Do you have a real question?"',
         choices: vornQuestions,
       },
       terms: {
@@ -230,14 +230,14 @@ const CORE_STORY: EventDef[] = [
           {
             label: "We'll work for the bank.",
             detail: "Ostrander's +10, Lower Town −5. Unlocks bank contracts.",
-            effects: { standing: { ostranders: 10, lowertown: -5 }, flag: 'ostranders_open', flags: ['vorn_fixed_board'], npc: { id: 'vorn', attitude: 15 } },
-            resultText: '"Good. You\'ll have something by the end of the week." On her way out she stops at the notice board and fixes your spelling with her own pen.',
+            effects: { standing: { ostranders: 10, lowertown: -5 }, flag: 'ostranders_open', npc: { id: 'vorn', attitude: 15 } },
+            resultText: '"Good. You\'ll have your first job by the end of the week."',
           },
           {
             label: "We'll take your jobs case by case.",
             detail: "Ostrander's +3. Unlocks bank contracts.",
             effects: { standing: { ostranders: 3 }, flag: 'ostranders_open', npc: { id: 'vorn', attitude: 5 } },
-            resultText: '"That\'s what most people say at first." She writes something in a small book and leaves.',
+            resultText: '"That\'s what most people say at first." She writes it down in a small book and leaves.',
           },
           {
             label: 'Not today.',

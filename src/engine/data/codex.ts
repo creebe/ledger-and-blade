@@ -133,7 +133,7 @@ export const CODEX: CodexEntry[] = [
     id: 'vorn',
     title: 'Factor Maelis Vorn',
     category: 'People',
-    text: "Runs Ostrander's office on Quay Street. She doesn't waste words or lose her temper. Ask her what the bank plans to do to you and she'll tell you, straight out. Corrects other people's spelling.",
+    text: "Runs Ostrander's office on Quay Street. She doesn't waste words or lose her temper. Ask her what the bank plans to do to you and she'll tell you, straight out.",
     source: () => 'She came to your hall.',
     unlock: (s) => fired(s, 'ostrander_agent'),
   },

@@ -111,7 +111,6 @@ Every conversation node in every story beat was reached.
 | silver_abandoned | 4% | Accepted the commission but never sent the convoy. |
 | fenn_ally | 4% | Took a seat at the Exchequer table after the payment. |
 | bank_paid_loan | 2% | Let Ostrander's buy part of the guild's Weighhouse note. |
-| vorn_fixed_board | 20% | Vorn fixed the spelling on your notice board herself. |
 | vorn_told | 17% | Told Vorn when the silver wagons would leave. |
 | vorn_honest | 2% | Asked Vorn straight out whether the bank wants the silver to fail. |
 | riot_fed | 45% | Fed the bread riot (supplies or bakers). |

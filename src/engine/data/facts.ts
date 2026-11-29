@@ -28,7 +28,6 @@ export const FACTS = {
   // Economy
   bank_paid_loan: "Let Ostrander's buy part of the guild's Weighhouse note.",
   // Act I: the wider cast
-  vorn_fixed_board: 'Vorn fixed the spelling on your notice board herself.',
   vorn_told: 'Told Vorn when the silver wagons would leave.',
   vorn_honest: 'Asked Vorn straight out whether the bank wants the silver to fail.',
   riot_fed: 'Fed the bread riot (supplies or bakers).',

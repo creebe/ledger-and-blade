@@ -66,7 +66,7 @@ export const DATES: DateDef[] = [
     once: true,
     npcs: ['coster'],
     text: () =>
-      "Coster's clerk comes for the first payment on the guild's note. Coster does not expect it to be late, and he has said so in writing.",
+      "Coster's clerk comes for the first payment on the guild's note.",
     available: (s) => s.week <= 2 && s.loans.length > 0 && s.loans[0].dueWeek - s.week >= 3,
     due: (s) => s.loans[0]?.dueWeek,
     targets: (s) => [{ kind: 'loanPaid' }, { kind: 'crowns', at: round10(weeklyCosts(s)) }],

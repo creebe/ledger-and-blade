@@ -311,14 +311,10 @@ export const CAST_STORY: EventDef[] = [
     window: [10, 14],
     chance: 0.5,
     condition: (s) => !!s.flags.silver_accepted && !s.flags.silver_delivered && !s.flags.silver_lost,
-    title: 'The Notice Board',
+    title: 'Vorn Asks About the Silver',
     speaker: 'Factor Vorn',
-    text: (s) =>
-      'Vorn calls in on her way back from the river, with ink on her fingers and a ledger under her arm.' +
-      (s.flags.vorn_fixed_board
-        ? ' She looks at your notice board first, sees that her correction has survived, and seems pleased.'
-        : " She looks at your notice board first. 'Carriage' is still spelled wrong, so she takes out a pen and fixes it without asking.") +
-      '\n\n"I hear you\'ve taken the Crown\'s silver," she says. "I\'d like to know when it leaves. The bank has a factor waiting at Anselm, and he hates waiting."',
+    text: () =>
+      'Vorn calls in on her way back from the river.\n\n"I hear you\'ve taken the Crown\'s silver," she says. "I\'d like to know when it leaves. The bank has a factor waiting at Anselm, and he hates waiting."',
     choices: (s) =>
       [
         {
