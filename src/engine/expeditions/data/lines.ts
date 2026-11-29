@@ -385,7 +385,7 @@ export const LINES: Record<string, string[]> = {
   eel_hit: ['{m} comes up out of the water and bites {t}.', '{m} lashes {t} with its whole body.', '{m} drags {t} toward the water.'],
   eel_miss: ['{m} snaps at {t} and misses.', '{t} jumps back as the eel strikes.'],
   eel_crit: ['{m} gets {t} by the leg and pulls them under. {t} comes back up with the leg badly hurt.'],
-  spider_hit: ['{m} bites {t}, and the bite goes numb straight away.', '{m} drops onto {t} from above.', "{m}'s fangs go through {t}'s sleeve."],
+  spider_hit: ['{m} bites {t}. The bite goes numb at once.', '{m} drops onto {t} from above.', "{m}'s fangs go through {t}'s sleeve."],
   spider_miss: ['{m} strikes at {t} and hits the floor.', '{t} gets an arm up just in time.'],
   spider_crit: ['{m} sinks both fangs into {t} and holds on.'],
   hog_hit: ['{m} slams into {t}.', '{m} gores {t} with a tusk.', '{m} tramples {t}.'],
@@ -664,7 +664,7 @@ export const LINES: Record<string, string[]> = {
   ],
   change_take: [
     '{a} is too tired to fight off what the Sink is doing to them, and it changes them.',
-    '{a} is worn out, and the Sink changes them straight away.',
+    '{a} is worn out, and the Sink changes them at once.',
     '{a} is too spent to fight the change, so it comes on without a fever.',
   ],
   storm_fingers: [

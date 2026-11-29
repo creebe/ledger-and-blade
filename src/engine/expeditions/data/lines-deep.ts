@@ -242,7 +242,7 @@ export const DEEP_LINES: Record<string, string[]> = {
   ],
   'boss_won:kell': [
     "The Trevick level is taken. The silver vein is free to work.",
-    "It is over. The claim-jumpers have gone up the ladder, and Gaffer Moyle's chair is empty.",
+    "It is over. The claim-jumpers have gone up the ladder.",
   ],
   moyle_after: [
     "New claim-jumpers have moved into the Trevick level. One of them sits in Moyle's chair.",

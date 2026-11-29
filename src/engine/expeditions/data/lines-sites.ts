@@ -306,7 +306,7 @@ export const SITE_LINES: Record<string, string[]> = {
     "They reach the ford the job was about. People with crossbows are waiting on the far side.",
   ],
   goal_wenmouth: [
-    "{a} gets {g}, which is what they came for, and checks it twice.",
+    "{a} finds {g}, which is what they came for.",
     "{a} finds {g} where the job said it would be, buried in the sand under a cart wheel.",
   ],
   camp_wenmouth: [
@@ -674,7 +674,7 @@ export const SITE_LINES: Record<string, string[]> = {
   'wipe_death:overland': [
     "{a} is left behind in {p}.",
     "{a}'s body stays in {p}.",
-    "{a} dies where they lie, with no one left to carry them.",
+    "{a} dies where they lie. The survivors leave the body in {p}.",
   ],
 
   // ---- exposure away from the Sink ----
@@ -833,7 +833,7 @@ export const SITE_LINES: Record<string, string[]> = {
     "They climb back up the hill with the haul.",
   ],
   'turn_back:kell': [
-    "The climb back out of the mine is long, and they keep looking behind them.",
+    "They start the long climb back out of the mine.",
     "They retrace their steps up the galleries.",
   ],
   'turn_back:overland': [
@@ -885,10 +885,10 @@ export const SITE_LINES: Record<string, string[]> = {
     "When {a} comes round, the fight is long over. They get the survivors back onto the road.",
   ],
   'lost_all:town': [
-    "Nobody comes back to the hall. Jory waits up all night, then goes out to ask.",
+    "The whole squad is lost in the city. Jory waits up all night, then goes out to ask.",
   ],
   'lost_all:overland': [
-    "Nobody comes back from {p}. A month later a carter brings the news to Tallow Street.",
+    "The whole squad is lost in {p}. A month later a carter brings the news to Tallow Street.",
   ],
   'lost_home:town': [
     "They are caught within sight of Tallow Street. Fewer of them reach the hall than went out, and they lose some of the haul.",
