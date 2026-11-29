@@ -44,7 +44,7 @@ export function dismissMember(s: GameState, id: string): string | undefined {
   m.causeOfDeath = 'Dismissed';
   m.loadout = { consumables: [] };
   for (const o of living(s)) o.morale = clamp(o.morale - 3, 0, 100);
-  addDispatch(s, 'roster', `${m.name} was dismissed`, ['The others notice.']);
+  addDispatch(s, 'roster', `${m.name} was dismissed`, ['Everyone else in the guild loses a little morale.']);
   return undefined;
 }
 

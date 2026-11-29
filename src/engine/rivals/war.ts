@@ -348,15 +348,15 @@ export function resolveOperation(state: GameState, c: Contract, won: boolean, su
     if (won) {
       r.crowns = Math.max(0, r.crowns - c.reward);
       r.renown = Math.max(0, r.renown - 3);
-      summary.push(`${name} lost the job, and renown with it. Heat +5`);
-    } else summary.push(`${name} know who tried. Heat +3`);
+      summary.push(`${name} lost the job and some renown. Heat +5`);
+    } else summary.push(`You missed the job, and ${name} know it was you. Heat +3`);
   } else if (op.kind === 'raid') {
     raiseFeud(state, op.rival, 20);
     state.heat = clamp(state.heat + (won ? 10 : 6), 0, 100);
     if (won) {
       r.crowns = Math.max(0, r.crowns - c.reward);
       r.strength = Math.max(0, r.strength - 1);
-      summary.push(`${name} are poorer and angrier. Heat +10`);
+      summary.push(`${name} lost money and strength, and the feud is worse. Heat +10`);
     } else summary.push(`The raid failed, and ${name} know it was you. Heat +6`);
   } else if (op.kind === 'kill') {
     if (won && op.target && state.npcs[op.target].status === 'alive') {

@@ -37,13 +37,13 @@ export const FIELD_EVENTS: EventDef[] = [
     title: 'The Bridge Is Out',
     weight: 2,
     member: onRoad,
-    text: (s, m) => `A coal carter comes into the yard with mud up to his knees. The river is up, he says, and the bridge on the way to ${placeOf(s, m)} has gone. ${first(m)} has the squad packed and wants to know which way to go before they leave.`,
+    text: (s, m) => `A coal carter comes into the yard. He says the river is up and the bridge on the way to ${placeOf(s, m)} has gone. ${first(m)} has the squad packed and wants to know which way to go.`,
     choices: (s, m) => {
       const ms = missionOf(s, m);
       const p = squadCheck(s, ms, 'endurance', 8 + (ms?.contract.threat ?? 3));
       return [
-        { label: 'Send them by the marsh road', detail: 'No delay, but the squad will face Swamp as well.', effects: { mission: { tag: 'swamp' }, log: 'They took the marsh road, as ordered, because the bridge was out.' }, resultText: 'The carter says the reeds are only waist-deep for most of the way, and nobody believes him.' },
-        { label: 'Tell them to wait for the ferry', detail: `One week's delay. Costs ${squadOf(s, ms).length} supplies, bought at the crossing.`, effects: { mission: { delay: 1, supplies: -squadOf(s, ms).length }, log: 'They waited a week for the ferry, as ordered.' }, resultText: 'They set out expecting to spend a week in a ferryman\'s barn.' },
+        { label: 'Send them by the marsh road', detail: 'No delay, but the squad will face Swamp as well.', effects: { mission: { tag: 'swamp' }, log: 'They took the marsh road, as ordered, because the bridge was out.' }, resultText: 'The squad sets out by the marsh road.' },
+        { label: 'Tell them to wait for the ferry', detail: `One week's delay. Costs ${squadOf(s, ms).length} supplies, bought at the crossing.`, effects: { mission: { delay: 1, supplies: -squadOf(s, ms).length }, log: 'They waited a week for the ferry, as ordered.' }, resultText: 'The squad sets out for the ferry crossing, a week behind.' },
         {
           label: 'Tell them to ford the river',
           detail: `Endurance check (${pct(p)}). Failure: someone is swept off their feet and everyone arrives exhausted.`,
@@ -51,7 +51,7 @@ export const FIELD_EVENTS: EventDef[] = [
           effects: { log: 'They forded the flooded river, roped together, as ordered.' },
           failEffects: { mission: { wounds: 14, fatigue: 15 }, log: 'Fording the river nearly drowned one of them.' },
           resultText: 'At the river they rope themselves together and get across, soaked to the chest.',
-          failText: 'At the river the current takes someone off their feet, and it takes the rest of them to drag the poor soul out.',
+          failText: 'At the river the current knocks someone off their feet. The others drag them out half-drowned.',
         },
       ];
     },
@@ -61,22 +61,22 @@ export const FIELD_EVENTS: EventDef[] = [
     title: 'A Deserter at the Door',
     weight: 2,
     member: (s, m) => onRoad(s, m) && !!missionOf(s, m)?.contract.hidden.some((h) => !h.revealed),
-    text: (s, m) => `A nervous man is waiting at the hall door as the squad gets ready for ${placeOf(s, m)}. He says he ran from the people they're going there to deal with, and he'll tell them what he knows if they make it worth his while.`,
+    text: (s, m) => `A man is waiting at the hall door as the squad gets ready for ${placeOf(s, m)}. He says he deserted from the people they're going to fight, and he'll tell them what he knows for a price.`,
     choices: (s, m) => {
       const ms = missionOf(s, m);
       const p = squadCheck(s, ms, 'guile', 11);
       return [
-        { label: 'Pay him', detail: '−20 crowns. Reveals what the squad will face.', requires: { crowns: 20 }, effects: { crowns: -20, mission: { reveal: true }, log: 'Before they left, a deserter sold them the truth about what lay ahead.' }, resultText: 'He talks fast and keeps looking up and down Tallow Street.' },
+        { label: 'Pay him', detail: '−20 crowns. Reveals what the squad will face.', requires: { crowns: 20 }, effects: { crowns: -20, mission: { reveal: true }, log: 'Before they left, a deserter sold them the truth about what lay ahead.' }, resultText: 'He tells the squad what they will face, then leaves quickly.' },
         {
           label: 'Talk it out of him',
           detail: `Guile check (${pct(p)}). Success reveals everything for free.`,
           check: { approach: 'guile', difficulty: 11 },
           effects: { mission: { reveal: true }, log: `Before they left, ${first(m)} talked a deserter into telling them what lay ahead.` },
           failEffects: { heat: 2 },
-          resultText: 'A couple of drinks later, he tells them everything he knows and a good deal he doesn\'t.',
+          resultText: 'After a couple of drinks he tells them everything he knows.',
           failText: 'He takes fright and bolts down Tallow Street.',
         },
-        { label: 'Send him on his way', effects: {}, resultText: 'He goes off down the street, and the squad sets out the other way.' },
+        { label: 'Send him on his way', effects: {}, resultText: 'He goes off down the street.' },
       ];
     },
   },
@@ -85,7 +85,7 @@ export const FIELD_EVENTS: EventDef[] = [
     title: 'Watched',
     weight: 2,
     member: onRoad,
-    text: (_s, m) => `The stable boy says a pair of riders have been watching the yard for two days from the corner of Tallow Street. They're there now, with their horses saddled. ${first(m)} thinks they mean to follow the squad out, because somebody wants to know when it arrives.`,
+    text: (_s, m) => `The stable boy says a pair of riders have been watching the yard for two days from the corner of Tallow Street. Their horses are saddled. ${first(m)} thinks they mean to follow the squad and warn whoever is waiting at the job.`,
     choices: (s, m) => {
       const ms = missionOf(s, m);
       const t = ms?.contract.threat ?? 3;
@@ -96,10 +96,10 @@ export const FIELD_EVENTS: EventDef[] = [
           label: 'Ambush them on the road',
           detail: `Assault check (${pct(pa)}). Success makes the fights there easier. Failure: someone is hurt.`,
           check: { approach: 'assault', difficulty: 14 + t * 1.5 },
-          effects: { mission: { chain: 0.85 }, log: 'They ambushed the riders who followed them out of town. Nobody went ahead to warn the enemy.' },
+          effects: { mission: { chain: 0.85 }, log: 'They ambushed the riders who followed them out of town, so the enemy got no warning.' },
           failEffects: { mission: { wounds: 16 }, log: 'They tried to ambush the riders who followed them out of town and came off worse.' },
-          resultText: 'The riders never report back to whoever sent them.',
-          failText: 'The riders were expecting it.',
+          resultText: 'The squad catches the riders on the road. The enemy will get no warning.',
+          failText: 'The riders were ready for an ambush, and someone in the squad is hurt.',
         },
         {
           label: 'Lose them in the hills',
@@ -110,7 +110,7 @@ export const FIELD_EVENTS: EventDef[] = [
           resultText: 'By the second morning out, the riders are gone.',
           failText: 'The riders stay with them all the way.',
         },
-        { label: 'Let them follow', detail: 'The enemy will be expecting them (the fights there will be harder).', effects: { mission: { chain: 1.1 }, log: 'Riders followed them from the yard all the way there. The enemy was expecting them.' }, resultText: 'The squad rides out, and the two riders fall in behind.' },
+        { label: 'Let them follow', detail: 'The enemy will be expecting them (the fights there will be harder).', effects: { mission: { chain: 1.1 }, log: 'Riders followed them from the yard all the way there. The enemy was expecting them.' }, resultText: 'The squad rides out with the two riders behind them.' },
       ];
     },
   },
@@ -119,10 +119,10 @@ export const FIELD_EVENTS: EventDef[] = [
     title: 'A Local Guide',
     weight: 1.5,
     member: onRoad,
-    text: (s, m) => `An old drover is drinking in the hall after a sale. He hears where the squad is bound and offers to take them to ${placeOf(s, m)} by the sheep tracks, which he swears are quicker and drier than the road.`,
+    text: (s, m) => `An old drover is drinking in the hall after a sale. He hears where the squad is bound and offers to take them to ${placeOf(s, m)} by the sheep tracks. He says they are quicker and drier than the road.`,
     choices: [
-      { label: 'Hire the guide', detail: '−25 crowns. The squad arrives fresher and better placed (the fights a little easier).', requires: { crowns: 25 }, effects: { crowns: -25, mission: { difficulty: 0.94, fatigue: -15 }, log: 'An old drover guided them by the back ways.' }, resultText: 'He finishes his drink and whistles for his dog. He says he knows every sheep track in the hills.' },
-      { label: 'Decline', effects: {}, resultText: 'He shrugs and orders another. The squad will keep to the road.' },
+      { label: 'Hire the guide', detail: '−25 crowns. The squad arrives fresher and better placed (the fights a little easier).', requires: { crowns: 25 }, effects: { crowns: -25, mission: { difficulty: 0.94, fatigue: -15 }, log: 'An old drover guided them by the back ways.' }, resultText: 'He finishes his drink and goes with the squad.' },
+      { label: 'Decline', effects: {}, resultText: 'The squad will keep to the road.' },
     ],
   },
   {
@@ -130,10 +130,10 @@ export const FIELD_EVENTS: EventDef[] = [
     title: 'A Wounded Carter',
     weight: 1.5,
     member: onRoad,
-    text: (_s, m) => `A carter limps into the yard on a broken leg while ${first(m)} is loading up. His wagon is on its side a mile out, on the road the squad is about to take. Bandits, he says, two days ago.`,
+    text: (_s, m) => `A carter limps into the yard on a broken leg while ${first(m)} is loading up. He says bandits overturned his wagon two days ago, a mile out on the road the squad is about to take.`,
     choices: [
-      { label: 'Help him', detail: '−3 supplies. Renown +1, the squad feels good about it (morale).', requires: { supplies: 3 }, effects: { supplies: -3, renown: 1, mission: { fatigue: 5 }, log: 'Before they set out, they splinted a carter\'s leg, and they righted his wagon on the way past.' }, resultText: 'He promises to tell everyone at the market.' },
-      { label: 'Leave him', effects: {}, resultText: 'Somebody else will see to him, probably.' },
+      { label: 'Help him', detail: '−3 supplies. Renown +1, the squad feels good about it (morale).', requires: { supplies: 3 }, effects: { supplies: -3, renown: 1, mission: { fatigue: 5 }, log: 'Before they set out, they splinted a carter\'s leg, and they righted his wagon on the way past.' }, resultText: 'The squad splints his leg and rights his wagon. He promises to tell everyone at the market.' },
+      { label: 'Leave him', effects: {}, resultText: 'The squad leaves without him.' },
     ],
   },
   {
@@ -144,7 +144,7 @@ export const FIELD_EVENTS: EventDef[] = [
     text: (s, m) =>
       `The pot boy from the Copper Kettle runs in to say that Hobb & Daughters are loading packs in their yard for the same job you've given ${first(m)}: "${missionOf(s, m)?.contract.title}". Isbet Hobb is leading them, and they mean to leave today.` +
       (s.flags.isbet_betrayed && s.npcs.marta?.status === 'alive'
-        ? `\n\nHe says one more thing, looking at his feet. Isbet saw him coming this way and told him to give the guild her mother's regards, and nothing else.`
+        ? `\n\nHe has a message from Isbet. She sends her mother's regards, and nothing else.`
         : ''),
     choices: (s, m) => {
       const ms = missionOf(s, m);
@@ -159,8 +159,8 @@ export const FIELD_EVENTS: EventDef[] = [
           check: { approach: 'endurance', difficulty: 8 + t },
           effects: { mission: { reward: bonus }, log: 'They were ordered to race Hobb & Daughters to the job, and they won.' },
           failEffects: { mission: { fatigue: 20 }, log: 'They were ordered to race Hobb & Daughters, and they wore themselves out doing it.' },
-          resultText: 'Your people get there first, and the patron notices.',
-          failText: 'They lose the race and arrive with blistered feet anyway.',
+          resultText: 'Your people get there first. The patron pays a bonus.',
+          failText: 'They lose the race and arrive exhausted.',
         },
         {
           label: 'Raid their camp on the road',
@@ -168,14 +168,14 @@ export const FIELD_EVENTS: EventDef[] = [
           check: { approach: 'stealth', difficulty: 10 + t },
           effects: { heat: 2, rivalRenown: -3, npc: { id: 'isbet', attitude: -10 }, log: "On the first night out, they cut the girths on Hobb & Daughters' saddles." },
           failEffects: { heat: 5, mission: { wounds: 14 }, npc: { id: 'isbet', attitude: -15 }, log: "On the first night out, they were caught creeping into the Hobbs' camp." },
-          resultText: "Isbet Hobb's squad wakes up on the first morning to cut girths and scattered horses.",
-          failText: 'Isbet was waiting for them.',
+          resultText: "On the first night, your people cut the girths on the Hobbs' saddles and scatter their horses.",
+          failText: 'Isbet was waiting for them. There is a fight.',
         },
         {
           label: 'Let them go first',
           detail: 'They will have stirred things up (the fights there will be harder).',
           effects: { mission: { chain: 1.1 } },
-          resultText: s.flags.isbet_betrayed ? 'The Hobbs are out of town by noon. Isbet rides past the hall door and does not turn her head.' : 'The Hobbs are out of town by noon.',
+          resultText: s.flags.isbet_betrayed ? 'The Hobbs are out of town by noon. Isbet rides past the hall door without looking at it.' : 'The Hobbs are out of town by noon.',
         },
       ];
     },
@@ -185,9 +185,9 @@ export const FIELD_EVENTS: EventDef[] = [
     title: 'The Weather Turns',
     weight: 2,
     member: (s, m) => onRoad(s, m) && ['Autumn', 'Winter'].includes(seasonOf(s.week)),
-    text: (s, m) => `A drover just in from ${placeOf(s, m)} says ${seasonOf(s.week) === 'Winter' ? 'snow' : 'freezing rain'} has set in out there. ${first(m)} wants to know before they go whether to push on through it or find somewhere dry and wait.`,
+    text: (s, m) => `A drover just in from ${placeOf(s, m)} says ${seasonOf(s.week) === 'Winter' ? 'snow' : 'freezing rain'} has set in out there. ${first(m)} wants to know whether to push on through it or shelter and wait.`,
     choices: (s, m) => [
-      { label: 'Tell them to push on', detail: 'Everyone arrives tired (fatigue +15).', effects: { mission: { fatigue: 15 }, log: 'They marched through the storm, as ordered.' }, resultText: 'They tie their hoods down and set off.' },
+      { label: 'Tell them to push on', detail: 'Everyone arrives tired (fatigue +15).', effects: { mission: { fatigue: 15 }, log: 'They marched through the storm, as ordered.' }, resultText: 'They set off into the weather.' },
       { label: 'Tell them to shelter and wait', detail: `One week's delay. Costs ${squadOf(s, missionOf(s, m)).length} supplies.`, effects: { mission: { delay: 1, supplies: -squadOf(s, missionOf(s, m)).length }, log: 'They sat out the storm in a shepherd\'s hut, as ordered.' }, resultText: 'The drover tells them where to find a shepherd\'s hut on the way.' },
     ],
   },
@@ -201,7 +201,7 @@ export const FIELD_EVENTS: EventDef[] = [
       return `A tinker who came in from ${placeOf(s, m)} saw fresh tracks a mile from the job. ${first(sc)} wants leave to spend a day following them once the squad gets there.`;
     },
     choices: [
-      { label: 'Follow the tracks', detail: 'Reveals what the squad will face, and the fights there are a little easier. Fatigue +10.', effects: { mission: { reveal: true, chain: 0.9, fatigue: 10 }, log: 'They spent a day on the tracks the tinker had seen, and learned what they were walking into.' }, resultText: 'The tinker draws them a map on the back of a bill, which is better than most maps.' },
+      { label: 'Follow the tracks', detail: 'Reveals what the squad will face, and the fights there are a little easier. Fatigue +10.', effects: { mission: { reveal: true, chain: 0.9, fatigue: 10 }, log: 'They spent a day on the tracks the tinker had seen, and learned what they were walking into.' }, resultText: 'The tinker draws them a map of where he saw the tracks.' },
       { label: 'Stay on schedule', effects: {}, resultText: 'They will go straight to the job.' },
     ],
   },
@@ -213,18 +213,18 @@ export const FIELD_EVENTS: EventDef[] = [
     npcs: ['fenn'],
     member: (s, m) => onRoad(s, m) && !!s.flags.silver_abandoned && missionOf(s, m)?.contract.expedition?.site === 'anselm',
     text: (_s, m) =>
-      `A carter in from the coast road tells ${first(m)} that the Crown's wagons are still at Wenmouth ford. They went that far with the Exchequer's own guard to meet the escort the Crown had hired, and the escort never came. When the ships had sailed, the guard took the silver back to the Exchequer's vault and went home. The wagons are still there, empty, and so is a clerk from the Exchequer, who lives in one of them because nobody has told him to come back.`,
+      `A carter in from the coast road tells ${first(m)} that the Crown's wagons are still at Wenmouth ford. The Exchequer's guard took them that far to meet the escort the Crown had hired, and the escort never came. When the ships had sailed, the guard took the silver back to the vault. The empty wagons are still there, with an Exchequer clerk living in one of them. Nobody has ordered him home.`,
     choices: [
       {
         label: 'Bring the clerk home',
         detail: 'Exchequer +3, Fenn +10. The squad stops at the ford for him (fatigue +8).',
         effects: { standing: { exchequer: 3 }, npc: { id: 'fenn', attitude: 10 }, mission: { fatigue: 8 }, log: 'At Wenmouth ford they found the Exchequer clerk, who had been living in an empty Crown wagon since the silver, and sent him home with a carter.' },
-        resultText: 'Fenn writes two lines to thank you, and spends one of them apologizing for the clerk.',
+        resultText: 'Fenn writes to thank you.',
       },
       {
         label: 'Leave him there',
         effects: {},
-        resultText: 'The carter says the clerk seemed happy enough, and he had a stove.',
+        resultText: 'The clerk stays at the ford.',
       },
     ],
   },
@@ -236,18 +236,18 @@ export const FIELD_EVENTS: EventDef[] = [
     npcs: ['fenn'],
     member: (s, m) => onRoad(s, m) && !!s.flags.fenn_ally,
     text: (s, m) =>
-      `A clerk from the Exchequer is in the yard with a writ under the Lord Treasurer's seal. Fenn heard at the table that your people are going to ${placeOf(s, m)}, and the writ lets them change horses at the Crown's post-houses on the way. The clerk mentions that the post-riders wear the Crown's colors, and that ${first(m)}'s squad would be riding with them.`,
+      `A clerk from the Exchequer is in the yard with a writ under the Lord Treasurer's seal. Fenn heard at the table that your people are going to ${placeOf(s, m)}, and the writ lets them change horses at the Crown's post-houses on the way. The post-riders wear the Crown's colors, so the Lower Town will see ${first(m)}'s squad riding with them.`,
     choices: [
       {
         label: 'Take the writ',
         detail: 'The squad arrives fresher (fatigue −15). Lower Town −2: the street sees who they ride with.',
         effects: { standing: { lowertown: -2 }, mission: { fatigue: -15 }, log: "They rode out with the Crown's post-riders on an Exchequer writ, and changed horses at every post-house." },
-        resultText: 'The clerk folds the writ into a leather case and hands it to the squad as if it might go off.',
+        resultText: 'The clerk hands the writ to the squad.',
       },
       {
         label: 'Thank Fenn and walk',
         effects: {},
-        resultText: 'The clerk takes the writ back. He says Fenn will understand, and Fenn probably will.',
+        resultText: 'The clerk takes the writ back. He says Fenn will understand.',
       },
     ],
   },

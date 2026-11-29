@@ -73,7 +73,7 @@ export const CONTRACT_TEMPLATES: ContractTemplate[] = [
     type: 'Survey',
     titles: ['A Survey of the Streets', 'How Wrong the Map Is'],
     patrons: ['exchequer'],
-    description: 'The Exchequer\'s map of Pellam is two hundred years old, and it wants the map checked. Reach the Buried Streets and come back.',
+    description: 'The Exchequer\'s map of Pellam is two hundred years old. It wants to know how accurate it is. Reach the Buried Streets and come back.',
     regions: ['varrow'],
     threat: [3, 3],
     tags: [],
@@ -774,7 +774,7 @@ export const CONTRACT_TEMPLATES: ContractTemplate[] = [
     successFlag: 'tapestry_sold',
     failFlag: 'tapestry_lost',
     expireFlags: ['tapestry_lost'],
-    expire: { title: 'The tapestry stayed in the yard', text: 'You sent no one with the cart. Fenn sold the tapestry in Varrow for a third of its worth, and by the end of the week the whole city knew.' },
+    expire: { title: 'The tapestry stayed in the yard', text: 'You sent no one with the cart. Fenn sold the tapestry in Varrow for a third of its worth. By the end of the week the whole city knew.' },
   },
   {
     id: 'aske_plate',
