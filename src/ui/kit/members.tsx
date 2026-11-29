@@ -12,7 +12,7 @@ export const ASSIGNMENTS: { id: Assignment; label: string; blurb: string }[] = [
   { id: 'rest', label: 'Rest', blurb: 'Recover fatigue and wounds faster. Small morale gain.' },
   { id: 'train', label: 'Train', blurb: '+1 to an attribute every few weeks. Costs crowns each week and adds fatigue. A Training Yard makes it faster and cheaper.' },
   { id: 'rumors', label: 'Gather rumors', blurb: '+1 Intel per week (+2 for Envoys, Infiltrators and Scouts).' },
-  { id: 'labor', label: 'Dock labor', blurb: 'Earn a few crowns, more with higher Might. Tiring, and lowers morale a little.' },
+  { id: 'labor', label: 'Dock labor', blurb: 'Earn a few crowns, more with higher Might. Tiring. Morale falls a little.' },
   { id: 'guard', label: 'Guard the hall', blurb: 'Stay home and watch the hall. Each guard makes theft, arson and attacks on the hall less likely to succeed. Guards also help catch spies. A little tiring.' },
   { id: 'build', label: 'Build', blurb: 'Help with construction: each builder adds half a week of progress. Tiring.' },
   { id: 'scout', label: 'Scout a contract', blurb: "Reveal a contract's hidden tags by week's end. Scouts, Skirmishers and Infiltrators reveal all of them; others reveal one." },

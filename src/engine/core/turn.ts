@@ -328,7 +328,7 @@ function economyPhase(s: GameState) {
         loan.principal += 20;
         applyStanding(s, loan.lender, -8);
         addDispatch(s, 'warning', 'Missed loan payment!', [
-          `You could not pay the ${due} crowns ${credit ? `still due (${credit} of the ${full} were paid early)` : 'due'}. A 20-crown penalty was added to the loan, and the Weighhouse likes you less.`,
+          `You could not pay the ${due} crowns ${credit ? `still due (${credit} of the ${full} were paid early)` : 'due'}. A 20-crown penalty was added to the loan. Weighhouse standing −8.`,
           `Missed payments: ${loan.missed} of 3. At 3, your assets will be seized. The next payment is due in week ${nextDue}.`,
         ]);
       }

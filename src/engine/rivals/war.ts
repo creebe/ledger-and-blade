@@ -321,7 +321,7 @@ function operationContract(state: GameState, id: RivalId, kind: 'intercept' | 'r
   c.threat = clamp(Math.round(2 + r.strength / 4 + (kind === 'kill' ? 3 : kind === 'raid' ? 1 : 0)), 2, 9);
   if (kind === 'intercept') {
     c.title = `Beat ${name} to a job`;
-    c.description = `${name} have a collection lined up on the Drover's Road. Get there first, do the job yourselves, and send them home empty-handed.`;
+    c.description = `${name} have a collection lined up on the Drover's Road. Get there first and take the job and its pay.`;
     c.reward = 70 + Math.round(r.renown * 3);
   } else if (kind === 'raid') {
     c.title = `Raid ${SHIPMENT[id]}`;
@@ -331,7 +331,7 @@ function operationContract(state: GameState, id: RivalId, kind: 'intercept' | 'r
   } else {
     const who = target ? NPCS[target].name : name;
     c.title = `The death of ${who}`;
-    c.description = `${who} has to die, somewhere quiet, in a way nobody can prove. If it goes wrong, everyone will know who sent you.`;
+    c.description = `Kill ${who} quietly, so it can't be proved. If it goes wrong, everyone will know who sent you.`;
     c.reward = 0;
   }
   return c;
@@ -400,7 +400,7 @@ export function afterLeaderDies(state: GameState, id: RivalId, who: NpcId) {
   } else if (id === 'ninth') {
     r.active = false;
     for (const m of living(state)) if (m.traits.includes('veteran')) m.loyalty = clamp(m.loyalty - 12, 0, 100);
-    addDispatch(state, 'rival', 'The Ninth break up', ['Without Mayne the company falls apart within a week. The veterans in your guild liked him, and their loyalty to you falls.']);
+    addDispatch(state, 'rival', 'The Ninth break up', ['Without Mayne the company falls apart within a week. The veterans in your guild liked him. Their loyalty to you falls.']);
   } else {
     r.active = false;
     r.dormantUntil = state.week + 12;

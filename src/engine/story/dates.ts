@@ -89,7 +89,7 @@ export function datesPhase(s: GameState) {
   // a twist, or a character it names is gone: the Date is called off
   const gone = (d.npcs ?? []).some((id) => s.npcs[id]?.status !== 'alive');
   if (d.cancel?.when(s) || gone) {
-    const text = d.cancel?.when(s) ? d.cancel.text : (d.gone ?? `${d.who} will not be coming after all.`);
+    const text = d.cancel?.when(s) ? d.cancel.text : (d.gone ?? `${d.who} has called it off.`);
     addDispatch(s, 'date', `${d.title}: called off`, [typeof text === 'function' ? text(s) : text]);
     s.dates.past.push({ id: a.id, week: s.week, outcome: 'cancelled' });
     s.dates.current = undefined;

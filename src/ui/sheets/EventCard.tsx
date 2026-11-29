@@ -147,7 +147,7 @@ export function EventCard({ ev, done }: { ev: GameEvent; done?: boolean }) {
                   {chk && (
                     <span className="small check">
                       <Icon name={c.check!.approach} size={14} style={{ color: ap(c.check!.approach) }} /> {APPROACH_INFO[c.check!.approach].name} check: <b>{pct(chk.chance)}</b>
-                      {chk.who ? ` (${chk.who.split(' ')[0]} tries)` : mission ? '' : ' (no one at home to try: your people are away)'}
+                      {chk.who ? ` (${chk.who.split(' ')[0]} tries)` : mission ? '' : ' (your people are all away)'}
                     </span>
                   )}
                   {blocked && <span className="small bad">{blocked}</span>}

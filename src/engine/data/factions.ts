@@ -19,7 +19,7 @@ export const FACTIONS: Record<FactionId, FactionDef> = {
     color: '#7a2e2e',
     sigil: '♛',
     who: "The Crown's treasury and officers, effectively the government of the realm.",
-    stance: 'It is desperate to keep paying the bank without losing the realm, and it will squeeze anyone to manage it.',
+    stance: 'It will squeeze anyone to keep paying the bank without losing the realm.',
     perks: 'Holds your charter. At −60 or below, the charter is at risk. Heat falls faster when standing is high.',
   },
   weighhouse: {
@@ -39,7 +39,7 @@ export const FACTIONS: Record<FactionId, FactionDef> = {
     color: '#2e4a6b',
     sigil: '⛁',
     who: 'The foreign bank the realm owes. It has offices in Varrow and agents everywhere.',
-    stance: 'It is the Debt.',
+    stance: "It wants the Debt paid, or the realm's property in its place.",
     perks: 'Pays the best for collection work. High standing makes the Lower Town hate you.',
   },
   lowertown: {
@@ -49,7 +49,7 @@ export const FACTIONS: Record<FactionId, FactionDef> = {
     color: '#4f6b3a',
     sigil: '⚒',
     who: "Varrow's laborers, porters and small trades, crowded below the walls.",
-    stance: 'They pay the taxes that service the debt, and they are close to riot.',
+    stance: 'They pay the taxes that service the debt. They riot when Unrest gets too high.',
     perks: 'Better standing means cheaper and better recruits. The Unrest clock rises when they are angry.',
   },
   oda: {
@@ -58,8 +58,8 @@ export const FACTIONS: Record<FactionId, FactionDef> = {
     short: "Saint Oda's",
     color: '#3f6b6b',
     sigil: '✚',
-    who: 'The hospital church by the river gate. It runs the almshouse, the fever ward and most of the city\'s funerals.',
-    stance: 'It preaches against usury on Sundays, and on weekdays it takes the bank\'s donations, because firewood costs money.',
+    who: 'The hospital church by the river gate. It runs the almshouse and the fever ward.',
+    stance: 'It preaches against usury, but it takes the bank\'s donations to pay for firewood.',
     perks: 'Better standing helps your wounded mend: +2 health a week at 20, +4 at 40.',
   },
   fourteen: {
@@ -69,7 +69,7 @@ export const FACTIONS: Record<FactionId, FactionDef> = {
     color: '#6b3f2e',
     sigil: '♜',
     who: 'The fourteen founding families of the realm. Their castles and estates are pledged to the bank as collateral for the Debt.',
-    stance: 'They want to keep their land and their names. Some would pay the bank anything to do it, and some would rather burn the treaty.',
+    stance: 'They want to keep their land and their names. Some would pay the bank anything to do it. Others want the treaty torn up.',
     perks: 'At 25 or more, a family vouches for the guild: +1 Influence every four weeks. Their work often costs standing with Ostrander\'s.',
   },
   mudlarks: {
@@ -79,7 +79,7 @@ export const FACTIONS: Record<FactionId, FactionDef> = {
     color: '#5a5a48',
     sigil: '⚓',
     who: 'River scavengers, fences and smugglers who work the mud flats below the toll chain at low tide.',
-    stance: 'Every crown the bank takes at the chain is a crown they could have made going round it.',
+    stance: "They make their living by moving goods round the bank's toll chain.",
     perks: 'At 20 or more, supplies cost 10% less through the river market. At −25 or worse, things go missing from your stores.',
   },
 };
@@ -102,7 +102,7 @@ export const RIVALS: Record<RivalId, { name: string; short: string; who: string;
   ninth: {
     name: 'The Ninth',
     short: 'Ninth want it',
-    who: 'A royal regiment at Cassel Ford, disbanded by the peace treaty and working ever since as a free company. Captain Rufus Mayne was a sergeant then.',
+    who: 'A royal regiment that fought at Cassel Ford. The peace treaty disbanded it, and it has worked as a free company since. Captain Rufus Mayne was a sergeant then.',
     color: '#4a4a5e',
     sigil: '⚑',
   },
@@ -117,7 +117,7 @@ export const RIVALS: Record<RivalId, { name: string; short: string; who: string;
 
 export const CLOCKS: Record<ClockId, { name: string; description: string; bad: 'high' | 'low' }> = {
   arrears: { name: 'Arrears', description: 'How far behind the Crown is on its payments to the bank.', bad: 'high' },
-  leverage: { name: 'Leverage', description: "How much of the realm Ostrander's owns: offices, tolls, castles.", bad: 'high' },
+  leverage: { name: 'Leverage', description: "How much of the realm Ostrander's owns, such as offices, tolls and castles.", bad: 'high' },
   unrest: { name: 'Unrest', description: 'How close the Lower Town is to open revolt.', bad: 'high' },
   cointrust: { name: 'Coin Trust', description: 'Whether people still trust the Crown Penny. When it falls, prices rise.', bad: 'low' },
 };
@@ -127,6 +127,6 @@ export const REGIONS: Record<string, { name: string; travel: number; description
   drovers: { name: "Drover's Road", travel: 1, description: 'Cattle road through the hills east of the city.' },
   harrowmere: { name: 'Harrowmere', travel: 1, description: 'A lake town with an old bridge.' },
   kell: { name: 'Kell Mines', travel: 1, description: 'Silver workings in the northern hills, half of them flooded.' },
-  saltfens: { name: 'The Saltfens', travel: 2, description: 'Marshes along the estuary, rich in reagents and fever.' },
+  saltfens: { name: 'The Saltfens', travel: 2, description: 'Marshes along the estuary. Rich in reagents, and fever is common.' },
   anselm: { name: 'Port Anselm', travel: 2, description: "The coast port where Ostrander's ships take on the Crown's silver." },
 };

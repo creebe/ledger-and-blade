@@ -17,7 +17,7 @@ export const PROFESSIONS: Record<ProfessionId, ProfessionDef> = {
   vanguard: {
     id: 'vanguard',
     name: 'Vanguard',
-    blurb: 'A front-line fighter who can carry heavy armor all day without complaining.',
+    blurb: 'A front-line fighter in heavy armor. Strong in Assault and Endurance.',
     base: { might: 7, finesse: 4, wits: 3, resolve: 6 },
     aptitude: { assault: 4, endurance: 3 },
     wage: 9,
@@ -26,7 +26,7 @@ export const PROFESSIONS: Record<ProfessionId, ProfessionDef> = {
   skirmisher: {
     id: 'skirmisher',
     name: 'Skirmisher',
-    blurb: 'A quick fighter who works the flanks and is at home in rough country.',
+    blurb: 'A quick fighter who works the flanks. Good at Assault and Stealth.',
     base: { might: 5, finesse: 7, wits: 4, resolve: 4 },
     aptitude: { assault: 2, stealth: 2, endurance: 1 },
     wage: 8,
@@ -35,7 +35,7 @@ export const PROFESSIONS: Record<ProfessionId, ProfessionDef> = {
   marksman: {
     id: 'marksman',
     name: 'Marksman',
-    blurb: 'A bow or crossbow specialist, at their best against anything they can see coming.',
+    blurb: 'A bow or crossbow specialist. Strong in Assault.',
     base: { might: 4, finesse: 7, wits: 5, resolve: 4 },
     aptitude: { assault: 3, stealth: 1 },
     wage: 9,
@@ -44,7 +44,7 @@ export const PROFESSIONS: Record<ProfessionId, ProfessionDef> = {
   arcanist: {
     id: 'arcanist',
     name: 'Arcanist',
-    blurb: 'Trained at the college to turn reagents into fire or frost on demand, and paid accordingly.',
+    blurb: 'Trained at the college to turn reagents into fire or frost. The best at Arcana, and the most expensive to pay.',
     base: { might: 2, finesse: 4, wits: 8, resolve: 5 },
     aptitude: { arcana: 5, guile: 1 },
     arcane: true,
@@ -54,7 +54,7 @@ export const PROFESSIONS: Record<ProfessionId, ProfessionDef> = {
   chaplain: {
     id: 'chaplain',
     name: 'Chaplain',
-    blurb: 'Trained as a field physician at Saint Oda\'s. Keeps people alive, and keeps them calm while doing it.',
+    blurb: 'Trained as a field physician at Saint Oda\'s. Keeps the squad alive and calm. Good at Arcana and Endurance.',
     base: { might: 4, finesse: 3, wits: 6, resolve: 7 },
     aptitude: { endurance: 2, arcana: 2, guile: 1 },
     arcane: true,
@@ -64,7 +64,7 @@ export const PROFESSIONS: Record<ProfessionId, ProfessionDef> = {
   scout: {
     id: 'scout',
     name: 'Scout',
-    blurb: 'A tracker and pathfinder, good at noticing things before they turn into problems.',
+    blurb: 'A tracker and pathfinder who spots trouble early. Strong in Stealth.',
     base: { might: 4, finesse: 6, wits: 6, resolve: 4 },
     aptitude: { stealth: 3, endurance: 2 },
     wage: 8,
@@ -73,7 +73,7 @@ export const PROFESSIONS: Record<ProfessionId, ProfessionDef> = {
   envoy: {
     id: 'envoy',
     name: 'Envoy',
-    blurb: 'Talks the squad out of trouble, usually for less than a fight would have cost.',
+    blurb: 'Talks the squad out of trouble. The best at Guile.',
     base: { might: 3, finesse: 4, wits: 7, resolve: 6 },
     aptitude: { guile: 3, endurance: 1 },
     wage: 11,
@@ -82,7 +82,7 @@ export const PROFESSIONS: Record<ProfessionId, ProfessionDef> = {
   infiltrator: {
     id: 'infiltrator',
     name: 'Infiltrator',
-    blurb: 'Good with locks and rooftops, and with a knife when it comes to that.',
+    blurb: 'Good with locks, rooftops and knives. The best at Stealth.',
     base: { might: 4, finesse: 8, wits: 5, resolve: 3 },
     aptitude: { stealth: 4, guile: 2 },
     wage: 10,
@@ -92,8 +92,8 @@ export const PROFESSIONS: Record<ProfessionId, ProfessionDef> = {
 
 export const APPROACH_INFO: Record<Approach, { name: string; icon: string; blurb: string }> = {
   assault: { name: 'Assault', icon: '⚔', blurb: 'Brute force. Every member fights, so numbers and good weapons matter.' },
-  stealth: { name: 'Stealth', icon: '☾', blurb: 'Quiet and unseen. The clumsiest member drags everyone down, and heavy armor makes noise.' },
+  stealth: { name: 'Stealth', icon: '☾', blurb: 'Staying unseen. The clumsiest member drags everyone down. Heavy armor makes noise.' },
   guile: { name: 'Guile', icon: '✒', blurb: 'Talk, bribe, deceive. The best talker leads and the rest support.' },
-  endurance: { name: 'Endurance', icon: '⛰', blurb: 'Hard roads, cold and hunger. Everyone must keep up, and fatigue hurts.' },
+  endurance: { name: 'Endurance', icon: '⛰', blurb: 'Hard roads, cold and hunger. Everyone must keep up. Fatigue hurts.' },
   arcana: { name: 'Arcana', icon: '✶', blurb: 'Spellwork. Only trained Arcanists and Chaplains contribute fully.' },
 };

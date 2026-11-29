@@ -243,7 +243,7 @@ export function PrepSheet({ contractId }: { contractId: string }) {
       </Section>
 
       <Section title={`The squad, front to back (${size.min === size.max ? size.max : `${size.min} to ${size.max}`})`}>
-        <p className="tiny muted">Positions 1 and 2 are in front. They can fight with blades, and most enemies attack them. Bows and spells work from further back. Tap a member to change their gear.</p>
+        <p className="tiny muted">Positions 1 and 2 are in front. They can fight with blades. Most enemies attack them. Bows and spells work from further back. Tap a member to change their gear.</p>
         {Array.from({ length: size.max }, (_, i) => {
           const m = squad[i];
           const ok = m ? DELVER_PROFS[m.profession].ranks.includes(i + 1) : true;
