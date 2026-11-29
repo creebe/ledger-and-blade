@@ -8,9 +8,9 @@ Lines the expedition rules write: the Down below row in the week report, squad c
 |---|---|
 | `engine/expeditions/dive.ts#fill.1` | [IF quiet]  [ELSE] {t.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''))} [END] |
 | `engine/expeditions/dive.ts#snapSquad.1` | [IF a.state is 'dead'] dead [ELSE IF a.state is 'down'] down [ELSE IF a.fatigue >= 100] out [ELSE IF a.fatigue >= T.fatigue.spent] spent [ELSE] ok [END] |
-| `engine/expeditions/dive.ts#strike.1` | {dmg}[IF weak] , it hates that [ELSE IF strong] , it shrugs [END] |
+| `engine/expeditions/dive.ts#strike.1` | {dmg}[IF weak] , weak to it [ELSE IF strong] , resists it [END] |
 | `engine/expeditions/dive.ts#fight.1` | [IF o.boss] boss_sight [ELSE IF resolve(`sight_${lead.id}`)] sight_{lead.id} [ELSE] sight_{lead.voice ?? 'beast'} [END] |
-| `engine/expeditions/dive.ts#trap.1` | no tools: the long way |
+| `engine/expeditions/dive.ts#trap.1` | no tools: went around |
 | `engine/expeditions/dive.ts#curio.1` | [IF pellam] an Assay seal, 2 purses of coin [ELSE] 3 purses of coin [END] |
 | `engine/expeditions/dive.ts#curio.2` | a lump of ambergris, a purse of coin |
 | `engine/expeditions/dive.ts#curio.3` | a purse of coin, 1 food |
@@ -76,11 +76,11 @@ Lines the expedition rules write: the Down below row in the week report, squad c
 | `engine/expeditions/run.ts#dispatchExpedition.1` | That contract is no longer on the board. |
 | `engine/expeditions/run.ts#cancelExpedition.1` | No such expedition. |
 | `engine/expeditions/run.ts#cancelExpedition.2` | They have already left. |
-| `engine/expeditions/run.ts#cancelExpedition.3` | They have had their last orders at the door. Nobody can call them back now. |
+| `engine/expeditions/run.ts#cancelExpedition.3` | They have had their last orders at the door. It is too late to call them back. |
 | `engine/expeditions/run.ts#buyStores.1` | Nothing to buy. |
 | `engine/expeditions/run.ts#buyStores.2` | That costs {cost} crowns, and the guild has {crowns}. |
 | `engine/expeditions/run.ts#treatExposure.1` | No such member. |
-| `engine/expeditions/run.ts#treatExposure.2` | There is nothing in them to draw out. |
+| `engine/expeditions/run.ts#treatExposure.2` | They have no Exposure to draw out. |
 | `engine/expeditions/run.ts#treatExposure.3` | Saint Oda's asks {T.exposure.treatCost} crowns, and the guild has {crowns}. |
 | `engine/expeditions/run.ts#treatExposure.4` | {member full name} at Saint Oda's |
 | `engine/expeditions/run.ts#treatExposure.5` | {m.name.split(' ')[0]} spends a night in the fever beds and comes back smelling of vinegar. Exposure −{T.exposure.treat}. |
@@ -89,24 +89,23 @@ Lines the expedition rules write: the Down below row in the week report, squad c
 | `engine/expeditions/run.ts#settleExpedition.3` | Week {week} · Died on "{c.title}" in {site.name}: {o.died}. |
 | `engine/expeditions/run.ts#settleExpedition.4` | The guild pays {m.name.split(' ')[0]}'s family {owed} crowns. |
 | `engine/expeditions/run.ts#settleExpedition.5` | {m.name.split(' ')[0]} came back changed: {CHANGES[ch].name.toLowerCase()}. |
-| `engine/expeditions/run.ts#settleExpedition.6` | {m.name.split(' ')[0]} came home with the Sink fever and goes to bed. |
+| `engine/expeditions/run.ts#settleExpedition.6` | {m.name.split(' ')[0]} came home with Sink fever and is in bed. |
 | `engine/expeditions/run.ts#settleExpedition.7` | [IF o.wentDown] went down and got up [END] |
 | `engine/expeditions/run.ts#settleExpedition.8` | [IF tier is 'Triumph'] strong [ELSE IF won] success [ELSE] fail [END] |
 | `engine/expeditions/run.ts#settleExpedition.9` | Brought back {goodsHome.map((g) => (loot[g] is 1 ? GOODS[g].one : `${loot[g]} ${G…}, to sell at the market. |
 | `engine/expeditions/run.ts#settleExpedition.10` | Found {res.crownsFound} crowns in loose coin. |
 | `engine/expeditions/run.ts#settleExpedition.11` | First to reach {ZONES[z].name} (+{bonus} renown). |
-| `engine/expeditions/run.ts#settleExpedition.12` | [IF res.outcome is 'lost'] {cap(MONSTERS[boss.monster].name)} is dead, and nobody who did it came home to say so. [ELSE] {boss.report} [END] |
+| `engine/expeditions/run.ts#settleExpedition.12` | [IF res.outcome is 'lost'] {cap(MONSTERS[boss.monster].name)} is dead, but the squad was lost. [ELSE] {boss.report} [END] |
 | `engine/expeditions/run.ts#settleExpedition.13` | Ostrander's has heard about its tidewaiters on the Strand (standing −{tw}). |
 | `engine/expeditions/run.ts#settleExpedition.14` | The watch wants to know who hurt its sergeants (Heat +{ws * 2}). |
 | `engine/expeditions/run.ts#settleExpedition.15` | Hobb & Daughters took their quarter share: {cut} crowns. |
 | `engine/expeditions/run.ts#settleExpedition.16` | The patron adds {ms2.join(', ')}. |
 | `engine/expeditions/run.ts#settleExpedition.17` | Renown +2 for a flawless job |
 | `engine/expeditions/run.ts#settleExpedition.18` | Renown +1: people came out to watch |
-| `engine/expeditions/run.ts#settleExpedition.19` | [IF res.outcome is 'lost'] The squad was lost, and the job with it. [ELSE] The job was not done: {goalText(c).charAt(0).toLowerCase()}{goalText(c).slice(1)}. [END] |
+| `engine/expeditions/run.ts#settleExpedition.19` | [IF res.outcome is 'lost'] The squad was lost, and the job failed. [ELSE] The job was not done: {goalText(c).charAt(0).toLowerCase()}{goalText(c).slice(1)}. [END] |
 | `engine/expeditions/run.ts#settleExpedition.20` | {factionName(c.patron)} is furious. Renown −2 |
 | `engine/expeditions/run.ts#settleExpedition.21` | {RIVALS[c.contestedBy].name} wanted this job and lost it to you.[IF rise > 0]  Feud +{rise} [END] |
-| `engine/expeditions/run.ts#settleExpedition.22` | [IF res.outcome is 'lost'] was lost [ELSE IF res.goalMet] [IF res.outcome is 'complete'] came back with the job done [ELSE] turned back early, with the job done [END] [ELSE IF res.outcome is 'complete'] walked the whole route without getting what the job needed [ELSE] turned back early [END] |
+| `engine/expeditions/run.ts#settleExpedition.22` | [IF res.outcome is 'lost'] was lost [ELSE IF res.goalMet] [IF res.outcome is 'complete'] came back with the job done [ELSE] turned back early, with the job done [END] [ELSE IF res.outcome is 'complete'] finished the route but missed the job's goal [ELSE] turned back early [END] |
 | `engine/expeditions/run.ts#settleExpedition.23` | Squad {ms.number} {verdict}. {site.name}, {res.roomsCleared} of {res.roomsPlanned} rooms. |
-| `engine/expeditions/run.ts#settleExpedition.24` | Did not come home: {deadNames.join(', ')}. |
 | `engine/expeditions/run.ts#withdrawAtDoor.1` | Week {week} · "{c.title}": called off at the door. |
 | `engine/expeditions/run.ts#withdrawAtDoor.2` | [IF c.op] Called off at the door. The operation is off. [ELSE] Called off at the door. −3 standing with {factionName(c.patron)}. [END] |

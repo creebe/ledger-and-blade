@@ -12,33 +12,33 @@ Captain Rufus Mayne. The disbanded regiment, recruiting from your roster.
 
 _Speaker: Captain Rufus Mayne_
 
-> There is a new company in Varrow. The Ninth have taken the whole upstairs of the Copper Kettle, and their captain has been buying drinks for half the city.
+> A new company has come to Varrow. The Ninth have rented the upstairs of the Copper Kettle, and their captain is recruiting.
 >
-> At the moment he is buying them for {member full name}. You find the two of them at a corner table, and Captain Rufus Mayne gets up to shake your hand before you've said anything.
+> Today he is buying drinks for {member full name}. You find the two of them at a corner table. Captain Rufus Mayne gets up to shake your hand.
 >
-> "You'll be the guildmaster. I've been telling {member} what we pay. I won't lie to you: it's more than you do."[IF m.traits.includes('veteran')] 
+> "You'll be the guildmaster! I've been telling {member} what we pay. I'll be honest with you: it's more than you pay."[IF m.traits.includes('veteran')] 
 >
-> {member} was at Cassel Ford, and so was Mayne. They have been talking about it for two hours. [END]
+> {member} and Mayne both fought at Cassel Ford. [END]
 
 - **Ask what happened to the Ninth after the war** · `mayne_offer/root/c1`
   Shown only if: not mayne_q_ford.
   → goes to node `ford`
   Sets `mayne_q_ford`.
 - **Match his offer** · _{member}: wage +2, loyalty +15. The Ninth will remember being outbid._ · `mayne_offer/root/c2`
-  “Mayne laughs and raises his cup to you. "Fair. I'd have done the same." He is already looking round the room for someone else.”
+  “Mayne laughs. "Fair enough! I'd have done the same."”
   Sets `ninth_active`.
 - **Let {member} decide** · _If {member}'s loyalty is under 50 (it is {Math.round(m.loyalty ?? 0)}), they go with Mayne._ · `mayne_offer/root/c3`
-  “[IF ((m.loyalty ?? 0) >= 50)] {member} thinks about it for a while, then thanks Mayne for the drink and says no. Mayne takes it well. He has had a lot of practice. [ELSE] {member} glances at Mayne and says they'll go. They come back for their things the next morning and can't quite look anyone in the eye. [END]”
+  “[IF ((m.loyalty ?? 0) >= 50)] {member} thanks Mayne for the drink and says no. Mayne takes it well. [ELSE] {member} says they'll go with Mayne. They collect their things the next morning. [END]”
   Sets `ninth_active`.
 - **Remind them they are under contract** · _{member}: loyalty −15. Mayne −10._ · `mayne_offer/root/c4`
-  “{member} goes quiet and finishes the drink. Mayne doesn't argue, but he writes your guild's name on the inside of his cuff.”
+  “{member} finishes the drink and stays. Mayne lets it go, but he is annoyed with you.”
   Sets `ninth_active`.
 
 **Node `ford`**, Captain Mayne
 
-> "Disbanded," Mayne says. "Article nine of the treaty, which I've always thought was a bit much. They paid us off in Crown Pennies, and a year later the Pennies were worth half."
+> "Disbanded, under article nine of the treaty! They paid us off in Crown Pennies, and a year later the Pennies were worth half."
 >
-> "So we kept the name and went freelance. People will always pay soldiers. They just won't pay them on time."[IF m.traits.includes('veteran')]  {member} nods. They were paid off the same way. [END]
+> "So we kept the name and went freelance."[IF m.traits.includes('veteran')]  {member} was paid off the same way. [END]
 
 _Same choices as the opening (one shared menu)._
 

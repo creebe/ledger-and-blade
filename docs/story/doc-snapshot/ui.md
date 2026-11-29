@@ -39,8 +39,8 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `ui/kit/members.tsx#ASSIGNMENTS.1` | Recover fatigue and wounds faster. Small morale gain. |
 | `ui/kit/members.tsx#ASSIGNMENTS.2` | +1 to an attribute every few weeks. Costs crowns each week and adds fatigue. A Training Yard makes it faster and cheaper. |
 | `ui/kit/members.tsx#ASSIGNMENTS.3` | +1 Intel per week (+2 for Envoys, Infiltrators and Scouts). |
-| `ui/kit/members.tsx#ASSIGNMENTS.4` | Earn a few crowns based on Might. Tiring and dull. |
-| `ui/kit/members.tsx#ASSIGNMENTS.5` | Stay home and watch the doors. Each guard makes theft, arson and worse less likely to succeed, and helps catch spies. Mildly tiring. |
+| `ui/kit/members.tsx#ASSIGNMENTS.4` | Earn a few crowns, more with higher Might. The work tires them and lowers their morale a little. |
+| `ui/kit/members.tsx#ASSIGNMENTS.5` | Stay home and watch the hall. Each guard makes theft, arson and attacks on the hall less likely to succeed. Guards also help catch spies. It tires them a little. |
 | `ui/kit/members.tsx#ASSIGNMENTS.6` | Help with construction: each builder adds half a week of progress. Tiring. |
 | `ui/kit/members.tsx#ASSIGNMENTS.7` | Reveal a contract's hidden tags by week's end. Scouts, Skirmishers and Infiltrators reveal all of them; others reveal one. |
 | `ui/kit/members.tsx#restingInfo.1` | [IF lay.weeks is 1] next week [ELSE] in {lay.weeks} weeks [END] |
@@ -55,14 +55,14 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | ID | Line |
 |---|---|
 | `ui/kit/odds.tsx#deathTone.1` | [IF p >= 0.25] bad [ELSE IF p >= 0.1] warn [ELSE] muted [END] |
-| `ui/kit/odds.tsx#OddsWhy.1` | The guild walked this trip |
-| `ui/kit/odds.tsx#OddsWhy.2` | times on paper with exactly this plan, down to who walks where. The job got done on |
+| `ui/kit/odds.tsx#OddsWhy.1` | The guild played out this trip |
+| `ui/kit/odds.tsx#OddsWhy.2` | times with exactly this plan, down to who walks where. The job got done on |
 | `ui/kit/odds.tsx#OddsWhy.3` | The squad turned back on {pc(f.turnedBack)} of the walks. |
-| `ui/kit/odds.tsx#OddsWhy.4` | Nobody came home on {pc(f.lost)}. |
+| `ui/kit/odds.tsx#OddsWhy.4` | The whole squad was lost on {pc(f.lost)}. |
 | `ui/kit/odds.tsx#OddsWhy.5` | On {pc(f.shortOfGoal)} it came home without what the job asked for. |
 | `ui/kit/odds.tsx#OddsWhy.6` | The chance of a death is |
 | `ui/kit/odds.tsx#OddsWhy.7` |  {atRisk.slice(0, 2).map(([id, p], i) => `${names[id] ?? (i ? 'one of…} [IF atRisk.length > 1] were [ELSE] was [END] most at risk. |
-| `ui/kit/odds.tsx#OddsWhy.8` | This is an estimate, so the odds shown never go above 97% or below 3%. A scene at the door or an ambush on the road can still change things. Any danger nobody has confirmed is tried each way it could turn out. |
+| `ui/kit/odds.tsx#OddsWhy.8` | This is an estimate, so the odds shown stay between 3% and 97%. A scene at the door or an ambush on the road can still change things. Each unconfirmed danger is tried each way it could turn out. |
 
 ### ui/kit/reveal.tsx
 
@@ -111,10 +111,10 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `ui/panels/Council.tsx#doLobby.1` | [IF item.player > 0] toward supporting it [ELSE] toward opposing it [END] |
 | `ui/panels/Council.tsx#doLobby.2` | Call in favors and make your case. {name} moves one step {toward}. |
 | `ui/panels/Council.tsx#doLobby.3` | Use what your informants know. {name} moves one step {toward}, but standing with them falls by 4. |
-| `ui/panels/Council.tsx#doLobby.4` | Quiet purses for the right aldermen. {name} moves one step {toward}. Heat +3. |
+| `ui/panels/Council.tsx#doLobby.4` | You pay the right aldermen. {name} moves one step {toward}. Heat +3. |
 | `ui/panels/Council.tsx#doLobby.5` | Each faction can be worked on once a week. |
 | `ui/panels/Council.tsx#DecreeCard.2` | The vote is at the end of this week. Stances are locked. |
-| `ui/panels/Council.tsx#DecreeCard.3` | Take a stance to lobby. Factions on your side when the vote passes your way will thank you; the ones you beat will remember. |
+| `ui/panels/Council.tsx#DecreeCard.3` | Take a stance to lobby. Factions on your side gain standing with you, more if you win. Factions you outvote lose standing. |
 | `ui/panels/Council.tsx#CouncilSection.1` | [IF c.agenda.length] votes [IF c.voteWeek is g.week] this week [ELSE] in {weeks((c.voteWeek ?? g.week) - g.week + 1)} [END] [ELSE] next agenda in {wk(untilAgenda)} [END] |
 | `ui/panels/Council.tsx#CouncilSection.2` | . A decree needs more seats for than against. |
 | `ui/panels/Council.tsx#CouncilSection.3` | The Council is not sitting. It posts an agenda in the seventh week of each season and votes at the end of the season. |
@@ -138,6 +138,36 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `ui/panels/Guide.tsx#GuideCard.2` | All notes, done and upcoming |
 | `ui/panels/Guide.tsx#GuideCard.3` | Notes card hidden. You can still collect rewards from the Journal. |
 
+### ui/playtest/PlaytestLayer.tsx
+
+| ID | Line |
+|---|---|
+| `ui/playtest/PlaytestLayer.tsx#SAVED_NO_ROOM.1` | Storage is full, so this note lasts only until the page reloads. Copy your notes from the menu before then. |
+| `ui/playtest/PlaytestLayer.tsx#NoteButton.1` | Tap to write a note. Drag up or down to move it. |
+| `ui/playtest/PlaytestLayer.tsx#NoteSheet.1` | [IF empty] Write the note first. Cancel closes it without saving. [END] |
+| `ui/playtest/PlaytestLayer.tsx#NoteSheet.2` | What did you see, and what did you expect? |
+| `ui/playtest/PlaytestLayer.tsx#NoteSheet.3` | What is saved with this note |
+| `ui/playtest/PlaytestLayer.tsx#NoteSheet.4` | ”, with its text and |
+| `ui/playtest/PlaytestLayer.tsx#NoteSheet.5` | The game waits behind this note. Back keeps what you've written for later; Cancel throws it away. |
+
+### ui/playtest/context.ts
+
+| ID | Line |
+|---|---|
+| `ui/playtest/context.ts#sheetLabel.1` | [IF c] Prep: `contract:{c.templateId}` “{c.title}” [ELSE] Prep: {contractId} (no longer on the board) [END] |
+| `ui/playtest/context.ts#sheetLabel.2` | [IF m] Expedition log: `contract:{m.contract.templateId}` “{m.contract.title}” [ELSE] Expedition log: {id} [END] |
+| `ui/playtest/context.ts#captureContext.1` | `contract:{c.templateId}` “{c.title}”, {c.reward} crowns, threat {c.threat}, `site:{ex.site}` {ex.length}, squad {c.minSquad}–{c.maxSquad}, expires week {c.expiresWeek}[IF c.story] , story [END] |
+| `ui/playtest/context.ts#captureContext.2` | {loanStillDue(l)} due week {l.dueWeek} (in {Math.max(0, l.dueWeek - g.week)} wk) to {l.lender}, {l.principal} owed[IF l.missed] , {l.missed} missed [END] |
+| `ui/playtest/context.ts#captureContext.3` | `date:{d.def.id}`, in {d.weeksLeft} week[IF d.weeksLeft is 1]  [ELSE] s [END] |
+
+### ui/playtest/notes.ts
+
+| ID | Line |
+|---|---|
+| `ui/playtest/notes.ts#noteHeading.1` | [IF n.ctx.week] Week {n.ctx.week} [ELSE] No game [END] |
+| `ui/playtest/notes.ts#noteMarkdown.1` | - **Scene:** `{sc.id}` “{sc.title}”[IF sc.ending]  (ended, waiting for Continue) [END] |
+| `ui/playtest/notes.ts#noteMarkdown.2` | <details><summary>Save code (Menu › Transfer › Import)</summary> |
+
 ### ui/screens/Armory.tsx
 
 | ID | Line |
@@ -158,7 +188,7 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `ui/screens/Armory.tsx#ArmoryScreen.12` | Bought {def.name} for {crowns(price)}. Equip it from a member's Gear. |
 | `ui/screens/Armory.tsx#ArmoryScreen.13` | The armory is empty. |
 | `ui/screens/Armory.tsx#ArmoryScreen.14` | [IF holder] Held by {holder.name} [ELSE] In stores [END] |
-| `ui/screens/Armory.tsx#ArmoryScreen.15` | [IF holder] {holder.name} is using it, and will be left without it. [ELSE] It goes back to the market for half its price. [END] |
+| `ui/screens/Armory.tsx#ArmoryScreen.15` | [IF holder] {holder.name} is using it and will be left without it. [ELSE] It goes back to the market for half its price. [END] |
 | `ui/screens/Armory.tsx#ArmoryScreen.16` | Recovered from missions, or bought here. Used to craft in the Workshop and to build in the Hall. Buying or selling a lot at once moves the price. |
 | `ui/screens/Armory.tsx#ArmoryScreen.17` | · sell about |
 | `ui/screens/Armory.tsx#ArmoryScreen.18` | You have {g.materials[m]} {MATERIAL_INFO[m].name}. Buying a lot at once pushes the price up. |
@@ -181,12 +211,12 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 
 | ID | Line |
 |---|---|
-| `ui/screens/Field.tsx#FieldCard.1` | [IF st.preparing] [IF m.fieldWeeks.length] They have left by the gate, and the trip begins at the end of this week. [ELSE] In the yard. They leave at the end of this week. [END] [ELSE] Week {st.revealed} of about {m.plannedWeeks}, [IF st.zone] in {st.zone}, room {st.room} of {st.rooms} [ELSE] on the road [END]. [END] |
+| `ui/screens/Field.tsx#FieldCard.1` | [IF st.preparing] [IF m.fieldWeeks.length] They have left by the gate. The trip begins at the end of this week. [ELSE] In the yard. They leave at the end of this week. [END] [ELSE] Week {st.revealed} of about {m.plannedWeeks}, [IF st.zone] in {st.zone}, room {st.room} of {st.rooms} [ELSE] on the road [END]. [END] |
 | `ui/screens/Field.tsx#FieldCard.2` | Squad {m.number}, {st.site}. Open the log. |
 | `ui/screens/Field.tsx#YardPanel.1` | Their gear can still change until End Week. Tap a name to see what they carry. |
-| `ui/screens/Field.tsx#YardPanel.2` | [IF doorFired] They have already left by the gate, so nobody can call them back now. [END] |
+| `ui/screens/Field.tsx#YardPanel.2` | [IF doorFired] They have already left by the gate, so you can't call them back. [END] |
 | `ui/screens/Field.tsx#YardPanel.3` | Call off squad {m.number}? |
-| `ui/screens/Field.tsx#YardPanel.4` | The squad stays home. What they packed goes back to the stores, and "{m.contract.title}" returns to the board. |
+| `ui/screens/Field.tsx#YardPanel.4` | The squad stays home. What they packed goes back to the stores. "{m.contract.title}" goes back on the board. |
 | `ui/screens/Field.tsx#YardPanel.5` | Squad {m.number} stays home and is back in the hall. |
 | `ui/screens/Field.tsx#FieldScreen.1` | [IF limit < 3 and used >= limit]  A Muster room in the Hall would let a third go. [END] |
 | `ui/screens/Field.tsx#FieldScreen.2` | Nobody is out. Squads leave from the contract board. |
@@ -210,12 +240,12 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `ui/screens/Hall.tsx#aheadLine.2` | [IF left is 0] This covers the next payment of {crowns(now)}, so the Weighhouse takes nothing on the day. [ELSE] The next payment falls from {crowns(now)} to {crowns(left)}. [END] |
 | `ui/screens/Hall.tsx#HallScreen.1` | This week so far |
 | `ui/screens/Hall.tsx#HallScreen.2` | [IF loanStillDue(loan) > 0] {crowns(loanStillDue(loan))} due [ELSE] nothing due [END] |
-| `ui/screens/Hall.tsx#HallScreen.3` | The projection counts known costs and the listed pay of squads already in the field, as if every job succeeds. Supplies are bought separately. |
+| `ui/screens/Hall.tsx#HallScreen.3` | The projection counts known costs and the listed pay of squads already in the field. It assumes every job succeeds. Supplies are bought separately. |
 | `ui/screens/Hall.tsx#HallScreen.4` | "Waits": the coin will be short on the day, but a squad is still away, so the Weighhouse holds off until it's home, for up to three weeks. |
 | `ui/screens/Hall.tsx#HallScreen.5` | "Missed": the coin will be short on the day. A missed payment adds 20 crowns to the debt, and a third missed payment means ruin. |
 | `ui/screens/Hall.tsx#HallScreen.6` | Supplies run out |
 | `ui/screens/Hall.tsx#HallScreen.7` | [IF proj.find((p) => p.hungry)!.week is g.week] this week [ELSE] in {weeks(proj.find((p) => p.hungry)!.week - g.week)} [END] |
-| `ui/screens/Hall.tsx#HallScreen.8` | , and anyone at home without them goes hungry. Buy more at the Armory. |
+| `ui/screens/Hall.tsx#HallScreen.8` | . Then people at home go hungry. Buy more at the Armory. |
 | `ui/screens/Hall.tsx#HallScreen.9` | Last week in detail |
 | `ui/screens/Hall.tsx#HallScreen.10` | You owe the Weighhouse |
 | `ui/screens/Hall.tsx#HallScreen.11` | % interest per week. |
@@ -227,8 +257,8 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `ui/screens/Hall.tsx#HallScreen.17` | Make sure you can still cover weekly costs: {crowns(weeklyWages(g) + upkeep(g))}. |
 | `ui/screens/Hall.tsx#HallScreen.18` | [IF g.crowns < loan.principal] Need {Math.ceil(loan.principal)} crowns to clear the debt [END] |
 | `ui/screens/Hall.tsx#HallScreen.19` | Clear the whole debt? |
-| `ui/screens/Hall.tsx#HallScreen.20` | The Weighhouse returns your note, and the guild owes nothing. |
-| `ui/screens/Hall.tsx#HallScreen.21` | Paying early cuts the interest that piles up each week, and it counts toward the next payment. Missing 3 payments means ruin. |
+| `ui/screens/Hall.tsx#HallScreen.20` | The Weighhouse returns your note. The guild owes nothing more. |
+| `ui/screens/Hall.tsx#HallScreen.21` | Paying early cuts the weekly interest and counts toward the next payment. If you miss 3 payments, the guild is bankrupt. |
 | `ui/screens/Hall.tsx#HallScreen.22` | The guild is debt-free. |
 | `ui/screens/Hall.tsx#HallScreen.23` | Show older dispatches |
 
@@ -243,21 +273,21 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | ID | Line |
 |---|---|
 | `ui/screens/Realm.tsx#RealmScreen.1` | {undecided} decrees without a stance |
-| `ui/screens/Realm.tsx#RealmScreen.2` | The realm's crisis moves every week, with or without you. Contracts and choices push these clocks. |
+| `ui/screens/Realm.tsx#RealmScreen.2` | These clocks move a little every week on their own. Contracts and choices push them further. |
 | `ui/screens/Realm.tsx#RealmScreen.3` | [IF bad > 70] bad [ELSE IF bad > 45] mid [ELSE] good [END] |
 | `ui/screens/Realm.tsx#RealmScreen.4` | On the Debt: |
 | `ui/screens/Realm.tsx#RealmScreen.5` | [IF g.petitioned.includes(id)] Already courted this week. Try again next week. [ELSE] {short(g, 'influence', PETITION_COST, 'Courting them')} [END] |
-| `ui/screens/Realm.tsx#RealmScreen.6` | You call in favors, send gifts and attend the right dinners. Standing with {f.name} rises by 6 (now {v}). |
+| `ui/screens/Realm.tsx#RealmScreen.6` | You call in favors and send gifts. Standing with {f.name} rises by 6 (now {v}). |
 | `ui/screens/Realm.tsx#RealmScreen.7` | [IF id is 'ostranders' and not g.flags.ostranders_open] This also tells Factor Vorn you are open to bank work. [ELSE] You can court each faction once a week. [END] |
 | `ui/screens/Realm.tsx#RealmScreen.8` | [IF g.petitioned.includes(id)] Petitioned this week [ELSE] Court them (+6) · {PETITION_COST} Influence [END] |
 | `ui/screens/Realm.tsx#RealmScreen.9` | [IF g.heat >= 60] bad [ELSE IF g.heat >= 30] mid [ELSE] good [END] |
-| `ui/screens/Realm.tsx#RealmScreen.10` | /100. Shady work draws the Exchequer's attention. Above 30, audits start; above 80, Exchequer standing falls weekly; at 100, your charter is in danger. |
+| `ui/screens/Realm.tsx#RealmScreen.10` | /100. Shady work raises Heat. Above 30, audits start; above 80, Exchequer standing falls weekly; at 100, your charter is in danger. |
 | `ui/screens/Realm.tsx#RealmScreen.11` | [IF g.heat is 0] No Heat to cool. [ELSE] {short(g, 'influence', HEAT_COST, 'Greasing palms')} [END] |
 | `ui/screens/Realm.tsx#RealmScreen.12` | Grease some palms? |
-| `ui/screens/Realm.tsx#RealmScreen.13` | A few quiet payments to the right Exchequer clerks. Heat falls from {g.heat} to {Math.max(0, g.heat - 12)}. |
+| `ui/screens/Realm.tsx#RealmScreen.13` | You pay off Exchequer clerks. Heat falls from {g.heat} to {Math.max(0, g.heat - 12)}. |
 | `ui/screens/Realm.tsx#RealmScreen.14` | Grease palms (−12 Heat) · |
 | `ui/screens/Realm.tsx#RealmScreen.15` | on guard · Spymaster's Den level |
-| `ui/screens/Realm.tsx#RealmScreen.16` | Assign members to Guard the hall to stop thieves, arsonists and knives in the night. A Den helps catch spies. |
+| `ui/screens/Realm.tsx#RealmScreen.16` | Assign members to Guard the hall to stop thieves, arsonists and attackers. A Den helps catch spies. |
 | `ui/screens/Realm.tsx#RealmScreen.17` | Search the hall for spies? |
 | `ui/screens/Realm.tsx#RealmScreen.18` | Your people go through the hall and question the new faces. Any rival's spy has a good chance of being found. |
 | `ui/screens/Realm.tsx#RealmScreen.19` | Search the hall for spies · |
@@ -270,9 +300,9 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `ui/screens/Realm.tsx#RivalCard.4` | · truce until |
 | `ui/screens/Realm.tsx#RivalCard.5` | · your spy is inside |
 | `ui/screens/Realm.tsx#RivalCard.6` | [IF feudStage(g, id) is 2] bad [ELSE IF feudStage(g, id) is 1] mid [ELSE] good [END] |
-| `ui/screens/Realm.tsx#RivalCard.7` | Their plan for this week will come to nothing. |
+| `ui/screens/Realm.tsx#RivalCard.7` | Their plan for this week fails. |
 | `ui/screens/Realm.tsx#RivalCard.8` | [IF counter.influence] Costs {counter.influence} Influence · you have {g.influence} [ELSE IF counter.intel] Costs {counter.intel} Intel · you have {g.intel} [ELSE] Costs {counter.crowns} crowns · you have {g.crowns} [END] |
-| `ui/screens/Realm.tsx#RivalCard.9` | Countered. Their plan for this week is foiled. |
+| `ui/screens/Realm.tsx#RivalCard.9` | Countered. Their plan for this week fails. |
 | `ui/screens/Realm.tsx#RivalCard.10` | Take the contract yourself before the week ends to deny it to them. |
 | `ui/screens/Realm.tsx#RivalCard.11` | Learn their plans this week · |
 | `ui/screens/Realm.tsx#Operations.1` | [IF open] Hide operations [ELSE] Operations against {RIVALS[id].name} [END] |
@@ -285,8 +315,8 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `ui/screens/Roster.tsx#Vital.1` | [IF v < 30] var(--bad) [ELSE IF v < 50] var(--mid) [ELSE] var(--ink-2) [END] |
 | `ui/screens/Roster.tsx#RosterScreen.1` | a week. Tap an order to change it, or a member to see their gear and record. |
 | `ui/screens/Roster.tsx#RosterScreen.2` | Orders for {member full name}: {ASSIGNMENTS.find((a) => a.id is m.assignment).label}. Tap to change. |
-| `ui/screens/Roster.tsx#RosterScreen.3` | New faces arrive each week. Lower Town standing affects their quality and sign-on fee. |
-| `ui/screens/Roster.tsx#RosterScreen.4` | No one is looking for work. |
+| `ui/screens/Roster.tsx#RosterScreen.3` | New recruits arrive each week. Your Lower Town standing sets their quality and sign-on fee. |
+| `ui/screens/Roster.tsx#RosterScreen.4` | No recruits this week. |
 | `ui/screens/Roster.tsx#RosterScreen.5` | a week · leaves in |
 | `ui/screens/Roster.tsx#RosterScreen.6` | The hall is full ({rosterCap(g)} members). Expand the Great Hall to hire more. |
 | `ui/screens/Roster.tsx#RosterScreen.7` | Weekly costs rise from {crowns(weeklyWages(g) + upkeep(g))} to {crowns(weeklyWages(g) + upkeep(g) + m.wage)} (wage {m.wage}). |
@@ -297,7 +327,7 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | ID | Line |
 |---|---|
 | `ui/screens/Title.tsx#NewGuild.1` | A New Guild |
-| `ui/screens/Title.tsx#NewGuild.2` | Every charter starts somewhere different. |
+| `ui/screens/Title.tsx#NewGuild.2` | Each new guild gets a different start. |
 | `ui/screens/Title.tsx#NewGuild.3` | crowns in hand · |
 | `ui/screens/Title.tsx#NewGuild.4` | owed to the Weighhouse · |
 | `ui/screens/Title.tsx#NewGuild.5` | The state of Varrow |
@@ -307,7 +337,7 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `ui/screens/Title.tsx#setChoosing.1` | [IF v] [IF prologueSeen()] new [ELSE] prologue-new [END] [ELSE] title [END] |
 | `ui/screens/Title.tsx#Title.1` | Switch to [IF theme is 'dark'] light [ELSE] dark [END] mode |
 | `ui/screens/Title.tsx#Title.2` | Ledger &amp; Blade |
-| `ui/screens/Title.tsx#Title.3` | The realm owes a fortune. Everyone needs a blade. Keep your books balanced. |
+| `ui/screens/Title.tsx#Title.3` | Run a guild for hire in a city sinking in debt. |
 | `ui/screens/Title.tsx#Title.4` | Start a new guild? |
 | `ui/screens/Title.tsx#Title.5` | The guild you are playing now is lost when you found the new one, unless you have saved it to a slot from the menu. Saves already in slots are kept. |
 | `ui/screens/Title.tsx#Title.6` | Import a save |
@@ -316,14 +346,14 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `ui/screens/Title.tsx#Title.9` | · progress is saved on this device |
 | `ui/screens/Title.tsx#GameOver.1` | The Ledger Closes |
 | `ui/screens/Title.tsx#GameOver.2` | Your guild lasted until |
-| `ui/screens/Title.tsx#GameOver.3` | fell in your service. |
+| `ui/screens/Title.tsx#GameOver.3` | died in your service. |
 | `ui/screens/Title.tsx#GameOver.4` | Back to the title screen |
 
 ### ui/sheets/DateSheet.tsx
 
 | ID | Line |
 |---|---|
-| `ui/sheets/DateSheet.tsx#DateSheet.1` | A Date is a day on the guild's calendar worth preparing for. If every target is met when it arrives, the guild collects the reward, and if any one is missed, it pays the cost. The next Date is always in view, though events can call one off. |
+| `ui/sheets/DateSheet.tsx#DateSheet.1` | A Date is a day on the guild's calendar with targets to meet. If you meet every target by then, you get the reward. If you miss any of them, you pay the cost. Events can sometimes cancel a Date. |
 | `ui/sheets/DateSheet.tsx#DateSheet.2` | If nothing changes, the treasury will hold about |
 | `ui/sheets/DateSheet.tsx#DateSheet.3` | when that week closes. |
 | `ui/sheets/DateSheet.tsx#DateSheet.4` | If you meet it |
@@ -340,7 +370,7 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `ui/sheets/EndWeekSheet.tsx#EndWeekSheet.1` | End the week? |
 | `ui/sheets/EndWeekSheet.tsx#EndWeekSheet.2` | Press and hold to end the week. |
 | `ui/sheets/EndWeekSheet.tsx#EndWeekSheet.3` | Hold to end |
-| `ui/sheets/EndWeekSheet.tsx#EndWeekSheet.4` | Everything below happens at once when the week ends, and none of it can be undone. |
+| `ui/sheets/EndWeekSheet.tsx#EndWeekSheet.4` | Everything below happens at once when the week ends. You can't undo it. |
 | `ui/sheets/EndWeekSheet.tsx#EndWeekSheet.5` | goes on. Their next stretch is in the week report. |
 | `ui/sheets/EndWeekSheet.tsx#EndWeekSheet.6` | : the squad is due home. |
 | `ui/sheets/EndWeekSheet.tsx#EndWeekSheet.7` | {x.n} [DEPENDS ON x.a.id] rest: resting [OR] train: training [OR] rumors: gathering rumors [OR] labor: working the docks [OR] guard: guarding the hall [OR] build: building [OR] scout: scouting [END] |
@@ -358,7 +388,7 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `ui/sheets/EventCard.tsx#pick.1` | [IF failCost.length and not cost.length] If the check fails, it costs {joinParts(failCost)}. [END] |
 | `ui/sheets/EventCard.tsx#pick.2` | This choice spends from the guild. |
 | `ui/sheets/EventCard.tsx#EventCard.1` | · setting out for |
-| `ui/sheets/EventCard.tsx#EventCard.2` | [IF chk.who]  ({chk.who.split(' ')[0]} tries) [ELSE IF mission]  [ELSE]  (no one at home to try: your people are away) [END] |
+| `ui/sheets/EventCard.tsx#EventCard.2` | [IF chk.who]  ({chk.who.split(' ')[0]} tries) [ELSE IF mission]  [ELSE]  (your people are all away) [END] |
 
 ### ui/sheets/ExpLogSheet.tsx
 
@@ -375,20 +405,20 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | ID | Line |
 |---|---|
 | `ui/sheets/HelpSheet.tsx#HelpSheet.1` | Ledger & Blade |
-| `ui/sheets/HelpSheet.tsx#HelpSheet.2` | , a guild in Varrow, a city drowning in the realm's debt to Ostrander's bank. Each turn is one week. Plan freely, then press |
-| `ui/sheets/HelpSheet.tsx#HelpSheet.3` | , and everything you set in motion resolves at once. |
+| `ui/sheets/HelpSheet.tsx#HelpSheet.2` | , a guild for hire in Varrow. The Crown owes Ostrander's bank more than it can pay, and that debt drives the city's politics. Each turn is one week. Make your plans, then press |
+| `ui/sheets/HelpSheet.tsx#HelpSheet.3` | . Everything you planned happens at once. |
 | `ui/sheets/HelpSheet.tsx#HelpSheet.4` | Reading the colors |
-| `ui/sheets/HelpSheet.tsx#HelpSheet.5` | Tags: what you'll face. Dashed “?” tags are unknown. |
-| `ui/sheets/HelpSheet.tsx#HelpSheet.6` | Good, uncertain, poor odds. |
-| `ui/sheets/HelpSheet.tsx#HelpSheet.7` | Wages, hall upkeep and supplies are due every week, and your Weighhouse loan wants a payment every four. Four weeks in the red, or three missed loan payments, and the guild is finished. The Hall shows a four-week projection. |
-| `ui/sheets/HelpSheet.tsx#HelpSheet.8` | Each contract on the board is a trip to a real place, with a route to walk and a goal at the end of it. Open one to plan it. You choose who goes and where each of them walks, and what goes in the pack. You also set the standing orders they follow once they've left, because nobody can send them new ones. |
-| `ui/sheets/HelpSheet.tsx#HelpSheet.9` | The odds come from walking that exact plan a few hundred times on paper with the dangers you know about. Change the squad, a position, the pack or an order and they change with it. Tap |
-| `ui/sheets/HelpSheet.tsx#HelpSheet.10` | to see how the walks went and who was most likely to die. A “?” danger is tried each way it could turn out, which is why some odds are a range. The board shows the odds for the squad the plan would start with. They are a good guess and never go above 97%, because something can still go wrong at the door. |
+| `ui/sheets/HelpSheet.tsx#HelpSheet.5` | Tags show what you'll face. A dashed “?” tag is still unknown. |
+| `ui/sheets/HelpSheet.tsx#HelpSheet.6` | Odds: good, uncertain and poor. |
+| `ui/sheets/HelpSheet.tsx#HelpSheet.7` | You pay wages, hall upkeep and supplies every week. A payment on your Weighhouse loan is due every four weeks. The guild is finished if you can't pay wages four weeks in a row, or if you miss three loan payments. The Hall shows what your coin will be over the next four weeks. |
+| `ui/sheets/HelpSheet.tsx#HelpSheet.8` | Each contract on the board is a trip to a place on the map, with a route and a goal at the end. Open one to plan it. You choose who goes, where each of them walks in the line, and what goes in the pack. You also set their standing orders. Once the squad leaves, you can't change them. |
+| `ui/sheets/HelpSheet.tsx#HelpSheet.9` | The odds come from playing out your exact plan a few hundred times against the dangers you know about. They change when you change the squad, a position, the pack or an order. Tap |
+| `ui/sheets/HelpSheet.tsx#HelpSheet.10` | to see how those trips went and who was most likely to die. A “?” danger is tried each way it could turn out, so some odds show as a range. The board shows the odds for the squad the plan suggests. Odds stay between 3% and 97%, because a scene at the door can still change things. |
 | `ui/sheets/HelpSheet.tsx#HelpSheet.11` | Tags and preparation |
-| `ui/sheets/HelpSheet.tsx#HelpSheet.12` | Enemies and environments have |
-| `ui/sheets/HelpSheet.tsx#HelpSheet.13` | . Armored enemies laugh at swords but fear hammers, Fireborn shrug off fire but dread frost, and Cold saps endurance unless someone packs furs. Weapons, oils, salts and kit counter tags. Unknown tags (“?”) are dangers you don't know about yet. Spend Intel or send a Scout ahead to find out, so you know what to pack and who to send. |
-| `ui/sheets/HelpSheet.tsx#HelpSheet.14` | Members tire, bleed, level up and can die for good. Wounded and exhausted members perform badly, so rest them. Idle members can train, gather rumors (Intel), work the docks, or scout a contract. Unpaid or unhappy members lose loyalty, and Hobb & Daughters will poach the disloyal. |
-| `ui/sheets/HelpSheet.tsx#HelpSheet.15` | Every contract pleases someone and annoys someone else. Watch your standing with the Exchequer (who holds your charter), the Weighhouse, Ostrander's and the Lower Town, and keep your Heat low. The Debt clocks show where the realm is heading. |
+| `ui/sheets/HelpSheet.tsx#HelpSheet.12` | Enemies and places have |
+| `ui/sheets/HelpSheet.tsx#HelpSheet.13` | . Armored enemies resist blades and take extra damage from hammers. Fireborn resist fire and take extra damage from frost. Cold drains endurance unless someone packs furs. Weapons, oils, salts and other kit counter tags. A “?” tag is a danger you haven't found out yet. Spend Intel or send a Scout ahead to reveal it, so you know what to pack and who to send. |
+| `ui/sheets/HelpSheet.tsx#HelpSheet.14` | Members get tired and wounded, gain levels, and can die for good. Wounded and exhausted members do badly, so rest them. Members at home can train, gather rumors for Intel, work the docks, or scout a contract. Unpaid or unhappy members lose loyalty. Hobb & Daughters try to hire away members with low loyalty. |
+| `ui/sheets/HelpSheet.tsx#HelpSheet.15` | Most contracts raise your standing with one faction and lower it with another. Watch your standing with the Exchequer (who holds your charter), the Weighhouse, Ostrander's and the Lower Town. Keep your Heat low: shady work raises it, and at 100 your charter is in danger. The Debt tab on the Realm screen shows the Crown's arrears, the bank's hold on the city, unrest and trust in the coin. |
 
 ### ui/sheets/Journal.tsx
 
@@ -396,10 +426,10 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 |---|---|
 | `ui/sheets/Journal.tsx#NotesTab.1` | The notes card is hidden, but your progress and rewards still count. |
 | `ui/sheets/Journal.tsx#NotesTab.2` | Show it again |
-| `ui/sheets/Journal.tsx#NotesTab.3` | All notes complete. You know the ropes. |
+| `ui/sheets/Journal.tsx#NotesTab.3` | All notes complete. |
 | `ui/sheets/Journal.tsx#NotesTab.4` | [IF waiting.get(o.id)] Not yet: {waiting.get(o.id)} [ELSE] After the current notes [END] |
 | `ui/sheets/Journal.tsx#NotesTab.5` | Nothing completed yet. |
-| `ui/sheets/Journal.tsx#CodexTab.1` | entries. More are learned by going places, facing new enemies, meeting people, and listening to the street. |
+| `ui/sheets/Journal.tsx#CodexTab.1` | entries. You unlock more by going to new places, facing new enemies, meeting people and hearing street talk. |
 
 ### ui/sheets/MemberSheet.tsx
 
@@ -418,7 +448,7 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `ui/sheets/MemberSheet.tsx#MemberSheet.8` | . They'll get up changed. |
 | `ui/sheets/MemberSheet.tsx#MemberSheet.9` | Saint Oda's fever beds |
 | `ui/sheets/MemberSheet.tsx#MemberSheet.10` | Send {m.name.split(' ')[0]} to Saint Oda's? |
-| `ui/sheets/MemberSheet.tsx#MemberSheet.11` | A night in the fever beds draws {EXP_TUNING.exposure.treat} Exposure out of them. It puts off a Sink change; it doesn't undo one they already have. |
+| `ui/sheets/MemberSheet.tsx#MemberSheet.11` | A night in the fever beds draws {EXP_TUNING.exposure.treat} Exposure out of them. It delays the next Sink change. Changes they already have stay. |
 | `ui/sheets/MemberSheet.tsx#MemberSheet.12` | {m.name.split(' ')[0]} spends a night at Saint Oda's. Exposure is down to {Math.max(0, (m.exposure ?? 0) - EXP_TUNING.exposure.treat)}. |
 | `ui/sheets/MemberSheet.tsx#MemberSheet.13` | Saint Oda's fever beds · − |
 | `ui/sheets/MemberSheet.tsx#MemberSheet.14` | {m.name.split(' ')[0]} now carries {def.name}[IF holder and holder.id is not m.id] , taken from {holder.name.split(' ')[0]} [END]. |
@@ -426,7 +456,7 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `ui/sheets/MemberSheet.tsx#MemberSheet.16` | None in the armory. Buy some at the market. |
 | `ui/sheets/MemberSheet.tsx#MemberSheet.17` | (no tags, current gear) |
 | `ui/sheets/MemberSheet.tsx#MemberSheet.18` | No missions yet. Joined in |
-| `ui/sheets/MemberSheet.tsx#MemberSheet.19` | They leave the guild for good. Their gear stays in the armory, and you save {crowns(m.wage)} a week. |
+| `ui/sheets/MemberSheet.tsx#MemberSheet.19` | They leave the guild for good. Their gear stays in the armory. You save {crowns(m.wage)} a week in wages. |
 | `ui/sheets/MemberSheet.tsx#MemberSheet.20` | The others will notice (morale −3). |
 | `ui/sheets/MemberSheet.tsx#MemberSheet.21` | Dismiss from the guild |
 | `ui/sheets/MemberSheet.tsx#FameBlock.1` | [IF m.epithet] {m.epithet}, a Legend of Varrow [ELSE IF tier] {FAME_TIERS[tier].name} [ELSE] Not yet known [END] |
@@ -446,12 +476,38 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `ui/sheets/MenuSheet.tsx#MenuSheet.7` | Guildmaster’s Notes (guided objectives) |
 | `ui/sheets/MenuSheet.tsx#MenuSheet.8` | How to play |
 | `ui/sheets/MenuSheet.tsx#MenuSheet.9` | Back to title |
+| `ui/sheets/MenuSheet.tsx#PlaytestRow.1` | [IF on] on, with a Note button at the screen edge [ELSE] off [END] |
+| `ui/sheets/MenuSheet.tsx#PlaytestRow.2` | [IF on] Turn off [ELSE] Turn on [END] |
+| `ui/sheets/MenuSheet.tsx#PlaytestRow.3` | Open the notes ( |
 
 ### ui/sheets/OrdersSheet.tsx
 
 | ID | Line |
 |---|---|
 | `ui/sheets/OrdersSheet.tsx#OrdersSheet.1` | is not at the hall this week, so there are no orders to give. |
+
+### ui/sheets/PlaytestSheet.tsx
+
+| ID | Line |
+|---|---|
+| `ui/sheets/PlaytestSheet.tsx#PlaytestSheet.1` | [IF notes.length]  [ELSE] There are no notes yet. Turn on the Note button, then tap it during play. [END] |
+| `ui/sheets/PlaytestSheet.tsx#copyAll.1` | [IF await copyText(allMarkdown(notes))] Copied {notes.length} note[IF notes.length is 1]  [ELSE] s [END] as Markdown. [ELSE] This browser would not copy the notes. Save them as a .md file instead. [END] |
+| `ui/sheets/PlaytestSheet.tsx#shareText.1` | The share menu could not send the notes. Try Copy all instead. |
+| `ui/sheets/PlaytestSheet.tsx#shareFile.1` | The notes were saved as a .md file. |
+| `ui/sheets/PlaytestSheet.tsx#shareFile.2` | The share menu could not send the file. Try Copy all. |
+| `ui/sheets/PlaytestSheet.tsx#PlaytestSheet.2` | Show the Note button during play |
+| `ui/sheets/PlaytestSheet.tsx#PlaytestSheet.3` | [IF on] Turn off [ELSE] Turn on [END] |
+| `ui/sheets/PlaytestSheet.tsx#PlaytestSheet.4` | Attach the save code to new notes |
+| `ui/sheets/PlaytestSheet.tsx#PlaytestSheet.5` | [IF attachSave] Turn off [ELSE] Turn on [END] |
+| `ui/sheets/PlaytestSheet.tsx#PlaytestSheet.6` | A save code lets main load the exact moment of a note. Each one adds about 30 to 100 KB to the notes |
+| `ui/sheets/PlaytestSheet.tsx#PlaytestSheet.7` | [IF withSaves] , and {withSaves} of yours [IF withSaves is 1] carries [ELSE] carry [END] one [END] |
+| `ui/sheets/PlaytestSheet.tsx#PlaytestSheet.8` | Storage is full, so the latest changes are kept only until the page reloads. Copy or share your notes, then delete some. |
+| `ui/sheets/PlaytestSheet.tsx#PlaytestSheet.9` | [IF canShareText()]  [ELSE] This browser has no share menu. Use Copy all, or save the file. [END] |
+| `ui/sheets/PlaytestSheet.tsx#PlaytestSheet.10` | [IF canShareFile()] Share as .md file [ELSE] Save as .md file [END] |
+| `ui/sheets/PlaytestSheet.tsx#PlaytestSheet.11` | Delete all {notes.length} note[IF notes.length is 1]  [ELSE] s [END]? |
+| `ui/sheets/PlaytestSheet.tsx#PlaytestSheet.12` | Deleted notes can’t be brought back. Copy or share them first if main hasn’t seen them yet. |
+| `ui/sheets/PlaytestSheet.tsx#PlaytestSheet.13` | There are no notes yet. Turn on the Note button, then tap it during play whenever you want to note something. Each note records the moment it was written in. |
+| `ui/sheets/PlaytestSheet.tsx#NoteCard.1` | [IF not editing.trim()] A note can’t be empty. Delete it instead. [END] |
 
 ### ui/sheets/PrepSheet.tsx
 
@@ -461,12 +517,12 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `ui/sheets/PrepSheet.tsx#ORDER_ROWS.2` | Turn back when two are badly hurt or worn out, or anyone dies. |
 | `ui/sheets/PrepSheet.tsx#ORDER_ROWS.3` | Keep going until half the squad is dead or close to it. |
 | `ui/sheets/PrepSheet.tsx#ORDER_ROWS.4` | Bandages and dressings go to whoever is worst off. |
-| `ui/sheets/PrepSheet.tsx#ORDER_ROWS.5` | Keep the people in front standing, and the rest wait. |
-| `ui/sheets/PrepSheet.tsx#ORDER_ROWS.6` | Keep the casters and shooters up, and the front looks after itself. |
-| `ui/sheets/PrepSheet.tsx#ORDER_ROWS.7` | Hide and let them pass. A Scout, an Infiltrator and soft boots help; plate and the dark do not. Fail and they ambush you. |
-| `ui/sheets/PrepSheet.tsx#ORDER_ROWS.8` | Go and meet them. More loot, experience and renown, and more wounds. |
+| `ui/sheets/PrepSheet.tsx#ORDER_ROWS.5` | Bandages and dressings go to the people in front first. |
+| `ui/sheets/PrepSheet.tsx#ORDER_ROWS.6` | Bandages and dressings go to the casters and shooters first. |
+| `ui/sheets/PrepSheet.tsx#ORDER_ROWS.7` | Hide and let them pass. A Scout, an Infiltrator or soft boots make it easier. Plate armor and darkness make it harder. If hiding fails, they ambush you. |
+| `ui/sheets/PrepSheet.tsx#ORDER_ROWS.8` | Go and meet them. You get more loot, experience and renown, but more wounds. |
 | `ui/sheets/PrepSheet.tsx#ORDER_ROWS.9` | Only at the safe places on the route. |
-| `ui/sheets/PrepSheet.tsx#ORDER_ROWS.10` | Also stop wherever the squad is badly hurt. It costs food, and something may find you. |
+| `ui/sheets/PrepSheet.tsx#ORDER_ROWS.10` | Also stop wherever the squad is badly hurt. Each stop costs food and can be attacked. |
 | `ui/sheets/PrepSheet.tsx#ORDER_ROWS.11` | Bandage early and cast with doses every time. |
 | `ui/sheets/PrepSheet.tsx#ORDER_ROWS.12` | Bandage the badly hurt, and save doses for the bigger monsters. |
 | `ui/sheets/PrepSheet.tsx#ORDER_ROWS.13` | Only in emergencies. Doses are kept for the biggest fights. |
@@ -475,7 +531,7 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `ui/sheets/PrepSheet.tsx#setOut.1` | Send a squad of {squad.length} to {info.siteName}? |
 | `ui/sheets/PrepSheet.tsx#setOut.2` | {squad.map(first).join(', ')}: {info.goalText}. They should be away about [IF info.weeks is 1] a week [ELSE] {info.weeks} weeks [END], and leave the yard at the end of this one. |
 | `ui/sheets/PrepSheet.tsx#setOut.3` | Their wages while away: about {wages} crowns. |
-| `ui/sheets/PrepSheet.tsx#setOut.4` | Once they leave, nobody can send them orders. The standing orders are all they have. |
+| `ui/sheets/PrepSheet.tsx#setOut.4` | Once they leave, you can't send them new orders. They follow their standing orders. |
 | `ui/sheets/PrepSheet.tsx#setOut.5` | [IF cost] {cost} crowns of supplies to buy · treasury {g.crowns} → {g.crowns - cost} [END] |
 | `ui/sheets/PrepSheet.tsx#setOut.6` | The squad is getting ready in the yard. They leave for {info.siteName} at the end of the week. |
 | `ui/sheets/PrepSheet.tsx#PrepSheet.2` | The odds show once the squad has at least |
@@ -487,11 +543,11 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `ui/sheets/PrepSheet.tsx#PrepSheet.8` | . Away for about |
 | `ui/sheets/PrepSheet.tsx#PrepSheet.9` | [IF info.weeks is 1] a week [ELSE] {info.weeks} weeks [END] |
 | `ui/sheets/PrepSheet.tsx#PrepSheet.10` | , road included. |
-| `ui/sheets/PrepSheet.tsx#PrepSheet.11` | A dashed “?” is a danger nobody has confirmed. Tap one to learn which it is for |
+| `ui/sheets/PrepSheet.tsx#PrepSheet.11` | A dashed “?” is a danger you haven't confirmed yet. Tap one to learn which it is for |
 | `ui/sheets/PrepSheet.tsx#PrepSheet.12` | Intel (you have |
 | `ui/sheets/PrepSheet.tsx#PrepSheet.13` | ), or give a member the Scout order on the Roster and they'll report back at the end of the week. |
 | `ui/sheets/PrepSheet.tsx#PrepSheet.14` | The squad, front to back ([IF size.min is size.max] {size.max} [ELSE] {size.min} to {size.max} [END]) |
-| `ui/sheets/PrepSheet.tsx#PrepSheet.15` | Positions 1 and 2 are in front: they can reach with a blade, and most enemies hit them. Bows and spells work from further back. Tap a member to change their gear. |
+| `ui/sheets/PrepSheet.tsx#PrepSheet.15` | Positions 1 and 2 are in front. They can fight with blades. Most enemies attack them. Bows and spells work from further back. Tap a member to change their gear. |
 | `ui/sheets/PrepSheet.tsx#PrepSheet.16` | · best in position |
 | `ui/sheets/PrepSheet.tsx#PrepSheet.17` | [IF i < size.min] Empty. Choose someone from the bench. [ELSE] Empty. Optional. [END] |
 | `ui/sheets/PrepSheet.tsx#PrepSheet.18` | Move [IF m] {member} [ELSE] position [END] forward |
@@ -501,7 +557,7 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `ui/sheets/PrepSheet.tsx#PrepSheet.22` | a slot · |
 | `ui/sheets/PrepSheet.tsx#PrepSheet.23` | [IF k is 'food'] in the guild supplies [ELSE] in the stores [END] |
 | `ui/sheets/PrepSheet.tsx#PrepSheet.24` | Buying what the stores don't have: |
-| `ui/sheets/PrepSheet.tsx#PrepSheet.25` | Nobody can send orders once they've gone. These are what the squad will do. |
+| `ui/sheets/PrepSheet.tsx#PrepSheet.25` | The squad follows these orders once it leaves. You can't change them after that. |
 | `ui/sheets/PrepSheet.tsx#PrepSheet.26` | Working out the odds… |
 | `ui/sheets/PrepSheet.tsx#PrepSheet.27` | Start again from a suggested plan |
 
@@ -532,6 +588,6 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `App.tsx#TopBar.2` | Supplies. {living(g).filter((m) => m.status is not 'mission').length} eaten per week at home; squads carry their own. |
 | `App.tsx#TopBar.3` | Intel. Reveal hidden tags and rival plans. |
 | `App.tsx#TopBar.4` | Influence. Court factions and cool Heat. |
-| `App.tsx#TopBar.5` | Renown. Better contracts and goods; rivals take note. |
-| `App.tsx#TopBar.6` | Heat. Legal exposure from shady work. |
+| `App.tsx#TopBar.5` | Renown. Brings better contracts and goods. Rivals react to it. |
+| `App.tsx#TopBar.6` | Heat. Shady work raises it; high Heat brings audits. |
 | `App.tsx#TopBar.7` | {r.name} {r.value}[IF goal] . The next Date asks about {r.name}. [END] |

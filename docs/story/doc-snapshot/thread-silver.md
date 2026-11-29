@@ -10,9 +10,9 @@ Lord Treasurer Fenn, the Exchequer. The act's spine: the charter, the commission
 
 > The Exchequer's seal is still warm on your charter. As of this morning, Ledger & Blade may take paid work anywhere in the realm. It is also {loans[0].principal ?? 800} crowns in debt to the Weighhouse.
 >
-> [DEPENDS ON start.backer ?? 'merchant'] veterans: Four old soldiers paid for the charter out of their back pay. [OR] merchant: A wool merchant on the Weighhouse paid for the charter. [OR] coop: The porters and small trades of the Lower Town paid for the charter, in coins so small that the Exchequer's clerk spent a morning counting them. [OR] college: Two Arcanists who were thrown out of the college after the fire paid for the charter with what they had left. [END]
+> [DEPENDS ON start.backer ?? 'merchant'] veterans: Four old soldiers paid for the charter out of their back pay. [OR] merchant: A wool merchant on the Weighhouse paid for the charter. [OR] coop: The porters and small trades of the Lower Town paid for the charter. [OR] college: Two Arcanists who were thrown out of the college after the fire paid for the charter. [END]
 >
-> The Exchequer man who brought the charter glances at the empty weapon racks. "Quarter-day's in a few weeks," he says, as everyone in Varrow does lately. "Good luck."
+> The Exchequer man who brought the charter glances at the empty weapon racks. "Quarter-day's in a few weeks," he says. "Good luck."
 >
 > The hall came with a clerk, Jory Abbot, who has kept its books through three guildmasters. He offers to show you round.
 
@@ -53,7 +53,7 @@ Lord Treasurer Fenn, the Exchequer. The act's spine: the charter, the commission
 >
 > You pick a job and the people for it.
 >
-> "Try to get them ready so they all make it back home." He looks at the empty board, and then goes on.
+> "Try to get them ready so they all make it back home."
 
 - **That's the hall, then** · _Jobs are on Contracts, and squads that are out are on the Field_ · `charter/board/c1`
   → goes to node `start`
@@ -65,7 +65,7 @@ Lord Treasurer Fenn, the Exchequer. The act's spine: the charter, the commission
 > How do you start?
 
 - **Arm the guild** · _Gain a Mail Hauberk and 2 Fire Oils_ · `charter/start/c1`
-  “You visit the armorers on Anvil Row. Your people will at least look the part.”
+  “You buy a mail hauberk and two flasks of fire oil on Anvil Row.”
   Sets `start_arms`.
 - **Hire a second Arcanist** · _Another college-trained Arcanist joins for free_ · `charter/start/c2`
   Shown only if: backer is college.
@@ -74,7 +74,7 @@ Lord Treasurer Fenn, the Exchequer. The act's spine: the charter, the commission
   Shown only if: not (backer is college).
   “A young Arcanist from the college signs on for the work and the wage.”
 - **Keep the coin** · _+80 crowns_ · `charter/start/c4`
-  “You put it in the strongbox under the stairs. Eighty crowns is eighty crowns.”
+  “You put the eighty crowns in the strongbox under the stairs.”
 
 **Leads to:**
 
@@ -111,7 +111,7 @@ _Speaker: Lord Treasurer Aubrey Fenn_
   → goes to node `pay_ok`; on failure `pay_fail`
   Sets `silver_bonus`; on failure sets `fenn_haggled`.
 - **Accept the commission** · _[IF fenn_route] Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers. [ELSE] Adds the story contract "The Crown's Last Silver". [END]_ · `silver_summons/root/c5`
-  “"Thank you." He looks very tired. "Pick your people carefully. Somebody out there knows the route."”
+  “"Thank you. Pick your people carefully. Somebody out there knows the route."”
   Sets `silver_accepted`.
   Adds story contract **The Crown's Last Silver** (`silver_convoy`).
 - **Decline** · _Exchequer −12. The Crown will find someone else, probably Hobb & Daughters._ · `silver_summons/root/c6`
@@ -120,7 +120,7 @@ _Speaker: Lord Treasurer Aubrey Fenn_
 
 **Node `route`**, Lord Treasurer Fenn
 
-> "My clerks know the route. So does the guard captain, and so does Vorn, because the bank insists on knowing everything." He rubs his eyes. "If someone wanted to rob it, they'd try the ford at Wenmouth. You can't see that stretch of road from either bank."
+> "My clerks know the route. So does the guard captain, and so does Vorn, because the bank insists on knowing everything. If someone wanted to rob it, they'd try the ford at Wenmouth. You can't see that stretch of road from either bank."
 
 - **"Who knows the route?"** · `silver_summons/route/c1`
   Shown only if: not fenn_route.
@@ -139,7 +139,7 @@ _Speaker: Lord Treasurer Aubrey Fenn_
   → goes to node `pay_ok`; on failure `pay_fail`
   Sets `silver_bonus`; on failure sets `fenn_haggled`.
 - **Accept the commission** · _[IF fenn_route] Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers. [ELSE] Adds the story contract "The Crown's Last Silver". [END]_ · `silver_summons/route/c5`
-  “"Thank you." He looks very tired. "Pick your people carefully. Somebody out there knows the route."”
+  “"Thank you. Pick your people carefully. Somebody out there knows the route."”
   Sets `silver_accepted`.
   Adds story contract **The Crown's Last Silver** (`silver_convoy`).
 - **Decline** · _Exchequer −12. The Crown will find someone else, probably Hobb & Daughters._ · `silver_summons/route/c6`
@@ -148,9 +148,9 @@ _Speaker: Lord Treasurer Aubrey Fenn_
 
 **Node `stakes`**, Lord Treasurer Fenn
 
-> You tell him what Vorn said about the bank writing the next treaty. Fenn puts his pen down.
+> You tell him what Vorn said about the bank writing the next treaty.
 >
-> "That explains a few things." He looks at you properly for the first time. "Thank you. I won't forget that."
+> "That explains a few things," Fenn says. "Thank you. I won't forget that."
 
 - **"Who knows the route?"** · `silver_summons/stakes/c1`
   Shown only if: not fenn_route.
@@ -169,7 +169,7 @@ _Speaker: Lord Treasurer Aubrey Fenn_
   → goes to node `pay_ok`; on failure `pay_fail`
   Sets `silver_bonus`; on failure sets `fenn_haggled`.
 - **Accept the commission** · _[IF fenn_route] Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers. [ELSE] Adds the story contract "The Crown's Last Silver". [END]_ · `silver_summons/stakes/c5`
-  “"Thank you." He looks very tired. "Pick your people carefully. Somebody out there knows the route."”
+  “"Thank you. Pick your people carefully. Somebody out there knows the route."”
   Sets `silver_accepted`.
   Adds story contract **The Crown's Last Silver** (`silver_convoy`).
 - **Decline** · _Exchequer −12. The Crown will find someone else, probably Hobb & Daughters._ · `silver_summons/stakes/c6`
@@ -178,7 +178,7 @@ _Speaker: Lord Treasurer Aubrey Fenn_
 
 **Node `pay`**, Lord Treasurer Fenn
 
-> "Two hundred and twenty crowns. It comes out of whatever's left after the payment, and I should warn you there isn't much left after the payment."
+> "Two hundred and twenty crowns. It comes out of what's left after the payment, and there isn't much left."
 
 - **"Who knows the route?"** · `silver_summons/pay/c1`
   Shown only if: not fenn_route.
@@ -197,7 +197,7 @@ _Speaker: Lord Treasurer Aubrey Fenn_
   → goes to node `pay_ok`; on failure `pay_fail`
   Sets `silver_bonus`; on failure sets `fenn_haggled`.
 - **Accept the commission** · _[IF fenn_route] Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers. [ELSE] Adds the story contract "The Crown's Last Silver". [END]_ · `silver_summons/pay/c5`
-  “"Thank you." He looks very tired. "Pick your people carefully. Somebody out there knows the route."”
+  “"Thank you. Pick your people carefully. Somebody out there knows the route."”
   Sets `silver_accepted`.
   Adds story contract **The Crown's Last Silver** (`silver_convoy`).
 - **Decline** · _Exchequer −12. The Crown will find someone else, probably Hobb & Daughters._ · `silver_summons/pay/c6`
@@ -206,7 +206,7 @@ _Speaker: Lord Treasurer Aubrey Fenn_
 
 **Node `pay_ok`**, Lord Treasurer Fenn
 
-> "All right, two hundred and eighty. Please don't mention it to the guard captain." He writes it down himself.
+> "All right, two hundred and eighty. Please don't mention it to the guard captain."
 
 - **"Who knows the route?"** · `silver_summons/pay_ok/c1`
   Shown only if: not fenn_route.
@@ -225,7 +225,7 @@ _Speaker: Lord Treasurer Aubrey Fenn_
   → goes to node `pay_ok`; on failure `pay_fail`
   Sets `silver_bonus`; on failure sets `fenn_haggled`.
 - **Accept the commission** · _[IF fenn_route] Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers. [ELSE] Adds the story contract "The Crown's Last Silver". [END]_ · `silver_summons/pay_ok/c5`
-  “"Thank you." He looks very tired. "Pick your people carefully. Somebody out there knows the route."”
+  “"Thank you. Pick your people carefully. Somebody out there knows the route."”
   Sets `silver_accepted`.
   Adds story contract **The Crown's Last Silver** (`silver_convoy`).
 - **Decline** · _Exchequer −12. The Crown will find someone else, probably Hobb & Daughters._ · `silver_summons/pay_ok/c6`
@@ -253,7 +253,7 @@ _Speaker: Lord Treasurer Aubrey Fenn_
   → goes to node `pay_ok`; on failure `pay_fail`
   Sets `silver_bonus`; on failure sets `fenn_haggled`.
 - **Accept the commission** · _[IF fenn_route] Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers. [ELSE] Adds the story contract "The Crown's Last Silver". [END]_ · `silver_summons/pay_fail/c5`
-  “"Thank you." He looks very tired. "Pick your people carefully. Somebody out there knows the route."”
+  “"Thank you. Pick your people carefully. Somebody out there knows the route."”
   Sets `silver_accepted`.
   Adds story contract **The Crown's Last Silver** (`silver_convoy`).
 - **Decline** · _Exchequer −12. The Crown will find someone else, probably Hobb & Daughters._ · `silver_summons/pay_fail/c6`
@@ -266,7 +266,7 @@ _Speaker: Lord Treasurer Aubrey Fenn_
 - `fenn_pay` → _nothing reads it_
 - `fenn_route` → _nothing reads it_
 - `fenn_stakes` → _nothing reads it_
-- `silver_accepted` → **The Notice Board** (`vorn_board`)
+- `silver_accepted` → **Vorn Asks About the Silver** (`vorn_board`)
 - `silver_bonus` → rules in `src/engine/story/scenes.ts`
 - `silver_declined` → **Quarter Day** (`quarter_day`)
 
@@ -281,18 +281,18 @@ _Speaker: Lord Treasurer Aubrey Fenn_
   > The Exchequer has scraped together the realm's overdue payment: three wagons of silver bound for Port Anselm and Ostrander's ships. If delivery fails, the Crown defaults.
 
 - _phases[1]:_ “Muster at the Vault: Sort the Exchequer's honest clerks from the bought ones.”
-- _phases[2]:_ “The King's Road: Two weeks of road with a fortune in the wagons.”
+- _phases[2]:_ “The King's Road: Guard the wagons for two weeks on the road.”
 - _phases[3]:_
 
   > Ambush at the Ford: Someone will be waiting. Fight them, or take the wagons the long way round.
 
-- _phases[4]:_ “The Harbor: Hand the silver to the bank's factor, and watch who else is on the quay.”
+- _phases[4]:_ “The Harbor: Hand the silver to the bank's factor. Someone may try to take it on the quay.”
 - _expire.title:_ “The escort never came”
 - _expire.text:_
 
-  > You accepted the commission, but no squad was ever sent. The Exchequer's own guard took the wagons as far as Wenmouth ford and waited there for you until the ships had sailed. The Crown has missed its payment.
+  > You accepted the commission but sent no squad. The Exchequer's own guard took the wagons as far as Wenmouth ford and waited for you there until the ships had sailed. The Crown has missed its payment.
 
-- _Sets:_ `silver_delivered` → **The Notice Board** (`vorn_board`), **Quarter Day** (`quarter_day`), **The Last Tapestry** (`fenn_tapestry`), **Half a Year** (`act1_slice_end`), street talk "paid_talk" (`paid_talk`), Date "The Lord Treasurer Visits" (`treasurer_visit`); `silver_lost` → **The Notice Board** (`vorn_board`), **Quarter Day** (`quarter_day`), **The Last Tapestry** (`fenn_tapestry`), **The Family Silver** (`aske_plate`), **Half a Year** (`act1_slice_end`), codex "The Treaty of Cassel" (`the_treaty`), street talk "default_talk" (`default_talk`), rules in `src/engine/core/turn.ts`; `silver_abandoned` → **Half a Year** (`act1_slice_end`), **The Crown's Wagons** (`field_crown_wagons`)
+- _Sets:_ `silver_delivered` → **Vorn Asks About the Silver** (`vorn_board`), **Quarter Day** (`quarter_day`), **The Last Tapestry** (`fenn_tapestry`), **Half a Year** (`act1_slice_end`), street talk "paid_talk" (`paid_talk`), Date "The Lord Treasurer Visits" (`treasurer_visit`); `silver_lost` → **Vorn Asks About the Silver** (`vorn_board`), **Quarter Day** (`quarter_day`), **The Last Tapestry** (`fenn_tapestry`), **The Family Silver** (`aske_plate`), **Half a Year** (`act1_slice_end`), codex "The Treaty of Cassel" (`the_treaty`), street talk "default_talk" (`default_talk`), rules in `src/engine/core/turn.ts`; `silver_abandoned` → **Half a Year** (`act1_slice_end`), **The Crown's Wagons** (`field_crown_wagons`)
 
 ### Quarter Day
 
@@ -300,42 +300,42 @@ _Speaker: Lord Treasurer Aubrey Fenn_
 
 **When:** Weeks 9–18; after Summoned to the Exchequer (`silver_summons`); when (silver_delivered or silver_lost or silver_declined); 70% a week inside the window.
 
-**Reads:** `silver_declined` (set by **Summoned to the Exchequer** (`silver_summons`)); `silver_delivered` (set by contract **The Crown's Last Silver** (`silver_convoy`)); `silver_lost` (set by contract **The Crown's Last Silver** (`silver_convoy`)); `vorn_honest` (set by **The Notice Board** (`vorn_board`)); `vorn_told` (set by **The Notice Board** (`vorn_board`)).
+**Reads:** `silver_declined` (set by **Summoned to the Exchequer** (`silver_summons`)); `silver_delivered` (set by contract **The Crown's Last Silver** (`silver_convoy`)); `silver_lost` (set by contract **The Crown's Last Silver** (`silver_convoy`)); `vorn_honest` (set by **Vorn Asks About the Silver** (`vorn_board`)); `vorn_told` (set by **Vorn Asks About the Silver** (`vorn_board`)).
 
-> [IF silver_delivered] At noon the cathedral bells ring to say the payment has been received at Port Anselm. The realm has paid its way for one more quarter.
+> [IF silver_delivered] At noon the cathedral bells ring to say the payment has reached Port Anselm. The Crown has paid for one more quarter.
 >
-> A royal courier brings you a letter from Fenn, written in his own hand. He wants to thank you, and he has something to offer. [ELSE IF silver_lost] Noon comes and the bells stay quiet. For the first time in twenty-two years, the Crown has missed a payment to Ostrander's.
+> A courier brings you a letter from Fenn. He thanks you and offers you a reward. [ELSE IF silver_lost] At noon there are no bells. For the first time in twenty-two years, the Crown has missed a payment to Ostrander's.
 >
-> By evening the bank's clerks are going door to door with lists, and a note from Vorn asks whether you have a minute.[IF vorn_honest]  At the bottom she has written, "I did tell you which stretch of road to watch." [END][IF vorn_told]  You remember giving her the date the wagons would leave, and wonder who she gave it to. [END] [ELSE] At noon the bells ring. The payment reached Port Anselm, carried by Hobb & Daughters, and the criers are making a great deal of Marta's name.
+> By evening the bank's clerks are going door to door with lists. A note from Vorn asks to see you.[IF vorn_honest]  At the bottom she has written, "I did tell you which stretch of road to watch." [END][IF vorn_told]  You gave her the date the wagons would leave. She may have passed it on. [END] [ELSE] At noon the bells ring. Hobb & Daughters carried the payment to Port Anselm, and the criers are praising Marta.
 >
-> That night somebody slips a note under your door. The wagons reached the coast a good deal lighter than they were when they left. [END]
+> That night someone slips a note under your door: the wagons reached the coast with less silver than they left with. [END]
 
 - **Accept a purse from the Crown** · _+100 crowns_ · `quarter_day/root/c1`
   Shown only if: silver_delivered.
-  “Fenn has found it somewhere. You suspect it's his own money.”
+  “Fenn sends a hundred crowns, probably from his own pocket.”
 - **Accept a Crown writ of good conduct** · _Heat −20, Exchequer +6_ · `quarter_day/root/c2`
   Shown only if: silver_delivered.
-  “You hang the writ by the door, and the watch starts nodding to your people in the street.”
+  “You hang the writ by the door. The watch treats your people with more respect.”
 - **Ask for a seat at the Exchequer's table** · _Influence +4_ · `quarter_day/root/c3`
   Shown only if: silver_delivered.
   “"Done," Fenn writes back. "I'm afraid you'll find it's mostly arguing about money."”
   Sets `fenn_ally`.
 - **Offer the bank your services** · _Ostrander's +8, Lower Town −6. Unlocks bank contracts._ · `quarter_day/root/c4`
   Shown only if: not (silver_delivered) and silver_lost.
-  “Vorn doesn't seem surprised to see you. "Good. We're about to be very busy."”
+  “Vorn expected you. "Good. We're about to be very busy."”
   Sets `ostranders_open`.
 - **Swear to the Lower Town** · _Lower Town +8, Ostrander's −8_ · `quarter_day/root/c5`
   Shown only if: not (silver_delivered) and silver_lost.
-  “You send Vorn's note back unopened, with a loaf of bread. The Lower Town hears about it within the hour.”
+  “You send Vorn's note back with a loaf of bread. The Lower Town hears about it within the hour.”
 - **Stay out of it** · `quarter_day/root/c6`
   Shown only if: not (silver_delivered) and silver_lost.
-  “You stay in, like most of the city. Nobody sleeps much.”
+  “You stay out of it, like most of the city.”
 - **Prove that Hobb skimmed the silver** · _Spend 3 Intel. Exchequer +10, Hobb & Daughters lose renown._ · (needs intel: 3) · `quarter_day/root/c7`
   Shown only if: not (silver_delivered) and not (silver_lost).
-  “Your evidence goes to Fenn, and Marta Hobb pays back every coin with interest. She also sends you a cake, which nobody eats.”
+  “Your evidence goes to Fenn, and Marta Hobb pays back every coin with interest.”
 - **Let it go** · `quarter_day/root/c8`
   Shown only if: not (silver_delivered) and not (silver_lost).
-  “You let it go. There will be other fights.”
+  “You let it go.”
 
 **Leads to:**
 
@@ -344,7 +344,7 @@ _Speaker: Lord Treasurer Aubrey Fenn_
 
 ### The Last Tapestry
 
-`fenn_tapestry` · Story beat 15 · data/cast.ts:468
+`fenn_tapestry` · Story beat 15 · data/cast.ts:464
 
 **When:** Weeks 15–20; after Quarter Day (`quarter_day`); needs alive: Lord Treasurer Aubrey Fenn; 45% a week inside the window.
 
@@ -352,20 +352,20 @@ _Speaker: Lord Treasurer Aubrey Fenn_
 
 _Speaker: Lord Treasurer Fenn_
 
-> Fenn comes to Tallow Street himself, on foot and without his clerks. He apologizes for that before anything else.
+> Lord Treasurer Fenn comes to Tallow Street himself, on foot and alone.
 >
-> [IF silver_delivered] "You did us a great service with the silver. I'm afraid I'm here to ask for another, which is poor manners." [ELSE IF silver_lost] "You'll know we missed the payment. The bank has frozen the Crown's accounts on Quay Street, so I can't pay my own clerks." [ELSE] "I know I gave the silver to Marta Hobb last time. I'm told it arrived lighter than it left, which is my own fault for asking her." [END]
+> [IF silver_delivered] "You did us a great service with the silver. I'm sorry to ask for another." [ELSE IF silver_lost] "You'll know we missed the payment. The bank has frozen the Crown's accounts on Quay Street, so I can't pay my own clerks." [ELSE] "I gave the silver to Marta Hobb last time, and some of it went missing on the way. That was my mistake." [END]
 >
-> "There is one tapestry left in the Exchequer. It's the Siege of Carrow, and it has hung in the great hall for two hundred years. A wool merchant in Harrowmere will pay four hundred crowns for it, provided nobody learns that the Crown is selling its walls. I need someone to take it there without being noticed."
+> "There is one tapestry left in the Exchequer. It's the Siege of Carrow, and it has hung in the great hall for two hundred years. A wool merchant in Harrowmere will pay four hundred crowns for it, as long as nobody learns that the Crown is selling it. I need someone to take it there in secret."
 
 - **We'll take it.** · _Adds the story contract "The Exchequer's Last Tapestry". Success: Exchequer +8, Arrears −3._ · `fenn_tapestry/root/c1`
-  “"Thank you." He looks at the floor. "Please don't let them fold it. It's very old."”
+  “"Thank you. Please don't let them fold it. It's very old."”
   Adds story contract **The Exchequer's Last Tapestry** (`last_tapestry`).
 - **Lend the Crown the money and keep the tapestry here** · _−150 crowns. It hangs in your hall. Exchequer +6, Renown +2._ · (needs crowns: 150) · `fenn_tapestry/root/c2`
-  “It takes four of your people to hang it. Fenn comes to see it the next week and stands in front of it for some time without saying anything.”
+  “It takes four of your people to hang it in the hall. Fenn comes to see it the next week.”
   Sets `tapestry_bought`.
 - **We can't help this time.** · _Exchequer −3, Fenn −10_ · `fenn_tapestry/root/c3`
-  “"No, of course." He thanks you for your time anyway, and walks home.”
+  “"No, of course. Thank you for your time."”
 
 **Leads to:**
 
@@ -379,15 +379,15 @@ _Speaker: Lord Treasurer Fenn_
 - _titles[1]:_ “The Exchequer's Last Tapestry”
 - _description:_
 
-  > The last tapestry in the Exchequer, rolled in sacking, has to reach a buyer in Harrowmere without anyone learning the Crown is selling its walls. The money pays the Crown's clerks for another season.
+  > Fenn is selling the Exchequer's last tapestry to pay the Crown's clerks for another season. Take it to a buyer in Harrowmere without anyone learning the Crown is selling it.
 
-- _phases[1]:_ “Out of the City: Get a cart out of the Exchequer yard without being remembered.”
-- _phases[2]:_ “The Road: Somebody has heard what is in the sacking.”
-- _phases[3]:_ “The Buyer: Get the agreed price, in coin that is not clipped.”
+- _phases[1]:_ “Out of the City: Get the cart out of the Exchequer yard unseen.”
+- _phases[2]:_ “The Road: Someone has heard what is in the cart and will try to take it.”
+- _phases[3]:_ “The Buyer: Get the agreed price in full-weight coin.”
 - _expire.title:_ “The tapestry stayed in the yard”
 - _expire.text:_
 
-  > The cart never left. Fenn sold the tapestry in Varrow in the end, for a third of its worth, and by the end of the week the whole city knew.
+  > You sent no one with the cart. Fenn sold the tapestry in Varrow for a third of its worth. By the end of the week the whole city knew.
 
 - _Sets:_ `tapestry_sold` → **Half a Year** (`act1_slice_end`); `tapestry_lost` → **Half a Year** (`act1_slice_end`)
 
@@ -403,7 +403,7 @@ _Speaker: Lord Treasurer Fenn_
 >
 > {people.join(' ')} [END]
 >
-> This is where the prototype's scripted story ends for now. Contracts, rivals, the Council and the Debt all carry on, and so does the guild.
+> This is where the scripted story ends for now. Contracts, rivals, the Council and the Debt carry on. You can keep playing.
 
 - **Continue** · `act1_slice_end/root/c1`
   “Back to work.”
@@ -422,11 +422,11 @@ _Speaker: Lord Treasurer Fenn_
   On success: “By the end of the afternoon the clerks are apologizing for wasting your time.”
   On failure: “The clerks write down everything you say and ask to see the stores.”
 - **Stonewall** · _Exchequer −8_ · `audit/root/c3`
-  “They leave with nothing, and they make a note of that too.”
+  “They leave with nothing, and they write down that you refused.”
 
 ### A Letter from Fenn
 
-`fenn_letter` · Follow-up · data/cast.ts:725
+`fenn_letter` · Follow-up · data/cast.ts:721
 
 **When:** when scene bread_riot has happened and scene silver_summons has happened; needs alive: Lord Treasurer Aubrey Fenn; random draw, weight 2; fires once.
 
@@ -436,11 +436,9 @@ _Speaker: Lord Treasurer Fenn_
 
 > A short letter from Lord Treasurer Fenn, in his own hand:
 >
-> [IF riot_broken] "My clerk tells me you cleared the bread market for us. I'm grateful, and I'm sorry it had to be your people who did it. The Lower Town has a long memory, and so, I find, do I." [ELSE IF riot_held] "My clerk tells me you held the bread market without drawing blood. I have spent six years telling the Council this was possible. Thank you for the demonstration." [ELSE IF riot_fed] "I hear you fed the Lower Town when the levy came in, at your own expense. Officially, the Exchequer can't approve. Unofficially, thank you. I wish we had done it." [ELSE] "I hear you kept your doors shut during the bread riot. Very sensible. I wish I had been able to do the same." [END]
->
-> It is signed "A. Fenn", with no title.
+> [IF riot_broken] "My clerk tells me you cleared the bread market for us. I'm grateful, and I'm sorry it had to be your people. The Lower Town will remember it. So will I." [ELSE IF riot_held] "My clerk tells me you held the bread market without bloodshed. I have spent six years telling the Council that was possible. Thank you." [ELSE IF riot_fed] "I hear you fed the Lower Town when the levy came in, at your own expense. Officially, the Exchequer can't approve. Unofficially, thank you. I wish we had done it." [ELSE] "I hear you kept your doors shut during the bread riot. That was sensible. I wish I could have done the same." [END]
 
 - **Write back** · _Fenn +5_ · `fenn_letter/root/c1`
-  “You write a short reply. A week later he answers that too, mostly about the weather.”
+  “You write a short reply. A week later he writes back.”
 - **File it** · `fenn_letter/root/c2`
-  “Jory files it under F, with the others.”
+  “Jory files the letter.”

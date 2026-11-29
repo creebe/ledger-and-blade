@@ -4,35 +4,35 @@ Master Assayer Corwin Plaice. Licensing the guild's magic.
 
 ### Clause Eleven
 
-`plaice_inspection` · Story beat 14 · data/cast.ts:419
+`plaice_inspection` · Story beat 14 · data/cast.ts:415
 
 **When:** Weeks 12–18; needs alive: Master Assayer Corwin Plaice; 40% a week inside the window.
 
 _Speaker: Master Assayer Corwin Plaice_
 
-> [IF facilities.stillroom] A thin man with a leather satchel is standing in your stillroom when you come down in the morning. He has already taken the lids off three jars.
+> [IF facilities.stillroom] A man from the Assay Office is in your stillroom when you come down in the morning, opening your jars.
 >
-> "Corwin Plaice, Master Assayer. Your door was open, which under section four of the Reagents Charter counts as an invitation." He holds up a jar. "None of these are labeled to standard." [ELSE IF backer is college] A thin man with a leather satchel is waiting in your yard, reading the sign over your door.
+> "Corwin Plaice, Master Assayer. Your door was open, which under section four of the Reagents Charter counts as an invitation. These jars are labeled below standard." [ELSE IF backer is college] A man from the Assay Office is waiting in your yard.
 >
-> "Corwin Plaice, Master Assayer. I knew your founders at the college. I wrote the report on the fire." He looks over your hall. "I've kept your guild on my list since the day you were chartered." [ELSE] A thin man with a leather satchel is waiting in your yard, reading the sign over your door.
+> "Corwin Plaice, Master Assayer. I knew your founders at the college. I wrote the report on the fire. I've kept your guild on my list since the day you were chartered." [ELSE] A man from the Assay Office is waiting in your yard.
 >
-> "Corwin Plaice, Master Assayer. I'm making a list of the guilds in Varrow that use licensed magic." He looks over your hall. "You aren't on it yet. Everyone is, sooner or later." [END]
+> "Corwin Plaice, Master Assayer. I'm making a list of the guilds in Varrow that use licensed magic. Your guild will be on it soon." [END]
 >
-> "Under clause eleven, any guild that keeps reagents or keyed foci must hold a license from the Assay Office. The license is sixty crowns a year. The fine for not holding one is assessed at the time of inspection." He seems to enjoy saying "assessed".
+> "Under clause eleven, any guild that keeps reagents or keyed foci must hold a license from the Assay Office. The license is sixty crowns a year. The fine for not holding one is assessed at the time of inspection."
 
 - **Buy the license** · _−60 crowns. The Assay Office will not fine you._ · (needs crowns: 60) · `plaice_inspection/root/c1`
-  “He writes it out in full, reads it back to you, and charges you another crown for the wax.”
+  “He writes out the license and reads it back to you in full.”
   Sets `assay_active`, `assay_licensed`.
-- **Slip him something to forget your name** · _−25 crowns. Guile check. Success: counts as licensed. Failure: the money comes back, with Heat +6, and Plaice takes it personally._ · (guile check, difficulty 15; needs crowns: 25) · `plaice_inspection/root/c2`
-  On success: “He looks at the coins for a long time, then puts them in his satchel and writes "licensed" next to your name in pencil.”
-  On failure: “He gives the coins back, writes down exactly how many there were, and thanks you for the evidence.”
+- **Slip him something to forget your name** · _−25 crowns. Guile check. Success: counts as licensed, Heat +2. Failure: the money comes back, with Heat +6, and Plaice takes it personally._ · (guile check, difficulty 15; needs crowns: 25) · `plaice_inspection/root/c2`
+  On success: “He pockets the coins and writes "licensed" next to your name.”
+  On failure: “He gives the coins back and writes down how many there were. "Thank you for the evidence."”
   Sets `assay_active`, `assay_licensed`; on failure sets `assay_active`.
 - **Have the Exchequer stay the matter** · _−3 Influence. No license, so Plaice will be back, and less patient._ · (needs influence: 3) · `plaice_inspection/root/c3`
   Shown only if: influence >= 3.
-  “A letter from the Exchequer arrives the same afternoon. Plaice reads it twice, folds it into eighths and leaves without a word.”
+  “A letter from the Exchequer arrives the same afternoon. Plaice reads it and leaves.”
   Sets `assay_active`.
 - **We'll take our chances.** · _The Assay Office may inspect you and fine you._ · `plaice_inspection/root/c4`
-  “"Most people do," he says, and adds your name to the list.”
+  “"Most people do." He adds your name to his list.”
   Sets `assay_active`.
 
 **Leads to:**
@@ -46,9 +46,9 @@ _Speaker: Master Assayer Corwin Plaice_
 
 **When:** random draw, weight 1.5; not again for 8 weeks.
 
-> A peddler with an Assay Office license that expired last spring offers you a fire-keyed focus for well under the going price. He doesn't say where he got it, and you don't ask.
+> A peddler with an Assay Office license that expired last spring offers you a fire-keyed focus for well under the going price. It is probably stolen.
 
 - **Buy it** · _−55 crowns, gain an Ember Focus, Heat +2_ · (needs crowns: 55) · `peddler/root/c1`
-  “It works perfectly, which somehow makes it more suspicious.”
+  “The focus works.”
 - **Decline** · `peddler/root/c2`
-  “He tries the guild across the street.”
+  “He goes to try another guild.”

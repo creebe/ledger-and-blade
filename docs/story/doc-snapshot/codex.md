@@ -10,7 +10,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > The capital: a river port behind old walls, with the Lower Town crowded below them along the docks. The river chain across the water once paid the Crown a fortune in tolls. Now it pays Ostrander's.
+  > The capital, a river port behind old walls. The Lower Town lies below the walls, along the docks. The tolls from the chain across the river used to go to the Crown. Now they go to Ostrander's.
 
 - _source:_ “You live here.”
 - _unlock:_ when true
@@ -21,7 +21,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > Everyone in Varrow can tell you the number: four million crowns, owed to Ostrander's bank since the war, paid in quarterly installments. Fewer can tell you where the money went, and nobody can tell you when it ends.
+  > The realm owes Ostrander's bank four million crowns from the war. The Crown pays it back in quarterly installments.
 
 - _source:_ “Common talk in every tavern.”
 - _unlock:_ when true
@@ -32,7 +32,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > A charter from the Exchequer lets a guild take paid work anywhere in the realm, armed. The Exchequer can revoke it, and does, for guilds that become an embarrassment: too much Heat, or too little standing with the Crown.
+  > A charter from the Exchequer lets a guild take armed, paid work anywhere in the realm. Your charter is in danger if your Heat reaches 100 or your Exchequer standing falls to −60.
 
 - _source:_ “It hangs on your wall.”
 - _unlock:_ when true
@@ -45,7 +45,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > Twenty-two years ago the old king's army tried to cross the Cassel in spring flood, against advice. The enemy held the far bank with crossbows hired on credit from a foreign bank. The men who came back don't call it a defeat. They just say 'the ford', and then talk about something else.
+  > Twenty-two years ago the old king's army tried to cross the Cassel in spring flood. The enemy held the far bank with crossbowmen paid for with a loan from a foreign bank. The army was beaten there. The realm went on to lose the war.
 
 - _source:_
 
@@ -59,11 +59,11 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > The peace that ended the war made the realm repay what the victors had borrowed from Ostrander's. Its sharpest clause: if the Crown ever misses an installment, the bank may collect however it sees fit. Tolls, mills, castles: everything is collateral.
+  > The peace that ended the war made the realm repay what the winners had borrowed from Ostrander's. If the Crown misses an installment, the bank may take any Crown property it chooses, from river tolls to castles.
 
 - _source:_
 
-  > [IF vorn_slip or vorn_q_people] Factor Vorn, over a cup of your own tea. [ELSE] Learned the hard way, when the Crown missed a payment. [END]
+  > [IF vorn_slip or vorn_q_people] Factor Vorn told you. [ELSE] You learned it when the Crown missed a payment. [END]
 
 - _unlock:_ when (vorn_slip or vorn_q_people or silver_lost)
 - _Reads:_ `vorn_slip` (from **A Visitor from Ostrander's** (`ostrander_agent`)); `vorn_q_people` (from **A Visitor from Ostrander's** (`ostrander_agent`)); `silver_lost` (from contract **The Crown's Last Silver** (`silver_convoy`))
@@ -74,9 +74,9 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > The royal silver: cups, chargers and candlesticks from four reigns. Most of it has already been melted down for the debt. What's left is the last thing standing between the Crown and default.
+  > The royal silverware. Most of it has already been melted down to pay the debt. What's left is the Crown's last way to make a payment before it defaults.
 
-- _source:_ “Lord Treasurer Fenn, in his stripped office.”
+- _source:_ “Lord Treasurer Fenn told you.”
 - _unlock:_ when scene silver_summons has happened
 
 ### Places
@@ -87,7 +87,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > Below the walls: docks, warehouses, tanneries and the porters who carry everything. They pay the levies that service the debt, and they remember who stood with them.
+  > The docks and tanneries below the walls, where the porters live and work. Their levies pay much of the debt. They remember which guilds helped them.
 
 - _source:_ “Your people have worked its streets.”
 - _unlock:_ when reports(s).some((m) => m.contract.patron is 'lowertown') or scene bread_riot has happened
@@ -98,7 +98,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > The cattle road east into the hills. Wolves follow the herds, and since the war-pensions stopped, so do men who used to be soldiers.
+  > The cattle road east into the hills. Wolves follow the herds. Since the war pensions stopped, so do bandits who used to be soldiers.
 
 - _source:_ “Your squads have walked it.”
 - _unlock:_ when visited(s, "Drover's Road")
@@ -109,7 +109,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > A lake town of wool merchants and boatwrights, and a bridge older than the kingdom. Whoever controls the bridge controls the wool road.
+  > A lake town of wool merchants and boatwrights, with a bridge older than the kingdom. Whoever holds the bridge controls the wool road.
 
 - _source:_ “Your squads have been there.”
 - _unlock:_ when visited(s, 'Harrowmere')
@@ -120,7 +120,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > Silver workings in the northern hills. The deep galleries flooded the year after the war. The Crown's silver warrants were sold to the bank, and the bank wants them worked again.
+  > Silver mines in the northern hills. The deep galleries flooded the year after the war. The bank bought the Crown's silver warrants and wants the mines worked again.
 
 - _source:_ “Your squads have been underground there.”
 - _unlock:_ when visited(s, 'Kell Mines')
@@ -131,9 +131,9 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > Estuary marsh, two weeks from Varrow: fen-lily, bog-amber and every reagent the colleges need, along with fever, leeches and things that live in black water.
+  > Estuary marsh, two weeks from Varrow. Most of the reagents the colleges use come from here, including fen-lily. Squads that go there risk fever.
 
-- _source:_ “Your squads came back muddy, and some came back sick.”
+- _source:_ “Your squads have been there.”
 - _unlock:_ when visited(s, 'The Saltfens')
 
 #### Port Anselm
@@ -142,7 +142,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > The coast port where Ostrander's ships take on the Crown's payments. The harbor-master is a Crown officer, and the harbor is the bank's in all but name.
+  > The coast port where Ostrander's ships take on the Crown's payments. The harbor-master is a Crown officer, but the bank runs the harbor.
 
 - _source:_ “Your squads have seen the bank’s ships at anchor.”
 - _unlock:_ when visited(s, 'Port Anselm')
@@ -155,7 +155,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > Runs Ostrander's office on Quay Street. She doesn't waste words or lose her temper. Ask her what the bank plans to do to you and she'll tell you, straight out. Corrects other people's spelling.
+  > Runs Ostrander's office on Quay Street. She is calm and brief. If you ask her what the bank plans to do to you, she'll tell you.
 
 - _source:_ “She came to your hall.”
 - _unlock:_ when scene ostrander_agent has happened
@@ -166,7 +166,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > Marta has collected debts in Varrow for thirty years, and nobody has seen her without her umbrella. She calls everyone "dear" and remembers their mothers. Her eldest daughter Isbet prices everything she looks at, including people.
+  > Marta runs Hobb & Daughters, your rival guild, and has collected debts in Varrow for thirty years. She calls everyone "dear". Her eldest daughter, Isbet, puts a price on everything, people included.
 
 - _source:_ “She visited, with her daughters.”
 - _unlock:_ when scene hobbs_arrive has happened
@@ -177,7 +177,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > A carrier in the Porters' Fraternity with a hook on her belt and no patience for charity. If the docks hear something, Dagny hears it next.
+  > A carrier in the Porters' Fraternity. She is blunt and dislikes charity. She hears dock news before anyone else.
 
 - _source:_ “You met her during the bread riot.”
 - _unlock:_ when (dagny_contact or dagny_friend)
@@ -189,7 +189,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > Head of the Exchequer, in an office with nothing left on the walls. He is a decent man and a tired one, and he ran out of options some time ago. He has kept the payments going for six years on willpower and the Crown's silverware.
+  > Head of the Exchequer. He is decent and tired, and he has run out of options. For six years he has kept the payments going by selling the Crown's silverware.
 
 - _source:_ “He summoned you.”
 - _unlock:_ when scene silver_summons has happened
@@ -200,7 +200,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > The hall's clerk. He came with the building and has kept its books through three guildmasters. He doesn't give advice unless you ask for it, and then only in the form of a remark about the weather.
+  > The hall's clerk. He came with the building and has kept its books through three guildmasters. He remarks on how the guild is doing and leaves the decisions to you.
 
 - _source:_ “He came with the hall.”
 - _unlock:_ when true
@@ -211,7 +211,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > Master of the city scales and the man who holds your loan. He carries a brass balance in a velvet box and weighs coins before he accepts them. He believes in honest weights, and in coming out of the Debt richer than he went in, and he does not see why those should conflict.
+  > Master of the city scales and the man who holds your loan. He weighs every coin before he accepts it. He believes in honest weights, and he also means to profit from the Debt.
 
 - _source:_ “He came about your loan.”
 - _unlock:_ when scene coster_interest has happened
@@ -222,7 +222,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > Almoner of Saint Oda's. She counts the almshouse beds every night and the firewood every morning. She preaches against usury on Sundays and takes the bank's donations on Mondays, and she will tell you so if you ask.
+  > Almoner of Saint Oda's, in charge of its almshouse. She preaches against usury on Sundays and takes the bank's donations on Mondays. She'll admit it if you ask.
 
 - _source:_ “She came to ask for fever salts.”
 - _unlock:_ when met_oda
@@ -234,7 +234,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > She runs the low-tide market on the river flats below Fish Quay, where things that fell off barges are sold. She is quick and funny, and you have never heard her answer a question directly.
+  > She runs the low-tide market on the river flats below Fish Quay, where goods that fell off barges are sold. She is quick and funny, and she avoids a direct answer to any question.
 
 - _source:_ “She invited you onto the flats at low tide.”
 - _unlock:_ when met_mudlarks
@@ -246,7 +246,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > Commands the Ninth, a royal regiment disbanded under article nine of the treaty and paid off in Crown Pennies. Mayne was a sergeant at Cassel Ford. He is loud and friendly, and he never stops recruiting.
+  > Commands the Ninth, a royal regiment disbanded under article nine of the treaty and paid off in Crown Pennies. The Ninth now competes with you for contracts. Mayne was a sergeant at Cassel Ford. He is loud and friendly. He is always recruiting, sometimes from your guild.
 
 - _source:_ “He tried to hire one of your people.”
 - _unlock:_ when ninth_active
@@ -258,7 +258,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > Runs the Assay Office. He licenses every reagent and enchantment sold in Varrow, and he can quote the clause that covers each of them. He has never been seen in a hurry.
+  > Runs the Assay Office, which licenses every reagent and enchantment sold in Varrow. He can quote the clause that covers each of them, and he works slowly and by the rules.
 
 - _source:_ “He came to inspect the guild.”
 - _unlock:_ when assay_active
@@ -270,7 +270,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > Head of one of the Fourteen. Her castle at Aske is pledged to the bank, and she has only recently had to learn what things cost. She is charming and generous, and she usually forgets to say how much she's paying until afterwards.
+  > Head of one of the Fourteen, the old noble families. Her castle at Aske is pledged to the bank. She is charming and generous, but she usually forgets to say how much she's paying until afterwards.
 
 - _source:_ “She asked you to move her family silver.”
 - _unlock:_ when met_fourteen
@@ -284,7 +284,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > Trolls are huge, slow to anger and very hard to kill, because their wounds close while you watch. Fire stops the healing. That's why the old bridge-keepers always kept a brazier lit.
+  > Trolls are huge and very hard to kill, because their wounds heal during a fight. Fire stops the healing, so bring fire weapons, oils or an Arcanist.
 
 - _source:_ “Your people fought one.”
 - _unlock:_ when faced(s, 'trolls')
@@ -295,7 +295,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > Salamanders and drakelings that nest where the earth runs hot: flooded forges, old mine galleries. They shrug off fire and dread cold. Frost salts are worth their weight in silver against them.
+  > Salamanders and drakelings that live where the rock is hot, such as deep mine galleries. Fire does little to them, and frost hurts them badly. Bring frost salts.
 
 - _source:_ “Your people met them underground.”
 - _unlock:_ when faced(s, 'fireborn')
@@ -306,7 +306,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > Unlicensed spellwork scratched onto doors and armor. It turns blades aside, but storm-keyed weapons and wardstones cut straight through. The Assay Office would very much like to know who's selling it.
+  > Unlicensed spellwork scratched onto doors and armor. It turns blades aside, but storm weapons and wardstones cut through it. Selling it is illegal, and the Assay Office is looking for the sellers.
 
 - _source:_ “Your people ran into it.”
 - _unlock:_ when faced(s, 'warded')
@@ -317,9 +317,9 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > Rats, carrion-beetles and worse, in numbers nobody wants to count. Blades and arrows are mostly wasted on them. Hammers and fire work, and so does a good lantern.
+  > Rats, carrion-beetles and other vermin in large numbers. Blades and arrows do little against them. Hammers and fire work well.
 
-- _source:_ “Your people have the bites to prove it.”
+- _source:_ “Your people fought them.”
 - _unlock:_ when faced(s, 'swarm')
 
 #### Sell-swords
@@ -328,7 +328,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > Since the war-pensions stopped, half the veterans in the realm work for whoever pays. They fight like soldiers, because they were.
+  > Since the war pensions stopped, many veterans fight for whoever pays them. They are trained soldiers, and they hold a line well.
 
 - _source:_ “Your people faced them.”
 - _unlock:_ when faced(s, 'soldiers')
@@ -341,7 +341,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > It licenses every reagent, focus and enchantment sold in Varrow, and tests the silver in the Crown Penny. Spellwork is a trade like any other here, and the Assay Office is its guild, its watchman and its tax collector.
+  > It licenses every reagent, focus and enchantment sold in Varrow, and it tests the silver in the Crown Penny. Spellwork is a trade in Varrow, and the Assay Office regulates and taxes it.
 
 - _source:_
 
@@ -355,7 +355,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > A hospital church that runs the almshouses and trains field physicians. It preaches that lending at interest is a sin, which makes it unpopular at the bank and popular everywhere else.
+  > A hospital church that runs the almshouses and trains field physicians. It preaches that lending at interest is a sin, so the bank dislikes it and most other people like it.
 
 - _source:_
 
@@ -369,7 +369,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > Children and grown thieves who work the riverbank at low tide. They know the tides and the toll-men, and which barges cross the chain after dark, and they'll sell any of it to whoever pays first.
+  > Children and grown thieves who work the riverbank at low tide. They know which barges cross the chain after dark. They sell what they know to whoever pays first.
 
 - _source:_ “One of them sold you information.”
 - _unlock:_ when scene informant has happened or crier(s, 'strongbox')
@@ -380,7 +380,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > Nine seats: three for the Crown's officers, two for the merchant aldermen, two for the Lower Town's trades, and two that Ostrander's bought outright when a debtor alderman couldn't pay. It meets every season, and it can be persuaded.
+  > Nine seats: three for the Crown's officers, two for the merchant aldermen, two for the Lower Town's trades, and two that Ostrander's took from an alderman who owed it money. It meets every season. You can lobby it with Influence, Intel or crowns.
 
 - _source:_ “The Council posted its agenda.”
 - _unlock:_ when council.agenda.length > 0 or council.history.length > 0

@@ -5,7 +5,7 @@ The game has 17 Act I story beats across 11 character threads, plus 33 follow-up
 | Thread | Who | Scenes in order |
 |---|---|---|
 | The Crown's silver | Lord Treasurer Fenn, the Exchequer | 1. A Charter and a Debt (wk 1–1) → 6. Summoned to the Exchequer (wk 7–9) → 13. Quarter Day (wk 9–18) → 15. The Last Tapestry (wk 15–20) → 17. Half a Year (wk 22–26) → The Exchequer Audits (follow-up) → A Letter from Fenn (follow-up) |
-| Ostrander's | Factor Maelis Vorn | 2. A Visitor from Ostrander's (wk 2–3) → 10. The Notice Board (wk 10–14) → An Offer from the Bank (follow-up) |
+| Ostrander's | Factor Maelis Vorn | 2. A Visitor from Ostrander's (wk 2–3) → 10. Vorn Asks About the Silver (wk 10–14) → An Offer from the Bank (follow-up) |
 | The Weighhouse | Alderman Piet Coster | 3. The Man with the Scales (wk 3–5) → Coster Takes It Personally (follow-up) → Coster's Page (follow-up) |
 | Hobb & Daughters | Marta and Isbet Hobb | 4. Hobb & Daughters (wk 4–6) → 12. The Copper Kettle (wk 12–16) → A Cake from Hobb & Daughters (follow-up) → Isbet Checks the Books (follow-up) |
 | The Lower Town | Dagny Fell, Porters' Fraternity | 5. Bread and Stones (wk 5–7) → 11. Dagny Asks (wk 11–15) → Word from the Docks (follow-up) |
@@ -54,12 +54,12 @@ A choice in one thread sets a fact that a scene or contract in another thread re
 | The Crown's silver | The Weighhouse | Quarter Day → Coster's Page | `ostranders_open` |
 | The Crown's silver | On the road | Quarter Day → An Exchequer Writ | `fenn_ally` |
 | The Crown's silver | On the road | contract:silver_convoy → The Crown's Wagons | `silver_abandoned` |
-| The Crown's silver | Ostrander's | Summoned to the Exchequer → The Notice Board | `silver_accepted` |
-| The Crown's silver | Ostrander's | contract:silver_convoy → The Notice Board | `silver_delivered` |
-| The Crown's silver | Ostrander's | contract:silver_convoy → The Notice Board | `silver_lost` |
+| The Crown's silver | Ostrander's | Summoned to the Exchequer → Vorn Asks About the Silver | `silver_accepted` |
+| The Crown's silver | Ostrander's | contract:silver_convoy → Vorn Asks About the Silver | `silver_delivered` |
+| The Crown's silver | Ostrander's | contract:silver_convoy → Vorn Asks About the Silver | `silver_lost` |
 | Ostrander's | Saint Oda's | A Visitor from Ostrander's → The Bank's Gift | `ostranders_open` |
 | Ostrander's | The Weighhouse | A Visitor from Ostrander's → Coster's Page | `ostranders_open` |
 | Ostrander's | The Weighhouse | An Offer from the Bank → Coster Takes It Personally | `bank_paid_loan` |
 | Ostrander's | The Crown's silver | A Visitor from Ostrander's → Summoned to the Exchequer | `vorn_slip` |
-| Ostrander's | The Crown's silver | The Notice Board → Quarter Day | `vorn_told` |
-| Ostrander's | The Crown's silver | The Notice Board → Quarter Day | `vorn_honest` |
+| Ostrander's | The Crown's silver | Vorn Asks About the Silver → Quarter Day | `vorn_told` |
+| Ostrander's | The Crown's silver | Vorn Asks About the Silver → Quarter Day | `vorn_honest` |
