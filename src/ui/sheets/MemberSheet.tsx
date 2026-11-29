@@ -113,7 +113,7 @@ export function MemberSheet({ id }: { id: string }) {
           onClick={() =>
             useStore.getState().confirm({
               title: `Send ${m.name.split(' ')[0]} to Saint Oda's?`,
-              body: [`A night in the fever beds draws ${EXP_TUNING.exposure.treat} Exposure out of them. It puts off a Sink change; it doesn't undo one they already have.`],
+              body: [`A night in the fever beds draws ${EXP_TUNING.exposure.treat} Exposure out of them. It delays the next Sink change. Changes they already have stay.`],
               cost: `Costs ${crowns(EXP_TUNING.exposure.treatCost)} · treasury ${game.crowns} → ${game.crowns - EXP_TUNING.exposure.treatCost}`,
               confirmLabel: 'Send them',
               onConfirm: () =>
@@ -255,7 +255,7 @@ export function MemberSheet({ id }: { id: string }) {
           onClick={() =>
             useStore.getState().confirm({
               title: `Dismiss ${m.name}?`,
-              body: [`They leave the guild for good. Their gear stays in the armory, and you save ${crowns(m.wage)} a week.`, 'The others will notice (morale −3).'],
+              body: [`They leave the guild for good. Their gear stays in the armory. You save ${crowns(m.wage)} a week in wages.`, 'The others will notice (morale −3).'],
               confirmLabel: 'Dismiss',
               danger: true,
               onConfirm: () => {

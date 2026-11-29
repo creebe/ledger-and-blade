@@ -81,18 +81,18 @@ export function describePlan(state: GameState, plan: RivalPlan | undefined, id: 
   if (!plan || plan.kind === 'none') return `${name} ${id === 'hobbs' ? 'have' : 'has'} nothing special planned this week.`;
   if (plan.kind === 'contract') {
     const c = state.board.find((x) => x.id === plan.target);
-    return c ? `They intend to take the contract "${c.title}" at the end of this week.` : 'They had a contract in mind, but it is gone.';
+    return c ? `They intend to take the contract "${c.title}" at the end of this week.` : 'The contract they wanted is already gone from the board.';
   }
   if (plan.kind === 'poach') {
     const m = state.members.find((x) => x.id === plan.target);
     return id === 'ninth'
-      ? `Captain Mayne has been buying ${m?.name ?? 'one of your people'} drinks and talking about the old regiment.`
-      : `They are courting ${m?.name ?? 'one of your people'} with a better offer.`;
+      ? `Captain Mayne is trying to recruit ${m?.name ?? 'one of your people'} into the Ninth.`
+      : `They are offering ${m?.name ?? 'one of your people'} better pay to leave you.`;
   }
   if (plan.kind === 'plant' || plan.kind === 'ambush' || plan.kind === 'theft' || plan.kind === 'bribe' || plan.kind === 'arson' || plan.kind === 'murder')
     return describeHostile(state, id, plan.kind, plan.target);
   if (plan.kind === 'inspect') return `Plaice has your stillroom on his list for this week. The fine would be about ${inspectionFine(state)} crowns.`;
-  return 'They are spreading stories about your guild in the taverns and counting-houses.';
+  return 'They plan to tell the city your guild is a bad risk. That would cost you renown.';
 }
 
 function executeOne(state: GameState, id: RivalId) {
@@ -139,12 +139,12 @@ function executeOne(state: GameState, id: RivalId) {
         state.heat = clamp(state.heat + 2, 0, 100);
         r.crowns += fine;
         addDispatch(state, 'rival', 'The Assay Office inspects your stillroom', [
-          `Two assayers spent the morning reading your labels and found several of them wanting. Fined ${fine} crowns. Heat +2.`,
+          `The assayers found faults in your stillroom labels. Fined ${fine} crowns. Heat +2.`,
         ]);
       }
     }
   } else if (plan?.countered) {
-    addDispatch(state, 'rival', `You outmaneuvered ${name}`, ['Their plan for the week came to nothing.']);
+    addDispatch(state, 'rival', `You outmaneuvered ${name}`, ['You stopped their plan for this week.']);
   }
   // opportunistic: contested contracts about to expire are taken
   for (const c of [...state.board]) {
@@ -152,7 +152,7 @@ function executeOne(state: GameState, id: RivalId) {
       state.board = state.board.filter((x) => x.id !== c.id);
       r.renown += 1;
       r.contractsWon += 1;
-      addDispatch(state, 'rival', `${name} took "${c.title}"`, ['You let it sit too long.']);
+      addDispatch(state, 'rival', `${name} took "${c.title}"`, ['It was about to expire, so they took it.']);
     }
   }
   r.aggression = clamp(r.aggression + (state.renown > r.renown ? 0.02 : -0.01), 0.1, 1);

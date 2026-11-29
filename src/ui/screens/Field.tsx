@@ -20,7 +20,7 @@ function FieldCard({ m, g }: { m: Mission; g: GameState }) {
   const st = squadStatus(g, m);
   const where = st.preparing
     ? m.fieldWeeks?.length
-      ? 'They have left by the gate, and the trip begins at the end of this week.'
+      ? 'They have left by the gate. The trip begins at the end of this week.'
       : 'In the yard. They leave at the end of this week.'
     : `Week ${st.revealed} of about ${m.plannedWeeks}, ${st.zone ? `in ${st.zone}, room ${st.room} of ${st.rooms}` : 'on the road'}.`;
   const cells = st.squad ? cellsFromSnap(g, m, st.squad) : cellsFromMembers(g, m);
@@ -65,11 +65,11 @@ function YardPanel({ m, g }: { m: Mission; g: GameState }) {
         })}
         <Btn
           className="btn ghost small danger x-yard-calloff"
-          blocked={doorFired ? 'They have already left by the gate, so nobody can call them back now.' : undefined}
+          blocked={doorFired ? 'They have already left by the gate, so you can\'t call them back.' : undefined}
           onClick={() =>
             useStore.getState().confirm({
               title: `Call off squad ${m.number}?`,
-              body: [`The squad stays home. What they packed goes back to the stores, and "${m.contract.title}" returns to the board.`],
+              body: [`The squad stays home. What they packed goes back to the stores. "${m.contract.title}" goes back on the board.`],
               confirmLabel: 'Call them off',
               onConfirm: () => useStore.getState().act((s) => cancelDispatch(s, m.id)) && useStore.getState().notify(`Squad ${m.number} stays home and is back in the hall.`),
             })

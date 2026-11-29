@@ -37,7 +37,7 @@ function NotesTab() {
           </button>
         </p>
       )}
-      {view === 'current' && (g.tutorial.finished ? <p className="small good">All notes complete. You know the ropes.</p> : <GuideCard force />)}
+      {view === 'current' && (g.tutorial.finished ? <p className="small good">All notes complete.</p> : <GuideCard force />)}
       {view === 'upcoming' &&
         chapters.map((ch) => {
           const list = upcoming.filter((o) => o.chapter === ch);
@@ -97,7 +97,7 @@ function CodexTab() {
   return (
     <>
       <p className="tiny muted">
-        {g.codex.unlocked.length} of {CODEX.length} entries. More are learned by going places, facing new enemies, meeting people, and listening to the street.
+        {g.codex.unlocked.length} of {CODEX.length} entries. You unlock more by going to new places, facing new enemies, meeting people and hearing street talk.
       </p>
       {cats.map((cat) => {
         const all = CODEX.filter((e) => e.category === cat);

@@ -8,8 +8,8 @@ export function HelpSheet() {
     <Sheet title="How to play">
       <div className="help">
         <p>
-          You run <b>Ledger & Blade</b>, a guild in Varrow, a city drowning in the realm's debt to Ostrander's bank. Each turn is one week. Plan freely, then press <b>End Week</b>, and everything you set in motion
-          resolves at once.
+          You run <b>Ledger & Blade</b>, a guild for hire in Varrow. The Crown owes Ostrander's bank more than it can pay, and that debt drives the city's politics. Each turn is one week. Make your plans, then press{' '}
+          <b>End Week</b>. Everything you planned happens at once.
         </p>
         <h4>Reading the colors</h4>
         <div className="legend">
@@ -26,44 +26,44 @@ export function HelpSheet() {
             <span className="tag env">
               <Icon name="cold" size={14} /> Terrain
             </span>
-            <span className="small muted">Tags: what you'll face. Dashed “?” tags are unknown.</span>
+            <span className="small muted">Tags show what you'll face. A dashed “?” tag is still unknown.</span>
           </div>
           <div className="legend-row">
             <OddsPill min={0.8} max={0.8} />
             <OddsPill min={0.45} max={0.65} />
             <OddsPill min={0.2} max={0.3} />
-            <span className="small muted">Good, uncertain, poor odds.</span>
+            <span className="small muted">Odds: good, uncertain and poor.</span>
           </div>
         </div>
         <h4>The ledger</h4>
         <p>
-          Wages, hall upkeep and supplies are due every week, and your Weighhouse loan wants a payment every four. Four weeks in the red, or three missed loan payments, and the guild is finished. The Hall shows a
-          four-week projection.
+          You pay wages, hall upkeep and supplies every week. A payment on your Weighhouse loan is due every four weeks. The guild is finished if you can't pay wages four weeks in a row, or if you miss three loan payments.
+          The Hall shows what your coin will be over the next four weeks.
         </p>
         <h4>Contracts</h4>
         <p>
-          Each contract on the board is a trip to a real place, with a route to walk and a goal at the end of it. Open one to plan it. You choose who goes and where each of them walks, and what goes in the pack. You also set the standing orders they
-          follow once they've left, because nobody can send them new ones.
+          Each contract on the board is a trip to a place on the map, with a route and a goal at the end. Open one to plan it. You choose who goes, where each of them walks in the line, and what goes in the pack. You also
+          set their standing orders. Once the squad leaves, you can't change them.
         </p>
         <p>
-          The odds come from walking that exact plan a few hundred times on paper with the dangers you know about. Change the squad, a position, the pack or an order and they change with it. Tap <b>Why?</b> to see how the
-          walks went and who was most likely to die. A “?” danger is tried each way it could turn out, which is why some odds are a range. The board shows the odds for the squad the plan would start
-          with. They are a good guess and never go above 97%, because something can still go wrong at the door.
+          The odds come from playing out your exact plan a few hundred times against the dangers you know about. They change when you change the squad, a position, the pack or an order. Tap <b>Why?</b> to see how those
+          trips went and who was most likely to die. A “?” danger is tried each way it could turn out, so some odds show as a range. The board shows the odds for the squad the plan suggests. Odds stay between 3% and 97%,
+          because a scene at the door can still change things.
         </p>
         <h4>Tags and preparation</h4>
         <p>
-          Enemies and environments have <b>tags</b>. Armored enemies laugh at swords but fear hammers, Fireborn shrug off fire but dread frost, and Cold saps endurance unless someone packs furs. Weapons, oils, salts
-          and kit counter tags. Unknown tags (“?”) are dangers you don't know about yet. Spend Intel or send a Scout ahead to find out, so you know what to pack and who to send.
+          Enemies and places have <b>tags</b>. Armored enemies resist blades and take extra damage from hammers. Fireborn resist fire and take extra damage from frost. Cold drains endurance unless someone packs furs.
+          Weapons, oils, salts and other kit counter tags. A “?” tag is a danger you haven't found out yet. Spend Intel or send a Scout ahead to reveal it, so you know what to pack and who to send.
         </p>
         <h4>People</h4>
         <p>
-          Members tire, bleed, level up and can die for good. Wounded and exhausted members perform badly, so rest them. Idle members can train, gather rumors (Intel), work the docks, or scout a contract. Unpaid or
-          unhappy members lose loyalty, and Hobb & Daughters will poach the disloyal.
+          Members get tired and wounded, gain levels, and can die for good. Wounded and exhausted members do badly, so rest them. Members at home can train, gather rumors for Intel, work the docks, or scout a contract.
+          Unpaid or unhappy members lose loyalty. Hobb & Daughters try to hire away members with low loyalty.
         </p>
         <h4>The realm</h4>
         <p>
-          Every contract pleases someone and annoys someone else. Watch your standing with the Exchequer (who holds your charter), the Weighhouse, Ostrander's and the Lower Town, and keep your Heat low. The Debt
-          clocks show where the realm is heading.
+          Most contracts raise your standing with one faction and lower it with another. Watch your standing with the Exchequer (who holds your charter), the Weighhouse, Ostrander's and the Lower Town. Keep your Heat
+          low: shady work raises it, and at 100 your charter is in danger. The Debt tab on the Realm screen shows the Crown's arrears, the bank's hold on the city, unrest and trust in the coin.
         </p>
       </div>
     </Sheet>

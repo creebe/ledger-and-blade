@@ -22,8 +22,8 @@ export function DateSheet() {
   return (
     <Sheet title="Dates">
       <p className="small muted">
-        A Date is a day on the guild's calendar worth preparing for. If every target is met when it arrives, the guild collects the reward, and if any one is missed, it pays the
-        cost. The next Date is always in view, though events can call one off.
+        A Date is a day on the guild's calendar with targets to meet. If you meet every target by then, you get the reward. If you miss any of them, you pay the cost. Events
+        can sometimes cancel a Date.
       </p>
       {c ? (
         <>

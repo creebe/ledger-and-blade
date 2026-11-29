@@ -58,7 +58,7 @@ export function EndWeekSheet() {
         </div>
       }
     >
-      <p className="small muted">Everything below happens at once when the week ends, and none of it can be undone.</p>
+      <p className="small muted">Everything below happens at once when the week ends. You can't undo it.</p>
       {warnings.length > 0 && (
         <>
           <h3 className="subhead">Check first</h3>

@@ -140,12 +140,12 @@ export function HallScreen() {
             ))}
           </tbody>
         </table>
-        <p className="tiny muted">The projection counts known costs and the listed pay of squads already in the field, as if every job succeeds. Supplies are bought separately.</p>
+        <p className="tiny muted">The projection counts known costs and the listed pay of squads already in the field. It assumes every job succeeds. Supplies are bought separately.</p>
         {proj.some((p) => p.loanStatus === 'waits') && <p className="tiny muted">"Waits": the coin will be short on the day, but a squad is still away, so the Weighhouse holds off until it's home, for up to three weeks.</p>}
         {proj.some((p) => p.loanStatus === 'missed') && <p className="tiny bad">"Missed": the coin will be short on the day. A missed payment adds 20 crowns to the debt, and a third missed payment means ruin.</p>}
         {proj.find((p) => p.hungry) && (
           <p className="tiny warn">
-            Supplies run out {proj.find((p) => p.hungry)!.week === g.week ? 'this week' : `in ${weeks(proj.find((p) => p.hungry)!.week - g.week)}`}, and anyone at home without them goes hungry. Buy more at the Armory.
+            Supplies run out {proj.find((p) => p.hungry)!.week === g.week ? 'this week' : `in ${weeks(proj.find((p) => p.hungry)!.week - g.week)}`}. Then people at home go hungry. Buy more at the Armory.
           </p>
         )}
         {last && (
@@ -220,7 +220,7 @@ export function HallScreen() {
                 onClick={() =>
                   useStore.getState().confirm({
                     title: 'Clear the whole debt?',
-                    body: ['The Weighhouse returns your note, and the guild owes nothing.'],
+                    body: ['The Weighhouse returns your note. The guild owes nothing more.'],
                     cost: `Treasury ${g.crowns} → ${g.crowns - Math.ceil(loan.principal)}`,
                     confirmLabel: 'Repay all',
                     onConfirm: () => act((d) => repayLoan(d, Math.ceil(loan.principal))),
@@ -230,7 +230,7 @@ export function HallScreen() {
                 Repay all
               </Btn>
             </div>
-            <p className="tiny muted">Paying early cuts the interest that piles up each week, and it counts toward the next payment. Missing 3 payments means ruin.</p>
+            <p className="tiny muted">Paying early cuts the weekly interest and counts toward the next payment. If you miss 3 payments, the guild is bankrupt.</p>
           </>
         ) : (
           <p className="good">The guild is debt-free.</p>
