@@ -186,7 +186,7 @@ const CORE_STORY: EventDef[] = [
         label: 'Show her the door',
         detail: "Ostrander's −10, Lower Town +6",
         effects: { standing: { ostranders: -10, lowertown: 6 }, npc: { id: 'vorn', attitude: -15 } },
-        resultText: "She leaves without arguing. By evening the Lower Town has heard that you threw the bank's agent out, and they like you for it.",
+        resultText: "She leaves without arguing. By evening the Lower Town has heard that you threw the bank's agent out. They like you for it.",
       },
     ],
     nodes: {
@@ -266,7 +266,7 @@ const CORE_STORY: EventDef[] = [
     speaker: 'Marta Hobb',
     choices: [
       { label: "What's in it for me, exactly?", effects: {}, next: 'details', resultText: '' },
-      { label: 'Refuse politely', detail: 'Hobbs become more aggressive.', effects: { rivalAggression: 0.15, npc: { id: 'marta', attitude: -5 } }, resultText: '"Suit yourself, dear," she says, and leaves with her daughters.' },
+      { label: 'Refuse politely', detail: 'Hobbs become more aggressive.', effects: { rivalAggression: 0.15, npc: { id: 'marta', attitude: -5 } }, resultText: '"Suit yourself, dear." She leaves with her daughters.' },
     ],
     nodes: {
       details: {
@@ -285,7 +285,7 @@ const CORE_STORY: EventDef[] = [
             label: 'Refuse politely',
             detail: 'Hobbs become more aggressive.',
             effects: { rivalAggression: 0.15, npc: { id: 'marta', attitude: -5 } },
-            resultText: '"Suit yourself, dear," she says, and leaves with her daughters.',
+            resultText: '"Suit yourself, dear." She leaves with her daughters.',
           },
           {
             label: 'Humiliate her in front of her daughters',
@@ -363,7 +363,7 @@ const CORE_STORY: EventDef[] = [
         ],
       },
       square: {
-        text: 'The bread market is packed. Someone throws a stone at your people, and the crowd pushes forward.',
+        text: 'The bread market is packed. Someone throws a stone at your people. The crowd pushes forward.',
         choices: [
           {
             label: 'Hold the line without drawing blood',
@@ -371,7 +371,7 @@ const CORE_STORY: EventDef[] = [
             check: { approach: 'endurance', difficulty: 9 },
             effects: { clocks: { unrest: -2 }, standing: { exchequer: 3 }, flag: 'riot_held' },
             failEffects: { wounds: 20, clocks: { unrest: 2 }, flag: 'riot_broken' },
-            resultText: 'Your people lock shields and take the shoving until the crowd goes home. No one is hurt, and the porters respect you for it.',
+            resultText: 'Your people lock shields and take the shoving until the crowd goes home. No one is hurt. The porters respect you for it.',
             failText: 'The line gives way. One of your people is trampled before you get the crowd under control.',
           },
           {
@@ -516,7 +516,7 @@ const CORE_STORY: EventDef[] = [
       return (
         `Half a year has passed since the Exchequer sealed your charter. ${silver}` +
         (people.length ? `\n\n${people.join(' ')}` : '') +
-        "\n\nThis is where the scripted story ends for now. Contracts, rivals, the Council and the Debt carry on, and you can keep playing."
+        "\n\nThis is where the scripted story ends for now. Contracts, rivals, the Council and the Debt carry on. You can keep playing."
       );
     },
     choices: [{ label: 'Continue', effects: {}, resultText: 'Back to work.' }],
@@ -605,7 +605,7 @@ const WORLD_EVENTS: EventDef[] = [
         effects: { member: { wage: 1, loyalty: 10 } },
         failEffects: { member: { loyalty: -10 } },
         resultText: 'You settle on half the raise.',
-        failText: 'You push too hard, and they walk out angry.',
+        failText: 'You push too hard. They walk out angry.',
       },
       { label: 'Refuse', detail: `${first(m)}: loyalty −15`, effects: { member: { loyalty: -15 } }, resultText: '"Fine," they say, and walk out.' },
     ],
@@ -636,7 +636,7 @@ const WORLD_EVENTS: EventDef[] = [
     },
     choices: (s, m) => [
       ...(living(s).some((x) => x.profession === 'chaplain' && x.id !== m?.id)
-        ? [{ label: 'Send the Chaplain to talk with them', detail: `${first(m)}: morale +18`, effects: { member: { morale: 18 } }, resultText: `They talk until dawn, and ${first(m)} feels better for it.` }]
+        ? [{ label: 'Send the Chaplain to talk with them', detail: `${first(m)}: morale +18`, effects: { member: { morale: 18 } }, resultText: `They talk until dawn. ${first(m)} feels better for it.` }]
         : []),
       { label: 'Drink with them', detail: `${first(m)}: morale +10. Might pick up a habit.`, effects: { member: { morale: 10, trait: 'drunkard' } }, resultText: 'You drink to the dead together until late. It helps for now.' },
       { label: 'Tell them to toughen up', detail: `${first(m)}: morale −10, loyalty −5, but they might come out Brave`, effects: { member: { morale: -10, loyalty: -5, trait: 'brave' } }, resultText: "They take it badly. A few days later they're the first one up for drill." },
@@ -743,7 +743,7 @@ const WORLD_EVENTS: EventDef[] = [
     condition: (s) => seasonOf(s.week) === 'Summer',
     text: "It's Saint Oda's feast, when the guilds of Varrow are expected to be generous in public.",
     choices: [
-      { label: 'Host a feast', detail: '−40 crowns, Renown +3, morale +10', requires: { crowns: 40 }, effects: { crowns: -40, renown: 3, morale: 10, standing: { lowertown: 3 } }, resultText: 'The hall is full until dawn, and the Lower Town enjoys it.' },
+      { label: 'Host a feast', detail: '−40 crowns, Renown +3, morale +10', requires: { crowns: 40 }, effects: { crowns: -40, renown: 3, morale: 10, standing: { lowertown: 3 } }, resultText: 'The hall is full until dawn. The Lower Town enjoys the feast.' },
       { label: 'Give your people the day off', detail: 'morale +5', effects: { morale: 5 }, resultText: 'Your people rest for the day.' },
     ],
   },

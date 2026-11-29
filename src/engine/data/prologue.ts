@@ -19,7 +19,7 @@ export const PROLOGUE: ProloguePage[] = [
   {
     title: 'Varrow',
     paragraphs: [
-      'Varrow is the capital, a port on the river with a chain across it. The tolls taken at the chain go to the bank now. Below the walls lies the Lower Town, home to the porters and small trades. They pay the taxes that pay the bank, and they are angry about it.',
+      'Varrow is the capital, a port on the river with a chain across it. The tolls taken at the chain go to the bank now. Below the walls lies the Lower Town, home to the porters and small trades. They pay the taxes that pay the bank. They are angry about it.',
       'Everyone in Varrow owes someone, so there is plenty of work for a guild that can fight.',
     ],
   },
