@@ -47,7 +47,7 @@ Every conversation node in every story beat was reached.
 - **ostrander_agent/root**: Hear her out (194) · Show her the door (206)
 - **ostrander_agent/pitch**: Let's talk terms. (48) · Why not hire Hobb & Daughters? They do this already. (47) · What happens to the people you collect from? (56) · What does the bank really want from Varrow? (43)
 - **ostrander_agent/terms**: We'll work for the bank. (78) · We'll take your jobs case by case. (64) · Not today. (52)
-- **coster_interest/root**: You'll have your forty-eight. (192) · What's the job? (208)
+- **coster_interest/root**: We'll pay on time. (192) · What's the job? (208)
 - **hobbs_arrive/root**: What's in it for me, exactly? (196) · Refuse politely (204)
 - **hobbs_arrive/details**: Sell her the share (62) · Humiliate her in front of her daughters (69) · Refuse politely (65)
 - **bread_riot/root**: Take the Exchequer's purse and clear the square (104) · Pay the bakers to open their ovens (85) · Bar the doors (116) · Feed them from the guild stores (95)

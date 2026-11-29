@@ -194,7 +194,7 @@ export const CAST_STORY: EventDef[] = [
     choices: [
       { label: "What's the job?", effects: {}, next: 'job', resultText: '' },
       {
-        label: "You'll have your forty-eight.",
+        label: "We'll pay on time.",
         detail: 'Coster +2',
         effects: { npc: { id: 'coster', attitude: 2 } },
         resultText: '"Good. Week six, then."',
