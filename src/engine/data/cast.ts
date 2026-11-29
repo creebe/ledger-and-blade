@@ -438,7 +438,7 @@ export const CAST_STORY: EventDef[] = [
         },
         {
           label: 'Slip him something to forget your name',
-          detail: '−25 crowns. Guile check. Success: counts as licensed. Failure: the money comes back, with Heat +6, and Plaice takes it personally.',
+          detail: '−25 crowns. Guile check. Success: counts as licensed, Heat +2. Failure: the money comes back, with Heat +6, and Plaice takes it personally.',
           requires: { crowns: 25 },
           check: { approach: 'guile', difficulty: 15 },
           effects: { crowns: -25, heat: 2, flags: ['assay_active', 'assay_licensed'] },

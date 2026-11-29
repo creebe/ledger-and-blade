@@ -308,14 +308,14 @@ const decree = (s: GameState, id: string) => s.council.active.some((a) => a.id =
 
 export const CRIER: CrierLine[] = [
   // lines that reflect how this campaign began
-  { id: 'start_iron', text: 'The armorers on Anvil Row are so short of iron that they take old horseshoes in part payment.', when: (s) => hasStart(s, 'iron_short'), weight: 2 },
+  { id: 'start_iron', text: 'The armorers on Anvil Row are short of iron. Iron costs 50% more for the whole game.', when: (s) => hasStart(s, 'iron_short'), weight: 2 },
   { id: 'start_reagents', text: 'Apothecaries on Still Lane have more fen salts than they can sell. Reagents are cheap.', when: (s) => hasStart(s, 'reagent_glut'), weight: 2 },
   { id: 'start_timber', text: "Barges of oak from the bank's new forests pass the chain every morning. Timber is cheap.", when: (s) => hasStart(s, 'timber_cheap'), weight: 2 },
   { id: 'start_bread', text: 'A baker on Fish Quay sells half-loaves at three quarters of the old price. Supplies are dear.', when: (s) => hasStart(s, 'grain_dear'), weight: 2 },
   { id: 'start_coop', text: 'Porters on the river steps point out your hall to strangers and tell them who paid for your charter.', when: (s) => s.start?.backer === 'coop', once: true },
-  { id: 'start_college', text: 'Students at the college sing a song about the fire that got your founders expelled.', when: (s) => s.start?.backer === 'college', once: true },
+  { id: 'start_college', text: 'Students at the college still talk about the fire that got your founders expelled. The Assay Office remembers it too.', when: (s) => s.start?.backer === 'college', once: true },
   { id: 'start_veterans', text: 'Old soldiers at the Copper Kettle drink to your guild, because your founders are buying.', when: (s) => s.start?.backer === 'veterans', once: true },
-  { id: 'veteran_song', text: 'A one-legged veteran outside the Copper Kettle sings about Cassel Ford for coppers.', once: true, weight: 3 },
+  { id: 'veteran_song', text: 'Veterans of Cassel Ford beg outside the Copper Kettle. Many old soldiers in Varrow need work.', once: true, weight: 3 },
   { id: 'assay_fees', text: 'The Assay Office has raised its fees on reagent warrants again. The Arcanists at the college are angry about it.', once: true },
   { id: 'almshouse', text: "Saint Oda's almshouse is full. It turned people away at the gate this week for the first time in living memory.", once: true },
   { id: 'strongbox', text: 'Mudlarks pulled an empty strongbox out of the river mud at low tide. They sell what they find on the river, news included.', once: true },
