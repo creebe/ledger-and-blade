@@ -95,18 +95,18 @@ export type NpcId = 'vorn' | 'fenn' | 'marta' | 'isbet' | 'dagny' | 'coster' | '
 export type NpcStatus = 'alive' | 'dead' | 'gone';
 
 export const NPCS: Record<NpcId, { name: string; role: string; faction: string }> = {
-  vorn: { name: 'Factor Maelis Vorn', role: "Runs Ostrander's office on Quay Street. She is honest with you, which is not the same as being on your side.", faction: 'ostranders' },
-  fenn: { name: 'Lord Treasurer Aubrey Fenn', role: 'Head of the Exchequer. He has run out of good options and is working through the bad ones politely.', faction: 'exchequer' },
-  marta: { name: 'Marta Hobb', role: 'Has run Hobb & Daughters for thirty years. She remembers your members\' names and their mothers\' names.', faction: 'hobbs' },
-  isbet: { name: 'Isbet Hobb', role: "Marta's eldest daughter and heir. She says very little, and most of it is numbers.", faction: 'hobbs' },
-  dagny: { name: 'Dagny Fell', role: "A carrier in the Porters' Fraternity who hears everything that comes off a boat.", faction: 'lowertown' },
-  coster: { name: 'Alderman Piet Coster', role: 'Master of the city scales, and the man who holds your loan. He brings his own scales to meetings.', faction: 'weighhouse' },
-  brune: { name: 'Sister Agathe Brune', role: "Almoner of Saint Oda's. She counts the almshouse beds every night and the firewood every morning.", faction: 'oda' },
-  aske: { name: 'Lady Honora Aske', role: 'Head of one of the Fourteen. Her castle is pledged to the bank, and she has only recently learned to count money.', faction: 'fourteen' },
+  vorn: { name: 'Factor Maelis Vorn', role: "Runs Ostrander's office on Quay Street. She tells you the truth, but she works for the bank.", faction: 'ostranders' },
+  fenn: { name: 'Lord Treasurer Aubrey Fenn', role: 'Head of the Exchequer. He has run out of good options and is trying the bad ones.', faction: 'exchequer' },
+  marta: { name: 'Marta Hobb', role: 'Has run Hobb & Daughters for thirty years. She remembers the names of everyone she deals with.', faction: 'hobbs' },
+  isbet: { name: 'Isbet Hobb', role: "Marta's eldest daughter and heir. She speaks mostly in prices and figures.", faction: 'hobbs' },
+  dagny: { name: 'Dagny Fell', role: "A carrier in the Porters' Fraternity who hears the dock news first.", faction: 'lowertown' },
+  coster: { name: 'Alderman Piet Coster', role: 'Master of the city scales, and the man who holds your loan. He weighs every coin before he accepts it.', faction: 'weighhouse' },
+  brune: { name: 'Sister Agathe Brune', role: "Almoner of Saint Oda's. She runs the almshouse and needs money and supplies for it.", faction: 'oda' },
+  aske: { name: 'Lady Honora Aske', role: 'Head of one of the Fourteen. Her castle is pledged to the bank.', faction: 'fourteen' },
   pask: { name: 'Wenna Pask', role: 'Runs the low-tide market on the river flats, where things that fell off barges are sold.', faction: 'mudlarks' },
-  mayne: { name: 'Captain Rufus Mayne', role: 'Commands the Ninth. He was a sergeant at Cassel Ford and has been recruiting ever since.', faction: 'ninth' },
-  plaice: { name: 'Master Assayer Corwin Plaice', role: 'Runs the Assay Office. He reads clauses aloud and has never been in a hurry.', faction: 'assay' },
-  jory: { name: 'Jory Abbot', role: 'The hall\'s clerk. He came with the building and has outlasted three guildmasters.', faction: 'guild' },
+  mayne: { name: 'Captain Rufus Mayne', role: 'Commands the Ninth. He was a sergeant at Cassel Ford, and he is always recruiting.', faction: 'ninth' },
+  plaice: { name: 'Master Assayer Corwin Plaice', role: 'Runs the Assay Office. He enforces the licensing rules clause by clause.', faction: 'assay' },
+  jory: { name: 'Jory Abbot', role: 'The hall\'s clerk. He came with the building and has kept its books through three guildmasters.', faction: 'guild' },
 };
 
 /** Every named character alive, with no opinion of the guild yet. */
