@@ -255,7 +255,7 @@ export function cancelExpedition(s: GameState, missionId: string): string | unde
   const ms = s.missions.find((x) => x.id === missionId);
   if (!ms) return 'No such expedition.';
   if (ms.sealed || ms.report) return 'They have already left.';
-  if (ms.fieldWeeks?.length) return 'They have had their last orders at the door. Nobody can call them back now.';
+  if (ms.fieldWeeks?.length) return 'They have had their last orders at the door. It is too late to call them back.';
   returnPack(s, ms.plan.pack);
   for (const id of ms.memberIds) {
     const m = s.members.find((x) => x.id === id);
@@ -318,7 +318,7 @@ export function treatExposure(s: GameState, id: string): string | undefined {
   const m = s.members.find((x) => x.id === id);
   if (!m || m.status === 'dead' || m.status === 'left') return 'No such member.';
   if (m.status === 'mission') return `${m.name.split(' ')[0]} is away.`;
-  if ((m.exposure ?? 0) <= 0) return 'There is nothing in them to draw out.';
+  if ((m.exposure ?? 0) <= 0) return 'They have no Exposure to draw out.';
   if (s.crowns < T.exposure.treatCost) return `Saint Oda's asks ${T.exposure.treatCost} crowns, and the guild has ${s.crowns}.`;
   spend(s, "Saint Oda's", T.exposure.treatCost);
   m.exposure = Math.max(0, m.exposure - T.exposure.treat);
@@ -406,7 +406,7 @@ export function settleExpedition(s: GameState, ms: Mission) {
     for (const ch of o.changes) summary.push(`${m.name.split(' ')[0]} came back changed: ${CHANGES[ch].name.toLowerCase()}.`);
     if (o.fever) {
       m.fever = { change: o.fever, weeks: T.exposure.feverWeeks };
-      summary.push(`${m.name.split(' ')[0]} came home with the Sink fever and goes to bed.`);
+      summary.push(`${m.name.split(' ')[0]} came home with Sink fever and is in bed.`);
     }
     m.scars = [...(m.scars ?? []), ...o.scars];
     m.habits = [...(m.habits ?? []), ...o.habits];
@@ -472,7 +472,7 @@ export function settleExpedition(s: GameState, ms: Mission) {
     markBossBeaten(s, c.expedition.site);
     // nobody can beat it twice: postings for it come off the board
     s.board = s.board.filter((x) => !(x.expedition.goal.kind === 'kill' && x.expedition.goal.monster === boss.monster));
-    summary.push(res.outcome === 'lost' ? `${cap(MONSTERS[boss.monster].name)} is dead, and nobody who did it came home to say so.` : boss.report);
+    summary.push(res.outcome === 'lost' ? `${cap(MONSTERS[boss.monster].name)} is dead, but the squad was lost.` : boss.report);
   }
   // killing the bank's customs men or the watch is noticed
   const tw = Math.min(3, res.kills.tidewaiter ?? 0);
@@ -520,7 +520,7 @@ export function settleExpedition(s: GameState, ms: Mission) {
       summary.push('Renown +1: people came out to watch');
     }
   } else {
-    summary.unshift(res.outcome === 'lost' ? 'The squad was lost, and the job with it.' : `The job was not done: ${goalText(c).charAt(0).toLowerCase()}${goalText(c).slice(1)}.`);
+    summary.unshift(res.outcome === 'lost' ? 'The squad was lost, and the job failed.' : `The job was not done: ${goalText(c).charAt(0).toLowerCase()}${goalText(c).slice(1)}.`);
     applyContractEffect(s, c.onFailure, summary);
     if (tier === 'Disaster' && !c.op) {
       applyStanding(s, c.patron, -3);
@@ -567,8 +567,8 @@ export function settleExpedition(s: GameState, ms: Mission) {
   };
   ms.report = report;
   const deadNames = casualties.map((id) => s.members.find((m) => m.id === id)!.name);
-  const verdict = res.outcome === 'lost' ? 'was lost' : res.goalMet ? (res.outcome === 'complete' ? 'came back with the job done' : 'turned back early, with the job done') : res.outcome === 'complete' ? 'walked the whole route without getting what the job needed' : 'turned back early';
-  addDispatch(s, 'mission', `${tier}: ${c.title}`, [`Squad ${ms.number} ${verdict}. ${site.name}, ${res.roomsCleared} of ${res.roomsPlanned} rooms.`, ...(deadNames.length ? [`Did not come home: ${deadNames.join(', ')}.`] : []), ...summary], ms.id);
+  const verdict = res.outcome === 'lost' ? 'was lost' : res.goalMet ? (res.outcome === 'complete' ? 'came back with the job done' : 'turned back early, with the job done') : res.outcome === 'complete' ? 'finished the route but missed the job\'s goal' : 'turned back early';
+  addDispatch(s, 'mission', `${tier}: ${c.title}`, [`Squad ${ms.number} ${verdict}. ${site.name}, ${res.roomsCleared} of ${res.roomsPlanned} rooms.`, ...(deadNames.length ? [`Died: ${deadNames.join(', ')}.`] : []), ...summary], ms.id);
 }
 
 /** Withdrawn at the door by a scene: nobody goes, the job fails, and the patron is annoyed. */
