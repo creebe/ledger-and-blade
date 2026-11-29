@@ -489,7 +489,7 @@ export function runExpedition(setup: DiveSetup, opts: { quiet?: boolean } = {}):
     if (o.el === 'fire') f.burned = true;
     const weak = multFor(f, o.type, o.el) > 1.01;
     const strong = multFor(f, o.type, o.el) < 0.99;
-    put('hit', say(crit ? 'crit' : `${o.key}_hit`, v), { note: `${dmg}${weak ? ', it hates that' : strong ? ', it shrugs' : ''}` });
+    put('hit', say(crit ? 'crit' : `${o.key}_hit`, v), { note: `${dmg}${weak ? ', weak to it' : strong ? ', resists it' : ''}` });
     if (f.hp <= 0) {
       killFoe(a, f);
       foes = foes.filter((x) => x !== f);
@@ -1027,7 +1027,7 @@ export function runExpedition(setup: DiveSetup, opts: { quiet?: boolean } = {}):
         put('trap', say('trap_disarm_fail', { a: spotter.name }));
       } else {
         sinceMeal += 2;
-        put('trap', say(`trap_${k}_around`, { a: spotter.name }), { note: 'no tools: the long way' });
+        put('trap', say(`trap_${k}_around`, { a: spotter.name }), { note: 'no tools: went around' });
         return;
       }
     } else put('trap', say('trap_unseen', {}));
