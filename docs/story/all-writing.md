@@ -198,9 +198,9 @@ Lord Treasurer Fenn, the Exchequer. The act's spine: the charter, the commission
 
 > The Exchequer's seal is still warm on your charter. As of this morning, Ledger & Blade may take paid work anywhere in the realm. It is also {loans[0].principal ?? 800} crowns in debt to the Weighhouse.
 >
-> [DEPENDS ON start.backer ?? 'merchant'] veterans: Four old soldiers paid for the charter out of their back pay. [OR] merchant: A wool merchant on the Weighhouse paid for the charter. [OR] coop: The porters and small trades of the Lower Town paid for the charter, in coins so small that the Exchequer's clerk spent a morning counting them. [OR] college: Two Arcanists who were thrown out of the college after the fire paid for the charter with what they had left. [END]
+> [DEPENDS ON start.backer ?? 'merchant'] veterans: Four old soldiers paid for the charter out of their back pay. [OR] merchant: A wool merchant on the Weighhouse paid for the charter. [OR] coop: The porters and small trades of the Lower Town paid for the charter. [OR] college: Two Arcanists who were thrown out of the college after the fire paid for the charter. [END]
 >
-> The Exchequer man who brought the charter glances at the empty weapon racks. "Quarter-day's in a few weeks," he says, as everyone in Varrow does lately. "Good luck."
+> The Exchequer man who brought the charter glances at the empty weapon racks. "Quarter-day's in a few weeks," he says. "Good luck."
 >
 > The hall came with a clerk, Jory Abbot, who has kept its books through three guildmasters. He offers to show you round.
 
@@ -241,7 +241,7 @@ Lord Treasurer Fenn, the Exchequer. The act's spine: the charter, the commission
 >
 > You pick a job and the people for it.
 >
-> "Try to get them ready so they all make it back home." He looks at the empty board, and then goes on.
+> "Try to get them ready so they all make it back home."
 
 - **That's the hall, then** · _Jobs are on Contracts, and squads that are out are on the Field_ · `charter/board/c1`
   → goes to node `start`
@@ -308,7 +308,7 @@ _Speaker: Lord Treasurer Aubrey Fenn_
 
 **Node `route`**, Lord Treasurer Fenn
 
-> "My clerks know the route. So does the guard captain, and so does Vorn, because the bank insists on knowing everything." He rubs his eyes. "If someone wanted to rob it, they'd try the ford at Wenmouth. You can't see that stretch of road from either bank."
+> "My clerks know the route. So does the guard captain, and so does Vorn, because the bank insists on knowing everything. If someone wanted to rob it, they'd try the ford at Wenmouth. You can't see that stretch of road from either bank."
 
 - **"Who knows the route?"** · `silver_summons/route/c1`
   Shown only if: not fenn_route.
@@ -336,9 +336,9 @@ _Speaker: Lord Treasurer Aubrey Fenn_
 
 **Node `stakes`**, Lord Treasurer Fenn
 
-> You tell him what Vorn said about the bank writing the next treaty. Fenn puts his pen down.
+> You tell him what Vorn said about the bank writing the next treaty.
 >
-> "That explains a few things." He looks at you properly for the first time. "Thank you. I won't forget that."
+> "That explains a few things," Fenn says. "Thank you. I won't forget that."
 
 - **"Who knows the route?"** · `silver_summons/stakes/c1`
   Shown only if: not fenn_route.
@@ -474,7 +474,7 @@ _Speaker: Lord Treasurer Aubrey Fenn_
 
   > Ambush at the Ford: Someone will be waiting. Fight them, or take the wagons the long way round.
 
-- _phases[4]:_ “The Harbor: Hand the silver to the bank's factor, and watch who else is on the quay.”
+- _phases[4]:_ “The Harbor: Hand the silver to the bank's factor. Someone may try to take it on the quay.”
 - _expire.title:_ “The escort never came”
 - _expire.text:_
 
@@ -889,7 +889,7 @@ _Speaker: Alderman Coster_
 - **Apologize, and promise the Weighhouse first call on your work** · _Weighhouse +6, Coster +10_ · `coster_bank/root/c1`
   “"First call, then, in writing." You write it out and you both sign it.”
 - **Tell him the bank offered a better rate** · _Weighhouse −3, Coster −15_ · `coster_bank/root/c2`
-  “"It always is, at first."”
+  “"Their rate is better this quarter. Ask them what it is next quarter, once you owe them two hundred crowns."”
 
 ### Coster's Page
 
@@ -1837,7 +1837,7 @@ The squad in the yard. Door scenes: news brought to the yard on Tallow Street as
 
 > The pot boy from the Copper Kettle runs in to say that Hobb & Daughters are loading packs in their yard for the same job you've given {member}: "{missionOf(s, m).contract.title}". Isbet Hobb is leading them, and they mean to leave today.[IF isbet_betrayed and marta status is 'alive'] 
 >
-> He has a message from Isbet. She sends her mother's regards, and nothing else. [END]
+> He has a message from Isbet. She sends her mother's regards. [END]
 
 - **Race them there** · _Endurance check ({pct(pe)}). Success: the patron pays a bonus (+{bonus}). Failure: the squad arrives exhausted._ · (endurance check, difficulty 8 + t) · `field_rivals/root/c1`
   On success: “Your people get there first. The patron pays a bonus.”
@@ -2447,7 +2447,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
   > Ambush at the Ford: Someone will be waiting. Fight them, or take the wagons the long way round.
 
-- _phases[4]:_ “The Harbor: Hand the silver to the bank's factor, and watch who else is on the quay.”
+- _phases[4]:_ “The Harbor: Hand the silver to the bank's factor. Someone may try to take it on the quay.”
 - _expire.title:_ “The escort never came”
 - _expire.text:_
 
@@ -4343,7 +4343,7 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `ui/screens/Title.tsx#setChoosing.1` | [IF v] [IF prologueSeen()] new [ELSE] prologue-new [END] [ELSE] title [END] |
 | `ui/screens/Title.tsx#Title.1` | Switch to [IF theme is 'dark'] light [ELSE] dark [END] mode |
 | `ui/screens/Title.tsx#Title.2` | Ledger &amp; Blade |
-| `ui/screens/Title.tsx#Title.3` | The realm owes a fortune. Everyone needs a blade. Keep your books balanced. |
+| `ui/screens/Title.tsx#Title.3` | Run a guild for hire in a city sinking in debt. |
 | `ui/screens/Title.tsx#Title.4` | Start a new guild? |
 | `ui/screens/Title.tsx#Title.5` | The guild you are playing now is lost when you found the new one, unless you have saved it to a slot from the menu. Saves already in slots are kept. |
 | `ui/screens/Title.tsx#Title.6` | Import a save |

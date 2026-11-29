@@ -39,8 +39,8 @@ export interface EventDef {
 const BACKER_LINE: Record<string, string> = {
   veterans: 'Four old soldiers paid for the charter out of their back pay.',
   merchant: 'A wool merchant on the Weighhouse paid for the charter.',
-  coop: "The porters and small trades of the Lower Town paid for the charter, in coins so small that the Exchequer's clerk spent a morning counting them.",
-  college: 'Two Arcanists who were thrown out of the college after the fire paid for the charter with what they had left.',
+  coop: "The porters and small trades of the Lower Town paid for the charter.",
+  college: 'Two Arcanists who were thrown out of the college after the fire paid for the charter.',
 };
 
 const living = (s: GameState) => s.members.filter((m) => m.status !== 'dead' && m.status !== 'left');
@@ -89,7 +89,7 @@ const CORE_STORY: EventDef[] = [
     text: (s) =>
       `The Exchequer's seal is still warm on your charter. As of this morning, Ledger & Blade may take paid work anywhere in the realm. It is also ${s.loans[0]?.principal ?? 800} crowns in debt to the Weighhouse.\n\n` +
       `${BACKER_LINE[s.start?.backer ?? 'merchant']}\n\n` +
-      "The Exchequer man who brought the charter glances at the empty weapon racks. \"Quarter-day's in a few weeks,\" he says, as everyone in Varrow does lately. \"Good luck.\"\n\n" +
+      "The Exchequer man who brought the charter glances at the empty weapon racks. \"Quarter-day's in a few weeks,\" he says. \"Good luck.\"\n\n" +
       'The hall came with a clerk, Jory Abbot, who has kept its books through three guildmasters. He offers to show you round.',
     choices: [
       { label: 'Let Jory show you round', effects: {}, next: 'people', resultText: '' },
@@ -133,7 +133,7 @@ const CORE_STORY: EventDef[] = [
         text:
           'By the door there is a notice board with nothing on it but a nail. "Work gets pinned there," Jory says. "Debts to chase and wagons to guard, mostly. Now and then something in the tunnels under the Lower Town that needs clearing out."\n\n' +
           'You pick a job and the people for it.\n\n' +
-          '"Try to get them ready so they all make it back home." He looks at the empty board, and then goes on.',
+          '"Try to get them ready so they all make it back home."',
         choices: [{ label: "That's the hall, then", detail: 'Jobs are on Contracts, and squads that are out are on the Field', effects: {}, next: 'start', resultText: '' }],
       },
       start: {
@@ -401,14 +401,14 @@ const CORE_STORY: EventDef[] = [
       route: {
         speaker: 'Lord Treasurer Fenn',
         text:
-          '"My clerks know the route. So does the guard captain, and so does Vorn, because the bank insists on knowing everything." He rubs his eyes. "If someone wanted to rob it, they\'d try the ford at Wenmouth. You can\'t see that stretch of road from either bank."',
+          '"My clerks know the route. So does the guard captain, and so does Vorn, because the bank insists on knowing everything. If someone wanted to rob it, they\'d try the ford at Wenmouth. You can\'t see that stretch of road from either bank."',
         choices: (s) => summonsChoices(s),
       },
       stakes: {
         speaker: 'Lord Treasurer Fenn',
         text:
-          'You tell him what Vorn said about the bank writing the next treaty. Fenn puts his pen down.\n\n' +
-          '"That explains a few things." He looks at you properly for the first time. "Thank you. I won\'t forget that."',
+          'You tell him what Vorn said about the bank writing the next treaty.\n\n' +
+          '"That explains a few things," Fenn says. "Thank you. I won\'t forget that."',
         choices: (s) => summonsChoices(s),
       },
       pay: {

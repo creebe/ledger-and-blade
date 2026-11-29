@@ -144,9 +144,16 @@ Samples from the `claude/plain-story` branch (v0.18.0), for the owner to judge t
 - Before: Take a stance to lobby. Factions on your side when the vote passes your way will thank you; the ones you beat will remember.
 - After: Take a stance to lobby. Factions on your side gain standing with you, more if you win. Factions you outvote lose standing.
 
-## Left for you to decide
+## Your answers, applied
 
-- **Title tagline:** "The realm owes a fortune. Everyone needs a blade. Keep your books balanced." It is three short mood sentences. One suggestion: "Run a guild for hire in a city sinking in debt."
-- **Your own v0.16.1 wording** that the new rules would cut: the co-op backer's "in coins so small that the Exchequer's clerk spent a morning counting them"; "as everyone in Varrow does lately"; "He looks at the empty board, and then goes on."; Fenn's "He rubs his eyes", "Fenn puts his pen down" and "He looks at you properly for the first time"; "…and watch who else is on the quay."
-- **Street talk that is still mostly color:** "Isbet Hobb was seen in the Exchequer gallery again, taking notes." and the overdue ship from the bank's home port. Should street talk be allowed some of this?
-- **Lines that keep a character's voice through subtext:** Coster's "It always is, at first." and Isbet's "She sends her mother's regards, and nothing else."
+- **Title tagline:** "The realm owes a fortune. Everyone needs a blade. Keep your books balanced." is now "Run a guild for hire in a city sinking in debt."
+- **Your v0.16.1 lines, made plain:**
+  - Co-op backer: "…paid for the charter, in coins so small that the Exchequer's clerk spent a morning counting them." → "…paid for the charter."
+  - College backer: "…paid for the charter with what they had left." → "…paid for the charter."
+  - The Exchequer man: "…he says, as everyone in Varrow does lately." → "…he says."
+  - Jory at the board: "…make it back home." He looks at the empty board, and then goes on. → "…make it back home."
+  - Fenn on the route: "He rubs his eyes." is cut.
+  - Fenn on Vorn's news: "Fenn puts his pen down. … He looks at you properly for the first time." → "That explains a few things," Fenn says. "Thank you. I won't forget that."
+  - The Harbor phase: "Hand the silver to the bank's factor, and watch who else is on the quay." → "Hand the silver to the bank's factor. Someone may try to take it on the quay."
+- **Street talk** keeps its color, as you said.
+- **Subtext made plain:** Isbet's message is now "She sends her mother's regards." Coster's "It always is, at first." is now "Their rate is better this quarter. Ask them what it is next quarter, once you owe them two hundred crowns." (The bank took over 200 crowns of the loan in that scene.)

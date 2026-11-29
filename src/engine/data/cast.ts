@@ -613,7 +613,7 @@ export const CAST_RANDOM: EventDef[] = [
         label: 'Tell him the bank offered a better rate',
         detail: 'Weighhouse −3, Coster −15',
         effects: { standing: { weighhouse: -3 }, npc: { id: 'coster', attitude: -15 } },
-        resultText: '"It always is, at first."',
+        resultText: '"Their rate is better this quarter. Ask them what it is next quarter, once you owe them two hundred crowns."',
       },
     ],
   },

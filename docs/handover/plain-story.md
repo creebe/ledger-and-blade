@@ -48,12 +48,15 @@ Branch `claude/plain-story`. It rewrites all player-facing text, except the expe
   - triad 20 → 19
   - fragments 12 → 14 (short in-character dialogue and template code)
 
-## Open (for the owner)
+## Owner's answers (applied after the PR opened)
 
-- **Title tagline** "The realm owes a fortune. Everyone needs a blade. Keep your books balanced." breaks the rules, but it's the owner's call. Suggestion: "Run a guild for hire in a city sinking in debt."
-- **The owner's v0.16.1 wording** that the new rules would cut was left in place. The list is at the end of the samples file: the backer asides, "as everyone in Varrow does lately", "He looks at the empty board, and then goes on.", Fenn's beats, and "…watch who else is on the quay."
-- **Street talk** that is still mostly color: Isbet in the gallery, the overdue ship. Is some color allowed there?
-- **Subtext kept for voice:** Coster's "It always is, at first." and Isbet's "her mother's regards, and nothing else".
+- The tagline is now "Run a guild for hire in a city sinking in debt."
+- All the listed v0.16.1 lines are made plain (backer asides, "as everyone in Varrow does lately", the empty board, Fenn's eyes, pen and look, the quay).
+- Street talk keeps its color.
+- Isbet's "…and nothing else" and Coster's "It always is, at first." are now plain.
+
+## Open
+
 - **Pre-existing:** Dagny's refusal says her dock news stops. A `dagny_friend` player never had it.
 - **The story document** (Claude Doc) needs a sync to v0.18.0 text after merge. `docs/story/doc-snapshot/` was left alone.
 - **Merge order:** #25 and this PR both contain `87acecd`, with the same content, so either order merges cleanly.

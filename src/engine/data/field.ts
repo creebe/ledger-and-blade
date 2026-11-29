@@ -144,7 +144,7 @@ export const FIELD_EVENTS: EventDef[] = [
     text: (s, m) =>
       `The pot boy from the Copper Kettle runs in to say that Hobb & Daughters are loading packs in their yard for the same job you've given ${first(m)}: "${missionOf(s, m)?.contract.title}". Isbet Hobb is leading them, and they mean to leave today.` +
       (s.flags.isbet_betrayed && s.npcs.marta?.status === 'alive'
-        ? `\n\nHe has a message from Isbet. She sends her mother's regards, and nothing else.`
+        ? `\n\nHe has a message from Isbet. She sends her mother's regards.`
         : ''),
     choices: (s, m) => {
       const ms = missionOf(s, m);

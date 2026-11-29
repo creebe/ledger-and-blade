@@ -91,7 +91,7 @@ export function Title() {
       </button>
       <div className="title-art">⚖⚔</div>
       <h1>Ledger &amp; Blade</h1>
-      <p className="tagline">The realm owes a fortune. Everyone needs a blade. Keep your books balanced.</p>
+      <p className="tagline">Run a guild for hire in a city sinking in debt.</p>
       <div className="title-actions">
         {auto && (
           <button className="btn primary block" onClick={continueGame}>
