@@ -15,7 +15,8 @@ The owner, after a week of play: "Please take these comments to heart and make m
 - **Style checker** (`npm run style`) now flags the patterns the owner rejected: negation descriptions, short ", and …" tails, "the kind of", "the way a", "as if", beats, and sentences chaining three "and"s. It reads every engine text file and the UI. Story and UI flags: 211 on main, 70 now (negation 84 → 14, ", and" tails 82 → 20, subtext 5 → 0, beats 1 → 0, and-chains 2 → 0). Expedition flags: 381 → 135. Most of what remains is two real facts joined by "and", or negative facts.
 - **Checked:** `npm run check` (91 tests; story checker 0 violations, 0 unreached, no unused facts). Coverage is unchanged, except that the retired `vorn_fixed_board` fact is gone from its list. The fingerprint changes because saved state holds text (reports, logs and the removed flag). With every string blanked, 40 seeded games of 60 weeks are identical to main on both branches, so no rule, number or roll changed. The sim wasn't run for plain-story, which is text only; plain-expeditions ran it: careful-bot survival 67%. The writing and story reviewers ran with the new rules. The story export and sample playthroughs are regenerated.
 - **Not checked:** a real phone. No screenshots, since text lengths are about the same as before. The owner's story document (Claude Doc) isn't synced to this text yet.
-- **Not live.**
+- **Main's check:** re-ran `npm run check` and the build on #25 and #26 combined, and the sim (careful 67%). Both merged cleanly.
+- **Live** (deployed on the owner's word, 2026-11-29).
 
 ## v0.17.0 (2026-11-28): Playtest notes
 The owner: "pause the game and leave comments that you can read... share my thoughts as I see things happen in real time and with real context during play." They chose the share menu, and no separate playtest copy of the game.
