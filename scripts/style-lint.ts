@@ -1,37 +1,73 @@
-// Style check for player-facing writing. Flags habits that make text read as
-// machine-written. Advisory: run `npm run style` and read the report.
-import { readFileSync } from 'node:fs';
+// Style check for player-facing writing, against docs/STORY.md §7 ("Plain
+// writing"). Flags habits the owner rejected: flavor asides, negation
+// descriptions, tacked-on ", and ..." tails, narrated subtext and pauses.
+// Advisory: run `npm run style` and read the report. ALL=1 lists every flag;
+// RULE=<id> limits the report to one rule; FILE=<substring> to some files.
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+
+function walk(dir: string, ext: RegExp): string[] {
+  const out: string[] = [];
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) out.push(...walk(p, ext));
+    else if (ext.test(name) && !/\.test\.tsx?$/.test(name)) out.push(p);
+  }
+  return out;
+}
 
 const FILES = [
-  'src/engine/data/events.ts',
-  'src/engine/data/cast.ts',
-  'src/engine/data/facts.ts',
-  'src/engine/data/factions.ts',
-  'src/engine/data/field.ts',
-  'src/engine/data/codex.ts',
-  'src/engine/data/contracts.ts',
-  'src/engine/data/tutorial.ts',
-  'src/engine/data/dates.ts',
-  'src/engine/data/prologue.ts',
+  ...walk('src/engine/data', /\.ts$/),
+  ...walk('src/engine/story', /\.ts$/),
   'src/engine/missions/narrative.ts',
-  'src/engine/expeditions/data/lines.ts',
-  'src/engine/expeditions/data/lines-sites.ts',
-  'src/engine/expeditions/data/lines-deep.ts',
-  'src/engine/data/contracts-sites.ts',
-  'src/engine/expeditions/data/content.ts',
+  ...walk('src/engine/expeditions/data', /\.ts$/),
+  'src/engine/expeditions/dive.ts',
   'src/engine/people/legends.ts',
   'src/engine/rivals/war.ts',
-  'src/engine/data/starts.ts',
-];
+  'src/engine/rivals/rival.ts',
+  'src/engine/core/turn.ts',
+  'src/engine/politics/council.ts',
+  'src/engine/economy/board.ts',
+  ...walk('src/ui', /\.tsx?$/),
+  'src/App.tsx',
+].filter((f) => !/registry\.ts$|\/types\.ts$/.test(f));
 
-const RULES: { id: string; why: string; re: RegExp }[] = [
+type Test = { test: (s: string) => boolean };
+const sentences = (s: string) => s.replace(/^['"`]|['"`]$/g, '').split(/(?<=[.!?]["']?)\s+/);
+
+const RULES: { id: string; why: string; re: RegExp | Test }[] = [
+  // --- plain-writing rules (owner, 2026-11-29) ---
+  {
+    id: 'negation',
+    why: 'Negation used to describe something ("does not wait", "nobody", "never"). Say what happens. Keep only when the fact itself is negative.',
+    re: /\b(does not|doesn't|did not|didn't|do not|nobody|no one|never|not a|not an)\b/i,
+  },
+  {
+    id: 'and-tail',
+    why: 'Sentence ending in a short ", and ..." tail. One idea per sentence; cut the tail or give it its own sentence.',
+    re: { test: (s: string) => !/[+−]\d|Success:|Failure:/.test(s) && /, and (?:\S+ ){0,4}\S+[.!?]["']?(?:\s|$|['"`])/i.test(s) },
+  },
+  {
+    id: 'subtext',
+    why: 'Narrated subtext or character commentary ("the kind of", "the way a clerk...", "as if"). Give the line and let it stand.',
+    re: /\bthe kind of\b|\bthe way an? \b|\bas if\b|\bas though\b|means something else|which is worse|doesn't blink|without blinking|and means it|\bshe means\b|\bhe means\b/i,
+  },
+  {
+    id: 'pause-beat',
+    why: 'Pauses and beats ("a beat", "for a long moment", "straight away").',
+    re: /\bA pause\b|\ba beat\b|for a long moment|for a moment|straight away|right away|\bthen nods\b|\blets the\b[^.]{0,20}\bsit\b/i,
+  },
+  {
+    id: 'and-chain',
+    why: 'Sentence with three or more "and"s chained together. Split it.',
+    re: { test: (s: string) => sentences(s).some((x) => (x.match(/\band\b/gi) ?? []).length >= 3) },
+  },
+  // --- older rules ---
   { id: 'triad', why: 'Lists of exactly three for rhythm. Vary: one, two, or four, or no list.', re: /\b[\w'-]+(?: [\w'-]+){0,2}, [\w'-]+(?: [\w'-]+){0,2},? and [\w'-]+(?: [\w'-]+){0,2}[.!?]/ },
-  { id: 'subtext-tag', why: 'Narration explaining the subtext of a line. Let the line do it.', re: /means something else|which is worse|doesn't blink|without blinking|and means it|she means|he means/i },
   { id: 'manner-adverb', why: 'Stock manner adverbs on dialogue tags.', re: /\b(pleasantly|thinly|kindly|dryly|wryly|softly|quietly)\b/i },
-  { id: 'simile', why: 'Similes. Keep one in a scene at most, and make it specific to the speaker.', re: /\blike a\b|\bas if\b|\bas though\b/i },
-  { id: 'aphorism', why: 'Closing on a neat moral or maxim.', re: /\b(always|never|only|every|nothing|everyone|no one)\b[^.]{0,40}\.\s*$|is the only [a-z]+ that/i },
+  { id: 'simile', why: 'Similes. Keep one in a scene at most, and make it specific to the speaker.', re: /\blike a\b/i },
+  { id: 'aphorism', why: 'Closing on a neat moral or maxim.', re: /\b(always|only|every|nothing|everyone)\b[^.]{0,40}\.\s*$|is the only [a-z]+ that/i },
   { id: 'not-but', why: '"Not X, but Y" / "X, not Y" reversals.', re: /\bnot [^.,]{1,30}, but\b|, not [a-z]+\b[.]/i },
-  { id: 'pause-beat', why: 'Stage-direction pauses used for drama.', re: /\bA pause\b|\ba beat\b|for a long moment|for a moment/i },
   { id: 'quotable', why: 'Dialogue that sounds like a line written to be quoted.', re: /"[^"]{0,60}\b(the ledger|the realm|the bank)\b[^"]{0,40}(always|never|wins|remembers)/i },
   {
     id: 'fragments',
@@ -41,38 +77,52 @@ const RULES: { id: string; why: string; re: RegExp }[] = [
       test: (s: string) => {
         // cost and effect summaries are meant to be terse
         if (/[+−-]\d|\d+%|\bcheck\b|Unlocks|standing/i.test(s)) return false;
-        const sentences = s.replace(/^['"`]|['"`]$/g, '').split(/(?<=[.!?])\s+/);
         let run = 0;
-        for (const x of sentences) {
+        for (const x of sentences(s)) {
           run = x.trim().split(/\s+/).length <= 3 ? run + 1 : 0;
           if (run >= 2) return true;
         }
         return false;
       },
-    } as unknown as RegExp,
+    },
   },
 ];
 
+// Looks like prose: has a space and a letter, and isn't a class name, key or path.
+const prose = (s: string) =>
+  /[A-Za-z]{2,} [a-z]+ [a-z]+/.test(s) && !/\?\? ['"`]|\? ['"`]|=\{|=>|className|aria-|\bx-[a-z]|^['"`][\w-]+(?: [\w-]+)*['"`]$/.test(s);
+
+// Expedition and dive text belongs to a separate pass; count it apart.
+const area = (f: string) => (/expeditions\/|missions\/narrative/.test(f) ? 'expeditions' : 'story+ui');
+const byArea: Record<string, number> = {};
 let total = 0;
 const byRule: Record<string, number> = {};
 const samples: Record<string, string[]> = {};
+const only = process.env.RULE;
+const fileFilter = process.env.FILE;
 for (const f of FILES) {
+  if (fileFilter && !f.includes(fileFilter)) continue;
   const lines = readFileSync(f, 'utf8').split('\n');
   lines.forEach((line, i) => {
-    // only look at string literals
-    const strings = line.match(/(['"`])(?:\\.|(?!\1).){12,}\1/g) ?? [];
+    if (/^\s*(\/\/|\*|\/\*)/.test(line)) return; // comments
+    if (/^\s*import\b/.test(line)) return;
+    // string literals, plus JSX text in .tsx files
+    const strings = (line.match(/(['"`])(?:\\.|(?!\1).){12,}\1/g) ?? []).filter((s) => /\s/.test(s) && prose(s));
+    if (f.endsWith('.tsx')) for (const m of line.matchAll(/>([^<>{}]{12,})</g)) strings.push(`>${m[1]}<`);
     for (const s of strings) {
       for (const r of RULES) {
+        if (only && r.id !== only) continue;
         if (r.re.test(s)) {
           total++;
+          byArea[area(f)] = (byArea[area(f)] ?? 0) + 1;
           byRule[r.id] = (byRule[r.id] ?? 0) + 1;
-          (samples[r.id] ??= []).length < (process.env.ALL ? 999 : 4) && samples[r.id].push(`${f}:${i + 1}  ${s.slice(1, 110)}`);
+          (samples[r.id] ??= []).length < (process.env.ALL ? 9999 : 4) && samples[r.id].push(`${f}:${i + 1}  ${s.slice(1, 110)}`);
         }
       }
     }
   });
 }
-console.log(`Style flags: ${total}\n`);
+console.log(`Style flags: ${total} (${Object.entries(byArea).map(([a, n]) => `${a} ${n}`).join(', ')})\n`);
 for (const r of RULES) {
   if (!byRule[r.id]) continue;
   console.log(`${r.id} ×${byRule[r.id]}: ${r.why}`);
