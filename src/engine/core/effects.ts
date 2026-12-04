@@ -47,13 +47,13 @@ export function applyContractEffect(state: GameState, e: ContractEffect, lines?:
   }
   if (e.loan && state.loans[0]) {
     state.loans[0].principal = Math.max(0, state.loans[0].principal + e.loan);
-    lines?.push(`Loan ${e.loan > 0 ? '+' : '−'}${Math.abs(e.loan)} crowns`);
+    lines?.push(`Loan ${e.loan > 0 ? '+' : '−'}${Math.abs(e.loan)} silver`);
   }
 }
 
 const FACTION_NAMES: Record<FactionId, string> = {
-  exchequer: 'the Exchequer',
-  weighhouse: 'the Weighhouse',
+  exchequer: 'the Treasury',
+  weighhouse: 'the lender',
   ostranders: "Ostrander's",
   lowertown: 'the Lower Town',
   oda: "Saint Oda's",

@@ -55,7 +55,7 @@ function CostChips({ g, crowns, materials, check = true }: { g: GameState; crown
             {crowns}
             <Icon name="coin" size={12} />
           </>,
-          `Crowns: need ${crowns}, have ${g.crowns}`,
+          `Silver: need ${crowns}, have ${g.crowns}`,
         )}
       {(Object.keys(materials) as MaterialId[]).map((m) =>
         chip(
@@ -183,8 +183,8 @@ function FacilityDetail({ id, g, onBuild }: { id: FacilityId; g: GameState; onBu
               onClick={() =>
                 useStore.getState().confirm({
                   title: `Build ${f.name} level ${lv + 1}?`,
-                  body: [next.effect, `Takes about ${next.weeks} weeks (faster with builders). Weekly upkeep rises from ${upkeep(g)} to ${upkeep(g) + next.upkeep} crowns.`],
-                  cost: `${next.crowns} crowns${Object.entries(next.materials)
+                  body: [next.effect, `Takes about ${next.weeks} weeks (faster with builders). Weekly upkeep rises from ${upkeep(g)} to ${upkeep(g) + next.upkeep} silver.`],
+                  cost: `${next.crowns} silver${Object.entries(next.materials)
                     .map(([m, n]) => `, ${n} ${MATERIAL_INFO[m as MaterialId].name}`)
                     .join('')}`,
                   confirmLabel: 'Start building',

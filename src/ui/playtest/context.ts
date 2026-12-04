@@ -107,14 +107,14 @@ export function captureContext(st: StoreState): NoteContext {
     const ex = c.expedition;
     lines.push([
       'Contract',
-      `\`contract:${c.templateId}\` “${c.title}”, ${c.reward} crowns, threat ${c.threat}, \`site:${ex.site}\` ${ex.length}, squad ${c.minSquad}–${c.maxSquad}, expires week ${c.expiresWeek}${c.story ? ', story' : ''}`,
+      `\`contract:${c.templateId}\` “${c.title}”, ${c.reward} silver, threat ${c.threat}, \`site:${ex.site}\` ${ex.length}, squad ${c.minSquad}–${c.maxSquad}, expires week ${c.expiresWeek}${c.story ? ', story' : ''}`,
     ]);
     const plan = livePlans.get(c.id);
     if (plan) lines.push(['Plan', planLine(g, plan)]);
   }
 
   const burn = weeklyWages(g) + upkeep(g);
-  lines.push(['Treasury', `${g.crowns} crowns, weekly costs ${burn}; Supplies ${g.supplies}, Intel ${g.intel}, Influence ${g.influence}, Renown ${g.renown}, Heat ${g.heat}`]);
+  lines.push(['Silver', `${g.crowns} silver, weekly costs ${burn}; Supplies ${g.supplies}, Intel ${g.intel}, Influence ${g.influence}, Renown ${g.renown}, Heat ${g.heat}`]);
   const loans = g.loans.filter((l) => l.principal > 0 || loanStillDue(l) > 0);
   if (loans.length)
     lines.push(['Loan', loans.map((l) => `${loanStillDue(l)} due week ${l.dueWeek} (in ${Math.max(0, l.dueWeek - g.week)} wk) to ${l.lender}, ${l.principal} owed${l.missed ? `, ${l.missed} missed` : ''}`).join('; ')]);

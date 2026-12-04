@@ -88,7 +88,7 @@ export function planBlocked(s: GameState, c: Contract, plan: ExpPlan): string | 
     return `A squad is already on its way to ${MONSTERS[boss.monster].name}.`;
   if (packSlots(plan.pack) > T.packSlots) return `The pack holds ${T.packSlots} slots.`;
   const cost = packCost(s, plan.pack);
-  if (cost > 0 && cost > s.crowns) return `Packing this means buying ${cost} crowns of supplies, and the guild has ${s.crowns}.`;
+  if (cost > 0 && cost > s.crowns) return `Packing this means buying ${cost} silver of supplies, and the guild has ${s.crowns}.`;
   return undefined;
 }
 
@@ -129,7 +129,7 @@ export function planWarnings(s: GameState, c: Contract, plan: ExpPlan): string[]
   if (steps.includes('sink') && (plan.pack.masks ?? 0) < squad.length) w.push(`The Sink is on the route, and there are ${plan.pack.masks ?? 0} wet masks for ${squad.length} people.`);
   const loan = s.loans[0];
   const weeks = plannedWeeks(s, c);
-  if (loan && loanStillDue(loan) > 0 && loan.dueWeek < s.week + weeks) w.push(`A Weighhouse payment of ${loanStillDue(loan)} falls due while they're away. If the money at home is short, the Weighhouse waits for the squad.`);
+  if (loan && loanStillDue(loan) > 0 && loan.dueWeek < s.week + weeks) w.push(`A loan payment of ${loanStillDue(loan)} falls due while they're away. If the money at home is short, the lender waits for the squad.`);
   if (c.story) w.push('This is story work. If the squad turns back or is lost, the job fails, and the story goes on without it.');
   if (c.expedition.site === 'pellam' && c.expedition.length === 'long' && squad.length && squad.every((m) => m.level <= 2))
     w.push('This is the deepest route in Old Pellam, and nobody in this squad is past level 2. Squads this green often don\'t come back from the College Sink.');

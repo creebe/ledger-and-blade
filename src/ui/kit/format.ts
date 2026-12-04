@@ -1,5 +1,5 @@
 // One way to write each kind of number. Use these instead of building the
-// string by hand, so crowns, weeks, signs and dates read the same everywhere.
+// string by hand, so silver, weeks, signs and dates read the same everywhere.
 
 export const pct = (p: number) => `${Math.round(p * 100)}%`;
 
@@ -19,11 +19,11 @@ export function signed(n: number) {
 /** A plain number with a real minus when negative. */
 export const num = (n: number) => (n < 0 ? `${MINUS}${Math.abs(n)}` : `${n}`);
 
-/** Crowns in text: "106◉", "−217◉". */
-export const crowns = (n: number) => `${num(n)}◉`;
+/** Silver in text: "106 silver", "−217 silver". */
+export const crowns = (n: number) => `${num(n)} silver`;
 
-/** A change in crowns: "+500◉", "−106◉". */
-export const crownsDelta = (n: number) => `${n > 0 ? '+' : ''}${num(n)}◉`;
+/** A change in silver: "+500 silver", "−106 silver". */
+export const crownsDelta = (n: number) => `${n > 0 ? '+' : ''}${num(n)} silver`;
 
 /** Compact weeks for chips and meta lines: "3 wk". */
 export const wk = (n: number) => `${n} wk`;

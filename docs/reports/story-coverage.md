@@ -50,18 +50,18 @@ Every conversation node in every story beat was reached.
 - **coster_interest/root**: We'll pay on time. (192) · What's the job? (208)
 - **hobbs_arrive/root**: What's in it for me, exactly? (196) · Refuse politely (204)
 - **hobbs_arrive/details**: Sell her the share (62) · Humiliate her in front of her daughters (69) · Refuse politely (65)
-- **bread_riot/root**: Take the Exchequer's purse and clear the square (104) · Pay the bakers to open their ovens (85) · Bar the doors (116) · Feed them from the guild stores (95)
+- **bread_riot/root**: Take the Treasury's purse and clear the square (104) · Pay the bakers to open their ovens (85) · Bar the doors (116) · Feed them from the guild stores (95)
 - **bread_riot/square**: Break them up (61) · Hold the line without drawing blood (43)
 - **pask_chain/root**: Take the tea (193) · Ask why she picked your guild (205)
 - **pask_chain/pitch**: Not for us (48) · Report her to the toll-men (41) · Just this once. Sell us a cartload. (50) · We'll buy through you. (54)
 - **silver_summons/root**: Accept the commission (102) · "Who knows the route?" (98) · Decline (105) · "What does it pay?" (88) · Tell him what Vorn let slip about the next treaty (7)
 - **brune_salts/root**: Ask how the almshouse pays for its firewood (104) · Give her the money instead (80) · We can't spare anyone. (111) · We'll fetch the salts. (102)
 - **brune_salts/bank**: Give her the money instead (35) · We'll fetch the salts. (31) · We can't spare anyone. (38)
-- **mayne_offer/root**: Match his offer (95) · Ask what happened to the Ninth after the war (89) · Let Brenna decide (1) · Let Joan decide (3) · Let Isolde decide (2) · Remind them they are under contract (108) · Let Kit decide (1) · Let Freya decide (5) · Let Wenna decide (5) · Let Yvette decide (5) · Let Colm decide (5) · Let Lowri decide (2) · Let Orla decide (1) · Let Aldo decide (3) · Let Sabine decide (4) · Let Jory decide (1) · Let Godwin decide (4) · Let Ursel decide (2) · Let Agnes decide (1) · Let Ros decide (1) · Let Quentin decide (3) · Let Nell decide (2) · Let Ulla decide (1) · Let Idris decide (1) · Let Dace decide (3) · Let Osric decide (1) · Let Petra decide (1) · Let Dunstan decide (3) · Let Kester decide (1) · Let Hob decide (1) · Let Piers decide (2) · Let Marten decide (2) · Let Bertil decide (3) · Let Ivo decide (1) · Let Garrick decide (2) · Let Nils decide (2) · Let Bram decide (1) · Let Tilde decide (2) · Let Rosamund decide (1) · Let Lise decide (1) · Let Ash decide (1) · Let Cass decide (1) · Let Fenn decide (1) · Let Leofric decide (2) · Let Ewan decide (1)
+- **mayne_offer/root**: Match his offer (95) · Ask what happened to the Ninth after the war (89) · Let Brenna decide (1) · Let Jutta decide (3) · Let Isolde decide (2) · Remind them they are under contract (108) · Let Kit decide (1) · Let Freya decide (5) · Let Wynn decide (5) · Let Yvette decide (5) · Let Colm decide (5) · Let Lowri decide (2) · Let Orla decide (1) · Let Aldo decide (3) · Let Sabine decide (4) · Let Jem decide (1) · Let Godwin decide (4) · Let Ursel decide (2) · Let Agnes decide (1) · Let Ros decide (1) · Let Quentin decide (3) · Let Nell decide (2) · Let Ulla decide (1) · Let Idris decide (1) · Let Dace decide (3) · Let Osric decide (1) · Let Petra decide (1) · Let Dunstan decide (3) · Let Kester decide (1) · Let Hamo decide (1) · Let Piers decide (2) · Let Marten decide (2) · Let Bertil decide (3) · Let Ivo decide (1) · Let Garrick decide (2) · Let Nils decide (2) · Let Bram decide (1) · Let Tilde decide (2) · Let Rosamund decide (1) · Let Lise decide (1) · Let Ash decide (1) · Let Cass decide (1) · Let Fulke decide (1) · Let Leofric decide (2) · Let Ewan decide (1)
 - **vorn_board/root**: Tell her when the wagons leave (67) · Tell her it's guild business (59) · Give her the wrong date (44) · Ask her straight out whether the bank wants the silver to fail (7)
-- **quarter_day/root**: Swear to the Lower Town (33) · Accept a Crown writ of good conduct (22) · Offer the bank your services (36) · Ask for a seat at the Exchequer's table (16) · Let it go (164) · Prove that Hobb skimmed the silver (35) · Accept a purse from the Crown (28) · Stay out of it (27)
+- **quarter_day/root**: Swear to the Lower Town (33) · Accept a Crown writ of good conduct (22) · Offer the bank your services (36) · Ask for a seat at the Treasury's table (16) · Let it go (164) · Prove that Hobb skimmed the silver (35) · Accept a purse from the Crown (28) · Stay out of it (27)
 - **isbet_kettle/root**: No arrangement (82) · Does your mother know you are here? (99) · Tell Marta about this (112) · Agreed (82)
-- **plaice_inspection/root**: Have the Exchequer stay the matter (108) · Buy the license (78) · Slip him something to forget your name (77) · We'll take our chances. (87)
+- **plaice_inspection/root**: Have the Treasury stay the matter (108) · Buy the license (78) · Slip him something to forget your name (77) · We'll take our chances. (87)
 - **aske_plate/root**: We'll do it. (76) · Not our business (81) · Tell the bank's assessors (80) · Why not sell it and pay the bank? (68)
 - **fenn_tapestry/root**: Lend the Crown the money and keep the tapestry here (86) · We'll take it. (114) · We can't help this time. (120)
 - **act1_slice_end/root**: Continue (258)
@@ -71,7 +71,7 @@ Every conversation node in every story beat was reached.
 - **ostrander_agent/hobbs**: What happens to the people you collect from? (23) · What does the bank really want from Varrow? (33) · Let's talk terms. (45)
 - **ostrander_agent/people**: Let's talk terms. (49) · Why not hire Hobb & Daughters? They do this already. (27) · What does the bank really want from Varrow? (25)
 - **coster_interest/job**: Ask for something now as well (56) · Take the job (49) · Decline (58) · Who buys from Hesketh? (45)
-- **mayne_offer/ford**: Let Wenna decide (1) · Match his offer (34) · Remind them they are under contract (21) · Let Aldo decide (1) · Let Cass decide (2) · Let Joan decide (3) · Let Simeon decide (3) · Let Nell decide (1) · Let Edda decide (1) · Let Garrick decide (1) · Let Kit decide (1) · Let Agnes decide (1) · Let Hesper decide (1) · Let Marten decide (1) · Let Brenna decide (2) · Let Hild decide (2) · Let Ros decide (1) · Let Ulla decide (1) · Let Tam decide (1) · Let Elric decide (1) · Let Godwin decide (1) · Let Dunstan decide (1) · Let Nils decide (1) · Let Cora decide (3) · Let Rosamund decide (1) · Let Jory decide (1) · Let Petra decide (1)
+- **mayne_offer/ford**: Let Wynn decide (1) · Match his offer (34) · Remind them they are under contract (21) · Let Aldo decide (1) · Let Cass decide (2) · Let Jutta decide (3) · Let Simeon decide (3) · Let Nell decide (1) · Let Edda decide (1) · Let Garrick decide (1) · Let Kit decide (1) · Let Agnes decide (1) · Let Hesper decide (1) · Let Marten decide (1) · Let Brenna decide (2) · Let Hild decide (2) · Let Ros decide (1) · Let Ulla decide (1) · Let Tam decide (1) · Let Elric decide (1) · Let Godwin decide (1) · Let Dunstan decide (1) · Let Nils decide (1) · Let Cora decide (3) · Let Rosamund decide (1) · Let Jem decide (1) · Let Petra decide (1)
 - **isbet_kettle/mother**: No arrangement (31) · Tell Marta about this (35) · Agreed (33)
 - **silver_summons/route**: Accept the commission (45) · Decline (40) · "What does it pay?" (35) · Haggle (5) · Tell him what Vorn let slip about the next treaty (3)
 - **bread_riot/dagny**: "Nothing. Eat." (89) · "Your ears on the docks." (91)
@@ -103,25 +103,25 @@ Every conversation node in every story beat was reached.
 | fenn_stakes | 3% | Told Fenn the bank's real aim; Fenn now trusts the guild. |
 | fenn_pay | 31% | Asked Fenn what the commission pays. |
 | fenn_haggled | 6% | Haggled with Fenn and failed. |
-| silver_bonus | 5% | Haggled with Fenn and won +60 crowns on the convoy. |
+| silver_bonus | 5% | Haggled with Fenn and won +60 silver on the convoy. |
 | silver_accepted | 49% | Accepted the commission for the Crown's silver. |
 | silver_declined | 52% | Declined the commission; Hobb & Daughters carried the silver. |
 | silver_delivered | 17% | The guild delivered the Crown's silver: the payment was made. |
 | silver_lost | 28% | The Crown's silver was lost or never sent: the Crown defaulted. |
 | silver_abandoned | 4% | Accepted the commission but never sent the convoy. |
-| fenn_ally | 4% | Took a seat at the Exchequer table after the payment. |
-| bank_paid_loan | 2% | Let Ostrander's buy part of the guild's Weighhouse note. |
+| fenn_ally | 4% | Took a seat at the Treasury table after the payment. |
+| bank_paid_loan | 2% | Let Ostrander's buy part of the guild's loan. |
 | vorn_told | 17% | Told Vorn when the silver wagons would leave. |
 | vorn_honest | 2% | Asked Vorn straight out whether the bank wants the silver to fail. |
 | riot_fed | 45% | Fed the bread riot (supplies or bakers). |
 | riot_held | 5% | Held the line in the bread market without drawing blood. |
-| riot_broken | 21% | Broke up the bread riot for the Exchequer. |
+| riot_broken | 21% | Broke up the bread riot for the Treasury. |
 | coster_job | 33% | Took Coster's job checking the weights at Hesketh's grain store. |
 | coster_terms | 7% | Haggled better terms on the loan from Coster. |
 | weights_exposed | 22% | Proved Hesketh's grain store was using short weights. |
 | weights_failed | 11% | Failed to prove the short weights at Hesketh's. |
 | coster_ledger | 13% | Bought the page from the river strongbox that ties Coster to an insurance fraud. |
-| coster_exposed | 2% | Handed Coster's page to the Weighhouse masters. |
+| coster_exposed | 2% | Handed Coster's page to the lender's masters. |
 | pask_deal | 27% | Buys through Wenna Pask's low-tide market. |
 | pask_reported | 21% | Reported Wenna Pask to the toll-men. |
 | brune_q_bank | 26% | Asked Sister Brune about the bank's donations. |
@@ -133,9 +133,9 @@ Every conversation node in every story beat was reached.
 | isbet_betrayed | 37% | Told Marta about Isbet's offer. |
 | ansel_freed | 20% | Freed Dagny's brother Ansel from the river chain. |
 | ansel_lost | 6% | Ansel Fell was sent to the galleys at Anselm. |
-| tapestry_sold | 10% | Sold the Exchequer's last tapestry quietly in Harrowmere. |
-| tapestry_lost | 15% | Lost the Exchequer's last tapestry on the road. |
-| tapestry_bought | 22% | Bought the Exchequer's last tapestry yourself. |
+| tapestry_sold | 10% | Sold the Treasury's last tapestry quietly in Harrowmere. |
+| tapestry_lost | 15% | Lost the Treasury's last tapestry on the road. |
+| tapestry_bought | 22% | Bought the Treasury's last tapestry yourself. |
 | aske_plate_saved | 12% | Got the Aske family silver out before the assessors came. |
 | aske_plate_lost | 11% | Lost the Aske family silver on the way out. |
 | aske_betrayed | 25% | Told the bank's assessors about the Aske family silver. |
@@ -152,7 +152,7 @@ Every conversation node in every story beat was reached.
 |---|---|
 | Varrow (Common knowledge) | 100% |
 | The Debt (Common knowledge) | 100% |
-| Guild charters (Common knowledge) | 100% |
+| Guild licenses (Common knowledge) | 100% |
 | Cassel Ford (History) | 100% |
 | The Treaty of Cassel (History) | 48% |
 | The Crown plate (History) | 100% |

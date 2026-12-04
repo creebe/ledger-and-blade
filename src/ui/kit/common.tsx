@@ -301,9 +301,9 @@ export function Btn({ blocked, onClick, className, children, title, ...rest }: {
 /** A price in crowns: the number, then a small gold coin (the coin carries the crowns color). */
 export function Price({ n }: { n: number }) {
   return (
-    <span className="price">
+    <span className="price" title={`${num(n)} silver`}>
       {num(n)}
-      <Icon name="coin" size={12} />
+      <Icon name="coin" size={12} title="silver" />
     </span>
   );
 }

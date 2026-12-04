@@ -471,7 +471,7 @@ export const DEEP_LINES: Record<string, string[]> = {
   ],
   'boss_sight:drovers': [
     "The old toll house at Skell Gap has the Ninth's colors over the door. Sergeant Abner Crewe comes out under them with his men and demands the toll.",
-    "Sergeant Crewe waits at the toll house with a pike. \"Toll's a crown a head,\" Crewe says. \"Pay it or turn round.\"",
+    "Sergeant Crewe waits at the toll house with a pike. \"Toll's one silver a head,\" Crewe says. \"Pay it or turn round.\"",
   ],
   crewe_hit: [
     "Sergeant Crewe drives his pike through {t}'s guard.",

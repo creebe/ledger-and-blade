@@ -49,7 +49,7 @@ function DecreeCard({ g, item }: { g: GameState; item: AgendaItem }) {
     const spec = {
       influence: { title: `Lobby ${name}`, body: `Call in favors and make your case. ${name} moves one step ${toward}.`, cost: `Costs ${c.influence} Influence · you have ${g.influence}` },
       intel: { title: `Blackmail ${name}`, body: `Use what your informants know. ${name} moves one step ${toward}, but standing with them falls by 4.`, cost: `Costs ${c.intel} Intel · you have ${g.intel}` },
-      crowns: { title: `Bribe ${name}`, body: `You pay the right aldermen. ${name} moves one step ${toward}. Heat +3.`, cost: `Costs ${c.crowns} crowns · you have ${g.crowns}` },
+      crowns: { title: `Bribe ${name}`, body: `You pay the right aldermen. ${name} moves one step ${toward}. Heat +3.`, cost: `Costs ${c.crowns} silver · you have ${g.crowns}` },
     }[method];
     useStore.getState().confirm({
       title: spec.title,
@@ -121,7 +121,7 @@ function DecreeCard({ g, item }: { g: GameState; item: AgendaItem }) {
                   <Btn className="btn ghost small" blocked={blocked ?? short(g, 'intel', c.intel, 'Blackmail')} title={blocked ?? `${c.intel} Intel`} onClick={() => doLobby(f, 'intel')}>
                     <Icon name="eye" size={14} /> {c.intel}
                   </Btn>
-                  <Btn className="btn ghost small" blocked={blocked ?? short(g, 'crowns', c.crowns, 'A bribe')} title={blocked ?? `${c.crowns} crowns`} onClick={() => doLobby(f, 'crowns')}>
+                  <Btn className="btn ghost small" blocked={blocked ?? short(g, 'crowns', c.crowns, 'A bribe')} title={blocked ?? `${c.crowns} silver`} onClick={() => doLobby(f, 'crowns')}>
                     <Icon name="coin" size={14} /> {c.crowns}
                   </Btn>
                 </span>
@@ -153,7 +153,7 @@ export function CouncilSection() {
       }
     >
       <p className="tiny muted">
-        Nine seats: {FIDS.map((f) => `${FACTIONS[f].short} ${SEATS[f]} (${SEAT_NOTE[f].toLowerCase()})`).join(' · ')}. A decree needs more seats for than against.
+        The city council votes on new laws, called decrees. It has nine seats: {FIDS.map((f) => `${FACTIONS[f].short} ${SEATS[f]} (${SEAT_NOTE[f].toLowerCase()})`).join(' · ')}. A decree needs more seats for than against.
       </p>
       {c.agenda.length === 0 && <p className="small muted">The Council is not sitting. It posts an agenda in the seventh week of each season and votes at the end of the season.</p>}
       {c.agenda.map((item) => (

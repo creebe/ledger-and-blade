@@ -68,7 +68,7 @@ export function lobby(s: GameState, decreeId: string, f: CouncilFaction, method:
     s.intel -= cost.intel;
     applyStanding(s, f, -4); // nobody likes being blackmailed
   } else {
-    if (s.crowns < cost.crowns) return `Need ${cost.crowns} crowns`;
+    if (s.crowns < cost.crowns) return `Need ${cost.crowns} silver`;
     spend(s, 'Bribes', cost.crowns);
     s.heat = clamp(s.heat + 3, 0, 100);
   }

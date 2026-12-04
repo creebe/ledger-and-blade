@@ -15,7 +15,7 @@ const FIGHTERS = ['vanguard', 'skirmisher', 'marksman'];
 const costerChoices: EventChoice[] = [
   {
     label: 'Take the job',
-    detail: 'Adds the story contract "Short Weight at Hesketh\'s". Success: Weighhouse +6, Lower Town +4, loan −40.',
+    detail: 'Adds the story contract "Short Weight at Hesketh\'s". Success: Lender +6, Lower Town +4, loan −40.',
     effects: { unlockContract: 'false_weights', flag: 'coster_job', npc: { id: 'coster', attitude: 10 } },
     resultText: '"Good. Keep the receipt. Hesketh will say you bought the sack somewhere else."',
   },
@@ -30,7 +30,7 @@ const costerChoices: EventChoice[] = [
   },
   {
     label: 'Decline',
-    detail: 'Coster −10, Weighhouse −2',
+    detail: 'Coster −10, Lender −2',
     effects: { standing: { weighhouse: -2 }, npc: { id: 'coster', attitude: -10 } },
     resultText: '"As you like." He makes a note of it on a card.',
   },
@@ -46,7 +46,7 @@ function paskChoices(): EventChoice[] {
     },
     {
       label: 'Just this once. Sell us a cartload.',
-      detail: '−25 crowns, +15 supplies, Mudlarks +6',
+      detail: '−25 silver, +15 supplies, Mudlarks +6',
       requires: { crowns: 25 },
       effects: { flag: 'met_mudlarks', crowns: -25, supplies: 15, standing: { mudlarks: 6 } },
       resultText: 'Two boys bring the sacks up the river steps after dark.',
@@ -82,7 +82,7 @@ function bruneChoices(s: GameState): EventChoice[] {
     },
     {
       label: 'Give her the money instead',
-      detail: "−40 crowns, Saint Oda's +8",
+      detail: "−40 silver, Saint Oda's +8",
       requires: { crowns: 40 },
       effects: { flag: 'met_oda', crowns: -40, standing: { oda: 8 }, npc: { id: 'brune', attitude: 5 } },
       resultText: 'She counts it and thanks you.',
@@ -188,8 +188,8 @@ export const CAST_STORY: EventDef[] = [
     title: 'The Man with the Scales',
     speaker: 'Alderman Piet Coster',
     text: (s) =>
-      'Alderman Piet Coster of the Weighhouse arrives with a clerk and a small brass balance.\n\n' +
-      `"Your first payment on the note falls due in week six: ${s.loans[0]?.paymentDue ?? 48} crowns exactly. Most new guilds forget, and then I have to send men to collect it."\n\n` +
+      'Alderman Piet Coster, one of the merchants who run the lender, arrives with a clerk and a small brass balance.\n\n' +
+      `"Your first payment on the note falls due in week six: ${s.loans[0]?.paymentDue ?? 48} silver exactly. Most new guilds forget, and then I have to send men to collect it."\n\n` +
       '"I also have a small job, if you want it."',
     choices: [
       { label: "What's the job?", effects: {}, next: 'job', resultText: '' },
@@ -204,8 +204,8 @@ export const CAST_STORY: EventDef[] = [
       job: {
         speaker: 'Alderman Coster',
         text:
-          '"Hesketh, on Fish Quay. He sells grain by the bushel, and I think his bushel is short by a fifteenth. I can\'t prove it myself. We\'re both Weighhouse, so if I\'m seen checking his store there will be a complaint against me."\n\n' +
-          '"Buy a sack and weigh it on honest scales, then get a look at the measure he keeps under the counter. If I\'m right, I\'ll take forty crowns off your note."',
+          '"Hesketh, on Fish Quay. He sells grain by the bushel, and I think his bushel is short by a fifteenth. I can\'t prove it myself. We both work for the lender, so if I\'m seen checking his store there will be a complaint against me."\n\n' +
+          '"Buy a sack and weigh it on honest scales, then get a look at the measure he keeps under the counter. If I\'m right, I\'ll take forty silver off your note."',
         choices: [{ label: 'Who buys from Hesketh?', detail: '+1 Intel', effects: { intel: 1 }, next: 'who', resultText: '' }, ...costerChoices],
       },
       who: {
@@ -227,7 +227,7 @@ export const CAST_STORY: EventDef[] = [
         ? 'The mudlark girl who sold you gossip comes back with a message. '
         : 'A girl from the river, filthy to the knees, brings you a message. ') +
       'Someone wants to meet you on the flats under Fish Quay at low tide.\n\n' +
-      'She is a small woman in an oilskin coat, sitting on a crate in the mud beside a brazier with a kettle on it. People around her are selling salvage from the river.\n\n' +
+      'She is a small woman in an oilskin coat, sitting on a crate in the mud beside a brazier with a kettle on it. People around her are selling salvage from the river. They are the Mudlarks, the scavengers and smugglers who work the river flats.\n\n' +
       '"I\'m Wenna Pask. Will you have some tea?"',
     choices: [
       { label: 'Take the tea', effects: {}, next: 'pitch', resultText: '' },
@@ -240,7 +240,7 @@ export const CAST_STORY: EventDef[] = [
           (s.flags.riot_fed
             ? '"Who fed the Lower Town when the levy came in? People down here remember that."'
             : s.flags.riot_broken
-              ? '"Who broke heads in the bread market for the Exchequer? A guild like that can stomach a little smuggling."'
+              ? '"Who broke heads in the bread market for the Treasury? A guild like that can stomach a little smuggling."'
               : '"Who else is new in town and short of money?"') +
           '\n\n"The bank takes a toll on everything that comes under the chain, your supplies included." She points at a gap in the river wall where the water runs shallow. "Some things come in another way."',
         choices: paskChoices,
@@ -263,9 +263,9 @@ export const CAST_STORY: EventDef[] = [
     title: 'Fever Salts',
     speaker: 'Sister Agathe Brune',
     text:
-      "A Sister from Saint Oda's is waiting in your counting-room.\n\n" +
-      '"I\'m Agathe Brune, the almoner. I\'ll be quick, because I\'ve left Sister Joan with forty sick people.\n\n' +
-      '"The Sink fever is bad down the hill this year. I need salts from the Saltfens to treat it, and the apothecaries want two crowns an ounce. I can\'t pay that."',
+      "A Sister from Saint Oda's, the hospital church by the river gate, is waiting in your counting-room.\n\n" +
+      '"I\'m Agathe Brune, the almoner. I\'ll be quick, because I\'ve left forty sick people at the almshouse.\n\n' +
+      '"The fever is bad in the Lower Town this year. I need salts from the Saltfens marshes to treat it, and the apothecaries want two silver an ounce. I can\'t pay that."',
     choices: bruneChoices,
     nodes: {
       bank: {
@@ -296,7 +296,7 @@ export const CAST_STORY: EventDef[] = [
       ford: {
         speaker: 'Captain Mayne',
         text: (_s, m) =>
-          '"Disbanded, under article nine of the treaty! They paid us off in Crown Pennies, and a year later the Pennies were worth half."\n\n' +
+          '"Disbanded, under article nine of the treaty! They paid us off in silver pennies, and a year later the pennies were worth half."\n\n' +
           '"So we kept the name and went freelance."' +
           (m?.traits.includes('veteran') ? ` ${first(m)} was paid off the same way.` : ''),
         choices: mayneChoices,
@@ -376,7 +376,7 @@ export const CAST_STORY: EventDef[] = [
         },
         {
           label: 'Pay his fine',
-          detail: '−90 crowns. Ansel is freed. Lower Town +6.',
+          detail: '−90 silver. Ansel is freed. Lower Town +6.',
           requires: { crowns: 90 },
           effects: { crowns: -90, flag: 'ansel_freed', standing: { lowertown: 6 }, npc: { id: 'dagny', attitude: 15 } },
           resultText: "The toll-captain takes the fine and lets Ansel out. Dagny takes him home.",
@@ -422,23 +422,23 @@ export const CAST_STORY: EventDef[] = [
     speaker: 'Master Assayer Corwin Plaice',
     text: (s) =>
       (s.facilities.stillroom
-        ? 'A man from the Assay Office is in your stillroom when you come down in the morning, opening your jars.\n\n"Corwin Plaice, Master Assayer. Your door was open, which under section four of the Reagents Charter counts as an invitation. These jars are labeled below standard."'
+        ? 'A man from the Assay Office is in your stillroom when you come down in the morning, opening your jars.\n\n"Corwin Plaice, Master Assayer. Your door was open, which under section four of the Reagents Act counts as an invitation. These jars are labeled below standard."'
         : s.start?.backer === 'college'
-          ? 'A man from the Assay Office is waiting in your yard.\n\n"Corwin Plaice, Master Assayer. I knew your founders at the college. I wrote the report on the fire. I\'ve kept your guild on my list since the day you were chartered."'
+          ? 'A man from the Assay Office is waiting in your yard.\n\n"Corwin Plaice, Master Assayer. I knew your founders at the college. I wrote the report on the fire. I\'ve kept your guild on my list since the day you got your guild license."'
           : 'A man from the Assay Office is waiting in your yard.\n\n"Corwin Plaice, Master Assayer. I\'m making a list of the guilds in Varrow that use licensed magic. Your guild will be on it soon."') +
-      '\n\n"Under clause eleven, any guild that keeps reagents or keyed foci must hold a license from the Assay Office. The license is sixty crowns a year. The fine for not holding one is assessed at the time of inspection."',
+      '\n\n"Under clause eleven, any guild that keeps reagents or keyed foci must hold a license from the Assay Office. The license is sixty silver a year. The fine for not holding one is assessed at the time of inspection."',
     choices: (s) =>
       [
         {
           label: 'Buy the license',
-          detail: '−60 crowns. The Assay Office will not fine you.',
+          detail: '−60 silver. The Assay Office will not fine you.',
           requires: { crowns: 60 },
           effects: { crowns: -60, flags: ['assay_active', 'assay_licensed'], npc: { id: 'plaice', attitude: 10 } },
           resultText: 'He writes out the license and reads it back to you in full.',
         },
         {
           label: 'Slip him something to forget your name',
-          detail: '−25 crowns. Guile check. Success: counts as licensed, Heat +2. Failure: the money comes back, with Heat +6, and Plaice takes it personally.',
+          detail: '−25 silver. Guile check. Success: counts as licensed, Heat +2. Failure: the money comes back, with Heat +6, and Plaice takes it personally.',
           requires: { crowns: 25 },
           check: { approach: 'guile', difficulty: 15 },
           effects: { crowns: -25, heat: 2, flags: ['assay_active', 'assay_licensed'] },
@@ -447,11 +447,11 @@ export const CAST_STORY: EventDef[] = [
           failText: 'He gives the coins back and writes down how many there were. "Thank you for the evidence."',
         },
         s.influence >= 3 && {
-          label: 'Have the Exchequer stay the matter',
+          label: 'Have the Treasury stay the matter',
           detail: '−3 Influence. No license, so Plaice will be back, and less patient.',
           requires: { influence: 3 },
           effects: { influence: -3, flag: 'assay_active', rival: 'assay', rivalAggression: 0.15, npc: { id: 'plaice', attitude: -15 } },
-          resultText: 'A letter from the Exchequer arrives the same afternoon. Plaice reads it and leaves.',
+          resultText: 'A letter from the Treasury arrives the same afternoon. Plaice reads it and leaves.',
         },
         {
           label: "We'll take our chances.",
@@ -477,24 +477,24 @@ export const CAST_STORY: EventDef[] = [
         : s.flags.silver_lost
           ? '"You\'ll know we missed the payment. The bank has frozen the Crown\'s accounts on Quay Street, so I can\'t pay my own clerks."'
           : '"I gave the silver to Marta Hobb last time, and some of it went missing on the way. That was my mistake."') +
-      '\n\n"There is one tapestry left in the Exchequer. It\'s the Siege of Carrow, and it has hung in the great hall for two hundred years. A wool merchant in Harrowmere will pay four hundred crowns for it, as long as nobody learns that the Crown is selling it. I need someone to take it there in secret."',
+      '\n\n"There is one tapestry left in the Treasury. It\'s the Siege of Carrow, and it has hung in the great hall for two hundred years. A wool merchant in Harrowmere will pay four hundred silver for it, as long as nobody learns that the Crown is selling it. I need someone to take it there in secret."',
     choices: [
       {
         label: "We'll take it.",
-        detail: 'Adds the story contract "The Exchequer\'s Last Tapestry". Success: Exchequer +8, Arrears −3.',
+        detail: 'Adds the story contract "The Treasury\'s Last Tapestry". Success: Treasury +8, Late payments −3.',
         effects: { unlockContract: 'last_tapestry', npc: { id: 'fenn', attitude: 10 } },
         resultText: '"Thank you. Please don\'t let them fold it. It\'s very old."',
       },
       {
         label: 'Lend the Crown the money and keep the tapestry here',
-        detail: '−150 crowns. It hangs in your hall. Exchequer +6, Renown +2.',
+        detail: '−150 silver. It hangs in your hall. Treasury +6, Renown +2.',
         requires: { crowns: 150 },
         effects: { crowns: -150, flag: 'tapestry_bought', standing: { exchequer: 6 }, renown: 2, npc: { id: 'fenn', attitude: 15 } },
         resultText: 'It takes four of your people to hang it in the hall. Fenn comes to see it the next week.',
       },
       {
         label: "We can't help this time.",
-        detail: 'Exchequer −3, Fenn −10',
+        detail: 'Treasury −3, Fenn −10',
         effects: { standing: { exchequer: -3 }, npc: { id: 'fenn', attitude: -10 } },
         resultText: '"No, of course. Thank you for your time."',
       },
@@ -577,11 +577,11 @@ export const CAST_RANDOM: EventDef[] = [
     condition: (s) => !!s.flags.hobbs_share && s.week >= 14,
     text:
       "Isbet Hobb arrives with a ledger and spends the afternoon at your counting-room table, going through every contract you've taken since you sold her mother the share. She finds nothing wrong.\n\n" +
-      'When she has finished, she closes the ledger. "My mother would sell the share back. Two hundred and fifty crowns. She thinks you\'ll say no."',
+      'When she has finished, she closes the ledger. "My mother would sell the share back. Two hundred and fifty silver. She thinks you\'ll say no."',
     choices: [
       {
         label: 'Buy it back',
-        detail: '−250 crowns. You keep all your contract pay again, and the Hobbs start competing in earnest.',
+        detail: '−250 silver. You keep all your contract pay again, and the Hobbs start competing in earnest.',
         requires: { crowns: 250 },
         effects: { crowns: -250, unflag: 'hobbs_share', rivalAggression: 0.25, npc: { id: 'isbet', attitude: 5 } },
         resultText: 'Isbet counts the money and tears up the old agreement. "She\'ll be annoyed. I\'m not."',
@@ -599,21 +599,21 @@ export const CAST_RANDOM: EventDef[] = [
     condition: (s) => !!s.flags.bank_paid_loan,
     text: (s) =>
       "Alderman Coster comes to the hall.\n\n" +
-      '"I hear the bank holds part of your note now," he says. "I lent you that money when nobody else on the Weighhouse would.' +
+      '"I hear the bank holds part of your note now," he says. "I lent you that money when nobody else at the lender would.' +
       (s.flags.coster_terms ? ' I took twenty off it for you without being asked twice.' : s.flags.coster_job ? ' I gave you work.' : '') +
       ' I\'d like to know what I did wrong."',
     choices: [
       {
-        label: 'Apologize, and promise the Weighhouse first call on your work',
-        detail: 'Weighhouse +6, Coster +10',
+        label: 'Apologize, and promise the lender first call on your work',
+        detail: 'Lender +6, Coster +10',
         effects: { standing: { weighhouse: 6 }, npc: { id: 'coster', attitude: 10 } },
         resultText: '"First call, then, in writing." You write it out and you both sign it.',
       },
       {
         label: 'Tell him the bank offered a better rate',
-        detail: 'Weighhouse −3, Coster −15',
+        detail: 'Lender −3, Coster −15',
         effects: { standing: { weighhouse: -3 }, npc: { id: 'coster', attitude: -15 } },
-        resultText: '"Their rate is better this quarter. Ask them what it is next quarter, once you owe them two hundred crowns."',
+        resultText: '"Their rate is better this quarter. Ask them what it is next quarter, once you owe them two hundred silver."',
       },
     ],
   },
@@ -628,12 +628,12 @@ export const CAST_RANDOM: EventDef[] = [
     text: (s) =>
       ((s.crierSeen ?? []).includes('strongbox') ? 'You heard about the strongbox the mudlarks pulled out of the river, the one that was empty. ' : '') +
       "Wenna Pask sends for you at low tide. She has a wet strongbox open on her crate.\n\n" +
-      '"Was it empty? Someone emptied it, threw it in the river and claimed the loss from the bank\'s insurers. They left the lining in." She peels back the leather. Underneath is a folded page from a ledger, with a Weighhouse assay mark on every line and a signature at the bottom.\n\n' +
+      '"Was it empty? Someone emptied it, threw it in the river and claimed the loss from the bank\'s insurers. They left the lining in." She peels back the leather. Underneath is a folded page from a ledger, with the lender\'s assay mark on every line and a signature at the bottom.\n\n' +
       '"Piet Coster\'s signature. Who\'d have thought it?"',
     choices: [
       {
         label: 'Buy the page',
-        detail: '−40 crowns. It gives you a hold over Alderman Coster.',
+        detail: '−40 silver. It gives you a hold over Alderman Coster.',
         requires: { crowns: 40 },
         effects: { crowns: -40, flag: 'coster_ledger', standing: { mudlarks: 3 } },
         resultText: 'She folds it into a square of oilcloth for you. "Keep it dry."',
@@ -643,7 +643,7 @@ export const CAST_RANDOM: EventDef[] = [
         detail: '−3 Intel. It gives you a hold over Alderman Coster.',
         requires: { intel: 3 },
         effects: { intel: -3, flag: 'coster_ledger' },
-        resultText: 'She takes three pieces of Weighhouse gossip in exchange.',
+        resultText: 'She takes three pieces of gossip from the lender in exchange.',
       },
       {
         label: 'Leave it',
@@ -665,21 +665,21 @@ export const CAST_RANDOM: EventDef[] = [
       [
         {
           label: 'Lean on him',
-          detail: 'Loan −150. Weighhouse −3, Heat +3. Coster will never forgive you.',
+          detail: 'Loan −150. Lender −3, Heat +3. Coster will never forgive you.',
           effects: { loan: -150, standing: { weighhouse: -3 }, heat: 3, npc: { id: 'coster', attitude: -30 } },
-          resultText: 'You show him the page at his own counting table. He takes out a pen and reduces your note by a hundred and fifty crowns.',
+          resultText: 'You show him the page at his own counting table. He takes out a pen and reduces your note by a hundred and fifty silver.',
         },
         {
-          label: 'Hand it to the Weighhouse masters',
-          detail: 'Weighhouse +8, Renown +2. Coster is finished in Varrow.',
+          label: 'Hand it to the lender\'s masters',
+          detail: 'Lender +8, Renown +2. Coster is finished in Varrow.',
           effects: { flag: 'coster_exposed', standing: { weighhouse: 8 }, renown: 2, npc: { id: 'coster', status: 'gone' } },
           resultText: 'The masters meet behind closed doors for a day and a half. Coster leaves Varrow the following week.',
         },
         !!s.flags.ostranders_open && {
           label: 'Sell it to Vorn',
-          detail: "+80 crowns, Ostrander's +6. The bank gains a hold over the Weighhouse (Leverage +3).",
+          detail: "+80 silver, Ostrander's +6. The bank gains a hold over the lender (Leverage +3).",
           effects: { crowns: 80, standing: { ostranders: 6 }, clocks: { leverage: 3 }, npc: { id: 'coster', attitude: -20 } },
-          resultText: 'Vorn reads it and pays you eighty crowns. "That\'s what it\'s worth to the bank."',
+          resultText: 'Vorn reads it and pays you eighty silver. "That\'s what it\'s worth to the bank."',
         },
       ].filter(Boolean) as EventChoice[],
   },
@@ -693,7 +693,7 @@ export const CAST_RANDOM: EventDef[] = [
     condition: (s) => !!s.flags.met_oda && !!s.flags.ostranders_open && s.week >= 16,
     text: (s) =>
       'Sister Brune catches you outside the bread market with a letter in her hand.\n\n' +
-      "\"Ostrander's has offered the almshouse five hundred crowns. That's a year of firewood and a new roof.\" She hands you the letter. The last paragraph asks the Sisters to stop preaching about the Debt.\n\n" +
+      "\"Ostrander's has offered the almshouse five hundred silver. That's a year of firewood and a new roof.\" She hands you the letter. The last paragraph asks the Sisters to stop preaching about the Debt.\n\n" +
       (s.flags.brune_q_bank ? '"You asked me once how I paid for the firewood. Now you know what it costs." ' : '') +
       '"What would you do?"',
     choices: [
@@ -705,7 +705,7 @@ export const CAST_RANDOM: EventDef[] = [
       },
       {
         label: "Refuse it, and we'll help with the firewood",
-        detail: "−50 crowns. Saint Oda's +10, Lower Town +3",
+        detail: "−50 silver. Saint Oda's +10, Lower Town +3",
         requires: { crowns: 50 },
         effects: { crowns: -50, standing: { oda: 10, lowertown: 3 }, npc: { id: 'brune', attitude: 15 } },
         resultText: "She sends the bank's letter back with a refusal. Your people carry firewood up to the almshouse.",
@@ -732,7 +732,7 @@ export const CAST_RANDOM: EventDef[] = [
         : s.flags.riot_held
           ? '"My clerk tells me you held the bread market without bloodshed. I have spent six years telling the Council that was possible. Thank you."'
           : s.flags.riot_fed
-            ? '"I hear you fed the Lower Town when the levy came in, at your own expense. Officially, the Exchequer can\'t approve. Unofficially, thank you. I wish we had done it."'
+            ? '"I hear you fed the Lower Town when the levy came in, at your own expense. Officially, the Treasury can\'t approve. Unofficially, thank you. I wish we had done it."'
             : '"I hear you kept your doors shut during the bread riot. That was sensible. I wish I could have done the same."') ,
     choices: [
       { label: 'Write back', detail: 'Fenn +5', effects: { npc: { id: 'fenn', attitude: 5 } }, resultText: 'You write a short reply. A week later he writes back.' },
@@ -757,7 +757,7 @@ export const CAST_RANDOM: EventDef[] = [
     choices: [
       {
         label: 'Hang their names in the hall',
-        detail: '−15 crowns. Everyone: morale +8',
+        detail: '−15 silver. Everyone: morale +8',
         requires: { crowns: 15 },
         effects: { crowns: -15, morale: 8, npc: { id: 'jory', attitude: 10 } },
         resultText: 'Jory paints the names on a board in the hall. People stop to read it on their way out to a job.',
@@ -795,9 +795,9 @@ export const QUEUED_EVENTS: EventDef[] = [
       },
       {
         label: 'Sell them to him',
-        detail: 'The colors go. +200 crowns, Mayne −5',
+        detail: 'The colors go. +200 silver, Mayne −5',
         effects: { goods: { colours: -1 }, crowns: 200, npc: { id: 'mayne', attitude: -5 } },
-        resultText: 'Mayne pays in Crown Pennies. "Worth every one! I\'ll be telling the lads what it cost, mind."',
+        resultText: 'Mayne pays in silver pennies. "Worth every one! I\'ll be telling the lads what it cost, mind."',
       },
       {
         label: 'Hang them in the hall',

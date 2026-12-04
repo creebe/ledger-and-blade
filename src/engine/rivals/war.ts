@@ -190,7 +190,7 @@ export function operationOptions(state: GameState, id: RivalId): OpOption[] {
     {
       kind: 'kill',
       label: leader ? `Have ${NPCS[leader].name} killed` : 'Nobody left to kill',
-      detail: 'Adds a dangerous operation to your contract board. Success changes the rival for good. Heat +25, Exchequer −15.',
+      detail: 'Adds a dangerous operation to your contract board. Success changes the rival for good. Heat +25, Treasury −15.',
       cost: {},
       target: leader,
       blocked: !leader ? 'Their leaders are already dead.' : needStage(2) ?? (opOnBoard(state, id, 'kill') ? 'You already have one planned.' : undefined),
@@ -221,7 +221,7 @@ export function operationOptions(state: GameState, id: RivalId): OpOption[] {
 }
 
 function pay(state: GameState, cost: OpOption['cost']): string | undefined {
-  if (cost.crowns && state.crowns < cost.crowns) return `Needs ${cost.crowns} crowns`;
+  if (cost.crowns && state.crowns < cost.crowns) return `Needs ${cost.crowns} silver`;
   if (cost.intel && state.intel < cost.intel) return `Needs ${cost.intel} Intel`;
   if (cost.influence && state.influence < cost.influence) return `Needs ${cost.influence} Influence`;
   if (cost.crowns) spend(state, 'Operations', cost.crowns);
@@ -364,7 +364,7 @@ export function resolveOperation(state: GameState, c: Contract, won: boolean, su
       state.heat = clamp(state.heat + 25, 0, 100);
       applyStanding(state, 'exchequer', -15);
       setFeud(state, op.rival, 100);
-      summary.push(`${NPCS[op.target].name} is dead. Heat +25, Exchequer −15.`);
+      summary.push(`${NPCS[op.target].name} is dead. Heat +25, Treasury −15.`);
       afterLeaderDies(state, op.rival, op.target);
     } else if (op.target && state.npcs[op.target].status !== 'alive') {
       // somebody else got there while the squad was away
@@ -405,7 +405,7 @@ export function afterLeaderDies(state: GameState, id: RivalId, who: NpcId) {
     r.active = false;
     r.dormantUntil = state.week + 12;
     applyStanding(state, 'exchequer', -10);
-    addDispatch(state, 'rival', 'The Assay Office is in disarray', ['Master Assayer Plaice was found in the river. The Exchequer has opened an inquiry. The Office will be inactive for 12 weeks while it appoints his successor. Exchequer −10.']);
+    addDispatch(state, 'rival', 'The Assay Office is in disarray', ['Master Assayer Plaice was found in the river. The Treasury has opened an inquiry. The Office will be inactive for 12 weeks while it appoints his successor. Treasury −10.']);
   }
 }
 
@@ -488,7 +488,7 @@ export function executeHostile(state: GameState, id: RivalId, kind: HostileKind,
       const crowns = Math.min(Math.max(0, state.crowns), randInt(state, 25, 60));
       state.supplies -= supplies;
       if (crowns) spend(state, 'Theft', crowns);
-      addDispatch(state, 'rival', 'Your stores were robbed', [`${name}'s people broke into the stores in the night. They took ${supplies} supplies and ${crowns} crowns.`]);
+      addDispatch(state, 'rival', 'Your stores were robbed', [`${name}'s people broke into the stores in the night. They took ${supplies} supplies and ${crowns} silver.`]);
       return;
     }
     case 'bribe': {
@@ -511,7 +511,7 @@ export function executeHostile(state: GameState, id: RivalId, kind: HostileKind,
       state.craftQueue = [];
       if (state.construction) state.construction.progress = 0;
       spend(state, 'Repairs', 50);
-      addDispatch(state, 'rival', 'Fire in the workshops', [`${name} set fire to your workshops. Half your materials are gone and the work in progress is lost. The repairs cost 50 crowns.`]);
+      addDispatch(state, 'rival', 'Fire in the workshops', [`${name} set fire to your workshops. Half your materials are gone and the work in progress is lost. The repairs cost 50 silver.`]);
       return;
     }
     case 'murder': {
@@ -549,7 +549,7 @@ export function weeklyWar(state: GameState) {
       r.active = true;
       r.dormantUntil = undefined;
       setFeud(state, id, 40);
-      addDispatch(state, 'rival', 'A new Master Assayer', ['The Exchequer has appointed a new head of the Assay Office. She knows what happened to Plaice. The Office is back in business.']);
+      addDispatch(state, 'rival', 'A new Master Assayer', ['The Treasury has appointed a new head of the Assay Office. She knows what happened to Plaice. The Office is back in business.']);
     }
     if (!r.active) continue;
     raiseFeud(state, id, feudDrift(state, id));

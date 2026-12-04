@@ -47,7 +47,7 @@ function TopBar() {
   const notify = useStore((s) => s.notify);
   const burn = weeklyWages(g) + upkeep(g);
   const res: { icon: string; name: string; value: string | number; label: string; tone?: string }[] = [
-    { icon: 'coin', name: 'Crowns', value: g.crowns, label: `Crowns. Weekly costs: ${burn} (wages ${weeklyWages(g)} + upkeep ${upkeep(g)}).`, tone: g.crowns < burn ? 'bad' : '' },
+    { icon: 'coin', name: 'Silver', value: g.crowns, label: `Silver. Weekly costs: ${burn} (wages ${weeklyWages(g)} + upkeep ${upkeep(g)}).`, tone: g.crowns < burn ? 'bad' : '' },
     { icon: 'sack', name: 'Supplies', value: g.supplies, label: `Supplies. ${living(g).filter((m) => m.status !== 'mission').length} eaten per week at home; squads carry their own.` },
     { icon: 'eye', name: 'Intel', value: g.intel, label: 'Intel. Reveal hidden tags and rival plans.' },
     { icon: 'seal', name: 'Influence', value: g.influence, label: 'Influence. Court factions and cool Heat.' },

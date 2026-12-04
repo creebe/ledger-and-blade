@@ -1,4 +1,4 @@
-// How each campaign begins: who paid for the charter, and the state of Varrow
+// How each campaign begins: who paid for the guild license, and the state of Varrow
 // on the day it was sealed. Rolled from the campaign seed, so a seed always
 // gives the same start. The story stays the same; scenes react to the start.
 import type { FactionId, GameState, ProfessionId } from '../core/types';
@@ -20,8 +20,8 @@ export interface Backer {
 export const BACKERS: Record<BackerId, Backer> = {
   veterans: {
     id: 'veterans',
-    name: 'Old soldiers',
-    text: 'Four veterans of the lost war pooled their back pay to buy the charter. You start with two veterans and a smaller loan. The Exchequer likes old soldiers.',
+    name: 'Four old soldiers',
+    text: 'Four soldiers from the lost war paid for your guild license with their back pay. You start with two veterans and a smaller loan. You also start with 5 more standing with the Treasury, the Crown office that issues guild licenses.',
     roster: [{ profession: 'vanguard', trait: 'veteran' }, { profession: 'skirmisher' }, { profession: 'marksman', trait: 'veteran' }, { profession: 'scout' }],
     crowns: 200,
     loan: 650,
@@ -29,8 +29,8 @@ export const BACKERS: Record<BackerId, Backer> = {
   },
   merchant: {
     id: 'merchant',
-    name: 'A Weighhouse merchant',
-    text: 'A wool merchant on the Weighhouse put up the money. You start with more crowns and a larger loan. The Weighhouse likes you and the Lower Town distrusts you.',
+    name: 'A wool merchant',
+    text: 'A wool merchant paid for your guild license. You start with more silver and a larger loan. The lender, the group of merchants who lent you the money, likes you: you start with 12 more standing there. The Lower Town, the poor district below the city walls, distrusts you: you start with 5 less standing there.',
     roster: [{ profession: 'vanguard' }, { profession: 'skirmisher' }, { profession: 'scout' }, { profession: 'envoy' }],
     crowns: 420,
     loan: 1000,
@@ -38,8 +38,8 @@ export const BACKERS: Record<BackerId, Backer> = {
   },
   coop: {
     id: 'coop',
-    name: 'A Lower Town co-op',
-    text: 'The porters and small trades of the Lower Town paid for the charter. You start with extra supplies. The Lower Town likes you and the Exchequer distrusts you.',
+    name: 'Lower Town porters',
+    text: 'The porters and small traders of the Lower Town, the poor district below the city walls, paid for your guild license. You start with extra supplies and 15 more standing in the Lower Town. You start with 8 less standing with the Treasury, the Crown office that issues guild licenses.',
     roster: [{ profession: 'vanguard', trait: 'lower_born' }, { profession: 'skirmisher', trait: 'lower_born' }, { profession: 'envoy' }, { profession: 'scout' }],
     crowns: 240,
     loan: 750,
@@ -48,8 +48,8 @@ export const BACKERS: Record<BackerId, Backer> = {
   },
   college: {
     id: 'college',
-    name: 'Disgraced Arcanists',
-    text: 'Two Arcanists bought the charter after the college expelled them over a fire. You start with an Arcanist, a Chaplain and spare reagents. The Assay Office remembers the fire.',
+    name: 'Two expelled Arcanists',
+    text: 'Two Arcanists, who are spellcasters, paid for your guild license after the college of magic expelled them over a fire. You start with an Arcanist, a Chaplain and spare reagents for spells. The Assay Office, which licenses magic in the city, has a record of the fire.',
     roster: [{ profession: 'arcanist' }, { profession: 'chaplain' }, { profession: 'vanguard' }, { profession: 'scout' }],
     crowns: 300,
     loan: 800,
@@ -75,21 +75,21 @@ export const CIRCUMSTANCES: Circumstance[] = [
     id: 'coin_crisis',
     group: 'debt',
     title: 'Prices start high',
-    text: 'Traders distrust the clipped Crown Penny. Everything in the shop and market starts about 15% dearer than usual.',
+    text: "Traders don't trust the Crown's coins. Everything in the shop and market starts about 15% more expensive than usual.",
     apply: (s) => void (s.clocks.cointrust = 40),
   },
   {
     id: 'near_riot',
     group: 'debt',
-    title: 'A city on edge',
-    text: 'Unrest in the Lower Town starts high, so a riot can come early.',
+    title: 'Unrest starts high',
+    text: 'The Lower Town, the poor district below the city walls, is angry. Unrest starts high, so a riot can come early.',
     apply: (s) => void (s.clocks.unrest = 46),
   },
   {
     id: 'bank_grip',
     group: 'debt',
-    title: "The bank's grip",
-    text: "The Crown is behind on its payments, and Ostrander's already holds a lot of its debt. The bank starts closer to taking control.",
+    title: 'The bank starts strong',
+    text: "The Crown is behind on its payments to Ostrander's, the foreign bank it owes. Late payments start high, and the bank starts closer to taking control of the city.",
     apply: (s) => {
       s.clocks.leverage = 40;
       s.clocks.arrears = 40;
@@ -98,8 +98,8 @@ export const CIRCUMSTANCES: Circumstance[] = [
   {
     id: 'quiet_spring',
     group: 'debt',
-    title: 'A quiet spring',
-    text: 'The Crown is nearly up to date on its payments and the streets are calm. You start with low unrest and low arrears.',
+    title: 'The city starts calm',
+    text: 'The Crown is nearly up to date on its payments to the bank, and the streets are calm. Late payments and unrest both start low.',
     apply: (s) => {
       s.clocks.arrears = 22;
       s.clocks.unrest = 24;
@@ -110,20 +110,20 @@ export const CIRCUMSTANCES: Circumstance[] = [
     id: 'iron_short',
     group: 'market',
     title: 'Iron is scarce',
-    text: 'The Kell foundries are idle. Iron costs 50% more for the whole game.',
+    text: 'The ironworks are idle. Iron costs 50% more for the whole game.',
     apply: (s) => void (s.marketBias = { ...s.marketBias, iron: 1.5 }),
   },
   {
     id: 'reagent_glut',
     group: 'market',
     title: 'Reagents are cheap',
-    text: 'A good harvest in the Saltfens. Reagents cost 30% less for the whole game.',
+    text: 'The Saltfens marshes had a good harvest of reagents, the ingredients for spells. Reagents cost 30% less for the whole game.',
     apply: (s) => void (s.marketBias = { ...s.marketBias, reagents: 0.7 }),
   },
   {
     id: 'grain_dear',
     group: 'market',
-    title: 'Bread is dear',
+    title: 'Supplies cost more',
     text: 'The harvest was poor. Supplies cost 25% more for the whole game.',
     apply: (s) => void (s.marketBias = { ...s.marketBias, supplies: 1.25 }),
   },
@@ -131,51 +131,51 @@ export const CIRCUMSTANCES: Circumstance[] = [
     id: 'timber_cheap',
     group: 'market',
     title: 'Timber is cheap',
-    text: 'The bank bought the crown forests and is cutting them down. Timber costs 35% less for the whole game.',
+    text: 'The foreign bank that the Crown owes bought the royal forests and is cutting them down. Timber costs 35% less for the whole game.',
     apply: (s) => void (s.marketBias = { ...s.marketBias, timber: 0.65 }),
   },
   // ---- politics ----
   {
     id: 'levy_in_force',
     group: 'politics',
-    title: 'The grain levy is in force',
-    text: 'The Council\'s grain levy is in force until week 12.',
+    title: 'A grain tax is in force',
+    text: 'The city council has put a tax on grain until week 12. Supplies cost 30% more, and unrest rises every week.',
     apply: (s) => decree(s, 'grain_levy'),
   },
   {
     id: 'soldiers_on_docks',
     group: 'politics',
     title: 'Soldiers on the docks',
-    text: 'Martial law on the docks, declared after the last riot, stays in force until week 12.',
+    text: 'After the last riot, the Crown put soldiers in charge of the docks until week 12. Heat falls faster, and smuggling and heists pay 30% more but draw twice the Heat.',
     apply: (s) => decree(s, 'martial_law'),
   },
   {
     id: 'exchequer_doubts',
     group: 'politics',
-    title: 'The Exchequer has doubts',
-    text: 'The clerk who sealed your charter argued against it. You start with 10 less standing with the Exchequer.',
+    title: 'The Treasury has doubts',
+    text: 'The Treasury is the Crown office that issues guild licenses. The clerk who signed yours argued against it, so you start with 10 less standing with the Treasury.',
     apply: (s) => void (s.factions.exchequer.standing -= 10),
   },
   {
     id: 'bank_courting',
     group: 'politics',
-    title: 'The bank is courting guilds',
-    text: "Ostrander's needs more debt collectors. You start with 10 more standing with the bank.",
+    title: 'The bank wants more guilds',
+    text: "Ostrander's, the foreign bank the Crown owes, needs more guilds to collect its debts. You start with 10 more standing with the bank.",
     apply: (s) => void (s.factions.ostranders.standing += 10),
   },
   {
     id: 'friends_below',
     group: 'politics',
-    title: 'Friends below the walls',
-    text: 'One of your founders grew up on the docks, so the Lower Town likes you. You start with 10 more standing there.',
+    title: 'Friends in the Lower Town',
+    text: 'One of your founders grew up in the Lower Town, the poor district below the city walls. You start with 10 more standing there.',
     apply: (s) => void (s.factions.lowertown.standing += 10),
   },
   // ---- the rivals ----
   {
     id: 'hobbs_hungry',
     group: 'rivals',
-    title: 'The Hobbs are hungry',
-    text: 'Hobb & Daughters lost a big client last year. They start stronger and compete harder for your contracts.',
+    title: 'Your rival starts strong',
+    text: 'Hobb & Daughters, a rival guild, lost a big client last year. They start stronger and compete harder for your contracts.',
     apply: (s) => {
       s.rivals.hobbs.aggression = 0.6;
       s.rivals.hobbs.renown = 24;
@@ -184,15 +184,15 @@ export const CIRCUMSTANCES: Circumstance[] = [
   {
     id: 'hobbs_busy',
     group: 'rivals',
-    title: 'The Hobbs are busy elsewhere',
-    text: 'Hobb & Daughters have a large contract on the coast. They compete less for your contracts.',
+    title: 'Your rival is busy elsewhere',
+    text: 'Hobb & Daughters, a rival guild, have a large contract on the coast. They compete less for your contracts.',
     apply: (s) => void (s.rivals.hobbs.aggression = 0.25),
   },
   {
     id: 'hobbs_usual',
     group: 'rivals',
-    title: 'The Hobbs are at their usual strength',
-    text: 'Hobb & Daughters start at normal strength and compete for your contracts as usual.',
+    title: 'Your rival is at normal strength',
+    text: 'Hobb & Daughters, a rival guild, start at normal strength and compete for your contracts as usual.',
     apply: () => undefined,
   },
 ];

@@ -69,7 +69,7 @@ export function EventCard({ ev, done }: { ev: GameEvent; done?: boolean }) {
     useStore.getState().confirm({
       title: `${c.label.replace(/[.!?…]+$/, '')}?`,
       body: lines.length ? lines : ['This choice spends from the guild.'],
-      cost: cost.length ? `Costs ${joinParts(cost)}${c.effects.crowns && c.effects.crowns < 0 ? ` · treasury ${g.crowns} → ${g.crowns + c.effects.crowns}` : ''}` : undefined,
+      cost: cost.length ? `Costs ${joinParts(cost)}${c.effects.crowns && c.effects.crowns < 0 ? ` · your silver ${g.crowns} → ${g.crowns + c.effects.crowns}` : ''}` : undefined,
       confirmLabel: c.label.length <= 22 ? c.label : 'Go ahead',
       onConfirm: () => choose(i),
     });

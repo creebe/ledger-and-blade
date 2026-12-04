@@ -8,7 +8,7 @@ export function HelpSheet() {
     <Sheet title="How to play">
       <div className="help">
         <p>
-          You run <b>Ledger & Blade</b>, a guild for hire in Varrow. The Crown owes Ostrander's bank more than it can pay, and that debt drives the city's politics. Each turn is one week. Make your plans, then press{' '}
+          You run <b>Ledger & Blade</b>, a guild for hire in Varrow, the capital. The Crown, the king's government, owes Ostrander's, a foreign bank, more than it can pay. That debt drives the city's politics. Money is counted in silver. Each turn is one week. Make your plans, then press{' '}
           <b>End Week</b>. Everything you planned happens at once.
         </p>
         <h4>Reading the colors</h4>
@@ -37,7 +37,7 @@ export function HelpSheet() {
         </div>
         <h4>The ledger</h4>
         <p>
-          You pay wages, hall upkeep and supplies every week. A payment on your Weighhouse loan is due every four weeks. The guild is finished if you can't pay wages four weeks in a row, or if you miss three loan payments.
+          You pay wages, hall upkeep and supplies every week. A payment on your loan is due every four weeks. The guild is finished if you can't pay wages four weeks in a row, or if you miss three loan payments.
           The Hall shows what your coin will be over the next four weeks.
         </p>
         <h4>Contracts</h4>
@@ -58,12 +58,12 @@ export function HelpSheet() {
         <h4>People</h4>
         <p>
           Members get tired and wounded, gain levels, and can die for good. Wounded and exhausted members do badly, so rest them. Members at home can train, gather rumors for Intel, work the docks, or scout a contract.
-          Unpaid or unhappy members lose loyalty. Hobb & Daughters try to hire away members with low loyalty.
+          Unpaid or unhappy members lose loyalty. Hobb & Daughters, a rival guild, try to hire away members with low loyalty.
         </p>
         <h4>The realm</h4>
         <p>
-          Most contracts raise your standing with one faction and lower it with another. Watch your standing with the Exchequer (who holds your charter), the Weighhouse, Ostrander's and the Lower Town. Keep your Heat
-          low: shady work raises it, and at 100 your charter is in danger. The Debt tab on the Realm screen shows the Crown's arrears, the bank's hold on the city, unrest and trust in the coin.
+          Most contracts raise your standing with one faction and lower it with another. Watch your standing with the Treasury (the Crown office that issues your guild license), the lender (the merchants who hold your loan), Ostrander's (the bank) and the Lower Town (the poor district below the walls). Keep your Heat
+          low: shady work raises it, and at 100 your guild license is in danger. The Debt tab on the Realm screen shows how late the Crown is with its payments, how much of the city the bank controls, how angry the Lower Town is and how much people trust the Crown's coins.
         </p>
       </div>
     </Sheet>

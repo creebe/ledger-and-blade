@@ -207,20 +207,20 @@ export function dateTargets(s: GameState, a: ActiveDate = s.dates.current!, fina
       case 'loanPaid':
         return loan
           ? loanStillDue(loan) === 0
-            ? { label: 'Pay the Weighhouse on the day', now: 'Already paid early', met, frac: 1 }
+            ? { label: 'Pay the lender on the day', now: 'Already paid early', met, frac: 1 }
             : final || loan.dueWeek > a.dueWeek
-              ? { label: `Pay the Weighhouse ${loanStillDue(loan)} crowns on the day`, now: `${s.crowns} in the treasury`, met, frac: f(s.crowns, loanStillDue(loan)), resource: 'crowns' }
+              ? { label: `Pay the lender ${loanStillDue(loan)} silver on the day`, now: `You have ${s.crowns}`, met, frac: f(s.crowns, loanStillDue(loan)), resource: 'crowns' }
               : (() => {
                   const day = loanDay(s, loan.dueWeek);
-                  return { label: `Pay the Weighhouse ${loanStillDue(loan)} crowns on the day`, now: day.onHand >= loanStillDue(loan) ? `about ${day.onHand} on hand that day` : `about ${loanStillDue(loan) - day.onHand} short that day`, met, frac: f(day.onHand, loanStillDue(loan)), resource: 'crowns' as const };
+                  return { label: `Pay the lender ${loanStillDue(loan)} silver on the day`, now: day.onHand >= loanStillDue(loan) ? `about ${day.onHand} on hand that day` : `about ${loanStillDue(loan) - day.onHand} short that day`, met, frac: f(day.onHand, loanStillDue(loan)), resource: 'crowns' as const };
                 })()
-          : { label: 'Pay the Weighhouse on the day', now: 'The loan is paid off', met: true, frac: 1 };
+          : { label: 'Pay the lender on the day', now: 'The loan is paid off', met: true, frac: 1 };
       case 'crowns': {
         // when the Date is judged, what's in the treasury; before then, what the ledger expects
         const by = final ? s.crowns : crownsForecast(s, a.dueWeek);
         // the projection counts only pay already on its way, so a short forecast says so
         const forecast = by >= t.at ? `about ${by} by then` : `about ${t.at - by} short by then, if no new pay comes in`;
-        return { label: `Have ${t.at} crowns when the week closes, after the bills`, now: final ? `${s.crowns} now` : forecast, met, frac: f(by, t.at), resource: 'crowns' };
+        return { label: `Have ${t.at} silver when the week closes, after the bills`, now: final ? `${s.crowns} now` : forecast, met, frac: f(by, t.at), resource: 'crowns' };
       }
       case 'supplies':
         return { label: `Keep ${t.at} supplies in store`, now: `${s.supplies} now`, met, frac: f(s.supplies, t.at), resource: 'supplies' };
@@ -255,7 +255,7 @@ export function dateTargets(s: GameState, a: ActiveDate = s.dates.current!, fina
       }
       case 'repaid': {
         const paid = loan ? paidSince(s, a.setWeek) : t.amount;
-        return { label: `Pay the Weighhouse ${t.amount} crowns, due payments included`, now: `${paid} of ${t.amount}`, met, frac: f(paid, t.amount), resource: 'crowns' };
+        return { label: `Pay the lender ${t.amount} silver, due payments included`, now: `${paid} of ${t.amount}`, met, frac: f(paid, t.amount), resource: 'crowns' };
       }
       case 'council': {
         const backed = s.council.agenda.filter((i) => i.player !== 0).length;
@@ -288,7 +288,7 @@ const sign = (n: number) => (n > 0 ? `+${n}` : `−${Math.abs(n)}`);
 /** Plain lines for a Date's stakes: "+4 Weighhouse standing", "−15 supplies". */
 export function stakesLines(st: DateStakes): string[] {
   const out: string[] = [];
-  if (st.crowns) out.push(`${sign(st.crowns)} crowns`);
+  if (st.crowns) out.push(`${sign(st.crowns)} silver`);
   if (st.supplies) out.push(`${sign(st.supplies)} supplies`);
   if (st.influence) out.push(`${sign(st.influence)} Influence`);
   if (st.intel) out.push(`${sign(st.intel)} Intel`);

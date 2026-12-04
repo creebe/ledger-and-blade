@@ -33,7 +33,7 @@ export function short(g: GameState, res: Res, need: number, what?: string): Bloc
   if (have >= need) return undefined;
   const text =
     res === 'crowns'
-      ? `${what ? `${what} costs` : 'It costs'} ${crowns(need)}, and the treasury holds ${crowns(have)}.`
+      ? `${what ? `${what} costs` : 'It costs'} ${crowns(need)}, and you have ${crowns(have)}.`
       : res in NAMES
         ? `${what ? `${what} needs` : 'It needs'} ${need} ${NAMES[res]}, and you have ${have}.`
         : `${what ? `${what} needs` : 'It needs'} ${need} ${MATERIAL_INFO[res as MaterialId].name}, and you have ${have}.`;

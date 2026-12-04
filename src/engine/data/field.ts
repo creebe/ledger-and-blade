@@ -66,7 +66,7 @@ export const FIELD_EVENTS: EventDef[] = [
       const ms = missionOf(s, m);
       const p = squadCheck(s, ms, 'guile', 11);
       return [
-        { label: 'Pay him', detail: '−20 crowns. Reveals what the squad will face.', requires: { crowns: 20 }, effects: { crowns: -20, mission: { reveal: true }, log: 'Before they left, a deserter sold them the truth about what lay ahead.' }, resultText: 'He tells the squad what they will face, then leaves quickly.' },
+        { label: 'Pay him', detail: '−20 silver. Reveals what the squad will face.', requires: { crowns: 20 }, effects: { crowns: -20, mission: { reveal: true }, log: 'Before they left, a deserter sold them the truth about what lay ahead.' }, resultText: 'He tells the squad what they will face, then leaves quickly.' },
         {
           label: 'Talk it out of him',
           detail: `Guile check (${pct(p)}). Success reveals everything for free.`,
@@ -121,7 +121,7 @@ export const FIELD_EVENTS: EventDef[] = [
     member: onRoad,
     text: (s, m) => `An old drover is drinking in the hall after a sale. He hears where the squad is bound and offers to take them to ${placeOf(s, m)} by the sheep tracks. He says they are quicker and drier than the road.`,
     choices: [
-      { label: 'Hire the guide', detail: '−25 crowns. The squad arrives fresher and better placed (the fights a little easier).', requires: { crowns: 25 }, effects: { crowns: -25, mission: { difficulty: 0.94, fatigue: -15 }, log: 'An old drover guided them by the back ways.' }, resultText: 'He finishes his drink and goes with the squad.' },
+      { label: 'Hire the guide', detail: '−25 silver. The squad arrives fresher and better placed (the fights a little easier).', requires: { crowns: 25 }, effects: { crowns: -25, mission: { difficulty: 0.94, fatigue: -15 }, log: 'An old drover guided them by the back ways.' }, resultText: 'He finishes his drink and goes with the squad.' },
       { label: 'Decline', effects: {}, resultText: 'The squad will keep to the road.' },
     ],
   },
@@ -213,12 +213,12 @@ export const FIELD_EVENTS: EventDef[] = [
     npcs: ['fenn'],
     member: (s, m) => onRoad(s, m) && !!s.flags.silver_abandoned && missionOf(s, m)?.contract.expedition?.site === 'anselm',
     text: (_s, m) =>
-      `A carter in from the coast road tells ${first(m)} that the Crown's wagons are still at Wenmouth ford. The Exchequer's guard took them that far to meet the escort the Crown had hired, and the escort never came. When the ships had sailed, the guard took the silver back to the vault. The empty wagons are still there, with an Exchequer clerk living in one of them. Nobody has ordered him home.`,
+      `A carter in from the coast road tells ${first(m)} that the Crown's wagons are still at Wenmouth ford. The Treasury's guard took them that far to meet the escort the Crown had hired, and the escort never came. When the ships had sailed, the guard took the silver back to the vault. The empty wagons are still there, with an Treasury clerk living in one of them. Nobody has ordered him home.`,
     choices: [
       {
         label: 'Bring the clerk home',
-        detail: 'Exchequer +3, Fenn +10. The squad stops at the ford for him (fatigue +8).',
-        effects: { standing: { exchequer: 3 }, npc: { id: 'fenn', attitude: 10 }, mission: { fatigue: 8 }, log: 'At Wenmouth ford they found the Exchequer clerk, who had been living in an empty Crown wagon since the silver, and sent him home with a carter.' },
+        detail: 'Treasury +3, Fenn +10. The squad stops at the ford for him (fatigue +8).',
+        effects: { standing: { exchequer: 3 }, npc: { id: 'fenn', attitude: 10 }, mission: { fatigue: 8 }, log: 'At Wenmouth ford they found the Treasury clerk, who had been living in an empty Crown wagon since the silver, and sent him home with a carter.' },
         resultText: 'Fenn writes to thank you.',
       },
       {
@@ -230,18 +230,18 @@ export const FIELD_EVENTS: EventDef[] = [
   },
   {
     id: 'field_writ',
-    title: 'An Exchequer Writ',
+    title: 'An Treasury Writ',
     weight: 4,
     cooldown: 999,
     npcs: ['fenn'],
     member: (s, m) => onRoad(s, m) && !!s.flags.fenn_ally,
     text: (s, m) =>
-      `A clerk from the Exchequer is in the yard with a writ under the Lord Treasurer's seal. Fenn heard at the table that your people are going to ${placeOf(s, m)}, and the writ lets them change horses at the Crown's post-houses on the way. The post-riders wear the Crown's colors, so the Lower Town will see ${first(m)}'s squad riding with them.`,
+      `A clerk from the Treasury is in the yard with a writ under the Lord Treasurer's seal. Fenn heard at the table that your people are going to ${placeOf(s, m)}, and the writ lets them change horses at the Crown's post-houses on the way. The post-riders wear the Crown's colors, so the Lower Town will see ${first(m)}'s squad riding with them.`,
     choices: [
       {
         label: 'Take the writ',
         detail: 'The squad arrives fresher (fatigue −15). Lower Town −2: the street sees who they ride with.',
-        effects: { standing: { lowertown: -2 }, mission: { fatigue: -15 }, log: "They rode out with the Crown's post-riders on an Exchequer writ, and changed horses at every post-house." },
+        effects: { standing: { lowertown: -2 }, mission: { fatigue: -15 }, log: "They rode out with the Crown's post-riders on a Treasury writ, and changed horses at every post-house." },
         resultText: 'The clerk hands the writ to the squad.',
       },
       {

@@ -23,8 +23,8 @@ export function alerts(g: GameState): { tone: 'warn' | 'bad' | 'info'; text: str
     if (l.missed) out.push({ tone: 'bad', text: `Missed loan payments: ${l.missed} of 3.`, to: { tab: 'hall', guide: 'debt' } });
   }
   if (g.insolventWeeks) out.push({ tone: 'bad', text: `In the red for ${plural(g.insolventWeeks, 'week')}. At 4, the guild is bankrupt.`, to: { tab: 'hall', guide: 'ledger' } });
-  if (g.charterWeeks) out.push({ tone: 'bad', text: `Charter in danger: ${plural(6 - g.charterWeeks, 'week')} left to fix it.`, to: { tab: 'realm', realm: 'powers', guide: 'heat' } });
-  if (g.heat >= 60) out.push({ tone: 'warn', text: `Heat is ${g.heat}. The Exchequer is watching.`, to: { tab: 'realm', realm: 'powers', guide: 'heat' } });
+  if (g.charterWeeks) out.push({ tone: 'bad', text: `Guild license in danger: ${plural(6 - g.charterWeeks, 'week')} left to fix it.`, to: { tab: 'realm', realm: 'powers', guide: 'heat' } });
+  if (g.heat >= 60) out.push({ tone: 'warn', text: `Heat is ${g.heat}. The Treasury is watching.`, to: { tab: 'realm', realm: 'powers', guide: 'heat' } });
   const back = g.missions.filter((m) => !m.report && m.dispatchedWeek + m.plannedWeeks - 1 === g.week);
   if (back.length) out.push({ tone: 'info', text: `${plural(back.length, 'squad')} ${back.length === 1 ? 'is' : 'are'} due home at the end of this week.`, to: { tab: 'contracts' } });
   const home = living(g).filter((m) => m.status !== 'mission').length;
@@ -41,7 +41,7 @@ function aheadLine(l: Loan, n: number) {
   const now = loanStillDue(l);
   if (now === 0) return 'The next payment is already covered, so this counts toward the one after.';
   const left = Math.max(0, now - n);
-  return left === 0 ? `This covers the next payment of ${crowns(now)}, so the Weighhouse takes nothing on the day.` : `The next payment falls from ${crowns(now)} to ${crowns(left)}.`;
+  return left === 0 ? `This covers the next payment of ${crowns(now)}, so the lender takes nothing on the day.` : `The next payment falls from ${crowns(now)} to ${crowns(left)}.`;
 }
 
 export function HallScreen() {
@@ -141,8 +141,8 @@ export function HallScreen() {
           </tbody>
         </table>
         <p className="tiny muted">The projection counts known costs and the listed pay of squads already in the field. It assumes every job succeeds. Supplies are bought separately.</p>
-        {proj.some((p) => p.loanStatus === 'waits') && <p className="tiny muted">"Waits": the coin will be short on the day, but a squad is still away, so the Weighhouse holds off until it's home, for up to three weeks.</p>}
-        {proj.some((p) => p.loanStatus === 'missed') && <p className="tiny bad">"Missed": the coin will be short on the day. A missed payment adds 20 crowns to the debt, and a third missed payment means ruin.</p>}
+        {proj.some((p) => p.loanStatus === 'waits') && <p className="tiny muted">"Waits": the coin will be short on the day, but a squad is still away, so the lender holds off until it's home, for up to three weeks.</p>}
+        {proj.some((p) => p.loanStatus === 'missed') && <p className="tiny bad">"Missed": the coin will be short on the day. A missed payment adds 20 silver to the debt, and a third missed payment means ruin.</p>}
         {proj.find((p) => p.hungry) && (
           <p className="tiny warn">
             Supplies run out {proj.find((p) => p.hungry)!.week === g.week ? 'this week' : `in ${weeks(proj.find((p) => p.hungry)!.week - g.week)}`}. Then people at home go hungry. Buy more at the Armory.
@@ -173,7 +173,7 @@ export function HallScreen() {
         {loan ? (
           <>
             <p>
-              You owe the Weighhouse <b>{crowns(Math.ceil(loan.principal))}</b> at {Math.round(loan.weeklyRate * 100)}% interest per week.{' '}
+              You owe the lender <b>{crowns(Math.ceil(loan.principal))}</b> at {Math.round(loan.weeklyRate * 100)}% interest per week.{' '}
               {loanStillDue(loan) > 0 ? (
                 <>
                   Next payment: <b>{crowns(loanStillDue(loan))}</b> {loan.dueWeek <= g.week ? 'at the end of this week' : dueWhen(loan, g.week)}.
@@ -188,7 +188,7 @@ export function HallScreen() {
               <p className="small muted loan-ahead">
                 {loanStillDue(loan) > 0
                   ? `You've paid ${crowns(Math.floor(loan.paidAhead!))} early, which comes off the ${crowns(Math.min(loan.paymentDue, Math.ceil(loan.principal)))} due.`
-                  : `You've paid ${crowns(Math.floor(loan.paidAhead!))} early. The Weighhouse counts it toward the next payment, so nothing is owed on the day.`}
+                  : `You've paid ${crowns(Math.floor(loan.paidAhead!))} early. The lender counts it toward the next payment, so nothing is owed on the day.`}
               </p>
             )}
             <div className="row wrap gap">
@@ -199,13 +199,13 @@ export function HallScreen() {
                   blocked={short(g, 'crowns', n, 'That repayment')}
                   onClick={() =>
                     useStore.getState().confirm({
-                      title: `Repay ${n} crowns early?`,
+                      title: `Repay ${n} silver early?`,
                       body: [
                         `Your debt falls from ${Math.ceil(loan.principal)} to ${Math.ceil(loan.principal - n)}, saving about ${crowns(Math.round(n * loan.weeklyRate * 10) / 10)} interest every week.`,
                         aheadLine(loan, n),
                         `Make sure you can still cover weekly costs: ${crowns(weeklyWages(g) + upkeep(g))}.`,
                       ],
-                      cost: `Treasury ${g.crowns} → ${g.crowns - n}`,
+                      cost: `Your silver ${g.crowns} → ${g.crowns - n}`,
                       confirmLabel: `Repay ${n}`,
                       onConfirm: () => act((d) => repayLoan(d, n)),
                     })
@@ -216,12 +216,12 @@ export function HallScreen() {
               ))}
               <Btn
                 className="btn ghost small"
-                blocked={g.crowns < loan.principal ? `Need ${Math.ceil(loan.principal)} crowns to clear the debt` : undefined}
+                blocked={g.crowns < loan.principal ? `Need ${Math.ceil(loan.principal)} silver to clear the debt` : undefined}
                 onClick={() =>
                   useStore.getState().confirm({
                     title: 'Clear the whole debt?',
-                    body: ['The Weighhouse returns your note. The guild owes nothing more.'],
-                    cost: `Treasury ${g.crowns} → ${g.crowns - Math.ceil(loan.principal)}`,
+                    body: ['The lender returns your note. The guild owes nothing more.'],
+                    cost: `Your silver ${g.crowns} → ${g.crowns - Math.ceil(loan.principal)}`,
                     confirmLabel: 'Repay all',
                     onConfirm: () => act((d) => repayLoan(d, Math.ceil(loan.principal))),
                   })

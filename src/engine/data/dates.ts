@@ -59,7 +59,7 @@ const setAt = (s: GameState, id: string, kind: 'crowns' | 'supplies', fallback: 
 export const DATES: DateDef[] = [
   {
     id: 'first_payment',
-    title: 'The Weighhouse Collects',
+    title: 'The Lender Collects',
     who: "Alderman Coster's clerk",
     faction: 'weighhouse',
     order: 1,
@@ -73,19 +73,19 @@ export const DATES: DateDef[] = [
     reward: { standing: { weighhouse: 4 }, influence: 1 },
     cost: { renown: -2 }, // a missed payment already costs Weighhouse standing
     met: 'The clerk counted the payment twice and signed the receipt. Coster sends word that the sum was correct to the penny.',
-    missed: 'The clerk went back to the Weighhouse with less than he came for. Coster has marked the guild as a late payer.',
-    gone: "Coster's clerk stayed away. The Weighhouse masters are going through Coster's own books, so the guild pays them as usual.",
+    missed: 'The clerk went back to the lender with less than he came for. Coster has marked the guild as a late payer.',
+    gone: "Coster's clerk stayed away. The lender masters are going through Coster's own books, so the guild pays them as usual.",
   },
   {
     id: 'exchequer_list',
-    title: "The Exchequer's List",
+    title: "The Treasury's List",
     who: "The Lord Treasurer's office",
     faction: 'exchequer',
     order: 2,
     once: true,
     lead: [4, 5],
     text: () =>
-      "Fenn's clerks are drawing up a list of the chartered guilds fit for Crown work. They will judge the guild by the contracts it finishes and the renown it gains.",
+      "Fenn's clerks are drawing up a list of the licensed guilds fit for Crown work. They will judge the guild by the contracts it finishes and the renown it gains.",
     available: (s) => s.week <= 9,
     targets: () => [
       { kind: 'contracts', count: 2 },
@@ -93,7 +93,7 @@ export const DATES: DateDef[] = [
     ],
     reward: { standing: { exchequer: 5 }, influence: 2 },
     cost: { standing: { exchequer: -3 } },
-    met: "Ledger & Blade is on the Exchequer's list of guilds fit for Crown work.",
+    met: "Ledger & Blade is on the Treasury's list of guilds fit for Crown work.",
     missed: 'The list went to the Lord Treasurer without the guild on it.',
   },
   {
@@ -122,7 +122,7 @@ export const DATES: DateDef[] = [
     lead: [5, 6],
     weight: 3,
     text: () =>
-      'The silver reached the coast, and Fenn is coming to see the hall for himself. He wants a guild the Crown can be seen with: good standing with the Exchequer and low Heat.',
+      'The silver reached the coast, and Fenn is coming to see the hall for himself. He wants a guild the Crown can be seen with: good standing with the Treasury and low Heat.',
     available: (s) => !!s.flags.silver_delivered,
     targets: () => [
       { kind: 'standing', faction: 'exchequer', at: 10 },
@@ -143,7 +143,7 @@ export const DATES: DateDef[] = [
     lead: [4, 6],
     weight: 2,
     text: (s) =>
-      `Vorn wants to see the guild's books before the bank sends more work. She wants low Heat and a balance of at least ${setAt(s, 'vorn_books', 'crowns', round10(Math.max(450, weeklyCosts(s) * 5)))} crowns.`,
+      `Vorn wants to see the guild's books before the bank sends more work. She wants low Heat and a balance of at least ${setAt(s, 'vorn_books', 'crowns', round10(Math.max(450, weeklyCosts(s) * 5)))} silver.`,
     available: (s) => !!s.flags.ostranders_open && s.week >= 8,
     targets: (s) => [
       { kind: 'crowns', at: round10(Math.max(450, weeklyCosts(s) * 5)) },
@@ -171,18 +171,18 @@ export const DATES: DateDef[] = [
     ],
     reward: { supplies: -15, renown: 3, standing: { oda: 5, lowertown: 2 } },
     cost: { standing: { oda: -3 } },
-    met: "The guild's carts reached the green before the Weighhouse's did. Sister Brune put the guild's name at the top of her list.",
+    met: "The guild's carts reached the green before the lender's did. Sister Brune put the guild's name at the top of her list.",
     missed: 'The guild sent too little to the fair. Sister Brune put its name near the bottom of her list.',
   },
   {
     id: 'auditors',
-    title: "The Exchequer's Auditors",
-    who: 'The Exchequer',
+    title: "The Treasury's Auditors",
+    who: 'The Treasury',
     faction: 'exchequer',
     cooldown: 24,
     lead: [3, 5],
     text: () =>
-      'The Exchequer is sending auditors round the chartered guilds, starting with the ones people complain about. Your guild is on their list. Bring your Heat down before they arrive.',
+      'The Treasury is sending auditors round the licensed guilds, starting with the ones people complain about. Your guild is on their list. Bring your Heat down before they arrive.',
     available: (s) => s.heat >= 20,
     targets: (s) => [{ kind: 'heatBelow', below: Math.max(10, s.heat - 8) }],
     reward: { standing: { exchequer: 3 }, influence: 1 },
@@ -212,7 +212,7 @@ export const DATES: DateDef[] = [
   },
   {
     id: 'loan_review',
-    title: 'The Weighhouse Reviews the Note',
+    title: 'The Lender Reviews the Note',
     who: 'Alderman Coster',
     faction: 'weighhouse',
     cooldown: 24,
@@ -226,7 +226,7 @@ export const DATES: DateDef[] = [
     cost: { loanRate: 0.001 },
     met: 'Coster checked the payments and lowered the rate on the note.',
     missed: 'Coster raised the rate on the note.',
-    gone: "The review was called off. The Weighhouse masters are going through Coster's own books this month.",
+    gone: "The review was called off. The lender masters are going through Coster's own books this month.",
   },
   {
     id: 'muster',
@@ -269,7 +269,7 @@ export const DATES: DateDef[] = [
     npcs: ['marta'],
     lead: [4, 5],
     text: () =>
-      "Marta Hobb has bet twenty crowns at the Copper Kettle that her firm will have more renown than your guild by the end of the month.",
+      "Marta Hobb has bet twenty silver at the Copper Kettle that her firm will have more renown than your guild by the end of the month.",
     available: (s) => s.week >= 12 && s.rivals.hobbs.active && !hobbsAtWar(s),
     targets: () => [{ kind: 'renownAbove', rival: 'hobbs' }],
     reward: { renown: 3, influence: 1 },

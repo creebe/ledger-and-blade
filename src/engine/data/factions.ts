@@ -14,18 +14,18 @@ export interface FactionDef {
 export const FACTIONS: Record<FactionId, FactionDef> = {
   exchequer: {
     id: 'exchequer',
-    name: 'The Exchequer',
-    short: 'Exchequer',
+    name: 'The Treasury',
+    short: 'Treasury',
     color: '#7a2e2e',
     sigil: '♛',
-    who: "The Crown's treasury and officers, effectively the government of the realm.",
+    who: "The Crown office that runs the realm's money and issues guild licenses. In practice, it runs the government.",
     stance: 'It will squeeze anyone to keep paying the bank without losing the realm.',
-    perks: 'Holds your charter. At −60 or below, the charter is at risk. Heat falls faster when standing is high.',
+    perks: 'Holds your guild license. At −60 or below, the guild license is at risk. Heat falls faster when standing is high.',
   },
   weighhouse: {
     id: 'weighhouse',
-    name: 'The Weighhouse',
-    short: 'Weighhouse',
+    name: 'The lender',
+    short: 'Lender',
     color: '#8a6a1f',
     sigil: '⚖',
     who: "Merchants who control the city's official scales and measures. They hold your guild's loan.",
@@ -109,17 +109,17 @@ export const RIVALS: Record<RivalId, { name: string; short: string; who: string;
   assay: {
     name: 'The Assay Office',
     short: 'Assay wants it',
-    who: 'Licenses every reagent, focus and enchantment sold in Varrow, inspects workshops, and tests the silver in the Crown Penny. Master Assayer Corwin Plaice runs it.',
+    who: 'Licenses every reagent, focus and enchantment sold in Varrow, inspects workshops, and tests the silver in the silver penny. Master Assayer Corwin Plaice runs it.',
     color: '#6b6a2e',
     sigil: '⚗',
   },
 };
 
 export const CLOCKS: Record<ClockId, { name: string; description: string; bad: 'high' | 'low' }> = {
-  arrears: { name: 'Arrears', description: 'How far behind the Crown is on its payments to the bank.', bad: 'high' },
+  arrears: { name: 'Late payments', description: 'How far behind the Crown is on its payments to the bank.', bad: 'high' },
   leverage: { name: 'Leverage', description: "How much of the realm Ostrander's owns, such as offices, tolls and castles.", bad: 'high' },
   unrest: { name: 'Unrest', description: 'How close the Lower Town is to open revolt.', bad: 'high' },
-  cointrust: { name: 'Coin Trust', description: 'Whether people still trust the Crown Penny. When it falls, prices rise.', bad: 'low' },
+  cointrust: { name: 'Coin Trust', description: 'Whether people still trust the silver penny. When it falls, prices rise.', bad: 'low' },
 };
 
 export const REGIONS: Record<string, { name: string; travel: number; description: string }> = {
