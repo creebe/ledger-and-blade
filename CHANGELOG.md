@@ -2,6 +2,12 @@
 
 Newest first. Each entry says what changed for a player, why (quoting the owner's feedback where it came from playtesting), and what was and wasn't checked. The live site is https://creebe.github.io/ledger-and-blade/ and is only republished on the owner's word; each entry notes whether it is live.
 
+## v0.19.1 (2026-12-04): Gil Hendry
+- **The old soldiers' spokesman is now Gil Hendry** (was Hamo Prentice), the owner's pick from four proposed names.
+- **Backer characters' names** (Gil, Tobin, Matthias, Nan, Mirela, Amos and their surnames) are now on the list random recruits can never draw, so a recruit can't share a name with one of them.
+- **Checked:** `npm run check` (92 tests, story checker clean). Text only. The owner's story document is updated to match.
+- **Live** (deployed on the owner's word, 2026-12-04).
+
 ## v0.19.0 (2026-12-04): The backers' story
 The owner's playtest note 18: "Shouldn't the fact that 4 soldiers bought the charter factor into story beats?" Whoever paid for the guild license now comes back during the first half year.
 - **Each backer has a thread of 3 or 4 scenes**, which fire only in that start. Every choice states its effect, and every thread ends in a payoff that reads what you chose earlier.

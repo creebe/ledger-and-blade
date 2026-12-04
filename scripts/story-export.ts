@@ -687,7 +687,7 @@ const THREADS: Thread[] = [
   { id: 'mayne', name: 'The Ninth', who: 'Captain Rufus Mayne', blurb: 'The disbanded regiment, recruiting from your roster.' },
   { id: 'plaice', name: 'The Assay Office', who: 'Master Assayer Corwin Plaice', blurb: 'Licensing the guild\'s magic.' },
   { id: 'aske', name: 'The Fourteen', who: 'Lady Honora Aske', blurb: 'The family silver, before the bank\'s assessors arrive.' },
-  { id: 'backers', name: 'The backers', who: 'Hamo Prentice and Tobin Moss, Matthias Orme, Nan Tolley, Mirela Dask and Amos Kettering', blurb: 'Whoever paid for the guild license: three or four beats in the first half year, only for that start. See the story bible, section 5e.' },
+  { id: 'backers', name: 'The backers', who: 'Gil Hendry and Tobin Moss, Matthias Orme, Nan Tolley, Mirela Dask and Amos Kettering', blurb: 'Whoever paid for the guild license: three or four beats in the first half year, only for that start. See the story bible, section 5e.' },
   { id: 'hall', name: 'The hall', who: 'Jory Abbot and the members', blurb: 'The guild\'s own people: Jory, the dead, wages, Legends.' },
   { id: 'world', name: 'Varrow at large', who: 'No fixed character', blurb: 'Random world events that can fire any week.' },
   { id: 'road', name: 'On the road', who: 'The squad in the yard', blurb: 'Door scenes: news brought to the yard on Tallow Street as a squad sets out for a distant site. The choice is the last order the squad gets before it leaves.' },

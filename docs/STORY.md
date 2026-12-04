@@ -115,7 +115,7 @@ Every faction and rival has a face. The backers' people (marked —) are named i
 | `mayne` | **Captain Rufus Mayne**, the Ninth | Was a sergeant at Cassel Ford | Loud, friendly, always recruiting | Tries to hire your best fighter. Knows any Cassel Ford veteran in your roster. Comes to the hall for the Ninth's colors if a squad brings them home (*The Ninth's Colors*, §5d). |
 | `plaice` | **Master Assayer Corwin Plaice**, Assay Office | Licenses all magic in Varrow | Pedantic and patient; quotes clauses | Inspects the guild and offers a license. |
 | `aske` | **Lady Honora Aske**, the Fourteen | Head of a founding family; castle pledged to the bank | Charming and careless with money | Asks you to move the family silver before the assessors arrive. |
-| — | **Hamo Prentice**, the old soldiers (backer) | One of the four old soldiers who paid for the guild license; was a quartermaster sergeant in the Ninth | Orderly and short; talks about money as pay and stores | Asks to see the books; brings the Treasury's pension job; comes for the half-year settlement (§5e). |
+| — | **Gil Hendry**, the old soldiers (backer) | One of the four old soldiers who paid for the guild license; was a quartermaster sergeant in the Ninth | Orderly and short; talks about money as pay and stores | Asks to see the books; brings the Treasury's pension job; comes for the half-year settlement (§5e). |
 | — | **Tobin Moss**, the old soldiers (backer) | Another of the four | Warm; asks for others, never for himself | Brings an old comrade from the Copper Kettle who needs work (§5e). |
 | — | **Matthias Orme**, the wool merchant (backer) | Wool merchant who paid for the guild license; sits on the lender's board | Smooth; puts everything as a favor owed or paid | Wants first call on the guild; sends you to collect from a dyer, Elsie Varley; speaks at the lender's half-year board (§5e). |
 | — | **Nan Tolley**, the Lower Town co-op (backer) | Rope-maker on the river steps; keeps the co-op's money box | Careful with money; speaks for "us" | Asks what the co-op's money bought; calls you to the river steps against the bank's collectors; chairs the co-op's meeting at the Copper Kettle (§5e). |
@@ -352,10 +352,10 @@ The owner's note 18 (2026-12-03): "Shouldn't the fact that 4 soldiers bought the
 
 | # | Beat | Backer | Window | After | Speaker |
 |---|---|---|---|---|---|
-| 18 | `vets_books` The Old Soldiers Want to See the Books | Old soldiers | 4–8 | — | Hamo Prentice |
-| 19 | `vets_pensions` The Cassel Ford Pensions | Old soldiers | 9–13 | 18 | Hamo Prentice |
+| 18 | `vets_books` The Old Soldiers Want to See the Books | Old soldiers | 4–8 | — | Gil Hendry |
+| 19 | `vets_pensions` The Cassel Ford Pensions | Old soldiers | 9–13 | 18 | Gil Hendry |
 | 20 | `vets_comrade` A Soldier Who Needs Work | Old soldiers | 14–18 | 19 | Tobin Moss |
-| 21 | `vets_year` The Old Soldiers' Half Year | Old soldiers | 18–21 | 20 | Hamo Prentice |
+| 21 | `vets_year` The Old Soldiers' Half Year | Old soldiers | 18–21 | 20 | Gil Hendry |
 | 22 | `orme_visit` The Wool Merchant Calls | Wool merchant | 4–8 | — | Matthias Orme |
 | 23 | `orme_debt` A Debt on Tallow Street | Wool merchant | 10–15 | 22 | Matthias Orme |
 | 24 | `orme_board` The Lender's Board Meets | Wool merchant | 17–21 | 23 | Matthias Orme |
@@ -368,9 +368,9 @@ The owner's note 18 (2026-12-03): "Shouldn't the fact that 4 soldiers bought the
 
 ### Branches and the facts they set
 
-- **The old soldiers.** Four veterans of Cassel Ford put their back pay into the license. Hamo Prentice speaks for them; he was the Ninth's quartermaster sergeant, so he knows Captain Mayne.
+- **The old soldiers.** Four veterans of Cassel Ford put their back pay into the license. Gil Hendry speaks for them; he was the Ninth's quartermaster sergeant, so he knows Captain Mayne.
   - *18.* Show him the ledger (`vets_books`, Treasury +3), promise a share (`vets_share`, morale +5, 100 silver due in beat 21), or tell him the guild is yours (`vets_shut`, Treasury −3). The text reacts to `start_arms` and to a low treasury.
-  - *19, the door.* The Treasury is three quarters behind on the Cassel Ford veterans' pensions (matching the street talk `pensions`), and has found 300 silver for the ones in the Lower Town; its muster clerk served with Hamo. Take the story contract *The Cassel Ford Pensions* (Varrow, threat 2: `vets_pensions_paid` on success, Treasury +6, Lower Town +5, Renown +2; `vets_pensions_lost` on failure; `vets_pensions_skipped` if it expires; failure and expiry both cost Treasury −4, Lower Town −3), or say the guild is too busy (`vets_pensions_skipped`, Treasury −2). Hamo opens with "Tobin made me come" after `vets_shut`.
+  - *19, the door.* The Treasury is three quarters behind on the Cassel Ford veterans' pensions (matching the street talk `pensions`), and has found 300 silver for the ones in the Lower Town; its muster clerk served with Gil. Take the story contract *The Cassel Ford Pensions* (Varrow, threat 2: `vets_pensions_paid` on success, Treasury +6, Lower Town +5, Renown +2; `vets_pensions_lost` on failure; `vets_pensions_skipped` if it expires; failure and expiry both cost Treasury −4, Lower Town −3), or say the guild is too busy (`vets_pensions_skipped`, Treasury −2). Gil opens with "Tobin made me come" after `vets_shut`.
   - *20, the favor.* Tobin Moss brings an old comrade who owes the Copper Kettle 40 silver. Take them on (`vets_comrade_hired`, a free recruit with the `veteran` trait, only while the hall has room), pay the debt (`vets_debt_paid`, −40, Lower Town +2), send them to Mayne (needs `ninth_active` and Mayne alive; Mayne +10, the Ninth's renown +1), or turn them away (`vets_turned_away`, morale −3, the Hobbs' renown +1; they work for the Hobbs, or on the docks if Hobb & Daughters has closed). The comrade is "they": the recruit's name and sex are rolled. The text reads the pension facts.
   - *21, the payoff.* Reads every earlier fact. After `vets_share`: pay 100 (Treasury +4, morale +5, Renown +1) or say the guild can't pay (Renown −2, Treasury −4, morale −5). After `vets_shut`: pay back 80 (Treasury +2) or refuse (Renown −2, Treasury −2). After `vets_books`: 60 off the loan, or their names at the Treasury (Treasury +5, Influence +1; +7 and +2 after `vets_pensions_paid`). The answers in beat 18 are kept close in value: the ledger costs nothing and pays least, the share buys morale early, and shutting them out costs 80 or some renown.
 - **The wool merchant.** Matthias Orme paid for the license and sits on the board of the lender (the Weighhouse before the renaming), which holds the guild's loan.

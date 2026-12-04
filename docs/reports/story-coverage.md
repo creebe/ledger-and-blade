@@ -170,9 +170,9 @@ Every conversation node in every story beat was reached.
 | ninth_active | 95% | Captain Mayne has come to Varrow: the Ninth compete for work. |
 | assay_licensed | 19% | Paid for an Assay Office license: the stillroom and foci are no longer fined. |
 | assay_active | 88% | Master Assayer Plaice has taken notice: the Assay Office watches the guild. |
-| vets_books | 10% | Showed Hamo Prentice the ledger; the old soldiers trust the guild. |
+| vets_books | 10% | Showed Gil Hendry the ledger; the old soldiers trust the guild. |
 | vets_share | 7% | Promised the four old soldiers a share of the profits (100 silver, due at the half year). |
-| vets_shut | 9% | Told Hamo Prentice the guild is yours to run; the old soldiers want their money back. |
+| vets_shut | 9% | Told Gil Hendry the guild is yours to run; the old soldiers want their money back. |
 | vets_pensions_skipped | 10% | Turned down or let lapse the pension job; the Treasury guard carried the pensions. |
 | vets_pensions_paid | 8% | Carried the Cassel Ford pensions to the Copper Kettle and paid them out. |
 | vets_pensions_lost | 3% | Lost the Cassel Ford pension chest on the way to the Copper Kettle. |

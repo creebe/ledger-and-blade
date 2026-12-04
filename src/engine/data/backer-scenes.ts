@@ -22,7 +22,7 @@ const assayActive = (s: GameState) => !!s.rivals.assay?.active;
 const lines = (...xs: (string | false | undefined)[]) => xs.filter(Boolean).join('\n\n');
 
 // ---------------------------------------------------------------------------
-// The old soldiers: Hamo Prentice speaks for the four; Tobin Moss asks the favor.
+// The old soldiers: Gil Hendry speaks for the four; Tobin Moss asks the favor.
 // ---------------------------------------------------------------------------
 
 const vetsYearChoices = (s: GameState): EventChoice[] => {
@@ -33,13 +33,13 @@ const vetsYearChoices = (s: GameState): EventChoice[] => {
         detail: '−100 silver. Treasury +4, morale +5, Renown +1.',
         requires: { crowns: 100 },
         effects: { crowns: -100, standing: { exchequer: 4 }, morale: 5, renown: 1 },
-        resultText: '"That\'s what you promised," Hamo says. "We\'ll tell the Kettle you keep your word."',
+        resultText: '"That\'s what you promised," Gil says. "We\'ll tell the Kettle you keep your word."',
       },
       {
         label: 'Tell them the guild has no silver to spare',
         detail: 'Renown −2, Treasury −4, morale −5. The old soldiers say the guild broke its word.',
         effects: { renown: -2, standing: { exchequer: -4 }, morale: -5 },
-        resultText: '"Then the Kettle will hear that you broke your word," Hamo says.',
+        resultText: '"Then the Kettle will hear that you broke your word," Gil says.',
       },
     ];
   if (s.flags.vets_shut)
@@ -49,13 +49,13 @@ const vetsYearChoices = (s: GameState): EventChoice[] => {
         detail: '−80 silver. Treasury +2.',
         requires: { crowns: 80 },
         effects: { crowns: -80, standing: { exchequer: 2 } },
-        resultText: 'Hamo counts it. "That squares it," he says.',
+        resultText: 'Gil counts it. "That squares it," he says.',
       },
       {
         label: 'Refuse',
         detail: 'Renown −2, Treasury −2. The old soldiers in Varrow turn against the guild.',
         effects: { renown: -2, standing: { exchequer: -2 } },
-        resultText: '"Then we\'ll tell every old soldier in Varrow what you did," Hamo says.',
+        resultText: '"Then we\'ll tell every old soldier in Varrow what you did," Gil says.',
       },
     ];
   const paid = !!s.flags.vets_pensions_paid;
@@ -65,19 +65,19 @@ const vetsYearChoices = (s: GameState): EventChoice[] => {
           label: 'Take their 60 silver off the loan',
           detail: 'Your loan falls by 60 silver.',
           effects: { loan: -60 },
-          resultText: 'Hamo takes the money to the lender himself and brings back the receipt.',
+          resultText: 'Gil takes the money to the lender himself and brings back the receipt.',
         }
       : {
           label: 'Take their 60 silver for the strongbox',
           detail: '+60 silver.',
           effects: { crowns: 60 },
-          resultText: 'Hamo counts the silver into the strongbox himself.',
+          resultText: 'Gil counts the silver into the strongbox himself.',
         },
     {
       label: 'Ask them to speak for the guild at the Treasury',
       detail: paid ? 'Treasury +7, Influence +2 (the muster clerk remembers the pensions).' : 'Treasury +5, Influence +1.',
       effects: paid ? { standing: { exchequer: 7 }, influence: 2 } : { standing: { exchequer: 5 }, influence: 1 },
-      resultText: '"We\'ll go to the Treasury this week," Hamo says.',
+      resultText: '"We\'ll go to the Treasury this week," Gil says.',
     },
   ];
 };
@@ -90,31 +90,31 @@ const VETERANS: EventDef[] = [
     window: [4, 8],
     condition: opensFor('veterans'),
     title: 'The Old Soldiers Want to See the Books',
-    speaker: 'Hamo Prentice',
+    speaker: 'Gil Hendry',
     text: (s) =>
       lines(
-        'Hamo Prentice comes to the hall. He is one of the four old soldiers who paid for your guild license, and he speaks for the other three. He was a quartermaster sergeant in the Ninth until the treaty disbanded it.',
+        'Gil Hendry comes to the hall. He is one of the four old soldiers who paid for your guild license, and he speaks for the other three. He was a quartermaster sergeant in the Ninth until the treaty disbanded it.',
         '"We put our back pay into this guild," he says. "I want to see where it went."',
         s.flags.start_arms ? 'He looks at the mail on the rack. "Good. You spent some of it on armor."' : s.crowns < 150 && 'He has heard that the guild is short of money.',
       ),
     choices: [
       {
         label: 'Show him the ledger',
-        detail: 'Treasury +3. Hamo will speak well of the guild to his friends from the army.',
+        detail: 'Treasury +3. Gil will speak well of the guild to his friends from the army.',
         effects: { flag: 'vets_books', standing: { exchequer: 3 } },
         resultText: 'He reads every page and asks about the wages. "Honest books," he says. "I\'ll tell the others."',
       },
       {
         label: 'Promise the four of them a share of the profits',
-        detail: 'Morale +5. Later in the year Hamo will come for 100 silver.',
+        detail: 'Morale +5. Later in the year Gil will come for 100 silver.',
         effects: { flag: 'vets_share', morale: 5 },
         resultText: '"A share is fair," he says. "We\'ll hold you to it."',
       },
       {
         label: 'Tell him the guild is yours to run',
-        detail: 'Treasury −3. Hamo stops speaking for the guild.',
+        detail: 'Treasury −3. Gil stops speaking for the guild.',
         effects: { flag: 'vets_shut', standing: { exchequer: -3 } },
-        resultText: '"Then it\'s your guild," Hamo says. "At the half year we\'ll want our money back."',
+        resultText: '"Then it\'s your guild," Gil says. "At the half year we\'ll want our money back."',
       },
     ],
   },
@@ -126,10 +126,10 @@ const VETERANS: EventDef[] = [
     after: ['vets_books'],
     condition: backedBy('veterans'),
     title: 'The Cassel Ford Pensions',
-    speaker: 'Hamo Prentice',
+    speaker: 'Gil Hendry',
     text: (s) =>
       lines(
-        s.flags.vets_shut ? 'Hamo Prentice is back. "Tobin made me come," he says.' : 'Hamo Prentice is back.',
+        s.flags.vets_shut ? 'Gil Hendry is back. "Tobin made me come," he says.' : 'Gil Hendry is back.',
         '"The Treasury owes a pension to everyone who fought at Cassel Ford," he says. "It has missed the last three quarters. Now it has found 300 silver for the ones who live in the Lower Town. It needs a guild to carry the money to the Copper Kettle and pay it out."',
         '"The Treasury\'s muster clerk served with me. He\'ll give you the job if I ask him."',
       ),
@@ -138,13 +138,13 @@ const VETERANS: EventDef[] = [
         label: 'Take the job',
         detail: 'Adds the story contract "The Cassel Ford Pensions". Success: Treasury +6, Lower Town +5, Renown +2. Failure, or letting it lapse: Treasury −4, Lower Town −3.',
         effects: { unlockContract: 'pension_chest' },
-        resultText: '"I\'ll tell the clerk," Hamo says. "The chest will be ready at the Treasury door."',
+        resultText: '"I\'ll tell the clerk," Gil says. "The chest will be ready at the Treasury door."',
       },
       {
         label: 'Say the guild is too busy',
         detail: 'Treasury −2. The Treasury\'s own guard will carry the money.',
         effects: { flag: 'vets_pensions_skipped', standing: { exchequer: -2 } },
-        resultText: '"The Treasury guard will carry it, then," Hamo says.',
+        resultText: '"The Treasury guard will carry it, then," Gil says.',
       },
     ],
   },
@@ -205,10 +205,10 @@ const VETERANS: EventDef[] = [
     after: ['vets_comrade'],
     condition: backedBy('veterans'),
     title: "The Old Soldiers' Half Year",
-    speaker: 'Hamo Prentice',
+    speaker: 'Gil Hendry',
     text: (s) =>
       lines(
-        'Hamo Prentice and Tobin Moss come to the hall together. It is half a year since the four of them paid for your guild license.',
+        'Gil Hendry and Tobin Moss come to the hall together. It is half a year since the four of them paid for your guild license.',
         s.flags.vets_pensions_paid
           ? "The pension money reached every soldier at the Kettle. The Treasury's muster clerk has told his office who carried it."
           : s.flags.vets_pensions_lost
@@ -220,10 +220,10 @@ const VETERANS: EventDef[] = [
             ? 'Tobin says the Kettle has let his comrade keep the room.'
             : s.flags.vets_turned_away && (hobbsOpen(s) ? 'Tobin says his comrade is working for Hobb & Daughters now.' : 'Tobin says his comrade is working on the docks now.'),
         s.flags.vets_share
-          ? '"You promised us a share," Hamo says. "We\'ve come for the 100 silver."'
+          ? '"You promised us a share," Gil says. "We\'ve come for the 100 silver."'
           : s.flags.vets_shut
-            ? '"You told us to keep out of the guild," Hamo says. "So we want some of our money back. 80 silver, or we tell every old soldier in Varrow to stay away from you."'
-            : '"Your books were honest," Hamo says. "The four of us have 60 silver more to put in. Or we can use our names for you at the Treasury. Which is more use to you?"',
+            ? '"You told us to keep out of the guild," Gil says. "So we want some of our money back. 80 silver, or we tell every old soldier in Varrow to stay away from you."'
+            : '"Your books were honest," Gil says. "The four of us have 60 silver more to put in. Or we can use our names for you at the Treasury. Which is more use to you?"',
       ),
     choices: vetsYearChoices,
   },
@@ -723,6 +723,6 @@ export const BACKER_CONTRACTS: ContractTemplate[] = [
     successFlag: 'vets_pensions_paid',
     failFlag: 'vets_pensions_lost',
     expireFlags: ['vets_pensions_skipped'],
-    expire: { title: 'The pensions went without you', text: "The pension job lapsed. The Treasury's own guard carried the chest to the Copper Kettle. Hamo Prentice knows the guild let the job go." },
+    expire: { title: 'The pensions went without you', text: "The pension job lapsed. The Treasury's own guard carried the chest to the Copper Kettle. Gil Hendry knows the guild let the job go." },
   },
 ];

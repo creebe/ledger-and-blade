@@ -64,9 +64,9 @@ export const FACTS = {
   assay_licensed: 'Paid for an Assay Office license: the stillroom and foci are no longer fined.',
   assay_active: 'Master Assayer Plaice has taken notice: the Assay Office watches the guild.',
   // The backers (docs/STORY.md §5e): one thread per start backer
-  vets_books: 'Showed Hamo Prentice the ledger; the old soldiers trust the guild.',
+  vets_books: 'Showed Gil Hendry the ledger; the old soldiers trust the guild.',
   vets_share: 'Promised the four old soldiers a share of the profits (100 silver, due at the half year).',
-  vets_shut: 'Told Hamo Prentice the guild is yours to run; the old soldiers want their money back.',
+  vets_shut: 'Told Gil Hendry the guild is yours to run; the old soldiers want their money back.',
   vets_pensions_skipped: 'Turned down or let lapse the pension job; the Treasury guard carried the pensions.',
   vets_pensions_paid: 'Carried the Cassel Ford pensions to the Copper Kettle and paid them out.',
   vets_pensions_lost: 'Lost the Cassel Ford pension chest on the way to the Copper Kettle.',
@@ -153,6 +153,8 @@ const TITLES = new Set(['Factor', 'Lord', 'Treasurer', 'Alderman', 'Sister', 'La
 export const STORY_NAMES: string[] = [
   ...Object.values(NPCS).flatMap((n) => n.name.split(' ').filter((w) => !TITLES.has(w))),
   'Ansel', 'Hesketh', 'Harl', 'Moyle', 'Crewe', 'Abner', 'Rudd', 'Tull',
+  // the backers' people (data/backer-scenes.ts)
+  'Gil', 'Hendry', 'Tobin', 'Moss', 'Matthias', 'Orme', 'Nan', 'Tolley', 'Mirela', 'Dask', 'Amos', 'Kettering',
 ];
 
 /** Every named character alive, with no opinion of the guild yet. */
