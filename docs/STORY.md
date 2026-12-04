@@ -93,13 +93,14 @@ Saint Oda's, the Fourteen and the Mudlarks have no Council seats. *(Draft: wheth
 ## 3b. Starts, Legends and wars (Canon)
 
 - **Starts.** The backer and circumstances are canon for that campaign only (`src/engine/data/starts.ts`). Scenes may react to them but must work for every start. The story checker plays many seeds, so every combination is exercised.
+- **Backers have a story (Canon from v0.19.0).** Whoever paid for the guild license comes back in three or four beats over the first half year, in that start only (§5e). Each backer's last beat pays off the earlier choices.
 - **Legends** are named by the street in the `legend_named` scene (`QUEUED_EVENTS` in `cast.ts`). Feats are written as "how {first} ..." so they can be dropped into street talk.
 - **Named characters can die in a guild war:** Marta, Isbet, Mayne and Plaice. Any beat that needs a dead character does not fire (`npcs` on `EventDef`). Write later beats so they still make sense if one of them is gone, and give the rival a successor or an ending (`afterLeaderDies` in `war.ts`). Marta dead: Isbet runs the firm (more aggressive). Isbet dead: Marta buries her and buys crossbows (fully aggressive). Both dead: the firm closes and the share ends. Mayne dead: the Ninth break up. Plaice dead: the Office is dormant for 12 weeks, then a new Master Assayer arrives already feuding with the guild (feud 40). Street talk and Jory's remarks that name a character check that they are alive.
 - **Feuds fade.** Every feud cools week by week, and a stage once reached holds only until the feud is clearly below its line (see `docs/DESIGN.md`, guild wars). No scene, Codex entry or street-talk line should say a rivalry is permanent; a killing is the only thing that changes a rival for good.
 
 ## 4. Cast
 
-Every faction and rival has a face. Each character has a want that is reasonable from their side, a register of their own, and a thread of scenes that react to earlier choices. Full voice notes: `docs/CAST-PROPOSAL.md`.
+Every faction and rival has a face. The backers' people (marked —) are named in text only: they are not tracked characters, cannot die and have no attitude score; their facts carry their thread. Each character has a want that is reasonable from their side, a register of their own, and a thread of scenes that react to earlier choices. Full voice notes: `docs/CAST-PROPOSAL.md`.
 
 | Id | Character | Who they are | Voice | Canon so far |
 |---|---|---|---|---|
@@ -114,6 +115,12 @@ Every faction and rival has a face. Each character has a want that is reasonable
 | `mayne` | **Captain Rufus Mayne**, the Ninth | Was a sergeant at Cassel Ford | Loud, friendly, always recruiting | Tries to hire your best fighter. Knows any Cassel Ford veteran in your roster. Comes to the hall for the Ninth's colors if a squad brings them home (*The Ninth's Colors*, §5d). |
 | `plaice` | **Master Assayer Corwin Plaice**, Assay Office | Licenses all magic in Varrow | Pedantic and patient; quotes clauses | Inspects the guild and offers a license. |
 | `aske` | **Lady Honora Aske**, the Fourteen | Head of a founding family; castle pledged to the bank | Charming and careless with money | Asks you to move the family silver before the assessors arrive. |
+| — | **Hamo Prentice**, the old soldiers (backer) | One of the four old soldiers who paid for the guild license; was a quartermaster sergeant in the Ninth | Orderly and short; talks about money as pay and stores | Asks to see the books; brings the Treasury's pension job; comes for the half-year settlement (§5e). |
+| — | **Tobin Moss**, the old soldiers (backer) | Another of the four | Warm; asks for others, never for himself | Brings an old comrade from the Copper Kettle who needs work (§5e). |
+| — | **Matthias Orme**, the wool merchant (backer) | Wool merchant who paid for the guild license; sits on the lender's board | Smooth; puts everything as a favor owed or paid | Wants first call on the guild; sends you to collect from a dyer, Elsie Varley; speaks at the lender's half-year board (§5e). |
+| — | **Nan Tolley**, the Lower Town co-op (backer) | Rope-maker on the river steps; keeps the co-op's money box | Careful with money; speaks for "us" | Asks what the co-op's money bought; calls you to the river steps against the bank's collectors; chairs the co-op's meeting at the Copper Kettle (§5e). |
+| — | **Mirela Dask**, the Arcanists (backer) | One of the two Arcanists the college expelled over the stillroom fire | Precise and impatient; talks in tests and proof | Wants to prove the college's own reagents caused the fire, or brews for the guild (§5e). |
+| — | **Amos Kettering**, the Arcanists (backer) | The other expelled Arcanist | Cheerful and short of money | Summoned by the Assay Office for selling reagents without a license (§5e). |
 | `jory` | **Jory Abbot**, the guild | The hall's clerk through three guildmasters | Plain; gives advice only as remarks. He may say plainly how serious the risks are, but never coaches | Shows a new guildmaster round the hall in `charter` (wages, the loan, the empty notice board). Remarks in the week report ("In the hall"). Asks how to record the dead. |
 
 
@@ -338,6 +345,51 @@ The distant sites add road weeks there and back (`road_out`, `road_on`, `road_ba
 - **Act I (Canon).** Expeditions are the guild's work all through the act. The story beats are unchanged, and the story contracts are walked as expeditions.
 - **Act II–IV (Draft).** Old Pellam runs under the whole Lower Town and under the river's old bed. If the bank blockades the river in Act III, the Buried Streets and the Mudlarks' channels are the other way through. The college's note, held by Ostrander's, is one of the notes that can change hands in Act IV.
 - **Act I outcomes on expeditions (Canon from v0.13.2).** The seven outcomes that had no echo now have a Half a Year line each, and three of them reach the door: *The Crown's Wagons* (`silver_abandoned`), *A Treasury Writ* (`fenn_ally`) and the cold Isbet of *Hobb's People Are Packing* (`isbet_betrayed`). *(Draft, on the backlog: site lines that read story facts, such as the Siege of Carrow seen through a Harrowmere window or an Aske spoon in a road agent's pack. They need the dive to see facts, which is an engine change.)*
+
+## 5e. The backers (Canon from v0.19.0)
+
+The owner's note 18 (2026-12-03): "Shouldn't the fact that 4 soldiers bought the charter factor into story beats?" Each backer now has a short thread of story beats (`src/engine/data/backer-scenes.ts`, wired into `STORY_EVENTS`). A beat fires only when `start.backer` matches, so a campaign sees one backer's thread. They share the one-beat-a-week rule with Act I, but the opening and middle beats are **minor** (`minor: true` on `EventDef`): in `triggerEvents` they only take a week that no main beat takes, so they never push Act I late. A minor beat often slips a few weeks past its window instead. Each payoff is a main beat, ending by week 21, so it lands before Half a Year (beat 17, weeks 22–26), which says the scripted story ends there. The pattern is the same for every backer: a check on how the money is spent (weeks 4–8), a favor or a door (weeks 9–18), and a payoff (weeks 17–21) that reads both earlier choices. The backers' people are named in text only (§4). A thread's first beat only fires up to week 20, so a save from before v0.19.0 that is further on never gets the thread at all. Amos's summons waits for Plaice's own visit (beat 14), so Plaice introduces himself first. The two recruits arrive with a trait that matches the text: Tobin's comrade is a Veteran of the Lost War (`veteran`), the co-op's porter is Lower Town Born (`lower_born`), through the event effect `recruitTrait`. Choices that change the loan have a fallback once the loan is paid off: 60 silver in hand instead of 60 off the loan, and the lender −6 instead of a 60-silver fee. A recruit is only offered while the hall has room (`rosterCap`). Terms follow the owner's 2026-12-04 decisions: silver, the Treasury, the lender, guild license, the Crown's payment day.
+
+| # | Beat | Backer | Window | After | Speaker |
+|---|---|---|---|---|---|
+| 18 | `vets_books` The Old Soldiers Want to See the Books | Old soldiers | 4–8 | — | Hamo Prentice |
+| 19 | `vets_pensions` The Cassel Ford Pensions | Old soldiers | 9–13 | 18 | Hamo Prentice |
+| 20 | `vets_comrade` A Soldier Who Needs Work | Old soldiers | 14–18 | 19 | Tobin Moss |
+| 21 | `vets_year` The Old Soldiers' Half Year | Old soldiers | 18–21 | 20 | Hamo Prentice |
+| 22 | `orme_visit` The Wool Merchant Calls | Wool merchant | 4–8 | — | Matthias Orme |
+| 23 | `orme_debt` A Debt on Tallow Street | Wool merchant | 10–15 | 22 | Matthias Orme |
+| 24 | `orme_board` The Lender's Board Meets | Wool merchant | 17–21 | 23 | Matthias Orme |
+| 25 | `coop_box` The Co-op's Money | Lower Town co-op | 4–8 | — | Nan Tolley |
+| 26 | `coop_cart` The Collectors on the River Steps | Lower Town co-op | 10–15 | 25 | Nan Tolley |
+| 27 | `coop_meeting` The Co-op's Meeting | Lower Town co-op | 17–21 | 26 | Nan Tolley |
+| 28 | `college_note` What Started the Fire | Arcanists | 4–8 | — | Mirela Dask |
+| 29 | `college_surety` Amos Is Summoned | Arcanists | 14–18 | 28, 14 | Amos Kettering |
+| 30 | `college_proof` The Stillroom Report | Arcanists | 18–21 | 29 | Mirela Dask |
+
+### Branches and the facts they set
+
+- **The old soldiers.** Four veterans of Cassel Ford put their back pay into the license. Hamo Prentice speaks for them; he was the Ninth's quartermaster sergeant, so he knows Captain Mayne.
+  - *18.* Show him the ledger (`vets_books`, Treasury +3), promise a share (`vets_share`, morale +5, 100 silver due in beat 21), or tell him the guild is yours (`vets_shut`, Treasury −3). The text reacts to `start_arms` and to a low treasury.
+  - *19, the door.* The Treasury is three quarters behind on the Cassel Ford veterans' pensions (matching the street talk `pensions`), and has found 300 silver for the ones in the Lower Town; its muster clerk served with Hamo. Take the story contract *The Cassel Ford Pensions* (Varrow, threat 2: `vets_pensions_paid` on success, Treasury +6, Lower Town +5, Renown +2; `vets_pensions_lost` on failure; `vets_pensions_skipped` if it expires; failure and expiry both cost Treasury −4, Lower Town −3), or say the guild is too busy (`vets_pensions_skipped`, Treasury −2). Hamo opens with "Tobin made me come" after `vets_shut`.
+  - *20, the favor.* Tobin Moss brings an old comrade who owes the Copper Kettle 40 silver. Take them on (`vets_comrade_hired`, a free recruit with the `veteran` trait, only while the hall has room), pay the debt (`vets_debt_paid`, −40, Lower Town +2), send them to Mayne (needs `ninth_active` and Mayne alive; Mayne +10, the Ninth's renown +1), or turn them away (`vets_turned_away`, morale −3, the Hobbs' renown +1; they work for the Hobbs, or on the docks if Hobb & Daughters has closed). The comrade is "they": the recruit's name and sex are rolled. The text reads the pension facts.
+  - *21, the payoff.* Reads every earlier fact. After `vets_share`: pay 100 (Treasury +4, morale +5, Renown +1) or say the guild can't pay (Renown −2, Treasury −4, morale −5). After `vets_shut`: pay back 80 (Treasury +2) or refuse (Renown −2, Treasury −2). After `vets_books`: 60 off the loan, or their names at the Treasury (Treasury +5, Influence +1; +7 and +2 after `vets_pensions_paid`). The answers in beat 18 are kept close in value: the ledger costs nothing and pays least, the share buys morale early, and shutting them out costs 80 or some renown.
+- **The wool merchant.** Matthias Orme paid for the license and sits on the board of the lender (the Weighhouse before the renaming), which holds the guild's loan.
+  - *22.* Give him first call (`orme_first_call`, the lender +5, Lower Town −2), the posted rate (`orme_fair`, the lender +1), or tell him the license bought nothing more (`orme_refused`, the lender −4, Lower Town +3). He mentions Hesketh's weights if `weights_exposed`, or `coster_job` while that contract is still open (not after `weights_failed`).
+  - *23, the favor.* Collect 120 silver from Elsie Varley, a dyer on Tallow Street. All of it (`orme_dyer_squeezed`, +40, the lender +3, Lower Town −6, Unrest +2), a payment plan (Guile 13: `orme_dyer_plan`, +15, the lender +2, Lower Town +2; on failure `orme_job_refused`, the lender −3), or refuse (`orme_job_refused`, the lender −3, or −8 after `orme_first_call`). The text reads the riot outcome.
+  - *24, the payoff.* The lender's half-year board. After `orme_refused` or `orme_job_refused`: pay Orme 60 or the loan grows by 60 (the lender −3). Otherwise: the loan falls by 60, or a seat at the wool merchants' table (the lender +8, Influence +2, Lower Town −2).
+- **The Lower Town co-op.** The porters and small trades each put in a week's wages. Nan Tolley keeps the money box.
+  - *25.* Pay 30 back (`coop_repaid`, Lower Town +5), promise co-op families first hire (`coop_hire`, Lower Town +3; the recruit is offered in beat 27 only if the guild stood by the co-op in beat 26), or call it a gift (`coop_snub`, Lower Town −5). Reads the riot outcome.
+  - *26, the favor.* Ostrander's collectors are taking three porters' handcarts for late tolls. Stand in the way (`coop_stood`, Lower Town +6, Ostrander's −6, Heat +3), pay the tolls (`coop_paid`, −50, Lower Town +4), or stay out (`coop_stayed_out`, Lower Town −4). Reads `coop_snub` and `ostranders_open`.
+  - *27, the payoff and the door.* The co-op meets at the Copper Kettle. After `coop_stood` or `coop_paid` the porters offer their eyes on the river (+4 Intel) or to carry (+25 supplies), and after `coop_hire` a recruit. Otherwise they want 80 silver back (50 after `coop_repaid`): pay it (Lower Town +6), talk them round (Guile 14: Lower Town +4, or −4 and Unrest +3), or leave (Lower Town −6).
+- **The Arcanists.** Mirela Dask and Amos Kettering were expelled after the fire in the college stillroom. Master Assayer Plaice wrote the report on it (beat 14).
+  - *28.* Pay 40 silver for Mirela's tests (`college_tests`), or have her brew for the guild instead (`college_brew`, a Fire Oil).
+  - *29, the favor.* Amos is summoned by the Assay Office for selling reagents without a license. Pay his 60-silver bond (`college_bond`; half comes back in beat 30), speak for him to Plaice (needs Plaice alive; Guile 15, or 11 with `assay_licensed`: `college_spoke`, Plaice +3; on failure `college_amos_fined`, Assay feud +10, and Amos leaves for Port Anselm), or leave him to the Office (`college_amos_fined`, Heat +3; he leaves for Port Anselm).
+  - *30, the payoff.* After `college_tests`: the college's cheap Saltfens reagents caused the fire. Sell the proof to the college (+120) or give it to Plaice or the Office (the Assay Office competes less, Renown +2, Plaice +10 if alive). After `college_brew`: an Assay clerk finds her still; with `assay_licensed`, keep her brewing (a Storm Flask) or send her back to her tests (Renown +1); without, pay a 50-silver fine or refuse (Assay feud +12, or Heat +4 while the Office is dormant after Plaice's death). `college_bond` returns half the bond, 30 silver, in every choice.
+
+Facts that can never be true together: the three answers in each of beats 18, 20, 22, 23, 25, 26 and 29, the three pension outcomes, and `college_tests` ⟂ `college_brew` (`EXCLUSIVE_FACTS`).
+
+**Open (for main):** the start screen still says "The Exchequer likes old soldiers." (`starts.ts`, the plain-terms session's file); note 18 asks for that line to go. Half a Year (beat 17) has no backer lines yet.
+
 
 ## 6. Acts II–IV (Draft outline, not yet written)
 

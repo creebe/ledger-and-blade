@@ -20,14 +20,20 @@ import { CHANGES } from '../src/engine/expeditions/data/content';
 import { FIELD_EVENTS } from '../src/engine/data/field';
 import { STORY_EVENTS } from '../src/engine/data/events';
 import { currentDate, datesPhase, dateTargets, nextDate, projectLedger, weeklyWages, scheduleDates, DATE_BY_ID } from '../src/engine';
-import { afterLeaderDies, executeHostile, feudStage, hallDefense, operationOptions, raiseFeud, resolveOperation, runOperation, weeklyWar, FAME_LEGENDARY, FEUD_AT, WAR_AT, WAR_HOLD, FEUD_CONTESTED, planWarnings, earnFame, fameTier, triggerEvents, SAVE_VERSION, BACKERS, CIRCUMSTANCE_BY_ID, claimNote, buySupplies, supplyCost, buyMaterial, cancelDispatch, discoverLore, checkTutorial, guideView, OBJECTIVES, level, lobby, setPosition, supplyPrice, tally, migrateSave, queueCraft, setAssignment, repayLoan, loanStillDue, laidUp, startBuild, tripWeeks, upkeep } from '../src/engine';
+import { afterLeaderDies, executeHostile, feudStage, hallDefense, operationOptions, raiseFeud, resolveOperation, runOperation, weeklyWar, FAME_LEGENDARY, FEUD_AT, WAR_AT, WAR_HOLD, FEUD_CONTESTED, planWarnings, earnFame, fameTier, triggerEvents, SAVE_VERSION, BACKERS, CIRCUMSTANCE_BY_ID, claimNote, buySupplies, supplyCost, buyMaterial, cancelDispatch, discoverLore, checkTutorial, guideView, OBJECTIVES, level, lobby, setPosition, supplyPrice, tally, migrateSave, queueCraft, setAssignment, repayLoan, loanStillDue, laidUp, startBuild, tripWeeks, upkeep, canChoose } from '../src/engine';
 
 /** Send a squad with a little food and nothing else, so nothing has to be bought. */
 const send = (s: GameState, c: GameState['board'][number], team: { id: string }[]) =>
   dispatchExpedition(s, c.id, { ...suggestPlan(s, c), squad: team.slice(0, Math.min(4, c.maxSquad)).map((m) => m.id), pack: { food: 2 } });
 
+/** Answer every pending event with its first choice the guild can afford (choice 0 if it can). */
 const clearEvents = (s: GameState) => {
-  while (s.pendingEvents.length) resolveEvent(s, s.pendingEvents[0].uid, 0);
+  while (s.pendingEvents.length) {
+    const ev = s.pendingEvents[0];
+    const i = ev.choices.findIndex((c) => !canChoose(s, c));
+    if (i < 0) throw new Error(`No affordable choice in "${ev.title}"`);
+    resolveEvent(s, ev.uid, i);
+  }
 };
 
 describe('engine', () => {

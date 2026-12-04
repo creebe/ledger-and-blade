@@ -2,6 +2,7 @@ import { seasonOf } from '../core/calendar';
 import type { EventChoice, GameState, Member, NpcId } from '../core/types';
 import { PROFESSIONS } from './professions';
 import { CAST_RANDOM, CAST_STORY } from './cast';
+import { BACKER_STORY } from './backer-scenes';
 
 type Txt = string | ((s: GameState, m?: Member) => string);
 type Choices = EventChoice[] | ((s: GameState, m?: Member) => EventChoice[]);
@@ -18,6 +19,8 @@ export interface EventDef {
   text: Txt;
   speaker?: string;
   story?: boolean;
+  // a side thread's beat (the backers): fires only in a week no main story beat takes
+  minor?: boolean;
   // story beats fire somewhere inside this window of weeks (forced on the last week)
   window?: [number, number];
   // story beats that must have fired first (keeps the narrative in order)
@@ -523,7 +526,7 @@ const CORE_STORY: EventDef[] = [
 ];
 
 /** Every Act I beat. Beats whose window closes first are checked first, since only one fires a week. */
-export const STORY_EVENTS: EventDef[] = [...CORE_STORY, ...CAST_STORY].sort((a, b) => (a.window?.[1] ?? 0) - (b.window?.[1] ?? 0));
+export const STORY_EVENTS: EventDef[] = [...CORE_STORY, ...CAST_STORY, ...BACKER_STORY].sort((a, b) => (a.window?.[1] ?? 0) - (b.window?.[1] ?? 0));
 
 function summonsChoices(s: GameState): EventChoice[] {
   const c: (EventChoice | false)[] = [
