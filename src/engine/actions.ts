@@ -238,7 +238,7 @@ export function counterCost(s: GameState, id: RivalId = 'hobbs'): { label: strin
   if (!plan || !plan.revealed || plan.countered) return undefined;
   if (plan.kind === 'smear') return { label: 'Call in favors to quash the rumors', influence: 2 };
   if (plan.kind === 'poach') return id === 'ninth' ? { label: 'Match the Ninth\'s offer (35 silver)', crowns: 35 } : { label: 'Pay a loyalty bonus (25 silver)', crowns: 25 };
-  if (plan.kind === 'inspect') return { label: 'Have an Treasury friend delay the visit', influence: 2 };
+  if (plan.kind === 'inspect') return { label: 'Have a friend at the Treasury delay the visit', influence: 2 };
   if (plan.kind === 'ambush') return { label: 'Send a rider to warn the squad (2 Intel)', influence: undefined, intel: 2 };
   if (plan.kind === 'theft' || plan.kind === 'arson' || plan.kind === 'murder') return { label: 'Hire extra watchmen this week (30 silver)', crowns: 30 };
   if (plan.kind === 'bribe') return { label: 'Pay a loyalty bonus (25 silver)', crowns: 25 };

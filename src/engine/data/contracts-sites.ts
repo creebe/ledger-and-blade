@@ -104,7 +104,7 @@ export const SITE_CONTRACTS: ContractTemplate[] = [
     type: 'Hunt',
     titles: ['The Trevick Level', "Moyle's Vein"],
     patrons: ['weighhouse'],
-    description: 'Gaffer Moyle has mined the best silver in the Kell mines for six years without paying for it. The lender merchants who lease the mine from the bank want him off the Trevick level, by any means.',
+    description: 'Gaffer Moyle has mined the best silver in the Kell mines for six years without paying for it. The lender\'s merchants lease the mine from the bank, and they want him off the Trevick level by any means.',
     regions: ['kell'],
     phases: [P('The Trevick level', 'At the end of the old silver gallery.', 1.5)],
     baseReward: 650,

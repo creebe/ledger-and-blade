@@ -30,7 +30,7 @@ export const BACKERS: Record<BackerId, Backer> = {
   merchant: {
     id: 'merchant',
     name: 'A wool merchant',
-    text: 'A wool merchant paid for your guild license. You start with more silver and a larger loan. The lender, the group of merchants who lent you the money, likes you: you start with 12 more standing there. The Lower Town, the poor district below the city walls, distrusts you: you start with 5 less standing there.',
+    text: 'A wool merchant paid for your guild license. You start with more silver and a larger loan. You start with 12 more standing with the lender, the group of merchants who lent you the money. You start with 5 less standing in the Lower Town, the poor district below the city walls.',
     roster: [{ profession: 'vanguard' }, { profession: 'skirmisher' }, { profession: 'scout' }, { profession: 'envoy' }],
     crowns: 420,
     loan: 1000,
@@ -49,7 +49,7 @@ export const BACKERS: Record<BackerId, Backer> = {
   college: {
     id: 'college',
     name: 'Two expelled Arcanists',
-    text: 'Two Arcanists, who are spellcasters, paid for your guild license after the college of magic expelled them over a fire. You start with an Arcanist, a Chaplain and spare reagents for spells. The Assay Office, which licenses magic in the city, has a record of the fire.',
+    text: 'Two spellcasters called Arcanists paid for your guild license after the college of magic expelled them over a fire. You start with an Arcanist, a Chaplain and spare reagents for spells. The Assay Office, which licenses magic in the city, has a record of the fire.',
     roster: [{ profession: 'arcanist' }, { profession: 'chaplain' }, { profession: 'vanguard' }, { profession: 'scout' }],
     crowns: 300,
     loan: 800,
@@ -75,7 +75,7 @@ export const CIRCUMSTANCES: Circumstance[] = [
     id: 'coin_crisis',
     group: 'debt',
     title: 'Prices start high',
-    text: "Traders don't trust the Crown's coins. Everything in the shop and market starts about 15% more expensive than usual.",
+    text: "Traders don't trust the Crown's coins. Prices in the shop and market start about 15% higher than usual.",
     apply: (s) => void (s.clocks.cointrust = 40),
   },
   {
@@ -99,7 +99,7 @@ export const CIRCUMSTANCES: Circumstance[] = [
     id: 'quiet_spring',
     group: 'debt',
     title: 'The city starts calm',
-    text: 'The Crown is nearly up to date on its payments to the bank, and the streets are calm. Late payments and unrest both start low.',
+    text: 'The Crown is nearly up to date on its payments to the bank. Late payments and unrest both start low.',
     apply: (s) => {
       s.clocks.arrears = 22;
       s.clocks.unrest = 24;
@@ -139,14 +139,14 @@ export const CIRCUMSTANCES: Circumstance[] = [
     id: 'levy_in_force',
     group: 'politics',
     title: 'A grain tax is in force',
-    text: 'The city council has put a tax on grain until week 12. Supplies cost 30% more, and unrest rises every week.',
+    text: 'The city council has put a tax on grain until week 12. Supplies cost 30% more. Unrest rises and late payments fall every week.',
     apply: (s) => decree(s, 'grain_levy'),
   },
   {
     id: 'soldiers_on_docks',
     group: 'politics',
     title: 'Soldiers on the docks',
-    text: 'After the last riot, the Crown put soldiers in charge of the docks until week 12. Heat falls faster, and smuggling and heists pay 30% more but draw twice the Heat.',
+    text: 'After the last riot, the Crown put soldiers in charge of the docks until week 12. Your Heat falls 2 faster each week. Smuggling and heists pay 30% more but draw twice the Heat.',
     apply: (s) => decree(s, 'martial_law'),
   },
   {

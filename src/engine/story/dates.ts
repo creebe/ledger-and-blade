@@ -212,7 +212,7 @@ export function dateTargets(s: GameState, a: ActiveDate = s.dates.current!, fina
               ? { label: `Pay the lender ${loanStillDue(loan)} silver on the day`, now: `You have ${s.crowns}`, met, frac: f(s.crowns, loanStillDue(loan)), resource: 'crowns' }
               : (() => {
                   const day = loanDay(s, loan.dueWeek);
-                  return { label: `Pay the lender ${loanStillDue(loan)} silver on the day`, now: day.onHand >= loanStillDue(loan) ? `about ${day.onHand} on hand that day` : `about ${loanStillDue(loan) - day.onHand} short that day`, met, frac: f(day.onHand, loanStillDue(loan)), resource: 'crowns' as const };
+                  return { label: `Pay the lender ${loanStillDue(loan)} silver on the day`, now: day.onHand >= loanStillDue(loan) ? `about ${day.onHand} that day` : `about ${loanStillDue(loan) - day.onHand} short that day`, met, frac: f(day.onHand, loanStillDue(loan)), resource: 'crowns' as const };
                 })()
           : { label: 'Pay the lender on the day', now: 'The loan is paid off', met: true, frac: 1 };
       case 'crowns': {

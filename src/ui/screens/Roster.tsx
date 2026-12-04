@@ -167,7 +167,7 @@ export function RosterScreen() {
                   Wage {crowns(m.wage)} a week · leaves in {plural(r.expiresWeek - g.week + 1, 'week')}
                 </span>
                 <Btn
-                  className="btn small primary"
+                  className="btn small primary recruit-hire-btn"
                   blocked={crew.length >= rosterCap(g) ? { text: `The hall is full (${rosterCap(g)} members). Expand the Great Hall to hire more.`, action: { label: 'See the Great Hall', run: () => goTo({ tab: 'hall', guide: 'buildings' }) } } : short(g, 'crowns', r.signOn, 'The sign-on fee')}
                   onClick={() =>
                     useStore.getState().confirm({

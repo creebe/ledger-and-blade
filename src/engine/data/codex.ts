@@ -320,7 +320,7 @@ export const CRIER: CrierLine[] = [
   { id: 'almshouse', text: "Saint Oda's almshouse is full. It turned people away at the gate this week for the first time in living memory.", once: true },
   { id: 'strongbox', text: 'Mudlarks pulled an empty strongbox out of the river mud at low tide. They sell what they find on the river, news included.', once: true },
   { id: 'arrears', text: "A crier reads the Crown's late payments aloud in the market square. The Crown is falling behind on the debt.", when: (s) => s.clocks.arrears > 45, weight: 2 },
-  { id: 'coin', text: 'Moneychangers at the lender are weighing every silver penny. Prices rise as trust in the coin falls.', when: (s) => s.clocks.cointrust < 45, weight: 2 },
+  { id: 'coin', text: 'The lender\'s moneychangers are weighing every silver penny. Prices rise as trust in the coin falls.', when: (s) => s.clocks.cointrust < 45, weight: 2 },
   { id: 'chalk', text: 'Someone chalked BREAD NOT BANKS across the lender\'s doors overnight. The Lower Town is close to rioting.', when: (s) => s.clocks.unrest > 45, weight: 2 },
   { id: 'mill', text: "Ostrander's has bought another mill on the river. The bank's hold on the city is growing.", when: (s) => s.clocks.leverage > 30, weight: 2 },
   { id: 'loaves', text: 'Bakers have shortened their loaves by a finger to cover the grain levy.', when: (s) => decree(s, 'grain_levy'), weight: 3 },
@@ -350,7 +350,7 @@ const home = (s: GameState) => s.members.filter((m) => m.status !== 'dead' && m.
 const crew = (s: GameState) => s.members.filter((m) => m.status !== 'dead' && m.status !== 'left');
 
 export const JORY: HallLine[] = [
-  { id: 'j_candles', text: 'Jory says there are fewer than sixty silver in the strongbox.', when: (s) => s.crowns < 60, weight: 3 },
+  { id: 'j_candles', text: 'Jory says there is less than sixty silver in the strongbox.', when: (s) => s.crowns < 60, weight: 3 },
   { id: 'j_loan', text: 'Jory reminds you that the loan payment is due this week.', when: (s) => s.loans.some((l) => l.dueWeek - s.week <= 1 && loanStillDue(l) > 0), weight: 2 },
   { id: 'j_watch', text: "Jory says a man from the watch has walked past the hall four times today. The guild's Heat is drawing attention.", when: (s) => s.heat >= 40, weight: 3 },
   { id: 'j_renown', text: "Jory says more people in Varrow know the guild's name now. Its renown is growing.", when: (s) => s.renown >= 15 },

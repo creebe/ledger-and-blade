@@ -19,7 +19,7 @@ export const PROLOGUE: ProloguePage[] = [
   {
     title: 'Varrow',
     paragraphs: [
-      'Varrow is the capital, a port on a river. Ships pay a toll to pass the chain across the river, and that money now goes to the bank. Below the city walls is the Lower Town, a poor district of porters and small traders. Their taxes pay the bank, and they are angry about it.',
+      'Varrow is the capital, a port on a river. Ships pay a toll to pass the chain across the river, and that money now goes to the bank. Below the city walls is the Lower Town, a poor district of porters and small traders. Their taxes go to the bank. They are angry about it.',
       'Everyone in Varrow owes someone money, so there is plenty of paid work for a guild that can fight.',
     ],
   },
@@ -33,7 +33,7 @@ export const PROLOGUE: ProloguePage[] = [
   {
     title: 'Your Guild',
     paragraphs: [
-      'This morning the Treasury gave you a guild license. You have a drafty hall on Tallow Street and a few people who expect to be paid every week. You borrowed the money from the lender, a group of merchants who lend money and keep the city\'s official scales. They want it paid back on time.',
+      'This morning the Treasury gave you a guild license. You have a drafty hall on Tallow Street and a few people who expect to be paid every week. You borrowed the money for the hall from the lender, a group of city merchants. They want it paid back on time.',
       'Your job is to pay your bills and keep as many of your people alive as you can. Who backed your guild, and the state of the city this season, decide how your game starts.',
     ],
   },

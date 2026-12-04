@@ -40,7 +40,7 @@ const BACKER_LINE: Record<string, string> = {
   veterans: 'Four old soldiers paid for the license out of their back pay.',
   merchant: 'A wool merchant paid for the license.',
   coop: 'The porters and small traders of the Lower Town paid for the license.',
-  college: 'Two Arcanists who were expelled from the college of magic after a fire paid for the license.',
+  college: 'Two Arcanists paid for the license. The college of magic had expelled them after a fire.',
 };
 
 const living = (s: GameState) => s.members.filter((m) => m.status !== 'dead' && m.status !== 'left');
@@ -271,7 +271,7 @@ const CORE_STORY: EventDef[] = [
       details: {
         speaker: 'Marta Hobb',
         text:
-          '"Peace and quiet, dear. My girls stop bidding against you. And I play cards with two of the lender\'s aldermen, who think poorly of you at the moment. I could fix that."\n\n' +
+          '"Peace and quiet, dear. My girls stop bidding against you. And I play cards with two of the aldermen who run the lender. They think poorly of you at the moment. I could fix that."\n\n' +
           'Her eldest daughter, Isbet, is at your weapon rack, checking the edge on one of your swords.',
         choices: [
           {
@@ -308,7 +308,7 @@ const CORE_STORY: EventDef[] = [
     condition: (s) => s.clocks.unrest >= 31 || s.week >= 7,
     title: 'Bread and Stones',
     text:
-      "The grain levy came in at dawn. By noon the Lower Town had overturned two bakers' carts and broken most of the lender's windows. Porters are at your door asking for help. Behind them, an Treasury clerk is offering a purse to whoever clears the square.",
+      "The grain levy came in at dawn. By noon the Lower Town had overturned two bakers' carts and broken most of the lender's windows. Porters are at your door asking for help. Behind them, a Treasury clerk is offering a purse to whoever clears the square.",
     choices: [
       {
         label: 'Feed them from the guild stores',
@@ -513,7 +513,7 @@ const CORE_STORY: EventDef[] = [
         s.flags.aske_plate_lost && "Lady Aske has lost her family silver. She tells everyone the assessors took it.",
       ].filter(Boolean);
       return (
-        `Half a year has passed since the Treasury sealed your guild license. ${silver}` +
+        `Half a year has passed since the Treasury issued your guild license. ${silver}` +
         (people.length ? `\n\n${people.join(' ')}` : '') +
         "\n\nThis is where the scripted story ends for now. Contracts, rivals, the Council and the Debt carry on. You can keep playing."
       );

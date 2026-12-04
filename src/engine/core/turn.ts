@@ -314,13 +314,13 @@ function economyPhase(s: GameState) {
         loan.paidAhead = (loan.paidAhead ?? 0) - credit;
         const left = Math.floor(loan.paidAhead);
         addDispatch(s, 'economy', 'Loan payment covered', [
-          `The ${full} silver due this week were paid early, so the lender takes nothing. You still owe ${Math.ceil(loan.principal)} silver.${left > 0 ? ` The other ${left} silver you paid early count toward the next payment, due in week ${nextDue}.` : ` The next payment is due in week ${nextDue}.`}`,
+          `The ${full} silver due this week was paid early, so the lender takes nothing. You still owe ${Math.ceil(loan.principal)} silver.${left > 0 ? ` The other ${left} silver you paid early counts toward the next payment, due in week ${nextDue}.` : ` The next payment is due in week ${nextDue}.`}`,
         ]);
       } else if (s.crowns >= due) {
         spend(s, 'Loan payment', due);
         loan.principal -= due;
         loan.paidAhead = 0;
-        addDispatch(s, 'economy', 'Loan payment made', [`You paid the lender ${credit ? `the last ${due} of the ${full} silver due, since ${credit} were paid early` : `${due} silver`}. You still owe ${Math.ceil(loan.principal)} silver. The next payment is due in week ${nextDue}.`]);
+        addDispatch(s, 'economy', 'Loan payment made', [`You paid the lender ${credit ? `the last ${due} of the ${full} silver due, since ${credit} was paid early` : `${due} silver`}. You still owe ${Math.ceil(loan.principal)} silver. The next payment is due in week ${nextDue}.`]);
       } else {
         // what was paid early still counts: the penalty is for the part left unpaid
         loan.paidAhead = 0;
@@ -328,7 +328,7 @@ function economyPhase(s: GameState) {
         loan.principal += 20;
         applyStanding(s, loan.lender, -8);
         addDispatch(s, 'warning', 'Missed loan payment!', [
-          `You could not pay the ${due} silver ${credit ? `still due (${credit} of the ${full} were paid early)` : 'due'}. A 20-silver penalty was added to the loan. Lender standing −8.`,
+          `You could not pay the ${due} silver ${credit ? `still due (${credit} of the ${full} was paid early)` : 'due'}. A 20-silver penalty was added to the loan. Lender standing −8.`,
           `Missed payments: ${loan.missed} of 3. At 3, your assets will be seized. The next payment is due in week ${nextDue}.`,
         ]);
       }
@@ -407,7 +407,7 @@ function checkGameOver(s: GameState): boolean {
     s.gameOver = {
       reason: 'bankrupt',
       week: s.week,
-      text: 'The lender bailiffs come with a writ and seize the hall and everything in it. Ledger & Blade is finished.',
+      text: 'The lender\'s bailiffs come with a writ and seize the hall and everything in it. Ledger & Blade is finished.',
     };
     return true;
   }
@@ -415,7 +415,7 @@ function checkGameOver(s: GameState): boolean {
     s.gameOver = {
       reason: 'charter',
       week: s.week,
-      text: 'The Treasury revokes your guild license. Without a guild license the guild can\'t take contracts, so it disbands.',
+      text: 'The Treasury revokes your guild license. Without it, the guild can\'t take contracts, so it disbands.',
     };
     return true;
   }

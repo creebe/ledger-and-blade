@@ -74,7 +74,7 @@ export const DATES: DateDef[] = [
     cost: { renown: -2 }, // a missed payment already costs Weighhouse standing
     met: 'The clerk counted the payment twice and signed the receipt. Coster sends word that the sum was correct to the penny.',
     missed: 'The clerk went back to the lender with less than he came for. Coster has marked the guild as a late payer.',
-    gone: "Coster's clerk stayed away. The lender masters are going through Coster's own books, so the guild pays them as usual.",
+    gone: "Coster's clerk stayed away. The lender's masters are going through Coster's own books, so the guild pays them as usual.",
   },
   {
     id: 'exchequer_list',
@@ -226,7 +226,7 @@ export const DATES: DateDef[] = [
     cost: { loanRate: 0.001 },
     met: 'Coster checked the payments and lowered the rate on the note.',
     missed: 'Coster raised the rate on the note.',
-    gone: "The review was called off. The lender masters are going through Coster's own books this month.",
+    gone: "The review was called off. The lender's masters are going through Coster's own books this month.",
   },
   {
     id: 'muster',

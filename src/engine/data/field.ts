@@ -213,7 +213,7 @@ export const FIELD_EVENTS: EventDef[] = [
     npcs: ['fenn'],
     member: (s, m) => onRoad(s, m) && !!s.flags.silver_abandoned && missionOf(s, m)?.contract.expedition?.site === 'anselm',
     text: (_s, m) =>
-      `A carter in from the coast road tells ${first(m)} that the Crown's wagons are still at Wenmouth ford. The Treasury's guard took them that far to meet the escort the Crown had hired, and the escort never came. When the ships had sailed, the guard took the silver back to the vault. The empty wagons are still there, with an Treasury clerk living in one of them. Nobody has ordered him home.`,
+      `A carter in from the coast road tells ${first(m)} that the Crown's wagons are still at Wenmouth ford. The Treasury's guard took them that far to meet the escort the Crown had hired, and the escort never came. When the ships had sailed, the guard took the silver back to the vault. The empty wagons are still there, with a Treasury clerk living in one of them. Nobody has ordered him home.`,
     choices: [
       {
         label: 'Bring the clerk home',
@@ -230,7 +230,7 @@ export const FIELD_EVENTS: EventDef[] = [
   },
   {
     id: 'field_writ',
-    title: 'An Treasury Writ',
+    title: 'A Treasury Writ',
     weight: 4,
     cooldown: 999,
     npcs: ['fenn'],

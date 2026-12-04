@@ -643,7 +643,7 @@ export const CAST_RANDOM: EventDef[] = [
         detail: '−3 Intel. It gives you a hold over Alderman Coster.',
         requires: { intel: 3 },
         effects: { intel: -3, flag: 'coster_ledger' },
-        resultText: 'She takes three pieces of gossip from the lender in exchange.',
+        resultText: 'She takes three pieces of gossip about the lender in exchange.',
       },
       {
         label: 'Leave it',
