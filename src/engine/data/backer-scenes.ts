@@ -30,14 +30,14 @@ const vetsYearChoices = (s: GameState): EventChoice[] => {
     return [
       {
         label: 'Pay them the 100 silver',
-        detail: '−100 silver. Treasury standing +4, morale +5, Renown +1.',
+        detail: '−100 silver. Treasury +4, morale +5, Renown +1.',
         requires: { crowns: 100 },
         effects: { crowns: -100, standing: { exchequer: 4 }, morale: 5, renown: 1 },
         resultText: '"That\'s what you promised," Hamo says. "We\'ll tell the Kettle you keep your word."',
       },
       {
         label: 'Tell them the guild has no silver to spare',
-        detail: 'Renown −2, Treasury standing −4, morale −5. The old soldiers say the guild broke its word.',
+        detail: 'Renown −2, Treasury −4, morale −5. The old soldiers say the guild broke its word.',
         effects: { renown: -2, standing: { exchequer: -4 }, morale: -5 },
         resultText: '"Then the Kettle will hear that you broke your word," Hamo says.',
       },
@@ -46,14 +46,14 @@ const vetsYearChoices = (s: GameState): EventChoice[] => {
     return [
       {
         label: 'Pay back 80 silver',
-        detail: '−80 silver. Treasury standing +2.',
+        detail: '−80 silver. Treasury +2.',
         requires: { crowns: 80 },
         effects: { crowns: -80, standing: { exchequer: 2 } },
         resultText: 'Hamo counts it. "That squares it," he says.',
       },
       {
         label: 'Refuse',
-        detail: 'Renown −2, Treasury standing −2. The old soldiers in Varrow turn against the guild.',
+        detail: 'Renown −2, Treasury −2. The old soldiers in Varrow turn against the guild.',
         effects: { renown: -2, standing: { exchequer: -2 } },
         resultText: '"Then we\'ll tell every old soldier in Varrow what you did," Hamo says.',
       },
@@ -75,7 +75,7 @@ const vetsYearChoices = (s: GameState): EventChoice[] => {
         },
     {
       label: 'Ask them to speak for the guild at the Treasury',
-      detail: paid ? 'Treasury standing +7, Influence +2 (the muster clerk remembers the pensions).' : 'Treasury standing +5, Influence +1.',
+      detail: paid ? 'Treasury +7, Influence +2 (the muster clerk remembers the pensions).' : 'Treasury +5, Influence +1.',
       effects: paid ? { standing: { exchequer: 7 }, influence: 2 } : { standing: { exchequer: 5 }, influence: 1 },
       resultText: '"We\'ll go to the Treasury this week," Hamo says.',
     },
@@ -100,7 +100,7 @@ const VETERANS: EventDef[] = [
     choices: [
       {
         label: 'Show him the ledger',
-        detail: 'Treasury standing +3. Hamo will speak well of the guild to his friends from the army.',
+        detail: 'Treasury +3. Hamo will speak well of the guild to his friends from the army.',
         effects: { flag: 'vets_books', standing: { exchequer: 3 } },
         resultText: 'He reads every page and asks about the wages. "Honest books," he says. "I\'ll tell the others."',
       },
@@ -112,7 +112,7 @@ const VETERANS: EventDef[] = [
       },
       {
         label: 'Tell him the guild is yours to run',
-        detail: 'Treasury standing −3. Hamo stops speaking for the guild.',
+        detail: 'Treasury −3. Hamo stops speaking for the guild.',
         effects: { flag: 'vets_shut', standing: { exchequer: -3 } },
         resultText: '"Then it\'s your guild," Hamo says. "At the half year we\'ll want our money back."',
       },
@@ -136,13 +136,13 @@ const VETERANS: EventDef[] = [
     choices: [
       {
         label: 'Take the job',
-        detail: 'Adds the story contract "The Cassel Ford Pensions". Success: Treasury standing +6, Lower Town +5, Renown +2. Failure, or letting it lapse: Treasury standing −4, Lower Town −3.',
+        detail: 'Adds the story contract "The Cassel Ford Pensions". Success: Treasury +6, Lower Town +5, Renown +2. Failure, or letting it lapse: Treasury −4, Lower Town −3.',
         effects: { unlockContract: 'pension_chest' },
         resultText: '"I\'ll tell the clerk," Hamo says. "The chest will be ready at the Treasury door."',
       },
       {
         label: 'Say the guild is too busy',
-        detail: 'Treasury standing −2. The Treasury\'s own guard will carry the money.',
+        detail: 'Treasury −2. The Treasury\'s own guard will carry the money.',
         effects: { flag: 'vets_pensions_skipped', standing: { exchequer: -2 } },
         resultText: '"The Treasury guard will carry it, then," Hamo says.',
       },
@@ -246,13 +246,13 @@ const ormeBoardChoices = (s: GameState): EventChoice[] => {
       owesLoan(s)
         ? {
             label: 'Let the board decide',
-            detail: 'Your loan grows by 60 silver (a fee for the risk). The lender −3.',
+            detail: 'Your loan grows by 60 silver (a fee for the risk). Lender −3.',
             effects: { loan: 60, standing: { weighhouse: -3 } },
             resultText: 'The board adds a fee of 60 silver to your loan.',
           }
         : {
             label: 'Let the board decide',
-            detail: 'The lender −6. The board marks the guild as a bad risk for future loans.',
+            detail: 'Lender −6. The board marks the guild as a bad risk for future loans.',
             effects: { standing: { weighhouse: -6 } },
             resultText: 'The board marks the guild as a bad risk.',
           },
@@ -273,7 +273,7 @@ const ormeBoardChoices = (s: GameState): EventChoice[] => {
         },
     {
       label: "Take a seat at the wool merchants' table",
-      detail: 'The lender +8, Influence +2, Lower Town −2.',
+      detail: 'Lender +8, Influence +2, Lower Town −2.',
       effects: { standing: { weighhouse: 8, lowertown: -2 }, influence: 2 },
       resultText: '"The table meets on market days," Orme says. "Now you owe me a favor."',
     },
@@ -300,19 +300,19 @@ const MERCHANT: EventDef[] = [
     choices: [
       {
         label: 'Give him first call on your people',
-        detail: 'The lender +5, Lower Town −2. Orme will ask for favors.',
+        detail: 'Lender +5, Lower Town −2. Orme will ask for favors.',
         effects: { flag: 'orme_first_call', standing: { weighhouse: 5, lowertown: -2 } },
         resultText: '"Good," Orme says. "I\'ll send word when I need you."',
       },
       {
         label: 'Offer him the posted rate, like anyone else',
-        detail: 'The lender +1.',
+        detail: 'Lender +1.',
         effects: { flag: 'orme_fair', standing: { weighhouse: 1 } },
         resultText: '"Fair enough," Orme says. "I\'ll pay what the board says."',
       },
       {
         label: 'Tell him the license bought him nothing more',
-        detail: 'The lender −4, Lower Town +3. Orme will remember it when the lender reviews your loan.',
+        detail: 'Lender −4, Lower Town +3. Orme will remember it when the lender reviews your loan.',
         effects: { flag: 'orme_refused', standing: { weighhouse: -4, lowertown: 3 } },
         resultText: '"I see," Orme says. "I\'ll remember that when the board meets."',
       },
@@ -337,13 +337,13 @@ const MERCHANT: EventDef[] = [
     choices: (s) => [
       {
         label: 'Collect all of it',
-        detail: '+40 silver. The lender +3, Lower Town −6, Unrest +2. Varley loses her shop.',
+        detail: '+40 silver. Lender +3, Lower Town −6, Unrest +2. Varley loses her shop.',
         effects: { crowns: 40, standing: { weighhouse: 3, lowertown: -6 }, clocks: { unrest: 2 }, flag: 'orme_dyer_squeezed' },
         resultText: 'Your people take the silver and the dye vats. Varley closes her shop at the end of the week.',
       },
       {
         label: 'Agree a payment plan with her',
-        detail: `Guile check. Success: +15 silver, the lender +2, Lower Town +2. Failure: the lender −3, and Orme gives the job to ${hobbsOpen(s) ? 'the Hobbs' : 'another firm'}.`,
+        detail: `Guile check. Success: +15 silver, Lender +2, Lower Town +2. Failure: Lender −3, and Orme gives the job to ${hobbsOpen(s) ? 'the Hobbs' : 'another firm'}.`,
         check: { approach: 'guile', difficulty: 13 },
         effects: { crowns: 15, standing: { weighhouse: 2, lowertown: 2 }, flag: 'orme_dyer_plan' },
         failEffects: { standing: { weighhouse: -3 }, flag: 'orme_job_refused' },
@@ -352,7 +352,7 @@ const MERCHANT: EventDef[] = [
       },
       {
         label: 'Refuse the job',
-        detail: s.flags.orme_first_call ? 'The lender −8, because you promised Orme first call. Lower Town +2.' : 'The lender −3, Lower Town +2.',
+        detail: s.flags.orme_first_call ? 'Lender −8, because you promised Orme first call. Lower Town +2.' : 'Lender −3, Lower Town +2.',
         effects: { standing: { weighhouse: s.flags.orme_first_call ? -8 : -3, lowertown: 2 }, flag: 'orme_job_refused' },
         resultText: `Orme gives the job to ${hobbsOpen(s) ? 'Hobb & Daughters' : 'another firm'}.`,
       },

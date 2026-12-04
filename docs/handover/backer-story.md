@@ -1,6 +1,6 @@
 # Hand-over: backer-story (v0.19.0)
 
-Branch `claude/backer-story`, from main at `4034a45`. The owner's note 18 (2026-12-03): the backer who paid for the guild license should shape the story. Not merged, not deployed. Expect to rebase onto plain-terms (v0.18.1) once it merges.
+Branch `claude/backer-story`, from main at `4034a45`. The owner's note 18 (2026-12-03): the backer who paid for the guild license should shape the story. Not merged, not deployed. Rebased onto main after plain-terms (v0.18.1) merged; the owner approved merging (via main).
 
 ## What was done
 
@@ -47,10 +47,7 @@ None of them uses "Ward" or "Bell", and none clashes with the recruit name lists
 
 ## Open
 
-- **For the plain-terms session or main:**
-  - `starts.ts` still says "The Exchequer likes old soldiers." Note 18 asks for that line to go.
-  - Engine result lines still say crowns and Exchequer.
-  - The Hall screen uses "Treasury" for cash, which clashes with "the Treasury" for the government.
+- **Covered by plain-terms (v0.18.1):** the start screen's "The Exchequer likes old soldiers." line is gone; engine result lines use silver and the Treasury; the Hall no longer uses "Treasury" for cash, so detail lines say "Treasury +4" like the rest of the game.
 - **Story:**
   - Half a Year (beat 17, `events.ts`) has no backer lines.
   - No year-two beats.
