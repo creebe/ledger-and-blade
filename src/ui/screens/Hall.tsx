@@ -205,7 +205,7 @@ export function HallScreen() {
                         aheadLine(loan, n),
                         `Make sure you can still cover weekly costs: ${crowns(weeklyWages(g) + upkeep(g))}.`,
                       ],
-                      cost: `Your silver ${g.crowns} → ${g.crowns - n}`,
+                      cost: `Your silver ${g.crowns}\u00a0→\u00a0${g.crowns - n}`,
                       confirmLabel: `Repay ${n}`,
                       onConfirm: () => act((d) => repayLoan(d, n)),
                     })
@@ -221,7 +221,7 @@ export function HallScreen() {
                   useStore.getState().confirm({
                     title: 'Clear the whole debt?',
                     body: ['The lender returns your note. The guild owes nothing more.'],
-                    cost: `Your silver ${g.crowns} → ${g.crowns - Math.ceil(loan.principal)}`,
+                    cost: `Your silver ${g.crowns}\u00a0→\u00a0${g.crowns - Math.ceil(loan.principal)}`,
                     confirmLabel: 'Repay all',
                     onConfirm: () => act((d) => repayLoan(d, Math.ceil(loan.principal))),
                   })

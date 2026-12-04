@@ -46,7 +46,7 @@ export function ArmoryScreen() {
     confirm({
       title: `Buy ${n} supplies?`,
       body: [`The stores go from ${g.supplies} to ${g.supplies + n}.`],
-      cost: `Costs ${crowns(cost)} · your silver ${g.crowns} → ${g.crowns - cost}`,
+      cost: `Costs ${crowns(cost)} · your silver ${g.crowns}\u00a0→\u00a0${g.crowns - cost}`,
       confirmLabel: `Buy ${n}`,
       onConfirm: () => act((d) => buySupplies(d, n)) && notify(`Bought ${n} supplies for ${crowns(cost)}. You now have ${g.supplies + n}.`),
     });
@@ -107,7 +107,7 @@ export function ArmoryScreen() {
                     confirm({
                       title: `Buy ${SUPPLIES[k].perSlot} ${SUPPLIES[k].name.toLowerCase()}?`,
                       body: [`The stores go from ${g.stores[k] ?? 0} to ${(g.stores[k] ?? 0) + SUPPLIES[k].perSlot}.`],
-                      cost: `Costs ${crowns(SUPPLIES[k].price * SUPPLIES[k].perSlot)} · your silver ${g.crowns} → ${g.crowns - SUPPLIES[k].price * SUPPLIES[k].perSlot}`,
+                      cost: `Costs ${crowns(SUPPLIES[k].price * SUPPLIES[k].perSlot)} · your silver ${g.crowns}\u00a0→\u00a0${g.crowns - SUPPLIES[k].price * SUPPLIES[k].perSlot}`,
                       confirmLabel: 'Buy',
                       onConfirm: () =>
                         act((d) => buyStores(d, k, SUPPLIES[k].perSlot)) &&
@@ -139,7 +139,7 @@ export function ArmoryScreen() {
                   confirm({
                     title: 'Sell everything the squads brought back?',
                     body: ['All the goods above go to the market at once. Materials stay in the stores.'],
-                    cost: `Earns ${crowns(v)} · your silver ${g.crowns} → ${g.crowns + v}`,
+                    cost: `Earns ${crowns(v)} · your silver ${g.crowns}\u00a0→\u00a0${g.crowns + v}`,
                     confirmLabel: 'Sell it all',
                     onConfirm: () => act((d) => void sellGoods(d)) && notify(`Sold the goods for ${crowns(v)}.`),
                   });
@@ -178,7 +178,7 @@ export function ArmoryScreen() {
                             confirm({
                               title: `Buy ${def.name}?`,
                               body: [owned ? `You already own ${owned}. It goes into Inventory. Equip it from a member's Gear.` : "It goes into Inventory. Equip it from a member's Gear."],
-                              cost: `Costs ${crowns(price)} · your silver ${g.crowns} → ${g.crowns - price}`,
+                              cost: `Costs ${crowns(price)} · your silver ${g.crowns}\u00a0→\u00a0${g.crowns - price}`,
                               confirmLabel: 'Buy',
                               onConfirm: () => act((d) => buyItem(d, id)) && notify(`Bought ${def.name} for ${crowns(price)}. Equip it from a member's Gear.`),
                             })

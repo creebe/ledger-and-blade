@@ -176,7 +176,7 @@ export function RosterScreen() {
                         `${PROFESSIONS[m.profession].name}. ${PROFESSIONS[m.profession].blurb}`,
                         `Weekly costs rise from ${crowns(weeklyWages(g) + upkeep(g))} to ${crowns(weeklyWages(g) + upkeep(g) + m.wage)} (wage ${m.wage}).`,
                       ],
-                      cost: `Sign-on fee ${crowns(r.signOn)} · your silver ${g.crowns} → ${g.crowns - r.signOn}`,
+                      cost: `Sign-on fee ${crowns(r.signOn)} · your silver ${g.crowns}\u00a0→\u00a0${g.crowns - r.signOn}`,
                       confirmLabel: 'Hire',
                       onConfirm: () => act((d) => hireRecruit(d, i)) && useStore.getState().notify(`${m.name} joins the guild, with their gear.`),
                     })
