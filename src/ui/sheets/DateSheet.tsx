@@ -30,7 +30,7 @@ export function DateSheet() {
           <DateCard label="Next Date" still />
           {projected !== undefined && (
             <p className="small date-projection">
-              <Icon name="coin" size={14} /> If nothing changes, the treasury will hold about {crowns(projected)} when that week closes.
+              <Icon name="coin" size={14} /> If nothing changes, you will have about {crowns(projected)} when that week closes.
             </p>
           )}
           <div className="date-stakes">

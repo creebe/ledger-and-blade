@@ -202,12 +202,12 @@ export function RealmScreen() {
       >
         <Meter value={g.heat} tone={g.heat >= 60 ? 'bad' : g.heat >= 30 ? 'mid' : 'good'} />
         <p className="small">
-          Heat {g.heat}/100. Shady work raises Heat. Above 30, audits start; above 80, Exchequer standing falls weekly; at 100, your charter is in danger.
+          Heat {g.heat}/100. Shady work raises Heat. Above 30, audits start; above 80, Treasury standing falls weekly; at 100, your guild license is in danger.
         </p>
         <Btn className="btn ghost small" blocked={g.heat === 0 ? 'No Heat to cool.' : short(g, 'influence', HEAT_COST, 'Greasing palms')} onClick={() =>
             confirm({
               title: 'Grease some palms?',
-              body: [`You pay off Exchequer clerks. Heat falls from ${g.heat} to ${Math.max(0, g.heat - 12)}.`],
+              body: [`You pay off Treasury clerks. Heat falls from ${g.heat} to ${Math.max(0, g.heat - 12)}.`],
               cost: `Costs ${HEAT_COST} Influence · you have ${g.influence}`,
               confirmLabel: `Spend ${HEAT_COST} Influence`,
               onConfirm: () => act((d) => coolHeat(d)) && notify(`Heat ${g.heat} → ${Math.max(0, g.heat - 12)}`),
@@ -268,7 +268,7 @@ function RivalCard({ id }: { id: RivalId }) {
   const plan = r.plan;
   const counter = counterCost(g, id);
   const spyBody: Record<RivalId, string> = {
-    hobbs: 'Your informants will learn what the Hobbs intend this week: a contract they want, a member they are courting, or rumors they are spreading. Some plans can then be countered.',
+    hobbs: 'Your informants will learn what Hobb & Daughters intend this week: a contract they want, a member they are courting, or rumors they are spreading. Some plans can then be countered.',
     ninth: 'Your informants will learn what the Ninth intend this week: a contract they want, or one of your people Mayne is trying to hire. Both can be dealt with.',
     assay: 'Your informants will learn whether the Assay Office means to take a contract or inspect your stillroom this week. An inspection can be put off.',
   };
@@ -313,7 +313,7 @@ function RivalCard({ id }: { id: RivalId }) {
                 confirm({
                   title: `Counter ${info.name}?`,
                   body: [counter.label + '.', 'Their plan for this week fails.'],
-                  cost: counter.influence ? `Costs ${counter.influence} Influence · you have ${g.influence}` : counter.intel ? `Costs ${counter.intel} Intel · you have ${g.intel}` : `Costs ${counter.crowns} crowns · you have ${g.crowns}`,
+                  cost: counter.influence ? `Costs ${counter.influence} Influence · you have ${g.influence}` : counter.intel ? `Costs ${counter.intel} Intel · you have ${g.intel}` : `Costs ${counter.crowns} silver · you have ${g.crowns}`,
                   confirmLabel: 'Counter them',
                   onConfirm: () => act((d) => counterRivalPlan(d, id)) && notify('Countered. Their plan for this week fails.'),
                 })
@@ -354,9 +354,9 @@ function Operations({ id }: { id: RivalId }) {
   const [open, setOpen] = useState(false);
   const opts = operationOptions(g, id);
   const costText = (c: { crowns?: number; intel?: number; influence?: number }) =>
-    [c.crowns && `${c.crowns} crowns`, c.intel && `${c.intel} Intel`, c.influence && `${c.influence} Influence`].filter(Boolean).join(', ');
+    [c.crowns && `${c.crowns} silver`, c.intel && `${c.intel} Intel`, c.influence && `${c.influence} Influence`].filter(Boolean).join(', ');
   const haveText = (c: { crowns?: number; intel?: number; influence?: number }) =>
-    [c.crowns && `${g.crowns} crowns`, c.intel && `${g.intel} Intel`, c.influence && `${g.influence} Influence`].filter(Boolean).join(', ');
+    [c.crowns && `${g.crowns} silver`, c.intel && `${g.intel} Intel`, c.influence && `${g.influence} Influence`].filter(Boolean).join(', ');
   return (
     <div className="ops">
       <button className="link-btn small" onClick={() => setOpen(!open)}>

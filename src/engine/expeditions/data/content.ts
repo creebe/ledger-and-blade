@@ -961,7 +961,7 @@ export const GOODS: Record<GoodId, GoodDef> = {
   kiln_core: { id: 'kiln_core', many: 'Kiln cores', name: 'Kiln core', one: "the Kiln Engine's core", value: 240, text: 'The furnace heart of the Kiln Engine. The college pays well to get it back.' },
   brandy: { id: 'brandy', many: 'casks of bonded brandy', name: 'Bonded brandy', one: 'a cask of bonded brandy', value: 14, text: 'Brandy taken from the Quays before the duty was paid on it.' },
   rudd_book: { id: 'rudd_book', many: "copies of Rudd's book", name: "Rudd's book", one: "Rudd's book", value: 170, text: "Lew Rudd's ledger of who hired whom, for what and when. The watch will pay for it, and so will the people named in it." },
-  ore: { id: 'ore', many: 'sacks of silver ore', name: 'Silver ore', one: 'a sack of silver ore', value: 15, text: 'Gray rock with a shine in it, from the Kell veins. The Weighhouse assays it and pays by the sack.' },
+  ore: { id: 'ore', many: 'sacks of silver ore', name: 'Silver ore', one: 'a sack of silver ore', value: 15, text: 'Gray rock with a shine in it, from the Kell mines. The lender assays it and pays by the sack.' },
   moyle_takings: { id: 'moyle_takings', many: "chests of Moyle's takings", name: "Moyle's takings", one: "Moyle's takings", value: 180, text: "Six years of silver from the Trevick vein, in Gaffer Moyle's chest." },
   pan_salt: { id: 'pan_salt', many: 'cakes of pan salt', name: 'Pan salt', one: 'a cake of pan salt', value: 10, text: "White salt boiled off the Saltfens pans and pressed into cakes. Kitchens and Saint Oda's buy it." },
   tusks: { id: 'tusks', many: "pairs of the Dean's tusks", name: "The Dean's tusks", one: "the Dean's tusks", value: 160, text: 'Two yellow tusks as long as a forearm. The college buys them.' },

@@ -82,7 +82,7 @@ export function newGame(seed = Date.now() % 2147483647): GameState {
   refreshMarket(s);
   refreshBoard(s);
   addDispatch(s, 'story', 'The guild is founded', [
-    `${dateLabel(1)}. The guild has four people, a hall on Tallow Street and a debt of ${backer.loan} crowns.`,
+    `${dateLabel(1)}. The guild has four people, a hall on Tallow Street and a debt of ${backer.loan} silver.`,
     `Backed by: ${backer.name}. ${backer.text}`,
     ...s.start.circumstances.map((id) => `${CIRCUMSTANCE_BY_ID[id].title}. ${CIRCUMSTANCE_BY_ID[id].text}`),
   ]);

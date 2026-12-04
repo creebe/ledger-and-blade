@@ -9,7 +9,7 @@ import { num } from '../kit/format';
 import { DateCard } from '../panels/DateCard';
 
 const RES_LABEL: { key: keyof ResourceSnap; icon: string; name: string; invert?: boolean }[] = [
-  { key: 'crowns', icon: 'coin', name: 'Crowns' },
+  { key: 'crowns', icon: 'coin', name: 'Silver' },
   { key: 'supplies', icon: 'sack', name: 'Supplies' },
   { key: 'intel', icon: 'eye', name: 'Intel' },
   { key: 'influence', icon: 'seal', name: 'Influence' },
@@ -60,7 +60,7 @@ export function WeekReport({ dispatchIds, week, before }: { dispatchIds: string[
       </div>
       {last && (
         <details className="small">
-          <summary>Where the crowns went</summary>
+          <summary>Where the silver went</summary>
           <ul className="parts">
             {Object.entries(last.income).map(([k, v]) => (
               <li key={k}>

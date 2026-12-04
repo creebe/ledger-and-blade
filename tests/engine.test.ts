@@ -897,3 +897,22 @@ describe('engine', () => {
     expect(r.survivalRate).toBeGreaterThanOrEqual(0.75);
   });
 });
+
+describe('recruit names', () => {
+  it('never reuse a story character name', async () => {
+    const { FIRST_NAMES, LAST_NAMES } = await import('../src/engine/data/traits');
+    const { STORY_NAMES } = await import('../src/engine/data/facts');
+    const story = new Set(STORY_NAMES);
+    for (const n of ['Jory', 'Fenn', 'Vorn', 'Maelis', 'Marta', 'Isbet', 'Coster', 'Dagny', 'Brune', 'Pask', 'Mayne', 'Plaice', 'Aske']) expect(story.has(n)).toBe(true);
+    expect(FIRST_NAMES.filter((n) => story.has(n))).toEqual([]);
+    expect(LAST_NAMES.filter((n) => story.has(n))).toEqual([]);
+    // and in play: starting members and every hiring-hall recruit over a year
+    for (let seed = 1; seed <= 30; seed++) {
+      const s = newGame(seed * 101);
+      for (let w = 0; w < 48 && !s.gameOver; w++) {
+        for (const m of [...s.members, ...s.recruits.map((r) => r.member)]) for (const part of m.name.split(' ')) expect(story.has(part), `${m.name} (seed ${seed * 101})`).toBe(false);
+        advanceWeek(s);
+      }
+    }
+  });
+});

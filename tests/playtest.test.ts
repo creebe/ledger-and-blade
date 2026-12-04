@@ -22,7 +22,7 @@ describe('playtest notes', () => {
     expect(get('Open')).toContain(`contract:${c.templateId}`);
     expect(get('Contract')).toContain(`site:${c.expedition.site}`);
     expect(get('Plan')).toContain('squad 1.');
-    expect(get('Treasury')).toContain(`${g.crowns} crowns`);
+    expect(get('Silver')).toContain(`${g.crowns} silver`);
     expect(get('Roster')).toMatch(/^\d+ \(/);
   });
 

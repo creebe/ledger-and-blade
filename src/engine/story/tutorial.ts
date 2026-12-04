@@ -15,7 +15,7 @@ function reward(s: GameState, r: Objective['reward']) {
 }
 
 export function rewardText(r: Objective['reward']) {
-  return [r.crowns && `+${r.crowns}◉`, r.intel && `+${r.intel} Intel`, r.influence && `+${r.influence} Influence`].filter(Boolean).join(' · ');
+  return [r.crowns && `+${r.crowns} silver`, r.intel && `+${r.intel} Intel`, r.influence && `+${r.influence} Influence`].filter(Boolean).join(' · ');
 }
 
 /** Notes that are done but whose reward hasn't been collected yet. */
@@ -57,7 +57,7 @@ export function claimNote(s: GameState, id: string): string | undefined {
     reward(s, FINAL_REWARD);
     addDispatch(s, 'story', 'Every note complete', [
       "You have finished every note in the guide.",
-      `The Weighhouse sends a purse to reward a guild that looks likely to last. +${FINAL_REWARD.crowns} crowns.`,
+      `The lender sends a purse to reward a guild that looks likely to last. +${FINAL_REWARD.crowns} silver.`,
     ]);
   }
   return undefined;

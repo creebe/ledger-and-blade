@@ -285,7 +285,7 @@ export const freshStores = (): Record<StoreId, number> => ({ bandages: 6, oil: 8
 export function buyStores(s: GameState, id: SupplyId, n: number): string | undefined {
   if (n <= 0) return 'Nothing to buy.';
   const cost = Math.ceil(supplyUnitPrice(s, id) * n);
-  if (s.crowns < cost) return `That costs ${cost} crowns, and the guild has ${s.crowns}.`;
+  if (s.crowns < cost) return `That costs ${cost} silver, and the guild has ${s.crowns}.`;
   spend(s, 'Expedition supplies', cost);
   if (id === 'food') s.supplies += n;
   else s.stores[id] = (s.stores[id] ?? 0) + n;
@@ -319,7 +319,7 @@ export function treatExposure(s: GameState, id: string): string | undefined {
   if (!m || m.status === 'dead' || m.status === 'left') return 'No such member.';
   if (m.status === 'mission') return `${m.name.split(' ')[0]} is away.`;
   if ((m.exposure ?? 0) <= 0) return 'They have no Exposure to draw out.';
-  if (s.crowns < T.exposure.treatCost) return `Saint Oda's asks ${T.exposure.treatCost} crowns, and the guild has ${s.crowns}.`;
+  if (s.crowns < T.exposure.treatCost) return `Saint Oda's asks ${T.exposure.treatCost} silver, and the guild has ${s.crowns}.`;
   spend(s, "Saint Oda's", T.exposure.treatCost);
   m.exposure = Math.max(0, m.exposure - T.exposure.treat);
   addDispatch(s, 'roster', `${m.name} at Saint Oda's`, [`${m.name.split(' ')[0]} spends a night in the fever beds and comes back smelling of vinegar. Exposure −${T.exposure.treat}.`]);
@@ -389,7 +389,7 @@ export function settleExpedition(s: GameState, ms: Mission) {
       const owed = Math.round(m.wage * T.deathCost.wageWeeks);
       if (owed) {
         spend(s, 'Paid to families', owed);
-        summary.push(`The guild pays ${m.name.split(' ')[0]}'s family ${owed} crowns.`);
+        summary.push(`The guild pays ${m.name.split(' ')[0]}'s family ${owed} silver.`);
       }
       // a lost squad leaves its dead and some of their gear behind
       for (const u of [m.loadout.weapon, m.loadout.armor, m.loadout.trinket]) if (u && res.outcome === 'lost' && chance(s, 0.5)) removeItem(s, u);
@@ -451,7 +451,7 @@ export function settleExpedition(s: GameState, ms: Mission) {
   if (mats.length) summary.push(`Brought back ${mats.join(', ')}.`);
   if (res.crownsFound) {
     earn(s, 'Found on expeditions', res.crownsFound);
-    summary.push(`Found ${res.crownsFound} crowns in loose coin.`);
+    summary.push(`Found ${res.crownsFound} silver in loose coin.`);
   }
   if (res.renown) {
     s.renown = Math.max(0, s.renown + res.renown);
@@ -504,10 +504,10 @@ export function settleExpedition(s: GameState, ms: Mission) {
       const cut = Math.round(reward * 0.25);
       reward -= cut;
       s.rivals.hobbs.crowns += cut;
-      summary.push(`Hobb & Daughters took their quarter share: ${cut} crowns.`);
+      summary.push(`Hobb & Daughters took their quarter share: ${cut} silver.`);
     }
     earn(s, 'Contracts', reward);
-    summary.unshift(`Paid ${reward} crowns.`);
+    summary.unshift(`Paid ${reward} silver.`);
     const ms2 = Object.entries(materials).map(([k, v]) => `${v} ${MATERIAL_INFO[k as MaterialId].name}`);
     if (ms2.length) summary.push(`The patron adds ${ms2.join(', ')}.`);
     applyContractEffect(s, c.onSuccess, summary);

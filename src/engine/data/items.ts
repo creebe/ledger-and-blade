@@ -28,7 +28,7 @@ const list: ItemDef[] = [
   // ---- Trinkets ----
   { id: 'oda_medal', name: "Saint Oda's Medal", slot: 'trinket', price: 30, bonus: { endurance: 2 }, description: 'A pilgrim token. Endurance +2.' },
   { id: 'signet', name: 'Borrowed Signet', slot: 'trinket', price: 45, bonus: { guile: 3 }, description: 'A merchant house signet. Guile +3.' },
-  { id: 'assay_lens', name: 'Assay Lens', slot: 'trinket', price: 50, bonus: { arcana: 2, guile: 1 }, description: 'Shows whether a reagent is pure or a coin has been clipped.' },
+  { id: 'assay_lens', name: 'Assay Lens', slot: 'trinket', price: 50, bonus: { arcana: 2, guile: 1 }, description: 'Shows whether a reagent is pure or a coin has had silver shaved off.' },
   { id: 'soft_boots', name: 'Soft Boots', slot: 'trinket', price: 35, bonus: { stealth: 2 }, description: 'Felt-soled. Silent on stone.' },
   { id: 'fur_cloak', name: 'Fur-lined Cloak', slot: 'trinket', price: 25, counters: ['cold'], bonus: { endurance: 1 }, description: 'Keeps the squad moving in the cold. Negates Cold.' },
   { id: 'wardstone', name: 'Wardstone', slot: 'trinket', price: 60, counters: ['warded'], description: "Unpicks enemy wards. Negates Warded's protection." },

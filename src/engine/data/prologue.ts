@@ -12,29 +12,29 @@ export const PROLOGUE: ProloguePage[] = [
   {
     title: 'The Debt',
     paragraphs: [
-      'Twenty-two years ago, King Aldric lost a war at Cassel Ford. The treaty that ended it binds the realm to repay about four million crowns to Ostrander\'s, the foreign bank that paid for the other side\'s army, one quarter at a time, for as long as it takes.',
-      'If the Crown misses a payment, the bank may collect however it likes. To keep up the payments, the Crown has sold the royal forests, the river tolls, half the royal plate and most of the Exchequer\'s tapestries. Quarter-day comes round again in a few weeks.',
+      "Twenty-two years ago, the old king lost a war. The treaty that ended it makes the Crown, the king's government, repay about four million silver to Ostrander's, a foreign bank that paid for the winning army. The Crown pays it back four times a year, for as long as it takes.",
+      'If the Crown misses a payment, the bank may collect however it likes, starting with whatever Crown property it chooses. To keep paying, the Crown has already sold the royal forests, the river tolls and most of its silver plate. The next payment is due in a few weeks.',
     ],
   },
   {
     title: 'Varrow',
     paragraphs: [
-      'Varrow is the capital, a port on the river with a chain across it. The tolls taken at the chain go to the bank now. Below the walls lies the Lower Town, home to the porters and small trades. They pay the taxes that pay the bank. They are angry about it.',
-      'Everyone in Varrow owes someone, so there is plenty of work for a guild that can fight.',
+      'Varrow is the capital, a port on a river. Ships pay a toll to pass the chain across the river, and that money now goes to the bank. Below the city walls is the Lower Town, a poor district of porters and small traders. Their taxes go to the bank. They are angry about it.',
+      'Everyone in Varrow owes someone money, so there is plenty of paid work for a guild that can fight.',
     ],
   },
   {
     title: 'The Guilds',
     paragraphs: [
-      'The treaty also cut the Crown\'s regiments down to almost nothing. The work soldiers used to do is let out by the job now, to anyone holding a charter from the Exchequer: chasing debts, guarding the Crown\'s silver on the road, clearing the old town buried under the Lower Town, and whatever else the bank, the Crown, the Weighhouse or the Lower Town will pay for this week.',
-      'A chartered guild takes the work, sends its people out in squads and splits the pay. Some guilds last for years, but most fold before their first loan is paid off.',
+      "The treaty also cut the Crown's army down to almost nothing. Its work is now done by guilds for hire. A guild needs a guild license from the Treasury, the Crown office that runs the realm's money.",
+      "Licensed guilds chase debts, guard the Crown's payments on the road and clear out the old town buried under the Lower Town. They also take any other job that someone will pay for. A guild sends its people out in squads and splits the pay. Some guilds last for years, but most go under before they pay off their first loan.",
     ],
   },
   {
     title: 'Your Guild',
     paragraphs: [
-      'This morning the Exchequer sealed your charter. You have a drafty hall on Tallow Street and a handful of people who expect to be paid every week. The Weighhouse lent you the money for both, and it will want it back on time.',
-      'Your job is to keep the books balanced and keep as many of your people alive as you can. Who backed you, and the state of Varrow this season, decide how your game starts.',
+      'This morning the Treasury gave you a guild license. You have a drafty hall on Tallow Street and a few people who expect to be paid every week. You borrowed the money for the hall from the lender, a group of city merchants. They want it paid back on time.',
+      'Your job is to pay your bills and keep as many of your people alive as you can. Who backed your guild, and the state of the city this season, decide how your game starts.',
     ],
   },
 ];

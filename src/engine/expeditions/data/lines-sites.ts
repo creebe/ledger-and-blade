@@ -141,9 +141,9 @@ export const SITE_LINES: Record<string, string[]> = {
 
   // ---- the upper workings (Kell Mines) ----
   enter_workings: [
-    "The adit goes into the hill beside a spoil heap. Inside, the galleries of Kell run off in all directions, held up by old props.",
+    "The mine entrance is in the hillside beside a heap of waste rock. Inside, the tunnels of the Kell mines run off in all directions, held up by old props.",
     "They go into the upper workings. The props are old and creak under the weight of the hill.",
-    "Kell's upper galleries were cut a century ago and left when the silver ran deeper. Rats live in them now.",
+    "The upper tunnels of the Kell mines were cut a century ago and left when the silver ran deeper. Rats live in them now.",
   ],
   passage_workings: [
     "They follow an old tramway into the hill. {a} leads.",

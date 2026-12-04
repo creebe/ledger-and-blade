@@ -122,7 +122,7 @@ export function endWeekWarnings(s: GameState): string[] {
   const home = living(s).filter((m) => m.status !== 'mission').length;
   if (s.supplies < home) w.push(`Supplies will run short: ${s.supplies} for ${home} mouths.`);
   const due = s.loans.find((l) => l.dueWeek === s.week);
-  if (due && loanStillDue(due) > 0 && s.crowns - weeklyWages(s) - upkeep(s) < loanStillDue(due)) w.push(`You can't cover this week's loan payment of ${loanStillDue(due)} crowns.`);
+  if (due && loanStillDue(due) > 0 && s.crowns - weeklyWages(s) - upkeep(s) < loanStillDue(due)) w.push(`You can't cover this week's loan payment of ${loanStillDue(due)} silver.`);
   if (s.crowns - weeklyWages(s) - upkeep(s) < 0) w.push('Wages and upkeep will put you in the red.');
   const expiring = s.board.filter((c) => c.expiresWeek === s.week);
   const dw = dateWarning(s);
@@ -298,12 +298,12 @@ function economyPhase(s: GameState) {
       // short of coin: sell what the squads brought back, and if a squad is still away, the Weighhouse waits for it
       if (due > 0 && s.crowns < due && Object.values(s.goods ?? {}).some((n) => (n ?? 0) > 0)) {
         const got = sellGoods(s);
-        addDispatch(s, 'economy', 'Goods sold for the Weighhouse', [`The coin at home fell short, so the guild sold its goods for ${got} crowns to make the payment.`]);
+        addDispatch(s, 'economy', 'Goods sold to pay the loan', [`The coin at home fell short, so the guild sold its goods for ${got} silver to make the payment.`]);
       }
       if (due > 0 && s.crowns < due && s.missions.some((m) => !m.report && m.returnWeek > s.week) && (loan.waited ?? 0) < 3) {
         loan.waited = (loan.waited ?? 0) + 1;
         loan.dueWeek += 1;
-        addDispatch(s, 'economy', 'The Weighhouse waits', [`The payment of ${due} crowns is due, and a squad is still away. The Weighhouse will wait one week for it. The payment is now due in week ${loan.dueWeek}. ${loan.waited === 3 ? 'It will not wait again.' : 'It will wait at most three weeks in all.'}`]);
+        addDispatch(s, 'economy', 'The lender waits', [`The payment of ${due} silver is due, and a squad is still away. The lender will wait one week for it. The payment is now due in week ${loan.dueWeek}. ${loan.waited === 3 ? 'It will not wait again.' : 'It will wait at most three weeks in all.'}`]);
         continue;
       }
       // the schedule keeps its old rhythm (weeks spent waiting come off the next interval), but never less than two weeks' grace
@@ -314,13 +314,13 @@ function economyPhase(s: GameState) {
         loan.paidAhead = (loan.paidAhead ?? 0) - credit;
         const left = Math.floor(loan.paidAhead);
         addDispatch(s, 'economy', 'Loan payment covered', [
-          `The ${full} crowns due this week were paid early, so the Weighhouse takes nothing. You still owe ${Math.ceil(loan.principal)} crowns.${left > 0 ? ` The other ${left} crowns you paid early count toward the next payment, due in week ${nextDue}.` : ` The next payment is due in week ${nextDue}.`}`,
+          `The ${full} silver due this week was paid early, so the lender takes nothing. You still owe ${Math.ceil(loan.principal)} silver.${left > 0 ? ` The other ${left} silver you paid early counts toward the next payment, due in week ${nextDue}.` : ` The next payment is due in week ${nextDue}.`}`,
         ]);
       } else if (s.crowns >= due) {
         spend(s, 'Loan payment', due);
         loan.principal -= due;
         loan.paidAhead = 0;
-        addDispatch(s, 'economy', 'Loan payment made', [`You paid the Weighhouse ${credit ? `the last ${due} of the ${full} crowns due, since ${credit} were paid early` : `${due} crowns`}. You still owe ${Math.ceil(loan.principal)} crowns. The next payment is due in week ${nextDue}.`]);
+        addDispatch(s, 'economy', 'Loan payment made', [`You paid the lender ${credit ? `the last ${due} of the ${full} silver due, since ${credit} was paid early` : `${due} silver`}. You still owe ${Math.ceil(loan.principal)} silver. The next payment is due in week ${nextDue}.`]);
       } else {
         // what was paid early still counts: the penalty is for the part left unpaid
         loan.paidAhead = 0;
@@ -328,7 +328,7 @@ function economyPhase(s: GameState) {
         loan.principal += 20;
         applyStanding(s, loan.lender, -8);
         addDispatch(s, 'warning', 'Missed loan payment!', [
-          `You could not pay the ${due} crowns ${credit ? `still due (${credit} of the ${full} were paid early)` : 'due'}. A 20-crown penalty was added to the loan. Weighhouse standing −8.`,
+          `You could not pay the ${due} silver ${credit ? `still due (${credit} of the ${full} was paid early)` : 'due'}. A 20-silver penalty was added to the loan. Lender standing −8.`,
           `Missed payments: ${loan.missed} of 3. At 3, your assets will be seized. The next payment is due in week ${nextDue}.`,
         ]);
       }
@@ -378,8 +378,8 @@ function politicsPhase(s: GameState) {
   const charterDanger = s.factions.exchequer.standing <= -60 || s.heat >= 100;
   s.charterWeeks = charterDanger ? s.charterWeeks + 1 : 0;
   if (charterDanger) {
-    addDispatch(s, 'warning', 'Your charter is in danger', [
-      `The Exchequer is preparing to revoke your charter. Weeks remaining: ${6 - s.charterWeeks}. Raise Exchequer standing above −60 and keep Heat below 100.`,
+    addDispatch(s, 'warning', 'Your guild license is in danger', [
+      `The Treasury is preparing to revoke your guild license. Weeks remaining: ${6 - s.charterWeeks}. Raise Treasury standing above −60 and keep Heat below 100.`,
     ]);
   }
 }
@@ -407,7 +407,7 @@ function checkGameOver(s: GameState): boolean {
     s.gameOver = {
       reason: 'bankrupt',
       week: s.week,
-      text: 'The Weighhouse bailiffs come with a writ and seize the hall and everything in it. Ledger & Blade is finished.',
+      text: 'The lender\'s bailiffs come with a writ and seize the hall and everything in it. Ledger & Blade is finished.',
     };
     return true;
   }
@@ -415,7 +415,7 @@ function checkGameOver(s: GameState): boolean {
     s.gameOver = {
       reason: 'charter',
       week: s.week,
-      text: 'The Exchequer revokes your charter. Without a charter the guild can\'t take contracts, so it disbands.',
+      text: 'The Treasury revokes your guild license. Without it, the guild can\'t take contracts, so it disbands.',
     };
     return true;
   }

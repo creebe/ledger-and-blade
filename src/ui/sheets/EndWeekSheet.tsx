@@ -127,7 +127,7 @@ export function EndWeekSheet() {
         <li>
           <Icon name="coin" size={14} />
           <span>
-            Bills: {crowns(bills)} in wages and upkeep{loanDue ? (loanStillDue(loanDue) > 0 ? `, plus the loan payment of ${crowns(loanStillDue(loanDue))}` : '. The loan payment due this week was paid early') : ''}. The treasury should close the week at about {crowns(after ?? g.crowns)}.
+            Bills: {crowns(bills)} in wages and upkeep{loanDue ? (loanStillDue(loanDue) > 0 ? `, plus the loan payment of ${crowns(loanStillDue(loanDue))}` : '. The loan payment due this week was paid early') : ''}. You should end the week with about {crowns(after ?? g.crowns)}.
           </span>
         </li>
       </ul>

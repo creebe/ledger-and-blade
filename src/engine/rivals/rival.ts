@@ -91,7 +91,7 @@ export function describePlan(state: GameState, plan: RivalPlan | undefined, id: 
   }
   if (plan.kind === 'plant' || plan.kind === 'ambush' || plan.kind === 'theft' || plan.kind === 'bribe' || plan.kind === 'arson' || plan.kind === 'murder')
     return describeHostile(state, id, plan.kind, plan.target);
-  if (plan.kind === 'inspect') return `Plaice has your stillroom on his list for this week. The fine would be about ${inspectionFine(state)} crowns.`;
+  if (plan.kind === 'inspect') return `Plaice has your stillroom on his list for this week. The fine would be about ${inspectionFine(state)} silver.`;
   return 'They plan to tell the city your guild is a bad risk. That would cost you renown.';
 }
 
@@ -139,7 +139,7 @@ function executeOne(state: GameState, id: RivalId) {
         state.heat = clamp(state.heat + 2, 0, 100);
         r.crowns += fine;
         addDispatch(state, 'rival', 'The Assay Office inspects your stillroom', [
-          `The assayers found faults in your stillroom labels. Fined ${fine} crowns. Heat +2.`,
+          `The assayers found faults in your stillroom labels. Fined ${fine} silver. Heat +2.`,
         ]);
       }
     }

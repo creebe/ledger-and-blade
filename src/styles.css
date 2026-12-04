@@ -1232,6 +1232,11 @@ details summary {
   padding: 9px 11px;
   margin-bottom: 8px;
 }
+/* "Hire 40 silver" stays on one line; the wage line beside it wraps instead */
+.recruit-hire-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
 .shop-item {
   display: flex;
   justify-content: space-between;
@@ -1402,7 +1407,8 @@ details summary {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 24px 16px calc(24px + env(safe-area-inset-bottom));
+  /* clear the notch and status bar: the page runs edge to edge (viewport-fit=cover) */
+  padding: calc(24px + var(--safe-top)) 16px calc(24px + env(safe-area-inset-bottom));
   gap: 8px;
 }
 .title-art {
@@ -2877,7 +2883,7 @@ details summary {
 /* ---------- v0.10: new guild screen ---------- */
 .new-guild {
   justify-content: flex-start;
-  padding-top: 32px;
+  padding-top: calc(32px + var(--safe-top));
 }
 .start-card {
   width: 100%;

@@ -57,7 +57,7 @@ export function canBuild(s: GameState, id: FacilityId): string | undefined {
   const next = nextLevel(s, id);
   if (!next) return 'Fully built';
   if (s.construction) return `Already building the ${FACILITIES[s.construction.id].name}`;
-  if (s.crowns < next.crowns) return `Need ${next.crowns} crowns`;
+  if (s.crowns < next.crowns) return `Need ${next.crowns} silver`;
   const short = hasMaterials(s, next.materials);
   if (short) return `Need ${next.materials[short]} ${MATERIAL_INFO[short].name} (have ${s.materials[short]})`;
   return undefined;
@@ -82,7 +82,7 @@ export function buildersSpeed(s: GameState) {
 // ---- crafting ----
 export function canCraft(s: GameState, r: Recipe): string | undefined {
   if (level(s, r.facility) < r.level) return `Needs ${FACILITIES[r.facility].name} level ${r.level}`;
-  if (s.crowns < r.crowns) return `Need ${r.crowns} crowns`;
+  if (s.crowns < r.crowns) return `Need ${r.crowns} silver`;
   const short = hasMaterials(s, r.materials);
   if (short) return `Need ${r.materials[short]} ${MATERIAL_INFO[short].name} (have ${s.materials[short]})`;
   return undefined;
@@ -112,7 +112,7 @@ export function cancelCraft(s: GameState, index: number): string | undefined {
 
 export function buyMaterial(s: GameState, m: MaterialId, n: number): string | undefined {
   const cost = materialPrice(s, m) * n;
-  if (s.crowns < cost) return `Need ${cost} crowns`;
+  if (s.crowns < cost) return `Need ${cost} silver`;
   spend(s, 'Materials', cost);
   s.materials[m] += n;
   s.market[m] = clamp((s.market[m] ?? 1) + n * 0.015, 0.6, 1.8);
@@ -132,7 +132,7 @@ export function weeklyWorkshop(s: GameState) {
       if (c.id === 'hall' && c.toLevel === 2) for (const m of living(s)) m.morale = clamp(m.morale + 5, 0, 100);
       if (c.id === 'hall' && c.toLevel === 3) s.renown += 3;
       for (const m of living(s)) if (m.assignment === 'build') m.assignment = 'rest';
-      addDispatch(s, 'economy', `${FACILITIES[c.id].name} level ${c.toLevel} is finished`, [lv.effect, `Upkeep +${lv.upkeep} crowns a week.`]);
+      addDispatch(s, 'economy', `${FACILITIES[c.id].name} level ${c.toLevel} is finished`, [lv.effect, `Upkeep +${lv.upkeep} silver a week.`]);
     }
   }
   if (s.craftQueue.length) {

@@ -76,8 +76,8 @@ export const FACILITIES: Record<FacilityId, FacilityDef> = {
     start: 0,
     levels: [
       { crowns: 100, materials: { timber: 10 }, weeks: 2, upkeep: 2, effect: 'Training takes 3 weeks per point (instead of 4).' },
-      { crowns: 220, materials: { timber: 12, iron: 6 }, weeks: 3, upkeep: 4, effect: 'Training takes 2 weeks per point and costs 6 crowns a week.' },
-      { crowns: 420, materials: { timber: 15, iron: 10 }, weeks: 4, upkeep: 6, effect: 'Training costs 4 crowns a week. Trainees also gain experience.' },
+      { crowns: 220, materials: { timber: 12, iron: 6 }, weeks: 3, upkeep: 4, effect: 'Training takes 2 weeks per point and costs 6 silver a week.' },
+      { crowns: 420, materials: { timber: 15, iron: 10 }, weeks: 4, upkeep: 6, effect: 'Training costs 4 silver a week. Trainees also gain experience.' },
     ],
   },
   den: {

@@ -141,7 +141,7 @@ export function checkDetail(state: GameState, choice: EventChoice, ev?: GameEven
 export function canChoose(state: GameState, choice: EventChoice): string | undefined {
   const r = choice.requires;
   if (!r) return undefined;
-  if (r.crowns && state.crowns < r.crowns) return `Needs ${r.crowns} crowns`;
+  if (r.crowns && state.crowns < r.crowns) return `Needs ${r.crowns} silver`;
   if (r.supplies && state.supplies < r.supplies) return `Needs ${r.supplies} supplies`;
   if (r.influence && state.influence < r.influence) return `Needs ${r.influence} influence`;
   if (r.intel && state.intel < r.intel) return `Needs ${r.intel} intel`;
@@ -188,7 +188,7 @@ export function applyEventEffect(state: GameState, e: EventEffect, ev: GameEvent
   if (e.crowns) {
     if (e.crowns > 0) earn(state, 'Events', e.crowns);
     else spend(state, 'Events', -e.crowns);
-    lines.push(`${e.crowns > 0 ? '+' : ''}${e.crowns} crowns.`);
+    lines.push(`${e.crowns > 0 ? '+' : ''}${e.crowns} silver.`);
   }
   if (e.supplies) {
     state.supplies = Math.max(0, state.supplies + e.supplies);
@@ -311,7 +311,7 @@ export function applyEventEffect(state: GameState, e: EventEffect, ev: GameEvent
     if (e.flag === 'assay_active') state.rivals.assay.active = true;
     if (e.flag === 'bank_paid_loan' && state.loans[0]) {
       state.loans[0].principal = Math.max(0, state.loans[0].principal - 200);
-      lines.push('Your loan is reduced by 200 crowns.');
+      lines.push('Your loan is reduced by 200 silver.');
     }
   }
 }

@@ -30,11 +30,11 @@ function NewGuild({ onBack, onPrologue }: { onBack: () => void; onPrologue: () =
         <h3>{backer.name}</h3>
         <p className="small">{backer.text}</p>
         <p className="tiny muted">
-          {g.crowns} crowns in hand · {g.loans[0]?.principal ?? 0} owed to the Weighhouse · {g.supplies} supplies · {roster}
+          You have {g.crowns} silver and {g.supplies} supplies. You owe {g.loans[0]?.principal ?? 0} silver to the lender, the merchants who lent you the money for the hall. Your people: {roster}.
         </p>
       </div>
       <div className="start-card">
-        <p className="start-label">The state of Varrow</p>
+        <p className="start-label">The state of the city</p>
         {g.start.circumstances.map((id) => (
           <div key={id} className="start-line">
             <b>{CIRCUMSTANCE_BY_ID[id].title}.</b> <span className="small">{CIRCUMSTANCE_BY_ID[id].text}</span>

@@ -27,15 +27,18 @@ const list: TraitDef[] = [
 
 export const TRAITS: Record<string, TraitDef> = Object.fromEntries(list.map((t) => [t.id, t]));
 
+// Random members never share a name with a story character (tests/engine.test.ts checks
+// against STORY_NAMES in data/facts.ts). Swap a clash for a fresh name in the same slot,
+// so the pool keeps its size and order and seeded games draw the same members.
 export const FIRST_NAMES = [
-  'Aldo', 'Brenna', 'Cass', 'Dunstan', 'Edda', 'Fenn', 'Garrick', 'Hild', 'Isolde', 'Jory', 'Kit', 'Lise', 'Marten',
+  'Aldo', 'Brenna', 'Cass', 'Dunstan', 'Edda', 'Fulke', 'Garrick', 'Hild', 'Isolde', 'Jem', 'Kit', 'Lise', 'Marten',
   'Nell', 'Osric', 'Petra', 'Quentin', 'Rosamund', 'Sabine', 'Tam', 'Ulla', 'Wat', 'Yvette', 'Agnes', 'Bram', 'Colm',
-  'Dace', 'Elric', 'Freya', 'Godwin', 'Hesper', 'Idris', 'Joan', 'Leofric', 'Maud', 'Nils', 'Orla', 'Piers', 'Ros',
-  'Simeon', 'Tilde', 'Ursel', 'Wenna', 'Ash', 'Bertil', 'Cora', 'Ewan', 'Greta', 'Hob', 'Ivo', 'Kester', 'Lowri',
+  'Dace', 'Elric', 'Freya', 'Godwin', 'Hesper', 'Idris', 'Jutta', 'Leofric', 'Maud', 'Nils', 'Orla', 'Piers', 'Ros',
+  'Simeon', 'Tilde', 'Ursel', 'Wynn', 'Ash', 'Bertil', 'Cora', 'Ewan', 'Greta', 'Hamo', 'Ivo', 'Kester', 'Lowri',
 ];
 export const LAST_NAMES = [
   'Ashby', 'Brack', 'Coppard', 'Dunmore', 'Fletch', 'Greave', 'Holloway', 'Ketter', 'Lusk', 'Marrow', 'Penhale',
   'Quarry', 'Rusk', 'Sallow', 'Thorne', 'Vane', 'Whitlock', 'Abernoy', 'Birch', 'Callow', 'Dray', 'Eskett', 'Fallow',
-  'Gant', 'Harl', 'Ingram', 'Joss', 'Kemp', 'Ludd', 'Mercer', 'Nettle', 'Orrin', 'Pike', 'Reeve', 'Stroud', 'Tanner',
+  'Gant', 'Hensley', 'Ingram', 'Joss', 'Kemp', 'Ludd', 'Mercer', 'Nettle', 'Orrin', 'Pike', 'Reeve', 'Stroud', 'Tanner',
   'Wick', 'Yarrow', 'Cobb', 'Dunning',
 ];

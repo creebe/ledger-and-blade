@@ -46,7 +46,7 @@ export function ArmoryScreen() {
     confirm({
       title: `Buy ${n} supplies?`,
       body: [`The stores go from ${g.supplies} to ${g.supplies + n}.`],
-      cost: `Costs ${crowns(cost)} · treasury ${g.crowns} → ${g.crowns - cost}`,
+      cost: `Costs ${crowns(cost)} · your silver ${g.crowns}\u00a0→\u00a0${g.crowns - cost}`,
       confirmLabel: `Buy ${n}`,
       onConfirm: () => act((d) => buySupplies(d, n)) && notify(`Bought ${n} supplies for ${crowns(cost)}. You now have ${g.supplies + n}.`),
     });
@@ -107,7 +107,7 @@ export function ArmoryScreen() {
                     confirm({
                       title: `Buy ${SUPPLIES[k].perSlot} ${SUPPLIES[k].name.toLowerCase()}?`,
                       body: [`The stores go from ${g.stores[k] ?? 0} to ${(g.stores[k] ?? 0) + SUPPLIES[k].perSlot}.`],
-                      cost: `Costs ${crowns(SUPPLIES[k].price * SUPPLIES[k].perSlot)} · treasury ${g.crowns} → ${g.crowns - SUPPLIES[k].price * SUPPLIES[k].perSlot}`,
+                      cost: `Costs ${crowns(SUPPLIES[k].price * SUPPLIES[k].perSlot)} · your silver ${g.crowns}\u00a0→\u00a0${g.crowns - SUPPLIES[k].price * SUPPLIES[k].perSlot}`,
                       confirmLabel: 'Buy',
                       onConfirm: () =>
                         act((d) => buyStores(d, k, SUPPLIES[k].perSlot)) &&
@@ -139,7 +139,7 @@ export function ArmoryScreen() {
                   confirm({
                     title: 'Sell everything the squads brought back?',
                     body: ['All the goods above go to the market at once. Materials stay in the stores.'],
-                    cost: `Earns ${crowns(v)} · treasury ${g.crowns} → ${g.crowns + v}`,
+                    cost: `Earns ${crowns(v)} · your silver ${g.crowns}\u00a0→\u00a0${g.crowns + v}`,
                     confirmLabel: 'Sell it all',
                     onConfirm: () => act((d) => void sellGoods(d)) && notify(`Sold the goods for ${crowns(v)}.`),
                   });
@@ -150,7 +150,7 @@ export function ArmoryScreen() {
             </Section>
           )}
           <Section title="For sale this week">
-            <p className="tiny muted">Stock changes weekly, and better goods appear as your renown grows. Weak coin raises prices, and Weighhouse friendship lowers them.</p>
+            <p className="tiny muted">Stock changes weekly, and better goods appear as your renown grows. Weak coin raises prices, and good standing with the lender lowers them.</p>
             {slots.map((slot) => {
               const items = g.stock.filter((id) => ITEMS[id].slot === slot);
               if (!items.length) return null;
@@ -178,7 +178,7 @@ export function ArmoryScreen() {
                             confirm({
                               title: `Buy ${def.name}?`,
                               body: [owned ? `You already own ${owned}. It goes into Inventory. Equip it from a member's Gear.` : "It goes into Inventory. Equip it from a member's Gear."],
-                              cost: `Costs ${crowns(price)} · treasury ${g.crowns} → ${g.crowns - price}`,
+                              cost: `Costs ${crowns(price)} · your silver ${g.crowns}\u00a0→\u00a0${g.crowns - price}`,
                               confirmLabel: 'Buy',
                               onConfirm: () => act((d) => buyItem(d, id)) && notify(`Bought ${def.name} for ${crowns(price)}. Equip it from a member's Gear.`),
                             })
@@ -269,7 +269,7 @@ export function ArmoryScreen() {
                       confirm({
                         title: `Buy 5 ${MATERIAL_INFO[m].name}?`,
                         body: [`You have ${g.materials[m]} ${MATERIAL_INFO[m].name}. Buying a lot at once pushes the price up.`],
-                        cost: `About ${crowns(materialPrice(g, m) * 5)} · treasury ${g.crowns}`,
+                        cost: `About ${crowns(materialPrice(g, m) * 5)} · your silver ${g.crowns}`,
                         confirmLabel: 'Buy 5',
                         onConfirm: () => act((d) => buyMaterial(d, m, 5)) && notify(`Bought 5 ${MATERIAL_INFO[m].name}. You now have ${g.materials[m] + 5}.`),
                       })

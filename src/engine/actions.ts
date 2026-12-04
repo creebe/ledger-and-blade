@@ -17,7 +17,7 @@ const findMember = (s: GameState, id: string) => s.members.find((m) => m.id === 
 export function hireRecruit(s: GameState, index: number): string | undefined {
   const r = s.recruits[index];
   if (!r) return 'Recruit is gone';
-  if (s.crowns < r.signOn) return `Need ${r.signOn} crowns to sign them`;
+  if (s.crowns < r.signOn) return `Need ${r.signOn} silver to sign them`;
   if (living(s).length >= rosterCap(s)) return `The hall is full (${rosterCap(s)} members). Expand the Great Hall.`;
   spend(s, 'Recruitment', r.signOn);
   const m = r.member;
@@ -32,7 +32,7 @@ export function hireRecruit(s: GameState, index: number): string | undefined {
   s.members.push(m);
   s.recruits.splice(index, 1);
   track(s, 'hire');
-  addDispatch(s, 'roster', `${m.name} joins the guild`, [`Signed for ${r.signOn} crowns, at ${m.wage}/week.`]);
+  addDispatch(s, 'roster', `${m.name} joins the guild`, [`Signed for ${r.signOn} silver, at ${m.wage}/week.`]);
   return undefined;
 }
 
@@ -120,7 +120,7 @@ export function cancelDispatch(s: GameState, missionId: string): string | undefi
 export function buyItem(s: GameState, defId: string): string | undefined {
   if (!s.stock.includes(defId)) return 'Not in stock';
   const price = itemPrice(s, defId);
-  if (s.crowns < price) return `Need ${price} crowns`;
+  if (s.crowns < price) return `Need ${price} silver`;
   spend(s, 'Market', price);
   addItem(s, defId);
   track(s, 'buy');
@@ -148,7 +148,7 @@ export function supplyCost(s: GameState, n: number): number {
 
 export function buySupplies(s: GameState, n: number): string | undefined {
   const cost = supplyCost(s, n);
-  if (s.crowns < cost) return `Need ${cost} crowns`;
+  if (s.crowns < cost) return `Need ${cost} silver`;
   spend(s, 'Supplies', cost);
   s.supplies += n;
   track(s, 'supplies');
@@ -186,7 +186,7 @@ export function repayLoan(s: GameState, amount: number): string | undefined {
   const loan = s.loans[0];
   if (!loan) return 'No loan';
   const amt = Math.min(amount, Math.ceil(loan.principal));
-  if (s.crowns < amt) return `Need ${amt} crowns`;
+  if (s.crowns < amt) return `Need ${amt} silver`;
   spend(s, 'Loan repayment', amt);
   track(s, 'repay');
   loan.principal -= amt;
@@ -194,7 +194,7 @@ export function repayLoan(s: GameState, amount: number): string | undefined {
   loan.paidAhead = (loan.paidAhead ?? 0) + amt;
   if (loan.principal <= 0.5) {
     s.loans = [];
-    addDispatch(s, 'economy', 'Loan repaid in full', ['The Weighhouse returns your note. The guild owes nothing.']);
+    addDispatch(s, 'economy', 'Loan repaid in full', ['The lender returns your note. The guild owes nothing.']);
     applyStanding(s, loan.lender, 5);
   }
   return undefined;
@@ -237,11 +237,11 @@ export function counterCost(s: GameState, id: RivalId = 'hobbs'): { label: strin
   const plan = s.rivals[id].plan;
   if (!plan || !plan.revealed || plan.countered) return undefined;
   if (plan.kind === 'smear') return { label: 'Call in favors to quash the rumors', influence: 2 };
-  if (plan.kind === 'poach') return id === 'ninth' ? { label: 'Match the Ninth\'s offer (35 crowns)', crowns: 35 } : { label: 'Pay a loyalty bonus (25 crowns)', crowns: 25 };
-  if (plan.kind === 'inspect') return { label: 'Have an Exchequer friend delay the visit', influence: 2 };
+  if (plan.kind === 'poach') return id === 'ninth' ? { label: 'Match the Ninth\'s offer (35 silver)', crowns: 35 } : { label: 'Pay a loyalty bonus (25 silver)', crowns: 25 };
+  if (plan.kind === 'inspect') return { label: 'Have a friend at the Treasury delay the visit', influence: 2 };
   if (plan.kind === 'ambush') return { label: 'Send a rider to warn the squad (2 Intel)', influence: undefined, intel: 2 };
-  if (plan.kind === 'theft' || plan.kind === 'arson' || plan.kind === 'murder') return { label: 'Hire extra watchmen this week (30 crowns)', crowns: 30 };
-  if (plan.kind === 'bribe') return { label: 'Pay a loyalty bonus (25 crowns)', crowns: 25 };
+  if (plan.kind === 'theft' || plan.kind === 'arson' || plan.kind === 'murder') return { label: 'Hire extra watchmen this week (30 silver)', crowns: 30 };
+  if (plan.kind === 'bribe') return { label: 'Pay a loyalty bonus (25 silver)', crowns: 25 };
   if (plan.kind === 'plant') return { label: 'Have the new hires vetted', influence: 2 };
   return undefined;
 }
@@ -250,7 +250,7 @@ export function counterRivalPlan(s: GameState, id: RivalId = 'hobbs'): string | 
   const cost = counterCost(s, id);
   const plan = s.rivals[id].plan;
   if (!cost || !plan) return 'Nothing to counter';
-  if (cost.crowns && s.crowns < cost.crowns) return `Need ${cost.crowns} crowns`;
+  if (cost.crowns && s.crowns < cost.crowns) return `Need ${cost.crowns} silver`;
   if (cost.influence && s.influence < cost.influence) return `Need ${cost.influence} influence`;
   if (cost.intel && s.intel < cost.intel) return `Need ${cost.intel} intel`;
   if (cost.intel) s.intel -= cost.intel;

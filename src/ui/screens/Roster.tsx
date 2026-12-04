@@ -167,7 +167,7 @@ export function RosterScreen() {
                   Wage {crowns(m.wage)} a week · leaves in {plural(r.expiresWeek - g.week + 1, 'week')}
                 </span>
                 <Btn
-                  className="btn small primary"
+                  className="btn small primary recruit-hire-btn"
                   blocked={crew.length >= rosterCap(g) ? { text: `The hall is full (${rosterCap(g)} members). Expand the Great Hall to hire more.`, action: { label: 'See the Great Hall', run: () => goTo({ tab: 'hall', guide: 'buildings' }) } } : short(g, 'crowns', r.signOn, 'The sign-on fee')}
                   onClick={() =>
                     useStore.getState().confirm({
@@ -176,7 +176,7 @@ export function RosterScreen() {
                         `${PROFESSIONS[m.profession].name}. ${PROFESSIONS[m.profession].blurb}`,
                         `Weekly costs rise from ${crowns(weeklyWages(g) + upkeep(g))} to ${crowns(weeklyWages(g) + upkeep(g) + m.wage)} (wage ${m.wage}).`,
                       ],
-                      cost: `Sign-on fee ${crowns(r.signOn)} · treasury ${g.crowns} → ${g.crowns - r.signOn}`,
+                      cost: `Sign-on fee ${crowns(r.signOn)} · your silver ${g.crowns}\u00a0→\u00a0${g.crowns - r.signOn}`,
                       confirmLabel: 'Hire',
                       onConfirm: () => act((d) => hireRecruit(d, i)) && useStore.getState().notify(`${m.name} joins the guild, with their gear.`),
                     })

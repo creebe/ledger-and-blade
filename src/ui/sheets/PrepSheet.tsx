@@ -167,10 +167,10 @@ export function PrepSheet({ contractId }: { contractId: string }) {
       title: `Send a squad of ${squad.length} to ${info.siteName}?`,
       body: [
         `${squad.map(first).join(', ')}: ${info.goalText}. They should be away about ${info.weeks === 1 ? 'a week' : `${info.weeks} weeks`}, and leave the yard at the end of this one.`,
-        `Their wages while away: about ${wages} crowns.`,
+        `Their wages while away: about ${wages} silver.`,
         'Once they leave, you can\'t send them new orders. They follow their standing orders.',
       ],
-      cost: cost ? `${cost} crowns of supplies to buy · treasury ${g.crowns} → ${g.crowns - cost}` : undefined,
+      cost: cost ? `${cost} silver of supplies to buy · your silver ${g.crowns}\u00a0→\u00a0${g.crowns - cost}` : undefined,
       confirmLabel: 'Set out',
       onConfirm: () => {
         if (act((x) => dispatchExpedition(x, c.id, plan))) {

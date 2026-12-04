@@ -18,27 +18,27 @@ export const FACTS = {
   fenn_stakes: "Told Fenn the bank's real aim; Fenn now trusts the guild.",
   fenn_pay: 'Asked Fenn what the commission pays.',
   fenn_haggled: 'Haggled with Fenn and failed.',
-  silver_bonus: 'Haggled with Fenn and won +60 crowns on the convoy.',
+  silver_bonus: 'Haggled with Fenn and won +60 silver on the convoy.',
   silver_accepted: "Accepted the commission for the Crown's silver.",
   silver_declined: 'Declined the commission; Hobb & Daughters carried the silver.',
   silver_delivered: "The guild delivered the Crown's silver: the payment was made.",
   silver_lost: "The Crown's silver was lost or never sent: the Crown defaulted.",
   silver_abandoned: 'Accepted the commission but never sent the convoy.',
-  fenn_ally: 'Took a seat at the Exchequer table after the payment.',
+  fenn_ally: 'Took a seat at the Treasury table after the payment.',
   // Economy
-  bank_paid_loan: "Let Ostrander's buy part of the guild's Weighhouse note.",
+  bank_paid_loan: "Let Ostrander's buy part of the guild's loan.",
   // Act I: the wider cast
   vorn_told: 'Told Vorn when the silver wagons would leave.',
   vorn_honest: 'Asked Vorn straight out whether the bank wants the silver to fail.',
   riot_fed: 'Fed the bread riot (supplies or bakers).',
   riot_held: 'Held the line in the bread market without drawing blood.',
-  riot_broken: 'Broke up the bread riot for the Exchequer.',
+  riot_broken: 'Broke up the bread riot for the Treasury.',
   coster_job: "Took Coster's job checking the weights at Hesketh's grain store.",
   coster_terms: 'Haggled better terms on the loan from Coster.',
   weights_exposed: "Proved Hesketh's grain store was using short weights.",
   weights_failed: "Failed to prove the short weights at Hesketh's.",
   coster_ledger: "Bought the page from the river strongbox that ties Coster to an insurance fraud.",
-  coster_exposed: 'Handed Coster\'s page to the Weighhouse masters.',
+  coster_exposed: 'Handed Coster\'s page to the lender\'s masters.',
   pask_deal: 'Buys through Wenna Pask\'s low-tide market.',
   pask_reported: 'Reported Wenna Pask to the toll-men.',
   brune_q_bank: "Asked Sister Brune about the bank's donations.",
@@ -50,9 +50,9 @@ export const FACTS = {
   isbet_betrayed: "Told Marta about Isbet's offer.",
   ansel_freed: "Freed Dagny's brother Ansel from the river chain.",
   ansel_lost: "Ansel Fell was sent to the galleys at Anselm.",
-  tapestry_sold: "Sold the Exchequer's last tapestry quietly in Harrowmere.",
-  tapestry_lost: "Lost the Exchequer's last tapestry on the road.",
-  tapestry_bought: "Bought the Exchequer's last tapestry yourself.",
+  tapestry_sold: "Sold the Treasury's last tapestry quietly in Harrowmere.",
+  tapestry_lost: "Lost the Treasury's last tapestry on the road.",
+  tapestry_bought: "Bought the Treasury's last tapestry yourself.",
   aske_plate_saved: 'Got the Aske family silver out before the assessors came.',
   aske_plate_lost: 'Lost the Aske family silver on the way out.',
   aske_betrayed: "Told the bank's assessors about the Aske family silver.",
@@ -96,7 +96,7 @@ export type NpcStatus = 'alive' | 'dead' | 'gone';
 
 export const NPCS: Record<NpcId, { name: string; role: string; faction: string }> = {
   vorn: { name: 'Factor Maelis Vorn', role: "Runs Ostrander's office on Quay Street. She tells you the truth, but she works for the bank.", faction: 'ostranders' },
-  fenn: { name: 'Lord Treasurer Aubrey Fenn', role: 'Head of the Exchequer. He is running out of ways to make the Crown\'s payments.', faction: 'exchequer' },
+  fenn: { name: 'Lord Treasurer Aubrey Fenn', role: 'Head of the Treasury. He is running out of ways to make the Crown\'s payments.', faction: 'exchequer' },
   marta: { name: 'Marta Hobb', role: 'Has run Hobb & Daughters for thirty years. She remembers the names of everyone she deals with.', faction: 'hobbs' },
   isbet: { name: 'Isbet Hobb', role: "Marta's eldest daughter and heir. She speaks mostly in prices and figures.", faction: 'hobbs' },
   dagny: { name: 'Dagny Fell', role: "A carrier in the Porters' Fraternity who hears the dock news first.", faction: 'lowertown' },
@@ -108,6 +108,16 @@ export const NPCS: Record<NpcId, { name: string; role: string; faction: string }
   plaice: { name: 'Master Assayer Corwin Plaice', role: 'Runs the Assay Office. He enforces the licensing rules clause by clause.', faction: 'assay' },
   jory: { name: 'Jory Abbot', role: 'The hall\'s clerk. He came with the building and has kept its books through three guildmasters.', faction: 'guild' },
 };
+
+const TITLES = new Set(['Factor', 'Lord', 'Treasurer', 'Alderman', 'Sister', 'Lady', 'Captain', 'Master', 'Assayer']);
+/**
+ * Every name a story character uses: each word of the cast's names (titles dropped), plus
+ * the other named people in scenes and expedition logs. Random members must never draw one.
+ */
+export const STORY_NAMES: string[] = [
+  ...Object.values(NPCS).flatMap((n) => n.name.split(' ').filter((w) => !TITLES.has(w))),
+  'Ansel', 'Hesketh', 'Harl', 'Moyle', 'Crewe', 'Abner', 'Rudd', 'Tull',
+];
 
 /** Every named character alive, with no opinion of the guild yet. */
 export function freshNpcs(): Record<NpcId, { status: NpcStatus; attitude: number }> {

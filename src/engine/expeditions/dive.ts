@@ -767,7 +767,7 @@ export function runExpedition(setup: DiveSetup, opts: { quiet?: boolean } = {}):
         const bribe = T.parley.bribe * foes.length;
         if (crownsFound >= bribe && chance(r, 0.5)) {
           crownsFound -= bribe;
-          put('win', say('parley_bribe', { a: envoy.name, m: foes[0].label }), { note: `−${bribe} crowns` });
+          put('win', say('parley_bribe', { a: envoy.name, m: foes[0].label }), { note: `−${bribe} silver` });
         } else put('win', say('parley_ok', { a: envoy.name, m: foes[0].label }));
         foes = [];
         for (const a of standing()) a.xp += 1;
