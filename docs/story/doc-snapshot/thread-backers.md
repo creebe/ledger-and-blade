@@ -1,6 +1,6 @@
 ## Thread: The backers
 
-Hamo Prentice and Tobin Moss, Matthias Orme, Nan Tolley, Mirela Dask and Amos Kettering. Whoever paid for the guild license: three or four beats in the first half year, only for that start. See the story bible, section 5e.
+Gil Hendry and Tobin Moss, Matthias Orme, Nan Tolley, Mirela Dask and Amos Kettering. Whoever paid for the guild license: three or four beats in the first half year, only for that start. See the story bible, section 5e.
 
 ### The Old Soldiers Want to See the Books
 
@@ -10,22 +10,22 @@ Hamo Prentice and Tobin Moss, Matthias Orme, Nan Tolley, Mirela Dask and Amos Ke
 
 **Reads:** `start_arms` (set by **A Guild License and a Debt** (`charter`)); `vets_books` (set by this scene).
 
-_Speaker: Hamo Prentice_
+_Speaker: Gil Hendry_
 
-> Hamo Prentice comes to the hall. He is one of the four old soldiers who paid for your guild license, and he speaks for the other three. He was a quartermaster sergeant in the Ninth until the treaty disbanded it.
+> Gil Hendry comes to the hall. He is one of the four old soldiers who paid for your guild license, and he speaks for the other three. He was a quartermaster sergeant in the Ninth until the treaty disbanded it.
 >
 > "We put our back pay into this guild," he says. "I want to see where it went."
 >
 > [IF start_arms] He looks at the mail on the rack. "Good. You spent some of it on armor." [ELSE] [IF crowns < 150] He has heard that the guild is short of money. [END] [END]
 
-- **Show him the ledger** · _Treasury +3. Hamo will speak well of the guild to his friends from the army._ · `vets_books/root/c1`
+- **Show him the ledger** · _Treasury +3. Gil will speak well of the guild to his friends from the army._ · `vets_books/root/c1`
   “He reads every page and asks about the wages. "Honest books," he says. "I'll tell the others."”
   Sets `vets_books`.
-- **Promise the four of them a share of the profits** · _Morale +5. Later in the year Hamo will come for 100 silver._ · `vets_books/root/c2`
+- **Promise the four of them a share of the profits** · _Morale +5. Later in the year Gil will come for 100 silver._ · `vets_books/root/c2`
   “"A share is fair," he says. "We'll hold you to it."”
   Sets `vets_share`.
-- **Tell him the guild is yours to run** · _Treasury −3. Hamo stops speaking for the guild._ · `vets_books/root/c3`
-  “"Then it's your guild," Hamo says. "At the half year we'll want our money back."”
+- **Tell him the guild is yours to run** · _Treasury −3. Gil stops speaking for the guild._ · `vets_books/root/c3`
+  “"Then it's your guild," Gil says. "At the half year we'll want our money back."”
   Sets `vets_shut`.
 
 **Leads to:**
@@ -42,19 +42,19 @@ _Speaker: Hamo Prentice_
 
 **Reads:** `vets_books` (set by **The Old Soldiers Want to See the Books** (`vets_books`)); `vets_shut` (set by **The Old Soldiers Want to See the Books** (`vets_books`)).
 
-_Speaker: Hamo Prentice_
+_Speaker: Gil Hendry_
 
-> [IF vets_shut] Hamo Prentice is back. "Tobin made me come," he says. [ELSE] Hamo Prentice is back. [END]
+> [IF vets_shut] Gil Hendry is back. "Tobin made me come," he says. [ELSE] Gil Hendry is back. [END]
 >
 > "The Treasury owes a pension to everyone who fought at Cassel Ford," he says. "It has missed the last three quarters. Now it has found 300 silver for the ones who live in the Lower Town. It needs a guild to carry the money to the Copper Kettle and pay it out."
 >
 > "The Treasury's muster clerk served with me. He'll give you the job if I ask him."
 
 - **Take the job** · _Adds the story contract "The Cassel Ford Pensions". Success: Treasury +6, Lower Town +5, Renown +2. Failure, or letting it lapse: Treasury −4, Lower Town −3._ · `vets_pensions/root/c1`
-  “"I'll tell the clerk," Hamo says. "The chest will be ready at the Treasury door."”
+  “"I'll tell the clerk," Gil says. "The chest will be ready at the Treasury door."”
   Adds story contract **The Cassel Ford Pensions** (`pension_chest`).
 - **Say the guild is too busy** · _Treasury −2. The Treasury's own guard will carry the money._ · `vets_pensions/root/c2`
-  “"The Treasury guard will carry it, then," Hamo says.”
+  “"The Treasury guard will carry it, then," Gil says.”
   Sets `vets_pensions_skipped`.
 
 **Leads to:**
@@ -80,7 +80,7 @@ _Speaker: Hamo Prentice_
 - _expire.title:_ “The pensions went without you”
 - _expire.text:_
 
-  > The pension job lapsed. The Treasury's own guard carried the chest to the Copper Kettle. Hamo Prentice knows the guild let the job go.
+  > The pension job lapsed. The Treasury's own guard carried the chest to the Copper Kettle. Gil Hendry knows the guild let the job go.
 
 - _Sets:_ `vets_pensions_paid` → **A Soldier Who Needs Work** (`vets_comrade`), **The Old Soldiers' Half Year** (`vets_year`); `vets_pensions_lost` → **A Soldier Who Needs Work** (`vets_comrade`), **The Old Soldiers' Half Year** (`vets_year`); `vets_pensions_skipped` → **The Old Soldiers' Half Year** (`vets_year`)
 
@@ -128,24 +128,24 @@ _Speaker: Tobin Moss_
 
 **Reads:** `vets_comrade_hired` (set by **A Soldier Who Needs Work** (`vets_comrade`)); `vets_debt_paid` (set by **A Soldier Who Needs Work** (`vets_comrade`)); `vets_pensions_lost` (set by contract **The Cassel Ford Pensions** (`pension_chest`)); `vets_pensions_paid` (set by contract **The Cassel Ford Pensions** (`pension_chest`)); `vets_pensions_skipped` (set by **The Cassel Ford Pensions** (`vets_pensions`), contract **The Cassel Ford Pensions** (`pension_chest`)); `vets_share` (set by **The Old Soldiers Want to See the Books** (`vets_books`)); `vets_shut` (set by **The Old Soldiers Want to See the Books** (`vets_books`)); `vets_turned_away` (set by **A Soldier Who Needs Work** (`vets_comrade`)).
 
-_Speaker: Hamo Prentice_
+_Speaker: Gil Hendry_
 
-> Hamo Prentice and Tobin Moss come to the hall together. It is half a year since the four of them paid for your guild license.
+> Gil Hendry and Tobin Moss come to the hall together. It is half a year since the four of them paid for your guild license.
 >
 > [IF vets_pensions_paid] The pension money reached every soldier at the Kettle. The Treasury's muster clerk has told his office who carried it. [ELSE IF vets_pensions_lost] The old soldiers at the Kettle still talk about the pension chest your people lost. [ELSE] [IF vets_pensions_skipped] The Treasury guard carried the pensions in the end. [END] [END]
 >
 > [IF vets_comrade_hired] Tobin asks after the comrade you took on. [ELSE IF vets_debt_paid] Tobin says the Kettle has let his comrade keep the room. [ELSE] [IF vets_turned_away] [IF hobbsOpen(s)] Tobin says his comrade is working for Hobb & Daughters now. [ELSE] Tobin says his comrade is working on the docks now. [END] [END] [END]
 >
-> [IF vets_share] "You promised us a share," Hamo says. "We've come for the 100 silver." [ELSE IF vets_shut] "You told us to keep out of the guild," Hamo says. "So we want some of our money back. 80 silver, or we tell every old soldier in Varrow to stay away from you." [ELSE] "Your books were honest," Hamo says. "The four of us have 60 silver more to put in. Or we can use our names for you at the Treasury. Which is more use to you?" [END]
+> [IF vets_share] "You promised us a share," Gil says. "We've come for the 100 silver." [ELSE IF vets_shut] "You told us to keep out of the guild," Gil says. "So we want some of our money back. 80 silver, or we tell every old soldier in Varrow to stay away from you." [ELSE] "Your books were honest," Gil says. "The four of us have 60 silver more to put in. Or we can use our names for you at the Treasury. Which is more use to you?" [END]
 
 - **Take their 60 silver off the loan** · _Your loan falls by 60 silver._ · `vets_year/root/c1`
   Shown only if: owesLoan(s).
-  “Hamo takes the money to the lender himself and brings back the receipt.”
+  “Gil takes the money to the lender himself and brings back the receipt.”
 - **Take their 60 silver for the strongbox** · _+60 silver._ · `vets_year/root/c2`
   Shown only if: not (owesLoan(s)).
-  “Hamo counts the silver into the strongbox himself.”
+  “Gil counts the silver into the strongbox himself.”
 - **Ask them to speak for the guild at the Treasury** · _[IF (vets_pensions_paid)] Treasury +7, Influence +2 (the muster clerk remembers the pensions). [ELSE] Treasury +5, Influence +1. [END]_ · `vets_year/root/c3`
-  “"We'll go to the Treasury this week," Hamo says.”
+  “"We'll go to the Treasury this week," Gil says.”
 
 ### The Wool Merchant Calls
 

@@ -846,6 +846,6 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 - _expire.title:_ “The pensions went without you”
 - _expire.text:_
 
-  > The pension job lapsed. The Treasury's own guard carried the chest to the Copper Kettle. Hamo Prentice knows the guild let the job go.
+  > The pension job lapsed. The Treasury's own guard carried the chest to the Copper Kettle. Gil Hendry knows the guild let the job go.
 
 - _Sets:_ `vets_pensions_paid` → **A Soldier Who Needs Work** (`vets_comrade`), **The Old Soldiers' Half Year** (`vets_year`); `vets_pensions_lost` → **A Soldier Who Needs Work** (`vets_comrade`), **The Old Soldiers' Half Year** (`vets_year`); `vets_pensions_skipped` → **The Old Soldiers' Half Year** (`vets_year`)
