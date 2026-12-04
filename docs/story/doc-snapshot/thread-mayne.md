@@ -12,13 +12,13 @@ Captain Rufus Mayne. The disbanded regiment, recruiting from your roster.
 
 _Speaker: Captain Rufus Mayne_
 
-> A new company has come to Varrow. The Ninth have rented the upstairs of the Copper Kettle, and their captain is recruiting.
+> A new company has come to Varrow: the Ninth, a royal regiment disbanded after the war that now works for hire. They have rented the upstairs of the Copper Kettle, and their captain is recruiting.
 >
 > Today he is buying drinks for {member full name}. You find the two of them at a corner table. Captain Rufus Mayne gets up to shake your hand.
 >
 > "You'll be the guildmaster! I've been telling {member} what we pay. I'll be honest with you: it's more than you pay."[IF m.traits.includes('veteran')] 
 >
-> {member} and Mayne both fought at Cassel Ford. [END]
+> {member} and Mayne both fought at Cassel Ford, the battle that lost the war. [END]
 
 - **Ask what happened to the Ninth after the war** · `mayne_offer/root/c1`
   Shown only if: not mayne_q_ford.
@@ -36,7 +36,7 @@ _Speaker: Captain Rufus Mayne_
 
 **Node `ford`**, Captain Mayne
 
-> "Disbanded, under article nine of the treaty! They paid us off in Crown Pennies, and a year later the Pennies were worth half."
+> "Disbanded, under article nine of the treaty! They paid us off in silver pennies, and a year later the pennies were worth half."
 >
 > "So we kept the name and went freelance."[IF m.traits.includes('veteran')]  {member} was paid off the same way. [END]
 
@@ -45,4 +45,4 @@ _Same choices as the opening (one shared menu)._
 **Leads to:**
 
 - `mayne_q_ford` → _nothing reads it_
-- `ninth_active` → codex "Captain Rufus Mayne" (`mayne`), Jory "j_mayne" (`j_mayne`), rules in `src/engine/story/scenes.ts`
+- `ninth_active` → **A Soldier Who Needs Work** (`vets_comrade`), codex "Captain Rufus Mayne" (`mayne`), Jory "j_mayne" (`j_mayne`), rules in `src/engine/story/scenes.ts`

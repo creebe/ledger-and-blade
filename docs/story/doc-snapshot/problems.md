@@ -27,3 +27,12 @@ Every choice in every scene leads to a node that exists, and every node has a ch
 - `aske_plate_saved` ⟂ `aske_plate_lost`
 - `aske_plate_saved` ⟂ `aske_betrayed`
 - `aske_plate_lost` ⟂ `aske_betrayed`
+- `vets_books` ⟂ `vets_share` ⟂ `vets_shut`
+- `vets_pensions_skipped` ⟂ `vets_pensions_paid` ⟂ `vets_pensions_lost`
+- `vets_comrade_hired` ⟂ `vets_debt_paid` ⟂ `vets_turned_away`
+- `orme_first_call` ⟂ `orme_fair` ⟂ `orme_refused`
+- `orme_dyer_squeezed` ⟂ `orme_dyer_plan` ⟂ `orme_job_refused`
+- `coop_repaid` ⟂ `coop_hire` ⟂ `coop_snub`
+- `coop_stood` ⟂ `coop_paid` ⟂ `coop_stayed_out`
+- `college_tests` ⟂ `college_brew`
+- `college_bond` ⟂ `college_spoke` ⟂ `college_amos_fined`

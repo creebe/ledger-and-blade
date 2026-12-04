@@ -98,9 +98,9 @@ _Source: expeditions/data/lines-sites.ts:108._
 
 | ID | Line |
 |---|---|
-| `line:enter_workings.1` | The adit goes into the hill beside a spoil heap. Inside, the galleries of Kell run off in all directions, held up by old props. |
+| `line:enter_workings.1` | The mine entrance is in the hillside beside a heap of waste rock. Inside, the tunnels of the Kell mines run off in all directions, held up by old props. |
 | `line:enter_workings.2` | They go into the upper workings. The props are old and creak under the weight of the hill. |
-| `line:enter_workings.3` | Kell's upper galleries were cut a century ago and left when the silver ran deeper. Rats live in them now. |
+| `line:enter_workings.3` | The upper tunnels of the Kell mines were cut a century ago and left when the silver ran deeper. Rats live in them now. |
 | `line:passage_workings.1` | They follow an old tramway into the hill. {a} leads. |
 | `line:passage_workings.2` | The gallery shrinks until they are walking bent double. {a} is getting tired. |
 | `line:passage_workings.3` | They pass a ladder going down into a flooded shaft. They keep well away from the edge. |
@@ -887,7 +887,7 @@ _Source: expeditions/data/lines-deep.ts:255._
 | `line:camp_skell.1` | They camp in the lee of a boulder in the pass, out of the wind. |
 | `line:camp_skell.2` | They make camp in the old sentry post. {a} takes the first watch. |
 | `line:boss_sight:drovers.1` | The old toll house at Skell Gap has the Ninth's colors over the door. Sergeant Abner Crewe comes out under them with his men and demands the toll. |
-| `line:boss_sight:drovers.2` | Sergeant Crewe waits at the toll house with a pike. "Toll's a crown a head," Crewe says. "Pay it or turn round." |
+| `line:boss_sight:drovers.2` | Sergeant Crewe waits at the toll house with a pike. "Toll's one silver a head," Crewe says. "Pay it or turn round." |
 | `line:crewe_hit.1` | Sergeant Crewe drives his pike through {t}'s guard. |
 | `line:crewe_hit.2` | Sergeant Crewe hits {t} with the butt of his pike, then with the point. |
 | `line:crewe_hit.3` | Sergeant Crewe steps in and stabs {t} under the arm. |

@@ -47,7 +47,7 @@ Lines the expedition rules write: the Down below row in the week report, squad c
 | `engine/expeditions/prep.ts#planBlocked.7` | One of the squad is no longer with the guild. |
 | `engine/expeditions/prep.ts#planBlocked.8` | A squad is already on its way to {MONSTERS[boss.monster].name}. |
 | `engine/expeditions/prep.ts#planBlocked.9` | The pack holds {T.packSlots} slots. |
-| `engine/expeditions/prep.ts#planBlocked.10` | Packing this means buying {cost} crowns of supplies, and the guild has {crowns}. |
+| `engine/expeditions/prep.ts#planBlocked.10` | Packing this means buying {cost} silver of supplies, and the guild has {crowns}. |
 | `engine/expeditions/prep.ts#planWarnings.1` | About {meals} meals on this route, and {plan.pack.food ?? 0} packed. |
 | `engine/expeditions/prep.ts#planWarnings.2` | About {dark} dark rooms, and oil for {plan.pack.oil ?? 0}. |
 | `engine/expeditions/prep.ts#planWarnings.3` | No tools and no Infiltrator: traps and strongboxes will be a problem. |
@@ -58,7 +58,7 @@ Lines the expedition rules write: the Down below row in the week report, squad c
 | `engine/expeditions/prep.ts#planWarnings.8` | {first} is close to a Sink change (Exposure {m.exposure} of {nextTh}). If they're rested they'll run the Sink fever first. If they're worn out, it takes at once. |
 | `engine/expeditions/prep.ts#planWarnings.9` | There is no Chaplain in the squad and no bandages in the pack. |
 | `engine/expeditions/prep.ts#planWarnings.10` | The Sink is on the route, and there are {plan.pack.masks ?? 0} wet masks for {squad.length} people. |
-| `engine/expeditions/prep.ts#planWarnings.11` | A Weighhouse payment of {loanStillDue(loan)} falls due while they're away. If the money at home is short, the Weighhouse waits for the squad. |
+| `engine/expeditions/prep.ts#planWarnings.11` | A loan payment of {loanStillDue(loan)} falls due while they're away. If the money at home is short, the lender waits for the squad. |
 | `engine/expeditions/prep.ts#planWarnings.12` | This is story work. If the squad turns back or is lost, the job fails, and the story goes on without it. |
 | `engine/expeditions/prep.ts#planWarnings.13` | This is the deepest route in Old Pellam, and nobody in this squad is past level 2. Squads this green often don't come back from the College Sink. |
 | `engine/expeditions/prep.ts#planWarnings.14` | This route ends with {MONSTERS[boss.monster].name}, and nobody in this squad is past level 2. Squads this green often don't come back. |
@@ -78,27 +78,27 @@ Lines the expedition rules write: the Down below row in the week report, squad c
 | `engine/expeditions/run.ts#cancelExpedition.2` | They have already left. |
 | `engine/expeditions/run.ts#cancelExpedition.3` | They have had their last orders at the door. It is too late to call them back. |
 | `engine/expeditions/run.ts#buyStores.1` | Nothing to buy. |
-| `engine/expeditions/run.ts#buyStores.2` | That costs {cost} crowns, and the guild has {crowns}. |
+| `engine/expeditions/run.ts#buyStores.2` | That costs {cost} silver, and the guild has {crowns}. |
 | `engine/expeditions/run.ts#treatExposure.1` | No such member. |
 | `engine/expeditions/run.ts#treatExposure.2` | They have no Exposure to draw out. |
-| `engine/expeditions/run.ts#treatExposure.3` | Saint Oda's asks {T.exposure.treatCost} crowns, and the guild has {crowns}. |
+| `engine/expeditions/run.ts#treatExposure.3` | Saint Oda's asks {T.exposure.treatCost} silver, and the guild has {crowns}. |
 | `engine/expeditions/run.ts#treatExposure.4` | {member full name} at Saint Oda's |
 | `engine/expeditions/run.ts#treatExposure.5` | {m.name.split(' ')[0]} spends a night in the fever beds and comes back smelling of vinegar. Exposure −{T.exposure.treat}. |
 | `engine/expeditions/run.ts#settleExpedition.1` | {name}'s people were waiting on the road home. The squad saw them first and went round. |
 | `engine/expeditions/run.ts#settleExpedition.2` | {name}'s people were waiting on the road home and took a third of what the squad was carrying. |
 | `engine/expeditions/run.ts#settleExpedition.3` | Week {week} · Died on "{c.title}" in {site.name}: {o.died}. |
-| `engine/expeditions/run.ts#settleExpedition.4` | The guild pays {m.name.split(' ')[0]}'s family {owed} crowns. |
+| `engine/expeditions/run.ts#settleExpedition.4` | The guild pays {m.name.split(' ')[0]}'s family {owed} silver. |
 | `engine/expeditions/run.ts#settleExpedition.5` | {m.name.split(' ')[0]} came back changed: {CHANGES[ch].name.toLowerCase()}. |
 | `engine/expeditions/run.ts#settleExpedition.6` | {m.name.split(' ')[0]} came home with Sink fever and is in bed. |
 | `engine/expeditions/run.ts#settleExpedition.7` | [IF o.wentDown] went down and got up [END] |
 | `engine/expeditions/run.ts#settleExpedition.8` | [IF tier is 'Triumph'] strong [ELSE IF won] success [ELSE] fail [END] |
 | `engine/expeditions/run.ts#settleExpedition.9` | Brought back {goodsHome.map((g) => (loot[g] is 1 ? GOODS[g].one : `${loot[g]} ${G…}, to sell at the market. |
-| `engine/expeditions/run.ts#settleExpedition.10` | Found {res.crownsFound} crowns in loose coin. |
+| `engine/expeditions/run.ts#settleExpedition.10` | Found {res.crownsFound} silver in loose coin. |
 | `engine/expeditions/run.ts#settleExpedition.11` | First to reach {ZONES[z].name} (+{bonus} renown). |
 | `engine/expeditions/run.ts#settleExpedition.12` | [IF res.outcome is 'lost'] {cap(MONSTERS[boss.monster].name)} is dead, but the squad was lost. [ELSE] {boss.report} [END] |
 | `engine/expeditions/run.ts#settleExpedition.13` | Ostrander's has heard about its tidewaiters on the Strand (standing −{tw}). |
 | `engine/expeditions/run.ts#settleExpedition.14` | The watch wants to know who hurt its sergeants (Heat +{ws * 2}). |
-| `engine/expeditions/run.ts#settleExpedition.15` | Hobb & Daughters took their quarter share: {cut} crowns. |
+| `engine/expeditions/run.ts#settleExpedition.15` | Hobb & Daughters took their quarter share: {cut} silver. |
 | `engine/expeditions/run.ts#settleExpedition.16` | The patron adds {ms2.join(', ')}. |
 | `engine/expeditions/run.ts#settleExpedition.17` | Renown +2 for a flawless job |
 | `engine/expeditions/run.ts#settleExpedition.18` | Renown +1: people came out to watch |

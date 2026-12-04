@@ -12,11 +12,11 @@ Sister Agathe Brune. Fever salts from the Saltfens and the bank's donation.
 
 _Speaker: Sister Agathe Brune_
 
-> A Sister from Saint Oda's is waiting in your counting-room.
+> A Sister from Saint Oda's, the hospital church by the river gate, is waiting in your counting-room.
 >
-> "I'm Agathe Brune, the almoner. I'll be quick, because I've left Sister Joan with forty sick people.
+> "I'm Agathe Brune, the almoner. I'll be quick, because I've left forty sick people at the almshouse.
 >
-> "The Sink fever is bad down the hill this year. I need salts from the Saltfens to treat it, and the apothecaries want two crowns an ounce. I can't pay that."
+> "The fever is bad in the Lower Town this year. It's the water, it always is. I need salts from the Saltfens marshes to treat it, and the apothecaries want two silver an ounce. I can't pay that."
 
 - **We'll fetch the salts.** · _Adds the story contract "Salts for Saint Oda's". It pays little. Success: Saint Oda's +12, Lower Town +4._ · `brune_salts/root/c1`
   “"Thank you. Bring dry sacks, because wet salt is useless."”
@@ -26,7 +26,7 @@ _Speaker: Sister Agathe Brune_
   Shown only if: not brune_q_bank.
   → goes to node `bank`
   Sets `brune_q_bank`.
-- **Give her the money instead** · _−40 crowns, Saint Oda's +8_ · (needs crowns: 40) · `brune_salts/root/c3`
+- **Give her the money instead** · _−40 silver, Saint Oda's +8_ · (needs crowns: 40) · `brune_salts/root/c3`
   “She counts it and thanks you.”
   Sets `met_oda`.
 - **We can't spare anyone.** · _Saint Oda's −4_ · `brune_salts/root/c4`
@@ -49,7 +49,7 @@ _Same choices as the opening (one shared menu)._
 
 #### Story contract: Salts for Saint Oda's
 
-`contract:fever_salts` · data/contracts.ts:692
+`contract:fever_salts` · data/contracts.ts:694
 
 - _type:_ “Story”
 - _titles[1]:_ “Salts for Saint Oda's”
@@ -69,13 +69,13 @@ _Same choices as the opening (one shared menu)._
 
 ### Saint Oda's Feast
 
-`festival` · Follow-up · data/events.ts:738
+`festival` · Follow-up · data/events.ts:740
 
 **When:** when seasonOf(week) is 'Summer'; random draw, weight 3; not again for 40 weeks.
 
 > It's Saint Oda's feast, when the guilds of Varrow are expected to be generous in public.
 
-- **Host a feast** · _−40 crowns, Renown +3, morale +10, Lower Town +3_ · (needs crowns: 40) · `festival/root/c1`
+- **Host a feast** · _−40 silver, Renown +3, morale +10, Lower Town +3_ · (needs crowns: 40) · `festival/root/c1`
   “The hall is full until dawn. The Lower Town enjoys the feast.”
 - **Give your people the day off** · _morale +5_ · `festival/root/c2`
   “Your people rest for the day.”
@@ -86,19 +86,19 @@ _Same choices as the opening (one shared menu)._
 
 **When:** when met_oda and ostranders_open and week >= 16; needs alive: Sister Agathe Brune; random draw, weight 2; fires once.
 
-**Reads:** `brune_q_bank` (set by **Fever Salts** (`brune_salts`)); `met_oda` (set by **Fever Salts** (`brune_salts`)); `ostranders_open` (set by **A Visitor from Ostrander's** (`ostrander_agent`), **Quarter Day** (`quarter_day`), rules in `src/engine/actions.ts`).
+**Reads:** `brune_q_bank` (set by **Fever Salts** (`brune_salts`)); `met_oda` (set by **Fever Salts** (`brune_salts`)); `ostranders_open` (set by **A Visitor from Ostrander's** (`ostrander_agent`), **The Crown's Payment Day** (`quarter_day`), rules in `src/engine/actions.ts`).
 
 _Speaker: Sister Brune_
 
 > Sister Brune catches you outside the bread market with a letter in her hand.
 >
-> "Ostrander's has offered the almshouse five hundred crowns. That's a year of firewood and a new roof." She hands you the letter. The last paragraph asks the Sisters to stop preaching about the Debt.
+> "Ostrander's has offered the almshouse five hundred silver. That's a year of firewood and a new roof." She hands you the letter. The last paragraph asks the Sisters to stop preaching about the Debt.
 >
 > [IF brune_q_bank] "You asked me once how I paid for the firewood. Now you know what it costs."  [END]"What would you do?"
 
 - **Take the money** · _Saint Oda's +3, Ostrander's +4, Lower Town −4, Leverage +1_ · `brune_donation/root/c1`
   “She takes it. The Sisters stop preaching about the Debt. The Lower Town thinks less of them for it.”
-- **Refuse it, and we'll help with the firewood** · _−50 crowns. Saint Oda's +10, Lower Town +3_ · (needs crowns: 50) · `brune_donation/root/c2`
+- **Refuse it, and we'll help with the firewood** · _−50 silver. Saint Oda's +10, Lower Town +3_ · (needs crowns: 50) · `brune_donation/root/c2`
   “She sends the bank's letter back with a refusal. Your people carry firewood up to the almshouse.”
 - **Refuse it** · _Saint Oda's +4, Lower Town +2, Ostrander's −3_ · `brune_donation/root/c3`
   “"Good. I needed someone to say it." She turns the money down. The almshouse is cold that winter.”

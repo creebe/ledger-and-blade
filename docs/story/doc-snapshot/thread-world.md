@@ -4,7 +4,7 @@ No fixed character. Random world events that can fire any week.
 
 ### A Whisper in the Taverns
 
-`lead` · World event · data/events.ts:645
+`lead` · World event · data/events.ts:647
 
 **When:** when board.some((c) => c.hidden.some((h) => not h.revealed)); picks a member where m.status is 'idle' and ['envoy', 'infiltrator', 'scout'].includes(m.profession); random draw, weight 2; not again for 5 weeks.
 
@@ -17,7 +17,7 @@ No fixed character. Random world events that can fire any week.
 
 ### A Petition at the Gate
 
-`petition` · World event · data/events.ts:683
+`petition` · World event · data/events.ts:685
 
 **When:** random draw, weight 2; not again for 5 weeks.
 
@@ -42,7 +42,7 @@ _Speaker: Captain Rufus Mayne_
 
 - **Give them back to the Ninth** · _The colors go. Renown +2, Mayne +20, the Ninth's renown +3_ · `ninth_colours/root/c1`
   “Mayne carries them down Tallow Street himself at the slow march. By evening the whole Ninth is drinking to your guild.”
-- **Sell them to him** · _The colors go. +200 crowns, Mayne −5_ · `ninth_colours/root/c2`
-  “Mayne pays in Crown Pennies. "Worth every one! I'll be telling the lads what it cost, mind."”
+- **Sell them to him** · _The colors go. +200 silver, Mayne −5_ · `ninth_colours/root/c2`
+  “Mayne pays in silver pennies. "Worth every one! I'll be telling the lads what it cost, mind."”
 - **Hang them in the hall** · _The colors stay and are not for sale. Renown +3, Mayne −15, the Ninth grow more aggressive_ · `ninth_colours/root/c3`
   “Jory hangs them over the hall door. Mayne says the guild has a nerve. Then he asks two of your people whether they have thought of joining the Ninth.”

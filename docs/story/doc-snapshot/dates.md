@@ -2,12 +2,12 @@
 
 Dated checkpoints the player prepares for. _met_, _missed_ and _gone_ are the dispatch lines.
 
-### The Weighhouse Collects
+### The Lender Collects
 
 `date:first_payment` · data/dates.ts:60
 
 - _who:_ “Alderman Coster's clerk”
-- _text:_ “Coster's clerk comes for the first payment on the guild's note.”
+- _text:_ “The lender sends a clerk for the first payment on the guild's loan.”
 - _available:_ when week <= 2 and loans.length > 0 and loans[0].dueWeek - week >= 3
 - _met:_
 
@@ -15,24 +15,24 @@ Dated checkpoints the player prepares for. _met_, _missed_ and _gone_ are the di
 
 - _missed:_
 
-  > The clerk went back to the Weighhouse with less than he came for. Coster has marked the guild as a late payer.
+  > The clerk went back to the lender with less than he came for. Coster has marked the guild as a late payer.
 
 - _gone:_
 
-  > Coster's clerk stayed away. The Weighhouse masters are going through Coster's own books, so the guild pays them as usual.
+  > Coster's clerk stayed away. The lender's masters are going through Coster's own books, so the guild pays them as usual.
 
 
-### The Exchequer's List
+### The Treasury's List
 
 `date:exchequer_list` · data/dates.ts:79
 
 - _who:_ “The Lord Treasurer's office”
 - _text:_
 
-  > Fenn's clerks are drawing up a list of the chartered guilds fit for Crown work. They will judge the guild by the contracts it finishes and the renown it gains.
+  > The Lord Treasurer's clerks are drawing up a list of the licensed guilds fit for Crown work. They will judge the guild by the contracts it finishes and the renown it gains.
 
 - _available:_ when week <= 9
-- _met:_ “Ledger & Blade is on the Exchequer's list of guilds fit for Crown work.”
+- _met:_ “Ledger & Blade is on the Treasury's list of guilds fit for Crown work.”
 - _missed:_ “The list went to the Lord Treasurer without the guild on it.”
 
 ### The Council Votes
@@ -42,7 +42,7 @@ Dated checkpoints the player prepares for. _met_, _missed_ and _gone_ are the di
 - _who:_ “The Council of Varrow”
 - _text:_
 
-  > The nine seats vote at the end of the season. Guilds that backed the winning side gain favor with the aldermen. Guilds that backed the losing side lose it.
+  > The city council, which votes on new laws called decrees, votes at the end of the season. Guilds that backed the winning side gain favor with the aldermen. Guilds that backed the losing side lose it.
 
 - _available:_ when council.agenda.length > 0 and council.voteWeek is not undefined and council.voteWeek - week >= 2
 - _met:_ “The guild backed a winner. The aldermen will remember it.”
@@ -58,7 +58,7 @@ Dated checkpoints the player prepares for. _met_, _missed_ and _gone_ are the di
 - _who:_ “Lord Treasurer Fenn”
 - _text:_
 
-  > The silver reached the coast, and Fenn is coming to see the hall for himself. He wants a guild the Crown can be seen with: good standing with the Exchequer and low Heat.
+  > The silver reached the coast, and Fenn is coming to see the hall for himself. He wants a guild the Crown can be seen with: good standing with the Treasury and low Heat.
 
 - _available:_ when silver_delivered
 - _met:_ “Fenn stayed an hour. On his way out he left a letter of introduction.”
@@ -72,7 +72,7 @@ Dated checkpoints the player prepares for. _met_, _missed_ and _gone_ are the di
 - _who:_ “Factor Vorn”
 - _text:_
 
-  > Vorn wants to see the guild's books before the bank sends more work. She wants low Heat and a balance of at least {setAt(s, 'vorn_books', 'crowns', round10(Math.max(450, weeklyCosts(…} crowns.
+  > Vorn wants to see the guild's books before the bank sends more work. She wants low Heat and a balance of at least {setAt(s, 'vorn_books', 'crowns', round10(Math.max(450, weeklyCosts(…} silver.
 
 - _available:_ when ostranders_open and week >= 8
 - _met:_
@@ -80,7 +80,7 @@ Dated checkpoints the player prepares for. _met_, _missed_ and _gone_ are the di
   > Vorn read every page and corrected two sums in your favor. A retainer came the next morning, with a note from her that said "Adequate."
 
 - _missed:_ “Vorn closed the ledger after the third page and said the bank would be in touch.”
-- _Reads:_ `ostranders_open` (from **A Visitor from Ostrander's** (`ostrander_agent`), **Quarter Day** (`quarter_day`), rules in `src/engine/actions.ts`)
+- _Reads:_ `ostranders_open` (from **A Visitor from Ostrander's** (`ostrander_agent`), **The Crown's Payment Day** (`quarter_day`), rules in `src/engine/actions.ts`)
 
 ### Saint Oda's Fair
 
@@ -94,7 +94,7 @@ Dated checkpoints the player prepares for. _met_, _missed_ and _gone_ are the di
 - _available:_ when met_oda
 - _met:_
 
-  > The guild's carts reached the green before the Weighhouse's did. Sister Brune put the guild's name at the top of her list.
+  > The guild's carts reached the green before the lender's did. Sister Brune put the guild's name at the top of her list.
 
 - _missed:_
 
@@ -102,14 +102,14 @@ Dated checkpoints the player prepares for. _met_, _missed_ and _gone_ are the di
 
 - _Reads:_ `met_oda` (from **Fever Salts** (`brune_salts`))
 
-### The Exchequer's Auditors
+### The Treasury's Auditors
 
 `date:auditors` · data/dates.ts:177
 
-- _who:_ “The Exchequer”
+- _who:_ “The Treasury”
 - _text:_
 
-  > The Exchequer is sending auditors round the chartered guilds, starting with the ones people complain about. Your guild is on their list. Bring your Heat down before they arrive.
+  > The Treasury is sending auditors round the licensed guilds, starting with the ones people complain about. Your guild is on their list. Bring your Heat down before they arrive.
 
 - _available:_ when heat >= 20
 - _met:_ “The auditors found nothing worth reporting and left early.”
@@ -127,7 +127,7 @@ Dated checkpoints the player prepares for. _met_, _missed_ and _gone_ are the di
 - _cancel.text:_ “The feast was called off. Unrest in the Lower Town is too high this season.”
 - _Reads:_ `dagny_friend` (from **Bread and Stones** (`bread_riot`)); `dagny_contact` (from **Bread and Stones** (`bread_riot`))
 
-### The Weighhouse Reviews the Note
+### The Lender Reviews the Note
 
 `date:loan_review` · data/dates.ts:213
 
@@ -141,7 +141,7 @@ Dated checkpoints the player prepares for. _met_, _missed_ and _gone_ are the di
 - _missed:_ “Coster raised the rate on the note.”
 - _gone:_
 
-  > The review was called off. The Weighhouse masters are going through Coster's own books this month.
+  > The review was called off. The lender's masters are going through Coster's own books this month.
 
 
 ### The Muster on the Green
@@ -177,7 +177,7 @@ Dated checkpoints the player prepares for. _met_, _missed_ and _gone_ are the di
 - _who:_ “Marta Hobb”
 - _text:_
 
-  > Marta Hobb has bet twenty crowns at the Copper Kettle that her firm will have more renown than your guild by the end of the month.
+  > Marta Hobb has bet twenty silver at the Copper Kettle that her firm will have more renown than your guild by the end of the month.
 
 - _available:_ when week >= 12 and hobbs active and not hobbsAtWar(s)
 - _met:_

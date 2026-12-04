@@ -4,7 +4,7 @@ Marta and Isbet Hobb. The rival debt collectors: a share offer, a split behind M
 
 ### Hobb & Daughters
 
-`hobbs_arrive` · Story beat 4 · data/events.ts:252
+`hobbs_arrive` · Story beat 4 · data/events.ts:254
 
 **When:** Weeks 4–6; after A Visitor from Ostrander's (`ostrander_agent`); needs alive: Marta Hobb, Isbet Hobb; 50% a week inside the window.
 
@@ -20,19 +20,19 @@ _Speaker: Marta Hobb_
 
 - **What's in it for me, exactly?** · `hobbs_arrive/root/c1`
   → goes to node `details`
-- **Refuse politely** · _Hobbs become more aggressive._ · `hobbs_arrive/root/c2`
+- **Refuse politely** · _Hobb & Daughters become more aggressive._ · `hobbs_arrive/root/c2`
   “"Suit yourself, dear." She leaves with her daughters.”
 
 **Node `details`**, Marta Hobb
 
-> "Peace and quiet, dear. My girls stop bidding against you. And I play cards with two of the Weighhouse aldermen, who think poorly of you at the moment. I could fix that."
+> "Peace and quiet, dear. My girls stop bidding against you. And I play cards with two of the aldermen who run the lender. They think poorly of you at the moment. I could fix that."
 >
 > Her eldest daughter, Isbet, is at your weapon rack, checking the edge on one of your swords.
 
-- **Sell her the share** · _+150 crowns now, Weighhouse +6. She takes 25% of all contract pay. Renown −3. The Hobbs compete far less._ · `hobbs_arrive/details/c1`
+- **Sell her the share** · _+150 silver now, Lender +6. She takes 25% of all contract pay. Renown −3. The Hobbs compete far less._ · `hobbs_arrive/details/c1`
   “Marta counts out the coins herself and has Isbet write you a receipt.”
   Sets `hobbs_share`.
-- **Refuse politely** · _Hobbs become more aggressive._ · `hobbs_arrive/details/c2`
+- **Refuse politely** · _Hobb & Daughters become more aggressive._ · `hobbs_arrive/details/c2`
   “"Suit yourself, dear." She leaves with her daughters.”
 - **Humiliate her in front of her daughters** · _Guile check. Success: Renown +4, and it becomes personal. Failure: Renown −2. Either way, the Hobbs grow much more aggressive._ · (guile check, difficulty 13) · `hobbs_arrive/details/c3`
   On success: “You make a joke about the umbrella, and her youngest daughter laughs at it. By evening the joke is being repeated in taverns all along the river. Marta will remember this.”
@@ -123,9 +123,9 @@ _Speaker: Isbet Hobb_
 
 > Isbet Hobb arrives with a ledger and spends the afternoon at your counting-room table, going through every contract you've taken since you sold her mother the share. She finds nothing wrong.
 >
-> When she has finished, she closes the ledger. "My mother would sell the share back. Two hundred and fifty crowns. She thinks you'll say no."
+> When she has finished, she closes the ledger. "My mother would sell the share back. Two hundred and fifty silver. She thinks you'll say no."
 
-- **Buy it back** · _−250 crowns. You keep all your contract pay again, and the Hobbs start competing in earnest._ · (needs crowns: 250) · `hobbs_audit/root/c1`
+- **Buy it back** · _−250 silver. You keep all your contract pay again, and the Hobbs start competing in earnest._ · (needs crowns: 250) · `hobbs_audit/root/c1`
   “Isbet counts the money and tears up the old agreement. "She'll be annoyed. I'm not."”
   Clears `hobbs_share`.
 - **Keep the arrangement** · `hobbs_audit/root/c2`

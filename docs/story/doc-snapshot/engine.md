@@ -6,27 +6,27 @@ Text the rules write into the week report, dispatches, mission journals and warn
 
 | ID | Line |
 |---|---|
-| `engine/actions.ts#hireRecruit.1` | Need {r.signOn} crowns to sign them |
+| `engine/actions.ts#hireRecruit.1` | Need {r.signOn} silver to sign them |
 | `engine/actions.ts#hireRecruit.2` | The hall is full ({rosterCap(s)} members). Expand the Great Hall. |
 | `engine/actions.ts#hireRecruit.3` | {member full name} joins the guild |
-| `engine/actions.ts#hireRecruit.4` | Signed for {r.signOn} crowns, at {m.wage}/week. |
+| `engine/actions.ts#hireRecruit.4` | Signed for {r.signOn} silver, at {m.wage}/week. |
 | `engine/actions.ts#dismissMember.1` | Everyone else in the guild loses a little morale. |
 | `engine/actions.ts#setAssignment.1` | {m.name.split(' ')[0]} is heading out this week. Cancel the dispatch to give other orders. |
 | `engine/actions.ts#awayReason.1` | [IF ms] {m.name.split(' ')[0]} is away on "{ms.contract.title}" until the end of week {ms.dispatchedWeek + ms.plannedWeeks - 1}. Gear can't be changed in the field. [ELSE] They are away [END] |
-| `engine/actions.ts#repayLoan.1` | The Weighhouse returns your note. The guild owes nothing. |
+| `engine/actions.ts#repayLoan.1` | The lender returns your note. The guild owes nothing. |
 | `engine/actions.ts#petition.1` | Ostrander's will send work |
 | `engine/actions.ts#petition.2` | Factor Vorn accepts your overture. Bank contracts will now appear on the board. |
-| `engine/actions.ts#counterCost.1` | Match the Ninth's offer (35 crowns) |
-| `engine/actions.ts#counterCost.2` | Pay a loyalty bonus (25 crowns) |
+| `engine/actions.ts#counterCost.1` | Match the Ninth's offer (35 silver) |
+| `engine/actions.ts#counterCost.2` | Pay a loyalty bonus (25 silver) |
 | `engine/actions.ts#counterCost.3` | Send a rider to warn the squad (2 Intel) |
-| `engine/actions.ts#counterCost.4` | Hire extra watchmen this week (30 crowns) |
-| `engine/actions.ts#counterCost.5` | Pay a loyalty bonus (25 crowns) |
+| `engine/actions.ts#counterCost.4` | Hire extra watchmen this week (30 silver) |
+| `engine/actions.ts#counterCost.5` | Pay a loyalty bonus (25 silver) |
 
 ### core/newgame.ts
 
 | ID | Line |
 |---|---|
-| `engine/core/newgame.ts#newGame.1` | {dateLabel(1)}. The guild has four people, a hall on Tallow Street and a debt of {backer.loan} crowns. |
+| `engine/core/newgame.ts#newGame.1` | {dateLabel(1)}. The guild has four people, a hall on Tallow Street and a debt of {backer.loan} silver. |
 
 ### core/turn.ts
 
@@ -34,39 +34,39 @@ Text the rules write into the week report, dispatches, mission journals and warn
 |---|---|
 | `engine/core/turn.ts#endWeekWarnings.1` | [IF idle.length is 1] 1 rested member is doing nothing. [ELSE] {idle.length} rested members are doing nothing. [END] |
 | `engine/core/turn.ts#endWeekWarnings.2` | Supplies will run short: {supplies} for {home} mouths. |
-| `engine/core/turn.ts#endWeekWarnings.3` | You can't cover this week's loan payment of {loanStillDue(due)} crowns. |
+| `engine/core/turn.ts#endWeekWarnings.3` | You can't cover this week's loan payment of {loanStillDue(due)} silver. |
 | `engine/core/turn.ts#endWeekWarnings.4` | Wages and upkeep will put you in the red. |
 | `engine/core/turn.ts#endWeekWarnings.5` | [IF expiring.length is 1] 1 contract expires this week. [ELSE] {expiring.length} contracts expire this week. [END] |
 | `engine/core/turn.ts#homePhase.1` | {member full name} is over the fever |
 | `engine/core/turn.ts#homePhase.2` | [IF hidden.length] Revealed: {(all ? hidden : hidden.slice(0, 1)).map((h) => h.trueTag).join(', ')}. [ELSE] Nothing new was learned. [END] |
 | `engine/core/turn.ts#economyPhase.1` | Hall & buildings upkeep |
 | `engine/core/turn.ts#economyPhase.2` | [IF hungry is 1] 1 member went hungry this week. Their morale fell. [ELSE] {hungry} members went hungry this week. Their morale fell. [END] |
-| `engine/core/turn.ts#economyPhase.3` | The coin at home fell short, so the guild sold its goods for {got} crowns to make the payment. |
-| `engine/core/turn.ts#economyPhase.4` | The payment of {due} crowns is due, and a squad is still away. The Weighhouse will wait one week for it. The payment is now due in week {loan.dueWeek}. [IF loan.waited is 3] It will not wait again. [ELSE] It will wait at most three weeks in all. [END] |
-| `engine/core/turn.ts#economyPhase.5` | The {full} crowns due this week were paid early, so the Weighhouse takes nothing. You still owe {Math.ceil(loan.principal)} crowns.[IF left > 0]  The other {left} crowns you paid early count toward the next payment, due in week {nextDue}. [ELSE]  The next payment is due in week {nextDue}. [END] |
-| `engine/core/turn.ts#economyPhase.6` | You paid the Weighhouse [IF credit] the last {due} of the {full} crowns due, since {credit} were paid early [ELSE] {due} crowns [END]. You still owe {Math.ceil(loan.principal)} crowns. The next payment is due in week {nextDue}. |
+| `engine/core/turn.ts#economyPhase.3` | The coin at home fell short, so the guild sold its goods for {got} silver to make the payment. |
+| `engine/core/turn.ts#economyPhase.4` | The payment of {due} silver is due, and a squad is still away. The lender will wait one week for it. The payment is now due in week {loan.dueWeek}. [IF loan.waited is 3] It will not wait again. [ELSE] It will wait at most three weeks in all. [END] |
+| `engine/core/turn.ts#economyPhase.5` | The {full} silver due this week was paid early, so the lender takes nothing. You still owe {Math.ceil(loan.principal)} silver.[IF left > 0]  The other {left} silver you paid early counts toward the next payment, due in week {nextDue}. [ELSE]  The next payment is due in week {nextDue}. [END] |
+| `engine/core/turn.ts#economyPhase.6` | You paid the lender [IF credit] the last {due} of the {full} silver due, since {credit} was paid early [ELSE] {due} silver [END]. You still owe {Math.ceil(loan.principal)} silver. The next payment is due in week {nextDue}. |
 | `engine/core/turn.ts#economyPhase.7` | Missed loan payment! |
-| `engine/core/turn.ts#economyPhase.8` | You could not pay the {due} crowns [IF credit] still due ({credit} of the {full} were paid early) [ELSE] due [END]. A 20-crown penalty was added to the loan. Weighhouse standing −8. |
+| `engine/core/turn.ts#economyPhase.8` | You could not pay the {due} silver [IF credit] still due ({credit} of the {full} was paid early) [ELSE] due [END]. A 20-silver penalty was added to the loan. Lender standing −8. |
 | `engine/core/turn.ts#economyPhase.9` | Missed payments: {loan.missed} of 3. At 3, your assets will be seized. The next payment is due in week {nextDue}. |
 | `engine/core/turn.ts#economyPhase.10` | You couldn't pay wages this week, so everyone's loyalty fell. Weeks in the red: {insolventWeeks} of 4. At 4, the guild goes bankrupt. |
 | `engine/core/turn.ts#memberPhase.1` | Their loyalty was too low, so they left the guild. |
-| `engine/core/turn.ts#politicsPhase.1` | The Exchequer is preparing to revoke your charter. Weeks remaining: {6 - charterWeeks}. Raise Exchequer standing above −60 and keep Heat below 100. |
-| `engine/core/turn.ts#checkGameOver.1` | The Weighhouse bailiffs come with a writ and seize the hall and everything in it. Ledger & Blade is finished. |
-| `engine/core/turn.ts#checkGameOver.2` | The Exchequer revokes your charter. Without a charter the guild can't take contracts, so it disbands. |
+| `engine/core/turn.ts#politicsPhase.1` | The Treasury is preparing to revoke your guild license. Weeks remaining: {6 - charterWeeks}. Raise Treasury standing above −60 and keep Heat below 100. |
+| `engine/core/turn.ts#checkGameOver.1` | The lender's bailiffs come with a writ and seize the hall and everything in it. Ledger & Blade is finished. |
+| `engine/core/turn.ts#checkGameOver.2` | The Treasury revokes your guild license. Without it, the guild can't take contracts, so it disbands. |
 | `engine/core/turn.ts#checkGameOver.3` | Everyone in the guild is dead or gone, and there is no money to hire more. The guild is finished. |
 
 ### data/prologue.ts
 
 | ID | Line |
 |---|---|
-| `engine/data/prologue.ts#PROLOGUE.1` | Twenty-two years ago, King Aldric lost a war at Cassel Ford. The treaty that ended it binds the realm to repay about four million crowns to Ostrander's, the foreign bank that paid for the other side's army, one quarter at a time, for as long as it takes. |
-| `engine/data/prologue.ts#PROLOGUE.2` | If the Crown misses a payment, the bank may collect however it likes. To keep up the payments, the Crown has sold the royal forests, the river tolls, half the royal plate and most of the Exchequer's tapestries. Quarter-day comes round again in a few weeks. |
-| `engine/data/prologue.ts#PROLOGUE.3` | Varrow is the capital, a port on the river with a chain across it. The tolls taken at the chain go to the bank now. Below the walls lies the Lower Town, home to the porters and small trades. They pay the taxes that pay the bank. They are angry about it. |
-| `engine/data/prologue.ts#PROLOGUE.4` | Everyone in Varrow owes someone, so there is plenty of work for a guild that can fight. |
-| `engine/data/prologue.ts#PROLOGUE.5` | The treaty also cut the Crown's regiments down to almost nothing. The work soldiers used to do is let out by the job now, to anyone holding a charter from the Exchequer: chasing debts, guarding the Crown's silver on the road, clearing the old town buried under the Lower Town, and whatever else the bank, the Crown, the Weighhouse or the Lower Town will pay for this week. |
-| `engine/data/prologue.ts#PROLOGUE.6` | A chartered guild takes the work, sends its people out in squads and splits the pay. Some guilds last for years, but most fold before their first loan is paid off. |
-| `engine/data/prologue.ts#PROLOGUE.7` | This morning the Exchequer sealed your charter. You have a drafty hall on Tallow Street and a handful of people who expect to be paid every week. The Weighhouse lent you the money for both, and it will want it back on time. |
-| `engine/data/prologue.ts#PROLOGUE.8` | Your job is to keep the books balanced and keep as many of your people alive as you can. Who backed you, and the state of Varrow this season, decide how your game starts. |
+| `engine/data/prologue.ts#PROLOGUE.1` | Twenty-two years ago, the old king lost a war. The treaty that ended it makes the Crown, the king's government, repay about four million silver to Ostrander's, a foreign bank that paid for the winning army. The Crown pays it back four times a year, for as long as it takes. |
+| `engine/data/prologue.ts#PROLOGUE.2` | If the Crown misses a payment, the bank may collect however it likes, starting with whatever Crown property it chooses. To keep paying, the Crown has already sold the royal forests, the river tolls and most of its silver plate. The next payment is due in a few weeks. |
+| `engine/data/prologue.ts#PROLOGUE.3` | Varrow is the capital, a port on a river. Ships pay a toll to pass the chain across the river, and that money now goes to the bank. Below the city walls is the Lower Town, a poor district of porters and small traders. Their taxes go to the bank. They are angry about it. |
+| `engine/data/prologue.ts#PROLOGUE.4` | Everyone in Varrow owes someone money, so there is plenty of paid work for a guild that can fight. |
+| `engine/data/prologue.ts#PROLOGUE.5` | The treaty also cut the Crown's army down to almost nothing. Its work is now done by guilds for hire. A guild needs a guild license from the Treasury, the Crown office that runs the realm's money. |
+| `engine/data/prologue.ts#PROLOGUE.6` | Licensed guilds chase debts, guard the Crown's payments on the road and clear out the old town buried under the Lower Town. They also take any other job that someone will pay for. A guild sends its people out in squads and splits the pay. Some guilds last for years, but most go under before they pay off their first loan. |
+| `engine/data/prologue.ts#PROLOGUE.7` | This morning the Treasury gave you a guild license. You have a drafty hall on Tallow Street and a few people who expect to be paid every week. You borrowed the money for the hall from the lender, a group of city merchants. They want it paid back on time. |
+| `engine/data/prologue.ts#PROLOGUE.8` | Your job is to pay your bills and keep as many of your people alive as you can. Who backed your guild, and the state of the city this season, decide how your game starts. |
 
 ### economy/board.ts
 
@@ -81,7 +81,7 @@ Text the rules write into the week report, dispatches, mission journals and warn
 |---|---|
 | `engine/economy/buildings.ts#startBuild.1` | Level {level(s, id)}{1} will take about {next.weeks} weeks. Members assigned to Build speed it up. |
 | `engine/economy/buildings.ts#weeklyWorkshop.1` | {FACILITIES[c.id].name} level {c.toLevel} is finished |
-| `engine/economy/buildings.ts#weeklyWorkshop.2` | Upkeep +{lv.upkeep} crowns a week. |
+| `engine/economy/buildings.ts#weeklyWorkshop.2` | Upkeep +{lv.upkeep} silver a week. |
 | `engine/economy/buildings.ts#weeklyWorkshop.3` | {remaining.length} more still waiting. |
 
 ### missions/missions.ts
@@ -254,13 +254,13 @@ Text the rules write into the week report, dispatches, mission journals and warn
 | `engine/rivals/rival.ts#describePlan.1` | {name} [IF id is 'hobbs'] have [ELSE] has [END] nothing special planned this week. |
 | `engine/rivals/rival.ts#describePlan.2` | [IF c] They intend to take the contract "{c.title}" at the end of this week. [ELSE] The contract they wanted is already gone from the board. [END] |
 | `engine/rivals/rival.ts#describePlan.3` | [IF id is 'ninth'] Captain Mayne is trying to recruit {m.name ?? 'one of your people'} into the Ninth. [ELSE] They are offering {m.name ?? 'one of your people'} better pay to leave you. [END] |
-| `engine/rivals/rival.ts#describePlan.4` | Plaice has your stillroom on his list for this week. The fine would be about {inspectionFine(state)} crowns. |
+| `engine/rivals/rival.ts#describePlan.4` | Plaice has your stillroom on his list for this week. The fine would be about {inspectionFine(state)} silver. |
 | `engine/rivals/rival.ts#describePlan.5` | They plan to tell the city your guild is a bad risk. That would cost you renown. |
 | `engine/rivals/rival.ts#executeOne.1` | The contract is no longer available. |
 | `engine/rivals/rival.ts#executeOne.2` | [IF id is 'ninth'] Mayne offered steady pay and a regiment to belong to. Their gear stays in your armory. [ELSE] They took a better offer. Their gear stays in your armory. [END] |
 | `engine/rivals/rival.ts#executeOne.3` | They turned the offer down. |
 | `engine/rivals/rival.ts#executeOne.4` | {name} are telling everyone your guild is a bad risk. Renown −2. |
-| `engine/rivals/rival.ts#executeOne.5` | The assayers found faults in your stillroom labels. Fined {fine} crowns. Heat +2. |
+| `engine/rivals/rival.ts#executeOne.5` | The assayers found faults in your stillroom labels. Fined {fine} silver. Heat +2. |
 | `engine/rivals/rival.ts#executeOne.6` | You stopped their plan for this week. |
 | `engine/rivals/rival.ts#executeOne.7` | It was about to expire, so they took it. |
 
@@ -286,7 +286,7 @@ Text the rules write into the week report, dispatches, mission journals and warn
 | `engine/rivals/war.ts#operationOptions.10` | Adds an operation to your contract board. Rich pickings, Heat +10, Feud +20. |
 | `engine/rivals/war.ts#operationOptions.11` | [IF opOnBoard(state, id, 'raid')] You already have one planned. [END] |
 | `engine/rivals/war.ts#operationOptions.12` | [IF leader] Have {NPCS[leader].name} killed [ELSE] Nobody left to kill [END] |
-| `engine/rivals/war.ts#operationOptions.13` | Adds a dangerous operation to your contract board. Success changes the rival for good. Heat +25, Exchequer −15. |
+| `engine/rivals/war.ts#operationOptions.13` | Adds a dangerous operation to your contract board. Success changes the rival for good. Heat +25, Treasury −15. |
 | `engine/rivals/war.ts#operationOptions.14` | [IF not leader] Their leaders are already dead. [ELSE] {needStage(2) ?? (opOnBoard(state, id, 'kill') ? 'You already have o…} [END] |
 | `engine/rivals/war.ts#operationOptions.15` | Guile check. Success: Feud −30 and no hostile moves by either side for 8 weeks. Failure: Feud +5. |
 | `engine/rivals/war.ts#operationOptions.16` | [IF stage < 1] You are not feuding with them yet. [ELSE IF truce] You already have a truce. [END] |
@@ -315,7 +315,7 @@ Text the rules write into the week report, dispatches, mission journals and warn
 | `engine/rivals/war.ts#resolveOperation.2` | You missed the job, and {name} know it was you. Heat +3 |
 | `engine/rivals/war.ts#resolveOperation.3` | {name} lost money and strength, and the feud is worse. Heat +10 |
 | `engine/rivals/war.ts#resolveOperation.4` | The raid failed, and {name} know it was you. Heat +6 |
-| `engine/rivals/war.ts#resolveOperation.5` | {NPCS[op.target].name} is dead. Heat +25, Exchequer −15. |
+| `engine/rivals/war.ts#resolveOperation.5` | {NPCS[op.target].name} is dead. Heat +25, Treasury −15. |
 | `engine/rivals/war.ts#resolveOperation.6` | {NPCS[op.target].name} was already dead when the squad got there. |
 | `engine/rivals/war.ts#resolveOperation.7` | The attempt failed. {op.target ? NPCS[op.target].name : name} survived, and they will be more aggressive now. Heat +10 |
 | `engine/rivals/war.ts#afterLeaderDies.1` | Marta Hobb was buried at Saint Oda's. Isbet runs the firm now, and she is more aggressive than her mother was. |
@@ -323,7 +323,7 @@ Text the rules write into the week report, dispatches, mission journals and warn
 | `engine/rivals/war.ts#afterLeaderDies.3` | Hobb & Daughters closes its doors |
 | `engine/rivals/war.ts#afterLeaderDies.4` | With Marta and Isbet both dead, the younger daughters sell the firm's debts to the bank and leave for the coast. Hobb & Daughters is finished as a rival. |
 | `engine/rivals/war.ts#afterLeaderDies.5` | Without Mayne the company falls apart within a week. The veterans in your guild liked him. Their loyalty to you falls. |
-| `engine/rivals/war.ts#afterLeaderDies.6` | Master Assayer Plaice was found in the river. The Exchequer has opened an inquiry. The Office will be inactive for 12 weeks while it appoints his successor. Exchequer −10. |
+| `engine/rivals/war.ts#afterLeaderDies.6` | Master Assayer Plaice was found in the river. The Treasury has opened an inquiry. The Office will be inactive for 12 weeks while it appoints his successor. Treasury −10. |
 | `engine/rivals/war.ts#describeHostile.1` | They are trying to get someone inside your guild. |
 | `engine/rivals/war.ts#describeHostile.2` | They mean to ambush your squad on the road home from "{ms.contract.title ?? 'their job'}". |
 | `engine/rivals/war.ts#describeHostile.3` | They are planning to rob your stores. |
@@ -333,15 +333,15 @@ Text the rules write into the week report, dispatches, mission journals and warn
 | `engine/rivals/war.ts#executeHostile.1` | {name} are waiting for your squad |
 | `engine/rivals/war.ts#executeHostile.2` | {name}'s people are watching the road home from {ms.contract.region}. Squad {ms.number} will have to fight past them. |
 | `engine/rivals/war.ts#executeHostile.3` | Your guards caught {name}'s people at the back door of the stores and drove them off. |
-| `engine/rivals/war.ts#executeHostile.4` | {name}'s people broke into the stores in the night. They took {supplies} supplies and {crowns} crowns. |
+| `engine/rivals/war.ts#executeHostile.4` | {name}'s people broke into the stores in the night. They took {supplies} supplies and {crowns} silver. |
 | `engine/rivals/war.ts#executeHostile.5` | {member full name} sold you out |
 | `engine/rivals/war.ts#executeHostile.6` | {member full name} took {name}'s money and left in the night[IF spare] , with something from the armory [END]. |
 | `engine/rivals/war.ts#executeHostile.7` | Your guards caught a man with a jar of oil at the workshop door. He works for {name}. |
-| `engine/rivals/war.ts#executeHostile.8` | {name} set fire to your workshops. Half your materials are gone and the work in progress is lost. The repairs cost 50 crowns. |
+| `engine/rivals/war.ts#executeHostile.8` | {name} set fire to your workshops. Half your materials are gone and the work in progress is lost. The repairs cost 50 silver. |
 | `engine/rivals/war.ts#executeHostile.9` | Someone came for {member full name} in the night. [IF g] {g.name} was on watch and fought them off, but was hurt. [ELSE] Your guards drove them off. [END] |
 | `engine/rivals/war.ts#executeHostile.10` | {member full name} was found dead in the alley behind the Copper Kettle. {name} paid for it. |
 | `engine/rivals/war.ts#executeHostile.11` | {member full name} was stabbed on the way home and is badly hurt. |
-| `engine/rivals/war.ts#weeklyWar.1` | The Exchequer has appointed a new head of the Assay Office. She knows what happened to Plaice. The Office is back in business. |
+| `engine/rivals/war.ts#weeklyWar.1` | The Treasury has appointed a new head of the Assay Office. She knows what happened to Plaice. The Office is back in business. |
 | `engine/rivals/war.ts#weeklyWar.2` | A spy for {RIVALS[id].name} caught |
 | `engine/rivals/war.ts#weeklyWar.3` | A new cook had been reading your ledgers. Your people sent him away, so you stop losing Intel to them. |
 | `engine/rivals/war.ts#weeklyWar.4` | Your spy in {RIVALS[id].name} was found out |
@@ -360,18 +360,17 @@ Text the rules write into the week report, dispatches, mission journals and warn
 |---|---|
 | `engine/story/dates.ts#datesPhase.1` | {d.who} has called it off. |
 | `engine/story/dates.ts#dateWarning.1` | {d.title} arrives at the end of this week, and [IF short is 1] one target is [ELSE] {short} targets are [END] not met yet. |
-| `engine/story/dates.ts#dateTargets.1` | Pay the Weighhouse {loanStillDue(loan)} crowns on the day |
-| `engine/story/dates.ts#dateTargets.2` | {crowns} in the treasury |
-| `engine/story/dates.ts#dateTargets.3` | Pay the Weighhouse {loanStillDue(loan)} crowns on the day |
-| `engine/story/dates.ts#dateTargets.4` | [IF day.onHand >= loanStillDue(loan)] about {day.onHand} on hand that day [ELSE] about {loanStillDue(loan) - day.onHand} short that day [END] |
-| `engine/story/dates.ts#dateTargets.5` | [IF by >= t.at] about {by} by then [ELSE] about {t.at - by} short by then, if no new pay comes in [END] |
-| `engine/story/dates.ts#dateTargets.6` | Have {t.at} crowns when the week closes, after the bills |
-| `engine/story/dates.ts#dateTargets.7` | Keep {t.at} supplies in store |
-| `engine/story/dates.ts#dateTargets.8` | Bring [IF t.count is 1] a successful contract [ELSE] {t.count} successful contracts [END] home |
-| `engine/story/dates.ts#dateTargets.9` | Muster {t.count} members, {t.seniors} of them at level 3 or higher |
-| `engine/story/dates.ts#dateTargets.10` | {crew.length} members, {seniors} at level 3+ |
-| `engine/story/dates.ts#dateTargets.11` | Pay the Weighhouse {t.amount} crowns, due payments included |
-| `engine/story/dates.ts#dateTargets.12` | [IF backed] [IF met] Your side is winning a vote [ELSE] Your side is losing every vote [END] [ELSE] No stance taken yet [END] |
+| `engine/story/dates.ts#dateTargets.1` | Pay the lender {loanStillDue(loan)} silver on the day |
+| `engine/story/dates.ts#dateTargets.2` | Pay the lender {loanStillDue(loan)} silver on the day |
+| `engine/story/dates.ts#dateTargets.3` | [IF day.onHand >= loanStillDue(loan)] about {day.onHand} that day [ELSE] about {loanStillDue(loan) - day.onHand} short that day [END] |
+| `engine/story/dates.ts#dateTargets.4` | [IF by >= t.at] about {by} by then [ELSE] about {t.at - by} short by then, if no new pay comes in [END] |
+| `engine/story/dates.ts#dateTargets.5` | Have {t.at} silver when the week closes, after the bills |
+| `engine/story/dates.ts#dateTargets.6` | Keep {t.at} supplies in store |
+| `engine/story/dates.ts#dateTargets.7` | Bring [IF t.count is 1] a successful contract [ELSE] {t.count} successful contracts [END] home |
+| `engine/story/dates.ts#dateTargets.8` | Muster {t.count} members, {t.seniors} of them at level 3 or higher |
+| `engine/story/dates.ts#dateTargets.9` | {crew.length} members, {seniors} at level 3+ |
+| `engine/story/dates.ts#dateTargets.10` | Pay the lender {t.amount} silver, due payments included |
+| `engine/story/dates.ts#dateTargets.11` | [IF backed] [IF met] Your side is winning a vote [ELSE] Your side is losing every vote [END] [ELSE] No stance taken yet [END] |
 | `engine/story/dates.ts#stakesLines.1` | {sign(st.morale)} morale for everyone at home |
 | `engine/story/dates.ts#stakesLines.2` | [IF st.loanRate < 0] a lower rate on the loan [ELSE] a higher rate on the loan [END] |
 
@@ -388,7 +387,7 @@ Text the rules write into the week report, dispatches, mission journals and warn
 | `engine/story/scenes.ts#applyEventEffect.5` | {member full name} joins the guild. |
 | `engine/story/scenes.ts#applyEventEffect.6` | {member full name} leaves the guild. Their gear stays in the armory. |
 | `engine/story/scenes.ts#applyEventEffect.7` | A Mail Hauberk and 2 Fire Oils are added to the armory. |
-| `engine/story/scenes.ts#applyEventEffect.8` | Your loan is reduced by 200 crowns. |
+| `engine/story/scenes.ts#applyEventEffect.8` | Your loan is reduced by 200 silver. |
 | `engine/story/scenes.ts#applyMissionEffect.1` | The squad will also face: {x.tag}. |
 
 ### story/tutorial.ts
@@ -396,4 +395,4 @@ Text the rules write into the week report, dispatches, mission journals and warn
 | ID | Line |
 |---|---|
 | `engine/story/tutorial.ts#claimNote.1` | You have finished every note in the guide. |
-| `engine/story/tutorial.ts#claimNote.2` | The Weighhouse sends a purse to reward a guild that looks likely to last. +{FINAL_REWARD.crowns} crowns. |
+| `engine/story/tutorial.ts#claimNote.2` | The lender sends a purse to reward a guild that looks likely to last. +{FINAL_REWARD.crowns} silver. |

@@ -4,21 +4,21 @@ Dagny Fell, Porters' Fraternity. The bread riot, the dock tips and Dagny's broth
 
 ### Bread and Stones
 
-`bread_riot` · Story beat 5 · data/events.ts:303
+`bread_riot` · Story beat 5 · data/events.ts:305
 
 **When:** Weeks 5–7; when unrest clock >= 31 or week >= 7; needs alive: Dagny Fell; 45% a week inside the window.
 
-> The grain levy came in at dawn. By noon the Lower Town had overturned two bakers' carts and broken most of the Weighhouse windows. Porters are at your door asking for help. Behind them, an Exchequer clerk is offering a purse to whoever clears the square.
+> The grain levy came in at dawn. By noon the Lower Town had overturned two bakers' carts and broken most of the lender's windows. Porters are at your door asking for help. Behind them, a Treasury clerk is offering a purse to whoever clears the square.
 
 - **Feed them from the guild stores** · _Give 8 Supplies. Lower Town +10, Unrest −5._ · (needs supplies: 8) · `bread_riot/root/c1`
   “Your people hand out bread from the stores. The crowd in the street thins out as word gets round.”
   → goes to node `dagny`
   Sets `riot_fed`.
-- **Pay the bakers to open their ovens** · _−35 crowns. Lower Town +8, Unrest −4._ · (needs crowns: 35) · `bread_riot/root/c2`
+- **Pay the bakers to open their ovens** · _−35 silver. Lower Town +8, Unrest −4._ · (needs crowns: 35) · `bread_riot/root/c2`
   “You pay three bakeries to keep their ovens going all afternoon. Once people have bread, the crowd breaks up.”
   → goes to node `dagny`
   Sets `riot_fed`.
-- **Take the Exchequer's purse and clear the square** · _+60 crowns, Exchequer +5, Lower Town −5. What happens next is up to you._ · `bread_riot/root/c3`
+- **Take the Treasury's purse and clear the square** · _+60 silver, Treasury +5, Lower Town −5. What happens next is up to you._ · `bread_riot/root/c3`
   “Your people pick up cudgels and shields and head for the bread market.”
   → goes to node `square`
 - **Bar the doors** · _Unrest +4._ · `bread_riot/root/c4`
@@ -41,20 +41,20 @@ Dagny Fell, Porters' Fraternity. The bread riot, the dock tips and Dagny's broth
 
 > The bread market is packed. Someone throws a stone at your people. The crowd pushes forward.
 
-- **Hold the line without drawing blood** · _Endurance check. Success: Unrest −2, Exchequer +3. Failure: someone is hurt, Unrest +2._ · (endurance check, difficulty 9) · `bread_riot/square/c1`
+- **Hold the line without drawing blood** · _Endurance check. Success: Unrest −2, Treasury +3. Failure: someone is hurt, Unrest +2._ · (endurance check, difficulty 9) · `bread_riot/square/c1`
   On success: “Your people lock shields and take the shoving until the crowd goes home. No one is hurt. The porters respect you for it.”
   On failure: “The line gives way. One of your people is trampled before you get the crowd under control.”
   Sets `riot_held`; on failure sets `riot_broken`.
-- **Break them up** · _Exchequer +5, Lower Town −6, Unrest +3, Heat +3_ · `bread_riot/square/c2`
-  “You clear the square in a few minutes. The Exchequer clerk is pleased, and the Lower Town knows it was your guild.”
+- **Break them up** · _Treasury +5, Lower Town −6, Unrest +3, Heat +3_ · `bread_riot/square/c2`
+  “You clear the square in a few minutes. The Treasury clerk is pleased, and the Lower Town knows it was your guild.”
   Sets `riot_broken`.
 
 **Leads to:**
 
 - `dagny_contact` → **Dagny Asks** (`dagny_brother`), **Word from the Docks** (`dagny_tip`), codex "Dagny Fell" (`dagny`), Date "The Porters' Feast" (`porters_feast`)
 - `dagny_friend` → **Dagny Asks** (`dagny_brother`), codex "Dagny Fell" (`dagny`), Date "The Porters' Feast" (`porters_feast`)
-- `riot_broken` → **Under the Chain** (`pask_chain`), **A Letter from Fenn** (`fenn_letter`)
-- `riot_fed` → **Under the Chain** (`pask_chain`), **A Letter from Fenn** (`fenn_letter`)
+- `riot_broken` → **The Co-op's Money** (`coop_box`), **Under the Chain** (`pask_chain`), **A Debt on Tallow Street** (`orme_debt`), **A Letter from Fenn** (`fenn_letter`)
+- `riot_fed` → **The Co-op's Money** (`coop_box`), **Under the Chain** (`pask_chain`), **A Debt on Tallow Street** (`orme_debt`), **A Letter from Fenn** (`fenn_letter`)
 - `riot_held` → **A Letter from Fenn** (`fenn_letter`)
 
 ### Dagny Asks
@@ -80,7 +80,7 @@ _Speaker: Dagny Fell_
   Shown only if: pask_deal.
   “Two of Pask's cousins have been held in the chain-house. She draws you a plan of it.”
   Adds story contract **Ansel Fell at the Chain** (`ansel_chain`).
-- **Pay his fine** · _−90 crowns. Ansel is freed. Lower Town +6._ · (needs crowns: 90) · `dagny_brother/root/c3`
+- **Pay his fine** · _−90 silver. Ansel is freed. Lower Town +6._ · (needs crowns: 90) · `dagny_brother/root/c3`
   “The toll-captain takes the fine and lets Ansel out. Dagny takes him home.”
   Sets `ansel_freed`.
 - **We can't.** · _Dagny −25, Lower Town −3. She stops sending you dock gossip._ · `dagny_brother/root/c4`
@@ -93,7 +93,7 @@ _Speaker: Dagny Fell_
 
 #### Story contract: Ansel Fell at the Chain
 
-`contract:ansel_chain` · data/contracts.ts:722
+`contract:ansel_chain` · data/contracts.ts:724
 
 - _type:_ “Story”
 - _titles[1]:_ “Ansel Fell at the Chain”
@@ -112,7 +112,7 @@ _Speaker: Dagny Fell_
 
 ### Word from the Docks
 
-`dagny_tip` · Follow-up · data/events.ts:661
+`dagny_tip` · Follow-up · data/events.ts:663
 
 **When:** when dagny_contact; needs alive: Dagny Fell; random draw, weight 2; not again for 6 weeks.
 

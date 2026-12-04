@@ -4,46 +4,46 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
 ### Contract: The Cellar Rats
 
-`contract:pellam_rats` · data/contracts.ts:51
+`contract:pellam_rats` · data/contracts.ts:52
 
 - _type:_ “Hunt”
 - _titles[1]:_ “The Cellar Rats”
 - _titles[2]:_ “Rats under Tallow Street”
 - _description:_
 
-  > The Porters' Fraternity will pay to have fewer rats coming up through the Tallow Street cellars. Kill four knots of them in the Culverts.
+  > The porters of the Lower Town will pay to have fewer rats coming up through the Tallow Street cellars. Kill four knots of them in the Culverts.
 
 - _phases[1]:_ “The Culverts: Down the steps behind the chandler's shop into the Culverts.”
 
 ### Contract: A Survey of the Streets
 
-`contract:pellam_streets` · data/contracts.ts:71
+`contract:pellam_streets` · data/contracts.ts:72
 
 - _type:_ “Survey”
 - _titles[1]:_ “A Survey of the Streets”
 - _titles[2]:_ “How Wrong the Map Is”
 - _description:_
 
-  > The Exchequer's map of Pellam is two hundred years old. It wants to know how accurate it is. Reach the Buried Streets and come back.
+  > The Treasury's map of Old Pellam, the first town buried under the Lower Town, is two hundred years old. It wants to know how accurate it is. Reach the Buried Streets and come back.
 
 - _phases[1]:_ “The Buried Streets: Down through the Culverts to the Buried Streets.”
 
 ### Contract: Pellam Plate
 
-`contract:pellam_plate` · data/contracts.ts:91
+`contract:pellam_plate` · data/contracts.ts:92
 
 - _type:_ “Salvage”
 - _titles[1]:_ “Pellam Plate”
 - _titles[2]:_ “Silver by Weight”
 - _description:_
 
-  > The Weighhouse will pay for Pellam silver by weight. Bring back two pieces from the Buried Streets.
+  > The lender will pay by weight for silver from Old Pellam, the first town buried under the Lower Town. Bring back two pieces from the Buried Streets.
 
 - _phases[1]:_ “The Buried Streets: Search the old merchants' houses.”
 
 ### Contract: Eel Oil for the Flats
 
-`contract:pellam_eels` · data/contracts.ts:111
+`contract:pellam_eels` · data/contracts.ts:112
 
 - _type:_ “Hunt”
 - _titles[1]:_ “Eel Oil for the Flats”
@@ -56,20 +56,20 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
 ### Contract: The Assay Seals
 
-`contract:pellam_seals` · data/contracts.ts:131
+`contract:pellam_seals` · data/contracts.ts:132
 
 - _type:_ “Salvage”
 - _titles[1]:_ “The Assay Seals”
-- _titles[2]:_ “Brass for the Exchequer”
+- _titles[2]:_ “Brass for the Treasury”
 - _description:_
 
-  > The Assay Office lost its brass seals in Pellam. The Exchequer wants one found before the Office can claim it never lost them. Bring back one seal.
+  > The Assay Office, which licenses magic in Varrow, lost its brass seals in Old Pellam. The Treasury wants one found before the Office can claim it never lost them. Bring back one seal.
 
 - _phases[1]:_ “The Buried Streets: Search where the old engines worked.”
 
 ### Contract: Salts for the Fever Beds
 
-`contract:pellam_salts` · data/contracts.ts:151
+`contract:pellam_salts` · data/contracts.ts:152
 
 - _type:_ “Salvage”
 - _titles[1]:_ “Salts for the Fever Beds”
@@ -82,7 +82,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
 ### Contract: How Deep It Goes
 
-`contract:pellam_deep` · data/contracts.ts:171
+`contract:pellam_deep` · data/contracts.ts:172
 
 - _type:_ “Survey”
 - _titles[1]:_ “How Deep It Goes”
@@ -92,11 +92,11 @@ Job templates on the board. A contract takes one of its titles at random. Story 
   > The bank holds a note on the college, so Factor Vorn wants to know what is in the College Sink. Reach it and report back.
 
 - _phases[1]:_ “The College Sink: Go down to the bottom of the College Sink.”
-- _Reads:_ `ostranders_open` (from **A Visitor from Ostrander's** (`ostrander_agent`), **Quarter Day** (`quarter_day`), rules in `src/engine/actions.ts`)
+- _Reads:_ `ostranders_open` (from **A Visitor from Ostrander's** (`ostrander_agent`), **The Crown's Payment Day** (`quarter_day`), rules in `src/engine/actions.ts`)
 
 ### Contract: Put Out the Kiln
 
-`contract:pellam_kiln` · data/contracts.ts:192
+`contract:pellam_kiln` · data/contracts.ts:193
 
 - _type:_ “Hunt”
 - _titles[1]:_ “Put Out the Kiln”
@@ -108,7 +108,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
 ### Contract: Wolves on the Drover's Road
 
-`contract:wolf_cull` · data/contracts.ts:214
+`contract:wolf_cull` · data/contracts.ts:216
 
 - _type:_ “Hunt”
 - _titles[1]:_ “Wolves on the Drover's Road”
@@ -124,7 +124,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
 ### Contract: Wool to Harrowmere
 
-`contract:caravan_escort` · data/contracts.ts:243
+`contract:caravan_escort` · data/contracts.ts:245
 
 - _type:_ “Escort”
 - _titles[1]:_ “Wool to Harrowmere”
@@ -132,18 +132,18 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 - _titles[3]:_ “A Merchant Train”
 - _description:_
 
-  > A Weighhouse caravan needs guards. There have been many bandits on the road since the war pensions stopped.
+  > The lender's merchants need guards for a caravan. There have been many bandits on the road since the war pensions stopped.
 
 - _phases[1]:_ “The Road: Walk beside the oxen for several days.”
 - _phases[2]:_ “Ambush: Fight them off, or slip the wagons past by a back road.”
 - _phases[3]:_ “Toll Bridge: Talk the caravan through the Crown's toll-keepers.”
 
-### Contract: A Matter of Arrears
+### Contract: A Matter of Late Payments
 
-`contract:debt_collection` · data/contracts.ts:267
+`contract:debt_collection` · data/contracts.ts:269
 
 - _type:_ “Collection”
-- _titles[1]:_ “A Matter of Arrears”
+- _titles[1]:_ “A Matter of Late Payments”
 - _titles[2]:_ “The Chandler Owes”
 - _titles[3]:_ “Recover the Pledge”
 - _description:_
@@ -153,27 +153,27 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 - _phases[1]:_ “Locate: Find where the goods are hidden.”
 - _phases[2]:_ “Confront: Persuade the household to hand them over, or take them.”
 - _phases[3]:_ “Haul: Get the goods to the bank before the street turns against you.”
-- _Reads:_ `ostranders_open` (from **A Visitor from Ostrander's** (`ostrander_agent`), **Quarter Day** (`quarter_day`), rules in `src/engine/actions.ts`)
+- _Reads:_ `ostranders_open` (from **A Visitor from Ostrander's** (`ostrander_agent`), **The Crown's Payment Day** (`quarter_day`), rules in `src/engine/actions.ts`)
 
 ### Contract: The Tax Wagons
 
-`contract:tax_escort` · data/contracts.ts:292
+`contract:tax_escort` · data/contracts.ts:294
 
 - _type:_ “Escort”
 - _titles[1]:_ “The Tax Wagons”
 - _titles[2]:_ “The Crown's Collection”
-- _titles[3]:_ “Quarter-Day Levy”
+- _titles[3]:_ “The Crown's Payment Day Tax”
 - _description:_
 
-  > The Exchequer's tax-farmers need protection while they collect the debt levy in the Lower Town.
+  > The Treasury's tax-farmers need protection while they collect the debt levy in the Lower Town.
 
 - _phases[1]:_ “Muster: Plan the route with the tax-farmers. They distrust you.”
 - _phases[2]:_ “The Streets: Keep the crowd back from the wagons.”
-- _phases[3]:_ “The Vault: Get the coin to the Exchequer vault intact.”
+- _phases[3]:_ “The Vault: Get the coin to the Treasury vault intact.”
 
 ### Contract: Hold the Bread Market
 
-`contract:riot_guard` · data/contracts.ts:316
+`contract:riot_guard` · data/contracts.ts:318
 
 - _type:_ “Peacekeeping”
 - _titles[1]:_ “Hold the Bread Market”
@@ -181,14 +181,14 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 - _titles[3]:_ “A Night of Torches”
 - _description:_
 
-  > Bread prices rose again. The Exchequer wants the market kept open and calm, without calling the royal guard, so that a riot doesn't embarrass the Crown.
+  > Bread prices rose again. The Treasury wants the market kept open and calm, without calling the royal guard, so that a riot doesn't embarrass the Crown.
 
 - _phases[1]:_ “Disperse: Calm the crowd, or break it.”
 - _phases[2]:_ “Hold: Hold the square until dawn.”
 
 ### Contract: Grain for the Lower Town
 
-`contract:bread_convoy` · data/contracts.ts:339
+`contract:bread_convoy` · data/contracts.ts:341
 
 - _type:_ “Smuggling”
 - _titles[1]:_ “Grain for the Lower Town”
@@ -204,7 +204,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
 ### Contract: Who Is Clipping the Penny?
 
-`contract:clipped_coin` · data/contracts.ts:364
+`contract:clipped_coin` · data/contracts.ts:366
 
 - _type:_ “Investigation”
 - _titles[1]:_ “Who Is Clipping the Penny?”
@@ -212,7 +212,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 - _titles[3]:_ “The Counterfeit Mint”
 - _description:_
 
-  > Someone is clipping or forging the Crown Penny. The Exchequer wants the forger found before Coin Trust falls further and prices rise.
+  > Someone is shaving silver off the Crown's coins or forging them. The Treasury wants the forger found before Coin Trust falls further and prices rise.
 
 - _phases[1]:_ “Inquiry: Ask the moneychangers the right questions.”
 - _phases[2]:_ “The Workshop: Get into the forger's workshop. An Arcanist can trace the alloy.”
@@ -220,7 +220,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
 ### Contract: The Flooded Gallery
 
-`contract:flooded_mine` · data/contracts.ts:388
+`contract:flooded_mine` · data/contracts.ts:390
 
 - _type:_ “Clearance”
 - _titles[1]:_ “The Flooded Gallery”
@@ -228,7 +228,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 - _titles[3]:_ “Something in the Silver”
 - _description:_
 
-  > A silver gallery at Kell was abandoned after a flood, and the miners say something nests there now. Clear it and bring back ore and reagents.
+  > A silver tunnel at the Kell mines was abandoned after a flood, and the miners say something nests there now. Clear it and bring back ore and reagents.
 
 - _phases[1]:_ “Descent: Climb down through the flooded shafts.”
 - _phases[2]:_ “Clear the Nest: Kill whatever is nesting in the gallery.”
@@ -236,7 +236,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
 ### Contract: Fen-lily Harvest
 
-`contract:fen_harvest` · data/contracts.ts:416
+`contract:fen_harvest` · data/contracts.ts:418
 
 - _type:_ “Expedition”
 - _titles[1]:_ “Fen-lily Harvest”
@@ -252,7 +252,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
 ### Contract: Lighten the Bank's Warehouse
 
-`contract:warehouse_job` · data/contracts.ts:442
+`contract:warehouse_job` · data/contracts.ts:444
 
 - _type:_ “Heist”
 - _titles[1]:_ “Lighten the Bank's Warehouse”
@@ -268,7 +268,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
 ### Contract: The Bridge at Harrowmere
 
-`contract:troll_bridge` · data/contracts.ts:467
+`contract:troll_bridge` · data/contracts.ts:469
 
 - _type:_ “Hunt”
 - _titles[1]:_ “The Bridge at Harrowmere”
@@ -284,7 +284,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
 ### Contract: Deliver the Bank's Terms
 
-`contract:deliver_terms` · data/contracts.ts:492
+`contract:deliver_terms` · data/contracts.ts:494
 
 - _type:_ “Diplomacy”
 - _titles[1]:_ “Deliver the Bank's Terms”
@@ -297,11 +297,11 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 - _phases[1]:_ “The Ride: Ride out to the debtor's hall.”
 - _phases[2]:_ “The Audience: Make him listen, and make him sign.”
 - _phases[3]:_ “Leaving Alive: His retainers may attack you on the way out.”
-- _Reads:_ `ostranders_open` (from **A Visitor from Ostrander's** (`ostrander_agent`), **Quarter Day** (`quarter_day`), rules in `src/engine/actions.ts`)
+- _Reads:_ `ostranders_open` (from **A Visitor from Ostrander's** (`ostrander_agent`), **The Crown's Payment Day** (`quarter_day`), rules in `src/engine/actions.ts`)
 
 ### Contract: Nights at the Almshouse
 
-`contract:almshouse_watch` · data/contracts.ts:518
+`contract:almshouse_watch` · data/contracts.ts:520
 
 - _type:_ “Peacekeeping”
 - _titles[1]:_ “Nights at the Almshouse”
@@ -316,7 +316,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
 ### Contract: Fever at Coldharbour
 
-`contract:fever_village` · data/contracts.ts:542
+`contract:fever_village` · data/contracts.ts:544
 
 - _type:_ “Expedition”
 - _titles[1]:_ “Fever at Coldharbour”
@@ -332,7 +332,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
 ### Contract: Keep the Assessors Out
 
-`contract:assessors_out` · data/contracts.ts:568
+`contract:assessors_out` · data/contracts.ts:570
 
 - _type:_ “Peacekeeping”
 - _titles[1]:_ “Keep the Assessors Out”
@@ -347,7 +347,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
 ### Contract: A Missing Heirloom
 
-`contract:heirloom` · data/contracts.ts:591
+`contract:heirloom` · data/contracts.ts:593
 
 - _type:_ “Investigation”
 - _titles[1]:_ “A Missing Heirloom”
@@ -362,7 +362,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
 ### Contract: Under the Chain
 
-`contract:under_chain` · data/contracts.ts:615
+`contract:under_chain` · data/contracts.ts:617
 
 - _type:_ “Smuggling”
 - _titles[1]:_ “Under the Chain”
@@ -377,7 +377,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
 ### Contract: The Sunken Barge
 
-`contract:river_salvage` · data/contracts.ts:639
+`contract:river_salvage` · data/contracts.ts:641
 
 - _type:_ “Expedition”
 - _titles[1]:_ “The Sunken Barge”
@@ -392,13 +392,13 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
 ### Contract: Short Weight at Hesketh's
 
-`contract:false_weights` · data/contracts.ts:664
+`contract:false_weights` · data/contracts.ts:666
 
 - _type:_ “Story”
 - _titles[1]:_ “Short Weight at Hesketh's”
 - _description:_
 
-  > Alderman Coster thinks Hesketh's grain store on Fish Quay uses a false measure. He needs someone outside the Weighhouse to buy a sack, weigh it on honest scales and see the measure Hesketh uses.
+  > Alderman Coster thinks Hesketh's grain store on Fish Quay uses a false measure. He needs someone who isn't one of the lender's merchants to buy a sack, weigh it on honest scales and see the measure Hesketh uses.
 
 - _phases[1]:_ “The Purchase: Buy a sack like any other customer, and keep the receipt.”
 - _phases[2]:_ “The Back Room: Get a look at the measure he keeps under the counter.”
@@ -407,11 +407,11 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
   > Coster's job stayed on the board until Hesketh heard that someone was asking about his measures and replaced them. Coster has noted that you let it lapse.
 
-- _Sets:_ `weights_exposed` → **Half a Year** (`act1_slice_end`); `weights_failed` → **Half a Year** (`act1_slice_end`)
+- _Sets:_ `weights_exposed` → **The Wool Merchant Calls** (`orme_visit`), **Half a Year** (`act1_slice_end`); `weights_failed` → **The Wool Merchant Calls** (`orme_visit`), **Half a Year** (`act1_slice_end`)
 
 ### Contract: Salts for Saint Oda's
 
-`contract:fever_salts` · data/contracts.ts:692
+`contract:fever_salts` · data/contracts.ts:694
 
 - _type:_ “Story”
 - _titles[1]:_ “Salts for Saint Oda's”
@@ -431,7 +431,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
 ### Contract: Ansel Fell at the Chain
 
-`contract:ansel_chain` · data/contracts.ts:722
+`contract:ansel_chain` · data/contracts.ts:724
 
 - _type:_ “Story”
 - _titles[1]:_ “Ansel Fell at the Chain”
@@ -448,17 +448,17 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
 - _Sets:_ `ansel_freed` → **Half a Year** (`act1_slice_end`); `ansel_lost` → **Half a Year** (`act1_slice_end`)
 
-### Contract: The Exchequer's Last Tapestry
+### Contract: The Treasury's Last Tapestry
 
-`contract:last_tapestry` · data/contracts.ts:750
+`contract:last_tapestry` · data/contracts.ts:752
 
 - _type:_ “Story”
-- _titles[1]:_ “The Exchequer's Last Tapestry”
+- _titles[1]:_ “The Treasury's Last Tapestry”
 - _description:_
 
-  > Fenn is selling the Exchequer's last tapestry to pay the Crown's clerks for another season. Take it to a buyer in Harrowmere without anyone learning the Crown is selling it.
+  > Fenn is selling the Treasury's last tapestry to pay the Crown's clerks for another season. Take it to a buyer in Harrowmere without anyone learning the Crown is selling it.
 
-- _phases[1]:_ “Out of the City: Get the cart out of the Exchequer yard unseen.”
+- _phases[1]:_ “Out of the City: Get the cart out of the Treasury yard unseen.”
 - _phases[2]:_ “The Road: Someone has heard what is in the cart and will try to take it.”
 - _phases[3]:_ “The Buyer: Get the agreed price in full-weight coin.”
 - _expire.title:_ “The tapestry stayed in the yard”
@@ -470,7 +470,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
 ### Contract: The Aske Silver
 
-`contract:aske_plate` · data/contracts.ts:779
+`contract:aske_plate` · data/contracts.ts:781
 
 - _type:_ “Story”
 - _titles[1]:_ “The Aske Silver”
@@ -489,7 +489,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
 ### Contract: Beat them to a job
 
-`contract:op_intercept` · data/contracts.ts:809
+`contract:op_intercept` · data/contracts.ts:811
 
 - _type:_ “Operation”
 - _titles[1]:_ “Beat them to a job”
@@ -498,7 +498,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
 ### Contract: A raid
 
-`contract:op_raid` · data/contracts.ts:832
+`contract:op_raid` · data/contracts.ts:834
 
 - _type:_ “Operation”
 - _titles[1]:_ “A raid”
@@ -507,7 +507,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
 ### Contract: A death
 
-`contract:op_kill` · data/contracts.ts:856
+`contract:op_kill` · data/contracts.ts:858
 
 - _type:_ “Operation”
 - _titles[1]:_ “A death”
@@ -517,15 +517,15 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
 ### Contract: The Crown's Last Silver
 
-`contract:silver_convoy` · data/contracts.ts:880
+`contract:silver_convoy` · data/contracts.ts:882
 
 - _type:_ “Story”
 - _titles[1]:_ “The Crown's Last Silver”
 - _description:_
 
-  > The Exchequer has scraped together the realm's overdue payment: three wagons of silver bound for Port Anselm and Ostrander's ships. If delivery fails, the Crown defaults.
+  > The Treasury has scraped together the realm's overdue payment: three wagons of silver bound for Port Anselm and Ostrander's ships. If delivery fails, the Crown defaults.
 
-- _phases[1]:_ “Muster at the Vault: Sort the Exchequer's honest clerks from the bought ones.”
+- _phases[1]:_ “Muster at the Vault: Sort the Treasury's honest clerks from the bought ones.”
 - _phases[2]:_ “The King's Road: Guard the wagons for two weeks on the road.”
 - _phases[3]:_
 
@@ -535,9 +535,9 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 - _expire.title:_ “The escort never came”
 - _expire.text:_
 
-  > You accepted the commission but sent no squad. The Exchequer's own guard took the wagons as far as Wenmouth ford and waited for you there until the ships had sailed. The Crown has missed its payment.
+  > You accepted the commission but sent no squad. The Treasury's own guard took the wagons as far as Wenmouth ford and waited for you there until the ships had sailed. The Crown has missed its payment.
 
-- _Sets:_ `silver_delivered` → **Vorn Asks About the Silver** (`vorn_board`), **Quarter Day** (`quarter_day`), **The Last Tapestry** (`fenn_tapestry`), **Half a Year** (`act1_slice_end`), street talk "paid_talk" (`paid_talk`), Date "The Lord Treasurer Visits" (`treasurer_visit`); `silver_lost` → **Vorn Asks About the Silver** (`vorn_board`), **Quarter Day** (`quarter_day`), **The Last Tapestry** (`fenn_tapestry`), **The Family Silver** (`aske_plate`), **Half a Year** (`act1_slice_end`), codex "The Treaty of Cassel" (`the_treaty`), street talk "default_talk" (`default_talk`), rules in `src/engine/core/turn.ts`; `silver_abandoned` → **Half a Year** (`act1_slice_end`), **The Crown's Wagons** (`field_crown_wagons`)
+- _Sets:_ `silver_delivered` → **Vorn Asks About the Silver** (`vorn_board`), **The Crown's Payment Day** (`quarter_day`), **The Last Tapestry** (`fenn_tapestry`), **Half a Year** (`act1_slice_end`), street talk "paid_talk" (`paid_talk`), Date "The Lord Treasurer Visits" (`treasurer_visit`); `silver_lost` → **Vorn Asks About the Silver** (`vorn_board`), **The Crown's Payment Day** (`quarter_day`), **The Last Tapestry** (`fenn_tapestry`), **The Family Silver** (`aske_plate`), **Half a Year** (`act1_slice_end`), codex "The Treaty of Cassel" (`the_treaty`), street talk "default_talk" (`default_talk`), rules in `src/engine/core/turn.ts`; `silver_abandoned` → **Half a Year** (`act1_slice_end`), **The Crown's Wagons** (`field_crown_wagons`)
 
 ### Contract: Duty Unpaid
 
@@ -548,7 +548,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 - _titles[2]:_ “The Bonded Brandy”
 - _description:_
 
-  > Someone is storing brandy in the bonded warehouses on the Quays without paying duty. The Exchequer wants three casks brought back unopened as evidence.
+  > Someone is storing brandy in the bonded warehouses on the Quays without paying duty. The Treasury wants three casks brought back unopened as evidence.
 
 - _phases[1]:_ “The Quays: Down the river stairs after dark.”
 
@@ -587,7 +587,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 - _titles[2]:_ “Assay Samples”
 - _description:_
 
-  > The Weighhouse wants to know what the Kell veins are worth before anyone else does. Bring back three sacks of silver ore from the Sump for testing.
+  > The lender wants to know what the Kell mines' silver is worth before anyone else does. Bring back three sacks of silver ore from the Sump for testing.
 
 - _phases[1]:_ “The Sump: Down the ladder into the water.”
 
@@ -600,10 +600,10 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 - _titles[2]:_ “How Deep the Water Is”
 - _description:_
 
-  > Ostrander's bought the Crown's silver warrants for Kell, and Factor Vorn wants to know what they are worth. Go down into the Sump and see how deep the water is.
+  > Ostrander's bought the Crown's rights to the silver in the Kell mines, and Factor Vorn wants to know what they are worth. Go down into the Sump and see how deep the water is.
 
 - _phases[1]:_ “The Sump: Through the upper workings and down.”
-- _Reads:_ `ostranders_open` (from **A Visitor from Ostrander's** (`ostrander_agent`), **Quarter Day** (`quarter_day`), rules in `src/engine/actions.ts`)
+- _Reads:_ `ostranders_open` (from **A Visitor from Ostrander's** (`ostrander_agent`), **The Crown's Payment Day** (`quarter_day`), rules in `src/engine/actions.ts`)
 
 ### Contract: The Trevick Level
 
@@ -614,7 +614,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 - _titles[2]:_ “Moyle's Vein”
 - _description:_
 
-  > Gaffer Moyle has mined the best silver in Kell for six years without paying for it. The Weighhouse merchants who lease the mine from the bank want him off the Trevick level, by any means.
+  > Gaffer Moyle has mined the best silver in the Kell mines for six years without paying for it. The lender's merchants lease the mine from the bank, and they want him off the Trevick level by any means.
 
 - _phases[1]:_ “The Trevick level: At the end of the old silver gallery.”
 
@@ -679,7 +679,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 - _titles[2]:_ “Crewe's Toll”
 - _description:_
 
-  > A sergeant who deserted the Ninth has taken the Crown's toll house at Skell Gap and keeps the toll. The Exchequer wants the toll house back.
+  > A sergeant who deserted the Ninth has taken the Crown's toll house at Skell Gap and keeps the toll. The Treasury wants the toll house back.
 
 - _phases[1]:_ “Skell Gap: At the top of the pass.”
 
@@ -734,7 +734,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
   > Ostrander's insures the ships that run aground off the Burrows. Factor Vorn thinks wreckers are luring them in with lanterns. Reach the dunes and see where the lanterns are.
 
 - _phases[1]:_ “The Burrows: Into the dunes.”
-- _Reads:_ `ostranders_open` (from **A Visitor from Ostrander's** (`ostrander_agent`), **Quarter Day** (`quarter_day`), rules in `src/engine/actions.ts`)
+- _Reads:_ `ostranders_open` (from **A Visitor from Ostrander's** (`ostrander_agent`), **The Crown's Payment Day** (`quarter_day`), rules in `src/engine/actions.ts`)
 
 ### Contract: Mags Tull's Lantern
 
@@ -745,7 +745,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 - _titles[2]:_ “The Wreckers of the Burrows”
 - _description:_
 
-  > Mags Tull lights false lanterns to wreck ships on the coast near Port Anselm, where the Crown ships its silver. The Exchequer wants her stopped before the next shipment.
+  > Mags Tull lights false lanterns to wreck ships on the coast near Port Anselm, where the Crown ships its silver. The Treasury wants her stopped before the next shipment.
 
 - _phases[1]:_ “Tull's cove: At the end of the Strand.”
 
@@ -797,7 +797,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 - _titles[2]:_ “A New Toll at Skell Gap”
 - _description:_
 
-  > Sergeant Crewe is gone, but his men have come back to the toll house at Skell Gap and started charging again. The Exchequer wants them cleared out for good.
+  > Sergeant Crewe is gone, but his men have come back to the toll house at Skell Gap and started charging again. The Treasury wants them cleared out for good.
 
 - _phases[1]:_ “Skell Gap: At the top of the pass.”
 
@@ -823,6 +823,29 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 - _titles[2]:_ “The Lantern Lit Again”
 - _description:_
 
-  > Mags Tull is gone, but someone has lit her lantern again. The Exchequer wants it put out for good.
+  > Mags Tull is gone, but someone has lit her lantern again. The Treasury wants it put out for good.
 
 - _phases[1]:_ “Tull's cove: At the end of the Strand.”
+
+### Contract: The Cassel Ford Pensions
+
+`contract:pension_chest` · data/backer-scenes.ts:699
+
+- _type:_ “Story”
+- _titles[1]:_ “The Cassel Ford Pensions”
+- _description:_
+
+  > The Treasury is three quarters behind on the pensions of the old soldiers of Cassel Ford who live in the Lower Town. Carry 300 silver from the Treasury to the Copper Kettle and pay each soldier their share. The whole Lower Town knows the money is coming.
+
+- _phases[1]:_ “The Treasury Door: Sign for the chest and count it in front of the clerk.”
+- _phases[2]:_
+
+  > Through the Lower Town: Carry the chest down to the Copper Kettle. Someone will try to take it.
+
+- _phases[3]:_ “Paying Out: Pay each soldier their share and get their mark in the Treasury's book.”
+- _expire.title:_ “The pensions went without you”
+- _expire.text:_
+
+  > The pension job lapsed. The Treasury's own guard carried the chest to the Copper Kettle. Hamo Prentice knows the guild let the job go.
+
+- _Sets:_ `vets_pensions_paid` → **A Soldier Who Needs Work** (`vets_comrade`), **The Old Soldiers' Half Year** (`vets_year`); `vets_pensions_lost` → **A Soldier Who Needs Work** (`vets_comrade`), **The Old Soldiers' Half Year** (`vets_year`); `vets_pensions_skipped` → **The Old Soldiers' Half Year** (`vets_year`)

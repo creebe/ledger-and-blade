@@ -15,7 +15,7 @@ _how_ is the instruction; _why_ is the reason given; _available_ is the message 
 
 | ID | title | how | why | available |
 |---|---|---|---|---|
-| `tutorial:orders` | Give an idle member orders | Roster → tap a member → under “This week”, choose Gather rumors, Train or Dock labor. | Members at home can earn Intel, crowns or skill. Otherwise they rest. |  |
+| `tutorial:orders` | Give an idle member orders | Roster → tap a member → under “This week”, choose Gather rumors, Train or Dock labor. | Members at home can earn Intel, silver or skill. Otherwise they rest. |  |
 | `tutorial:gear` | Change someone’s gear | Roster → tap a member → tap a gear slot and pick an item. Buy more in the Armory. | The right weapon or kit for the job can swing the odds a long way. |  |
 | `tutorial:journal` | Read an expedition log | When a squad is home, tap Watch in the week report, or its card on the Contracts tab. | The log shows what went wrong and why, such as a trap that went off because the squad had no tools. | [IF history.length + missions.filter((m) => m.report).length > 0] {true} [ELSE] Finish a mission first [END] |
 
@@ -31,9 +31,9 @@ _how_ is the instruction; _why_ is the reason given; _available_ is the message 
 
 | ID | title | how | why | available |
 |---|---|---|---|---|
-| `tutorial:court` | Court a faction | Realm → Powers of Varrow → “Court them” on any faction. | Standing decides what work you’re offered and what things cost. Very low Exchequer standing can cost you your charter. | [IF influence >= 3] {true} [ELSE] Needs 3 Influence (from contracts and events) [END] |
-| `tutorial:spy` | Learn your rival’s plans | Realm → Rivals → “Learn their plans”. | Hobb & Daughters take contracts, poach members and spread rumors. If you know their plans, you can stop some of it. |  |
-| `tutorial:council` | Take a stance at the Council | Realm → The Council of Varrow → choose Support or Oppose on a decree. | Decrees change prices, pay and the debt for a whole season. You can lobby to change the votes. | [IF council.agenda.length] {true} [ELSE] The Council posts its agenda in week 7 of each season [END] |
+| `tutorial:court` | Court a faction | Realm → Powers of Varrow → “Court them” on any faction. | Standing decides what work you’re offered and what things cost. Very low Treasury standing can cost you your guild license. | [IF influence >= 3] {true} [ELSE] Needs 3 Influence (from contracts and events) [END] |
+| `tutorial:spy` | Learn your rival’s plans | Realm → Rivals → “Learn their plans”. | Hobb & Daughters, your rival guild, take contracts, poach members and spread rumors. If you know their plans, you can stop some of it. |  |
+| `tutorial:council` | Take a stance at the Council | Realm → The Council of Varrow → choose Support or Oppose on a decree. | Decrees are new laws. They change prices, pay and the debt for a whole season. You can lobby to change the votes. | [IF council.agenda.length] {true} [ELSE] The Council posts its agenda in week 7 of each season [END] |
 
 ### Building the guild
 
@@ -42,4 +42,4 @@ _how_ is the instruction; _why_ is the reason given; _available_ is the message 
 | `tutorial:hire` | Hire a recruit | Roster → Hiring Hall → Hire. Watch your weekly costs. | More people means more jobs at once, and the right Profession for each job. |  |
 | `tutorial:build` | Start a building | Hall → Buildings → tap one and Build. Members on “Build” speed it up. | Buildings let you heal, train, spy, travel faster and craft. Each one adds a weekly upkeep. |  |
 | `tutorial:craft` | Craft something | Armory → Workshop. You need a Forge or Stillroom, and materials from missions or the market. | Crafting turns loot into gear for far less than market prices. | [IF (facilities.forge ?? 0) + (facilities.stillroom ?? 0) > 0] {true} [ELSE] Build a Forge or Stillroom first [END] |
-| `tutorial:repay` | Pay down the loan early | Hall → The Loan → Repay. Early payments cut the interest that piles up every week. | If you miss three payments, the Weighhouse seizes everything and the game ends. |  |
+| `tutorial:repay` | Pay down the loan early | Hall → The Loan → Repay. Early payments cut the interest that piles up every week. | If you miss three payments, the lender seizes everything and the game ends. |  |

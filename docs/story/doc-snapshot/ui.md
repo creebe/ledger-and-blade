@@ -37,9 +37,9 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | ID | Line |
 |---|---|
 | `ui/kit/members.tsx#ASSIGNMENTS.1` | Recover fatigue and wounds faster. Small morale gain. |
-| `ui/kit/members.tsx#ASSIGNMENTS.2` | +1 to an attribute every few weeks. Costs crowns each week and adds fatigue. A Training Yard makes it faster and cheaper. |
+| `ui/kit/members.tsx#ASSIGNMENTS.2` | +1 to an attribute every few weeks. Costs silver each week and adds fatigue. A Training Yard makes it faster and cheaper. |
 | `ui/kit/members.tsx#ASSIGNMENTS.3` | +1 Intel per week (+2 for Envoys, Infiltrators and Scouts). |
-| `ui/kit/members.tsx#ASSIGNMENTS.4` | Earn a few crowns, more with higher Might. The work tires them and lowers their morale a little. |
+| `ui/kit/members.tsx#ASSIGNMENTS.4` | Earn a few silver, more with higher Might. The work tires them and lowers their morale a little. |
 | `ui/kit/members.tsx#ASSIGNMENTS.5` | Stay home and watch the hall. Each guard makes theft, arson and attacks on the hall less likely to succeed. Guards also help catch spies. It tires them a little. |
 | `ui/kit/members.tsx#ASSIGNMENTS.6` | Help with construction: each builder adds half a week of progress. Tiring. |
 | `ui/kit/members.tsx#ASSIGNMENTS.7` | Reveal a contract's hidden tags by week's end. Scouts, Skirmishers and Infiltrators reveal all of them; others reveal one. |
@@ -77,7 +77,7 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 
 | ID | Line |
 |---|---|
-| `ui/kit/shortfall.ts#short.1` | [IF res is 'crowns'] [IF what] {what} costs [ELSE] It costs [END] {crowns(need)}, and the treasury holds {crowns(have)}. [ELSE IF res in NAMES] [IF what] {what} needs [ELSE] It needs [END] {need} [DEPENDS ON res] supplies: supplies [OR] intel: Intel [OR] influence: Influence [END], and you have {have}. [ELSE] [IF what] {what} needs [ELSE] It needs [END] {need} {MATERIAL_INFO[res as MaterialId].name}, and you have {have}. [END] |
+| `ui/kit/shortfall.ts#short.1` | [IF res is 'crowns'] [IF what] {what} costs [ELSE] It costs [END] {crowns(need)}, and you have {crowns(have)}. [ELSE IF res in NAMES] [IF what] {what} needs [ELSE] It needs [END] {need} [DEPENDS ON res] supplies: supplies [OR] intel: Intel [OR] influence: Influence [END], and you have {have}. [ELSE] [IF what] {what} needs [ELSE] It needs [END] {need} {MATERIAL_INFO[res as MaterialId].name}, and you have {have}. [END] |
 
 ### ui/kit/visual.tsx
 
@@ -93,7 +93,7 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 |---|---|
 | `ui/panels/Buildings.tsx#BuildingsSection.1` | [IF builders] {builders} member[IF builders > 1] s [END] helping. [ELSE] Assign idle members to Build (Roster) to speed it up. [END] |
 | `ui/panels/Buildings.tsx#FacilityDetail.1` | · upkeep + |
-| `ui/panels/Buildings.tsx#FacilityDetail.2` | Takes about {next.weeks} weeks (faster with builders). Weekly upkeep rises from {upkeep(g)} to {upkeep(g)}{next.upkeep} crowns. |
+| `ui/panels/Buildings.tsx#FacilityDetail.2` | Takes about {next.weeks} weeks (faster with builders). Weekly upkeep rises from {upkeep(g)} to {upkeep(g)}{next.upkeep} silver. |
 | `ui/panels/Buildings.tsx#WorkshopPanel.1` | Finished at the end of the week. Forge: |
 | `ui/panels/Buildings.tsx#WorkshopPanel.2` | a week · Stillroom: |
 | `ui/panels/Buildings.tsx#WorkshopPanel.3` | in the Hall to start crafting here. |
@@ -116,9 +116,10 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `ui/panels/Council.tsx#DecreeCard.2` | The vote is at the end of this week. Stances are locked. |
 | `ui/panels/Council.tsx#DecreeCard.3` | Take a stance to lobby. Factions on your side gain standing with you, more if you win. Factions you outvote lose standing. |
 | `ui/panels/Council.tsx#CouncilSection.1` | [IF c.agenda.length] votes [IF c.voteWeek is g.week] this week [ELSE] in {weeks((c.voteWeek ?? g.week) - g.week + 1)} [END] [ELSE] next agenda in {wk(untilAgenda)} [END] |
-| `ui/panels/Council.tsx#CouncilSection.2` | . A decree needs more seats for than against. |
-| `ui/panels/Council.tsx#CouncilSection.3` | The Council is not sitting. It posts an agenda in the seventh week of each season and votes at the end of the season. |
-| `ui/panels/Council.tsx#CouncilSection.4` | [IF h.player]  · you [IF h.player > 0] supported [ELSE] opposed [END] it [END] |
+| `ui/panels/Council.tsx#CouncilSection.2` | The city council votes on new laws, called decrees. It has nine seats: |
+| `ui/panels/Council.tsx#CouncilSection.3` | . A decree needs more seats for than against. |
+| `ui/panels/Council.tsx#CouncilSection.4` | The Council is not sitting. It posts an agenda in the seventh week of each season and votes at the end of the season. |
+| `ui/panels/Council.tsx#CouncilSection.5` | [IF h.player]  · you [IF h.player > 0] supported [ELSE] opposed [END] it [END] |
 
 ### ui/panels/DateCard.tsx
 
@@ -156,7 +157,7 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 |---|---|
 | `ui/playtest/context.ts#sheetLabel.1` | [IF c] Prep: `contract:{c.templateId}` “{c.title}” [ELSE] Prep: {contractId} (no longer on the board) [END] |
 | `ui/playtest/context.ts#sheetLabel.2` | [IF m] Expedition log: `contract:{m.contract.templateId}` “{m.contract.title}” [ELSE] Expedition log: {id} [END] |
-| `ui/playtest/context.ts#captureContext.1` | `contract:{c.templateId}` “{c.title}”, {c.reward} crowns, threat {c.threat}, `site:{ex.site}` {ex.length}, squad {c.minSquad}–{c.maxSquad}, expires week {c.expiresWeek}[IF c.story] , story [END] |
+| `ui/playtest/context.ts#captureContext.1` | `contract:{c.templateId}` “{c.title}”, {c.reward} silver, threat {c.threat}, `site:{ex.site}` {ex.length}, squad {c.minSquad}–{c.maxSquad}, expires week {c.expiresWeek}[IF c.story] , story [END] |
 | `ui/playtest/context.ts#captureContext.2` | {loanStillDue(l)} due week {l.dueWeek} (in {Math.max(0, l.dueWeek - g.week)} wk) to {l.lender}, {l.principal} owed[IF l.missed] , {l.missed} missed [END] |
 | `ui/playtest/context.ts#captureContext.3` | `date:{d.def.id}`, in {d.weeksLeft} week[IF d.weeksLeft is 1]  [ELSE] s [END] |
 
@@ -183,7 +184,7 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `ui/screens/Armory.tsx#ArmoryScreen.7` | All the goods above go to the market at once. Materials stay in the stores. |
 | `ui/screens/Armory.tsx#ArmoryScreen.8` | Sold the goods for {crowns(v)}. |
 | `ui/screens/Armory.tsx#ArmoryScreen.9` | Sell it all · |
-| `ui/screens/Armory.tsx#ArmoryScreen.10` | Stock changes weekly, and better goods appear as your renown grows. Weak coin raises prices, and Weighhouse friendship lowers them. |
+| `ui/screens/Armory.tsx#ArmoryScreen.10` | Stock changes weekly, and better goods appear as your renown grows. Weak coin raises prices, and good standing with the lender lowers them. |
 | `ui/screens/Armory.tsx#ArmoryScreen.11` | [IF owned] You already own {owned}. It goes into Inventory. Equip it from a member's Gear. [ELSE] It goes into Inventory. Equip it from a member's Gear. [END] |
 | `ui/screens/Armory.tsx#ArmoryScreen.12` | Bought {def.name} for {crowns(price)}. Equip it from a member's Gear. |
 | `ui/screens/Armory.tsx#ArmoryScreen.13` | The armory is empty. |
@@ -230,34 +231,34 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `ui/screens/Hall.tsx#alerts.2` | Loan payment of {crowns(owed)} due [IF inWeeks <= 0] this week [ELSE] next week [END]. |
 | `ui/screens/Hall.tsx#alerts.3` | Missed loan payments: {l.missed} of 3. |
 | `ui/screens/Hall.tsx#alerts.4` | In the red for {plural(g.insolventWeeks, 'week')}. At 4, the guild is bankrupt. |
-| `ui/screens/Hall.tsx#alerts.5` | Charter in danger: {plural(6 - g.charterWeeks, 'week')} left to fix it. |
-| `ui/screens/Hall.tsx#alerts.6` | Heat is {g.heat}. The Exchequer is watching. |
+| `ui/screens/Hall.tsx#alerts.5` | Guild license in danger: {plural(6 - g.charterWeeks, 'week')} left to fix it. |
+| `ui/screens/Hall.tsx#alerts.6` | Heat is {g.heat}. The Treasury is watching. |
 | `ui/screens/Hall.tsx#alerts.7` | {plural(back.length, 'squad')} [IF back.length is 1] is [ELSE] are [END] due home at the end of this week. |
 | `ui/screens/Hall.tsx#alerts.8` | Supplies are low ({g.supplies}). Buy more at the Armory. |
 | `ui/screens/Hall.tsx#alerts.9` | Story contract available: "{story.title}". |
 | `ui/screens/Hall.tsx#dueWhen.1` | [IF l.dueWeek <= week] this week [ELSE IF l.dueWeek is week + 1] next week [ELSE] in {weeks(l.dueWeek - week)} [END] |
 | `ui/screens/Hall.tsx#aheadLine.1` | The next payment is already covered, so this counts toward the one after. |
-| `ui/screens/Hall.tsx#aheadLine.2` | [IF left is 0] This covers the next payment of {crowns(now)}, so the Weighhouse takes nothing on the day. [ELSE] The next payment falls from {crowns(now)} to {crowns(left)}. [END] |
+| `ui/screens/Hall.tsx#aheadLine.2` | [IF left is 0] This covers the next payment of {crowns(now)}, so the lender takes nothing on the day. [ELSE] The next payment falls from {crowns(now)} to {crowns(left)}. [END] |
 | `ui/screens/Hall.tsx#HallScreen.1` | This week so far |
 | `ui/screens/Hall.tsx#HallScreen.2` | [IF loanStillDue(loan) > 0] {crowns(loanStillDue(loan))} due [ELSE] nothing due [END] |
 | `ui/screens/Hall.tsx#HallScreen.3` | The projection counts known costs and the listed pay of squads already in the field. It assumes every job succeeds. Supplies are bought separately. |
-| `ui/screens/Hall.tsx#HallScreen.4` | "Waits": the coin will be short on the day, but a squad is still away, so the Weighhouse holds off until it's home, for up to three weeks. |
-| `ui/screens/Hall.tsx#HallScreen.5` | "Missed": the coin will be short on the day. A missed payment adds 20 crowns to the debt, and a third missed payment means ruin. |
+| `ui/screens/Hall.tsx#HallScreen.4` | "Waits": the coin will be short on the day, but a squad is still away, so the lender holds off until it's home, for up to three weeks. |
+| `ui/screens/Hall.tsx#HallScreen.5` | "Missed": the coin will be short on the day. A missed payment adds 20 silver to the debt, and a third missed payment means ruin. |
 | `ui/screens/Hall.tsx#HallScreen.6` | Supplies run out |
 | `ui/screens/Hall.tsx#HallScreen.7` | [IF proj.find((p) => p.hungry)!.week is g.week] this week [ELSE] in {weeks(proj.find((p) => p.hungry)!.week - g.week)} [END] |
 | `ui/screens/Hall.tsx#HallScreen.8` | . Then people at home go hungry. Buy more at the Armory. |
 | `ui/screens/Hall.tsx#HallScreen.9` | Last week in detail |
-| `ui/screens/Hall.tsx#HallScreen.10` | You owe the Weighhouse |
+| `ui/screens/Hall.tsx#HallScreen.10` | You owe the lender |
 | `ui/screens/Hall.tsx#HallScreen.11` | % interest per week. |
 | `ui/screens/Hall.tsx#HallScreen.12` | [IF loan.dueWeek <= g.week] at the end of this week [ELSE] {dueWhen(loan, g.week)} [END] |
 | `ui/screens/Hall.tsx#HallScreen.13` | The payment due |
-| `ui/screens/Hall.tsx#HallScreen.14` | [IF loanStillDue(loan) > 0] You've paid {crowns(Math.floor(loan.paidAhead!))} early, which comes off the {crowns(Math.min(loan.paymentDue, Math.ceil(loan.principal)))} due. [ELSE] You've paid {crowns(Math.floor(loan.paidAhead!))} early. The Weighhouse counts it toward the next payment, so nothing is owed on the day. [END] |
-| `ui/screens/Hall.tsx#HallScreen.15` | Repay {n} crowns early? |
+| `ui/screens/Hall.tsx#HallScreen.14` | [IF loanStillDue(loan) > 0] You've paid {crowns(Math.floor(loan.paidAhead!))} early, which comes off the {crowns(Math.min(loan.paymentDue, Math.ceil(loan.principal)))} due. [ELSE] You've paid {crowns(Math.floor(loan.paidAhead!))} early. The lender counts it toward the next payment, so nothing is owed on the day. [END] |
+| `ui/screens/Hall.tsx#HallScreen.15` | Repay {n} silver early? |
 | `ui/screens/Hall.tsx#HallScreen.16` | Your debt falls from {Math.ceil(loan.principal)} to {Math.ceil(loan.principal - n)}, saving about {crowns(Math.round(n * loan.weeklyRate * 10) / 10)} interest every week. |
 | `ui/screens/Hall.tsx#HallScreen.17` | Make sure you can still cover weekly costs: {crowns(weeklyWages(g) + upkeep(g))}. |
-| `ui/screens/Hall.tsx#HallScreen.18` | [IF g.crowns < loan.principal] Need {Math.ceil(loan.principal)} crowns to clear the debt [END] |
+| `ui/screens/Hall.tsx#HallScreen.18` | [IF g.crowns < loan.principal] Need {Math.ceil(loan.principal)} silver to clear the debt [END] |
 | `ui/screens/Hall.tsx#HallScreen.19` | Clear the whole debt? |
-| `ui/screens/Hall.tsx#HallScreen.20` | The Weighhouse returns your note. The guild owes nothing more. |
+| `ui/screens/Hall.tsx#HallScreen.20` | The lender returns your note. The guild owes nothing more. |
 | `ui/screens/Hall.tsx#HallScreen.21` | Paying early cuts the weekly interest and counts toward the next payment. If you miss 3 payments, the guild is bankrupt. |
 | `ui/screens/Hall.tsx#HallScreen.22` | The guild is debt-free. |
 | `ui/screens/Hall.tsx#HallScreen.23` | Show older dispatches |
@@ -281,17 +282,17 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `ui/screens/Realm.tsx#RealmScreen.7` | [IF id is 'ostranders' and not g.flags.ostranders_open] This also tells Factor Vorn you are open to bank work. [ELSE] You can court each faction once a week. [END] |
 | `ui/screens/Realm.tsx#RealmScreen.8` | [IF g.petitioned.includes(id)] Petitioned this week [ELSE] Court them (+6) · {PETITION_COST} Influence [END] |
 | `ui/screens/Realm.tsx#RealmScreen.9` | [IF g.heat >= 60] bad [ELSE IF g.heat >= 30] mid [ELSE] good [END] |
-| `ui/screens/Realm.tsx#RealmScreen.10` | /100. Shady work raises Heat. Above 30, audits start; above 80, Exchequer standing falls weekly; at 100, your charter is in danger. |
+| `ui/screens/Realm.tsx#RealmScreen.10` | /100. Shady work raises Heat. Above 30, audits start; above 80, Treasury standing falls weekly; at 100, your guild license is in danger. |
 | `ui/screens/Realm.tsx#RealmScreen.11` | [IF g.heat is 0] No Heat to cool. [ELSE] {short(g, 'influence', HEAT_COST, 'Greasing palms')} [END] |
 | `ui/screens/Realm.tsx#RealmScreen.12` | Grease some palms? |
-| `ui/screens/Realm.tsx#RealmScreen.13` | You pay off Exchequer clerks. Heat falls from {g.heat} to {Math.max(0, g.heat - 12)}. |
+| `ui/screens/Realm.tsx#RealmScreen.13` | You pay off Treasury clerks. Heat falls from {g.heat} to {Math.max(0, g.heat - 12)}. |
 | `ui/screens/Realm.tsx#RealmScreen.14` | Grease palms (−12 Heat) · |
 | `ui/screens/Realm.tsx#RealmScreen.15` | on guard · Spymaster's Den level |
 | `ui/screens/Realm.tsx#RealmScreen.16` | Assign members to Guard the hall to stop thieves, arsonists and attackers. A Den helps catch spies. |
 | `ui/screens/Realm.tsx#RealmScreen.17` | Search the hall for spies? |
 | `ui/screens/Realm.tsx#RealmScreen.18` | Your people go through the hall and question the new faces. Any rival's spy has a good chance of being found. |
 | `ui/screens/Realm.tsx#RealmScreen.19` | Search the hall for spies · |
-| `ui/screens/Realm.tsx#spyBody.hobbs.1` | Your informants will learn what the Hobbs intend this week: a contract they want, a member they are courting, or rumors they are spreading. Some plans can then be countered. |
+| `ui/screens/Realm.tsx#spyBody.hobbs.1` | Your informants will learn what Hobb & Daughters intend this week: a contract they want, a member they are courting, or rumors they are spreading. Some plans can then be countered. |
 | `ui/screens/Realm.tsx#spyBody.ninth.1` | Your informants will learn what the Ninth intend this week: a contract they want, or one of your people Mayne is trying to hire. Both can be dealt with. |
 | `ui/screens/Realm.tsx#spyBody.assay.1` | Your informants will learn whether the Assay Office means to take a contract or inspect your stillroom this week. An inspection can be put off. |
 | `ui/screens/Realm.tsx#RivalCard.1` | Contracts taken from under you: |
@@ -301,7 +302,7 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `ui/screens/Realm.tsx#RivalCard.5` | · your spy is inside |
 | `ui/screens/Realm.tsx#RivalCard.6` | [IF feudStage(g, id) is 2] bad [ELSE IF feudStage(g, id) is 1] mid [ELSE] good [END] |
 | `ui/screens/Realm.tsx#RivalCard.7` | Their plan for this week fails. |
-| `ui/screens/Realm.tsx#RivalCard.8` | [IF counter.influence] Costs {counter.influence} Influence · you have {g.influence} [ELSE IF counter.intel] Costs {counter.intel} Intel · you have {g.intel} [ELSE] Costs {counter.crowns} crowns · you have {g.crowns} [END] |
+| `ui/screens/Realm.tsx#RivalCard.8` | [IF counter.influence] Costs {counter.influence} Influence · you have {g.influence} [ELSE IF counter.intel] Costs {counter.intel} Intel · you have {g.intel} [ELSE] Costs {counter.crowns} silver · you have {g.crowns} [END] |
 | `ui/screens/Realm.tsx#RivalCard.9` | Countered. Their plan for this week fails. |
 | `ui/screens/Realm.tsx#RivalCard.10` | Take the contract yourself before the week ends to deny it to them. |
 | `ui/screens/Realm.tsx#RivalCard.11` | Learn their plans this week · |
@@ -328,9 +329,9 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 |---|---|
 | `ui/screens/Title.tsx#NewGuild.1` | A New Guild |
 | `ui/screens/Title.tsx#NewGuild.2` | Each new guild gets a different start. |
-| `ui/screens/Title.tsx#NewGuild.3` | crowns in hand · |
-| `ui/screens/Title.tsx#NewGuild.4` | owed to the Weighhouse · |
-| `ui/screens/Title.tsx#NewGuild.5` | The state of Varrow |
+| `ui/screens/Title.tsx#NewGuild.3` | supplies. You owe |
+| `ui/screens/Title.tsx#NewGuild.4` | silver to the lender, the merchants who lent you the money for the hall. Your people: |
+| `ui/screens/Title.tsx#NewGuild.5` | The state of the city |
 | `ui/screens/Title.tsx#NewGuild.6` | Found the guild |
 | `ui/screens/Title.tsx#NewGuild.7` | Roll a different start |
 | `ui/screens/Title.tsx#NewGuild.8` | Read the prologue again |
@@ -354,7 +355,7 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | ID | Line |
 |---|---|
 | `ui/sheets/DateSheet.tsx#DateSheet.1` | A Date is a day on the guild's calendar with targets to meet. If you meet every target by then, you get the reward. If you miss any of them, you pay the cost. Events can sometimes cancel a Date. |
-| `ui/sheets/DateSheet.tsx#DateSheet.2` | If nothing changes, the treasury will hold about |
+| `ui/sheets/DateSheet.tsx#DateSheet.2` | If nothing changes, you will have about |
 | `ui/sheets/DateSheet.tsx#DateSheet.3` | when that week closes. |
 | `ui/sheets/DateSheet.tsx#DateSheet.4` | If you meet it |
 | `ui/sheets/DateSheet.tsx#DateSheet.5` | If you miss it |
@@ -379,7 +380,7 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `ui/sheets/EndWeekSheet.tsx#EndWeekSheet.10` | The Council votes. |
 | `ui/sheets/EndWeekSheet.tsx#EndWeekSheet.11` | in wages and upkeep |
 | `ui/sheets/EndWeekSheet.tsx#EndWeekSheet.12` | [IF loanDue] [IF loanStillDue(loanDue) > 0] , plus the loan payment of {crowns(loanStillDue(loanDue))} [ELSE] . The loan payment due this week was paid early [END] [END] |
-| `ui/sheets/EndWeekSheet.tsx#EndWeekSheet.13` | . The treasury should close the week at about |
+| `ui/sheets/EndWeekSheet.tsx#EndWeekSheet.13` | . You should end the week with about |
 
 ### ui/sheets/EventCard.tsx
 
@@ -387,6 +388,7 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 |---|---|
 | `ui/sheets/EventCard.tsx#pick.1` | [IF failCost.length and not cost.length] If the check fails, it costs {joinParts(failCost)}. [END] |
 | `ui/sheets/EventCard.tsx#pick.2` | This choice spends from the guild. |
+| `ui/sheets/EventCard.tsx#pick.3` | [IF cost.length] Costs {joinParts(cost)}[IF c.effects.crowns and c.effects.crowns < 0]  · your silver {g.crowns} → {g.crowns}{c.effects.crowns} [END] [END] |
 | `ui/sheets/EventCard.tsx#EventCard.1` | · setting out for |
 | `ui/sheets/EventCard.tsx#EventCard.2` | [IF chk.who]  ({chk.who.split(' ')[0]} tries) [ELSE IF mission]  [ELSE]  (your people are all away) [END] |
 
@@ -405,20 +407,20 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | ID | Line |
 |---|---|
 | `ui/sheets/HelpSheet.tsx#HelpSheet.1` | Ledger & Blade |
-| `ui/sheets/HelpSheet.tsx#HelpSheet.2` | , a guild for hire in Varrow. The Crown owes Ostrander's bank more than it can pay, and that debt drives the city's politics. Each turn is one week. Make your plans, then press |
+| `ui/sheets/HelpSheet.tsx#HelpSheet.2` | , a guild for hire in Varrow, the capital. The Crown, the king's government, owes Ostrander's, a foreign bank, more than it can pay. That debt drives the city's politics. Money is counted in silver. Each turn is one week. Make your plans, then press |
 | `ui/sheets/HelpSheet.tsx#HelpSheet.3` | . Everything you planned happens at once. |
 | `ui/sheets/HelpSheet.tsx#HelpSheet.4` | Reading the colors |
 | `ui/sheets/HelpSheet.tsx#HelpSheet.5` | Tags show what you'll face. A dashed “?” tag is still unknown. |
 | `ui/sheets/HelpSheet.tsx#HelpSheet.6` | Odds: good, uncertain and poor. |
-| `ui/sheets/HelpSheet.tsx#HelpSheet.7` | You pay wages, hall upkeep and supplies every week. A payment on your Weighhouse loan is due every four weeks. The guild is finished if you can't pay wages four weeks in a row, or if you miss three loan payments. The Hall shows what your coin will be over the next four weeks. |
+| `ui/sheets/HelpSheet.tsx#HelpSheet.7` | You pay wages, hall upkeep and supplies every week. A payment on your loan is due every four weeks. The guild is finished if you can't pay wages four weeks in a row, or if you miss three loan payments. The Hall shows what your coin will be over the next four weeks. |
 | `ui/sheets/HelpSheet.tsx#HelpSheet.8` | Each contract on the board is a trip to a place on the map, with a route and a goal at the end. Open one to plan it. You choose who goes, where each of them walks in the line, and what goes in the pack. You also set their standing orders. Once the squad leaves, you can't change them. |
 | `ui/sheets/HelpSheet.tsx#HelpSheet.9` | The odds come from playing out your exact plan a few hundred times against the dangers you know about. They change when you change the squad, a position, the pack or an order. Tap |
 | `ui/sheets/HelpSheet.tsx#HelpSheet.10` | to see how those trips went and who was most likely to die. A “?” danger is tried each way it could turn out, so some odds show as a range. The board shows the odds for the squad the plan suggests. Odds stay between 3% and 97%, because a scene at the door can still change things. |
 | `ui/sheets/HelpSheet.tsx#HelpSheet.11` | Tags and preparation |
 | `ui/sheets/HelpSheet.tsx#HelpSheet.12` | Enemies and places have |
 | `ui/sheets/HelpSheet.tsx#HelpSheet.13` | . Armored enemies resist blades and take extra damage from hammers. Fireborn resist fire and take extra damage from frost. Cold drains endurance unless someone packs furs. Weapons, oils, salts and other kit counter tags. A “?” tag is a danger you haven't found out yet. Spend Intel or send a Scout ahead to reveal it, so you know what to pack and who to send. |
-| `ui/sheets/HelpSheet.tsx#HelpSheet.14` | Members get tired and wounded, gain levels, and can die for good. Wounded and exhausted members do badly, so rest them. Members at home can train, gather rumors for Intel, work the docks, or scout a contract. Unpaid or unhappy members lose loyalty. Hobb & Daughters try to hire away members with low loyalty. |
-| `ui/sheets/HelpSheet.tsx#HelpSheet.15` | Most contracts raise your standing with one faction and lower it with another. Watch your standing with the Exchequer (who holds your charter), the Weighhouse, Ostrander's and the Lower Town. Keep your Heat low: shady work raises it, and at 100 your charter is in danger. The Debt tab on the Realm screen shows the Crown's arrears, the bank's hold on the city, unrest and trust in the coin. |
+| `ui/sheets/HelpSheet.tsx#HelpSheet.14` | Members get tired and wounded, gain levels, and can die for good. Wounded and exhausted members do badly, so rest them. Members at home can train, gather rumors for Intel, work the docks, or scout a contract. Unpaid or unhappy members lose loyalty. Hobb & Daughters, a rival guild, try to hire away members with low loyalty. |
+| `ui/sheets/HelpSheet.tsx#HelpSheet.15` | Most contracts raise your standing with one faction and lower it with another. Watch your standing with the Treasury (the Crown office that issues your guild license), the lender (the merchants who hold your loan), Ostrander's (the bank) and the Lower Town (the poor district below the walls). Keep your Heat low: shady work raises it, and at 100 your guild license is in danger. The Debt tab on the Realm screen shows how late the Crown is with its payments, how much of the city the bank controls, how angry the Lower Town is and how much people trust the Crown's coins. |
 
 ### ui/sheets/Journal.tsx
 
@@ -530,9 +532,9 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `ui/sheets/PrepSheet.tsx#setPack.1` | The pack is full. It holds {EXP_TUNING.packSlots} slots. |
 | `ui/sheets/PrepSheet.tsx#setOut.1` | Send a squad of {squad.length} to {info.siteName}? |
 | `ui/sheets/PrepSheet.tsx#setOut.2` | {squad.map(first).join(', ')}: {info.goalText}. They should be away about [IF info.weeks is 1] a week [ELSE] {info.weeks} weeks [END], and leave the yard at the end of this one. |
-| `ui/sheets/PrepSheet.tsx#setOut.3` | Their wages while away: about {wages} crowns. |
+| `ui/sheets/PrepSheet.tsx#setOut.3` | Their wages while away: about {wages} silver. |
 | `ui/sheets/PrepSheet.tsx#setOut.4` | Once they leave, you can't send them new orders. They follow their standing orders. |
-| `ui/sheets/PrepSheet.tsx#setOut.5` | [IF cost] {cost} crowns of supplies to buy · treasury {g.crowns} → {g.crowns - cost} [END] |
+| `ui/sheets/PrepSheet.tsx#setOut.5` | [IF cost] {cost} silver of supplies to buy · your silver {g.crowns} → {g.crowns - cost} [END] |
 | `ui/sheets/PrepSheet.tsx#setOut.6` | The squad is getting ready in the yard. They leave for {info.siteName} at the end of the week. |
 | `ui/sheets/PrepSheet.tsx#PrepSheet.2` | The odds show once the squad has at least |
 | `ui/sheets/PrepSheet.tsx#PrepSheet.3` | Chance of a death |
@@ -576,7 +578,7 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 |---|---|
 | `ui/sheets/WeekReport.tsx#WeekReport.1` | The week's end |
 | `ui/sheets/WeekReport.tsx#WeekReport.2` | No change to your resources. |
-| `ui/sheets/WeekReport.tsx#WeekReport.3` | Where the crowns went |
+| `ui/sheets/WeekReport.tsx#WeekReport.3` | Where the silver went |
 | `ui/sheets/WeekReport.tsx#WeekReport.4` | From the field |
 | `ui/sheets/WeekReport.tsx#WeekReport.5` | A quiet week. |
 
@@ -584,7 +586,7 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 
 | ID | Line |
 |---|---|
-| `App.tsx#TopBar.1` | Crowns. Weekly costs: {burn} (wages {weeklyWages(g)} + upkeep {upkeep(g)}). |
+| `App.tsx#TopBar.1` | Silver. Weekly costs: {burn} (wages {weeklyWages(g)} + upkeep {upkeep(g)}). |
 | `App.tsx#TopBar.2` | Supplies. {living(g).filter((m) => m.status is not 'mission').length} eaten per week at home; squads carry their own. |
 | `App.tsx#TopBar.3` | Intel. Reveal hidden tags and rival plans. |
 | `App.tsx#TopBar.4` | Influence. Court factions and cool Heat. |

@@ -6,13 +6,13 @@ Lady Honora Aske. The family silver, before the bank's assessors arrive.
 
 `aske_plate` · Story beat 16 · data/cast.ts:503
 
-**When:** Weeks 17–22; after Quarter Day (`quarter_day`); needs alive: Lady Honora Aske; 45% a week inside the window.
+**When:** Weeks 17–22; after The Crown's Payment Day (`quarter_day`); needs alive: Lady Honora Aske; 45% a week inside the window.
 
 **Reads:** `silver_lost` (set by contract **The Crown's Last Silver** (`silver_convoy`)).
 
 _Speaker: Lady Honora Aske_
 
-> An old carriage stops outside the hall. A noblewoman in a mended coat climbs down.
+> An old carriage stops outside the hall. A noblewoman in a mended coat climbs down. Her family is one of the Fourteen, the noble families who founded Varrow.
 >
 > "Honora Aske. Lady Aske, if you like.[IF silver_lost]  Since the Crown missed its payment, the bank has started listing what it's owed. They reach Aske next week." [ELSE]  The bank is listing what it will take if the Crown ever misses a payment. They reach Aske next month." [END]
 >
@@ -53,7 +53,7 @@ _Speaker: Lady Honora Aske_
 
 #### Story contract: The Aske Silver
 
-`contract:aske_plate` · data/contracts.ts:779
+`contract:aske_plate` · data/contracts.ts:781
 
 - _type:_ “Story”
 - _titles[1]:_ “The Aske Silver”

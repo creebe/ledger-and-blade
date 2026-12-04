@@ -383,7 +383,7 @@ _Source: expeditions/data/content.ts:164 onward._
 | `good:kiln_core` | Kiln core | The furnace heart of the Kiln Engine. The college pays well to get it back. |
 | `good:brandy` | Bonded brandy | Brandy taken from the Quays before the duty was paid on it. |
 | `good:rudd_book` | Rudd's book | Lew Rudd's ledger of who hired whom, for what and when. The watch will pay for it, and so will the people named in it. |
-| `good:ore` | Silver ore | Gray rock with a shine in it, from the Kell veins. The Weighhouse assays it and pays by the sack. |
+| `good:ore` | Silver ore | Gray rock with a shine in it, from the Kell mines. The lender assays it and pays by the sack. |
 | `good:moyle_takings` | Moyle's takings | Six years of silver from the Trevick vein, in Gaffer Moyle's chest. |
 | `good:pan_salt` | Pan salt | White salt boiled off the Saltfens pans and pressed into cakes. Kitchens and Saint Oda's buy it. |
 | `good:tusks` | The Dean's tusks | Two yellow tusks as long as a forearm. The college buys them. |

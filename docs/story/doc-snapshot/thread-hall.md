@@ -4,28 +4,28 @@ Jory Abbot and the members. The guild's own people: Jory, the dead, wages, Legen
 
 ### A Tavern Brawl
 
-`brawl` · Follow-up · data/events.ts:576
+`brawl` · Follow-up · data/events.ts:578
 
 **When:** picks a member where m.status is 'idle'; random draw, weight 2; not again for 6 weeks.
 
-> {member full name} has thrown a Weighhouse clerk through the front window of the Copper Kettle.[IF m.traits.includes('hotheaded')]  It is their temper again. [END] The clerk wants compensation, and the watch wants to talk to you.
+> {member full name} has thrown a clerk from the lender through the front window of the Copper Kettle.[IF m.traits.includes('hotheaded')]  It is their temper again. [END] The clerk wants compensation, and the watch wants to talk to you.
 
-- **Pay the damages** · _−25 crowns_ · (needs crowns: 25) · `brawl/root/c1`
+- **Pay the damages** · _−25 silver_ · (needs crowns: 25) · `brawl/root/c1`
   “You pay the glazier and the clerk, and the watch drops the matter.”
-- **Dock {member}'s wages** · _{member}: loyalty −12. Weighhouse +2_ · `brawl/root/c2`
+- **Dock {member}'s wages** · _{member}: loyalty −12. Lender +2_ · `brawl/root/c2`
   “They accept it, but they resent it.”
-- **Stand by {member}** · _Weighhouse −4, Heat +3. {member}: loyalty +10. Everyone: morale +4_ · `brawl/root/c3`
-  “Your crew cheer. The Weighhouse sends a letter of complaint.”
+- **Stand by {member}** · _Lender −4, Heat +3. {member}: loyalty +10. Everyone: morale +4_ · `brawl/root/c3`
+  “Your crew cheer. The lender sends a letter of complaint.”
 
 ### A Matter of Wages
 
-`raise` · Follow-up · data/events.ts:590
+`raise` · Follow-up · data/events.ts:592
 
 **When:** picks a member where m.status is 'idle' and (m.traits.includes('greedy') or m.level >= 3); random draw, weight 1.5; not again for 10 weeks.
 
 _Speaker: Your member_
 
-> {member full name} catches you in the counting-room. "I've bled for this guild[IF m and m.missions > 0]  on {m.missions} contract[IF m.missions > 1] s [END] [END], and I hear Hobb's people get two crowns a week more than I do."
+> {member full name} catches you in the counting-room. "I've bled for this guild[IF m and m.missions > 0]  on {m.missions} contract[IF m.missions > 1] s [END] [END], and I hear Hobb's people get two silver a week more than I do."
 
 - **Grant the raise** · _{member}: wage +2/week, loyalty +15_ · `raise/root/c1`
   “They go back to work pleased.”
@@ -37,13 +37,13 @@ _Speaker: Your member_
 
 ### A Letter from Home
 
-`homesick` · Follow-up · data/events.ts:613
+`homesick` · Follow-up · data/events.ts:615
 
 **When:** picks a member where m.status is 'idle'; random draw, weight 1.2; not again for 12 weeks.
 
 > A letter comes for {member full name}. Their mother is ill in Harrowmere, and the physician wants paying before he'll come out.
 
-- **Pay the physician** · _−20 crowns. {member}: loyalty +20, morale +10_ · (needs crowns: 20) · `homesick/root/c1`
+- **Pay the physician** · _−20 silver. {member}: loyalty +20, morale +10_ · (needs crowns: 20) · `homesick/root/c1`
   “{member} thanks you and sends the money home.”
 - **Give them time off** · _{member}: fatigue cleared, health −20, morale +5_ · `homesick/root/c2`
   “They ride to Harrowmere to see their mother. The journey wears them down, but they come back grateful.”
@@ -52,7 +52,7 @@ _Speaker: Your member_
 
 ### Bad Nights
 
-`nightmares` · Follow-up · data/events.ts:626
+`nightmares` · Follow-up · data/events.ts:628
 
 **When:** when members.some((m) => m.status is 'dead' and (m.diedWeek ?? -99) >= week - 6); picks a member where m.status is 'idle' and m.missions > 0 and members.some((d) => d.status is 'dead' and (d.diedWeek ?? -99) >= week - 6); random draw, weight 3; not again for 8 weeks.
 
@@ -68,7 +68,7 @@ _Speaker: Your member_
 
 ### A Volunteer
 
-`volunteer` · Follow-up · data/events.ts:726
+`volunteer` · Follow-up · data/events.ts:728
 
 **When:** when lowertown standing >= 10; random draw, weight 1.2; not again for 10 weeks.
 
@@ -91,7 +91,7 @@ _Speaker: Jory Abbot_
 >
 > "The guildmaster before last struck the dead through," he says. "The one after him hung their names in the hall. Which would you like?"
 
-- **Hang their names in the hall** · _−15 crowns. Everyone: morale +8_ · (needs crowns: 15) · `jory_page/root/c1`
+- **Hang their names in the hall** · _−15 silver. Everyone: morale +8_ · (needs crowns: 15) · `jory_page/root/c1`
   “Jory paints the names on a board in the hall. People stop to read it on their way out to a job.”
 - **Strike them through** · _Everyone: morale −3_ · `jory_page/root/c2`
   “He strikes the page through with a ruler.”
@@ -125,8 +125,8 @@ One line about one week in four, in the week report.
 
 | ID | text | when |
 |---|---|---|
-| `jory:j_candles` | Jory says there are fewer than sixty crowns in the strongbox. | when crowns < 60 |
-| `jory:j_loan` | Jory reminds you that the Weighhouse payment is due this week. | when loans.some((l) => l.dueWeek - week <= 1 and loanStillDue(l) > 0) |
+| `jory:j_candles` | Jory says there is less than sixty silver in the strongbox. | when crowns < 60 |
+| `jory:j_loan` | Jory reminds you that the loan payment is due this week. | when loans.some((l) => l.dueWeek - week <= 1 and loanStillDue(l) > 0) |
 | `jory:j_watch` | Jory says a man from the watch has walked past the hall four times today. The guild's Heat is drawing attention. | when heat >= 40 |
 | `jory:j_renown` | Jory says more people in Varrow know the guild's name now. Its renown is growing. | when renown >= 15 |
 | `jory:j_candle` | Jory has left a candle burning in the hall for the dead. | when members.some((m) => m.status is 'dead' and (m.diedWeek ?? -99) >= week - 1) |
@@ -139,5 +139,5 @@ One line about one week in four, in the week report.
 | `jory:j_back_door` | Jory has put a second bolt on the stores door. Supplies keep going missing while the Mudlarks are against you. | when (mudlarks standing ?? 0) <= -25 |
 | `jory:j_lines` | Jory has brought the ledger up to date. He says the books balance. |  |
 | `jory:j_stove` | Jory says this is the coldest the hall has been in years. Supplies cost more in winter. | when (week - 1) % 48 >= 36 |
-| `jory:j_hobbs` | Jory says one of the Hobb girls has watched the hall from the Copper Kettle all week. The Hobbs are after your contracts. | when hobbs active and hobbs aggression >= 0.6 |
+| `jory:j_hobbs` | Jory says one of the Hobb girls has watched the hall from the Copper Kettle all week. Hobb & Daughters, a rival guild, are after your contracts. | when hobbs active and hobbs aggression >= 0.6 |
 | `jory:j_mayne` | Jory says Captain Mayne bought him a drink and tried to recruit him. | when ninth_active and mayne status is 'alive' |

@@ -21,18 +21,18 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > The realm owes Ostrander's bank four million crowns from the war. The Crown pays it back in quarterly installments.
+  > The Crown, the king's government, owes Ostrander's, a foreign bank, four million silver from the war. It pays the bank back four times a year.
 
 - _source:_ “Common talk in every tavern.”
 - _unlock:_ when true
 
-#### Guild charters
+#### Guild licenses
 
 `codex:charters` · data/codex.ts:46
 
 - _text:_
 
-  > A charter from the Exchequer lets a guild take armed, paid work anywhere in the realm. Your charter is in danger if your Heat reaches 100 or your Exchequer standing falls to −60.
+  > A guild license from the Treasury, the Crown office that runs the realm's money, lets a guild take armed, paid work anywhere in the realm. Your guild license is in danger if your Heat reaches 100 or your Treasury standing falls to −60.
 
 - _source:_ “It hangs on your wall.”
 - _unlock:_ when true
@@ -49,7 +49,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _source:_
 
-  > [IF (someone(s, (m) => m.traits.includes('veteran')))] Told by {v.name}, who was there. [ELSE] A veteran singing for coppers outside the Copper Kettle. [END]
+  > [IF (someone(s, (m) => m.traits.includes('veteran')))] Told by {v.name}, who was there. [ELSE] A veteran singing for coins outside the Copper Kettle. [END]
 
 - _unlock:_ when someone(s, (m) => m.traits.includes('veteran')) or crier(s, 'veteran_song')
 
@@ -120,7 +120,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > Silver mines in the northern hills. The deep galleries flooded the year after the war. The bank bought the Crown's silver warrants and wants the mines worked again.
+  > Silver mines in the northern hills. The deep galleries flooded the year after the war. The bank bought the Crown's rights to the silver and wants the mines worked again.
 
 - _source:_ “Your squads have been underground there.”
 - _unlock:_ when visited(s, 'Kell Mines')
@@ -189,7 +189,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > Head of the Exchequer. He is decent and tired, and he has run out of options. For six years he has kept the payments going by selling the Crown's silverware.
+  > Head of the Treasury. He is decent and tired, and he has run out of options. For six years he has kept the payments going by selling the Crown's silverware.
 
 - _source:_ “He summoned you.”
 - _unlock:_ when scene silver_summons has happened
@@ -246,7 +246,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > Commands the Ninth, a royal regiment disbanded under article nine of the treaty and paid off in Crown Pennies. The Ninth now competes with you for contracts. Mayne was a sergeant at Cassel Ford. He is loud and friendly. He is always recruiting, sometimes from your guild.
+  > Commands the Ninth, a royal regiment disbanded under article nine of the treaty and paid off in silver pennies. The Ninth now competes with you for contracts. Mayne was a sergeant at Cassel Ford. He is loud and friendly. He is always recruiting, sometimes from your guild.
 
 - _source:_ “He tried to hire one of your people.”
 - _unlock:_ when ninth_active
@@ -341,7 +341,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > It licenses every reagent, focus and enchantment sold in Varrow, and it tests the silver in the Crown Penny. Spellwork is a trade in Varrow, and the Assay Office regulates and taxes it.
+  > It licenses every reagent, focus and enchantment sold in Varrow, and it tests the silver in the silver penny. Spellwork is a trade in Varrow, and the Assay Office regulates and taxes it.
 
 - _source:_
 
@@ -380,7 +380,7 @@ Reference entries the guild unlocks through play. _source_ is the line saying ho
 
 - _text:_
 
-  > Nine seats: three for the Crown's officers, two for the merchant aldermen, two for the Lower Town's trades, and two that Ostrander's took from an alderman who owed it money. It meets every season. You can lobby it with Influence, Intel or crowns.
+  > Nine seats: three for the Crown's officers, two for the merchant aldermen, two for the Lower Town's trades, and two that Ostrander's took from an alderman who owed it money. It meets every season. You can lobby it with Influence, Intel or silver.
 
 - _source:_ “The Council posted its agenda.”
 - _unlock:_ when council.agenda.length > 0 or council.history.length > 0

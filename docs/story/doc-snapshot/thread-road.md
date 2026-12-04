@@ -26,7 +26,7 @@ The squad in the yard. Door scenes: news brought to the yard on Tallow Street as
 
 > A man is waiting at the hall door as the squad gets ready for {placeOf(s, m)}. He says he deserted from the people they're going to fight, and he'll tell them what he knows for a price.
 
-- **Pay him** · _−20 crowns. Reveals what the squad will face._ · (needs crowns: 20) · `field_deserter/root/c1`
+- **Pay him** · _−20 silver. Reveals what the squad will face._ · (needs crowns: 20) · `field_deserter/root/c1`
   “He tells the squad what they will face, then leaves quickly.”
 - **Talk it out of him** · _Guile check ({pct(p)}). Success reveals everything for free._ · (guile check, difficulty 11) · `field_deserter/root/c2`
   On success: “After a couple of drinks he tells them everything he knows.”
@@ -59,7 +59,7 @@ The squad in the yard. Door scenes: news brought to the yard on Tallow Street as
 
 > An old drover is drinking in the hall after a sale. He hears where the squad is bound and offers to take them to {placeOf(s, m)} by the sheep tracks. He says they are quicker and drier than the road.
 
-- **Hire the guide** · _−25 crowns. The squad arrives fresher and better placed (the fights a little easier)._ · (needs crowns: 25) · `field_guide/root/c1`
+- **Hire the guide** · _−25 silver. The squad arrives fresher and better placed (the fights a little easier)._ · (needs crowns: 25) · `field_guide/root/c1`
   “He finishes his drink and goes with the squad.”
 - **Decline** · `field_guide/root/c2`
   “The squad will keep to the road.”
@@ -132,22 +132,22 @@ The squad in the yard. Door scenes: news brought to the yard on Tallow Street as
 
 **Reads:** `silver_abandoned` (set by contract **The Crown's Last Silver** (`silver_convoy`)).
 
-> A carter in from the coast road tells {member} that the Crown's wagons are still at Wenmouth ford. The Exchequer's guard took them that far to meet the escort the Crown had hired, and the escort never came. When the ships had sailed, the guard took the silver back to the vault. The empty wagons are still there, with an Exchequer clerk living in one of them. Nobody has ordered him home.
+> A carter in from the coast road tells {member} that the Crown's wagons are still at Wenmouth ford. The Treasury's guard took them that far to meet the escort the Crown had hired, and the escort never came. When the ships had sailed, the guard took the silver back to the vault. The empty wagons are still there, with a Treasury clerk living in one of them. Nobody has ordered him home.
 
-- **Bring the clerk home** · _Exchequer +3, Fenn +10. The squad stops at the ford for him (fatigue +8)._ · `field_crown_wagons/root/c1`
+- **Bring the clerk home** · _Treasury +3, Fenn +10. The squad stops at the ford for him (fatigue +8)._ · `field_crown_wagons/root/c1`
   “Fenn writes to thank you.”
 - **Leave him there** · `field_crown_wagons/root/c2`
   “The clerk stays at the ford.”
 
-### An Exchequer Writ
+### A Treasury Writ
 
 `field_writ` · Road decision · data/field.ts:231
 
 **When:** picks a member where onRoad(s, m) and fenn_ally; needs alive: Lord Treasurer Aubrey Fenn; random draw, weight 4; fires once.
 
-**Reads:** `fenn_ally` (set by **Quarter Day** (`quarter_day`)).
+**Reads:** `fenn_ally` (set by **The Crown's Payment Day** (`quarter_day`)).
 
-> A clerk from the Exchequer is in the yard with a writ under the Lord Treasurer's seal. Fenn heard at the table that your people are going to {placeOf(s, m)}, and the writ lets them change horses at the Crown's post-houses on the way. The post-riders wear the Crown's colors, so the Lower Town will see {member}'s squad riding with them.
+> A clerk from the Treasury is in the yard with a writ under the Lord Treasurer's seal. Fenn heard at the table that your people are going to {placeOf(s, m)}, and the writ lets them change horses at the Crown's post-houses on the way. The post-riders wear the Crown's colors, so the Lower Town will see {member}'s squad riding with them.
 
 - **Take the writ** · _The squad arrives fresher (fatigue −15). Lower Town −2: the street sees who they ride with._ · `field_writ/root/c1`
   “The clerk hands the writ to the squad.”

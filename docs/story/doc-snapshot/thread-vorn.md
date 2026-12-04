@@ -4,13 +4,13 @@ Factor Maelis Vorn. The bank's office on Quay Street: work offers, the notice bo
 
 ### A Visitor from Ostrander's
 
-`ostrander_agent` · Story beat 2 · data/events.ts:173
+`ostrander_agent` · Story beat 2 · data/events.ts:175
 
 **When:** Weeks 2–3; needs alive: Factor Maelis Vorn; 60% a week inside the window.
 
 **Reads:** `vorn_q_hobbs` (set by this scene); `vorn_q_people` (set by this scene); `vorn_q_want` (set by this scene); `vorn_slip` (set by this scene).
 
-> There's a woman from Ostrander's in your front room. You catch her reading the notice board.
+> There's a woman from Ostrander's, the foreign bank the Crown owes, in your front room.
 >
 > "Maelis Vorn. I run the bank's office on Quay Street. I have work for you."
 
@@ -23,7 +23,7 @@ Factor Maelis Vorn. The bank's office on Quay Street: work offers, the notice bo
 
 > "We're owed money all over this city. Three hundred debts at last count, and I have four clerks to chase them."
 >
-> "Most of the work is knocking on doors and carrying things out. We pay when the job's done, and we pay better than the Exchequer."
+> "Most of the work is knocking on doors and carrying things out. We pay when the job's done, and we pay better than the Treasury."
 
 - **What happens to the people you collect from?** · _Lower Town +2 (the porter outside hears you ask)_ · `ostrander_agent/pitch/c1`
   Shown only if: not vorn_q_people.
@@ -71,7 +71,7 @@ _Same choices as node `pitch` (one shared menu)._
 
 **Node `want`**, Factor Vorn
 
-> "Getting paid. And something to hold in case we aren't: the Anselm tolls and the Kell silver warrants."
+> "Getting paid. And something to hold in case we aren't: the Anselm tolls and the rights to the Kell mines' silver."
 >
 > "If the Crown misses a payment, the treaty lets us write the next one." Then she moves on to rates.
 
@@ -98,19 +98,19 @@ _Same choices as node `pitch` (one shared menu)._
 
 **Leads to:**
 
-- `ostranders_open` → **Coster's Page** (`coster_page`), **The Bank's Gift** (`brune_donation`), contract **How Deep It Goes** (`pellam_deep`), contract **A Matter of Arrears** (`debt_collection`), contract **Deliver the Bank's Terms** (`deliver_terms`), contract **The Bank's Warrants** (`kell_sump`), contract **The Insurers' Survey** (`anselm_burrows`), Date "Ostrander's Reads the Books" (`vorn_books`), rules in `src/engine/actions.ts`
+- `ostranders_open` → **The Collectors on the River Steps** (`coop_cart`), **Coster's Page** (`coster_page`), **The Bank's Gift** (`brune_donation`), contract **How Deep It Goes** (`pellam_deep`), contract **A Matter of Late Payments** (`debt_collection`), contract **Deliver the Bank's Terms** (`deliver_terms`), contract **The Bank's Warrants** (`kell_sump`), contract **The Insurers' Survey** (`anselm_burrows`), Date "Ostrander's Reads the Books" (`vorn_books`), rules in `src/engine/actions.ts`
 - `vorn_q_hobbs` → _nothing reads it_
 - `vorn_q_people` → codex "The Treaty of Cassel" (`the_treaty`)
 - `vorn_q_want` → **Vorn Asks About the Silver** (`vorn_board`)
-- `vorn_slip` → **Summoned to the Exchequer** (`silver_summons`), **Vorn Asks About the Silver** (`vorn_board`), codex "The Treaty of Cassel" (`the_treaty`)
+- `vorn_slip` → **Summoned to the Treasury** (`silver_summons`), **Vorn Asks About the Silver** (`vorn_board`), codex "The Treaty of Cassel" (`the_treaty`)
 
 ### Vorn Asks About the Silver
 
 `vorn_board` · Story beat 10 · data/cast.ts:306
 
-**When:** Weeks 10–14; after A Visitor from Ostrander's (`ostrander_agent`), Summoned to the Exchequer (`silver_summons`); when silver_accepted and not silver_delivered and not silver_lost; needs alive: Factor Maelis Vorn; 50% a week inside the window.
+**When:** Weeks 10–14; after A Visitor from Ostrander's (`ostrander_agent`), Summoned to the Treasury (`silver_summons`); when silver_accepted and not silver_delivered and not silver_lost; needs alive: Factor Maelis Vorn; 50% a week inside the window.
 
-**Reads:** `silver_accepted` (set by **Summoned to the Exchequer** (`silver_summons`)); `silver_delivered` (set by contract **The Crown's Last Silver** (`silver_convoy`)); `silver_lost` (set by contract **The Crown's Last Silver** (`silver_convoy`)); `vorn_q_want` (set by **A Visitor from Ostrander's** (`ostrander_agent`)); `vorn_slip` (set by **A Visitor from Ostrander's** (`ostrander_agent`)).
+**Reads:** `silver_accepted` (set by **Summoned to the Treasury** (`silver_summons`)); `silver_delivered` (set by contract **The Crown's Last Silver** (`silver_convoy`)); `silver_lost` (set by contract **The Crown's Last Silver** (`silver_convoy`)); `vorn_q_want` (set by **A Visitor from Ostrander's** (`ostrander_agent`)); `vorn_slip` (set by **A Visitor from Ostrander's** (`ostrander_agent`)).
 
 _Speaker: Factor Vorn_
 
@@ -133,20 +133,20 @@ _Speaker: Factor Vorn_
 
 **Leads to:**
 
-- `vorn_honest` → **Quarter Day** (`quarter_day`)
-- `vorn_told` → **Quarter Day** (`quarter_day`)
+- `vorn_honest` → **The Crown's Payment Day** (`quarter_day`)
+- `vorn_told` → **The Crown's Payment Day** (`quarter_day`)
 
 ### An Offer from the Bank
 
-`bank_offer` · Follow-up · data/events.ts:750
+`bank_offer` · Follow-up · data/events.ts:752
 
 **When:** when ostranders standing >= 15 and loans.length > 0; needs alive: Factor Maelis Vorn; random draw, weight 1.5; not again for 12 weeks.
 
 _Speaker: Factor Vorn_
 
-> Vorn offers to buy part of your Weighhouse loan. The bank would pay off 200 crowns of it. In return, she says, the bank would expect "first refusal" on your time.
+> Vorn offers to buy part of your loan. The bank would pay off 200 silver of it. In return, she says, the bank would expect "first refusal" on your time.
 
-- **Accept** · _Loan −200, Ostrander's +5, Weighhouse −8, Lower Town −4_ · `bank_offer/root/c1`
+- **Accept** · _Loan −200, Ostrander's +5, Lender −8, Lower Town −4_ · `bank_offer/root/c1`
   “Your debt is lighter, and you now owe some of it to the bank.”
   Sets `bank_paid_loan`.
 - **Decline** · _Ostrander's −2_ · `bank_offer/root/c2`
