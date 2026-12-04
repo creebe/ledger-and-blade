@@ -5,6 +5,12 @@ What's next, what's open, and what to watch after each release. Main keeps this 
 ## Expeditions: progress
 Done: engine and Field UI (v0.13.0), story bible and export (v0.13.1), Act I payoffs (v0.13.2), six full sites (v0.14.0), feud and Legend balance (v0.14.1). Remaining items are under "Expeditions: still to do" below; the safe-short-trip income loop is still worth watching in the economy workstream.
 
+## To watch from v0.19.0 (live since 2026-12-04)
+- Do the backer threads feel like part of the story, and are their choices clear? Ask the owner for notes from a new game with each backer.
+- In Arcanist games, year-one feuds with the Assay Office rose from 30% to 44%. Watch that this doesn't feel unfair.
+- Sync the story Claude Doc to v0.19.0 (the plain terms and the backer scenes) before the owner edits it again.
+- A real-iPhone check of the start screen's top (v0.18.1).
+
 ## To watch from v0.18.0 (live since 2026-11-29)
 - Does the plain writing read right in play? Ask the owner for another round of playtest notes.
 - Sync the story Claude Doc to the v0.18.0 text before the owner edits it again.

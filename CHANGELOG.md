@@ -2,7 +2,7 @@
 
 Newest first. Each entry says what changed for a player, why (quoting the owner's feedback where it came from playtesting), and what was and wasn't checked. The live site is https://creebe.github.io/ledger-and-blade/ and is only republished on the owner's word; each entry notes whether it is live.
 
-## v0.19.0 (proposed): The backers' story
+## v0.19.0 (2026-12-04): The backers' story
 The owner's playtest note 18: "Shouldn't the fact that 4 soldiers bought the charter factor into story beats?" Whoever paid for the guild license now comes back during the first half year.
 - **Each backer has a thread of 3 or 4 scenes**, which fire only in that start. Every choice states its effect, and every thread ends in a payoff that reads what you chose earlier.
   - **The four old soldiers.** Hamo Prentice asks to see the books. He brings the Treasury's overdue Cassel Ford pensions as a new story contract (*The Cassel Ford Pensions*). Tobin Moss asks you to take on an old comrade, who joins as a Veteran of the Lost War. At the half year they collect the share you promised, ask for their money back, or put 60 silver toward your loan or their names at the Treasury.
@@ -19,7 +19,8 @@ The owner's playtest note 18: "Shouldn't the fact that 4 soldiers bought the cha
   - Balance is unchanged. Over 4,000 games the bot at caution 0.65 survives 62.3% on the branch against 62.2% on main; over 2,000 games at caution 0.5 it is 68.75% against 69.5%. `npm run sim` (100 games): 57% / 74% / 62% / 1%. War by week 96 is about 10% for the passive bot and 71% for the provoking bot.
   - One real effect: in Arcanist games the passive bot starts a feud with the Assay Office more often (year-one feuds 30% → 44%), because the two Assay choices raise it. The overall feud and war rates stay on target.
 - **Not checked:** a real phone, and the owner's story document isn't synced. Samples for the owner: `docs/playtest/backer-story-samples.md`.
-- **Not live.**
+- **Main's check:** re-ran `npm run check` (92 tests), the build and the sim on the PR head; CI passed.
+- **Live** (deployed on the owner's word, 2026-12-04).
 
 ## v0.18.1 (2026-12-04): Plain words for new players
 The owner's playtest notes 18–24: "Exchequer, Charter, The Crown, Weighhouse… these terms are confusing to new players." "crowns and The Crown - confusing mix of shared names." "What's 'The Kell?'" "New players don't know who The Hobbs are." On the opening scene: "Soooo many terms and careless language used here. Speak plainly." The owner chose "silver" for the money and plain words over a glossary.
