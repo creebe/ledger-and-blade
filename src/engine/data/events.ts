@@ -35,10 +35,10 @@ export interface EventDef {
 }
 
 /** One line in the charter scene about who put up the money. */
-// who paid for the guild license; the scene has just said the guild owes the lender (faction id 'weighhouse')
+// who paid for the guild license; it follows the line saying the guild owes the lender (faction id 'weighhouse')
 const BACKER_LINE: Record<string, string> = {
   veterans: 'Four old soldiers paid for the license out of their back pay.',
-  merchant: 'A wool merchant, one of the merchants who run the lender, paid for the license.',
+  merchant: 'One of those merchants, a wool merchant, paid for the license.',
   coop: 'The porters and small traders of the Lower Town paid for the license.',
   college: 'Two Arcanists paid for the license. The college of magic had expelled them after a fire.',
 };
@@ -88,7 +88,7 @@ const CORE_STORY: EventDef[] = [
     title: 'A Guild License and a Debt',
     text: (s) =>
       `This morning the Treasury, the Crown office that runs the realm's money, gave your guild its license. From today, Ledger & Blade can take paid work anywhere in the realm.\n\n` +
-      `${BACKER_LINE[s.start?.backer ?? 'merchant']} The guild also owes ${s.loans[0]?.principal ?? 800} silver to the lender, a group of merchants who lent you the money for the hall.\n\n` +
+      `The guild owes ${s.loans[0]?.principal ?? 800} silver to the lender, a group of merchants who lent you the money for the hall. ${BACKER_LINE[s.start?.backer ?? 'merchant']}\n\n` +
       'Jory Abbot, the clerk who keeps the hall\'s books, offers to show you round.',
     choices: [
       { label: 'Let Jory show you round', effects: {}, next: 'people', resultText: '' },

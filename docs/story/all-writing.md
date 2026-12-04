@@ -198,7 +198,7 @@ Lord Treasurer Fenn, the Exchequer. The act's spine: the charter, the commission
 
 > This morning the Treasury, the Crown office that runs the realm's money, gave your guild its license. From today, Ledger & Blade can take paid work anywhere in the realm.
 >
-> [DEPENDS ON start.backer ?? 'merchant'] veterans: Four old soldiers paid for the license out of their back pay. [OR] merchant: A wool merchant, one of the merchants who run the lender, paid for the license. [OR] coop: The porters and small traders of the Lower Town paid for the license. [OR] college: Two Arcanists paid for the license. The college of magic had expelled them after a fire. [END] The guild also owes {loans[0].principal ?? 800} silver to the lender, a group of merchants who lent you the money for the hall.
+> The guild owes {loans[0].principal ?? 800} silver to the lender, a group of merchants who lent you the money for the hall. [DEPENDS ON start.backer ?? 'merchant'] veterans: Four old soldiers paid for the license out of their back pay. [OR] merchant: One of those merchants, a wool merchant, paid for the license. [OR] coop: The porters and small traders of the Lower Town paid for the license. [OR] college: Two Arcanists paid for the license. The college of magic had expelled them after a fire. [END]
 >
 > Jory Abbot, the clerk who keeps the hall's books, offers to show you round.
 
@@ -3408,7 +3408,7 @@ Who paid for the charter (backers) and the state of Varrow on the day it was sea
 | ID | name | text |
 |---|---|---|
 | `start:veterans` | Four old soldiers | Four soldiers from the lost war paid for your guild license with their back pay. You start with two veterans and a smaller loan. You also start with 5 more standing with the Treasury, the Crown office that issues guild licenses. |
-| `start:merchant` | A wool merchant | A wool merchant, one of the merchants who run the lender, paid for your guild license. You start with more silver and a larger loan. You start with 12 more standing with the lender, the group of merchants who lent you the money. You start with 5 less standing in the Lower Town, the poor district below the city walls. |
+| `start:merchant` | A wool merchant | A wool merchant paid for your guild license. The merchant belongs to the lender, the group of merchants who lent you the money for the hall. You start with more silver, a larger loan and 12 more standing with the lender. You start with 5 less standing in the Lower Town, the poor district below the city walls. |
 | `start:coop` | Lower Town porters | The porters and small traders of the Lower Town, the poor district below the city walls, paid for your guild license. You start with extra supplies and 15 more standing in the Lower Town. You start with 8 less standing with the Treasury, the Crown office that issues guild licenses. |
 | `start:college` | Two expelled Arcanists | Two spellcasters called Arcanists paid for your guild license after the college of magic expelled them over a fire. You start with an Arcanist, a Chaplain and spare reagents for spells. The Assay Office, which licenses magic in the city, has a record of the fire. |
 
