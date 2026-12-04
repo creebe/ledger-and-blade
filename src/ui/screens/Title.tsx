@@ -30,7 +30,7 @@ function NewGuild({ onBack, onPrologue }: { onBack: () => void; onPrologue: () =
         <h3>{backer.name}</h3>
         <p className="small">{backer.text}</p>
         <p className="tiny muted">
-          You have {g.crowns} silver and {g.supplies} supplies. You owe the lender {g.loans[0]?.principal ?? 0} silver. Your people: {roster}.
+          You have {g.crowns} silver and {g.supplies} supplies. You owe {g.loans[0]?.principal ?? 0} silver to the lender, the merchants who lent you the money for the hall. Your people: {roster}.
         </p>
       </div>
       <div className="start-card">

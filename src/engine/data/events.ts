@@ -38,7 +38,7 @@ export interface EventDef {
 // who paid for the guild license; the scene has just said the guild owes the lender (faction id 'weighhouse')
 const BACKER_LINE: Record<string, string> = {
   veterans: 'Four old soldiers paid for the license out of their back pay.',
-  merchant: 'A wool merchant paid for the license.',
+  merchant: 'A wool merchant, one of the merchants who run the lender, paid for the license.',
   coop: 'The porters and small traders of the Lower Town paid for the license.',
   college: 'Two Arcanists paid for the license. The college of magic had expelled them after a fire.',
 };

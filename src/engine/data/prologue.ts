@@ -12,8 +12,8 @@ export const PROLOGUE: ProloguePage[] = [
   {
     title: 'The Debt',
     paragraphs: [
-      "Twenty-two years ago, the king lost a war. The treaty that ended it makes the Crown, the king's government, repay about four million silver to Ostrander's, a foreign bank that paid for the winning army. The Crown pays it back four times a year, for as long as it takes.",
-      'If the Crown misses a payment, the bank may take any Crown property it chooses. To keep paying, the Crown has already sold the royal forests, the river tolls and most of its silver plate. The next payment is due in a few weeks.',
+      "Twenty-two years ago, the old king lost a war. The treaty that ended it makes the Crown, the king's government, repay about four million silver to Ostrander's, a foreign bank that paid for the winning army. The Crown pays it back four times a year, for as long as it takes.",
+      'If the Crown misses a payment, the bank may collect however it likes, starting with whatever Crown property it chooses. To keep paying, the Crown has already sold the royal forests, the river tolls and most of its silver plate. The next payment is due in a few weeks.',
     ],
   },
   {

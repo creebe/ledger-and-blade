@@ -138,7 +138,7 @@ flowchart LR
 | The Fourteen | Lady Honora Aske | 16. The Family Silver (wk 17–22) |
 | The hall | Jory Abbot and the members | A Tavern Brawl (follow-up) → A Matter of Wages (follow-up) → A Letter from Home (follow-up) → Bad Nights (follow-up) → A Volunteer (follow-up) → A Page in the Roll (follow-up) → A Name in the Streets (queued) |
 | Varrow at large | No fixed character | A Whisper in the Taverns (world) → A Petition at the Gate (world) → The Ninth's Colors (queued) |
-| On the road | The squad in the yard | The Bridge Is Out (road) → A Deserter at the Door (road) → Watched (road) → A Local Guide (road) → A Wounded Carter (road) → Hobb's People Are Packing (road) → The Weather Turns (road) → Fresh Tracks (road) → The Crown's Wagons (road) → An Treasury Writ (road) |
+| On the road | The squad in the yard | The Bridge Is Out (road) → A Deserter at the Door (road) → Watched (road) → A Local Guide (road) → A Wounded Carter (road) → Hobb's People Are Packing (road) → The Weather Turns (road) → Fresh Tracks (road) → The Crown's Wagons (road) → A Treasury Writ (road) |
 
 ### Where threads cross
 
@@ -174,7 +174,7 @@ A choice in one thread sets a fact that a scene or contract in another thread re
 | The Crown's silver | The Fourteen | contract:silver_convoy → The Family Silver | `silver_lost` |
 | The Crown's silver | Saint Oda's | Payday → The Bank's Gift | `ostranders_open` |
 | The Crown's silver | The Weighhouse | Payday → Coster's Page | `ostranders_open` |
-| The Crown's silver | On the road | Payday → An Treasury Writ | `fenn_ally` |
+| The Crown's silver | On the road | Payday → A Treasury Writ | `fenn_ally` |
 | The Crown's silver | On the road | contract:silver_convoy → The Crown's Wagons | `silver_abandoned` |
 | The Crown's silver | Ostrander's | Summoned to the Treasury → Vorn Asks About the Silver | `silver_accepted` |
 | The Crown's silver | Ostrander's | contract:silver_convoy → Vorn Asks About the Silver | `silver_delivered` |
@@ -198,7 +198,7 @@ Lord Treasurer Fenn, the Exchequer. The act's spine: the charter, the commission
 
 > This morning the Treasury, the Crown office that runs the realm's money, gave your guild its license. From today, Ledger & Blade can take paid work anywhere in the realm.
 >
-> [DEPENDS ON start.backer ?? 'merchant'] veterans: Four old soldiers paid for the license out of their back pay. [OR] merchant: A wool merchant paid for the license. [OR] coop: The porters and small traders of the Lower Town paid for the license. [OR] college: Two Arcanists who were expelled from the college of magic after a fire paid for the license. [END] The guild also owes {loans[0].principal ?? 800} silver to the lender, a group of merchants who lent you the money for the hall.
+> [DEPENDS ON start.backer ?? 'merchant'] veterans: Four old soldiers paid for the license out of their back pay. [OR] merchant: A wool merchant, one of the merchants who run the lender, paid for the license. [OR] coop: The porters and small traders of the Lower Town paid for the license. [OR] college: Two Arcanists paid for the license. The college of magic had expelled them after a fire. [END] The guild also owes {loans[0].principal ?? 800} silver to the lender, a group of merchants who lent you the money for the hall.
 >
 > Jory Abbot, the clerk who keeps the hall's books, offers to show you round.
 
@@ -525,7 +525,7 @@ _Speaker: Lord Treasurer Aubrey Fenn_
 
 **Leads to:**
 
-- `fenn_ally` → [Half a Year](#half-a-year) (`act1_slice_end`), [An Treasury Writ](#an-treasury-writ) (`field_writ`)
+- `fenn_ally` → [Half a Year](#half-a-year) (`act1_slice_end`), [A Treasury Writ](#a-treasury-writ) (`field_writ`)
 - `ostranders_open` → [Coster's Page](#costers-page) (`coster_page`), [The Bank's Gift](#the-banks-gift) (`brune_donation`), contract [How Deep It Goes](#contract-how-deep-it-goes) (`pellam_deep`), contract [A Matter of Late Payments](#contract-a-matter-of-late-payments) (`debt_collection`), contract [Deliver the Bank's Terms](#contract-deliver-the-banks-terms) (`deliver_terms`), contract [The Bank's Warrants](#contract-the-banks-warrants) (`kell_sump`), contract [The Insurers' Survey](#contract-the-insurers-survey) (`anselm_burrows`), Date "Ostrander's Reads the Books" (`vorn_books`), rules in `src/engine/actions.ts`
 
 ### The Last Tapestry
@@ -585,7 +585,7 @@ _Speaker: Lord Treasurer Fenn_
 
 **Reads:** `ansel_freed` (set by [Dagny Asks](#dagny-asks) (`dagny_brother`), contract [Ansel Fell at the Chain](#contract-ansel-fell-at-the-chain) (`ansel_chain`)); `ansel_lost` (set by contract [Ansel Fell at the Chain](#contract-ansel-fell-at-the-chain) (`ansel_chain`)); `aske_betrayed` (set by [The Family Silver](#the-family-silver) (`aske_plate`)); `aske_plate_lost` (set by contract [The Aske Silver](#contract-the-aske-silver) (`aske_plate`)); `aske_plate_saved` (set by contract [The Aske Silver](#contract-the-aske-silver) (`aske_plate`)); `coster_exposed` (set by [Coster's Page](#costers-page) (`coster_page`)); `coster_job` (set by [The Man with the Scales](#the-man-with-the-scales) (`coster_interest`)); `coster_terms` (set by [The Man with the Scales](#the-man-with-the-scales) (`coster_interest`)); `fenn_ally` (set by [Payday](#payday) (`quarter_day`)); `isbet_betrayed` (set by [The Copper Kettle](#the-copper-kettle) (`isbet_kettle`)); `isbet_pact` (set by [The Copper Kettle](#the-copper-kettle) (`isbet_kettle`)); `salts_accepted` (set by [Fever Salts](#fever-salts) (`brune_salts`)); `salts_delivered` (set by contract [Salts for Saint Oda's](#contract-salts-for-saint-odas) (`fever_salts`)); `salts_failed` (set by contract [Salts for Saint Oda's](#contract-salts-for-saint-odas) (`fever_salts`)); `silver_abandoned` (set by contract [The Crown's Last Silver](#contract-the-crowns-last-silver) (`silver_convoy`)); `silver_delivered` (set by contract [The Crown's Last Silver](#contract-the-crowns-last-silver) (`silver_convoy`)); `silver_lost` (set by contract [The Crown's Last Silver](#contract-the-crowns-last-silver) (`silver_convoy`)); `tapestry_bought` (set by [The Last Tapestry](#the-last-tapestry) (`fenn_tapestry`)); `tapestry_lost` (set by contract [The Treasury's Last Tapestry](#contract-the-treasurys-last-tapestry) (`last_tapestry`)); `tapestry_sold` (set by contract [The Treasury's Last Tapestry](#contract-the-treasurys-last-tapestry) (`last_tapestry`)); `weights_exposed` (set by contract [Short Weight at Hesketh's](#contract-short-weight-at-heskeths) (`false_weights`)); `weights_failed` (set by contract [Short Weight at Hesketh's](#contract-short-weight-at-heskeths) (`false_weights`)).
 
-> Half a year has passed since the Treasury sealed your guild license. [IF silver_delivered] The Crown's silver reached Port Anselm, and the realm has a few more months of grace. In the Treasury, people know your guild's name now. [ELSE IF silver_lost] The Crown's silver never reached the coast. The realm has defaulted for the first time, and Ostrander's factors are walking the city with lists. [ELSE] The Crown's silver went to the coast without you. [END][IF people.length] 
+> Half a year has passed since the Treasury issued your guild license. [IF silver_delivered] The Crown's silver reached Port Anselm, and the realm has a few more months of grace. In the Treasury, people know your guild's name now. [ELSE IF silver_lost] The Crown's silver never reached the coast. The realm has defaulted for the first time, and Ostrander's factors are walking the city with lists. [ELSE] The Crown's silver went to the coast without you. [END][IF people.length] 
 >
 > {people.join(' ')} [END]
 >
@@ -939,7 +939,7 @@ _Speaker: Marta Hobb_
 
 **Node `details`**, Marta Hobb
 
-> "Peace and quiet, dear. My girls stop bidding against you. And I play cards with two of the lender's aldermen, who think poorly of you at the moment. I could fix that."
+> "Peace and quiet, dear. My girls stop bidding against you. And I play cards with two of the aldermen who run the lender. They think poorly of you at the moment. I could fix that."
 >
 > Her eldest daughter, Isbet, is at your weapon rack, checking the edge on one of your swords.
 
@@ -1055,7 +1055,7 @@ Dagny Fell, Porters' Fraternity. The bread riot, the dock tips and Dagny's broth
 
 **When:** Weeks 5–7; when unrest clock >= 31 or week >= 7; needs alive: Dagny Fell; 45% a week inside the window.
 
-> The grain levy came in at dawn. By noon the Lower Town had overturned two bakers' carts and broken most of the lender's windows. Porters are at your door asking for help. Behind them, an Treasury clerk is offering a purse to whoever clears the square.
+> The grain levy came in at dawn. By noon the Lower Town had overturned two bakers' carts and broken most of the lender's windows. Porters are at your door asking for help. Behind them, a Treasury clerk is offering a purse to whoever clears the square.
 
 - **Feed them from the guild stores** · _Give 8 Supplies. Lower Town +10, Unrest −5._ · (needs supplies: 8) · `bread_riot/root/c1`
   “Your people hand out bread from the stores. The crowd in the street thins out as word gets round.”
@@ -1263,7 +1263,7 @@ _Speaker: Wenna Pask_
   “She folds it into a square of oilcloth for you. "Keep it dry."”
   Sets `coster_ledger`.
 - **Trade gossip for it** · _−3 Intel. It gives you a hold over Alderman Coster._ · (needs intel: 3) · `pask_strongbox/root/c2`
-  “She takes three pieces of gossip from the lender in exchange.”
+  “She takes three pieces of gossip about the lender in exchange.”
   Sets `coster_ledger`.
 - **Leave it** · _Mudlarks −1_ · `pask_strongbox/root/c3`
   “"Your loss." She sells it to someone else before the tide comes in.”
@@ -1290,7 +1290,7 @@ _Speaker: Sister Agathe Brune_
 >
 > "I'm Agathe Brune, the almoner. I'll be quick, because I've left forty sick people at the almshouse.
 >
-> "The fever is bad in the Lower Town this year. I need salts from the Saltfens marshes to treat it, and the apothecaries want two silver an ounce. I can't pay that."
+> "The fever is bad in the Lower Town this year. It's the water, it always is. I need salts from the Saltfens marshes to treat it, and the apothecaries want two silver an ounce. I can't pay that."
 
 - **We'll fetch the salts.** · _Adds the story contract "Salts for Saint Oda's". It pays little. Success: Saint Oda's +12, Lower Town +4._ · `brune_salts/root/c1`
   “"Thank you. Bring dry sacks, because wet salt is useless."”
@@ -1391,13 +1391,13 @@ Captain Rufus Mayne. The disbanded regiment, recruiting from your roster.
 
 _Speaker: Captain Rufus Mayne_
 
-> A new company has come to Varrow. The Ninth have rented the upstairs of the Copper Kettle, and their captain is recruiting.
+> A new company has come to Varrow: the Ninth, a royal regiment disbanded after the war that now works for hire. They have rented the upstairs of the Copper Kettle, and their captain is recruiting.
 >
 > Today he is buying drinks for {member full name}. You find the two of them at a corner table. Captain Rufus Mayne gets up to shake your hand.
 >
 > "You'll be the guildmaster! I've been telling {member} what we pay. I'll be honest with you: it's more than you pay."[IF m.traits.includes('veteran')] 
 >
-> {member} and Mayne both fought at Cassel Ford. [END]
+> {member} and Mayne both fought at Cassel Ford, the battle that lost the war. [END]
 
 - **Ask what happened to the Ninth after the war** · `mayne_offer/root/c1`
   Shown only if: not mayne_q_ford.
@@ -1438,11 +1438,11 @@ Master Assayer Corwin Plaice. Licensing the guild's magic.
 
 _Speaker: Master Assayer Corwin Plaice_
 
-> [IF facilities.stillroom] A man from the Assay Office is in your stillroom when you come down in the morning, opening your jars.
+> [IF facilities.stillroom] A man from the Assay Office, which licenses magic in Varrow, is in your stillroom when you come down in the morning, opening your jars.
 >
-> "Corwin Plaice, Master Assayer. Your door was open, which under section four of the Reagents Act counts as an invitation. These jars are labeled below standard." [ELSE IF backer is college] A man from the Assay Office is waiting in your yard.
+> "Corwin Plaice, Master Assayer. Your door was open, which under section four of the Reagents Act counts as an invitation. These jars are labeled below standard." [ELSE IF backer is college] A man from the Assay Office, which licenses magic in Varrow, is waiting in your yard.
 >
-> "Corwin Plaice, Master Assayer. I knew your founders at the college. I wrote the report on the fire. I've kept your guild on my list since the day you got your guild license." [ELSE] A man from the Assay Office is waiting in your yard.
+> "Corwin Plaice, Master Assayer. I knew your founders at the college. I wrote the report on the fire. I've kept your guild on my list since the day you got your guild license." [ELSE] A man from the Assay Office, which licenses magic in Varrow, is waiting in your yard.
 >
 > "Corwin Plaice, Master Assayer. I'm making a list of the guilds in Varrow that use licensed magic. Your guild will be on it soon." [END]
 >
@@ -1495,7 +1495,7 @@ Lady Honora Aske. The family silver, before the bank's assessors arrive.
 
 _Speaker: Lady Honora Aske_
 
-> An old carriage stops outside the hall. A noblewoman in a mended coat climbs down.
+> An old carriage stops outside the hall. A noblewoman in a mended coat climbs down. Her family is one of the Fourteen, the noble families who founded Varrow.
 >
 > "Honora Aske. Lady Aske, if you like.[IF silver_lost]  Since the Crown missed its payment, the bank has started listing what it's owed. They reach Aske next week." [ELSE]  The bank is listing what it will take if the Crown ever misses a payment. They reach Aske next month." [END]
 >
@@ -1680,7 +1680,7 @@ One line about one week in four, in the week report.
 
 | ID | text | when |
 |---|---|---|
-| `jory:j_candles` | Jory says there are fewer than sixty silver in the strongbox. | when crowns < 60 |
+| `jory:j_candles` | Jory says there is less than sixty silver in the strongbox. | when crowns < 60 |
 | `jory:j_loan` | Jory reminds you that the loan payment is due this week. | when loans.some((l) => l.dueWeek - week <= 1 and loanStillDue(l) > 0) |
 | `jory:j_watch` | Jory says a man from the watch has walked past the hall four times today. The guild's Heat is drawing attention. | when heat >= 40 |
 | `jory:j_renown` | Jory says more people in Varrow know the guild's name now. Its renown is growing. | when renown >= 15 |
@@ -1880,14 +1880,14 @@ The squad in the yard. Door scenes: news brought to the yard on Tallow Street as
 
 **Reads:** `silver_abandoned` (set by contract [The Crown's Last Silver](#contract-the-crowns-last-silver) (`silver_convoy`)).
 
-> A carter in from the coast road tells {member} that the Crown's wagons are still at Wenmouth ford. The Treasury's guard took them that far to meet the escort the Crown had hired, and the escort never came. When the ships had sailed, the guard took the silver back to the vault. The empty wagons are still there, with an Treasury clerk living in one of them. Nobody has ordered him home.
+> A carter in from the coast road tells {member} that the Crown's wagons are still at Wenmouth ford. The Treasury's guard took them that far to meet the escort the Crown had hired, and the escort never came. When the ships had sailed, the guard took the silver back to the vault. The empty wagons are still there, with a Treasury clerk living in one of them. Nobody has ordered him home.
 
 - **Bring the clerk home** · _Treasury +3, Fenn +10. The squad stops at the ford for him (fatigue +8)._ · `field_crown_wagons/root/c1`
   “Fenn writes to thank you.”
 - **Leave him there** · `field_crown_wagons/root/c2`
   “The clerk stays at the ford.”
 
-### An Treasury Writ
+### A Treasury Writ
 
 `field_writ` · Road decision · data/field.ts:231
 
@@ -1925,7 +1925,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 - _titles[2]:_ “Rats under Tallow Street”
 - _description:_
 
-  > The Porters' Fraternity will pay to have fewer rats coming up through the Tallow Street cellars. Kill four knots of them in the Culverts.
+  > The porters of the Lower Town will pay to have fewer rats coming up through the Tallow Street cellars. Kill four knots of them in the Culverts.
 
 - _phases[1]:_ “The Culverts: Down the steps behind the chandler's shop into the Culverts.”
 
@@ -1938,7 +1938,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 - _titles[2]:_ “How Wrong the Map Is”
 - _description:_
 
-  > The Treasury's map of Pellam is two hundred years old. It wants to know how accurate it is. Reach the Buried Streets and come back.
+  > The Treasury's map of Old Pellam, the first town buried under the Lower Town, is two hundred years old. It wants to know how accurate it is. Reach the Buried Streets and come back.
 
 - _phases[1]:_ “The Buried Streets: Down through the Culverts to the Buried Streets.”
 
@@ -1951,7 +1951,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 - _titles[2]:_ “Silver by Weight”
 - _description:_
 
-  > The lender will pay for Pellam silver by weight. Bring back two pieces from the Buried Streets.
+  > The lender will pay by weight for silver from Old Pellam, the first town buried under the Lower Town. Bring back two pieces from the Buried Streets.
 
 - _phases[1]:_ “The Buried Streets: Search the old merchants' houses.”
 
@@ -1977,7 +1977,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 - _titles[2]:_ “Brass for the Treasury”
 - _description:_
 
-  > The Assay Office lost its brass seals in Pellam. The Treasury wants one found before the Office can claim it never lost them. Bring back one seal.
+  > The Assay Office, which licenses magic in Varrow, lost its brass seals in Old Pellam. The Treasury wants one found before the Office can claim it never lost them. Bring back one seal.
 
 - _phases[1]:_ “The Buried Streets: Search where the old engines worked.”
 
@@ -2528,7 +2528,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 - _titles[2]:_ “Moyle's Vein”
 - _description:_
 
-  > Gaffer Moyle has mined the best silver in the Kell mines for six years without paying for it. The lender merchants who lease the mine from the bank want him off the Trevick level, by any means.
+  > Gaffer Moyle has mined the best silver in the Kell mines for six years without paying for it. The lender's merchants lease the mine from the bank, and they want him off the Trevick level by any means.
 
 - _phases[1]:_ “The Trevick level: At the end of the old silver gallery.”
 
@@ -3142,11 +3142,11 @@ One line a week in the week report.
 | `crier:start_college` | Students at the college still talk about the fire that got your founders expelled. The Assay Office remembers it too. | when backer is college |
 | `crier:start_veterans` | Old soldiers at the Copper Kettle drink to your guild, because your founders are buying. | when backer is veterans |
 | `crier:veteran_song` | Veterans of Cassel Ford beg outside the Copper Kettle. Many old soldiers in Varrow need work. |  |
-| `crier:assay_fees` | The Assay Office has raised its fees on reagent warrants again. The Arcanists at the college are angry about it. |  |
-| `crier:almshouse` | Saint Oda's almshouse is full. It turned people away at the gate this week for the first time in living memory. |  |
-| `crier:strongbox` | Mudlarks pulled an empty strongbox out of the river mud at low tide. They sell what they find on the river, news included. |  |
+| `crier:assay_fees` | The Assay Office, which licenses magic in Varrow, has raised its fees on reagents again. The Arcanists at the college are angry about it. |  |
+| `crier:almshouse` | The almshouse at Saint Oda's, the hospital church by the river gate, is full. It turned people away at the gate this week for the first time in living memory. |  |
+| `crier:strongbox` | The Mudlarks, the scavengers who work the river flats, pulled an empty strongbox out of the mud at low tide. They sell what they find on the river, news included. |  |
 | `crier:arrears` | A crier reads the Crown's late payments aloud in the market square. The Crown is falling behind on the debt. | when arrears clock > 45 |
-| `crier:coin` | Moneychangers at the lender are weighing every silver penny. Prices rise as trust in the coin falls. | when cointrust clock < 45 |
+| `crier:coin` | The lender's moneychangers are weighing every silver penny. Prices rise as trust in the coin falls. | when cointrust clock < 45 |
 | `crier:chalk` | Someone chalked BREAD NOT BANKS across the lender's doors overnight. The Lower Town is close to rioting. | when unrest clock > 45 |
 | `crier:mill` | Ostrander's has bought another mill on the river. The bank's hold on the city is growing. | when leverage clock > 30 |
 | `crier:loaves` | Bakers have shortened their loaves by a finger to cover the grain levy. | when decree grain_levy in force |
@@ -3169,7 +3169,7 @@ Dated checkpoints the player prepares for. _met_, _missed_ and _gone_ are the di
 `date:first_payment` · data/dates.ts:60
 
 - _who:_ “Alderman Coster's clerk”
-- _text:_ “Coster's clerk comes for the first payment on the guild's note.”
+- _text:_ “The lender sends a clerk for the first payment on the guild's loan.”
 - _available:_ when week <= 2 and loans.length > 0 and loans[0].dueWeek - week >= 3
 - _met:_
 
@@ -3181,7 +3181,7 @@ Dated checkpoints the player prepares for. _met_, _missed_ and _gone_ are the di
 
 - _gone:_
 
-  > Coster's clerk stayed away. The lender masters are going through Coster's own books, so the guild pays them as usual.
+  > Coster's clerk stayed away. The lender's masters are going through Coster's own books, so the guild pays them as usual.
 
 
 ### The Treasury's List
@@ -3191,7 +3191,7 @@ Dated checkpoints the player prepares for. _met_, _missed_ and _gone_ are the di
 - _who:_ “The Lord Treasurer's office”
 - _text:_
 
-  > Fenn's clerks are drawing up a list of the licensed guilds fit for Crown work. They will judge the guild by the contracts it finishes and the renown it gains.
+  > The Lord Treasurer's clerks are drawing up a list of the licensed guilds fit for Crown work. They will judge the guild by the contracts it finishes and the renown it gains.
 
 - _available:_ when week <= 9
 - _met:_ “Ledger & Blade is on the Treasury's list of guilds fit for Crown work.”
@@ -3204,7 +3204,7 @@ Dated checkpoints the player prepares for. _met_, _missed_ and _gone_ are the di
 - _who:_ “The Council of Varrow”
 - _text:_
 
-  > The nine seats vote at the end of the season. Guilds that backed the winning side gain favor with the aldermen. Guilds that backed the losing side lose it.
+  > The city council, which votes on new laws called decrees, votes at the end of the season. Guilds that backed the winning side gain favor with the aldermen. Guilds that backed the losing side lose it.
 
 - _available:_ when council.agenda.length > 0 and council.voteWeek is not undefined and council.voteWeek - week >= 2
 - _met:_ “The guild backed a winner. The aldermen will remember it.”
@@ -3303,7 +3303,7 @@ Dated checkpoints the player prepares for. _met_, _missed_ and _gone_ are the di
 - _missed:_ “Coster raised the rate on the note.”
 - _gone:_
 
-  > The review was called off. The lender masters are going through Coster's own books this month.
+  > The review was called off. The lender's masters are going through Coster's own books this month.
 
 
 ### The Muster on the Green
@@ -3408,24 +3408,24 @@ Who paid for the charter (backers) and the state of Varrow on the day it was sea
 | ID | name | text |
 |---|---|---|
 | `start:veterans` | Four old soldiers | Four soldiers from the lost war paid for your guild license with their back pay. You start with two veterans and a smaller loan. You also start with 5 more standing with the Treasury, the Crown office that issues guild licenses. |
-| `start:merchant` | A wool merchant | A wool merchant paid for your guild license. You start with more silver and a larger loan. The lender, the group of merchants who lent you the money, likes you: you start with 12 more standing there. The Lower Town, the poor district below the city walls, distrusts you: you start with 5 less standing there. |
+| `start:merchant` | A wool merchant | A wool merchant, one of the merchants who run the lender, paid for your guild license. You start with more silver and a larger loan. You start with 12 more standing with the lender, the group of merchants who lent you the money. You start with 5 less standing in the Lower Town, the poor district below the city walls. |
 | `start:coop` | Lower Town porters | The porters and small traders of the Lower Town, the poor district below the city walls, paid for your guild license. You start with extra supplies and 15 more standing in the Lower Town. You start with 8 less standing with the Treasury, the Crown office that issues guild licenses. |
-| `start:college` | Two expelled Arcanists | Two Arcanists, who are spellcasters, paid for your guild license after the college of magic expelled them over a fire. You start with an Arcanist, a Chaplain and spare reagents for spells. The Assay Office, which licenses magic in the city, has a record of the fire. |
+| `start:college` | Two expelled Arcanists | Two spellcasters called Arcanists paid for your guild license after the college of magic expelled them over a fire. You start with an Arcanist, a Chaplain and spare reagents for spells. The Assay Office, which licenses magic in the city, has a record of the fire. |
 
 ### Circumstances
 
 | ID | title | text |
 |---|---|---|
-| `start:coin_crisis` | Prices start high | Traders don't trust the Crown's coins. Everything in the shop and market starts about 15% more expensive than usual. |
+| `start:coin_crisis` | Prices start high | Traders don't trust the Crown's coins. Prices in the shop and market start about 15% higher than usual. |
 | `start:near_riot` | Unrest starts high | The Lower Town, the poor district below the city walls, is angry. Unrest starts high, so a riot can come early. |
 | `start:bank_grip` | The bank starts strong | The Crown is behind on its payments to Ostrander's, the foreign bank it owes. Late payments start high, and the bank starts closer to taking control of the city. |
-| `start:quiet_spring` | The city starts calm | The Crown is nearly up to date on its payments to the bank, and the streets are calm. Late payments and unrest both start low. |
+| `start:quiet_spring` | The city starts calm | The Crown is nearly up to date on its payments to the bank. Late payments and unrest both start low. |
 | `start:iron_short` | Iron is scarce | The ironworks are idle. Iron costs 50% more for the whole game. |
 | `start:reagent_glut` | Reagents are cheap | The Saltfens marshes had a good harvest of reagents, the ingredients for spells. Reagents cost 30% less for the whole game. |
 | `start:grain_dear` | Supplies cost more | The harvest was poor. Supplies cost 25% more for the whole game. |
 | `start:timber_cheap` | Timber is cheap | The foreign bank that the Crown owes bought the royal forests and is cutting them down. Timber costs 35% less for the whole game. |
-| `start:levy_in_force` | A grain tax is in force | The city council has put a tax on grain until week 12. Supplies cost 30% more, and unrest rises every week. |
-| `start:soldiers_on_docks` | Soldiers on the docks | After the last riot, the Crown put soldiers in charge of the docks until week 12. Heat falls faster, and smuggling and heists pay 30% more but draw twice the Heat. |
+| `start:levy_in_force` | A grain tax is in force | The city council has put a tax on grain until week 12. Supplies cost 30% more. Unrest rises and late payments fall every week. |
+| `start:soldiers_on_docks` | Soldiers on the docks | After the last riot, the Crown put soldiers in charge of the docks until week 12. Your Heat falls 2 faster each week. Smuggling and heists pay 30% more but draw twice the Heat. |
 | `start:exchequer_doubts` | The Treasury has doubts | The Treasury is the Crown office that issues guild licenses. The clerk who signed yours argued against it, so you start with 10 less standing with the Treasury. |
 | `start:bank_courting` | The bank wants more guilds | Ostrander's, the foreign bank the Crown owes, needs more guilds to collect its debts. You start with 10 more standing with the bank. |
 | `start:friends_below` | Friends in the Lower Town | One of your founders grew up in the Lower Town, the poor district below the city walls. You start with 10 more standing there. |
@@ -3484,11 +3484,11 @@ Factions, decrees, professions, traits, dangers, items and buildings: the short 
 | `decrees:grain_levy` | _title:_ The Grain Levy · _text:_ A tax on every sack of grain entering Varrow, paid straight to the debt. · _effects[1]:_ Supplies cost 30% more. · _effects[2]:_ Late payments fall every week. · _effects[3]:_ Unrest rises every week. |
 | `decrees:debasement` | _title:_ Less Silver in the Penny · _text:_ Melt the coinage down and strike it lighter, so the Crown can pay its debts in thinner silver. · _effects[1]:_ Late payments −10 at once. · _effects[2]:_ Coin Trust −15 at once, so market prices rise. |
 | `decrees:collectors_license` | _title:_ Collectors' Licenses · _text:_ Licensed collectors may enter homes and workshops to seize pledged goods, with the watch standing by. · _effects[1]:_ Ostrander's contracts pay 25% more. · _effects[2]:_ Leverage rises every week. · _effects[3]:_ The Lower Town hates it. |
-| `decrees:usury_cap` | _title:_ The Usury Cap · _text:_ No lender in Varrow may charge more than one silver in twenty a year. · _effects[1]:_ Your loan's interest is halved. · _effects[2]:_ Leverage grows more slowly. · _effects[3]:_ Ostrander's opposes it. |
+| `decrees:usury_cap` | _title:_ The Usury Cap · _text:_ Interest on any loan in Varrow is capped at one silver in twenty a year. · _effects[1]:_ Your loan's interest is halved. · _effects[2]:_ Leverage grows more slowly. · _effects[3]:_ Ostrander's opposes it. |
 | `decrees:martial_law` | _title:_ Martial Law on the Docks · _text:_ Curfew below the walls, soldiers at the river chain, and searches without warrant. · _effects[1]:_ Heat falls 2 faster each week. · _effects[2]:_ Smuggling and heists pay 30% more, but draw twice the Heat. · _effects[3]:_ Unrest +5 at once. |
 | `decrees:guild_tax` | _title:_ The Licensed Guilds Tax · _text:_ Every licensed guild, yours included, pays a weekly due toward the debt. · _effects[1]:_ Your guild pays 10 silver a week. · _effects[2]:_ Late payments fall a little every week. |
 | `decrees:bread_dole` | _title:_ The Bread Dole · _text:_ The Crown buys grain and hands out a loaf a day in the Lower Town. · _effects[1]:_ Supplies cost 15% less. · _effects[2]:_ Unrest falls every week. · _effects[3]:_ Late payments rise every week. |
-| `decrees:toll_relief` | _title:_ Toll Relief on the River · _text:_ Buy back the river tolls from Ostrander's, with Crown land as payment. · _effects[1]:_ Market prices fall 10%. · _effects[2]:_ Leverage falls every week, while Late payments rise. |
+| `decrees:toll_relief` | _title:_ Toll Relief on the River · _text:_ Buy back the river tolls from Ostrander's, with Crown land as payment. · _effects[1]:_ Market prices fall 10%. · _effects[2]:_ Leverage falls and late payments rise every week. |
 
 ### Professions
 
@@ -3647,29 +3647,29 @@ Text the rules write into the week report, dispatches, mission journals and warn
 | `engine/core/turn.ts#economyPhase.2` | [IF hungry is 1] 1 member went hungry this week. Their morale fell. [ELSE] {hungry} members went hungry this week. Their morale fell. [END] |
 | `engine/core/turn.ts#economyPhase.3` | The coin at home fell short, so the guild sold its goods for {got} silver to make the payment. |
 | `engine/core/turn.ts#economyPhase.4` | The payment of {due} silver is due, and a squad is still away. The lender will wait one week for it. The payment is now due in week {loan.dueWeek}. [IF loan.waited is 3] It will not wait again. [ELSE] It will wait at most three weeks in all. [END] |
-| `engine/core/turn.ts#economyPhase.5` | The {full} silver due this week were paid early, so the lender takes nothing. You still owe {Math.ceil(loan.principal)} silver.[IF left > 0]  The other {left} silver you paid early count toward the next payment, due in week {nextDue}. [ELSE]  The next payment is due in week {nextDue}. [END] |
-| `engine/core/turn.ts#economyPhase.6` | You paid the lender [IF credit] the last {due} of the {full} silver due, since {credit} were paid early [ELSE] {due} silver [END]. You still owe {Math.ceil(loan.principal)} silver. The next payment is due in week {nextDue}. |
+| `engine/core/turn.ts#economyPhase.5` | The {full} silver due this week was paid early, so the lender takes nothing. You still owe {Math.ceil(loan.principal)} silver.[IF left > 0]  The other {left} silver you paid early counts toward the next payment, due in week {nextDue}. [ELSE]  The next payment is due in week {nextDue}. [END] |
+| `engine/core/turn.ts#economyPhase.6` | You paid the lender [IF credit] the last {due} of the {full} silver due, since {credit} was paid early [ELSE] {due} silver [END]. You still owe {Math.ceil(loan.principal)} silver. The next payment is due in week {nextDue}. |
 | `engine/core/turn.ts#economyPhase.7` | Missed loan payment! |
-| `engine/core/turn.ts#economyPhase.8` | You could not pay the {due} silver [IF credit] still due ({credit} of the {full} were paid early) [ELSE] due [END]. A 20-silver penalty was added to the loan. Lender standing −8. |
+| `engine/core/turn.ts#economyPhase.8` | You could not pay the {due} silver [IF credit] still due ({credit} of the {full} was paid early) [ELSE] due [END]. A 20-silver penalty was added to the loan. Lender standing −8. |
 | `engine/core/turn.ts#economyPhase.9` | Missed payments: {loan.missed} of 3. At 3, your assets will be seized. The next payment is due in week {nextDue}. |
 | `engine/core/turn.ts#economyPhase.10` | You couldn't pay wages this week, so everyone's loyalty fell. Weeks in the red: {insolventWeeks} of 4. At 4, the guild goes bankrupt. |
 | `engine/core/turn.ts#memberPhase.1` | Their loyalty was too low, so they left the guild. |
 | `engine/core/turn.ts#politicsPhase.1` | The Treasury is preparing to revoke your guild license. Weeks remaining: {6 - charterWeeks}. Raise Treasury standing above −60 and keep Heat below 100. |
-| `engine/core/turn.ts#checkGameOver.1` | The lender bailiffs come with a writ and seize the hall and everything in it. Ledger & Blade is finished. |
-| `engine/core/turn.ts#checkGameOver.2` | The Treasury revokes your guild license. Without a guild license the guild can't take contracts, so it disbands. |
+| `engine/core/turn.ts#checkGameOver.1` | The lender's bailiffs come with a writ and seize the hall and everything in it. Ledger & Blade is finished. |
+| `engine/core/turn.ts#checkGameOver.2` | The Treasury revokes your guild license. Without it, the guild can't take contracts, so it disbands. |
 | `engine/core/turn.ts#checkGameOver.3` | Everyone in the guild is dead or gone, and there is no money to hire more. The guild is finished. |
 
 ### data/prologue.ts
 
 | ID | Line |
 |---|---|
-| `engine/data/prologue.ts#PROLOGUE.1` | Twenty-two years ago, the king lost a war. The treaty that ended it makes the Crown, the king's government, repay about four million silver to Ostrander's, a foreign bank that paid for the winning army. The Crown pays it back four times a year, for as long as it takes. |
-| `engine/data/prologue.ts#PROLOGUE.2` | If the Crown misses a payment, the bank may take any Crown property it chooses. To keep paying, the Crown has already sold the royal forests, the river tolls and most of its silver plate. The next payment is due in a few weeks. |
-| `engine/data/prologue.ts#PROLOGUE.3` | Varrow is the capital, a port on a river. Ships pay a toll to pass the chain across the river, and that money now goes to the bank. Below the city walls is the Lower Town, a poor district of porters and small traders. Their taxes pay the bank, and they are angry about it. |
+| `engine/data/prologue.ts#PROLOGUE.1` | Twenty-two years ago, the old king lost a war. The treaty that ended it makes the Crown, the king's government, repay about four million silver to Ostrander's, a foreign bank that paid for the winning army. The Crown pays it back four times a year, for as long as it takes. |
+| `engine/data/prologue.ts#PROLOGUE.2` | If the Crown misses a payment, the bank may collect however it likes, starting with whatever Crown property it chooses. To keep paying, the Crown has already sold the royal forests, the river tolls and most of its silver plate. The next payment is due in a few weeks. |
+| `engine/data/prologue.ts#PROLOGUE.3` | Varrow is the capital, a port on a river. Ships pay a toll to pass the chain across the river, and that money now goes to the bank. Below the city walls is the Lower Town, a poor district of porters and small traders. Their taxes go to the bank. They are angry about it. |
 | `engine/data/prologue.ts#PROLOGUE.4` | Everyone in Varrow owes someone money, so there is plenty of paid work for a guild that can fight. |
 | `engine/data/prologue.ts#PROLOGUE.5` | The treaty also cut the Crown's army down to almost nothing. Its work is now done by guilds for hire. A guild needs a guild license from the Treasury, the Crown office that runs the realm's money. |
 | `engine/data/prologue.ts#PROLOGUE.6` | Licensed guilds chase debts, guard the Crown's payments on the road and clear out the old town buried under the Lower Town. They also take any other job that someone will pay for. A guild sends its people out in squads and splits the pay. Some guilds last for years, but most go under before they pay off their first loan. |
-| `engine/data/prologue.ts#PROLOGUE.7` | This morning the Treasury gave you a guild license. You have a drafty hall on Tallow Street and a few people who expect to be paid every week. You borrowed the money from the lender, a group of merchants who lend money and keep the city's official scales. They want it paid back on time. |
+| `engine/data/prologue.ts#PROLOGUE.7` | This morning the Treasury gave you a guild license. You have a drafty hall on Tallow Street and a few people who expect to be paid every week. You borrowed the money for the hall from the lender, a group of city merchants. They want it paid back on time. |
 | `engine/data/prologue.ts#PROLOGUE.8` | Your job is to pay your bills and keep as many of your people alive as you can. Who backed your guild, and the state of the city this season, decide how your game starts. |
 
 ### economy/board.ts
@@ -3966,7 +3966,7 @@ Text the rules write into the week report, dispatches, mission journals and warn
 | `engine/story/dates.ts#dateWarning.1` | {d.title} arrives at the end of this week, and [IF short is 1] one target is [ELSE] {short} targets are [END] not met yet. |
 | `engine/story/dates.ts#dateTargets.1` | Pay the lender {loanStillDue(loan)} silver on the day |
 | `engine/story/dates.ts#dateTargets.2` | Pay the lender {loanStillDue(loan)} silver on the day |
-| `engine/story/dates.ts#dateTargets.3` | [IF day.onHand >= loanStillDue(loan)] about {day.onHand} on hand that day [ELSE] about {loanStillDue(loan) - day.onHand} short that day [END] |
+| `engine/story/dates.ts#dateTargets.3` | [IF day.onHand >= loanStillDue(loan)] about {day.onHand} that day [ELSE] about {loanStillDue(loan) - day.onHand} short that day [END] |
 | `engine/story/dates.ts#dateTargets.4` | [IF by >= t.at] about {by} by then [ELSE] about {t.at - by} short by then, if no new pay comes in [END] |
 | `engine/story/dates.ts#dateTargets.5` | Have {t.at} silver when the week closes, after the bills |
 | `engine/story/dates.ts#dateTargets.6` | Keep {t.at} supplies in store |
@@ -4332,8 +4332,8 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 |---|---|
 | `ui/screens/Title.tsx#NewGuild.1` | A New Guild |
 | `ui/screens/Title.tsx#NewGuild.2` | Each new guild gets a different start. |
-| `ui/screens/Title.tsx#NewGuild.3` | supplies. You owe the lender |
-| `ui/screens/Title.tsx#NewGuild.4` | silver. Your people: |
+| `ui/screens/Title.tsx#NewGuild.3` | supplies. You owe |
+| `ui/screens/Title.tsx#NewGuild.4` | silver to the lender, the merchants who lent you the money for the hall. Your people: |
 | `ui/screens/Title.tsx#NewGuild.5` | The state of the city |
 | `ui/screens/Title.tsx#NewGuild.6` | Found the guild |
 | `ui/screens/Title.tsx#NewGuild.7` | Roll a different start |
@@ -4391,7 +4391,7 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 |---|---|
 | `ui/sheets/EventCard.tsx#pick.1` | [IF failCost.length and not cost.length] If the check fails, it costs {joinParts(failCost)}. [END] |
 | `ui/sheets/EventCard.tsx#pick.2` | This choice spends from the guild. |
-| `ui/sheets/EventCard.tsx#pick.3` | [IF cost.length] Costs {joinParts(cost)}[IF c.effects.crowns and c.effects.crowns < 0]  · your silver {g.crowns} → {g.crowns}{c.effects.crowns} [END] [END] |
+| `ui/sheets/EventCard.tsx#pick.3` | [IF cost.length] Costs {joinParts(cost)}[IF c.effects.crowns and c.effects.crowns < 0]  · your silver {g.crowns} → {g.crowns}{c.effects.crowns} [END] [END] |
 | `ui/sheets/EventCard.tsx#EventCard.1` | · setting out for |
 | `ui/sheets/EventCard.tsx#EventCard.2` | [IF chk.who]  ({chk.who.split(' ')[0]} tries) [ELSE IF mission]  [ELSE]  (your people are all away) [END] |
 
@@ -4537,7 +4537,7 @@ Labels, help, confirmations and empty states in the screens and sheets (lines of
 | `ui/sheets/PrepSheet.tsx#setOut.2` | {squad.map(first).join(', ')}: {info.goalText}. They should be away about [IF info.weeks is 1] a week [ELSE] {info.weeks} weeks [END], and leave the yard at the end of this one. |
 | `ui/sheets/PrepSheet.tsx#setOut.3` | Their wages while away: about {wages} silver. |
 | `ui/sheets/PrepSheet.tsx#setOut.4` | Once they leave, you can't send them new orders. They follow their standing orders. |
-| `ui/sheets/PrepSheet.tsx#setOut.5` | [IF cost] {cost} silver of supplies to buy · your silver {g.crowns} → {g.crowns - cost} [END] |
+| `ui/sheets/PrepSheet.tsx#setOut.5` | [IF cost] {cost} silver of supplies to buy · your silver {g.crowns} → {g.crowns - cost} [END] |
 | `ui/sheets/PrepSheet.tsx#setOut.6` | The squad is getting ready in the yard. They leave for {info.siteName} at the end of the week. |
 | `ui/sheets/PrepSheet.tsx#PrepSheet.2` | The odds show once the squad has at least |
 | `ui/sheets/PrepSheet.tsx#PrepSheet.3` | Chance of a death |

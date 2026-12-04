@@ -52,11 +52,17 @@ The owner's playtest notes 18–24 (2026-12-03) asked for plain words a new play
 | the Council | **the city council**, which votes on new laws called decrees | |
 | the Sink fever (Brune's first scene) | **the fever** | the Sink is named on expeditions, where the player sees it |
 | the Reagents Charter (a law) | **the Reagents Act** | avoids a clash with guild license |
+| the Assay Office (first mention) | **the Assay Office, which licenses magic in Varrow** | |
+| the Fourteen (Aske's first scene) | **the Fourteen, the noble families who founded Varrow** | |
+| the Ninth (Mayne's first scene) | **the Ninth, a royal regiment disbanded after the war that now works for hire** | |
+| Pellam (early contracts) | **Old Pellam, the first town buried under the Lower Town** | |
+| the Porters' Fraternity (week-1 board) | **the porters of the Lower Town** | |
+| Coster, Fenn (early Dates) | **the lender**, **the Lord Treasurer** | named only once the player has met them |
 
 Each name is introduced once, the first time the player can meet it, with what it is. Names of real characters and places stay once introduced.
 
 - **The Debt (Canon).** Twenty-two years ago King Aldric's army lost the war at **Cassel Ford**. The peace treaty obliges the realm to repay roughly **four million silver** to **Ostrander's**, a foreign bank that financed the victors. It is paid in quarterly installments. If the Crown misses a payment, the treaty lets the bank **collect however it likes**: seize tolls, close the river, call in collateral.
-- **What has been sold already (Canon):** the royal forests, the river tolls (now Ostrander's), half the royal plate, the Treasury's tapestries.
+- **What has been sold already (Canon):** the royal forests, the river tolls (now Ostrander's), most of the royal plate, the Treasury's tapestries.
 - **Varrow (Canon):** the capital. A river port with a chain across the river where tolls are collected. The **Lower Town** lies below the walls: docks, porters, small trades. **Anvil Row** has the armorers, **Tallow Street** has the guild's hall, and the **Copper Kettle** is a tavern.
 - **Places (Canon):** Old Pellam (the buried first town under the Lower Town, §5d), Drover's Road (cattle road, hills east), Harrowmere (lake town with an old bridge), Kell Mines (silver, partly flooded), the Saltfens (estuary marshes, reagents, fever), Port Anselm (coast; Ostrander's ships take the Crown's silver here), Wenmouth ford (on the road to Anselm), and **the green** below the walls, where fairs and the Crown's muster are held.
 - **Magic (Canon):** common, and practiced like a science or trade. It is studied at **the college**, licensed by the **Assay Office**, sold by the dose (reagents), and keyed to elements: fire, frost, storm, radiant, shadow. It is powerful but never free. **There is no supernatural plot.** Magic is part of the economy, not a mystery.
@@ -98,7 +104,7 @@ Every faction and rival has a face. Each character has a want that is reasonable
 | Id | Character | Who they are | Voice | Canon so far |
 |---|---|---|---|---|
 | `vorn` | **Factor Maelis Vorn**, Ostrander's | Runs the bank's office on Quay Street | Clipped and practical; honest in a way that is not the same as being on your side | Offers bank work. May let slip the bank wants to write the next treaty. Visits about the silver's timing (*Vorn Asks About the Silver*). Offers to buy part of your loan. |
-| `fenn` | **Lord Treasurer Aubrey Fenn**, Treasury | Runs the treasury | Tired and polite; apologizes before asking | Commissions the Crown's silver. Writes after the bread riot. Asks you to sell the last tapestry, the Siege of Carrow. |
+| `fenn` | **Lord Treasurer Aubrey Fenn**, Treasury | Runs the Treasury | Tired and polite; apologizes before asking | Commissions the Crown's silver. Writes after the bread riot. Asks you to sell the last tapestry, the Siege of Carrow. |
 | `marta` | **Marta Hobb**, Hobb & Daughters | Head of the firm for thirty years | Chatty and folksy; remembers your members' mothers | Offers to buy a quarter share. Sends a cake when a member reaches level 3. |
 | `isbet` | **Isbet Hobb** | Marta's eldest daughter and heir | Says little, mostly numbers | Offers a private split of the river work behind Marta's back. Audits the share and offers to sell it back. *(Draft: a rival in her own right in Act II.)* |
 | `dagny` | **Dagny Fell**, Porters' Fraternity | Carrier with a cargo hook on her belt | Blunt; doesn't say thank you | Meets the guild at the bread riot. Asks for help with her brother Ansel. |
@@ -119,7 +125,7 @@ Weeks are windows. A beat fires on a random week inside its window, or at the en
 
 | # | Beat | Window | After | Condition | Characters |
 |---|---|---|---|---|---|
-| 1 | `charter` A Charter and a Debt | 1 | — | — | (Treasury clerk), Jory |
+| 1 | `charter` A Guild License and a Debt | 1 | — | — | Jory |
 | 2 | `ostrander_agent` A Visitor from Ostrander's | 2–3 | — | — | Vorn |
 | 3 | `coster_interest` The Man with the Scales | 3–5 | — | — | Coster |
 | 4 | `hobbs_arrive` Hobb & Daughters | 4–6 | 2 | — | Marta, Isbet |
@@ -131,7 +137,7 @@ Weeks are windows. A beat fires on a random week inside its window, or at the en
 | 10 | `vorn_board` Vorn Asks About the Silver | 10–14 | 2, 6 | Silver accepted and not yet resolved | Vorn |
 | 11 | `dagny_brother` Dagny Asks | 11–15 | 5 | Met Dagny | Dagny |
 | 12 | `isbet_kettle` The Copper Kettle | 12–16 | 4 | — | Isbet |
-| 13 | `quarter_day` Quarter Day | 9–18 | 6 | The silver's fate is known | (varies) |
+| 13 | `quarter_day` Payday | 9–18 | 6 | The silver's fate is known | (varies) |
 | 14 | `plaice_inspection` Clause Eleven | 12–18 | — | — | Plaice |
 | 15 | `fenn_tapestry` The Last Tapestry | 15–20 | 13 | — | Fenn |
 | 16 | `aske_plate` The Family Silver | 17–22 | 13 | — | Aske |
@@ -139,7 +145,7 @@ Weeks are windows. A beat fires on a random week inside its window, or at the en
 
 Only one beat fires a week. Beats whose window closes first are checked first (`STORY_EVENTS` is sorted by window end).
 
-**The opening (Canon from v0.15.0).** Before the first new guild on a device, the player reads the **prologue** (`data/prologue.ts`, four pages: the Debt, Varrow, the guilds, your guild). It is the narrator's, so it may say what any Varrow resident knows (§6b); it can be skipped and read again from the title and start screens. Beat 1, `charter`, is then a short walk round the hall with Jory: the people and their wages, the strongbox and the loan, the empty notice board, and the last of the coin (the original three starting choices). Each step can be cut short, and every step but the last says in its detail line which tab holds what was just shown. Jory's lines stay remarks, not instructions; the narrator carries the few lines of how-to. He may voice how serious the risks are (on the notice board: "Try to get them ready so they all make it back home.", the owner's line from v0.16.1), but he never coaches. Who paid for what (Canon from v0.15.2): the backer paid for the guild license; the lender loan paid for the hall, the first wages and the sign (the merchant backer is himself a Lender man). The backer's line in `charter` says who paid for the guild license. Since v0.16.1 (the owner's edits in the story document) the scene only says the guild owes the lender and no longer spells out what the loan bought, but the canon stands. With the college backers, the free-Arcanist start choice is a second Arcanist, since one is already on the roster.
+**The opening (Canon from v0.15.0).** Before the first new guild on a device, the player reads the **prologue** (`data/prologue.ts`, four pages: the Debt, Varrow, the guilds, your guild). It is the narrator's, so it may say what any Varrow resident knows (§6b); it can be skipped and read again from the title and start screens. Beat 1, `charter`, is then a short walk round the hall with Jory: the people and their wages, the strongbox and the loan, the empty notice board, and the last of the coin (the original three starting choices). Each step can be cut short, and every step but the last says in its detail line which tab holds what was just shown. Jory's lines stay remarks, not instructions; the narrator carries the few lines of how-to. He may voice how serious the risks are (on the notice board: "Try to get them ready so they all make it back home.", the owner's line from v0.16.1), but he never coaches. Who paid for what (Canon from v0.15.2): the backer paid for the guild license; the lender loan paid for the hall, the first wages and the sign (the merchant backer is himself a Lender man). The backer's line in `charter` says who paid for the guild license. Since v0.18.1 the scene says the guild owes the lender, "a group of merchants who lent you the money for the hall", and the merchant backer is "one of the merchants who run the lender". The Treasury clerk who brought the license is cut; Jory is the only person in the scene. With the college backers, the free-Arcanist start choice is a second Arcanist, since one is already on the roster.
 
 ### Branches and the facts they set
 
@@ -149,7 +155,7 @@ Only one beat fires a week. Beats whose window closes first are checked first (`
 - **5. Riot.** Feed them (8 supplies) or pay the bakers (35 silver) → meet Dagny → her ears (`dagny_contact`: occasional Intel tips) or nothing (`dagny_friend`, Lower Town +4). Or take the Treasury's purse → hold the line without blood (Endurance check) or break the crowd. Or bar the doors.
 - **6. Fenn.** You can ask who knows the route (`fenn_route`: reveals a convoy danger when you accept), pass on what Vorn let slip if you learned it (`vorn_slip` → `fenn_stakes`: Fenn +15, Influence +2), ask the pay (`fenn_pay`), then haggle (Guile check: `silver_bonus` +60, or `fenn_haggled`). Then accept (`silver_accepted`, adds the story contract) or decline (`silver_declined`; Hobb & Daughters carry it, Fenn −15).
 - **The Crown's Last Silver** (story contract, threat 4, Port Anselm). Success sets `silver_delivered` (Late payments −15). Failure sets `silver_lost` (Late payments +12; the Crown defaults). Letting it expire sets `silver_abandoned` and `silver_lost`: the Treasury's own guard took the wagons as far as Wenmouth ford and waited there for the guild until the ships had sailed, then took the silver back to the vault and went home.
-- **13. Quarter Day: the act's braid point.** One of three versions:
+- **13. Payday (`quarter_day`): the act's braid point.** One of three versions:
   - *Delivered:* Fenn offers a purse, a writ of good conduct (Heat −20), or a seat at the Treasury table (`fenn_ally`, Influence +4).
   - *Lost or abandoned:* the first default in 22 years. Vorn sends for you: serve the bank, swear to the Lower Town, or stay out.
   - *Declined:* the Hobbs delivered it, lighter than it left. You can spend 3 Intel to prove they skimmed.
@@ -175,7 +181,7 @@ Only one beat fires a week. Beats whose window closes first are checked first (`
 Every scene was rewritten to §7's plain-writing rules. The beats, choices, effects and facts are unchanged except where listed here.
 
 - **Vorn's spelling is gone.** `ostrander_agent` opens "You catch her reading the notice board." She no longer corrects the board, and the fact `vorn_fixed_board` is retired (an old save may still carry it; nothing reads it). Beat 10 is now *Vorn Asks About the Silver*, with one greeting for everyone. The dog and the clerk-reading-a-date line are cut.
-- **Cut as flavor, with no story effect:** Marta's cake in Quarter Day; the bench, the gatekeeper and other random-event asides; Aske's hem and the carriage horse; Brune's chairs and cold hands; Pask's boots and bell (she still offers tea); Coster's velvet box; Plaice's satchel and the extra crown for the wax (the effects never charged it); Mayne's cuff; Fenn's "no title" sign-off; Jory's ink remark.
+- **Cut as flavor, with no story effect:** Marta's cake in Payday; the bench, the gatekeeper and other random-event asides; Aske's hem and the carriage horse; Brune's chairs and cold hands; Pask's boots and bell (she still offers tea); Coster's velvet box; Plaice's satchel and the extra crown for the wax (the effects never charged it); Mayne's cuff; Fenn's "no title" sign-off; Jory's ink remark.
 - **Said plainly now:** the bread riot breaks up once people have bread; the peddler's focus is "probably stolen"; Half a Year's `tapestry_lost` line says the Siege of Carrow is gone and the Crown got little or nothing for it, and `aske_plate_lost` says Aske has lost her silver and blames the assessors (both lines hold whether the contract failed on the road or expired unsent), and `isbet_pact` says Isbet is keeping to the pact. Telling Marta (`isbet_betrayed`) has Isbet stop going to the Copper Kettle when your people are there, matching Half a Year; she still speaks to you in *Isbet Checks the Books*. Pask's answers to "why us" are questions, which keeps her register.
 - **Small corrections to match the game:** returning the Ninth's colors has the Ninth drink to your guild (the old line had three of them ask to join, which never happened); hanging them has Mayne sound out two of your people (the Ninth grow more aggressive). Coster's "You'll have your forty-eight" is now "We'll pay on time", since the amount varies with the start.
 - **Story contracts:** descriptions say who wants what done and why (`bread_convoy` is the model). `false_weights`'s expire title is "Hesketh replaced his measures". `last_tapestry` names Fenn as the seller.
@@ -191,7 +197,7 @@ See `EXCLUSIVE_FACTS` in `facts.ts`. Besides the silver pairs: the three riot ou
 
 Not story beats: they fire **at the door of an expedition**, as a squad sets out for a distant site (one with road weeks; never Varrow or Old Pellam), before the trip is sealed (`src/engine/data/field.ts`). Each one is news brought to the yard on Tallow Street as the squad gets ready, by a carter, a stable boy or someone who came that way, and the choice is the last order the squad gets. Once a squad is through the door nobody can send it orders, so there is no arrival report any more. There are ten: *The Bridge Is Out*, *A Deserter at the Door*, *Watched*, *A Local Guide*, *A Wounded Carter*, *Hobb's People Are Packing*, *The Weather Turns*, *Fresh Tracks*, and two that pay off Act I outcomes and fire once a game:
   - *The Crown's Wagons* (`silver_abandoned`, a squad bound for Port Anselm): the Crown's empty wagons are still at Wenmouth ford, with a Treasury clerk living in one because nobody told him to come back. Bringing him home: Treasury +3, Fenn's attitude up, the squad a little more tired.
-  - *An Treasury Writ* (`fenn_ally`): Fenn sends a writ letting the squad change horses at the Crown's post-houses. Taking it: the squad arrives fresher, Lower Town −2 for riding with the Crown's colors.
+  - *A Treasury Writ* (`fenn_ally`): Fenn sends a writ letting the squad change horses at the Crown's post-houses. Taking it: the squad arrives fresher, Lower Town −2 for riding with the Crown's colors.
 
 What they change (a harder road, a guide, a bonus, a delay) is folded in before the trip is sealed. They are covered by the story checker. Characters who can appear: **Isbet Hobb** leads the rival squad in *Hobb's People Are Packing* (attitude falls if you sabotage her camp). If you told Marta about her offer (`isbet_betrayed`), she sends the guild her mother's regards (only while Marta is alive), and if the guild lets the Hobbs go first she rides past the hall door without looking at it. **Fenn** sends the writ and is thanked for in *The Crown's Wagons*.
 
@@ -202,13 +208,13 @@ A **Date** is a day on the guild's calendar, three to six weeks ahead, that the 
 - **How one resolves.** At the end of its week, every target met pays its reward. Anything less applies its cost. Either way the week report shows a dispatch ("…: met" or "…: missed").
 - **Twists.** A twist is checked every week until the Date arrives. When the story moves, a Date can be called off (`cancel`). A Date is also called off if a character it names is no longer alive. A called-off Date leaves a dispatch ("…: called off"), and the next one moves up.
 - **Order.** The first two Dates always come in this order, and after that they're chosen by weight from the ones available:
-  1. *The lender Collects* (the loan's first due week);
+  1. *The Lender Collects* (the loan's first due week);
   2. *The Treasury's List*.
 - **Not a story beat.** A Date never fires a scene and sets no facts. It only reads facts and reports. A missed Date says which target failed.
 
 | Date | Who | Available when | Targets | Twist |
 |---|---|---|---|---|
-| The lender Collects | Coster's clerk | Week 1–2, a loan exists | Pay on the day; a week's costs left after | — |
+| The Lender Collects | Coster's clerk | Week 1–2, a loan exists | Pay on the day; a week's costs left after | — |
 | The Treasury's List | Fenn's office | By week 9 | 2 successful contracts (not operations); +4 Renown | — |
 | The Council Votes | The Council | An agenda is posted | Back the winning side of one decree (stances lock in the vote week) | — |
 | The Lord Treasurer Visits | Fenn | `silver_delivered` | Treasury ≥ 10; Heat < 30 | — |
@@ -216,7 +222,7 @@ A **Date** is a day on the guild's calendar, three to six weeks ahead, that the 
 | Saint Oda's Fair | Brune | `met_oda` | 30 supplies, 15 of them given; Lower Town standing up | — |
 | The Treasury's Auditors | The Treasury | Heat ≥ 20 | Bring Heat down by 8 | — |
 | The Porters' Feast | Porters' Fraternity | Week 8+, Unrest < 80 | Lower Town standing up | Called off if Unrest ≥ 85 |
-| The lender Reviews the Note | Coster | Week 14+, 200+ owed | Pay the lender 100, due payments included | Called off if Coster is gone |
+| The Lender Reviews the Note | Coster | Week 14+, 200+ owed | Pay the lender 100, due payments included | Called off if Coster is gone |
 | The Muster on the Green | The Crown's muster officers | Week 10+ | One more member, within the hall's room; 2 at level 3+ | — |
 | Before the Snow | Jory | Autumn, weeks 1–8 | Four weeks of food in store | — |
 | Marta Hobb's Wager | Marta | Week 12+, the Hobbs active, not at open war | Renown above the Hobbs' | Called off if Marta dies or the feud turns to open war |
@@ -331,7 +337,7 @@ The distant sites add road weeks there and back (`road_out`, `road_on`, `road_ba
 
 - **Act I (Canon).** Expeditions are the guild's work all through the act. The story beats are unchanged, and the story contracts are walked as expeditions.
 - **Act II–IV (Draft).** Old Pellam runs under the whole Lower Town and under the river's old bed. If the bank blockades the river in Act III, the Buried Streets and the Mudlarks' channels are the other way through. The college's note, held by Ostrander's, is one of the notes that can change hands in Act IV.
-- **Act I outcomes on expeditions (Canon from v0.13.2).** The seven outcomes that had no echo now have a Half a Year line each, and three of them reach the door: *The Crown's Wagons* (`silver_abandoned`), *An Treasury Writ* (`fenn_ally`) and the cold Isbet of *Hobb's People Are Packing* (`isbet_betrayed`). *(Draft, on the backlog: site lines that read story facts, such as the Siege of Carrow seen through a Harrowmere window or an Aske spoon in a road agent's pack. They need the dive to see facts, which is an engine change.)*
+- **Act I outcomes on expeditions (Canon from v0.13.2).** The seven outcomes that had no echo now have a Half a Year line each, and three of them reach the door: *The Crown's Wagons* (`silver_abandoned`), *A Treasury Writ* (`fenn_ally`) and the cold Isbet of *Hobb's People Are Packing* (`isbet_betrayed`). *(Draft, on the backlog: site lines that read story facts, such as the Siege of Carrow seen through a Harrowmere window or an Aske spoon in a road agent's pack. They need the dive to see facts, which is an engine change.)*
 
 ## 6. Acts II–IV (Draft outline, not yet written)
 

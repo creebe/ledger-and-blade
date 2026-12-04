@@ -30,7 +30,7 @@ export const BACKERS: Record<BackerId, Backer> = {
   merchant: {
     id: 'merchant',
     name: 'A wool merchant',
-    text: 'A wool merchant paid for your guild license. You start with more silver and a larger loan. You start with 12 more standing with the lender, the group of merchants who lent you the money. You start with 5 less standing in the Lower Town, the poor district below the city walls.',
+    text: 'A wool merchant paid for your guild license. The merchant belongs to the lender, the group of merchants who lent you the money for the hall. You start with more silver, a larger loan and 12 more standing with the lender. You start with 5 less standing in the Lower Town, the poor district below the city walls.',
     roster: [{ profession: 'vanguard' }, { profession: 'skirmisher' }, { profession: 'scout' }, { profession: 'envoy' }],
     crowns: 420,
     loan: 1000,

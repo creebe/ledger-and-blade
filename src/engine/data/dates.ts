@@ -66,7 +66,7 @@ export const DATES: DateDef[] = [
     once: true,
     npcs: ['coster'],
     text: () =>
-      "Coster's clerk comes for the first payment on the guild's note.",
+      "The lender sends a clerk for the first payment on the guild's loan.",
     available: (s) => s.week <= 2 && s.loans.length > 0 && s.loans[0].dueWeek - s.week >= 3,
     due: (s) => s.loans[0]?.dueWeek,
     targets: (s) => [{ kind: 'loanPaid' }, { kind: 'crowns', at: round10(weeklyCosts(s)) }],
@@ -85,7 +85,7 @@ export const DATES: DateDef[] = [
     once: true,
     lead: [4, 5],
     text: () =>
-      "Fenn's clerks are drawing up a list of the licensed guilds fit for Crown work. They will judge the guild by the contracts it finishes and the renown it gains.",
+      "The Lord Treasurer's clerks are drawing up a list of the licensed guilds fit for Crown work. They will judge the guild by the contracts it finishes and the renown it gains.",
     available: (s) => s.week <= 9,
     targets: () => [
       { kind: 'contracts', count: 2 },
@@ -103,7 +103,7 @@ export const DATES: DateDef[] = [
     weight: 3,
     cooldown: 8,
     text: () =>
-      "The nine seats vote at the end of the season. Guilds that backed the winning side gain favor with the aldermen. Guilds that backed the losing side lose it.",
+      "The city council, which votes on new laws called decrees, votes at the end of the season. Guilds that backed the winning side gain favor with the aldermen. Guilds that backed the losing side lose it.",
     available: (s) => s.council.agenda.length > 0 && s.council.voteWeek !== undefined && s.council.voteWeek - s.week >= 2,
     due: (s) => s.council.voteWeek,
     targets: () => [{ kind: 'council' }],

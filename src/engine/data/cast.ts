@@ -265,7 +265,7 @@ export const CAST_STORY: EventDef[] = [
     text:
       "A Sister from Saint Oda's, the hospital church by the river gate, is waiting in your counting-room.\n\n" +
       '"I\'m Agathe Brune, the almoner. I\'ll be quick, because I\'ve left forty sick people at the almshouse.\n\n' +
-      '"The fever is bad in the Lower Town this year. I need salts from the Saltfens marshes to treat it, and the apothecaries want two silver an ounce. I can\'t pay that."',
+      '"The fever is bad in the Lower Town this year. It\'s the water, it always is. I need salts from the Saltfens marshes to treat it, and the apothecaries want two silver an ounce. I can\'t pay that."',
     choices: bruneChoices,
     nodes: {
       bank: {
@@ -287,10 +287,10 @@ export const CAST_STORY: EventDef[] = [
     speaker: 'Captain Rufus Mayne',
     member: (_s, m) => m.status === 'idle' && (FIGHTERS.includes(m.profession) || m.level >= 2),
     text: (_s, m) =>
-      'A new company has come to Varrow. The Ninth have rented the upstairs of the Copper Kettle, and their captain is recruiting.\n\n' +
+      'A new company has come to Varrow: the Ninth, a royal regiment disbanded after the war that now works for hire. They have rented the upstairs of the Copper Kettle, and their captain is recruiting.\n\n' +
       `Today he is buying drinks for ${m?.name}. You find the two of them at a corner table. Captain Rufus Mayne gets up to shake your hand.\n\n` +
       `"You'll be the guildmaster! I've been telling ${first(m)} what we pay. I'll be honest with you: it's more than you pay."` +
-      (m?.traits.includes('veteran') ? `\n\n${first(m)} and Mayne both fought at Cassel Ford.` : ''),
+      (m?.traits.includes('veteran') ? `\n\n${first(m)} and Mayne both fought at Cassel Ford, the battle that lost the war.` : ''),
     choices: mayneChoices,
     nodes: {
       ford: {
@@ -422,10 +422,10 @@ export const CAST_STORY: EventDef[] = [
     speaker: 'Master Assayer Corwin Plaice',
     text: (s) =>
       (s.facilities.stillroom
-        ? 'A man from the Assay Office is in your stillroom when you come down in the morning, opening your jars.\n\n"Corwin Plaice, Master Assayer. Your door was open, which under section four of the Reagents Act counts as an invitation. These jars are labeled below standard."'
+        ? 'A man from the Assay Office, which licenses magic in Varrow, is in your stillroom when you come down in the morning, opening your jars.\n\n"Corwin Plaice, Master Assayer. Your door was open, which under section four of the Reagents Act counts as an invitation. These jars are labeled below standard."'
         : s.start?.backer === 'college'
-          ? 'A man from the Assay Office is waiting in your yard.\n\n"Corwin Plaice, Master Assayer. I knew your founders at the college. I wrote the report on the fire. I\'ve kept your guild on my list since the day you got your guild license."'
-          : 'A man from the Assay Office is waiting in your yard.\n\n"Corwin Plaice, Master Assayer. I\'m making a list of the guilds in Varrow that use licensed magic. Your guild will be on it soon."') +
+          ? 'A man from the Assay Office, which licenses magic in Varrow, is waiting in your yard.\n\n"Corwin Plaice, Master Assayer. I knew your founders at the college. I wrote the report on the fire. I\'ve kept your guild on my list since the day you got your guild license."'
+          : 'A man from the Assay Office, which licenses magic in Varrow, is waiting in your yard.\n\n"Corwin Plaice, Master Assayer. I\'m making a list of the guilds in Varrow that use licensed magic. Your guild will be on it soon."') +
       '\n\n"Under clause eleven, any guild that keeps reagents or keyed foci must hold a license from the Assay Office. The license is sixty silver a year. The fine for not holding one is assessed at the time of inspection."',
     choices: (s) =>
       [
@@ -510,7 +510,7 @@ export const CAST_STORY: EventDef[] = [
     title: 'The Family Silver',
     speaker: 'Lady Honora Aske',
     text: (s) =>
-      'An old carriage stops outside the hall. A noblewoman in a mended coat climbs down.\n\n' +
+      'An old carriage stops outside the hall. A noblewoman in a mended coat climbs down. Her family is one of the Fourteen, the noble families who founded Varrow.\n\n' +
       '"Honora Aske. Lady Aske, if you like.' +
       (s.flags.silver_lost
         ? ' Since the Crown missed its payment, the bank has started listing what it\'s owed. They reach Aske next week."'
