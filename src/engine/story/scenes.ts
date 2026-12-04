@@ -73,21 +73,28 @@ export function triggerEvents(state: GameState) {
     state.eventWeeks.ninth_colours = state.week;
     state.pendingEvents.push(instantiate(state, colours));
   }
-  // story beats: each fires once, somewhere inside its window
-  for (const def of STORY_EVENTS) {
-    if (state.eventWeeks[def.id] !== undefined) continue;
-    const [from, to] = def.window ?? [1, 1];
-    if (state.week < from) continue;
-    if (def.condition && !def.condition(state)) continue;
-    if (!npcsAvailable(state, def)) continue;
-    if ((def.after ?? []).some((id) => state.eventWeeks[id] === undefined || state.eventWeeks[id] === state.week)) continue;
-    const focus = def.member ? living(state).filter((m) => def.member!(state, m)).sort((a, b) => b.level - a.level || b.xp - a.xp)[0] : undefined;
-    if (def.member && !focus) continue;
-    const forced = state.week >= to;
-    if (!forced && !chance(state, def.chance ?? 0.45)) continue;
-    state.eventWeeks[def.id] = state.week;
-    state.pendingEvents.push(instantiate(state, def, focus));
-    return; // at most one story beat per week
+  // story beats: each fires once, somewhere inside its window. At most one a week.
+  // Main beats come first, in window order; minor beats (the backers' threads)
+  // only take a week no main beat wants, so they never push the main story late.
+  const ready = STORY_EVENTS.filter((def) => {
+    if (state.eventWeeks[def.id] !== undefined) return false;
+    const [from] = def.window ?? [1, 1];
+    if (state.week < from) return false;
+    if (def.condition && !def.condition(state)) return false;
+    if (!npcsAvailable(state, def)) return false;
+    return !(def.after ?? []).some((id) => state.eventWeeks[id] === undefined || state.eventWeeks[id] === state.week);
+  });
+  const forced = (def: EventDef) => state.week >= (def.window ?? [1, 1])[1];
+  const passes: ((d: EventDef) => boolean)[] = [(d) => !d.minor, (d) => !!d.minor];
+  for (const pass of passes) {
+    for (const def of ready.filter(pass)) {
+      const focus = def.member ? living(state).filter((m) => def.member!(state, m)).sort((a, b) => b.level - a.level || b.xp - a.xp)[0] : undefined;
+      if (def.member && !focus) continue;
+      if (!forced(def) && !chance(state, def.chance ?? 0.45)) continue;
+      state.eventWeeks[def.id] = state.week;
+      state.pendingEvents.push(instantiate(state, def, focus));
+      return; // at most one story beat per week
+    }
   }
   if (state.week <= 2) return;
   if (!chance(state, 0.4)) return;
@@ -252,6 +259,7 @@ export function applyEventEffect(state: GameState, e: EventEffect, ev: GameEvent
       m.wage = Math.max(4, m.wage - 3);
       m.loyalty = 75;
     }
+    if (e.recruitTrait && !m.traits.includes(e.recruitTrait)) m.traits.push(e.recruitTrait);
     state.members.push(m);
     lines.push(`${m.name} joins the guild.`);
   }

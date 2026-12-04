@@ -2,6 +2,24 @@
 
 Newest first. Each entry says what changed for a player, why (quoting the owner's feedback where it came from playtesting), and what was and wasn't checked. The live site is https://creebe.github.io/ledger-and-blade/ and is only republished on the owner's word; each entry notes whether it is live.
 
+## v0.19.0 (proposed): The backers' story
+The owner's playtest note 18: "Shouldn't the fact that 4 soldiers bought the charter factor into story beats?" Whoever paid for the guild license now comes back during the first half year.
+- **Each backer has a thread of 3 or 4 scenes**, which fire only in that start. Every choice states its effect, and every thread ends in a payoff that reads what you chose earlier.
+  - **The four old soldiers.** Hamo Prentice asks to see the books. He brings the Treasury's overdue Cassel Ford pensions as a new story contract (*The Cassel Ford Pensions*). Tobin Moss asks you to take on an old comrade, who joins as a Veteran of the Lost War. At the half year they collect the share you promised, ask for their money back, or put 60 silver toward your loan or their names at the Treasury.
+  - **The wool merchant.** Matthias Orme wants first call on your people. He asks you to collect a dyer's debt on Tallow Street. At the lender's half-year board he cuts your loan or charges you for crossing him.
+  - **The Lower Town co-op.** Nan Tolley asks what the co-op's money bought. She calls you to the river steps when the bank's collectors take three porters' handcarts. At the co-op meeting the porters offer to watch the river or carry for you, or they want their money back.
+  - **The two Arcanists.** Mirela Dask wants to prove the college's own reagents started the fire, or she brews for the guild. Amos Kettering is summoned by the Assay Office after Plaice's visit. The payoff is the proof or an inspection of her still.
+- **Act I keeps its timing.** The backers' opening and middle scenes only take a week no Act I scene wants. Act I is no later than on main (Plaice's visit late in 7–8 of 400 games, as on main). Each payoff lands before Half a Year.
+- **New text uses the owner's 2026-12-04 terms:** silver, the Treasury, the lender, guild license. Lines the engine writes after a choice ("+40 crowns", "standing with the Exchequer") change with the plain-terms work. The detail lines say "Treasury standing", since the Hall already uses "Treasury" for the guild's cash.
+- **Engine:** an optional `minor` flag on story beats, and an optional `recruitTrait` on the free-recruit effect. `GameState` is unchanged, so there is no save bump. A thread only opens up to week 20, so an older save further on never gets one late.
+- **Checked:**
+  - Story checker: 0 violations, 0 unreached, no unused facts. Each thread fires in 23–31% of games, as expected for one backer in four.
+  - Story, writing, systems, balance and engine reviewers.
+  - Balance is unchanged. Over 4,000 games the bot at caution 0.65 survives 62.3% on the branch against 62.2% on main; over 2,000 games at caution 0.5 it is 68.75% against 69.5%. `npm run sim` (100 games): 57% / 74% / 62% / 1%. War by week 96 is about 10% for the passive bot and 71% for the provoking bot.
+  - One real effect: in Arcanist games the passive bot starts a feud with the Assay Office more often (year-one feuds 30% → 44%), because the two Assay choices raise it. The overall feud and war rates stay on target.
+- **Not checked:** a real phone, and the owner's story document isn't synced. Samples for the owner: `docs/playtest/backer-story-samples.md`.
+- **Not live.**
+
 ## v0.18.1 (2026-12-04): Plain words for new players
 The owner's playtest notes 18–24: "Exchequer, Charter, The Crown, Weighhouse… these terms are confusing to new players." "crowns and The Crown - confusing mix of shared names." "What's 'The Kell?'" "New players don't know who The Hobbs are." On the opening scene: "Soooo many terms and careless language used here. Speak plainly." The owner chose "silver" for the money and plain words over a glossary.
 - **Money is silver** ("200 silver"). "The Crown" only means the government.

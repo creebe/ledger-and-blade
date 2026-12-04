@@ -1,6 +1,7 @@
 import type { FactId, ContractEffect, FactionId, MaterialId, PhaseDef, Season, TagId } from '../core/types';
 import type { ContractExpedition } from '../expeditions/types';
 import { SITE_CONTRACTS } from './contracts-sites';
+import { BACKER_CONTRACTS } from './backer-scenes';
 
 export interface ContractTemplate {
   id: string;
@@ -211,6 +212,7 @@ export const CONTRACT_TEMPLATES: ContractTemplate[] = [
   },
   // ---- the other sites' deeper zones and bosses (contracts-sites.ts) ----
   ...SITE_CONTRACTS,
+  ...BACKER_CONTRACTS,
   {
     id: 'wolf_cull',
     type: 'Hunt',

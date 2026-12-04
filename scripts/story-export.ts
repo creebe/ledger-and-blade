@@ -149,13 +149,18 @@ function isStringy(n: ts.Node): boolean {
   if (ts.isStringLiteral(u) || ts.isNoSubstitutionTemplateLiteral(u) || ts.isTemplateExpression(u)) return true;
   if (ts.isBinaryExpression(u) && u.operatorToken.kind === ts.SyntaxKind.PlusToken) return isStringy(u.left) || isStringy(u.right);
   if (ts.isConditionalExpression(u)) return isStringy(u.whenTrue) || isStringy(u.whenFalse);
+  if (isLinesCall(u)) return true;
   return false;
 }
+
+// backer-scenes.ts builds text with lines(a, b, ...): the paragraphs that apply, joined by blank lines
+const isLinesCall = (u: ts.Node): u is ts.CallExpression => ts.isCallExpression(u) && ts.isIdentifier(u.expression) && u.expression.text === 'lines';
 
 function render(ctx: Ctx, n: ts.Node | undefined): string {
   if (!n) return '';
   const u = unwrap(n);
   if (ts.isStringLiteral(u) || ts.isNoSubstitutionTemplateLiteral(u)) return u.text;
+  if (isLinesCall(u)) return u.arguments.map((a) => render(ctx, a)).join('\n\n');
   if (ts.isTemplateExpression(u)) return u.head.text + u.templateSpans.map((sp) => render(ctx, sp.expression) + sp.literal.text).join('');
   if (ts.isBinaryExpression(u) && u.operatorToken.kind === ts.SyntaxKind.PlusToken) return render(ctx, u.left) + render(ctx, u.right);
   if (ts.isBinaryExpression(u) && u.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken && isStringy(u.right)) return `[IF ${cond(ctx, u.left)}] ${render(ctx, u.right)} [END]`;
@@ -454,7 +459,7 @@ function sceneChoices(ctx: Ctx, n: ts.Node | undefined, prefix: string): Choice[
   });
 }
 
-const SCENE_FILES = ['src/engine/data/events.ts', 'src/engine/data/cast.ts', 'src/engine/data/field.ts'];
+const SCENE_FILES = ['src/engine/data/events.ts', 'src/engine/data/cast.ts', 'src/engine/data/field.ts', 'src/engine/data/backer-scenes.ts'];
 
 function buildScene(def: EventDef, kind: Scene['kind']): Scene {
   for (const f of SCENE_FILES) {
@@ -682,6 +687,7 @@ const THREADS: Thread[] = [
   { id: 'mayne', name: 'The Ninth', who: 'Captain Rufus Mayne', blurb: 'The disbanded regiment, recruiting from your roster.' },
   { id: 'plaice', name: 'The Assay Office', who: 'Master Assayer Corwin Plaice', blurb: 'Licensing the guild\'s magic.' },
   { id: 'aske', name: 'The Fourteen', who: 'Lady Honora Aske', blurb: 'The family silver, before the bank\'s assessors arrive.' },
+  { id: 'backers', name: 'The backers', who: 'Hamo Prentice and Tobin Moss, Matthias Orme, Nan Tolley, Mirela Dask and Amos Kettering', blurb: 'Whoever paid for the guild license: three or four beats in the first half year, only for that start. See the story bible, section 5e.' },
   { id: 'hall', name: 'The hall', who: 'Jory Abbot and the members', blurb: 'The guild\'s own people: Jory, the dead, wages, Legends.' },
   { id: 'world', name: 'Varrow at large', who: 'No fixed character', blurb: 'Random world events that can fire any week.' },
   { id: 'road', name: 'On the road', who: 'The squad in the yard', blurb: 'Door scenes: news brought to the yard on Tallow Street as a squad sets out for a distant site. The choice is the last order the squad gets before it leaves.' },
@@ -697,6 +703,10 @@ const THREAD_OF: Record<string, string> = {
   mayne_offer: 'mayne',
   plaice_inspection: 'plaice', peddler: 'plaice',
   aske_plate: 'aske',
+  vets_books: 'backers', vets_pensions: 'backers', vets_comrade: 'backers', vets_year: 'backers',
+  orme_visit: 'backers', orme_debt: 'backers', orme_board: 'backers',
+  coop_box: 'backers', coop_cart: 'backers', coop_meeting: 'backers',
+  college_note: 'backers', college_surety: 'backers', college_proof: 'backers',
   jory_page: 'hall', legend_named: 'hall', brawl: 'hall', raise: 'hall', homesick: 'hall', nightmares: 'hall', volunteer: 'hall',
 };
 
@@ -714,7 +724,7 @@ for (const s of SCENES) s.thread = THREAD_OF[s.id] ?? (s.kind === 'road' ? 'road
 const SCENE_BY_ID = Object.fromEntries(SCENES.map((s) => [s.id, s]));
 // beat numbers as in the story bible's Act I table (docs/STORY.md §5); any beat
 // not listed there is numbered after them, by window
-const BIBLE_ORDER = ['charter', 'ostrander_agent', 'coster_interest', 'hobbs_arrive', 'bread_riot', 'silver_summons', 'pask_chain', 'brune_salts', 'mayne_offer', 'vorn_board', 'dagny_brother', 'isbet_kettle', 'quarter_day', 'plaice_inspection', 'fenn_tapestry', 'aske_plate', 'act1_slice_end'];
+const BIBLE_ORDER = ['charter', 'ostrander_agent', 'coster_interest', 'hobbs_arrive', 'bread_riot', 'silver_summons', 'pask_chain', 'brune_salts', 'mayne_offer', 'vorn_board', 'dagny_brother', 'isbet_kettle', 'quarter_day', 'plaice_inspection', 'fenn_tapestry', 'aske_plate', 'act1_slice_end', 'vets_books', 'vets_pensions', 'vets_comrade', 'vets_year', 'orme_visit', 'orme_debt', 'orme_board', 'coop_box', 'coop_cart', 'coop_meeting', 'college_note', 'college_surety', 'college_proof'];
 const BEAT_NO: Record<string, number> = Object.fromEntries(
   [...STORY_EVENTS]
     .sort((a, b) => (BIBLE_ORDER.indexOf(a.id) + 1 || 99) - (BIBLE_ORDER.indexOf(b.id) + 1 || 99) || (a.window?.[0] ?? 0) - (b.window?.[0] ?? 0))
@@ -726,7 +736,7 @@ function sceneRef(id: string) {
 }
 
 // generic content
-const CONTRACTS = [...collectItems('src/engine/data/contracts.ts', () => 'contracts'), ...collectItems('src/engine/data/contracts-sites.ts', () => 'contracts')];
+const CONTRACTS = [...collectItems('src/engine/data/contracts.ts', () => 'contracts'), ...collectItems('src/engine/data/contracts-sites.ts', () => 'contracts'), ...collectItems('src/engine/data/backer-scenes.ts', (_id, _o, top) => (top === 'BACKER_CONTRACTS' ? 'contracts' : undefined))];
 const CODEX = collectItems('src/engine/data/codex.ts', (_id, _o, top) => (top === 'CODEX' ? 'codex' : top === 'CRIER' ? 'crier' : top === 'JORY' ? 'jory' : undefined));
 const DATES = collectItems('src/engine/data/dates.ts', (_id, _o, top) => (top === 'DATES' ? 'dates' : undefined));
 const TUTORIAL = collectItems('src/engine/data/tutorial.ts', () => 'tutorial');
