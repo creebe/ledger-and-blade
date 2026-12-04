@@ -1,8 +1,8 @@
 # Harrowmere: sample expeditions
 
-A lake town on a mere that goes deeper than anyone has sounded. Its old bridge still carries the wool road, and nobody farms the islands.
+A lake town on a very deep mere. Its old bridge still carries the wool road.
 
-Zones: the lake shore, the bridge houses, the Holms. Boss: land the Bailiff.
+Zones: the lake shore, the bridge houses, the Holms. Boss: land Old Gullet.
 
 Written by `npm run exp:logs`: a seasoned squad of four (level 3, rested) on a medium trip and on the long trip to the boss. Log lines as the player reads them; bold lines are the ones the game bolds.
 
@@ -13,317 +13,317 @@ _Medium route. Outcome: complete, 9 of 9 rooms, job done._
 
 **Week 1**
 
-- They leave Varrow at first light by the gate the carters use, and take the road to Harrowmere.
+- They leave Varrow at first light by the carters' gate and take the road to Harrowmere.
 
 **Week 2**
 
-- It is another week on the road. Greta has worked out which boot is letting the water in, and it is both of them.
+- It is another week on the road. Greta has wet feet and is starting to tire.
 
 **Week 3**
 
-- They reach Harrowmere with two weeks of work ahead of them and food for about that. Greta leads off.
-- **They reach the lake shore. The shingle crunches under their boots, and out on the water the old bridge has lost two of its arches.**
-- They cross a jetty with half its planks missing. Agnes goes first and does not look down.
-- There are nets drying on poles along the shore, and the smell of them follows the squad for a mile.
-- "You didn't see us," says the first smuggler, and reaches for a knife to make sure of it.
-- Agnes goes clean through the second smuggler and does not look surprised about it. _(12)_
-- Greta puts their weight behind the arming sword, and the second smuggler takes all of it. _(8)_
-- Greta knocks the second smuggler senseless into the mud.
-- "Is this worth what they're paying you?" Hesper asks the first smuggler. It is a fair question, and the first smuggler lowers the blade to think about it.
-- Tilde shoots between two shoulders and hits the pike. _(7)_
+- They reach Harrowmere with two weeks of work ahead and food for about that long. Greta leads off.
+- **They reach the lake shore. Out on the water the old bridge has lost two of its arches.**
+- They cross a jetty with half its planks missing. Agnes goes first and tests each step.
+- They follow the shore past nets drying on poles.
+- "You saw nothing," says the first smuggler, and draws a knife.
+- Agnes lands a clean, heavy blow on the second smuggler. _(12)_
+- Greta puts their weight behind the arming sword and hits the second smuggler. _(8)_
+- Greta knocks the second smuggler senseless.
+- "Is this worth what they're paying you?" Hesper asks the first smuggler. The first smuggler lowers the blade to think about it.
+- Tilde shoots between two of the squad and hits the pike. _(7)_
 - Agnes brings the spear down on the pike. _(6)_
-- Agnes's second strike finds the pike. _(5)_
+- Agnes's second strike hits the pike. _(5)_
 - The first smuggler gets a blade into Greta. _(7)_
 - The pike bites Greta on the arm and shakes. _(14)_
 - Greta slams a shoulder into the pike. _(6)_
 - The pike gives a last kick and lies still.
-- Tilde doesn't have a clear shot and takes it anyway. It misses.
-- Hesper flicks a blade into the first smuggler from the back. _(5)_
+- Tilde takes a poor shot and misses.
+- Hesper throws a blade into the first smuggler from the back. _(5)_
 - Agnes steps in and hits the first smuggler hard with the spear. _(5)_
-- Agnes does not wait to see what the first one did, and hits the first smuggler again. _(6)_
-- Greta finds an opening and hits the first smuggler in it. _(10)_
-- The first smuggler drops their weapon and puts both hands up. Greta lets them go, minus their boots.
-- The last of them goes down. Somebody laughs, too loudly.
+- Agnes attacks again before the first smuggler recovers. _(6)_
+- Greta finds an opening and hits the first smuggler. _(10)_
+- The first smuggler drops their weapon and puts both hands up. Greta lets them go.
+- The last of them goes down. The fight is won.
 - The pike comes out of the weed at the water's edge with its mouth open.
 - Agnes gets the spear into the pike and twists. _(5)_
 - Agnes comes back the other way and catches the pike. _(6)_
-- Tilde finds the weak place on the pike, and it goes in deep. _(14)_
+- Tilde finds a weak spot on the pike and hits hard. _(14)_
 - Tilde puts the pike down at last.
-- It goes quiet again, apart from something dripping.
-- They eat standing up. Agnes passes an onion round, which is generous of them, and nobody thanks them for it. _(1 food)_
+- The fight is over. They rest for a minute.
+- They eat standing up. Agnes hands out the food. _(1 food)_
 - **They make camp on the shingle under the bridge, with a driftwood fire and their backs to the stone.**
-- They eat hot food for the first time in days. Greta sleeps sitting up with the spoon still in hand. _(1 food)_
+- They eat hot food for the first time in days. Greta sees to everyone's cuts before they sleep. _(1 food)_
 
 **Week 4**
 
-- **They go out along the old bridge, between the houses built on it. The middle span fell twenty years ago, and when the road was carried over on timber the houses were left as they stood.**
-- The lamps go up, and now anyone watching knows exactly where they are.
-- They go through a house because the road is blocked. There is still a table laid in it.
+- **They go out along the old bridge, between the houses built on it. The middle span fell twenty years ago and was replaced with timber.**
+- The lamps go up. Anyone watching can now see where they are.
+- They go through a house because the road is blocked.
 - While the others rest, Tilde goes through a heap of junk by the path and comes back with a purse of old coin. _(a purse of old coin)_
-- Nobody notices anything wrong until it is too late.
-- The floor gives way under Greta, who drops through into the mere and comes up gasping. _(8)_
-- There is a boat drawn up on the shingle where no boat should be. The smuggler and the crew put down a crate and pick up boathooks.
-- Hesper tries talking to the smuggler, and it does not take.
-- Agnes swings the spear into the smuggler and keeps swinging. _(4)_
-- Agnes follows through and opens the night boatman up a second time. _(4)_
+- They spot the trap too late.
+- The floor gives way under Greta, who drops through into the mere. _(8)_
+- There is a boat drawn up on the shingle. The smuggler and the crew put down a crate and pick up boathooks.
+- Hesper tries talking to the smuggler, and it fails.
+- Agnes swings the spear into the smuggler. _(4)_
+- Agnes follows through and cuts the night boatman a second time. _(4)_
 - The smuggler clubs Greta across the side of the head. _(12)_
 - Greta knocks the blow aside.
 - Hesper throws a knife over the front rank. It sticks in the night boatman. _(3)_
 - Greta batters the night boatman with the flat of the arming sword. _(4)_
-- The night boatman lurches and loses track of the fight.
-- Tilde picks a spot on the night boatman and puts an arrow in it. _(8)_
-- The night boatman sits down hard and says they have had enough. Tilde takes that as a yes.
-- Agnes cuts the smuggler somewhere that will keep bleeding. _(5)_
-- Hesper calls the smuggler by the wrong name with great confidence. The smuggler stops to argue.
-- The smuggler is leaving a trail of blood. _(3)_
-- Greta catches the smuggler with the arming sword and something cracks. _(9)_
-- The smuggler takes one look at how the fight is going and runs for it.
-- When it is done, somebody's hands will not stop shaking, and nobody mentions it.
-- They eat sitting on the packs with the wind in their faces. Nobody talks much. _(1 food)_
-- They stop long enough to bandage Greta. _(+8)_
-- They reach the timber span over the gap. The last stone house before it is full of smugglers' cargo, and smugglers.
+- The night boatman reels and loses its next move.
+- Tilde aims carefully and puts an arrow in the night boatman. _(8)_
+- The night boatman sits down hard and gives up.
+- Agnes cuts the smuggler deep enough to keep it bleeding. _(5)_
+- Hesper shouts that the watch is coming, and the smuggler stops to look.
+- The smuggler is losing blood. _(3)_
+- Greta catches the smuggler with the arming sword. _(9)_
+- The smuggler sees the fight is lost and runs.
+- They win. They take a moment to recover.
+- They eat sitting on the packs out of the wind. _(1 food)_
+- They stop to bandage Greta. _(+8)_
+- They reach the timber span over the gap. The last stone house before it is full of smugglers and their cargo.
 - Something clicks in the dark under the bridge. The first crayfish comes up out of the water, claws first.
-- Greta shoves the second crayfish back and off their footing. _(4, it hates that)_
-- Agnes chops at the second crayfish and connects. _(1, it shrugs)_
-- Agnes cuts again, faster, and finds the second crayfish. _(1, it shrugs)_
-- Tilde's shot goes over the front rank and into the second crayfish. _(3, it shrugs)_
-- Hesper throws a knife over the front rank. It sticks in the second crayfish. _(1, it shrugs)_
+- Greta shoves the second crayfish back and off their footing. _(4, weak to it)_
+- Agnes chops at the second crayfish and connects. _(1, resists it)_
+- Agnes cuts again and hits the second crayfish. _(1, resists it)_
+- Tilde's shot goes over the front rank and into the second crayfish. _(3, resists it)_
+- Hesper throws a knife over the front rank. It sticks in the second crayfish. _(1, resists it)_
 - Greta gets out of the way of the second crayfish.
 - The first crayfish gets its teeth into Agnes. _(9)_
-- Agnes catches the second crayfish with the spear and something cracks. _(2, it shrugs)_
-- Agnes's second strike finds the second crayfish. _(1, it shrugs)_
+- Agnes catches the second crayfish with the spear. _(2, resists it)_
+- Agnes's second strike hits the second crayfish. _(1, resists it)_
 - Agnes finishes the second crayfish with a blow behind the head.
-- Greta's blow lands on nothing.
-- A bolt from Tilde thumps into the first crayfish. _(4, it shrugs)_
+- Greta swings and misses.
+- A bolt from Tilde hits the first crayfish. _(4, resists it)_
 - The first crayfish goes for Greta and overshoots.
-- Hesper flicks a blade into the first crayfish from the back. _(1, it shrugs)_
+- Hesper throws a blade into the first crayfish from the back. _(1, resists it)_
 - The third crayfish knocks Agnes flat and goes for them on the ground. _(7)_
-- Agnes brings the spear down on the first crayfish. _(1, it shrugs)_
-- Agnes comes back the other way and catches the first crayfish. _(1, it shrugs)_
-- Hesper's thrown knife goes into the grass, and somebody will have to find it later.
+- Agnes brings the spear down on the first crayfish. _(1, resists it)_
+- Agnes comes back the other way and catches the first crayfish. _(1, resists it)_
+- Hesper's thrown knife misses and lands in the grass.
 - The first crayfish rakes Greta and draws blood. _(5)_
-- Greta shoves the first crayfish back and off their footing. _(4, it hates that)_
-- Tilde looses, and the arrow takes the first crayfish. _(4, it shrugs)_
+- Greta shoves the first crayfish back and off their footing. _(4, weak to it)_
+- Tilde shoots, and the arrow hits the first crayfish. _(4, resists it)_
 - The first crayfish limps off a few yards and falls over.
 - The third crayfish slams into Greta from the side. _(6)_
-- Agnes goes low and opens a long cut in the third crayfish. _(3, it shrugs)_
-- Greta slams a shoulder into the third crayfish. _(7, it hates that)_
-- The third crayfish reels and stands there with no idea where it is.
-- Tilde picks a spot on the third crayfish and puts an arrow in it. _(3, it shrugs)_
-- Tilde gets the third crayfish in the right place, and it drops.
-- They wipe the blades on whatever is nearest and count the bandages.
+- Agnes goes low and opens a long cut in the third crayfish. _(3, resists it)_
+- Greta slams a shoulder into the third crayfish. _(7, weak to it)_
+- The third crayfish is stunned.
+- Tilde aims carefully and puts an arrow in the third crayfish. _(3, resists it)_
+- Tilde hits the third crayfish in the right place, and it drops.
+- They wipe their blades and count the bandages.
 - Greta goes through the smugglers' store by the timber span and comes out with 3 lengths of bog oak. _(3 lengths of bog oak)_
 - The packs are full. They turn round and start back out of Harrowmere, watching both sides of the path.
-- Somebody's buckle clinks, and the mere pike turn round.
-- There is a log lying in the shallows, and then the log has teeth.
+- Somebody's buckle clinks, and the mere pike turn toward them.
+- A pike as long as a log lunges out of the shallows.
 - **They walk straight into it. The pike has the first move.**
 - Greta jabs at the pike, and it backs off.
-- The crayfish snaps at Greta and gets nothing.
-- Agnes slashes at the pike and leaves it bleeding. _(6)_
-- Hesper flicks a blade into the pike from the back. _(4)_
-- A bolt from Tilde thumps into the pike. _(9)_
-- Greta charges the pike and finds only air.
+- The crayfish snaps at Greta and misses.
+- Agnes slashes the pike and leaves it bleeding. _(6)_
+- Hesper throws a blade into the pike from the back. _(4)_
+- A bolt from Tilde hits the pike. _(9)_
+- Greta charges the pike and misses.
 - Greta steps in and hits the pike hard with the arming sword. _(9)_
 - Greta puts the pike down at last.
-- Agnes gets the spear into the crayfish and twists. _(2, it shrugs)_
-- Agnes does not wait to see what the first one did, and hits the crayfish again. _(2, it shrugs)_
+- Agnes gets the spear into the crayfish and twists. _(2, resists it)_
+- Agnes attacks again before the crayfish recovers. _(2, resists it)_
 - The wind takes Tilde's arrow wide of the crayfish.
-- Hesper throws a knife over the front rank. It sticks in the crayfish. _(1, it shrugs)_
-- The crayfish closes its jaws on Greta's pack strap and comes away with the strap.
-- Agnes puts their weight behind the spear, and the crayfish takes all of it. _(2, it shrugs)_
-- Agnes follows through and opens the crayfish up a second time. _(2, it shrugs)_
-- Greta finds an opening and hits the crayfish in it. _(3, it shrugs)_
-- Hesper flicks a blade into the crayfish from the back. _(2, it shrugs)_
+- Hesper throws a knife over the front rank. It sticks in the crayfish. _(1, resists it)_
+- The crayfish bites Greta's pack strap and tears it off.
+- Agnes puts their weight behind the spear and hits the crayfish. _(2, resists it)_
+- Agnes follows through and cuts the crayfish a second time. _(2, resists it)_
+- Greta finds an opening and hits the crayfish. _(3, resists it)_
+- Hesper throws a blade into the crayfish from the back. _(2, resists it)_
 - The crayfish gives a last kick and lies still.
-- They win that one. Nobody says anything for a while.
+- They win that one.
 
 **Week 5**
 
-- **They are home. The hall smells of tallow and wet dog, and Tilde sits down in the doorway and takes their boots off where they are.**
+- **They are home. Tilde carries the haul into the hall.**
 
 _Home: nobody lost. Deeds: Completed a medium expedition (+2 renown); Fought off a wandering pack (+1 renown)._
 
-## The Bailiff: Land the Bailiff
+## Old Gullet: Land Old Gullet
 
 _Long route. Outcome: lost, 13 of 14 rooms, job not done._
 
 
 **Week 1**
 
-- They go out past the green, where somebody is selling hot chestnuts. Hesper buys a bag for the road, and it is gone by the first milestone.
+- They go out past the green and take the road to Harrowmere. Hesper sets the pace.
 
 **Week 2**
 
-- Hesper takes the first step into Harrowmere. The farmer who gave them a bed last night told them not to go, and said it twice.
-- **The road comes down to the shore at Harrowmere. The lake is grey and very big, and the old bridge walks out into it on stone legs.**
-- There are nets drying on poles along the shore, and the smell of them follows the squad for a mile.
-- There is a boat drawn up on the shingle where no boat should be. The first smuggler and the crew put down a crate and pick up boathooks.
-- Dace starts to say something reasonable, and the first smuggler does not let them finish.
-- A bolt from Ros thumps into the second smuggler. _(10)_
-- Dunstan puts their weight behind the spear, and the second smuggler takes all of it. _(6)_
-- Dunstan does not wait to see what the first one did, and hits the second smuggler again. _(6)_
-- The second smuggler sits down hard and says they have had enough. Dunstan takes that as a yes.
+- Hesper takes the first step into Harrowmere. A farmer warned them last night that people get hurt here.
+- **The road comes down to the shore at Harrowmere. The old bridge runs out into the lake on stone piers.**
+- They follow the shore past nets drying on poles.
+- There is a boat drawn up on the shingle. The first smuggler and the crew put down a crate and pick up boathooks.
+- Dace starts to talk, and the first smuggler attacks.
+- A bolt from Ros hits the second smuggler. _(10)_
+- Dunstan puts their weight behind the spear and hits the second smuggler. _(6)_
+- Dunstan attacks again before the second smuggler recovers. _(6)_
+- The second smuggler sits down hard and gives up.
 - Hesper slams a shoulder into the first smuggler. _(5)_
-- The first smuggler swings at Dunstan and hits the air where Dunstan was standing.
+- The first smuggler swings at Dunstan and misses.
 - The third smuggler catches Hesper with a knife on the backswing. _(8)_
-- Dace points out to the first smuggler that the others have left them at the front to die. The first smuggler looks round to check.
-- Ros goes clean through the first smuggler and does not look surprised about it. _(15)_
-- Ros gets the first smuggler on the ground, and the first smuggler decides that is where they will stay.
+- Dace tells the first smuggler that the others have left them at the front to die. The first smuggler looks round to check.
+- Ros lands a clean, heavy blow on the first smuggler. _(15)_
+- Ros gets the first smuggler on the ground, and the first smuggler stays there.
 - Dunstan steps in and hits the third smuggler hard with the spear. _(5)_
-- Dunstan tries a second strike and nearly loses the spear.
-- The third smuggler gets in close and lands a hard one on Hesper. _(6)_
-- Hesper charges the third smuggler and finds only air.
-- The third smuggler hears Dace out and comes on regardless.
+- Dunstan tries a second strike and nearly drops the spear.
+- The third smuggler gets in close and lands a hard blow on Hesper. _(6)_
+- Hesper charges the third smuggler and misses.
+- The third smuggler hears Dace out and attacks anyway.
 - Dunstan chops at the third smuggler and connects. _(5)_
-- Dunstan's second strike finds the third smuggler. _(5)_
+- Dunstan's second strike hits the third smuggler. _(5)_
 - Ros's shot goes over the front rank and into the third smuggler. _(10)_
-- Ros puts the third smuggler down, and the third smuggler stays down.
-- When it is done, somebody's hands will not stop shaking, and nobody mentions it.
-- They keep still in cover, and the mere pike go by close enough to smell.
-- On the bridge there is a toll house nobody has used in fifty years. Somebody is using it now.
+- Ros puts the third smuggler down for good.
+- They win. They take a moment to recover.
+- They keep still in cover, and the mere pike go by close.
+- There is an old toll house on the bridge. Someone has been using it recently.
 - Dunstan finds 2 lengths of timber in a boat pulled up under the bridge. _(2 lengths of timber)_
 - **The bridge houses are dark, with nailed shutters and doors that open onto the water. Hesper lights the lamps.**
-- They light the lamps, which makes everything outside the light a good deal darker.
+- They light the lamps. Anything outside the light is now harder to see.
 - A boat comes out of the dark with muffled oars. The first night boatman stands up in it with a cudgel.
-- Dace tries talking to the first night boatman, and it does not take.
-- Dunstan slashes at the first night boatman and leaves it bleeding. _(6)_
-- Ros picks a spot on the first night boatman and puts an arrow in it. _(10)_
+- Dace tries talking to the first night boatman, and it fails.
+- Dunstan slashes the first night boatman and leaves it bleeding. _(6)_
+- Ros aims carefully and puts an arrow in the first night boatman. _(10)_
 - The second night boatman clubs Hesper across the side of the head. _(9)_
 - Hesper gets the arming sword into the first night boatman and twists. _(9)_
-- The first night boatman drops their weapon and puts both hands up. Hesper lets them go, minus their boots.
-- "Is this worth what they're paying you?" Dace asks the second night boatman. It is a fair question, and the second night boatman lowers the blade to think about it.
-- Dunstan catches the second night boatman with the spear and something cracks. _(5)_
+- The first night boatman drops their weapon and puts both hands up. Hesper lets them go.
+- "Is this worth what they're paying you?" Dace asks the second night boatman. The second night boatman lowers the blade to think about it.
+- Dunstan catches the second night boatman with the spear. _(5)_
 - Dunstan's second cut goes wide.
-- Ros shoots between two shoulders and hits the second night boatman. _(8)_
+- Ros shoots between two of the squad and hits the second night boatman. _(8)_
 - Dace throws a knife over the front rank. It sticks in the second night boatman. _(4)_
-- The second night boatman gives ground, and Hesper stumbles past it.
+- The second night boatman steps back, and Hesper stumbles past it.
 - Dunstan brings the spear down on the second night boatman. _(6)_
-- The second night boatman takes one look at how the fight is going and runs for it.
-- That is the end of it. Everybody checks their hands for missing fingers.
-- They eat sitting on the packs with the wind in their faces. Nobody talks much. _(1 food)_
+- The second night boatman sees the fight is lost and runs.
+- The fight is over. Everybody checks their wounds.
+- They eat sitting on the packs out of the wind. _(1 food)_
 - The pike comes out of the weed at the water's edge with its mouth open.
 - **They walk straight into it. The pike has the first move.**
-- The pike hits Dunstan at full weight, and something in Dunstan gives. _(20)_
+- The pike hits Dunstan at full weight and breaks something. _(20)_
 - The crayfish knocks Hesper flat and goes for them on the ground. _(9)_
-- Hesper finds an opening and hits the crayfish in it. _(4, it shrugs)_
-- Ros looses, and the arrow takes the crayfish. _(4, it shrugs)_
-- Dunstan swings the spear into the crayfish and keeps swinging. _(2, it shrugs)_
-- Dunstan follows through and opens the crayfish up a second time. _(2, it shrugs)_
-- Dace flicks a blade into the crayfish from the back. _(1, it shrugs)_
+- Hesper finds an opening and hits the crayfish. _(4, resists it)_
+- Ros shoots, and the arrow hits the crayfish. _(4, resists it)_
+- Dunstan swings the spear into the crayfish. _(2, resists it)_
+- Dunstan follows through and cuts the crayfish a second time. _(2, resists it)_
+- Dace throws a blade into the crayfish from the back. _(1, resists it)_
 - The pike rakes Hesper and draws blood. _(17)_
-- **Hesper drops, then sits up again with the empty draught bottle still in their mouth.** _(a draught)_
-- Hesper times it perfectly and the crayfish pays for it. _(8, it shrugs)_
+- **Hesper drops, then drinks a draught and sits up again.** _(a draught)_
+- Hesper times the blow well, and the crayfish takes the full force. _(8, resists it)_
 - The crayfish limps off a few yards and falls over.
-- Dunstan goes in low, and the pike is not there.
-- Ros looses, and the arrow takes the pike. _(10)_
+- Dunstan goes in low, and the pike steps away.
+- Ros shoots, and the arrow hits the pike. _(10)_
 - Dace throws a knife over the front rank. It sticks in the pike. _(3)_
-- A bolt from Ros thumps into the pike. _(10)_
-- The pike snaps at Hesper and gets nothing.
+- A bolt from Ros hits the pike. _(10)_
+- The pike snaps at Hesper and misses.
 - Dunstan brings the spear down on the pike. _(6)_
-- Dunstan gets the pike in the right place, and it drops.
-- The last of them goes down. Somebody laughs, too loudly.
-- They stop long enough to bandage Hesper. _(+8)_
+- Dunstan hits the pike in the right place, and it drops.
+- The last of them goes down. The fight is won.
+- They stop to bandage Hesper. _(+8)_
 
 **Week 3**
 
-- Somebody hid a strongbox here and thought it would not be found. Hesper levers it open with the tools. _(3 purses of coin)_
-- "You didn't see us," says the smuggler, and reaches for a knife to make sure of it.
-- "Would this help?" Dace asks, holding up a purse from the haul. It helps, and the smuggler takes it and leaves with the others. _(−24 crowns)_
-- **They camp in a bridge house with the door barred. The water is loud under the floor all night.**
-- They get a small fire going under a pot. Wounds get looked at, and people sleep where they sit. _(1 food)_
-- **Hesper poles them out to the first of the Holms. The water under the punt is black and goes down a long way.**
+- Somebody hid a strongbox here. Hesper levers it open with the tools. _(3 purses of coin)_
+- "You saw nothing," says the smuggler, and draws a knife.
+- "Would this help?" Dace asks, holding up a purse from the haul. The smuggler takes it and leaves with the others. _(−24 silver)_
+- **They camp in a bridge house with the door barred.**
+- They get a small fire going under a pot. They see to their wounds and sleep. _(1 food)_
+- **Hesper poles them out to the first of the Holms over deep water.**
 - Something clicks in the dark under the bridge. The first crayfish comes up out of the water, claws first.
-- Dunstan cuts the first crayfish somewhere that will keep bleeding. _(3, it shrugs)_
-- Ros picks a spot on the second crayfish and puts an arrow in it. _(3, it shrugs)_
-- The pike pushes at the ones in front and cannot get through.
+- Dunstan cuts the first crayfish deep enough to keep it bleeding. _(3, resists it)_
+- Ros aims carefully and puts an arrow in the second crayfish. _(3, resists it)_
+- The pike pushes at the ones in front and stays stuck behind them.
 - The first crayfish is bleeding badly. _(3)_
 - Hesper jabs at the first crayfish, and it backs off.
 - The first crayfish twists away from the arming sword.
 - The second crayfish slams into Hesper from the side. _(10)_
-- Dace flicks a blade into the first crayfish from the back. _(1, it shrugs)_
+- Dace throws a blade into the first crayfish from the back. _(1, resists it)_
 - Dunstan swings at the first crayfish and hits the dirt.
-- Dunstan comes back the other way and catches the first crayfish. _(1, it shrugs)_
+- Dunstan comes back the other way and catches the first crayfish. _(1, resists it)_
 - The pike waits behind the others for a gap.
-- Ros shoots between two shoulders and hits the first crayfish. _(3, it shrugs)_
-- Hesper's blow lands on nothing.
-- The first crayfish is leaving a trail of blood. _(3)_
+- Ros shoots between two of the squad and hits the first crayfish. _(3, resists it)_
+- Hesper swings and misses.
+- The first crayfish is losing blood. _(3)_
 - The first crayfish goes for Dunstan and overshoots.
-- Dace throws a knife over the front rank. It sticks in the first crayfish. _(1, it shrugs)_
+- Dace throws a knife over the front rank. It sticks in the first crayfish. _(1, resists it)_
 - The second crayfish bites Hesper on the arm and shakes. _(8)_
-- Ros's shot goes over the front rank and into the first crayfish. _(4, it shrugs)_
+- Ros's shot goes over the front rank and into the first crayfish. _(4, resists it)_
 - Ros finishes the first crayfish with a blow behind the head.
 - Hesper batters the pike with the flat of the arming sword. _(7)_
 - Hesper gets out of the way of the second crayfish.
-- The pike closes its jaws on Dunstan's pack strap and comes away with the strap.
+- The pike bites Dunstan's pack strap and tears it off.
 - Dunstan goes low and opens a long cut in the pike. _(5)_
-- Dace flicks a blade into the pike from the back. _(3)_
-- Ros picks a spot on the pike and puts an arrow in it. _(9)_
-- The pike is leaving a trail of blood. _(3)_
-- The pike catches Hesper with a glancing blow that still hurts a great deal. _(16)_
-- **A draught brings Hesper back up off the stones, white and swearing.** _(a draught)_
+- Dace throws a blade into the pike from the back. _(3)_
+- Ros aims carefully and puts an arrow in the pike. _(9)_
+- The pike is losing blood. _(3)_
+- The pike catches Hesper with a glancing blow. _(16)_
+- **A draught brings Hesper back up off the stones.** _(a draught)_
 - Hesper shoves the pike back and off their footing. _(5)_
-- Dunstan misses, and says something the chaplains would not repeat.
-- Dunstan cuts again, faster, and finds the pike. _(4)_
+- Dunstan misses the pike and swears.
+- Dunstan cuts again and hits the pike. _(4)_
 - The pike gives a last kick and lies still.
 - The second crayfish lunges, and Hesper sidesteps it.
-- Dace throws a knife over the front rank. It sticks in the second crayfish. _(1, it shrugs)_
+- Dace throws a knife over the front rank. It sticks in the second crayfish. _(1, resists it)_
 - Dunstan lunges, slips in the mud and misses the second crayfish.
-- Dunstan comes back the other way and catches the second crayfish. _(1, it shrugs)_
-- Ros looses, and the arrow takes the second crayfish. _(3, it shrugs)_
+- Dunstan comes back the other way and catches the second crayfish. _(1, resists it)_
+- Ros shoots, and the arrow hits the second crayfish. _(3, resists it)_
 - The second crayfish gets its teeth into Hesper. _(13)_
 - The second crayfish twists away from the arming sword.
-- Dace's thrown knife goes into the grass, and somebody will have to find it later.
+- Dace's thrown knife misses and lands in the grass.
 - Dunstan lunges, slips in the mud and misses the second crayfish.
-- Dunstan does not wait to see what the first one did, and hits the second crayfish again. _(2, it shrugs)_
-- A bolt from Ros thumps into the second crayfish. _(3, it shrugs)_
-- Hesper finds the weak place on the second crayfish, and it goes in deep. _(9, it shrugs)_
+- Dunstan attacks again before the second crayfish recovers. _(2, resists it)_
+- A bolt from Ros hits the second crayfish. _(3, resists it)_
+- Hesper finds a weak spot on the second crayfish and hits hard. _(9, resists it)_
 - Hesper puts the second crayfish down at last.
-- They win that one. Nobody says anything for a while.
-- Hesper wraps a bandage round the worst of it and pulls it tight. _(+8)_
+- They win that one.
+- Hesper wraps a bandage round the worst wound and pulls it tight. _(+8)_
 - Ros sees the reeds leaning wrong and throws down a hurdle before anyone steps there. _(1 tools)_
 - Hesper binds their own cuts with a fresh bandage. _(+8)_
 
 **Week 4**
 
-- They try to wait it out, and the smugglers find them anyway.
-- "You didn't see us," says the first smuggler, and reaches for a knife to make sure of it.
-- Dace counts some of the coin they found into the first smuggler's hand. That settles it, and the other side goes home. _(−24 crowns)_
-- Dunstan finds a little shrine to Saint Oda, older than the hall in Varrow. They stop for a breather. _(−4 fatigue each)_
-- They eat standing up. Ros passes an onion round, which is generous of them, and nobody thanks them for it. _(1 food)_
-- There is a wayside shrine to Saint Oda here, with nobody to say the words. They sit in front of it anyway and rest their legs. _(−4 fatigue each)_
-- **They make camp on the largest island, under the alders. Hesper keeps watch on the water. Twice in the night something turns over out there, close to the shore.**
-- They eat and sleep in turns. Hesper takes the first watch and does not complain about it. _(1 food)_
-- **The water off the far Holms goes very still, and then something comes up under it, longer than the punt. The Bailiff has come for its share.**
-- Ros shoots between two shoulders and hits the Bailiff. _(10)_
-- The pike gets Dunstan down and does real damage before anyone can drag it off. _(26)_
-- The Bailiff gets its teeth into Dunstan and drags them toward the water. _(12)_
-- **Dunstan falls. The others close up over them.**
-- Hesper catches the Bailiff with the arming sword and something cracks. _(10)_
-- Dace flicks a blade into the Bailiff from the back. _(4)_
+- They try to hide, and the smugglers find them anyway.
+- "You saw nothing," says the first smuggler, and draws a knife.
+- Dace counts some of the coin they found into the first smuggler's hand. The other side takes it and goes home. _(−24 silver)_
+- Dunstan finds a little shrine to Saint Oda by the path. They stop to rest. _(−4 fatigue each)_
+- They eat standing up. Ros hands out the food. _(1 food)_
+- There is a wayside shrine to Saint Oda here. They sit in front of it and rest. _(−4 fatigue each)_
+- **They make camp on the largest island, under the alders. Hesper keeps watch and twice sees something big move close to the shore.**
+- They eat and sleep in turns. Hesper takes the first watch. _(1 food)_
+- **Something longer than the punt rises in the water off the far Holms. Old Gullet, the great pike, is hunting them.**
+- Ros shoots between two of the squad and hits Old Gullet. _(10)_
+- The pike gets Dunstan down and mauls them before the others can drag it off. _(26)_
+- Old Gullet gets its teeth into Dunstan and drags them toward the water. _(12)_
+- **Dunstan falls. The others close up in front of them.**
+- Hesper catches Old Gullet with the arming sword. _(10)_
+- Dace throws a blade into Old Gullet from the back. _(4)_
 - The pike gets its teeth into Ros. _(21)_
-- The Bailiff comes out of the water and takes Ros by the leg. _(17)_
-- **Ros crumples and somebody drags them back by the collar.**
-- Hesper shoves the Bailiff back and off their footing. _(7)_
-- The Bailiff lurches and loses track of the fight.
-- Dace's blow lands on nothing.
-- Hesper misses, and says something the chaplains would not repeat.
+- Old Gullet comes out of the water and takes Ros by the leg. _(17)_
+- **Ros collapses, and somebody drags them back by the collar.**
+- Hesper shoves Old Gullet back and off their footing. _(7)_
+- Old Gullet reels and loses its next move.
+- Dace swings and misses.
+- Hesper misses Old Gullet and swears.
 - The pike rakes Dace and draws blood. _(21)_
-- Dace swings the dagger into the Bailiff and keeps swinging. _(4)_
-- The Bailiff hits Hesper with its tail and knocks them flat on the shingle. _(17)_
+- Dace swings the dagger into Old Gullet. _(4)_
+- Old Gullet hits Hesper with its tail and knocks them flat on the shingle. _(17)_
 - The pike goes for Hesper and overshoots.
-- Hesper batters the Bailiff with the flat of the arming sword. _(7)_
-- Dace steps in and hits the Bailiff hard with the dagger. _(5)_
-- Hesper slams a shoulder into the Bailiff. _(7)_
-- Hesper jumps back, and the Bailiff's jaws close on nothing.
+- Hesper batters Old Gullet with the flat of the arming sword. _(7)_
+- Dace steps in and hits Old Gullet hard with the dagger. _(5)_
+- Hesper slams a shoulder into Old Gullet. _(7)_
+- Hesper jumps back, and Old Gullet's jaws snap shut on empty air.
 - The pike bites Dace on the arm and shakes. _(20)_
-- **Dace does not get up again. They will be counted among the guild's dead, and it was a pike that did it.**
-- Hesper gets the arming sword into the Bailiff and twists. _(10)_
-- The pike catches Hesper with a glancing blow that still hurts a great deal. _(21)_
-- **Hesper goes down and does not get up.**
+- **Dace is dead, killed by a pike.**
+- Hesper gets the arming sword into Old Gullet and twists. _(10)_
+- The pike catches Hesper with a glancing blow. _(21)_
+- **Hesper goes down and stays down.**
 - **Hesper wakes up in the open. The squad has been beaten, and those still breathing drag themselves out of Harrowmere with nothing.**
 
 **Week 5**
 
-- **What is left of the squad limps back in through the gate. People on Tallow Street stop what they are doing to count them.**
+- **What is left of the squad limps back in through the gate and up Tallow Street.**
 
 _Home: lost Dace Greave (a pike). Deeds: Talked their way past 2 fights (+1 renown)._

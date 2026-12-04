@@ -672,9 +672,9 @@ interface Thread {
   blurb: string;
 }
 const THREADS: Thread[] = [
-  { id: 'silver', name: "The Crown's silver", who: 'Lord Treasurer Fenn, the Exchequer', blurb: "The act's spine: the charter, the commission to carry the Crown's payment, Quarter Day and its aftermath." },
+  { id: 'silver', name: "The Crown's silver", who: 'Lord Treasurer Fenn, the Treasury', blurb: "The act's spine: the guild license, the commission to carry the Crown's payment, Payday and its aftermath." },
   { id: 'vorn', name: "Ostrander's", who: 'Factor Maelis Vorn', blurb: "The bank's office on Quay Street: work offers, the notice board and the loan." },
-  { id: 'coster', name: 'The Weighhouse', who: 'Alderman Piet Coster', blurb: "The guild's lender, the short weights at Hesketh's and Coster's own page." },
+  { id: 'coster', name: 'The lender', who: 'Alderman Piet Coster', blurb: "The guild's lender, the short weights at Hesketh's and Coster's own page." },
   { id: 'hobbs', name: 'Hobb & Daughters', who: 'Marta and Isbet Hobb', blurb: 'The rival debt collectors: a share offer, a split behind Marta\'s back, a cake and an audit.' },
   { id: 'dagny', name: 'The Lower Town', who: 'Dagny Fell, Porters\' Fraternity', blurb: 'The bread riot, the dock tips and Dagny\'s brother at the chain.' },
   { id: 'pask', name: 'The Mudlarks', who: 'Wenna Pask', blurb: 'The low-tide market round the toll chain and the river strongbox.' },

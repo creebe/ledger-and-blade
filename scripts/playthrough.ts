@@ -49,7 +49,7 @@ for (const { seed, style } of SEEDS) {
     for (const m of s.missions.filter((m) => !outBefore.has(m.id))) {
       const names = m.memberIds.map((id) => s.members.find((x) => x.id === id)!.name.split(' ')[0]);
       const pack = (Object.keys(m.plan.pack) as SupplyId[]).filter((k) => m.plan.pack[k]).map((k) => `${m.plan.pack[k]} ${SUPPLIES[k].name.toLowerCase()}`);
-      L.push(`**Squad ${m.number} sets out:** ${names.map((n, i) => `${i + 1}. ${n}`).join(', ')} on "${m.contract.title}" (${SITES[m.contract.expedition.site].name}, ${m.contract.expedition.length}, ${goalText(m.contract)}; ${m.contract.reward}◉). Pack: ${pack.join(', ') || 'nothing'}. Orders: ${Object.values(m.plan.orders).join(', ')}.`, '');
+      L.push(`**Squad ${m.number} sets out:** ${names.map((n, i) => `${i + 1}. ${n}`).join(', ')} on "${m.contract.title}" (${SITES[m.contract.expedition.site].name}, ${m.contract.expedition.length}, ${goalText(m.contract)}; ${m.contract.reward} silver). Pack: ${pack.join(', ') || 'nothing'}. Orders: ${Object.values(m.plan.orders).join(', ')}.`, '');
     }
     const crowns = s.crowns;
     seen = s.dispatches.length;
@@ -75,7 +75,7 @@ for (const { seed, style } of SEEDS) {
       }
     }
     seen = s.dispatches.length;
-    L.push('', `Treasury ${crowns} → ${s.crowns}◉ · Supplies ${s.supplies} · Intel ${s.intel} · Renown ${s.renown} · Heat ${s.heat}`, '');
+    L.push('', `Silver ${crowns} → ${s.crowns} · Supplies ${s.supplies} · Intel ${s.intel} · Renown ${s.renown} · Heat ${s.heat}`, '');
   }
   L.push('## Where things stand', '');
   if (s.gameOver) L.push(`**Game over (${s.gameOver.reason}):** ${s.gameOver.text}`, '');
