@@ -2,6 +2,18 @@
 
 Newest first. Each entry says what changed for a player, why (quoting the owner's feedback where it came from playtesting), and what was and wasn't checked. The live site is https://creebe.github.io/ledger-and-blade/ and is only republished on the owner's word; each entry notes whether it is live.
 
+## v0.18.1 (2026-12-04): Plain words for new players
+The owner's playtest notes 18–24: "Exchequer, Charter, The Crown, Weighhouse… these terms are confusing to new players." "crowns and The Crown - confusing mix of shared names." "What's 'The Kell?'" "New players don't know who The Hobbs are." On the opening scene: "Soooo many terms and careless language used here. Speak plainly." The owner chose "silver" for the money and plain words over a glossary.
+- **Money is silver** ("200 silver"). "The Crown" only means the government.
+- **Plain words for the jargon:** the Weighhouse is the lender, the Exchequer is the Treasury, a charter is a guild license, arrears are late payments, quarter-day is the Crown's payment day (the owner's choice over "payday"), and the Kell is the Kell mines. Every other invented name (Hobb & Daughters, Ostrander's, Saint Oda's, the Lower Town, the council) is introduced the first time you meet it.
+- **Start screen and opening rewritten.** Each start option names its effect in plain words. "The Exchequer likes old soldiers" is gone. The opening scene is now *A Guild License and a Debt*.
+- **The top of the start screen** no longer hides under the iPhone notch.
+- **Recruit names** never match a story character, so no second "Jory".
+- **Only display text changed.** Ids and saves are untouched.
+- **Checked:** main re-ran `npm run check` (92 tests; story checker clean), the build and the sim (careful 67%). With every non-id string blanked, the fingerprint is identical to v0.18.0. Writing, story and UI reviewers; the notch was checked with a simulated 59px inset. Samples: `docs/playtest/plain-terms-samples.md`.
+- **Not checked:** a real iPhone.
+- **Live** (deployed on the owner's word, 2026-12-04).
+
 ## v0.18.0 (2026-11-29): Plain writing
 The owner, after a week of play: "Please take these comments to heart and make meaningful, sweeping changes." They called the old writing "AI nonsense" and "fluffy, meaningless nonsense", and asked for plain text in which every sentence tells the player something. Two pull requests carry this: plain-story (#26, everything except the expeditions) and plain-expeditions (#25). The rules are in `docs/STORY.md` §7, "Plain writing".
 - **Your notes, done as written.**
