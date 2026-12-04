@@ -40,7 +40,7 @@ The owner's playtest notes 18–24 (2026-12-03) asked for plain words a new play
 | the Exchequer | **the Treasury** | "the Treasury, the Crown office that runs the realm's money and issues guild licenses" |
 | charter / chartered | **guild license** / licensed | — |
 | arrears (clock) | **late payments** | "how far behind the Crown is on its payments to the bank" |
-| quarter-day | **payday** (the Crown's payment to the bank) | — |
+| quarter-day | **the Crown's payment day** ("The Crown's Payment Day" in titles) | owner's choice (2026-12-04) over "payday", which read as the guild's wage day |
 | the Kell | **the Kell mines** | — |
 | the Crown Penny | **the Crown's coins** / the silver penny | — |
 | the guild's treasury | **your silver** ("your silver 200 → 150") | avoids a clash with the Treasury |
@@ -137,7 +137,7 @@ Weeks are windows. A beat fires on a random week inside its window, or at the en
 | 10 | `vorn_board` Vorn Asks About the Silver | 10–14 | 2, 6 | Silver accepted and not yet resolved | Vorn |
 | 11 | `dagny_brother` Dagny Asks | 11–15 | 5 | Met Dagny | Dagny |
 | 12 | `isbet_kettle` The Copper Kettle | 12–16 | 4 | — | Isbet |
-| 13 | `quarter_day` Payday | 9–18 | 6 | The silver's fate is known | (varies) |
+| 13 | `quarter_day` The Crown's Payment Day | 9–18 | 6 | The silver's fate is known | (varies) |
 | 14 | `plaice_inspection` Clause Eleven | 12–18 | — | — | Plaice |
 | 15 | `fenn_tapestry` The Last Tapestry | 15–20 | 13 | — | Fenn |
 | 16 | `aske_plate` The Family Silver | 17–22 | 13 | — | Aske |
@@ -155,7 +155,7 @@ Only one beat fires a week. Beats whose window closes first are checked first (`
 - **5. Riot.** Feed them (8 supplies) or pay the bakers (35 silver) → meet Dagny → her ears (`dagny_contact`: occasional Intel tips) or nothing (`dagny_friend`, Lower Town +4). Or take the Treasury's purse → hold the line without blood (Endurance check) or break the crowd. Or bar the doors.
 - **6. Fenn.** You can ask who knows the route (`fenn_route`: reveals a convoy danger when you accept), pass on what Vorn let slip if you learned it (`vorn_slip` → `fenn_stakes`: Fenn +15, Influence +2), ask the pay (`fenn_pay`), then haggle (Guile check: `silver_bonus` +60, or `fenn_haggled`). Then accept (`silver_accepted`, adds the story contract) or decline (`silver_declined`; Hobb & Daughters carry it, Fenn −15).
 - **The Crown's Last Silver** (story contract, threat 4, Port Anselm). Success sets `silver_delivered` (Late payments −15). Failure sets `silver_lost` (Late payments +12; the Crown defaults). Letting it expire sets `silver_abandoned` and `silver_lost`: the Treasury's own guard took the wagons as far as Wenmouth ford and waited there for the guild until the ships had sailed, then took the silver back to the vault and went home.
-- **13. Payday (`quarter_day`): the act's braid point.** One of three versions:
+- **13. The Crown's Payment Day (`quarter_day`): the act's braid point.** One of three versions:
   - *Delivered:* Fenn offers a purse, a writ of good conduct (Heat −20), or a seat at the Treasury table (`fenn_ally`, Influence +4).
   - *Lost or abandoned:* the first default in 22 years. Vorn sends for you: serve the bank, swear to the Lower Town, or stay out.
   - *Declined:* the Hobbs delivered it, lighter than it left. You can spend 3 Intel to prove they skimmed.
@@ -181,7 +181,7 @@ Only one beat fires a week. Beats whose window closes first are checked first (`
 Every scene was rewritten to §7's plain-writing rules. The beats, choices, effects and facts are unchanged except where listed here.
 
 - **Vorn's spelling is gone.** `ostrander_agent` opens "You catch her reading the notice board." She no longer corrects the board, and the fact `vorn_fixed_board` is retired (an old save may still carry it; nothing reads it). Beat 10 is now *Vorn Asks About the Silver*, with one greeting for everyone. The dog and the clerk-reading-a-date line are cut.
-- **Cut as flavor, with no story effect:** Marta's cake in Payday; the bench, the gatekeeper and other random-event asides; Aske's hem and the carriage horse; Brune's chairs and cold hands; Pask's boots and bell (she still offers tea); Coster's velvet box; Plaice's satchel and the extra crown for the wax (the effects never charged it); Mayne's cuff; Fenn's "no title" sign-off; Jory's ink remark.
+- **Cut as flavor, with no story effect:** Marta's cake in The Crown's Payment Day; the bench, the gatekeeper and other random-event asides; Aske's hem and the carriage horse; Brune's chairs and cold hands; Pask's boots and bell (she still offers tea); Coster's velvet box; Plaice's satchel and the extra crown for the wax (the effects never charged it); Mayne's cuff; Fenn's "no title" sign-off; Jory's ink remark.
 - **Said plainly now:** the bread riot breaks up once people have bread; the peddler's focus is "probably stolen"; Half a Year's `tapestry_lost` line says the Siege of Carrow is gone and the Crown got little or nothing for it, and `aske_plate_lost` says Aske has lost her silver and blames the assessors (both lines hold whether the contract failed on the road or expired unsent), and `isbet_pact` says Isbet is keeping to the pact. Telling Marta (`isbet_betrayed`) has Isbet stop going to the Copper Kettle when your people are there, matching Half a Year; she still speaks to you in *Isbet Checks the Books*. Pask's answers to "why us" are questions, which keeps her register.
 - **Small corrections to match the game:** returning the Ninth's colors has the Ninth drink to your guild (the old line had three of them ask to join, which never happened); hanging them has Mayne sound out two of your people (the Ninth grow more aggressive). Coster's "You'll have your forty-eight" is now "We'll pay on time", since the amount varies with the start.
 - **Story contracts:** descriptions say who wants what done and why (`bread_convoy` is the model). `false_weights`'s expire title is "Hesketh replaced his measures". `last_tapestry` names Fenn as the seller.

@@ -435,7 +435,7 @@ const CORE_STORY: EventDef[] = [
     window: [9, 18],
     chance: 0.7,
     condition: (s) => !!(s.flags.silver_delivered || s.flags.silver_lost || s.flags.silver_declined),
-    title: 'Payday',
+    title: "The Crown's Payment Day",
     text: (s) =>
       s.flags.silver_delivered
         ? 'At noon the cathedral bells ring to say the payment has reached Port Anselm. The Crown has paid for one more quarter.\n\nA courier brings you a letter from Fenn. He thanks you and offers you a reward.'

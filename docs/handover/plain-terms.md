@@ -4,7 +4,7 @@ Branch `claude/plain-terms`, from `main` at `4034a45`. Owner's notes 18–24 (`d
 
 ## What was done
 
-- **Renamed terms, display text only.** Money is "silver" ("200 silver"; `crowns()` in `ui/kit/format.ts` now prints "N silver", and the coin `Price` chip's title says "silver"). The Weighhouse is "the lender", the Exchequer "the Treasury", a charter a "guild license", arrears "late payments", quarter-day "payday" and the Kell "the Kell mines". The Crown Penny is "the Crown's coins" or "the silver penny". The guild's own "treasury" became "your silver", so it can't be confused with the Treasury. The Reagents Charter (a law) is the Reagents Act. The full table is in `docs/STORY.md` §2, "Plain names".
+- **Renamed terms, display text only.** Money is "silver" ("200 silver"; `crowns()` in `ui/kit/format.ts` now prints "N silver", and the coin `Price` chip's title says "silver"). The Weighhouse is "the lender", the Exchequer "the Treasury", a charter a "guild license", arrears "late payments", quarter-day "the Crown's payment day" and the Kell "the Kell mines". The Crown Penny is "the Crown's coins" or "the silver penny". The guild's own "treasury" became "your silver", so it can't be confused with the Treasury. The Reagents Charter (a law) is the Reagents Act. The full table is in `docs/STORY.md` §2, "Plain names".
   - The bulk rename was done by a TypeScript-AST script that touched only string literals, template parts and JSX text containing prose. Every result was then read and the awkward ones fixed by hand.
   - **Ids are unchanged:** faction `weighhouse` and `exchequer`, resource `crowns`, clock `arrears`, event `charter` and every fact. Saves are unaffected and `SAVE_VERSION` isn't bumped.
 - **Start screen** (`data/starts.ts`, `ui/screens/Title.tsx`): every backer and circumstance has a plain title and says what changes in your game. Each name is explained where it appears. "The Exchequer likes old soldiers" is gone; the card states the +5 Treasury standing instead.
@@ -33,7 +33,7 @@ Branch `claude/plain-terms`, from `main` at `4034a45`. Owner's notes 18–24 (`d
 
 ## What's open
 
-- **"Payday"** follows the owner's decision. The story reviewer warns players may read it as the guild's wage day. It is the title of the `quarter_day` scene and appears in the contract title "The Payday Tax". The owner may prefer "The Crown's Payment Day".
+- **The Crown's payment day:** the owner chose "the Crown's payment day" over "payday" (which read as the guild's wage day). It titles the `quarter_day` scene ("The Crown's Payment Day") and the contract "The Crown's Payment Day Tax".
 - **Note 18's second half** ("backers should shape the story") is not done here. It needs new story beats; the backer-story session is doing that.
 - **Ledger tiles:** at 360 wide, a 4-digit amount wraps to "−1,234 / silver". Early-game values fit. A fix needs a design decision.
 - **After `bank_paid_loan`**, the Hall still says you owe the lender the whole loan, while scenes say the bank holds part of the note. This was already the case before this branch.
@@ -42,5 +42,5 @@ Branch `claude/plain-terms`, from `main` at `4034a45`. Owner's notes 18–24 (`d
   - `BACKER_LINE` in `data/events.ts` now follows the loan sentence.
   - The merchant's line is "One of those merchants, a wool merchant, paid for the license."
   - The backer names changed: "Four old soldiers", "A wool merchant", "Lower Town porters", "Two expelled Arcanists".
-  - Use: silver, the lender, the Treasury, guild license, late payments, payday, the Kell mines.
+  - Use: silver, the lender, the Treasury, guild license, late payments, the Crown's payment day, the Kell mines.
 - Not done, as asked: no merge, no deploy, no CHANGELOG edit (the entry is proposed in the PR).

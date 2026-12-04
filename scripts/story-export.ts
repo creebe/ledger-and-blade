@@ -672,7 +672,7 @@ interface Thread {
   blurb: string;
 }
 const THREADS: Thread[] = [
-  { id: 'silver', name: "The Crown's silver", who: 'Lord Treasurer Fenn, the Treasury', blurb: "The act's spine: the guild license, the commission to carry the Crown's payment, Payday and its aftermath." },
+  { id: 'silver', name: "The Crown's silver", who: 'Lord Treasurer Fenn, the Treasury', blurb: "The act's spine: the guild license, the commission to carry the Crown's payment, the Crown's payment day and its aftermath." },
   { id: 'vorn', name: "Ostrander's", who: 'Factor Maelis Vorn', blurb: "The bank's office on Quay Street: work offers, the notice board and the loan." },
   { id: 'coster', name: 'The lender', who: 'Alderman Piet Coster', blurb: "The guild's lender, the short weights at Hesketh's and Coster's own page." },
   { id: 'hobbs', name: 'Hobb & Daughters', who: 'Marta and Isbet Hobb', blurb: 'The rival debt collectors: a share offer, a split behind Marta\'s back, a cake and an audit.' },

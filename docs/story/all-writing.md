@@ -20,7 +20,7 @@ flowchart LR
     charter["A Guild License and a Debt<br/>wk 1–1"]
     silver_summons["Summoned to the Treasury<br/>wk 7–9"]
     charter --> silver_summons
-    quarter_day["Payday<br/>wk 9–18"]
+    quarter_day["The Crown's Payment Day<br/>wk 9–18"]
     silver_summons --> quarter_day
     fenn_tapestry["The Last Tapestry<br/>wk 15–20"]
     quarter_day --> fenn_tapestry
@@ -126,7 +126,7 @@ flowchart LR
 
 | Thread | Who | Scenes in order |
 |---|---|---|
-| The Crown's silver | Lord Treasurer Fenn, the Treasury | 1. A Guild License and a Debt (wk 1–1) → 6. Summoned to the Treasury (wk 7–9) → 13. Payday (wk 9–18) → 15. The Last Tapestry (wk 15–20) → 17. Half a Year (wk 22–26) → The Treasury Audits (follow-up) → A Letter from Fenn (follow-up) |
+| The Crown's silver | Lord Treasurer Fenn, the Treasury | 1. A Guild License and a Debt (wk 1–1) → 6. Summoned to the Treasury (wk 7–9) → 13. The Crown's Payment Day (wk 9–18) → 15. The Last Tapestry (wk 15–20) → 17. Half a Year (wk 22–26) → The Treasury Audits (follow-up) → A Letter from Fenn (follow-up) |
 | Ostrander's | Factor Maelis Vorn | 2. A Visitor from Ostrander's (wk 2–3) → 10. Vorn Asks About the Silver (wk 10–14) → An Offer from the Bank (follow-up) |
 | The lender | Alderman Piet Coster | 3. The Man with the Scales (wk 3–5) → Coster Takes It Personally (follow-up) → Coster's Page (follow-up) |
 | Hobb & Daughters | Marta and Isbet Hobb | 4. Hobb & Daughters (wk 4–6) → 12. The Copper Kettle (wk 12–16) → A Cake from Hobb & Daughters (follow-up) → Isbet Checks the Books (follow-up) |
@@ -172,9 +172,9 @@ A choice in one thread sets a fact that a scene or contract in another thread re
 | The Mudlarks | The lender | What Came Up in the Strongbox → Coster's Page | `coster_ledger` |
 | The Mudlarks | The Lower Town | Under the Chain → Dagny Asks | `pask_deal` |
 | The Crown's silver | The Fourteen | contract:silver_convoy → The Family Silver | `silver_lost` |
-| The Crown's silver | Saint Oda's | Payday → The Bank's Gift | `ostranders_open` |
-| The Crown's silver | The lender | Payday → Coster's Page | `ostranders_open` |
-| The Crown's silver | On the road | Payday → A Treasury Writ | `fenn_ally` |
+| The Crown's silver | Saint Oda's | The Crown's Payment Day → The Bank's Gift | `ostranders_open` |
+| The Crown's silver | The lender | The Crown's Payment Day → Coster's Page | `ostranders_open` |
+| The Crown's silver | On the road | The Crown's Payment Day → A Treasury Writ | `fenn_ally` |
 | The Crown's silver | On the road | contract:silver_convoy → The Crown's Wagons | `silver_abandoned` |
 | The Crown's silver | Ostrander's | Summoned to the Treasury → Vorn Asks About the Silver | `silver_accepted` |
 | The Crown's silver | Ostrander's | contract:silver_convoy → Vorn Asks About the Silver | `silver_delivered` |
@@ -183,12 +183,12 @@ A choice in one thread sets a fact that a scene or contract in another thread re
 | Ostrander's | The lender | A Visitor from Ostrander's → Coster's Page | `ostranders_open` |
 | Ostrander's | The lender | An Offer from the Bank → Coster Takes It Personally | `bank_paid_loan` |
 | Ostrander's | The Crown's silver | A Visitor from Ostrander's → Summoned to the Treasury | `vorn_slip` |
-| Ostrander's | The Crown's silver | Vorn Asks About the Silver → Payday | `vorn_told` |
-| Ostrander's | The Crown's silver | Vorn Asks About the Silver → Payday | `vorn_honest` |
+| Ostrander's | The Crown's silver | Vorn Asks About the Silver → The Crown's Payment Day | `vorn_told` |
+| Ostrander's | The Crown's silver | Vorn Asks About the Silver → The Crown's Payment Day | `vorn_honest` |
 
 ## Thread: The Crown's silver
 
-Lord Treasurer Fenn, the Treasury. The act's spine: the guild license, the commission to carry the Crown's payment, Payday and its aftermath.
+Lord Treasurer Fenn, the Treasury. The act's spine: the guild license, the commission to carry the Crown's payment, the Crown's payment day and its aftermath.
 
 ### A Guild License and a Debt
 
@@ -454,7 +454,7 @@ _Speaker: Lord Treasurer Aubrey Fenn_
 - `fenn_stakes` → _nothing reads it_
 - `silver_accepted` → [Vorn Asks About the Silver](#vorn-asks-about-the-silver) (`vorn_board`)
 - `silver_bonus` → rules in `src/engine/story/scenes.ts`
-- `silver_declined` → [Payday](#payday) (`quarter_day`)
+- `silver_declined` → [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`)
 
 #### Story contract: The Crown's Last Silver
 
@@ -478,9 +478,9 @@ _Speaker: Lord Treasurer Aubrey Fenn_
 
   > You accepted the commission but sent no squad. The Treasury's own guard took the wagons as far as Wenmouth ford and waited for you there until the ships had sailed. The Crown has missed its payment.
 
-- _Sets:_ `silver_delivered` → [Vorn Asks About the Silver](#vorn-asks-about-the-silver) (`vorn_board`), [Payday](#payday) (`quarter_day`), [The Last Tapestry](#the-last-tapestry) (`fenn_tapestry`), [Half a Year](#half-a-year) (`act1_slice_end`), street talk "paid_talk" (`paid_talk`), Date "The Lord Treasurer Visits" (`treasurer_visit`); `silver_lost` → [Vorn Asks About the Silver](#vorn-asks-about-the-silver) (`vorn_board`), [Payday](#payday) (`quarter_day`), [The Last Tapestry](#the-last-tapestry) (`fenn_tapestry`), [The Family Silver](#the-family-silver) (`aske_plate`), [Half a Year](#half-a-year) (`act1_slice_end`), codex "The Treaty of Cassel" (`the_treaty`), street talk "default_talk" (`default_talk`), rules in `src/engine/core/turn.ts`; `silver_abandoned` → [Half a Year](#half-a-year) (`act1_slice_end`), [The Crown's Wagons](#the-crowns-wagons) (`field_crown_wagons`)
+- _Sets:_ `silver_delivered` → [Vorn Asks About the Silver](#vorn-asks-about-the-silver) (`vorn_board`), [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`), [The Last Tapestry](#the-last-tapestry) (`fenn_tapestry`), [Half a Year](#half-a-year) (`act1_slice_end`), street talk "paid_talk" (`paid_talk`), Date "The Lord Treasurer Visits" (`treasurer_visit`); `silver_lost` → [Vorn Asks About the Silver](#vorn-asks-about-the-silver) (`vorn_board`), [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`), [The Last Tapestry](#the-last-tapestry) (`fenn_tapestry`), [The Family Silver](#the-family-silver) (`aske_plate`), [Half a Year](#half-a-year) (`act1_slice_end`), codex "The Treaty of Cassel" (`the_treaty`), street talk "default_talk" (`default_talk`), rules in `src/engine/core/turn.ts`; `silver_abandoned` → [Half a Year](#half-a-year) (`act1_slice_end`), [The Crown's Wagons](#the-crowns-wagons) (`field_crown_wagons`)
 
-### Payday
+### The Crown's Payment Day
 
 `quarter_day` · Story beat 13 · data/events.ts:430
 
@@ -532,7 +532,7 @@ _Speaker: Lord Treasurer Aubrey Fenn_
 
 `fenn_tapestry` · Story beat 15 · data/cast.ts:464
 
-**When:** Weeks 15–20; after Payday (`quarter_day`); needs alive: Lord Treasurer Aubrey Fenn; 45% a week inside the window.
+**When:** Weeks 15–20; after The Crown's Payment Day (`quarter_day`); needs alive: Lord Treasurer Aubrey Fenn; 45% a week inside the window.
 
 **Reads:** `silver_delivered` (set by contract [The Crown's Last Silver](#contract-the-crowns-last-silver) (`silver_convoy`)); `silver_lost` (set by contract [The Crown's Last Silver](#contract-the-crowns-last-silver) (`silver_convoy`)).
 
@@ -581,9 +581,9 @@ _Speaker: Lord Treasurer Fenn_
 
 `act1_slice_end` · Story beat 17 · data/events.ts:481
 
-**When:** Weeks 22–26; after Payday (`quarter_day`), The Last Tapestry (`fenn_tapestry`), The Family Silver (`aske_plate`); 60% a week inside the window.
+**When:** Weeks 22–26; after The Crown's Payment Day (`quarter_day`), The Last Tapestry (`fenn_tapestry`), The Family Silver (`aske_plate`); 60% a week inside the window.
 
-**Reads:** `ansel_freed` (set by [Dagny Asks](#dagny-asks) (`dagny_brother`), contract [Ansel Fell at the Chain](#contract-ansel-fell-at-the-chain) (`ansel_chain`)); `ansel_lost` (set by contract [Ansel Fell at the Chain](#contract-ansel-fell-at-the-chain) (`ansel_chain`)); `aske_betrayed` (set by [The Family Silver](#the-family-silver) (`aske_plate`)); `aske_plate_lost` (set by contract [The Aske Silver](#contract-the-aske-silver) (`aske_plate`)); `aske_plate_saved` (set by contract [The Aske Silver](#contract-the-aske-silver) (`aske_plate`)); `coster_exposed` (set by [Coster's Page](#costers-page) (`coster_page`)); `coster_job` (set by [The Man with the Scales](#the-man-with-the-scales) (`coster_interest`)); `coster_terms` (set by [The Man with the Scales](#the-man-with-the-scales) (`coster_interest`)); `fenn_ally` (set by [Payday](#payday) (`quarter_day`)); `isbet_betrayed` (set by [The Copper Kettle](#the-copper-kettle) (`isbet_kettle`)); `isbet_pact` (set by [The Copper Kettle](#the-copper-kettle) (`isbet_kettle`)); `salts_accepted` (set by [Fever Salts](#fever-salts) (`brune_salts`)); `salts_delivered` (set by contract [Salts for Saint Oda's](#contract-salts-for-saint-odas) (`fever_salts`)); `salts_failed` (set by contract [Salts for Saint Oda's](#contract-salts-for-saint-odas) (`fever_salts`)); `silver_abandoned` (set by contract [The Crown's Last Silver](#contract-the-crowns-last-silver) (`silver_convoy`)); `silver_delivered` (set by contract [The Crown's Last Silver](#contract-the-crowns-last-silver) (`silver_convoy`)); `silver_lost` (set by contract [The Crown's Last Silver](#contract-the-crowns-last-silver) (`silver_convoy`)); `tapestry_bought` (set by [The Last Tapestry](#the-last-tapestry) (`fenn_tapestry`)); `tapestry_lost` (set by contract [The Treasury's Last Tapestry](#contract-the-treasurys-last-tapestry) (`last_tapestry`)); `tapestry_sold` (set by contract [The Treasury's Last Tapestry](#contract-the-treasurys-last-tapestry) (`last_tapestry`)); `weights_exposed` (set by contract [Short Weight at Hesketh's](#contract-short-weight-at-heskeths) (`false_weights`)); `weights_failed` (set by contract [Short Weight at Hesketh's](#contract-short-weight-at-heskeths) (`false_weights`)).
+**Reads:** `ansel_freed` (set by [Dagny Asks](#dagny-asks) (`dagny_brother`), contract [Ansel Fell at the Chain](#contract-ansel-fell-at-the-chain) (`ansel_chain`)); `ansel_lost` (set by contract [Ansel Fell at the Chain](#contract-ansel-fell-at-the-chain) (`ansel_chain`)); `aske_betrayed` (set by [The Family Silver](#the-family-silver) (`aske_plate`)); `aske_plate_lost` (set by contract [The Aske Silver](#contract-the-aske-silver) (`aske_plate`)); `aske_plate_saved` (set by contract [The Aske Silver](#contract-the-aske-silver) (`aske_plate`)); `coster_exposed` (set by [Coster's Page](#costers-page) (`coster_page`)); `coster_job` (set by [The Man with the Scales](#the-man-with-the-scales) (`coster_interest`)); `coster_terms` (set by [The Man with the Scales](#the-man-with-the-scales) (`coster_interest`)); `fenn_ally` (set by [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`)); `isbet_betrayed` (set by [The Copper Kettle](#the-copper-kettle) (`isbet_kettle`)); `isbet_pact` (set by [The Copper Kettle](#the-copper-kettle) (`isbet_kettle`)); `salts_accepted` (set by [Fever Salts](#fever-salts) (`brune_salts`)); `salts_delivered` (set by contract [Salts for Saint Oda's](#contract-salts-for-saint-odas) (`fever_salts`)); `salts_failed` (set by contract [Salts for Saint Oda's](#contract-salts-for-saint-odas) (`fever_salts`)); `silver_abandoned` (set by contract [The Crown's Last Silver](#contract-the-crowns-last-silver) (`silver_convoy`)); `silver_delivered` (set by contract [The Crown's Last Silver](#contract-the-crowns-last-silver) (`silver_convoy`)); `silver_lost` (set by contract [The Crown's Last Silver](#contract-the-crowns-last-silver) (`silver_convoy`)); `tapestry_bought` (set by [The Last Tapestry](#the-last-tapestry) (`fenn_tapestry`)); `tapestry_lost` (set by contract [The Treasury's Last Tapestry](#contract-the-treasurys-last-tapestry) (`last_tapestry`)); `tapestry_sold` (set by contract [The Treasury's Last Tapestry](#contract-the-treasurys-last-tapestry) (`last_tapestry`)); `weights_exposed` (set by contract [Short Weight at Hesketh's](#contract-short-weight-at-heskeths) (`false_weights`)); `weights_failed` (set by contract [Short Weight at Hesketh's](#contract-short-weight-at-heskeths) (`false_weights`)).
 
 > Half a year has passed since the Treasury issued your guild license. [IF silver_delivered] The Crown's silver reached Port Anselm, and the realm has a few more months of grace. In the Treasury, people know your guild's name now. [ELSE IF silver_lost] The Crown's silver never reached the coast. The realm has defaulted for the first time, and Ostrander's factors are walking the city with lists. [ELSE] The Crown's silver went to the coast without you. [END][IF people.length] 
 >
@@ -764,8 +764,8 @@ _Speaker: Factor Vorn_
 
 **Leads to:**
 
-- `vorn_honest` → [Payday](#payday) (`quarter_day`)
-- `vorn_told` → [Payday](#payday) (`quarter_day`)
+- `vorn_honest` → [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`)
+- `vorn_told` → [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`)
 
 ### An Offer from the Bank
 
@@ -895,7 +895,7 @@ _Speaker: Alderman Coster_
 
 **When:** when coster_ledger and not coster_exposed; needs alive: Alderman Piet Coster; random draw, weight 2; fires once.
 
-**Reads:** `coster_exposed` (set by this scene); `coster_ledger` (set by [What Came Up in the Strongbox](#what-came-up-in-the-strongbox) (`pask_strongbox`)); `ostranders_open` (set by [A Visitor from Ostrander's](#a-visitor-from-ostranders) (`ostrander_agent`), [Payday](#payday) (`quarter_day`), rules in `src/engine/actions.ts`).
+**Reads:** `coster_exposed` (set by this scene); `coster_ledger` (set by [What Came Up in the Strongbox](#what-came-up-in-the-strongbox) (`pask_strongbox`)); `ostranders_open` (set by [A Visitor from Ostrander's](#a-visitor-from-ostranders) (`ostrander_agent`), [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`), rules in `src/engine/actions.ts`).
 
 > Coster's page is in your strongbox. He has been very polite to you lately, so he probably knows you have it.
 
@@ -1360,7 +1360,7 @@ _Same choices as the opening (one shared menu)._
 
 **When:** when met_oda and ostranders_open and week >= 16; needs alive: Sister Agathe Brune; random draw, weight 2; fires once.
 
-**Reads:** `brune_q_bank` (set by [Fever Salts](#fever-salts) (`brune_salts`)); `met_oda` (set by [Fever Salts](#fever-salts) (`brune_salts`)); `ostranders_open` (set by [A Visitor from Ostrander's](#a-visitor-from-ostranders) (`ostrander_agent`), [Payday](#payday) (`quarter_day`), rules in `src/engine/actions.ts`).
+**Reads:** `brune_q_bank` (set by [Fever Salts](#fever-salts) (`brune_salts`)); `met_oda` (set by [Fever Salts](#fever-salts) (`brune_salts`)); `ostranders_open` (set by [A Visitor from Ostrander's](#a-visitor-from-ostranders) (`ostrander_agent`), [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`), rules in `src/engine/actions.ts`).
 
 _Speaker: Sister Brune_
 
@@ -1489,7 +1489,7 @@ Lady Honora Aske. The family silver, before the bank's assessors arrive.
 
 `aske_plate` · Story beat 16 · data/cast.ts:503
 
-**When:** Weeks 17–22; after Payday (`quarter_day`); needs alive: Lady Honora Aske; 45% a week inside the window.
+**When:** Weeks 17–22; after The Crown's Payment Day (`quarter_day`); needs alive: Lady Honora Aske; 45% a week inside the window.
 
 **Reads:** `silver_lost` (set by contract [The Crown's Last Silver](#contract-the-crowns-last-silver) (`silver_convoy`)).
 
@@ -1893,7 +1893,7 @@ The squad in the yard. Door scenes: news brought to the yard on Tallow Street as
 
 **When:** picks a member where onRoad(s, m) and fenn_ally; needs alive: Lord Treasurer Aubrey Fenn; random draw, weight 4; fires once.
 
-**Reads:** `fenn_ally` (set by [Payday](#payday) (`quarter_day`)).
+**Reads:** `fenn_ally` (set by [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`)).
 
 > A clerk from the Treasury is in the yard with a writ under the Lord Treasurer's seal. Fenn heard at the table that your people are going to {placeOf(s, m)}, and the writ lets them change horses at the Crown's post-houses on the way. The post-riders wear the Crown's colors, so the Lower Town will see {member}'s squad riding with them.
 
@@ -2006,7 +2006,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
   > The bank holds a note on the college, so Factor Vorn wants to know what is in the College Sink. Reach it and report back.
 
 - _phases[1]:_ “The College Sink: Go down to the bottom of the College Sink.”
-- _Reads:_ `ostranders_open` (from [A Visitor from Ostrander's](#a-visitor-from-ostranders) (`ostrander_agent`), [Payday](#payday) (`quarter_day`), rules in `src/engine/actions.ts`)
+- _Reads:_ `ostranders_open` (from [A Visitor from Ostrander's](#a-visitor-from-ostranders) (`ostrander_agent`), [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`), rules in `src/engine/actions.ts`)
 
 ### Contract: Put Out the Kiln
 
@@ -2067,7 +2067,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 - _phases[1]:_ “Locate: Find where the goods are hidden.”
 - _phases[2]:_ “Confront: Persuade the household to hand them over, or take them.”
 - _phases[3]:_ “Haul: Get the goods to the bank before the street turns against you.”
-- _Reads:_ `ostranders_open` (from [A Visitor from Ostrander's](#a-visitor-from-ostranders) (`ostrander_agent`), [Payday](#payday) (`quarter_day`), rules in `src/engine/actions.ts`)
+- _Reads:_ `ostranders_open` (from [A Visitor from Ostrander's](#a-visitor-from-ostranders) (`ostrander_agent`), [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`), rules in `src/engine/actions.ts`)
 
 ### Contract: The Tax Wagons
 
@@ -2076,7 +2076,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 - _type:_ “Escort”
 - _titles[1]:_ “The Tax Wagons”
 - _titles[2]:_ “The Crown's Collection”
-- _titles[3]:_ “The Payday Tax”
+- _titles[3]:_ “The Crown's Payment Day Tax”
 - _description:_
 
   > The Treasury's tax-farmers need protection while they collect the debt levy in the Lower Town.
@@ -2211,7 +2211,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 - _phases[1]:_ “The Ride: Ride out to the debtor's hall.”
 - _phases[2]:_ “The Audience: Make him listen, and make him sign.”
 - _phases[3]:_ “Leaving Alive: His retainers may attack you on the way out.”
-- _Reads:_ `ostranders_open` (from [A Visitor from Ostrander's](#a-visitor-from-ostranders) (`ostrander_agent`), [Payday](#payday) (`quarter_day`), rules in `src/engine/actions.ts`)
+- _Reads:_ `ostranders_open` (from [A Visitor from Ostrander's](#a-visitor-from-ostranders) (`ostrander_agent`), [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`), rules in `src/engine/actions.ts`)
 
 ### Contract: Nights at the Almshouse
 
@@ -2451,7 +2451,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
   > You accepted the commission but sent no squad. The Treasury's own guard took the wagons as far as Wenmouth ford and waited for you there until the ships had sailed. The Crown has missed its payment.
 
-- _Sets:_ `silver_delivered` → [Vorn Asks About the Silver](#vorn-asks-about-the-silver) (`vorn_board`), [Payday](#payday) (`quarter_day`), [The Last Tapestry](#the-last-tapestry) (`fenn_tapestry`), [Half a Year](#half-a-year) (`act1_slice_end`), street talk "paid_talk" (`paid_talk`), Date "The Lord Treasurer Visits" (`treasurer_visit`); `silver_lost` → [Vorn Asks About the Silver](#vorn-asks-about-the-silver) (`vorn_board`), [Payday](#payday) (`quarter_day`), [The Last Tapestry](#the-last-tapestry) (`fenn_tapestry`), [The Family Silver](#the-family-silver) (`aske_plate`), [Half a Year](#half-a-year) (`act1_slice_end`), codex "The Treaty of Cassel" (`the_treaty`), street talk "default_talk" (`default_talk`), rules in `src/engine/core/turn.ts`; `silver_abandoned` → [Half a Year](#half-a-year) (`act1_slice_end`), [The Crown's Wagons](#the-crowns-wagons) (`field_crown_wagons`)
+- _Sets:_ `silver_delivered` → [Vorn Asks About the Silver](#vorn-asks-about-the-silver) (`vorn_board`), [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`), [The Last Tapestry](#the-last-tapestry) (`fenn_tapestry`), [Half a Year](#half-a-year) (`act1_slice_end`), street talk "paid_talk" (`paid_talk`), Date "The Lord Treasurer Visits" (`treasurer_visit`); `silver_lost` → [Vorn Asks About the Silver](#vorn-asks-about-the-silver) (`vorn_board`), [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`), [The Last Tapestry](#the-last-tapestry) (`fenn_tapestry`), [The Family Silver](#the-family-silver) (`aske_plate`), [Half a Year](#half-a-year) (`act1_slice_end`), codex "The Treaty of Cassel" (`the_treaty`), street talk "default_talk" (`default_talk`), rules in `src/engine/core/turn.ts`; `silver_abandoned` → [Half a Year](#half-a-year) (`act1_slice_end`), [The Crown's Wagons](#the-crowns-wagons) (`field_crown_wagons`)
 
 ### Contract: Duty Unpaid
 
@@ -2517,7 +2517,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
   > Ostrander's bought the Crown's rights to the silver in the Kell mines, and Factor Vorn wants to know what they are worth. Go down into the Sump and see how deep the water is.
 
 - _phases[1]:_ “The Sump: Through the upper workings and down.”
-- _Reads:_ `ostranders_open` (from [A Visitor from Ostrander's](#a-visitor-from-ostranders) (`ostrander_agent`), [Payday](#payday) (`quarter_day`), rules in `src/engine/actions.ts`)
+- _Reads:_ `ostranders_open` (from [A Visitor from Ostrander's](#a-visitor-from-ostranders) (`ostrander_agent`), [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`), rules in `src/engine/actions.ts`)
 
 ### Contract: The Trevick Level
 
@@ -2648,7 +2648,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
   > Ostrander's insures the ships that run aground off the Burrows. Factor Vorn thinks wreckers are luring them in with lanterns. Reach the dunes and see where the lanterns are.
 
 - _phases[1]:_ “The Burrows: Into the dunes.”
-- _Reads:_ `ostranders_open` (from [A Visitor from Ostrander's](#a-visitor-from-ostranders) (`ostrander_agent`), [Payday](#payday) (`quarter_day`), rules in `src/engine/actions.ts`)
+- _Reads:_ `ostranders_open` (from [A Visitor from Ostrander's](#a-visitor-from-ostranders) (`ostrander_agent`), [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`), rules in `src/engine/actions.ts`)
 
 ### Contract: Mags Tull's Lantern
 
@@ -3242,7 +3242,7 @@ Dated checkpoints the player prepares for. _met_, _missed_ and _gone_ are the di
   > Vorn read every page and corrected two sums in your favor. A retainer came the next morning, with a note from her that said "Adequate."
 
 - _missed:_ “Vorn closed the ledger after the third page and said the bank would be in touch.”
-- _Reads:_ `ostranders_open` (from [A Visitor from Ostrander's](#a-visitor-from-ostranders) (`ostrander_agent`), [Payday](#payday) (`quarter_day`), rules in `src/engine/actions.ts`)
+- _Reads:_ `ostranders_open` (from [A Visitor from Ostrander's](#a-visitor-from-ostranders) (`ostrander_agent`), [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`), rules in `src/engine/actions.ts`)
 
 ### Saint Oda's Fair
 

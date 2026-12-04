@@ -292,7 +292,7 @@ export const CONTRACT_TEMPLATES: ContractTemplate[] = [
   {
     id: 'tax_escort',
     type: 'Escort',
-    titles: ['The Tax Wagons', "The Crown's Collection", 'The Payday Tax'],
+    titles: ['The Tax Wagons', "The Crown's Collection", "The Crown's Payment Day Tax"],
     patrons: ['exchequer'],
     description: "The Treasury's tax-farmers need protection while they collect the debt levy in the Lower Town.",
     regions: ['varrow'],
