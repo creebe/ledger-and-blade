@@ -2,11 +2,11 @@
 
 This is the record of how Ledger & Blade looks and why. The owner reviewed it on 2026-11-24. Every value below is a decision, not a default.
 
-- **Where the values live:** the `:root` blocks at the top of `src/styles.css`.
+- **Where the values live:** the `:root` blocks in `src/styles/01-tokens.css`, the first of the style files that `src/styles/index.css` imports in order.
 - **What guards them:** `tests/theme.test.ts`, which fails if the two copies of the dark theme drift apart, or if any text pairing below drops under 4.5:1.
 
 **To change a token:**
-- change it here and in `styles.css` in the same pull request;
+- change it here and in `src/styles/01-tokens.css` in the same pull request;
 - run `npm test`;
 - get the owner's yes.
 
@@ -132,7 +132,7 @@ Nothing else is loaded. Asking for any other weight or style makes the browser f
 
 - Use an existing token. A new color needs a meaning that isn't covered, a light and a dark value, and the owner's yes.
 - Text colors must reach 4.5:1 on `--bg` and `--paper` in both themes. Add them to `tests/theme.test.ts`.
-- Put new dark values in **both** dark blocks in `styles.css`, the `prefers-color-scheme` one and the `[data-theme='dark']` one. The test checks they match.
+- Put new dark values in **both** dark blocks in `src/styles/01-tokens.css`, the `prefers-color-scheme` one and the `[data-theme='dark']` one. The test checks they match.
 
 ## 8. Alternatives considered
 

@@ -1,0 +1,25 @@
+/*
+ * The game's styles, split by area. The files are imported in this order and
+ * the order matters: later files refine earlier ones (the cascade), as the old
+ * single styles.css did from top to bottom. Add new rules to the file for their
+ * area; a rule that must win over an older one goes in a later file, or after it.
+ * Theme tokens live in 01-tokens.css (docs/DESIGN-TOKENS.md).
+ */
+@import './01-tokens.css'; /* Theme tokens (light and dark), fonts and base elements. The design tokens: see docs/DESIGN-TOKENS.md. */
+@import './02-layout.css'; /* Page layout, the top bar and bottom tabs, generic helpers and bars. */
+@import './03-cards.css'; /* Tags, cards and the strip map. */
+@import './04-sheets.css'; /* Sheets, the planner, the member sheet, and the Roster, Armory and Realm screens. */
+@import './05-scenes.css'; /* Scene cards, the mission replay and the title screen. */
+@import './06-feedback.css'; /* v0.2: floaters, confirmations, conversations, the week report and the journal. */
+@import './07-visual.css'; /* v0.3: approach chips, portraits, odds pills, items, icon cards, the End Week bar, buildings. */
+@import './08-reserved-color.css'; /* v0.4: color kept for meaning, the Council, the Notes, portraits v2. */
+@import './09-card-rules.css'; /* One rule for cards, the timeline, notes and panels. */
+@import './10-guild.css'; /* v0.10: the new-guild screen, fame and guild wars. */
+@import './11-audit.css'; /* v0.11: UI audit follow-ups and larger hit areas. */
+@import './12-dates.css'; /* v0.12: Dates, the end-week summary, resource and material colors, prices, toasts. */
+@import './13-expeditions.css'; /* Expeditions: the prep sheet, the lineup, the live log. */
+@import './14-field.css'; /* The Field tab, door odds, Watch together and the hidden-danger tag. */
+@import './15-prologue.css'; /* The prologue pages. */
+@import './16-touch.css'; /* Touch areas and late layout fixes. */
+@import './17-odds.css'; /* Expedition odds: the prep footer, the breakdown, the verdict bar and the board pill. */
+@import './18-playtest.css'; /* The playtest Note tab and sheet. */

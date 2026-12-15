@@ -74,7 +74,7 @@ The reviewers live in `.claude/agents/`. Call them with the Agent tool on your d
 | `writing-reviewer` | any player-facing text |
 | `plain-words-reviewer` | **required on any story or text change**: plain writing (STORY.md §7), the decided terms, American spelling, and every proper noun introduced where a player first meets it |
 | `story-path-auditor` | **required on any story or text change**: runs `npm run paths` and judges every path through the threads you name for logic, consistency, interest and payoff |
-| `ui-reviewer` | anything in `src/ui/`, `App.tsx` or `styles.css` |
+| `ui-reviewer` | anything in `src/ui/`, `App.tsx` or `src/styles/` |
 | `balance-reviewer` | numbers: pay, costs, odds, tuning, rivals, wars, fame |
 | `systems-reviewer` | a new or changed system, for how it interacts with the factions, rivals, economy and story |
 
