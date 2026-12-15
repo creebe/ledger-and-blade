@@ -49,16 +49,16 @@ const FENN_NUMBERS: EventDef = {
   speaker: 'Lord Treasurer Fenn',
   text: (s) =>
     lines(
-      'Lord Treasurer Fenn comes to Tallow Street. He apologizes for coming without warning.',
+      'Lord Treasurer Fenn comes to Tallow Street.',
       s.flags.silver_delivered
         ? '"The payment you carried to Port Anselm bought the Crown this year," he says. "It won\'t buy us the next one."'
         : s.flags.silver_lost
           ? '"We have already missed one payment," he says. "The bank will want an answer from us sooner than I would like."'
           : '"Hobb & Daughters carried the last payment," he says. "Some of it went missing on the road, and the Treasury made up the difference."',
       s.flags.fenn_ally && '"You sit at the Treasury\'s table, so you have seen some of these figures."',
-      '"Next year the Crown owes the bank four payments. Together they come to more than the Crown will take in all year. The Council will choose how we answer the bank at the summer vote next year."',
-      '"There are four answers. We can sell what the Crown still owns: the chain house on the river, the Crown mills, and the Treasury\'s buildings on Quay Street. We can tax every household in Varrow. We can put less silver in the penny and pay the bank in more pennies. Or we can stop paying, and the treaty lets the bank collect however it likes."',
-      '"Before the Council votes, I need to know what the Crown still holds. Our bonded stores on the Quays were last counted before the war. I want them counted at night, before the bank\'s clerks hear about it and put their own figure on them."',
+      '"Next year the Crown owes the bank four payments. Together they come to more than the Crown will take in all year. The Council will vote next summer on how the Crown answers the bank. That vote is called the Crown\'s Answer."',
+      '"There are four answers. We can sell what the Crown still owns: the chain house that works the river chain, the Crown mills, and the Treasury\'s buildings on Quay Street. We can tax every household in Varrow. We can put less silver in the penny and pay the bank in more pennies. Or we can stop paying, and the treaty lets the bank collect however it likes."',
+      '"I\'m sorry to ask this of you. Before the Council votes, I need to know what the Crown still holds. The Crown keeps grain, wool and salt in its bonded stores, the warehouses on the river Quays. They were last counted before the war. I want them counted at night, before the bank\'s clerks hear about it and put their own figure on them."',
     ),
   choices: fennNumbersChoices,
   nodes: {
@@ -72,7 +72,7 @@ const FENN_NUMBERS: EventDef = {
             : s.clocks.cointrust >= 45
               ? '"People still trust the penny. I would put less silver in it and pay the bank in more pennies. Prices would rise a little for everyone."'
               : '"People already distrust the penny, so I can\'t thin it any further. I would tax every household. The Lower Town would pay most of it."',
-          '"I\'ll decide when the Answer is posted next summer, and it depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."',
+          '"I\'ll make up my mind before the Council votes on the Answer next summer. It depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."',
         ),
       choices: fennNumbersChoices,
     },
@@ -111,7 +111,7 @@ const vornTreatyChoices = (s: GameState): EventChoice[] => {
         label: "We'll decide later what to say.",
         detail: "Ostrander's −10: you refuse the bank's first call. Vorn −5. You can still read her words to the Council on the day of the vote.",
         effects: { standing: { ostranders: -10 }, flag: 'vorn_refused', flags: ['first_call_refused'], npc: { id: 'vorn', attitude: -5 } },
-        resultText: '"Then the bank will plan as if the Council knows," Vorn says.',
+        resultText: '"Then the bank will assume the Council knows," Vorn says.',
       },
     ];
   // version A: she pays for silence
@@ -133,7 +133,7 @@ const vornTreatyChoices = (s: GameState): EventChoice[] => {
         label: "Keep your silver. We'll decide later what to say.",
         detail: 'Vorn −5. You can still read her words to the Council on the day of the vote.',
         effects: { flag: 'vorn_refused', npc: { id: 'vorn', attitude: -5 } },
-        resultText: '"Then the bank will plan as if the Council knows," Vorn says.',
+        resultText: '"Then the bank will assume the Council knows," Vorn says.',
       },
     ];
   // version B, the bank's first call: the guild's voice is what the bank paid for
@@ -143,7 +143,7 @@ const vornTreatyChoices = (s: GameState): EventChoice[] => {
         label: "We'll argue for the sale.",
         detail: `No silver: the bank already paid 200 off your loan for this. Ostrander's +10. ${FIRST_LOOK} ${BROKEN}`,
         effects: { standing: { ostranders: 10 }, flag: 'vorn_carry', flags: ['vorn_first_look'], npc: { id: 'vorn', attitude: 10 } },
-        resultText: '"Good," Vorn says. "The Answer is posted in the summer. I\'ll expect your guild to back the sale when it is."',
+        resultText: '"Good," Vorn says. "The Council votes on the Answer in the summer. I\'ll expect your guild to back the sale then."',
       },
       {
         label: 'The guild will decide for itself.',
@@ -158,7 +158,7 @@ const vornTreatyChoices = (s: GameState): EventChoice[] => {
       label: "We'll argue for the sale.",
       detail: `+100 silver. Ostrander's +10. ${FIRST_LOOK} ${BROKEN}`,
       effects: { crowns: 100, standing: { ostranders: 10 }, flag: 'vorn_carry', flags: ['vorn_first_look'], npc: { id: 'vorn', attitude: 10 } },
-      resultText: '"Good," Vorn says. "The Answer is posted in the summer. I\'ll expect your guild to back the sale when it is."',
+      resultText: '"Good," Vorn says. "The Council votes on the Answer in the summer. I\'ll expect your guild to back the sale then."',
     },
     {
       label: 'The guild will decide for itself.',
@@ -216,16 +216,16 @@ const MARTA_SUCCESSION: EventDef = {
       ? lines(
           'Marta Hobb comes to the hall. She has been ill since the winter and walks with a stick.',
           '"The physician says I should stop working by next summer, dear," she says. "So someone else will run the firm. I have two daughters in it. You know Isbet. Wren is my younger girl. She deals with the families we collect from, and she gives them time to pay."',
-          '"Isbet would keep the bank\'s retainer and run the firm her own way, which is colder than mine. Wren would give the retainer up. Isbet has told me that if I choose Wren, she\'ll go and work for the bank herself."',
+          '"Isbet would keep the firm collecting for the bank and run it her own way, which is colder than mine. Wren would stop working for the bank. Isbet has told me that if I choose Wren, she\'ll go and work for the bank herself."',
           s.flags.isbet_pact
             ? '"I hear Isbet already does business with you."'
             : s.flags.isbet_betrayed && '"You told me about Isbet\'s private offer last year. I remember that."',
           s.flags.hobbs_share && '"You own a quarter of our pay, so you have a say."',
-          '"You\'ve worked against both of them for a year now. Which of them should run Hobb & Daughters?"',
+          '"You\'ve worked against my girls for a year now. Which of them should run Hobb & Daughters?"',
         )
       : lines(
           'Marta Hobb comes to the hall. She has been ill since the winter and walks with a stick.',
-          '"The physician says I should stop working by next summer, dear," she says. "Isbet is dead, so my younger girl, Wren, will run the firm when I stop. Wren deals with the families we collect from, and she gives them time to pay. She\'ll give up the bank\'s retainer."',
+          '"The physician says I should stop working by next summer, dear," she says. "Isbet is dead, so my younger girl, Wren, will run the firm when I stop. Wren deals with the families we collect from, and she gives them time to pay. She\'ll stop working for the bank."',
           '"Until then I run it myself. I wanted you to hear it from me."',
         ),
   choices: (s) =>
@@ -233,13 +233,13 @@ const MARTA_SUCCESSION: EventDef = {
       ? [
           {
             label: 'Isbet.',
-            detail: 'Isbet +15, Marta +5. When Marta steps down next year, Isbet runs the firm and keeps the bank\'s retainer.',
+            detail: 'Isbet +15, Marta +5. When Marta steps down next year, Isbet runs the firm and keeps it collecting for the bank.',
             effects: { flag: 'heir_isbet', npc: { id: 'isbet', attitude: 15 }, npcs: [{ id: 'marta', attitude: 5 }] },
             resultText: '"I thought you\'d say that," Marta says. "She\'s the better collector."',
           },
           {
             label: 'Wren.',
-            detail: 'Marta +10, Wren +15, Isbet −20. When Marta steps down next year, Wren runs the firm and gives up the bank\'s retainer. Isbet goes to work for the bank.',
+            detail: 'Marta +10, Wren +15, Isbet −20. When Marta steps down next year, Wren runs the firm and stops it working for the bank. Isbet goes to work for the bank.',
             effects: { flag: 'heir_wren', npc: { id: 'marta', attitude: 10 }, npcs: [{ id: 'wren', attitude: 15 }, { id: 'isbet', attitude: -20 }] },
             resultText: '"Wren, then," Marta says. "Isbet won\'t thank you for it."',
           },
@@ -253,7 +253,7 @@ const MARTA_SUCCESSION: EventDef = {
       : [
           {
             label: 'Continue',
-            detail: 'Wren runs Hobb & Daughters from next summer and gives up the bank\'s retainer.',
+            detail: 'Wren runs Hobb & Daughters from next summer and stops it working for the bank.',
             effects: { flag: 'heir_wren' },
             resultText: '"Wren will come and see you," Marta says.',
           },
@@ -273,7 +273,7 @@ const VETS_MUSTER: EventDef = {
   window: [40, 56],
   after: ['vets_year', 'fenn_numbers'],
   condition: backedBy('veterans'),
-  title: 'The Old Soldiers Count Heads',
+  title: 'The Old Soldiers Offer to Fight',
   // no fixed speaker: after vets_shut Gil stopped speaking for the guild, so Tobin comes alone
   text: (s) =>
     lines(
@@ -456,7 +456,7 @@ export const ACT2_CONTRACTS: ContractTemplate[] = [
     titles: ["The Crown's Bonded Stores"],
     patrons: ['exchequer'],
     description:
-      "The Crown keeps grain, wool and salt in bonded stores on the Quays. They were last counted before the war. Fenn wants a true count before the Council votes on how to answer the bank. Do it at night: Ostrander's toll-men watch the Quays, and the bank would put its own figure on anything it finds.",
+      "The Crown keeps grain, wool and salt in its bonded stores, the warehouses on the river Quays. They were last counted before the war. Fenn wants a true count before the Council votes on how to answer the bank. Do it at night: Ostrander's toll-men watch the Quays, and the bank would put its own figure on anything it finds.",
     regions: ['varrow'],
     threat: [4, 4],
     tags: ['urban', 'night'],
@@ -479,6 +479,6 @@ export const ACT2_CONTRACTS: ContractTemplate[] = [
     successFlag: 'count_done',
     failFlag: 'count_failed',
     expireFlags: ['count_failed'],
-    expire: { title: 'The stores went uncounted', text: "You sent no one to the Quays. Fenn will go to the Council with the Treasury's old figures from before the war." },
+    expire: { title: 'The stores went uncounted', text: "The time for the count ran out. Fenn will go to the Council with the Treasury's old figures from before the war." },
   },
 ];

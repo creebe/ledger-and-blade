@@ -233,7 +233,7 @@ export const NPCS: Record<NpcId, { name: string; role: string; faction: string }
   pask: { name: 'Wenna Pask', role: 'Runs the low-tide market on the river flats, where things that fell off barges are sold.', faction: 'mudlarks' },
   mayne: { name: 'Captain Rufus Mayne', role: 'Commands the Ninth. He was a sergeant at Cassel Ford. He is always recruiting.', faction: 'ninth' },
   plaice: { name: 'Master Assayer Corwin Plaice', role: 'Runs the Assay Office. He enforces the licensing rules clause by clause.', faction: 'assay' },
-  wren: { name: 'Wren Hobb', role: "Marta's younger daughter. She deals with the people Hobb & Daughters collect from, and gives them time to pay.", faction: 'hobbs' },
+  wren: { name: 'Wren Hobb', role: "Marta's younger daughter. She deals with the families Hobb & Daughters collect from. She gives them time to pay.", faction: 'hobbs' },
   jory: { name: 'Jory Abbot', role: 'The hall\'s clerk. He came with the building and has kept its books through three guildmasters.', faction: 'guild' },
 };
 

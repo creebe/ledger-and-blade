@@ -149,7 +149,7 @@ export const CODEX: CodexEntry[] = [
     id: 'wren',
     title: 'Wren Hobb',
     category: 'People',
-    text: "Marta Hobb's younger daughter. She deals with the families Hobb & Daughters collect from, and gives them time to pay.",
+    text: "Marta Hobb's younger daughter. She deals with the families Hobb & Daughters collect from. She gives them time to pay.",
     source: (s) =>
       s.flags.heir_wren
         ? 'Marta told you about her. Wren will run Hobb & Daughters when Marta steps down next summer.'
@@ -391,8 +391,8 @@ export const JORY: HallLine[] = [
   { id: 'j_back_door', text: 'Jory has put a second bolt on the stores door. Supplies keep going missing while the Mudlarks are against you.', when: (s) => (s.factions.mudlarks?.standing ?? 0) <= -25, weight: 2 },
   // promises the guild made in Act II, until the vote they are about
   { id: 'j_vorn_quiet', text: "Jory reminds you that the guild promised Vorn to keep the bank's plan for the next treaty from the Council.", when: (s) => !!s.flags.vorn_silence && s.week <= 72 },
-  { id: 'j_vorn_sale', text: 'Jory reminds you that the guild promised Vorn to back the sale when the Crown\'s Answer is posted.', when: (s) => !!s.flags.vorn_carry && !s.flags.vorn_promise_broken && s.week <= 72 },
-  { id: 'j_vorn_words', text: "Jory has written down what Vorn said about the next treaty. The guild can read it to the Council on the day of the vote.", when: (s) => !!s.flags.vorn_refused && s.week <= 72 },
+  { id: 'j_vorn_sale', text: 'Jory reminds you that the guild promised Vorn to back the sale when the Council votes on the Crown\'s Answer.', when: (s) => !!s.flags.vorn_carry && !s.flags.vorn_promise_broken && s.week <= 72 },
+  { id: 'j_vorn_words', text: "Jory has written down what Vorn said about the next treaty and keeps it with the Council papers.", when: (s) => !!s.flags.vorn_refused && s.week <= 72 },
   { id: 'j_first_look', text: "Jory keeps Vorn's letter in the strongbox. It promises the guild a first look at anything the bank sells.", when: (s) => !!s.flags.vorn_first_look },
   { id: 'j_orme_votes', text: "Jory notes that the lender's two seats will vote their own way on the Crown's Answer. The guild turned down Orme's offer.", when: (s) => !!s.flags.orme_votes_refused && s.week <= 72 },
   { id: 'j_coop_hall', text: 'The co-op meets in the hall on Thursday nights. Jory says a man from the watch counts the people going in.', when: (s) => !!s.flags.coop_hall && s.week <= 72 },
