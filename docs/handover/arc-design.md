@@ -13,10 +13,21 @@
 
 ## What was checked
 
-- (filled in after the reviewers)
+- **Story reviewer** and **systems reviewer** ran on the first draft (14 findings each). Every finding was fixed; ARC.md Appendix D lists each one and its fix. The biggest changes:
+  - The notes are now the bank's own holdings and claims, because the Crown had already sold the forests, tolls and Kell rights.
+  - Vorn stays in Varrow (canon).
+  - Lobbying on the Answer is Influence only, at rising cost.
+  - Fenn's trust can't be bought.
+  - The notes market has no free-money loops, and the blocs are a partition.
+  - Ruin (the realm) has clock targets and a countdown.
+  - The guild license is protected on the bank side.
+  - The braid can't slip past the vote.
+- The vote arithmetic (§7.1) and the note counts (§7.3) were rechecked by hand after the fixes.
+- No `npm run check`: the PR changes docs only.
 
 ## What's open
 
 - The creative questions in ARC.md Appendix C, for main and the owner.
 - The plain-words reviewer and the story-path auditor were not on `main` when this finished, so they did not run. Phase 2 (`act2`) should run them on this document before building.
+- Act II's building session should re-run the systems reviewer on the vote rules (M2) once they are code, since the Hobbs' lobbying rule and the rising Influence cost are new.
 - Two findings from the measurement that the act2 PRs must handle: the Debt clocks are pinned at 100 by week 72 (M3), and the guild has a median of 8,300 silver by week 96 with nothing to spend it on (§8.3).
