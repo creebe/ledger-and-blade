@@ -26,6 +26,7 @@ export {
   tierOf,
   awaySquads,
   withdrawAtDoor,
+  callBackAtDoor,
   settleExpedition,
 } from './run';
 export type { WeekSummary } from './run';

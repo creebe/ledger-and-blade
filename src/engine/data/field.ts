@@ -31,6 +31,18 @@ const onRoad = (s: GameState, m: Member) => {
   return !!ms && !ms.report && ms.contract.travelWeeks > 0;
 };
 
+/**
+ * The last choice of every door scene: keep the squad home. It follows Call off's rules (the pack goes
+ * back to the stores and the job back on the board) and costs the squad a little morale, as a squad
+ * withdrawn at the door always has. See callBackAtDoor() in expeditions/run.ts.
+ */
+const callBack = () => ({
+  label: 'Call them back',
+  detail: 'The squad stays home and the job goes back on the board. Their pack returns to the stores. Squad morale −3.',
+  effects: { mission: { callBack: true } },
+  resultText: 'The squad unpacks and stays in the hall.',
+});
+
 export const FIELD_EVENTS: EventDef[] = [
   {
     id: 'field_bridge',
@@ -53,6 +65,7 @@ export const FIELD_EVENTS: EventDef[] = [
           resultText: 'At the river they rope themselves together and get across, soaked to the chest.',
           failText: 'At the river the current knocks someone off their feet. The others drag them out half-drowned.',
         },
+        callBack(),
       ];
     },
   },
@@ -77,6 +90,7 @@ export const FIELD_EVENTS: EventDef[] = [
           failText: 'He takes fright and bolts down Tallow Street.',
         },
         { label: 'Send him on his way', effects: {}, resultText: 'He goes off down the street.' },
+        callBack(),
       ];
     },
   },
@@ -111,6 +125,7 @@ export const FIELD_EVENTS: EventDef[] = [
           failText: 'The riders stay with them all the way.',
         },
         { label: 'Let them follow', detail: 'The enemy will be expecting them (the fights there will be harder).', effects: { mission: { chain: 1.1 }, log: 'Riders followed them from the yard all the way there. The enemy was expecting them.' }, resultText: 'The squad rides out with the two riders behind them.' },
+        callBack(),
       ];
     },
   },
@@ -123,6 +138,7 @@ export const FIELD_EVENTS: EventDef[] = [
     choices: [
       { label: 'Hire the guide', detail: '−25 silver. The squad arrives fresher and better placed (the fights a little easier).', requires: { crowns: 25 }, effects: { crowns: -25, mission: { difficulty: 0.94, fatigue: -15 }, log: 'An old drover guided them by the back ways.' }, resultText: 'He finishes his drink and goes with the squad.' },
       { label: 'Decline', effects: {}, resultText: 'The squad will keep to the road.' },
+      callBack(),
     ],
   },
   {
@@ -134,6 +150,7 @@ export const FIELD_EVENTS: EventDef[] = [
     choices: [
       { label: 'Help him', detail: '−3 supplies. Renown +1. Squad fatigue +5.', requires: { supplies: 3 }, effects: { supplies: -3, renown: 1, mission: { fatigue: 5 }, log: 'Before they set out, they splinted a carter\'s leg, and they righted his wagon on the way past.' }, resultText: 'The squad splints his leg and rights his wagon. He promises to tell everyone at the market.' },
       { label: 'Leave him', effects: {}, resultText: 'The squad leaves without him.' },
+      callBack(),
     ],
   },
   {
@@ -177,6 +194,7 @@ export const FIELD_EVENTS: EventDef[] = [
           effects: { mission: { chain: 1.1 } },
           resultText: s.flags.isbet_betrayed ? 'The Hobbs are out of town by noon. Isbet rides past the hall door without looking at it.' : 'The Hobbs are out of town by noon.',
         },
+        callBack(),
       ];
     },
   },
@@ -189,6 +207,7 @@ export const FIELD_EVENTS: EventDef[] = [
     choices: (s, m) => [
       { label: 'Tell them to push on', detail: 'Everyone arrives tired (fatigue +15).', effects: { mission: { fatigue: 15 }, log: 'They marched through the storm, as ordered.' }, resultText: 'They set off into the weather.' },
       { label: 'Tell them to shelter and wait', detail: `One week's delay. Costs ${squadOf(s, missionOf(s, m)).length} supplies.`, effects: { mission: { delay: 1, supplies: -squadOf(s, missionOf(s, m)).length }, log: 'They sat out the storm in a shepherd\'s hut, as ordered.' }, resultText: 'The drover tells them where to find a shepherd\'s hut on the way.' },
+      callBack(),
     ],
   },
   {
@@ -203,6 +222,7 @@ export const FIELD_EVENTS: EventDef[] = [
     choices: [
       { label: 'Follow the tracks', detail: 'Reveals what the squad will face, and the fights there are a little easier. Fatigue +10.', effects: { mission: { reveal: true, chain: 0.9, fatigue: 10 }, log: 'They spent a day on the tracks the tinker had seen, and learned what they were walking into.' }, resultText: 'The tinker draws them a map of where he saw the tracks.' },
       { label: 'Stay on schedule', effects: {}, resultText: 'They will go straight to the job.' },
+      callBack(),
     ],
   },
   {
@@ -226,6 +246,7 @@ export const FIELD_EVENTS: EventDef[] = [
         effects: {},
         resultText: 'The clerk stays at the ford.',
       },
+      callBack(),
     ],
   },
   {
@@ -249,6 +270,7 @@ export const FIELD_EVENTS: EventDef[] = [
         effects: {},
         resultText: 'The clerk takes the writ back. He says Fenn will understand.',
       },
+      callBack(),
     ],
   },
 ];

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { advanceWeek, changesTrip, dispatchExpedition, doorOdds, resolveEvent, buildSetup, expeditionOdds, generateContract, newGame, oddsRunner, openingPlan, runExpedition, SITE_IDS, suggestPlan, type Contract, type GameState, type Mission } from '../src/engine';
+import { advanceWeek, canChoose, changesTrip, dispatchExpedition, doorOdds, resolveEvent, buildSetup, expeditionOdds, generateContract, newGame, oddsRunner, openingPlan, runExpedition, SITE_IDS, suggestPlan, type Contract, type GameState, type Mission } from '../src/engine';
 import { CONTRACT_TEMPLATES, TEMPLATE_BY_ID } from '../src/engine/data/contracts';
 
 function post(s: GameState, templateId: string): Contract {
@@ -173,5 +173,36 @@ describe('odds at the door', () => {
     const now = doorOdds(d.s, d.ms)!;
     const worse = doorOdds(d.s, d.ms, { chain: 1.6, wounds: 40, fatigue: 40 })!;
     expect(worse.goal.max).toBeLessThan(now.goal.max);
+  });
+
+  it('every door scene ends with an affordable "Call them back"', () => {
+    for (const id of ['field_shadowed', 'field_bridge', 'field_guide', 'field_traveler']) {
+      const d = atTheDoor(id)!;
+      const last = d.ev.choices[d.ev.choices.length - 1];
+      expect(last.label).toBe('Call them back');
+      expect(canChoose(d.s, last)).toBeUndefined();
+      expect(changesTrip(last.effects.mission)).toBe(false);
+    }
+  });
+
+  it('calling them back follows Call off: pack returned, squad home, job back on the board, morale −3', () => {
+    const d = atTheDoor('field_bridge')!;
+    const stores = { ...d.s.stores };
+    const food = d.s.supplies;
+    const pack = d.ms.plan.pack;
+    const morale = Object.fromEntries(d.ms.memberIds.map((id) => [id, d.s.members.find((m) => m.id === id)!.morale]));
+    const i = d.ev.choices.findIndex((c) => c.label === 'Call them back');
+    expect(resolveEvent(d.s, d.ev.uid, i)).toBeUndefined();
+    expect(d.s.missions.some((m) => m.id === d.ms.id)).toBe(false);
+    expect(d.s.board.some((c) => c.id === d.ms.contract.id)).toBe(true);
+    for (const id of d.ms.memberIds) {
+      const m = d.s.members.find((x) => x.id === id)!;
+      expect(m.status).toBe('idle');
+      expect(m.missionId).toBeUndefined();
+      expect(m.morale).toBe(Math.max(0, morale[id] - 3));
+    }
+    // what they packed is back in the stores
+    expect(d.s.supplies).toBe(food + (pack.food ?? 0));
+    for (const [k, n] of Object.entries(pack)) if (k !== 'food') expect(d.s.stores[k as keyof typeof stores]).toBe((stores[k as keyof typeof stores] ?? 0) + (n ?? 0));
   });
 });

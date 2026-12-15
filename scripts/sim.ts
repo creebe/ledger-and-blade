@@ -64,7 +64,7 @@ export function resolvePending(s: GameState, opts: BotOpts) {
     const ev = s.pendingEvents[0];
     // avoid obviously ruinous choices (selling a share of income)
     const ok = ev.choices.map((c, i) => ({ c, i })).filter(({ c }) => !canChoose(s, c) && c.effects.flag !== 'hobbs_share');
-    const pickIdx = opts.chooser ? opts.chooser(s, ev) : (ok.find(({ c }) => (c.effects.crowns ?? 0) >= 0 && !c.effects.mission?.withdraw)?.i ?? ok[0]?.i ?? 0);
+    const pickIdx = opts.chooser ? opts.chooser(s, ev) : (ok.find(({ c }) => (c.effects.crowns ?? 0) >= 0 && !c.effects.mission?.withdraw && !c.effects.mission?.callBack)?.i ?? ok[0]?.i ?? 0);
     resolveEvent(s, ev.uid, pickIdx);
   }
 }

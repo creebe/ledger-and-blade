@@ -2,7 +2,7 @@ import { EVENT_DEFS, STORY_IDS } from '../data/registry';
 import { RANDOM_EVENTS, STORY_EVENTS, type EventDef } from '../data/events';
 import { feudStage, raiseFeud } from '../rivals/war';
 import { FIELD_EVENTS, squadOf } from '../data/field';
-import { sealExpedition, withdrawAtDoor } from '../expeditions/run';
+import { callBackAtDoor, sealExpedition, withdrawAtDoor } from '../expeditions/run';
 import { doorFoeScale } from '../expeditions/odds';
 import { TRAITS } from '../data/traits';
 import { chanceFrom, counteredTags, squadScore } from '../missions/odds';
@@ -327,6 +327,10 @@ export function applyEventEffect(state: GameState, e: EventEffect, ev: GameEvent
 
 function applyMissionEffect(state: GameState, ms: GameState['missions'][number], e: EventEffect, lines: string[]) {
   const x = e.mission ?? {};
+  if (x.callBack) {
+    callBackAtDoor(state, ms);
+    return;
+  }
   const squad = squadOf(state, ms);
   if (e.log) ms.fieldLog = [...(ms.fieldLog ?? []), e.log];
   if (x.reveal) {

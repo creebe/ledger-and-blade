@@ -256,6 +256,12 @@ export function cancelExpedition(s: GameState, missionId: string): string | unde
   if (!ms) return 'No such expedition.';
   if (ms.sealed || ms.report) return 'They have already left.';
   if (ms.fieldWeeks?.length) return 'They have had their last orders at the door. It is too late to call them back.';
+  standDown(s, ms);
+  return undefined;
+}
+
+/** A squad kept home before it leaves: the pack goes back to the stores and the contract returns to the board. */
+function standDown(s: GameState, ms: Mission) {
   returnPack(s, ms.plan.pack);
   for (const id of ms.memberIds) {
     const m = s.members.find((x) => x.id === id);
@@ -266,7 +272,21 @@ export function cancelExpedition(s: GameState, missionId: string): string | unde
   }
   s.missions = s.missions.filter((x) => x !== ms);
   if (ms.contract.expiresWeek >= s.week) s.board.unshift(ms.contract);
-  return undefined;
+}
+
+/**
+ * "Call them back", the last choice of a door scene: Call off's rules, plus the morale a squad
+ * withdrawn at the door loses (−3 each).
+ */
+export function callBackAtDoor(s: GameState, ms: Mission) {
+  if (ms.sealed || ms.report) return;
+  for (const id of ms.memberIds) {
+    const m = s.members.find((x) => x.id === id);
+    if (!m) continue;
+    m.morale = clamp(m.morale - 3, 0, 100);
+    addRecord(m, `Week ${s.week} · "${ms.contract.title}": called back at the door.`);
+  }
+  standDown(s, ms);
 }
 
 function returnPack(s: GameState, pack: Partial<Record<SupplyId, number>>) {

@@ -358,6 +358,7 @@ export interface MissionEffect {
   fatigue?: number; // to every squad member
   wounds?: number; // to one squad member
   withdraw?: boolean; // abandon the job and come home
+  callBack?: boolean; // keep the squad home: the pack returns and the job goes back on the board (Call off's rules)
   approaches?: 'best'; // re-plan with what is now known
   supplies?: number; // change to guild supplies (bought or found on the road)
 }
