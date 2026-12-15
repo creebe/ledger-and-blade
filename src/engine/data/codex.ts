@@ -334,6 +334,8 @@ export const CRIER: CrierLine[] = [
   { id: 'default_talk', text: 'Since the missed payment, every tavern argument ends with the same question: what will the bank take first?', when: (s) => !!s.flags.silver_lost, weight: 3 },
   // Act II: what the guild's choices set in motion, until the scene that pays them off
   { id: 'count_failed', text: "Ostrander's clerks on the Quays say the Treasury can't count its own stores. Fenn will take figures from before the war to the Council.", when: (s) => !!s.flags.count_failed, weight: 3, once: true },
+  { id: 'first_call', text: "Ostrander's clerks on Quay Street say your guild took 200 silver off its loan from the bank, then refused the bank's call.", when: (s) => !!s.flags.first_call_refused, weight: 3, once: true },
+  { id: 'vorn_asks', text: 'Factor Vorn has been to two other guild halls this month, asking them to argue for selling what the Crown still owns.', when: (s) => !!s.flags.vorn_declined, weight: 2, once: true },
   { id: 'paid_talk', text: "People are still talking about the silver reaching the coast. Someone has written a popular song about it.", when: (s) => !!s.flags.silver_delivered, weight: 3, once: true },
 ];
 
@@ -371,6 +373,11 @@ export const JORY: HallLine[] = [
   { id: 'j_letter', text: "Jory has pinned Fenn's letter to the wall above his desk.", when: (s) => s.eventWeeks.fenn_letter !== undefined },
   { id: 'j_tapestry', text: 'Jory dusts the tapestry every morning. Visitors to the hall stop to look at it.', when: (s) => !!s.flags.tapestry_bought },
   { id: 'j_back_door', text: 'Jory has put a second bolt on the stores door. Supplies keep going missing while the Mudlarks are against you.', when: (s) => (s.factions.mudlarks?.standing ?? 0) <= -25, weight: 2 },
+  // promises the guild made in Act II, until the vote they are about
+  { id: 'j_vorn_quiet', text: "Jory reminds you that the guild promised Vorn to keep the bank's plan for the next treaty from the Council.", when: (s) => !!s.flags.vorn_silence && s.week <= 72 },
+  { id: 'j_vorn_sale', text: 'Jory reminds you that the guild promised Vorn to back the sale when the Crown\'s Answer is posted.', when: (s) => !!s.flags.vorn_carry && !s.flags.vorn_promise_broken && s.week <= 72 },
+  { id: 'j_vorn_words', text: "Jory has written down what Vorn said about the next treaty. The guild can read it to the Council on the day of the vote.", when: (s) => !!s.flags.vorn_refused && s.week <= 72 },
+  { id: 'j_first_look', text: "Jory keeps Vorn's letter in the strongbox. It promises the guild a first look at anything the bank sells.", when: (s) => !!s.flags.vorn_first_look },
   { id: 'j_lines', text: 'Jory has brought the ledger up to date. He says the books balance.' },
   { id: 'j_stove', text: 'Jory says this is the coldest the hall has been in years. Supplies cost more in winter.', when: (s) => (s.week - 1) % 48 >= 36 },
   { id: 'j_hobbs', text: "Jory says one of the Hobb girls has watched the hall from the Copper Kettle all week. Hobb & Daughters, a rival guild, are after your contracts.", when: (s) => s.rivals.hobbs.active && s.rivals.hobbs.aggression >= 0.6 },

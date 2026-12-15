@@ -130,6 +130,11 @@ export const FACTS = {
   // Act II, part A: the Crown's numbers (act2-2; docs/design/ARC.md §1.6)
   count_failed: "Failed or let lapse the Treasury's count of the Crown's stores.",
   fenn_q_lean: 'Asked Fenn which answer to the bank he leans toward.',
+  vorn_silence: "Took Vorn's silver (or settled the bank's first call) to keep the bank's aim for the next treaty from the Council.",
+  vorn_first_look: 'Vorn promised to show the guild anything the bank sells before anyone else sees it.',
+  vorn_refused: "Refused Vorn's offer and kept what she said about the treaty to use later.",
+  vorn_declined: 'Told Vorn the guild decides for itself which answer it backs.',
+  first_call_refused: "Refused the bank's first call on the guild's time after the bank paid 200 silver of the loan for it.",
 } as const;
 
 /**
@@ -141,8 +146,8 @@ export const FACTS = {
 export const PENDING_FACTS = [
   'penny_sold_fenn', 'coop_fund_paid', 'fenn_heard',
   'advice_sell', 'advice_tax', 'advice_debase', 'advice_default', 'advice_none',
-  'seats_bought', 'seat_audit_passed', 'treaty_exposed', 'coster_ruined', 'coster_owned', 'coster_left', 'orme_votes_bought',
-  'strike_joined', 'strike_broken', 'vorn_carry', 'vorn_promise_broken',
+  'seats_bought', 'seat_audit_passed', 'coster_ruined', 'coster_owned', 'coster_left', 'orme_votes_bought',
+  'strike_joined', 'strike_broken', 'vorn_promise_broken',
   'answer_sell', 'answer_tax', 'answer_debase', 'answer_default', 'answer_guild_won', 'answer_guild_lost',
 ] as const satisfies readonly (keyof typeof FACTS)[];
 
@@ -193,6 +198,9 @@ export const EXCLUSIVE_FACTS: FactId[][] = [
   ['answer_sell', 'answer_tax', 'answer_debase', 'answer_default'],
   ['answer_guild_won', 'answer_guild_lost'],
   ['count_done', 'count_failed'],
+  ['vorn_silence', 'treaty_exposed', 'vorn_refused', 'vorn_carry', 'vorn_declined'],
+  ['vorn_silence', 'first_call_refused'],
+  ['vorn_carry', 'first_call_refused'],
 ];
 
 export type NpcId = 'vorn' | 'fenn' | 'marta' | 'isbet' | 'dagny' | 'coster' | 'brune' | 'aske' | 'pask' | 'mayne' | 'plaice' | 'jory' | 'wren';

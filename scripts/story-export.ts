@@ -733,7 +733,7 @@ const THREAD_OF: Record<string, string> = {
   orme_visit: 'backers', orme_debt: 'backers', orme_board: 'backers',
   coop_box: 'backers', coop_cart: 'backers', coop_meeting: 'backers',
   college_note: 'backers', college_surety: 'backers', college_proof: 'backers',
-  fenn_numbers: 'act2',
+  fenn_numbers: 'act2', vorn_treaty: 'act2',
   jory_page: 'hall', legend_named: 'hall', brawl: 'hall', raise: 'hall', homesick: 'hall', nightmares: 'hall', volunteer: 'hall',
 };
 
