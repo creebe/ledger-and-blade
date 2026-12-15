@@ -72,7 +72,7 @@ export const STORY_LINES: StoryLineDef[] = [
     at: 'home',
     facts: ['silver_abandoned'],
     sites: ['anselm'],
-    text: "On the way back they cross Wenmouth ford, where the Crown's wagons waited for the guild's escort. The silver went back to the vault, so the Crown missed its payment.",
+    text: "On the way back they cross Wenmouth ford, where the Crown's wagons waited for the guild's escort until Ostrander's ships had sailed. The Crown missed its payment because of it.",
   },
   {
     id: 'silver_declined_road',
@@ -86,7 +86,7 @@ export const STORY_LINES: StoryLineDef[] = [
     at: 'arrive',
     facts: ['fenn_ally'],
     sites: ['pellam'],
-    text: "The guild sits at the Treasury's table now. The Treasury wants the Assay seals down here found before the Assay Office claims them back.",
+    text: "The guild has a seat at the Treasury's table now. The Assay Office, which licenses magic in Varrow, lost its brass seals down here, and the Treasury wants them found before the Office can claim it still has them.",
   },
 
   // ---- the bread riot and the Lower Town ----
@@ -153,7 +153,7 @@ export const STORY_LINES: StoryLineDef[] = [
     at: 'home',
     facts: ['dagny_friend'],
     sites: ['pellam', 'varrow'],
-    text: "Dagny Fell's porters carry the haul up Tallow Street free of charge, because the guild fed the Lower Town during the bread riot.",
+    text: "Dagny Fell and the other porters carry the haul up Tallow Street free of charge, because the guild fed the Lower Town during the bread riot.",
   },
   {
     id: 'weights_exposed_street',
@@ -174,14 +174,14 @@ export const STORY_LINES: StoryLineDef[] = [
     at: 'arrive',
     facts: ['ansel_freed'],
     sites: ['varrow'],
-    text: "Ansel Fell, Dagny's brother, works the quays again since the guild freed him from the river chain. Dagny's family owes the guild for it.",
+    text: "Ansel Fell, Dagny's brother, is back at work on the quays because the guild got him out of the bank's chain-house. Dagny's family owes the guild for it.",
   },
   {
     id: 'ansel_lost_galleys',
     at: 'arrive',
     facts: ['ansel_lost'],
     sites: ['anselm'],
-    text: "Ansel Fell, Dagny's brother, rows on the galleys out of Port Anselm. The guild's job to free him from the river chain came to nothing.",
+    text: "Ansel Fell, Dagny's brother, rows on the galleys out of Port Anselm. The guild's job to get him out of the bank's chain-house came to nothing.",
   },
 
   // ---- Old Pellam and the Kiln Engine ----
@@ -191,7 +191,7 @@ export const STORY_LINES: StoryLineDef[] = [
     facts: ['ostranders_open'],
     bossBeaten: 'pellam',
     sites: ['pellam'],
-    text: "The Kiln Engine is broken. Ostrander's holds a note on the college, so Factor Vorn of Ostrander's wants the guild to report what is left in the Sink.",
+    text: "The Kiln Engine is broken. Ostrander's has lent the college money, so Factor Vorn of Ostrander's wants the guild to report what is left in the Sink.",
   },
   {
     id: 'kiln_broken_assay',
@@ -213,14 +213,14 @@ export const STORY_LINES: StoryLineDef[] = [
     at: 'arrive',
     facts: ['pask_deal'],
     sites: ['pellam'],
-    text: "Wenna Pask's Mudlarks use Pellam's buried river channel to get around the bank's toll chain. Their chalk marks on the culvert walls show which ways are open.",
+    text: "Wenna Pask's Mudlarks use Pellam's buried river channel to get past the river chain without paying the bank's toll. Their chalk marks on the culvert walls show which ways are open.",
   },
   {
     id: 'assay_engines',
     at: 'encounter',
     facts: ['assay_licensed'],
     meets: ['engine'],
-    text: "These testing engines belong to the Assay Office, which licensed the guild. The Office pays for their brass seals.",
+    text: "These testing engines belong to the Assay Office, which sold the guild its magic license. The Office pays for their brass seals.",
   },
 
   // ---- the Mudlarks and the river ----
@@ -259,7 +259,7 @@ export const STORY_LINES: StoryLineDef[] = [
     at: 'arrive',
     facts: ['salts_delivered'],
     sites: ['saltfens'],
-    text: "The guild brought Saint Oda's its fever salts from these fens. The almshouse fever beds still run on them.",
+    text: "The guild brought Saint Oda's its fever salts from these fens. Its fever beds still run on them.",
   },
   {
     id: 'salts_failed_fens',
@@ -273,14 +273,14 @@ export const STORY_LINES: StoryLineDef[] = [
     at: 'home',
     facts: ['salts_delivered'],
     sites: ['pellam'],
-    text: "Anyone the Sink burned can go to Saint Oda's fever beds, which run on the salts the guild brought from the fens.",
+    text: "People burned in the Sink are treated in Saint Oda's fever beds, which run on the salts the guild brought from the fens.",
   },
   {
     id: 'college_tests_fens',
     at: 'arrive',
     facts: ['college_tests'],
     sites: ['saltfens'],
-    text: "The college buys reagents in these fens. Mirela Dask's report on the stillroom fire looks at them.",
+    text: "The college buys its reagents from dealers in these fens. Mirela Dask, whose tests the guild paid for, thinks bad reagents caused the fire in the college's stillroom.",
   },
 
   // ---- the Treasury's tapestry and the Aske silver ----
@@ -289,7 +289,7 @@ export const STORY_LINES: StoryLineDef[] = [
     at: 'arrive',
     facts: ['tapestry_sold'],
     sites: ['harrowmere'],
-    text: "The Siege of Carrow hangs in a wool merchant's house by the lake. The guild sold it here for the Treasury.",
+    text: "The Siege of Carrow, the Treasury's last tapestry, hangs in a wool merchant's house by the lake. The guild sold it here for the Treasury.",
   },
   {
     id: 'tapestry_lost_mere',
@@ -316,14 +316,14 @@ export const STORY_LINES: StoryLineDef[] = [
     at: 'arrive',
     facts: ['aske_plate_lost'],
     sites: ['drovers'],
-    text: "Lady Aske has lost her family silver. She tells everyone the assessors took it.",
+    text: "Lady Aske has lost her family silver to the bank's assessors.",
   },
   {
     id: 'aske_betrayed_road',
     at: 'arrive',
     facts: ['aske_betrayed'],
     sites: ['drovers'],
-    text: "The bank's assessors took the Aske family silver after the guild told them about it. The Aske castle up the valley is pledged to Ostrander's.",
+    text: "The bank's assessors took the Aske family silver after the guild told them about it. Lady Aske's castle is still pledged to Ostrander's.",
   },
 
   // ---- the Ninth ----
@@ -392,7 +392,7 @@ export const STORY_LINES: StoryLineDef[] = [
     at: 'encounter',
     facts: ['ostranders_open'],
     meets: ['tidewaiter'],
-    text: "These tidewaiters are on Ostrander's books, and the guild works for the bank too. Killing them costs the guild standing with Ostrander's.",
+    text: "These tidewaiters are customs men on Ostrander's books, and the guild works for the bank too. Killing them costs the guild standing with Ostrander's.",
   },
 
   // ---- the backers ----
@@ -428,20 +428,22 @@ export const STORY_LINES: StoryLineDef[] = [
     id: 'coop_stood_steps',
     at: 'setout',
     facts: ['coop_stood'],
-    text: "Nan Tolley's porters at the bottom of Tallow Street remember that the guild stood between them and the bank's collectors.",
+    sites: ['varrow'],
+    text: "Nan Tolley's porters on the river steps remember that the guild stood between them and the bank's collectors.",
   },
   {
     id: 'coop_stayed_out_steps',
     at: 'setout',
     facts: ['coop_stayed_out'],
-    text: "The co-op's porters at the bottom of Tallow Street turn their backs as the squad passes. The guild stayed out when the bank took their carts.",
+    sites: ['varrow'],
+    text: "The co-op's porters on the river steps turn their backs as the squad passes. The guild stayed out when the bank took their carts.",
   },
   {
     id: 'amos_anselm',
     at: 'arrive',
     facts: ['college_amos_fined'],
     sites: ['anselm'],
-    text: "Amos Kettering works on the docks at Port Anselm since the Assay Office fined him.",
+    text: "Amos Kettering has worked on the docks at Port Anselm since the Assay Office fined him.",
   },
   {
     id: 'kiln_broken_treasury',
@@ -449,7 +451,7 @@ export const STORY_LINES: StoryLineDef[] = [
     facts: ['fenn_ally'],
     bossBeaten: 'pellam',
     sites: ['pellam'],
-    text: "The Kiln Engine is broken. The college had asked the Crown to stop it, and the guild sits at the Treasury's table that passed the job on.",
+    text: "The Kiln Engine is broken, as the Crown asked on the college's behalf. The guild now has a seat at the Treasury's table, where that job was handed out.",
   },
   {
     id: 'unrest_held',
