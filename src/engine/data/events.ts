@@ -49,6 +49,11 @@ const BACKER_LINE: Record<string, string> = {
 
 /** Act I story jobs Half a Year reports on: it waits until none is on the board or on the road. */
 const HALF_YEAR_JOBS = ['false_weights', 'fever_salts', 'ansel_chain', 'last_tapestry', 'aske_plate'];
+/** The titles of Act I story jobs still on the board or on the road. */
+const openHalfYearJobs = (s: GameState) => [
+  ...s.board.filter((c) => HALF_YEAR_JOBS.includes(c.templateId)).map((c) => c.title),
+  ...s.missions.filter((m) => HALF_YEAR_JOBS.includes(m.contract.templateId) && !m.report).map((m) => m.contract.title),
+];
 const living = (s: GameState) => s.members.filter((m) => m.status !== 'dead' && m.status !== 'left');
 const first = (m?: Member) => (m ? m.name.split(' ')[0] : 'They');
 
@@ -494,7 +499,8 @@ const CORE_STORY: EventDef[] = [
     window: [22, 26],
     chance: 0.6,
     // wait until every Act I story job the guild took has come home or run out, so each one has its line here
-    condition: (s) => !HALF_YEAR_JOBS.some((t) => s.board.some((c) => c.templateId === t) || s.missions.some((m) => m.contract.templateId === t && !m.report)),
+    // (by week 32 it stops waiting, so Act II can start; any job still open gets its own line)
+    condition: (s) => s.week >= 32 || !openHalfYearJobs(s).length,
     title: 'Half a Year',
     text: (s) => {
       const silver = s.flags.silver_delivered
@@ -522,6 +528,7 @@ const CORE_STORY: EventDef[] = [
         s.flags.tapestry_sold && 'The Siege of Carrow hangs in a wool merchant\'s house in Harrowmere, and the Treasury has a little more to pay the bank with.',
         s.flags.tapestry_lost && 'The Siege of Carrow is gone, and the Crown got little or nothing for it.',
         s.flags.aske_plate_lost && "Lady Aske has lost her family silver. She tells everyone the assessors took it.",
+        openHalfYearJobs(s).length > 0 && `These jobs are still open: ${openHalfYearJobs(s).join(', ')}.`,
       ].filter(Boolean);
       return (
         `Half a year has passed since the Treasury issued your guild license. ${silver}` +
@@ -770,7 +777,7 @@ const WORLD_EVENTS: EventDef[] = [
     cooldown: 12,
     condition: (s) => s.factions.ostranders.standing >= 15 && (s.loans[0]?.principal ?? 0) >= 200,
     speaker: 'Factor Vorn',
-    text: 'Vorn offers to buy part of your loan. The bank would pay off 200 silver of it. In return, she says, the bank would expect "first call" on your time: its jobs would come before anyone else\'s.',
+    text: 'Vorn offers to pay 200 silver of your loan to the lender. In return, she says, the bank would expect "first call" on your time: its jobs would come before anyone else\'s.',
     choices: [
       { label: 'Accept', detail: "Loan −200, Ostrander's +5, Lender −8, Lower Town −4", effects: { flag: 'bank_paid_loan', standing: { ostranders: 5, weighhouse: -8, lowertown: -4 } }, resultText: 'Vorn pays 200 silver of your loan to the lender. The bank will expect first call on your time.' },
       { label: 'Decline', detail: "Ostrander's −2", effects: { standing: { ostranders: -2 } }, resultText: '"Fine," says Vorn. She writes it down in her small book.' },

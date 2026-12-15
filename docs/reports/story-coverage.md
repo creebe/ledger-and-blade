@@ -136,7 +136,7 @@ Every conversation node in every story beat was reached.
 | silver_lost | 30% | The Crown's silver was lost or never sent: the Crown defaulted. |
 | silver_abandoned | 5% | Accepted the commission but never sent the convoy. |
 | fenn_ally | 3% | Took a seat at the Treasury table after the payment. |
-| bank_paid_loan | 2% | Let Ostrander's buy part of the guild's loan. |
+| bank_paid_loan | 2% | Let Ostrander's pay 200 silver of the guild's loan to the lender, for first call on the guild's time. |
 | vorn_told | 8% | Told Vorn when the silver wagons would leave. |
 | vorn_misled | 4% | Gave Vorn the wrong date for the silver wagons, and she believed it. |
 | hobbs_skim_proved | 7% | Proved that Hobb & Daughters skimmed the Crown's silver; the firm paid it back. |

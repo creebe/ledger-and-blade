@@ -4395,12 +4395,12 @@ Story beat · src/engine/data/cast.ts:186 · **When:** Weeks 3–5; needs alive:
   - scene Half a Year (`act1_slice_end`) (thread: The Crown's silver)
     - reads it in code the export cannot show as text (see the scene source)
   - scene Coster Takes It Personally (`coster_bank`)
-    - text at `root`: [IF coster_terms]  I took twenty off it for you without being asked twice.  [IF coster_job]  I gave you work.  [END]
+    - text at `root`: [IF coster_terms]  I took twenty silver off the note for you.  [IF coster_job]  I gave you work.  [END]
 - `coster_terms` changes:
   - scene Half a Year (`act1_slice_end`) (thread: The Crown's silver)
     - reads it in code the export cannot show as text (see the scene source)
   - scene Coster Takes It Personally (`coster_bank`)
-    - text at `root`: [IF coster_terms]  I took twenty off it for you without being asked twice.  [IF coster_job]  I gave you work.  [END]
+    - text at `root`: [IF coster_terms]  I took twenty silver off the note for you.  [IF coster_job]  I gave you work.  [END]
 - `weights_exposed` changes:
   - scene The Wool Merchant Calls (`orme_visit`) (thread: The backers)
     - text at `root`: [IF weights_exposed]  "I hear you proved Hesketh's short weights for Alderman Coster. Good. Coster pays on time."  [ELSE]  [IF coster_job and not weights_failed] "I hear Alderman Coster has you checking the weights at Hesketh's. Good. Coster pays on time." [END]  [END]
@@ -4444,7 +4444,7 @@ The scene does not fire: its trigger ((bank_paid_loan and not coster_squeezed)) 
 *Route 2:*
 
 - **You choose:** Tell him the bank made a better offer · _Lender −3, Coster −15_ · `coster_bank/root/c2`
-  - **Result:** "The bank's offer looks good this quarter. Next quarter, ask them what first call on your time is costing you."
+  - **Result:** "Two hundred silver from the bank. I'll write that down. When the bank's first call costs you more than two hundred, come and see me."
 
 #### 3.2C Variant C: `bank_paid_loan`, `coster_job`, not `coster_squeezed`, `coster_terms`
 
@@ -4452,7 +4452,7 @@ The scene does not fire: its trigger ((bank_paid_loan and not coster_squeezed)) 
 
 > Alderman Coster comes to the hall.
 >
-> "I hear the bank paid off part of your note," he says. "I lent you that money when nobody else at the lender would. I took twenty off it for you without being asked twice. I'd like to know what I did wrong."
+> "I hear the bank paid off part of your note," he says. "I lent you that money when nobody else at the lender would. I took twenty silver off the note for you. I'd like to know what I did wrong."
 
 2 routes, 1 outcome.
 
@@ -4464,7 +4464,7 @@ The scene does not fire: its trigger ((bank_paid_loan and not coster_squeezed)) 
 *Route 2:*
 
 - **You choose:** Tell him the bank made a better offer · _Lender −3, Coster −15_ · `coster_bank/root/c2`
-  - **Result:** "The bank's offer looks good this quarter. Next quarter, ask them what first call on your time is costing you."
+  - **Result:** "Two hundred silver from the bank. I'll write that down. When the bank's first call costs you more than two hundred, come and see me."
 
 #### 3.2D Variant D: `bank_paid_loan`, not `coster_job`, not `coster_squeezed`, not `coster_terms`
 
@@ -4484,7 +4484,7 @@ The scene does not fire: its trigger ((bank_paid_loan and not coster_squeezed)) 
 *Route 2:*
 
 - **You choose:** Tell him the bank made a better offer · _Lender −3, Coster −15_ · `coster_bank/root/c2`
-  - **Result:** "The bank's offer looks good this quarter. Next quarter, ask them what first call on your time is costing you."
+  - **Result:** "Two hundred silver from the bank. I'll write that down. When the bank's first call costs you more than two hundred, come and see me."
 
 ### 3.3 Coster's Page (`coster_page`)
 
@@ -4711,13 +4711,13 @@ Story beat · src/engine/data/cast.ts:413 · **When:** Weeks 12–16; after Hobb
 
 > "She knows I drink here. She's sixty-eight. In a few years I'll be running the firm, and I'd rather start with an agreement than a feud. My mother prefers feuds."
 
-- **You choose:** Agreed · _Hobb & Daughters contest far fewer of your contracts._ · `isbet_kettle/mother/c1`
+- **You choose:** Agreed · _Isbet +20. Hobb & Daughters contest fewer of your contracts._ · `isbet_kettle/mother/c1`
   - **Result:** She writes the split on a beer mat, tears it in half and gives you one half.
   - **Effects:** sets `isbet_pact`
 
 *Route 2:*
 
-- **You choose:** Agreed · _Hobb & Daughters contest far fewer of your contracts._ · `isbet_kettle/root/c2`
+- **You choose:** Agreed · _Isbet +20. Hobb & Daughters contest fewer of your contracts._ · `isbet_kettle/root/c2`
   - **Result:** She writes the split on a beer mat, tears it in half and gives you one half.
   - **Effects:** sets `isbet_pact`
 
@@ -4775,13 +4775,13 @@ Story beat · src/engine/data/cast.ts:413 · **When:** Weeks 12–16; after Hobb
 
 > "She knows I drink here. She's sixty-eight. In a few years I'll be running the firm, and I'd rather start with an agreement than a feud. My mother prefers feuds."
 
-- **You choose:** Agreed · _Hobb & Daughters contest far fewer of your contracts._ · `isbet_kettle/mother/c1`
+- **You choose:** Agreed · _Isbet +20. Hobb & Daughters contest fewer of your contracts._ · `isbet_kettle/mother/c1`
   - **Result:** She writes the split on a beer mat, tears it in half and gives you one half.
   - **Effects:** sets `isbet_pact`
 
 *Route 2:*
 
-- **You choose:** Agreed · _Hobb & Daughters contest far fewer of your contracts._ · `isbet_kettle/root/c2`
+- **You choose:** Agreed · _Isbet +20. Hobb & Daughters contest fewer of your contracts._ · `isbet_kettle/root/c2`
   - **Result:** She writes the split on a beer mat, tears it in half and gives you one half.
   - **Effects:** sets `isbet_pact`
 
@@ -5084,7 +5084,7 @@ Story beat · src/engine/data/events.ts:309 · **When:** Weeks 5–7; when unres
 
 - `dagny_contact` changes:
   - scene Dagny Asks (`dagny_brother`)
-    - choice "We can't.": [IF dagny_contact]  She stops sending you dock gossip.  [END]
+    - choice "We can't.": [IF dagny_contact]  Dagny stops sending you news from the docks.  [END]
     - choice "We can't.": [IF dagny_contact]  After that she stops sending you news from the docks.  [END]
   - scene Word from the Docks (`dagny_tip`)
     - fires when (dagny_contact or ansel_freed)
@@ -5114,14 +5114,14 @@ Story beat · src/engine/data/events.ts:309 · **When:** Weeks 5–7; when unres
     - reads it
 - `riot_barred` changes:
   - scene Dagny Asks (`dagny_brother`)
-    - text at `root`: [IF metDagny(s)]  "I hate asking for help. I'm asking."[IF dagny_friend] "You helped us with the bread. I'm hoping you'll help again." [END]  [IF riot_held]  "Your people held the line in the bread market without hurting anyone. The porters noticed. That's why I'm asking you."  [IF riot_broken]  "Your people cleared the bread market for the Treasury, and …
+    - text at `root`: [IF metDagny(s)]  "I hate asking for help. I'm asking."[IF dagny_friend] "You helped us with the bread. I'm hoping you'll help again." [END]  [IF riot_held]  "Your people held the line in the bread market without hurting anyone. The porters noticed. That's why I'm asking you."  [IF riot_broken]  "Porters got hurt when your people cleared the bread market …
 - `riot_broken` changes:
   - scene The Co-op's Money (`coop_box`) (thread: The backers)
     - text at `root`: [IF riot_broken]  "Some of them were in the crowd you broke up at the bread market."  [END]
   - scene Under the Chain (`pask_chain`) (thread: The Mudlarks)
     - text at `why`: [IF riot_fed]  "Who fed the Lower Town when the levy came in? People down here remember that."  [IF riot_broken]  "Who cleared the bread market for the Treasury? A guild like that can stomach a little smuggling."  [ELSE]  "Who else is new in town and short of money?"  [END]
   - scene Dagny Asks (`dagny_brother`)
-    - text at `root`: [IF metDagny(s)]  "I hate asking for help. I'm asking."[IF dagny_friend] "You helped us with the bread. I'm hoping you'll help again." [END]  [IF riot_held]  "Your people held the line in the bread market without hurting anyone. The porters noticed. That's why I'm asking you."  [IF riot_broken]  "Your people cleared the bread market for the Treasury, and …
+    - text at `root`: [IF metDagny(s)]  "I hate asking for help. I'm asking."[IF dagny_friend] "You helped us with the bread. I'm hoping you'll help again." [END]  [IF riot_held]  "Your people held the line in the bread market without hurting anyone. The porters noticed. That's why I'm asking you."  [IF riot_broken]  "Porters got hurt when your people cleared the bread market …
   - scene A Debt on Tallow Street (`orme_debt`) (thread: The backers)
     - text at `root`: [IF riot_broken]  Varley was in the crowd your people broke up at the bread market.  [END]
   - scene A Letter from Fenn (`fenn_letter`) (thread: The Crown's silver)
@@ -5149,9 +5149,9 @@ Story beat · src/engine/data/events.ts:309 · **When:** Weeks 5–7; when unres
     - trip line at setout (pellam, varrow): "The Lower Town is close to rioting again. People on Tallow Street still say the guild fed them during the bread riot."
 - `riot_held` changes:
   - scene Dagny Asks (`dagny_brother`)
-    - text at `root`: [IF metDagny(s)]  "I hate asking for help. I'm asking."[IF dagny_friend] "You helped us with the bread. I'm hoping you'll help again." [END]  [IF riot_held]  "Your people held the line in the bread market without hurting anyone. The porters noticed. That's why I'm asking you."  [IF riot_broken]  "Your people cleared the bread market for the Treasury, and …
+    - text at `root`: [IF metDagny(s)]  "I hate asking for help. I'm asking."[IF dagny_friend] "You helped us with the bread. I'm hoping you'll help again." [END]  [IF riot_held]  "Your people held the line in the bread market without hurting anyone. The porters noticed. That's why I'm asking you."  [IF riot_broken]  "Porters got hurt when your people cleared the bread market …
     - choice "We'll get him out.": [IF (not metDagny(s) and not riot_held)]  "Right. Get him out and we're square."  [ELSE]  "Right. I owe you."  [END]
-    - choice "We can't.": [IF (not metDagny(s) and not riot_held)]  "I didn't expect anything else from you."  [ELSE]  "I didn't think so."  [END]
+    - choice "We can't.": [IF (not metDagny(s) and not riot_held)]  "That's what I expected from you."  [ELSE]  "I didn't think so."  [END]
   - scene A Letter from Fenn (`fenn_letter`) (thread: The Crown's silver)
     - text at `root`: [IF riot_broken]  "My clerk tells me you cleared the bread market for us. I'm grateful, and I'm sorry it had to be your people. The Lower Town will remember it. So will I."  [IF riot_held]  "My clerk tells me you held the bread market without bloodshed. I have spent six years telling the city council that was possible. Thank you."  [IF riot_fed]  "I hear …
   - expedition line "expedition line riot_held_street" (`riot_held_street`)
@@ -5177,7 +5177,7 @@ Story beat · src/engine/data/cast.ts:355 · **When:** Weeks 11–15; after Brea
 >
 >  [END]"My idiot brother Ansel got caught under the chain with a boatload of wool. The bank's toll-men have him in the chain-house. When the next cart of prisoners leaves for the galleys at Port Anselm, he goes with it."
 >
-> [IF metDagny(s)] "I hate asking for help. I'm asking." [ELSE IF riot_held] "Your people held the line in the bread market without hurting anyone. The porters noticed. That's why I'm asking you." [ELSE IF riot_broken] "Your people cleared the bread market for the Treasury, and porters got hurt. I haven't forgotten it. But the toll-men won't let Ansel go for asking, and your people don't scare." [ELSE IF riot_barred] "You barred your doors when the Lower Town was rioting. Everyone on the river knows it. I'm asking anyway. The other guilds want more than I can pay." [ELSE] "I hate asking for help. I'm asking." [END]
+> [IF metDagny(s)] "I hate asking for help. I'm asking." [ELSE IF riot_held] "Your people held the line in the bread market without hurting anyone. The porters noticed. That's why I'm asking you." [ELSE IF riot_broken] "Porters got hurt when your people cleared the bread market for the Treasury. I haven't forgotten it. But the toll-men won't let Ansel go for asking. Your people don't scare." [ELSE IF riot_barred] "You barred your doors when the Lower Town was rioting. Everyone on the river knows it. I'm asking anyway. The other guilds want more than I can pay." [ELSE] "I hate asking for help. I'm asking." [END]
 
 4 routes, 3 outcomes.
 
@@ -5206,8 +5206,8 @@ Story beat · src/engine/data/cast.ts:355 · **When:** Weeks 11–15; after Brea
 
 **Path 5.2A.3** · sets `ansel_lost`, `dagny_refused`, `met_dagny`; clears `dagny_contact` · 1 route
 
-- **You choose:** We can't. · _Dagny −{25 - start}, Lower Town −3. Ansel goes to the galleys. She stops sending you dock gossip._ · `dagny_brother/root/c4`
-  - **Result:** [IF (not metDagny(s) and not riot_held)] "I didn't expect anything else from you." [ELSE] "I didn't think so." [END] Ansel goes to the galleys at Port Anselm. After that she stops sending you news from the docks.
+- **You choose:** We can't. · _Dagny −{25 - start}, Lower Town −3. Ansel goes to the galleys. Dagny stops sending you news from the docks._ · `dagny_brother/root/c4`
+  - **Result:** [IF (not metDagny(s) and not riot_held)] "That's what I expected from you." [ELSE] "I didn't think so." [END] Ansel goes to the galleys at Port Anselm. After that she stops sending you news from the docks.
   - **Effects:** sets `met_dagny`, `ansel_lost`, `dagny_refused`; clears `dagny_contact`
 
 #### 5.2B Variant B: not `dagny_contact`, `dagny_friend`, not `riot_barred`, not `riot_broken`, not `riot_held`
@@ -5220,7 +5220,7 @@ Story beat · src/engine/data/cast.ts:355 · **When:** Weeks 11–15; after Brea
 >
 >  [END]"My idiot brother Ansel got caught under the chain with a boatload of wool. The bank's toll-men have him in the chain-house. When the next cart of prisoners leaves for the galleys at Port Anselm, he goes with it."
 >
-> [IF metDagny(s)] "I hate asking for help. I'm asking." "You helped us with the bread. I'm hoping you'll help again." [ELSE IF riot_held] "Your people held the line in the bread market without hurting anyone. The porters noticed. That's why I'm asking you." [ELSE IF riot_broken] "Your people cleared the bread market for the Treasury, and porters got hurt. I haven't forgotten it. But the toll-men won't let Ansel go for asking, and your people don't scare." [ELSE IF riot_barred] "You barred your doors when the Lower Town was rioting. Everyone on the river knows it. I'm asking anyway. The other guilds want more than I can pay." [ELSE] "I hate asking for help. I'm asking." [END]
+> [IF metDagny(s)] "I hate asking for help. I'm asking." "You helped us with the bread. I'm hoping you'll help again." [ELSE IF riot_held] "Your people held the line in the bread market without hurting anyone. The porters noticed. That's why I'm asking you." [ELSE IF riot_broken] "Porters got hurt when your people cleared the bread market for the Treasury. I haven't forgotten it. But the toll-men won't let Ansel go for asking. Your people don't scare." [ELSE IF riot_barred] "You barred your doors when the Lower Town was rioting. Everyone on the river knows it. I'm asking anyway. The other guilds want more than I can pay." [ELSE] "I hate asking for help. I'm asking." [END]
 
 4 routes, 3 outcomes.
 
@@ -5250,7 +5250,7 @@ Story beat · src/engine/data/cast.ts:355 · **When:** Weeks 11–15; after Brea
 **Path 5.2B.3** · sets `ansel_lost`, `dagny_refused`, `met_dagny`; clears `dagny_contact` · 1 route
 
 - **You choose:** We can't. · _Dagny −{25 - start}, Lower Town −3. Ansel goes to the galleys._ · `dagny_brother/root/c4`
-  - **Result:** [IF (not metDagny(s) and not riot_held)] "I didn't expect anything else from you." [ELSE] "I didn't think so." [END] Ansel goes to the galleys at Port Anselm.
+  - **Result:** [IF (not metDagny(s) and not riot_held)] "That's what I expected from you." [ELSE] "I didn't think so." [END] Ansel goes to the galleys at Port Anselm.
   - **Effects:** sets `met_dagny`, `ansel_lost`, `dagny_refused`; clears `dagny_contact`
 
 #### 5.2C Variant C: not `dagny_contact`, not `dagny_friend`, not `riot_barred`, not `riot_broken`, `riot_held`
@@ -5263,7 +5263,7 @@ Story beat · src/engine/data/cast.ts:355 · **When:** Weeks 11–15; after Brea
 >
 >  [END]"My idiot brother Ansel got caught under the chain with a boatload of wool. The bank's toll-men have him in the chain-house. When the next cart of prisoners leaves for the galleys at Port Anselm, he goes with it."
 >
-> [IF metDagny(s)] "I hate asking for help. I'm asking." [ELSE IF riot_held] "Your people held the line in the bread market without hurting anyone. The porters noticed. That's why I'm asking you." [ELSE IF riot_broken] "Your people cleared the bread market for the Treasury, and porters got hurt. I haven't forgotten it. But the toll-men won't let Ansel go for asking, and your people don't scare." [ELSE IF riot_barred] "You barred your doors when the Lower Town was rioting. Everyone on the river knows it. I'm asking anyway. The other guilds want more than I can pay." [ELSE] "I hate asking for help. I'm asking." [END]
+> [IF metDagny(s)] "I hate asking for help. I'm asking." [ELSE IF riot_held] "Your people held the line in the bread market without hurting anyone. The porters noticed. That's why I'm asking you." [ELSE IF riot_broken] "Porters got hurt when your people cleared the bread market for the Treasury. I haven't forgotten it. But the toll-men won't let Ansel go for asking. Your people don't scare." [ELSE IF riot_barred] "You barred your doors when the Lower Town was rioting. Everyone on the river knows it. I'm asking anyway. The other guilds want more than I can pay." [ELSE] "I hate asking for help. I'm asking." [END]
 
 4 routes, 3 outcomes.
 
@@ -5306,7 +5306,7 @@ Story beat · src/engine/data/cast.ts:355 · **When:** Weeks 11–15; after Brea
 >
 >  [END]"My idiot brother Ansel got caught under the chain with a boatload of wool. The bank's toll-men have him in the chain-house. When the next cart of prisoners leaves for the galleys at Port Anselm, he goes with it."
 >
-> [IF metDagny(s)] "I hate asking for help. I'm asking." [ELSE IF riot_held] "Your people held the line in the bread market without hurting anyone. The porters noticed. That's why I'm asking you." [ELSE IF riot_broken] "Your people cleared the bread market for the Treasury, and porters got hurt. I haven't forgotten it. But the toll-men won't let Ansel go for asking, and your people don't scare." [ELSE IF riot_barred] "You barred your doors when the Lower Town was rioting. Everyone on the river knows it. I'm asking anyway. The other guilds want more than I can pay." [ELSE] "I hate asking for help. I'm asking." [END]
+> [IF metDagny(s)] "I hate asking for help. I'm asking." [ELSE IF riot_held] "Your people held the line in the bread market without hurting anyone. The porters noticed. That's why I'm asking you." [ELSE IF riot_broken] "Porters got hurt when your people cleared the bread market for the Treasury. I haven't forgotten it. But the toll-men won't let Ansel go for asking. Your people don't scare." [ELSE IF riot_barred] "You barred your doors when the Lower Town was rioting. Everyone on the river knows it. I'm asking anyway. The other guilds want more than I can pay." [ELSE] "I hate asking for help. I'm asking." [END]
 
 4 routes, 3 outcomes.
 
@@ -5336,7 +5336,7 @@ Story beat · src/engine/data/cast.ts:355 · **When:** Weeks 11–15; after Brea
 **Path 5.2D.3** · sets `ansel_lost`, `dagny_refused`, `met_dagny`; clears `dagny_contact` · 1 route
 
 - **You choose:** We can't. · _Dagny −{25 - start}, Lower Town −3. Ansel goes to the galleys._ · `dagny_brother/root/c4`
-  - **Result:** [IF (not metDagny(s) and not riot_held)] "I didn't expect anything else from you." [ELSE] "I didn't think so." [END] Ansel goes to the galleys at Port Anselm.
+  - **Result:** [IF (not metDagny(s) and not riot_held)] "That's what I expected from you." [ELSE] "I didn't think so." [END] Ansel goes to the galleys at Port Anselm.
   - **Effects:** sets `met_dagny`, `ansel_lost`, `dagny_refused`; clears `dagny_contact`
 
 **What the facts this scene sets change later** (`dagny_brother`):
@@ -6429,7 +6429,7 @@ Story beat · src/engine/data/cast.ts:436 · **When:** Weeks 12–18; needs aliv
 
 *Opening, Master Assayer Corwin Plaice:*
 
-> [IF facilities.stillroom] A man from the Assay Office, which licenses magic in Varrow, is in your stillroom when you come down in the morning, opening your jars.
+> [IF facilities.stillroom] When you come down in the morning, a man from the Assay Office, which licenses magic in Varrow, is in your stillroom opening your jars.
 >
 > "Corwin Plaice, Master Assayer. Your door was open, which under section four of the Reagents Act counts as an invitation. These jars are labeled below standard."[IF backer is college] "I knew your founders at the college. I wrote the report on the fire." [END] [ELSE IF backer is college] A man from the Assay Office, which licenses magic in Varrow, is waiting in your yard.
 >
@@ -6445,7 +6445,7 @@ Story beat · src/engine/data/cast.ts:436 · **When:** Weeks 12–18; needs aliv
 
 *Node `root`, Master Assayer Corwin Plaice:*
 
-> [IF facilities.stillroom] A man from the Assay Office, which licenses magic in Varrow, is in your stillroom when you come down in the morning, opening your jars.
+> [IF facilities.stillroom] When you come down in the morning, a man from the Assay Office, which licenses magic in Varrow, is in your stillroom opening your jars.
 >
 > "Corwin Plaice, Master Assayer. Your door was open, which under section four of the Reagents Act counts as an invitation. These jars are labeled below standard." [ELSE IF backer is college] A man from the Assay Office, which licenses magic in Varrow, is waiting in your yard.
 >
@@ -6463,7 +6463,7 @@ Story beat · src/engine/data/cast.ts:436 · **When:** Weeks 12–18; needs aliv
 
 *Node `root`, Master Assayer Corwin Plaice:*
 
-> [IF facilities.stillroom] A man from the Assay Office, which licenses magic in Varrow, is in your stillroom when you come down in the morning, opening your jars.
+> [IF facilities.stillroom] When you come down in the morning, a man from the Assay Office, which licenses magic in Varrow, is in your stillroom opening your jars.
 >
 > "Corwin Plaice, Master Assayer. Your door was open, which under section four of the Reagents Act counts as an invitation. These jars are labeled below standard." [ELSE IF backer is college] A man from the Assay Office, which licenses magic in Varrow, is waiting in your yard.
 >
@@ -6481,7 +6481,7 @@ Story beat · src/engine/data/cast.ts:436 · **When:** Weeks 12–18; needs aliv
 
 *Node `root`, Master Assayer Corwin Plaice:*
 
-> [IF facilities.stillroom] A man from the Assay Office, which licenses magic in Varrow, is in your stillroom when you come down in the morning, opening your jars.
+> [IF facilities.stillroom] When you come down in the morning, a man from the Assay Office, which licenses magic in Varrow, is in your stillroom opening your jars.
 >
 > "Corwin Plaice, Master Assayer. Your door was open, which under section four of the Reagents Act counts as an invitation. These jars are labeled below standard." [ELSE IF backer is college] A man from the Assay Office, which licenses magic in Varrow, is waiting in your yard.
 >
@@ -6499,7 +6499,7 @@ Story beat · src/engine/data/cast.ts:436 · **When:** Weeks 12–18; needs aliv
 
 *Node `root`, Master Assayer Corwin Plaice:*
 
-> [IF facilities.stillroom] A man from the Assay Office, which licenses magic in Varrow, is in your stillroom when you come down in the morning, opening your jars.
+> [IF facilities.stillroom] When you come down in the morning, a man from the Assay Office, which licenses magic in Varrow, is in your stillroom opening your jars.
 >
 > "Corwin Plaice, Master Assayer. Your door was open, which under section four of the Reagents Act counts as an invitation. These jars are labeled below standard." [ELSE IF backer is college] A man from the Assay Office, which licenses magic in Varrow, is waiting in your yard.
 >
@@ -6517,7 +6517,7 @@ Story beat · src/engine/data/cast.ts:436 · **When:** Weeks 12–18; needs aliv
 
 *Node `root`, Master Assayer Corwin Plaice:*
 
-> [IF facilities.stillroom] A man from the Assay Office, which licenses magic in Varrow, is in your stillroom when you come down in the morning, opening your jars.
+> [IF facilities.stillroom] When you come down in the morning, a man from the Assay Office, which licenses magic in Varrow, is in your stillroom opening your jars.
 >
 > "Corwin Plaice, Master Assayer. Your door was open, which under section four of the Reagents Act counts as an invitation. These jars are labeled below standard." [ELSE IF backer is college] A man from the Assay Office, which licenses magic in Varrow, is waiting in your yard.
 >
@@ -6535,7 +6535,7 @@ Story beat · src/engine/data/cast.ts:436 · **When:** Weeks 12–18; needs aliv
 
 *Opening, Master Assayer Corwin Plaice:*
 
-> [IF facilities.stillroom] A man from the Assay Office, which licenses magic in Varrow, is in your stillroom when you come down in the morning, opening your jars.
+> [IF facilities.stillroom] When you come down in the morning, a man from the Assay Office, which licenses magic in Varrow, is in your stillroom opening your jars.
 >
 > "Corwin Plaice, Master Assayer. Your door was open, which under section four of the Reagents Act counts as an invitation. These jars are labeled below standard." "I knew your founders at the college. I wrote the report on the fire." [ELSE IF backer is college] A man from the Assay Office, which licenses magic in Varrow, is waiting in your yard.
 >
@@ -8365,7 +8365,7 @@ The scene does not fire: its trigger ((backedBy('merchant'))) is false here. Tha
 **Path 11.6B.2** · sets `orme_dyer_plan` · 1 route
 
 - **You choose:** Agree a payment plan with her · _Guile check. Success: +15 silver, Lender +2, Lower Town +2. Failure: Lender −3, and Orme gives the job to [IF hobbsOpen(s)] the Hobbs [ELSE] another firm [END]._ (guile check, difficulty 13, passed) · `orme_debt/root/c2`
-  - **Result:** Varley pays Orme 45 silver now and agrees to pay him 10 silver a month after that. Orme gives you a third of the 45, 15 silver, and accepts the plan.
+  - **Result:** Varley pays Orme 45 silver now and agrees to pay him 10 silver a month after that. Orme accepts the plan and gives you 15 silver, a third of the first payment.
   - **Effects:** sets `orme_dyer_plan`
 
 **Path 11.6B.3** · sets `orme_job_refused` · 2 routes
@@ -8403,7 +8403,7 @@ The scene does not fire: its trigger ((backedBy('merchant'))) is false here. Tha
 **Path 11.6C.2** · sets `orme_dyer_plan` · 1 route
 
 - **You choose:** Agree a payment plan with her · _Guile check. Success: +15 silver, Lender +2, Lower Town +2. Failure: Lender −3, and Orme gives the job to [IF hobbsOpen(s)] the Hobbs [ELSE] another firm [END]._ (guile check, difficulty 13, passed) · `orme_debt/root/c2`
-  - **Result:** Varley pays Orme 45 silver now and agrees to pay him 10 silver a month after that. Orme gives you a third of the 45, 15 silver, and accepts the plan.
+  - **Result:** Varley pays Orme 45 silver now and agrees to pay him 10 silver a month after that. Orme accepts the plan and gives you 15 silver, a third of the first payment.
   - **Effects:** sets `orme_dyer_plan`
 
 **Path 11.6C.3** · sets `orme_job_refused` · 2 routes
@@ -8441,7 +8441,7 @@ The scene does not fire: its trigger ((backedBy('merchant'))) is false here. Tha
 **Path 11.6D.2** · sets `orme_dyer_plan` · 1 route
 
 - **You choose:** Agree a payment plan with her · _Guile check. Success: +15 silver, Lender +2, Lower Town +2. Failure: Lender −3, and Orme gives the job to [IF hobbsOpen(s)] the Hobbs [ELSE] another firm [END]._ (guile check, difficulty 13, passed) · `orme_debt/root/c2`
-  - **Result:** Varley pays Orme 45 silver now and agrees to pay him 10 silver a month after that. Orme gives you a third of the 45, 15 silver, and accepts the plan.
+  - **Result:** Varley pays Orme 45 silver now and agrees to pay him 10 silver a month after that. Orme accepts the plan and gives you 15 silver, a third of the first payment.
   - **Effects:** sets `orme_dyer_plan`
 
 **Path 11.6D.3** · sets `orme_job_refused` · 2 routes
@@ -8479,7 +8479,7 @@ The scene does not fire: its trigger ((backedBy('merchant'))) is false here. Tha
 **Path 11.6E.2** · sets `orme_dyer_plan` · 1 route
 
 - **You choose:** Agree a payment plan with her · _Guile check. Success: +15 silver, Lender +2, Lower Town +2. Failure: Lender −3, and Orme gives the job to [IF hobbsOpen(s)] the Hobbs [ELSE] another firm [END]._ (guile check, difficulty 13, passed) · `orme_debt/root/c2`
-  - **Result:** Varley pays Orme 45 silver now and agrees to pay him 10 silver a month after that. Orme gives you a third of the 45, 15 silver, and accepts the plan.
+  - **Result:** Varley pays Orme 45 silver now and agrees to pay him 10 silver a month after that. Orme accepts the plan and gives you 15 silver, a third of the first payment.
   - **Effects:** sets `orme_dyer_plan`
 
 **Path 11.6E.3** · sets `orme_job_refused` · 2 routes
@@ -8517,7 +8517,7 @@ The scene does not fire: its trigger ((backedBy('merchant'))) is false here. Tha
 **Path 11.6F.2** · sets `orme_dyer_plan` · 1 route
 
 - **You choose:** Agree a payment plan with her · _Guile check. Success: +15 silver, Lender +2, Lower Town +2. Failure: Lender −3, and Orme gives the job to [IF hobbsOpen(s)] the Hobbs [ELSE] another firm [END]._ (guile check, difficulty 13, passed) · `orme_debt/root/c2`
-  - **Result:** Varley pays Orme 45 silver now and agrees to pay him 10 silver a month after that. Orme gives you a third of the 45, 15 silver, and accepts the plan.
+  - **Result:** Varley pays Orme 45 silver now and agrees to pay him 10 silver a month after that. Orme accepts the plan and gives you 15 silver, a third of the first payment.
   - **Effects:** sets `orme_dyer_plan`
 
 **Path 11.6F.3** · sets `orme_job_refused` · 2 routes
@@ -8555,7 +8555,7 @@ The scene does not fire: its trigger ((backedBy('merchant'))) is false here. Tha
 **Path 11.6G.2** · sets `orme_dyer_plan` · 1 route
 
 - **You choose:** Agree a payment plan with her · _Guile check. Success: +15 silver, Lender +2, Lower Town +2. Failure: Lender −3, and Orme gives the job to [IF hobbsOpen(s)] the Hobbs [ELSE] another firm [END]._ (guile check, difficulty 13, passed) · `orme_debt/root/c2`
-  - **Result:** Varley pays Orme 45 silver now and agrees to pay him 10 silver a month after that. Orme gives you a third of the 45, 15 silver, and accepts the plan.
+  - **Result:** Varley pays Orme 45 silver now and agrees to pay him 10 silver a month after that. Orme accepts the plan and gives you 15 silver, a third of the first payment.
   - **Effects:** sets `orme_dyer_plan`
 
 **Path 11.6G.3** · sets `orme_job_refused` · 2 routes
@@ -9824,7 +9824,7 @@ Follow-up (random draw) · src/engine/data/events.ts:600 · **When:** picks a me
 
 *Opening, Your member:*
 
-> {member full name} catches you in the counting-room. "[IF m and m.missions > 0] I've bled for this guild on {m.missions} contract[IF m.missions > 1] s [END], and I hear [ELSE] I hear [END] [IF hobbs active] Hobb's people [ELSE IF ninth active] the Ninth's people [ELSE] porters on the docks [END] get two silver a week more than I do."
+> {member full name} catches you in the counting-room. "[IF m and m.missions > 0] I've bled for this guild on {m.missions} contract[IF m.missions > 1] s [END]. I hear [ELSE] I hear [END] [IF hobbs active] Hobb's people [ELSE IF ninth active] the Ninth's people [ELSE] porters on the docks [END] get two silver a week more than I do."
 
 4 routes, 1 outcome.
 
@@ -9963,9 +9963,11 @@ Follow-up (random draw) · src/engine/data/cast.ts:774 · **When:** when members
 - `roll_names_hung` changes:
   - Jory "j_roll_board" (`j_roll_board`)
     - when: roll_names_hung and newDeathSinceRoll(s)
+  - rules in `src/engine/rivals/war.ts`
 - `roll_struck` changes:
   - Jory "j_roll_struck" (`j_roll_struck`)
     - when: roll_struck and newDeathSinceRoll(s)
+  - rules in `src/engine/rivals/war.ts`
 
 ### 12.7 A Name in the Streets (`legend_named`)
 

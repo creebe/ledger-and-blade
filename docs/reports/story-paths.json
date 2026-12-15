@@ -23446,7 +23446,7 @@
              "choice": "coster_bank/root/c2",
              "label": "Tell him the bank made a better offer",
              "outcome": "chosen",
-             "result": "\"The bank's offer looks good this quarter. Next quarter, ask them what first call on your time is costing you.\"",
+             "result": "\"Two hundred silver from the bank. I'll write that down. When the bank's first call costs you more than two hundred, come and see me.\"",
              "sets": [],
              "clears": [],
              "contracts": [],
@@ -23498,7 +23498,7 @@
              "choice": "coster_bank/root/c2",
              "label": "Tell him the bank made a better offer",
              "outcome": "chosen",
-             "result": "\"The bank's offer looks good this quarter. Next quarter, ask them what first call on your time is costing you.\"",
+             "result": "\"Two hundred silver from the bank. I'll write that down. When the bank's first call costs you more than two hundred, come and see me.\"",
              "sets": [],
              "clears": [],
              "contracts": [],
@@ -23550,7 +23550,7 @@
              "choice": "coster_bank/root/c2",
              "label": "Tell him the bank made a better offer",
              "outcome": "chosen",
-             "result": "\"The bank's offer looks good this quarter. Next quarter, ask them what first call on your time is costing you.\"",
+             "result": "\"Two hundred silver from the bank. I'll write that down. When the bank's first call costs you more than two hundred, come and see me.\"",
              "sets": [],
              "clears": [],
              "contracts": [],
@@ -25755,7 +25755,7 @@
              "choice": "dagny_brother/root/c4",
              "label": "We can't.",
              "outcome": "chosen",
-             "result": "[IF (not metDagny(s) and not riot_held)] \"I didn't expect anything else from you.\" [ELSE] \"I didn't think so.\" [END] Ansel goes to the galleys at Port Anselm. After that she stops sending you news from the docks.",
+             "result": "[IF (not metDagny(s) and not riot_held)] \"That's what I expected from you.\" [ELSE] \"I didn't think so.\" [END] Ansel goes to the galleys at Port Anselm. After that she stops sending you news from the docks.",
              "sets": [
               "met_dagny",
               "ansel_lost",
@@ -25915,7 +25915,7 @@
              "choice": "dagny_brother/root/c4",
              "label": "We can't.",
              "outcome": "chosen",
-             "result": "[IF (not metDagny(s) and not riot_held)] \"I didn't expect anything else from you.\" [ELSE] \"I didn't think so.\" [END] Ansel goes to the galleys at Port Anselm.",
+             "result": "[IF (not metDagny(s) and not riot_held)] \"That's what I expected from you.\" [ELSE] \"I didn't think so.\" [END] Ansel goes to the galleys at Port Anselm.",
              "sets": [
               "met_dagny",
               "ansel_lost",
@@ -26237,7 +26237,7 @@
              "choice": "dagny_brother/root/c4",
              "label": "We can't.",
              "outcome": "chosen",
-             "result": "[IF (not metDagny(s) and not riot_held)] \"I didn't expect anything else from you.\" [ELSE] \"I didn't think so.\" [END] Ansel goes to the galleys at Port Anselm.",
+             "result": "[IF (not metDagny(s) and not riot_held)] \"That's what I expected from you.\" [ELSE] \"I didn't think so.\" [END] Ansel goes to the galleys at Port Anselm.",
              "sets": [
               "met_dagny",
               "ansel_lost",
@@ -33860,7 +33860,7 @@
              "label": "Agree a payment plan with her",
              "outcome": "success",
              "check": "guile check, difficulty 13",
-             "result": "Varley pays Orme 45 silver now and agrees to pay him 10 silver a month after that. Orme gives you a third of the 45, 15 silver, and accepts the plan.",
+             "result": "Varley pays Orme 45 silver now and agrees to pay him 10 silver a month after that. Orme accepts the plan and gives you 15 silver, a third of the first payment.",
              "sets": [
               "orme_dyer_plan"
              ],
@@ -33978,7 +33978,7 @@
              "label": "Agree a payment plan with her",
              "outcome": "success",
              "check": "guile check, difficulty 13",
-             "result": "Varley pays Orme 45 silver now and agrees to pay him 10 silver a month after that. Orme gives you a third of the 45, 15 silver, and accepts the plan.",
+             "result": "Varley pays Orme 45 silver now and agrees to pay him 10 silver a month after that. Orme accepts the plan and gives you 15 silver, a third of the first payment.",
              "sets": [
               "orme_dyer_plan"
              ],
@@ -34096,7 +34096,7 @@
              "label": "Agree a payment plan with her",
              "outcome": "success",
              "check": "guile check, difficulty 13",
-             "result": "Varley pays Orme 45 silver now and agrees to pay him 10 silver a month after that. Orme gives you a third of the 45, 15 silver, and accepts the plan.",
+             "result": "Varley pays Orme 45 silver now and agrees to pay him 10 silver a month after that. Orme accepts the plan and gives you 15 silver, a third of the first payment.",
              "sets": [
               "orme_dyer_plan"
              ],
@@ -34214,7 +34214,7 @@
              "label": "Agree a payment plan with her",
              "outcome": "success",
              "check": "guile check, difficulty 13",
-             "result": "Varley pays Orme 45 silver now and agrees to pay him 10 silver a month after that. Orme gives you a third of the 45, 15 silver, and accepts the plan.",
+             "result": "Varley pays Orme 45 silver now and agrees to pay him 10 silver a month after that. Orme accepts the plan and gives you 15 silver, a third of the first payment.",
              "sets": [
               "orme_dyer_plan"
              ],
@@ -34332,7 +34332,7 @@
              "label": "Agree a payment plan with her",
              "outcome": "success",
              "check": "guile check, difficulty 13",
-             "result": "Varley pays Orme 45 silver now and agrees to pay him 10 silver a month after that. Orme gives you a third of the 45, 15 silver, and accepts the plan.",
+             "result": "Varley pays Orme 45 silver now and agrees to pay him 10 silver a month after that. Orme accepts the plan and gives you 15 silver, a third of the first payment.",
              "sets": [
               "orme_dyer_plan"
              ],
@@ -34450,7 +34450,7 @@
              "label": "Agree a payment plan with her",
              "outcome": "success",
              "check": "guile check, difficulty 13",
-             "result": "Varley pays Orme 45 silver now and agrees to pay him 10 silver a month after that. Orme gives you a third of the 45, 15 silver, and accepts the plan.",
+             "result": "Varley pays Orme 45 silver now and agrees to pay him 10 silver a month after that. Orme accepts the plan and gives you 15 silver, a third of the first payment.",
              "sets": [
               "orme_dyer_plan"
              ],

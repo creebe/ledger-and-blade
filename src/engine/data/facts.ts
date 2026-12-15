@@ -26,7 +26,7 @@ export const FACTS = {
   silver_abandoned: 'Accepted the commission but never sent the convoy.',
   fenn_ally: 'Took a seat at the Treasury table after the payment.',
   // Economy
-  bank_paid_loan: "Let Ostrander's buy part of the guild's loan.",
+  bank_paid_loan: "Let Ostrander's pay 200 silver of the guild's loan to the lender, for first call on the guild's time.",
   // Act I: the wider cast
   vorn_told: 'Told Vorn when the silver wagons would leave.',
   vorn_misled: 'Gave Vorn the wrong date for the silver wagons, and she believed it.',
