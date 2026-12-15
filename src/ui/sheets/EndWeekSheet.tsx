@@ -36,6 +36,8 @@ export function EndWeekSheet() {
   const bills = weeklyCosts(g);
   const after = projectLedger(g, 1)[0]?.balance;
   const voting = g.council.agenda.length > 0 && g.council.voteWeek === g.week;
+  const answering = g.council.question?.voteWeek === g.week;
+  const lastLobby = !!g.council.question && g.council.question.voteWeek - 1 === g.week;
   const name = (id: string) => g.members.find((m) => m.id === id)?.name.split(' ')[0] ?? '';
   return (
     <Sheet
@@ -122,6 +124,18 @@ export function EndWeekSheet() {
           <li>
             <Icon name="seal" size={14} />
             <span>The Council votes.</span>
+          </li>
+        )}
+        {lastLobby && (
+          <li>
+            <Icon name="seal" size={14} />
+            <span>This is the last week to lobby on the Crown's Answer.</span>
+          </li>
+        )}
+        {answering && (
+          <li>
+            <Icon name="seal" size={14} />
+            <span>The Council votes on the Crown's Answer to the bank.</span>
           </li>
         )}
         <li>

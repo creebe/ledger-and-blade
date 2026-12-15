@@ -1,4 +1,5 @@
 import { freshCouncil } from '../politics/council';
+import { START_SEATS } from '../data/decrees';
 import { freshTutorial } from '../story/tutorial';
 import { freshCodex } from '../story/codex';
 import { freshFacilities } from '../economy/buildings';
@@ -10,7 +11,7 @@ import { stageOfFeud } from '../rivals/war';
 import { freshDates, scheduleDates } from '../story/dates';
 import { migrateToExpeditions } from '../expeditions/migrate';
 
-export const SAVE_VERSION = 17;
+export const SAVE_VERSION = 18;
 
 /** Upgrade older saves in place. Returns null if the save can't be used. */
 export function migrateSave(g: GameState): GameState | null {
@@ -100,6 +101,13 @@ export function migrateSave(g: GameState): GameState | null {
     // trips can carry story lines (DiveSetup.storyLines), chosen when a trip is sealed.
     // Trips already out were sealed without them and keep reading as they did
     g.version = 17;
+  }
+  if (g.version === 17) {
+    // the Council engine (act2-1): seats held in state, and a record of the Crown's payment days.
+    // No seat has ever changed hands in an older save, so it gets the start table.
+    g.council.seats = { ...START_SEATS };
+    g.crownPayments = [];
+    g.version = 18;
   }
   return g.version === SAVE_VERSION ? g : null;
 }

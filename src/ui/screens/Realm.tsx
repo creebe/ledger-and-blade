@@ -95,7 +95,7 @@ export function RealmScreen() {
     if (guideTarget && GUIDE_TAB[guideTarget]) setTab(GUIDE_TAB[guideTarget]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [guideTarget]);
-  const undecided = g.council.agenda.filter((a) => a.player === 0).length;
+  const undecided = g.council.agenda.filter((a) => a.player === 0).length + (g.council.question && !g.council.question.player ? 1 : 0);
   const plansToAnswer = activeRivals(g).filter((id) => g.rivals[id].plan?.revealed && !g.rivals[id].plan?.countered).length;
 
   return (

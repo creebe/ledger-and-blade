@@ -24,6 +24,11 @@ export function applyStanding(state: GameState, f: FactionId, delta: number) {
 }
 
 export function applyClock(state: GameState, c: ClockId, delta: number) {
+  // after the Crown stops paying the bank, Late payments stays at 100 (ARC §1.1)
+  if (c === 'arrears' && state.flags?.answer_default) {
+    state.clocks.arrears = 100;
+    return;
+  }
   state.clocks[c] = clamp(state.clocks[c] + delta, 0, 100);
 }
 

@@ -143,7 +143,7 @@ function BottomNav() {
     hall: alerts(g).filter((a) => a.tone === 'bad').length,
     roster: living(g).filter((m) => m.status === 'recovering' || (m.status === 'idle' && m.health < 40)).length,
     contracts: g.board.filter((c) => c.story).length,
-    realm: g.council.agenda.filter((a) => a.player === 0).length,
+    realm: g.council.agenda.filter((a) => a.player === 0).length + (g.council.question && !g.council.question.player ? 1 : 0),
   };
   return (
     <nav className="bottomnav">

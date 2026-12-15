@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FACTS } from '../src/engine/data/facts';
+import { FACTS, PENDING_FACTS } from '../src/engine/data/facts';
 import { STORY_EVENTS } from '../src/engine/data/events';
 import { beatRate, exploreStory } from '../scripts/story-check';
 
@@ -19,7 +19,9 @@ describe('story coherence', () => {
   it('never reads a fact that nothing sets, and every registered fact is used', () => {
     expect(r.readNeverSet).toEqual([]);
     expect(r.neverSet).toEqual([]);
-    for (const f of Object.keys(FACTS)) expect(r.factsRead.has(f) || f === 'start_arms' || f === 'bank_paid_loan' || f === 'silver_accepted' || f === 'fenn_ally' || f === 'dagny_friend' || f === 'silver_abandoned').toBe(true);
+    // a pending fact is read by the Council engine after week 30; once a scene sets it, it leaves the list
+    expect(r.pendingSet).toEqual([]);
+    for (const f of Object.keys(FACTS)) expect(r.factsRead.has(f) || (PENDING_FACTS as readonly string[]).includes(f) || f === 'start_arms' || f === 'bank_paid_loan' || f === 'silver_accepted' || f === 'fenn_ally' || f === 'dagny_friend' || f === 'silver_abandoned').toBe(true);
   });
 
   it('every Codex entry can be learned through play', () => {

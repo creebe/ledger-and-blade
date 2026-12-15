@@ -1,8 +1,8 @@
-import { activeMods, modProduct, modSum } from '../data/decrees';
+import { activeMods, clockRest, modProduct, modSum } from '../data/decrees';
 import { councilNewWeek, weeklyCouncil } from '../politics/council';
 import { discoverLore, weeklyCrier, weeklyJory } from '../story/codex';
 import { denIntel, level, licenseDues, trainCost, trainWeeks, upkeep, weeklyWorkshop } from '../economy/buildings';
-import { ARREARS_LATER_DRIFT, CLOCK_RELAX, DUES_FLOOR, DUES_FRIENDLY_STANDING, DUES_RATE, CLOCK_REST, CROWN_MISSED, CROWN_PAID, CROWN_PAYS_BELOW, LATER_YEARS_FROM } from './tuning';
+import { ARREARS_LATER_DRIFT, CLOCK_RELAX, DUES_FLOOR, DUES_FRIENDLY_STANDING, DUES_RATE, CROWN_MISSED, CROWN_PAID, CROWN_PAYS_BELOW, LATER_YEARS_FROM } from './tuning';
 import { triggerEvents } from '../story/scenes';
 import { dateWarning, datesPhase, scheduleDates } from '../story/dates';
 import { goodsValue, sealExpedition, settleExpedition, sellGoods } from '../expeditions/run';
@@ -408,19 +408,22 @@ function clocksPhase(s: GameState) {
   applyClock(s, 'cointrust', -0.15 - (s.clocks.arrears > 60 ? 0.3 : 0));
   if (!later) return;
   // from year two the clocks relax toward their resting levels, so they swing instead of sitting at a limit
-  for (const c of ['arrears', 'leverage', 'unrest'] as const) if (s.clocks[c] > CLOCK_REST[c]) applyClock(s, c, (CLOCK_REST[c] - s.clocks[c]) * CLOCK_RELAX);
-  applyClock(s, 'cointrust', (CLOCK_REST.cointrust - s.clocks.cointrust) * CLOCK_RELAX);
+  // the Crown's Answer moves the resting levels for good, so its effects last (clockRest)
+  for (const c of ['arrears', 'leverage', 'unrest'] as const) if (s.clocks[c] > clockRest(s, c)) applyClock(s, c, (clockRest(s, c) - s.clocks[c]) * CLOCK_RELAX);
+  applyClock(s, 'cointrust', (clockRest(s, 'cointrust') - s.clocks.cointrust) * CLOCK_RELAX);
   crownPaymentDay(s);
 }
 
 /**
- * The last week of each season from year two: the Crown pays the bank, or misses.
- * This is the core of docs/design/ARC.md M3. Act II adds the stored record of payments
- * and stops payment days after the Crown defaults (`answer_default`).
+ * The last week of each season from year two: the Crown pays the bank, or misses
+ * (docs/design/ARC.md M3). Every payment day is recorded in `crownPayments`. They stop
+ * once the Crown has stopped paying (`answer_default`).
  */
 function crownPaymentDay(s: GameState) {
-  if (s.week % 12 !== 0) return;
-  if (s.clocks.arrears < CROWN_PAYS_BELOW) {
+  if (s.week % 12 !== 0 || s.flags.answer_default) return;
+  const paid = s.clocks.arrears < CROWN_PAYS_BELOW;
+  (s.crownPayments ??= []).push({ week: s.week, paid });
+  if (paid) {
     applyClock(s, 'arrears', CROWN_PAID.arrears);
     applyClock(s, 'cointrust', CROWN_PAID.cointrust);
     addDispatch(s, 'politics', "The Crown made its payment", [`On the Crown's payment day, the Treasury paid the bank in full. Late payments −${Math.abs(CROWN_PAID.arrears)}, Coin Trust +${CROWN_PAID.cointrust}.`]);

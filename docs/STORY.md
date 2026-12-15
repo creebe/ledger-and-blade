@@ -90,12 +90,18 @@ Each name is introduced once, the first time the player can meet it, with what i
 
 **The Council of Varrow (Canon):** nine seats. The Treasury holds 3 (Crown officers), the lender 2 (merchant aldermen), Ostrander's 2 (seats bought with debt, a sore point in the city), and the Lower Town 2 (porters and trades). It meets every season.
 
+**Seats change hands (Canon from v0.21.0; docs/design/ARC.md §4).** The nine seats always add up to nine. The Fourteen can buy Ostrander's two seats (Act II, *The Fourteen Split*). Saint Oda's can take one of the Treasury's seats, but only if the Council taxes the households and the church agrees to bless the tax. The Mudlarks never sit: Pask wants a city where the chain doesn't matter, and a seat that votes the tolls would contradict her. If the Council sells what the Crown owns, one Treasury seat goes to Ostrander's. Empty seats don't vote. After *An Audit of the Bought Seats* passes, Ostrander's seats don't vote on the Crown's debt.
+
+**The Crown's Answer (Canon mechanic from v0.21.0; the scenes come in act2-2 to act2-5).** The summer vote of year two (posted week 67, voted at the end of week 72) has one item with four options, shown as plain phrases: *Sell what the Crown still owns*, *Tax every household in Varrow*, *Put less silver in the penny*, *Stop paying the bank*. Each seat-holder starts where Act I and Act II left it (ARC §1.2). The guild backs one answer and lobbies with Influence only, one seat-holder a week, at 3, 5 and 7 Influence per step on the same holder. Some holders won't vote for some answers: the lender won't put less silver in its own coin, the Lower Town won't tax itself, and Ostrander's only votes to sell. Hobb & Daughters lobby for the sale. A tie goes to the Treasury's choice. Left alone, the Council sells.
+
+**Year two's new decrees (Canon from v0.21.0):** *An Audit of the Bought Seats* (the Lower Town; always on the spring agenda of year two while Ostrander's holds seats), *The Act Against Strikes* (the lender), *Sale of the Crown Mills* (Ostrander's; Fenn then leans toward selling). *The Chain Levy* waits for Act III. The Fourteen vote against anything that taxes land or helps the bank; Saint Oda's votes for the Bread Dole and the Usury Cap and against Collectors' Licenses, the Grain Levy and the Act Against Strikes.
+
 **Rivals (Canon):**
 - **Hobb & Daughters**, a family firm of debt collectors on retainer to the bank. Active from the start.
 - **The Ninth**, a royal regiment disbanded under article nine of the treaty and paid off in silver pennies, now a free company. Active once Captain Mayne arrives.
 - **The Assay Office**, which licenses every reagent, focus and enchantment and tests the silver in the silver penny. Active once Master Assayer Plaice visits.
 
-Saint Oda's, the Fourteen and the Mudlarks have no Council seats. *(Draft: whether they gain seats is an Act II question.)*
+Saint Oda's, the Fourteen and the Mudlarks start with no Council seats (see above for how the Fourteen and Saint Oda's can gain them).
 
 ## 3b. Starts, Legends and wars (Canon)
 

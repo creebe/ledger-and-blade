@@ -65,6 +65,7 @@ export function newGame(seed = Date.now() % 2147483647): GameState {
     delve: { zonesReached: [], bossesBeaten: [], count: 0 },
     petitioned: [],
     dates: freshDates(),
+    crownPayments: [],
     nextId: 0,
     difficulty: 'standard',
   };

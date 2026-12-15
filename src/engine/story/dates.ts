@@ -9,6 +9,7 @@ import type { ActiveDate, DateStakes, DateTarget, DatesState, GameState } from '
 import { addDispatch, clamp, living, loanStillDue } from '../core/util';
 import { applyStanding, earn, spend } from '../core/effects';
 import { tally } from '../politics/council';
+import { answerTally } from '../politics/answer';
 // a function-only import: turn.ts imports this module too, and neither calls the other at load time
 import { projectLedger } from '../core/turn';
 
@@ -181,8 +182,12 @@ function targetMet(s: GameState, a: ActiveDate, t: DateTarget, final: boolean): 
     case 'repaid':
       return !loan || paidSince(s, a.setWeek) >= t.amount;
     case 'council':
-      if (final) return s.council.history.some((h) => h.week >= a.setWeek && h.player !== 0 && h.passed === h.player > 0);
-      return s.council.agenda.some((item) => item.player !== 0 && tally(item).passes === item.player > 0);
+      if (final) {
+        const r = s.council.answerResult;
+        return s.council.history.some((h) => h.week >= a.setWeek && h.player !== 0 && h.passed === h.player > 0) || (!!r && r.week >= a.setWeek && r.player === r.answer);
+      }
+      if (s.council.question?.player) return answerTally(s).winner === s.council.question.player;
+      return s.council.agenda.some((item) => item.player !== 0 && tally(s, item).passes === item.player > 0);
   }
 }
 
@@ -258,6 +263,10 @@ export function dateTargets(s: GameState, a: ActiveDate = s.dates.current!, fina
         return { label: `Pay the lender ${t.amount} silver, due payments included`, now: `${paid} of ${t.amount}`, met, frac: f(paid, t.amount), resource: 'crowns' };
       }
       case 'council': {
+        if (s.council.question) {
+          const backedAnswer = !!s.council.question.player;
+          return { label: "Back the winning side in the vote on the Crown's Answer", now: backedAnswer ? (met ? 'Your answer is winning' : 'Your answer is losing') : 'No answer declared yet', met, frac: met ? 1 : backedAnswer ? 0.4 : 0 };
+        }
         const backed = s.council.agenda.filter((i) => i.player !== 0).length;
         return {
           label: 'Back the winning side of at least one decree',

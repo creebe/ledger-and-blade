@@ -2,7 +2,7 @@
 // the narrative stays coherent. Used by tests/story.test.ts and by
 // `npm run story` (which writes docs/reports/story-coverage.md).
 import { EVENT_DEFS } from '../src/engine/data/registry';
-import { EXCLUSIVE_FACTS, FACTS, type FactId } from '../src/engine/data/facts';
+import { EXCLUSIVE_FACTS, FACTS, PENDING_FACTS, type FactId } from '../src/engine/data/facts';
 import { STORY_EVENTS } from '../src/engine/data/events';
 import { CODEX, CODEX_BY_ID } from '../src/engine/data/codex';
 import { advanceWeek, canChoose, dispatchExpedition, newGame, planBlocked, suggestPlan, type GameState } from '../src/engine';
@@ -29,6 +29,8 @@ export interface StoryReport {
   factsRead: Set<string>;
   readNeverSet: string[];
   neverSet: string[];
+  /** pending facts the run did set: they should leave PENDING_FACTS */
+  pendingSet: string[];
   unreachedNodes: string[];
   endings: Record<string, number>; // summary of how the silver arc resolved
   codexUnlocked: Record<string, number>; // runs in which each entry was learned
@@ -77,6 +79,7 @@ export function exploreStory(runs: number, weeks: number): StoryReport {
     factsRead: new Set(),
     readNeverSet: [],
     neverSet: [],
+    pendingSet: [],
     unreachedNodes: [],
     endings: {},
     codexUnlocked: {},
@@ -222,8 +225,9 @@ export function exploreStory(runs: number, weeks: number): StoryReport {
   }
 
   report.neverLearned = CODEX.map((e) => e.id).filter((id) => !report.codexUnlocked[id]);
-  report.readNeverSet = [...report.factsRead].filter((f) => !setAnywhere.has(f));
-  report.neverSet = Object.keys(FACTS).filter((f) => !setAnywhere.has(f as FactId));
+  report.readNeverSet = [...report.factsRead].filter((f) => !setAnywhere.has(f) && !(PENDING_FACTS as readonly string[]).includes(f));
+  report.neverSet = Object.keys(FACTS).filter((f) => !setAnywhere.has(f as FactId) && !(PENDING_FACTS as readonly string[]).includes(f));
+  report.pendingSet = PENDING_FACTS.filter((f) => setAnywhere.has(f));
   for (const def of STORY_EVENTS) {
     for (const n of ['root', ...Object.keys(def.nodes ?? {})]) if (!report.nodesVisited[def.id]?.has(n)) report.unreachedNodes.push(`${def.id}/${n}`);
   }
@@ -260,6 +264,7 @@ export function reportMarkdown(r: StoryReport): string {
   for (const [f, desc] of Object.entries(FACTS)) L.push(`| ${f} | ${Math.round(((r.factsSet[f] ?? 0) / r.runs) * 100)}% | ${desc} |`);
   if (r.readNeverSet.length) L.push('', `**Read but never set:** ${r.readNeverSet.join(', ')}`);
   if (r.neverSet.length) L.push('', `**Registered but never set:** ${r.neverSet.join(', ')}`);
+  L.push('', `**Pending** (read by the Council engine; set by later act PRs or after week ${r.weeks}): ${PENDING_FACTS.join(', ')}`);
   L.push('', '## Codex', '', '| Entry | Learned in % of games |', '|---|---|');
   for (const e of CODEX) L.push(`| ${e.title} (${e.category}) | ${Math.round(((r.codexUnlocked[e.id] ?? 0) / r.runs) * 100)}% |`);
   L.push('', '## Random events fired', '');

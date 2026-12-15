@@ -99,7 +99,49 @@ export const FACTS = {
   // The hall
   roll_names_hung: 'Hung the names of the dead on a board in the hall (A Page in the Roll).',
   roll_struck: 'Had Jory strike the pages of the dead through (A Page in the Roll).',
+  // Act II: the Council engine (docs/design/ARC.md §1.2, M2). The Council and its helpers read
+  // these; the scenes that set the levers arrive in act2-2 to act2-5 (see PENDING_FACTS).
+  count_done: "Did the Treasury's count of the Crown's stores.",
+  penny_sold_fenn: "Sold Mirela Dask's proof about the penny to Fenn.",
+  coop_fund_paid: "Put 60 silver into the co-op's strike fund.",
+  fenn_heard: 'Fenn heard the guild out without trusting it: the Treasury needs one lobby step fewer on the Answer.',
+  advice_sell: "Advised Fenn to sell what the Crown still owns: the Treasury's seats vote for it.",
+  advice_tax: "Advised Fenn to tax every household: the Treasury's seats vote for it.",
+  advice_debase: "Advised Fenn to put less silver in the penny: the Treasury's seats vote for it.",
+  advice_default: "Advised Fenn to stop paying the bank: the Treasury's seats vote for it.",
+  advice_none: 'Left the Answer to Fenn: the Treasury votes his own way.',
+  seats_bought: "The Fourteen bought Ostrander's two Council seats.",
+  seat_audit_passed: 'The Council passed An Audit of the Bought Seats: Ostrander\'s seats abstain on the Crown\'s debt.',
+  treaty_exposed: 'Told the Council the bank wants to write the next treaty: the lender is undecided on the Answer.',
+  coster_ruined: "Took Coster's vote-selling to the lender's board: the lender is undecided on the Answer.",
+  coster_owned: "Told Coster the lender votes the guild's way now.",
+  coster_left: "Left Coster's vote-selling alone: the lender votes to sell.",
+  orme_votes_bought: "Orme delivers the lender's votes on the Answer to the guild's side (except the penny).",
+  strike_joined: "Stood with the porters' strike: the Lower Town votes the guild's way (except a household tax).",
+  strike_broken: "Opened the quays for the lender: the Lower Town won't hear the guild, and the lender leans to a tax.",
+  vorn_carry: 'Promised Vorn to argue for the sale at the Council.',
+  vorn_promise_broken: 'Promised Vorn the sale, then backed another answer.',
+  answer_sell: 'The Council answered the bank: sell what the Crown still owns.',
+  answer_tax: 'The Council answered the bank: tax every household in Varrow.',
+  answer_debase: 'The Council answered the bank: put less silver in the penny.',
+  answer_default: 'The Council answered the bank: the Crown stops paying.',
+  answer_guild_won: "The answer the guild declared won the vote.",
+  answer_guild_lost: "The answer the guild declared lost the vote.",
 } as const;
+
+/**
+ * Facts the engine already reads (the Council, the Answer, Fenn's trust and lean) whose
+ * setting scenes come in later act PRs, or that the Council sets after week 30, past the
+ * story checker's horizon. The checker doesn't count them as unused; each PR that adds a
+ * scene setting one removes it from here (tests/story.test.ts holds the list honest).
+ */
+export const PENDING_FACTS = [
+  'count_done', 'penny_sold_fenn', 'coop_fund_paid', 'fenn_heard',
+  'advice_sell', 'advice_tax', 'advice_debase', 'advice_default', 'advice_none',
+  'seats_bought', 'seat_audit_passed', 'treaty_exposed', 'coster_ruined', 'coster_owned', 'coster_left', 'orme_votes_bought',
+  'strike_joined', 'strike_broken', 'vorn_carry', 'vorn_promise_broken',
+  'answer_sell', 'answer_tax', 'answer_debase', 'answer_default', 'answer_guild_won', 'answer_guild_lost',
+] as const satisfies readonly (keyof typeof FACTS)[];
 
 export type FactId = keyof typeof FACTS;
 
@@ -142,6 +184,11 @@ export const EXCLUSIVE_FACTS: FactId[][] = [
   ['coop_stood', 'coop_paid', 'coop_stayed_out'],
   ['college_tests', 'college_brew'],
   ['college_bond', 'college_spoke', 'college_amos_fined'],
+  ['advice_sell', 'advice_tax', 'advice_debase', 'advice_default', 'advice_none'],
+  ['coster_ruined', 'coster_owned', 'coster_left'],
+  ['strike_joined', 'strike_broken'],
+  ['answer_sell', 'answer_tax', 'answer_debase', 'answer_default'],
+  ['answer_guild_won', 'answer_guild_lost'],
 ];
 
 export type NpcId = 'vorn' | 'fenn' | 'marta' | 'isbet' | 'dagny' | 'coster' | 'brune' | 'aske' | 'pask' | 'mayne' | 'plaice' | 'jory';

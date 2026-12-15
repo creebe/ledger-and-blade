@@ -1698,6 +1698,7 @@ Also set on some of these routes, read by nothing later: `fenn_haggled`, `fenn_p
   - expedition line "expedition line silver_lost_road" (`silver_lost_road`)
     - trip line at arrive (anselm): "The guild lost the Crown's silver on its way to Port Anselm. Ostrander's ships sailed without it, and the Crown missed its first payment in twenty-two years."
   - rules in `src/engine/core/turn.ts`
+  - rules in `src/engine/politics/answer.ts`
 
 ### 1.3 The Crown's Payment Day (`quarter_day`)
 
@@ -1847,6 +1848,7 @@ Story beat · src/engine/data/events.ts:442 · **When:** Weeks 9–18; after Sum
     - trip line at arrive (pellam): "The guild has a seat at the Treasury's table now. The Assay Office, which licenses magic in Varrow, lost its brass seals down here, and the Treasury wants them found before the Office can claim it still has them."
   - expedition line "expedition line kiln_broken_treasury" (`kiln_broken_treasury`)
     - trip line at arrive (pellam): "The Kiln Engine is broken, as the Crown asked on the college's behalf. The guild now has a seat at the Treasury's table, where that job was handed out."
+  - rules in `src/engine/politics/answer.ts`
 - `hobbs_skim_proved` changes:
   - scene The Last Tapestry (`fenn_tapestry`)
     - text at `root`: [IF silver_delivered]  "You did us a great service with the silver. I'm sorry to ask for another."  [IF silver_lost]  "You'll know we missed the payment. The bank has frozen the Crown's accounts on Quay Street, so I can't pay my own clerks."  [IF hobbs_skim_proved]  "I gave the silver to Hobb & Daughters last time. Thanks to you, they paid back what went …
@@ -9976,7 +9978,7 @@ Follow-up (random draw) · src/engine/data/cast.ts:777 · **When:** when members
 
 Queued scene · src/engine/data/cast.ts:845 · **When:** see source.
 
-**Queued by the rules, not drawn:** its real gate is in code (`story/scenes.ts:71`); this report treats it as possible.
+**Queued by the rules, not drawn:** its real gate is in code (`story/scenes.ts:73`); this report treats it as possible.
 
 #### 12.7 any earlier choices
 
@@ -10066,7 +10068,7 @@ World event · src/engine/data/events.ts:705 · **When:** random draw, weight 2;
 
 Queued scene · src/engine/data/cast.ts:815 · **When:** needs alive: Captain Rufus Mayne.
 
-**Queued by the rules, not drawn:** its real gate is in code (`expeditions/run.ts:335`, `story/scenes.ts:75`); this report treats it as possible.
+**Queued by the rules, not drawn:** its real gate is in code (`expeditions/run.ts:335`, `story/scenes.ts:77`); this report treats it as possible.
 
 #### 13.3 any earlier choices
 

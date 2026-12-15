@@ -205,6 +205,34 @@ Every conversation node in every story beat was reached.
 | vets_comrade_ninth | 8% | Sent Tobin Moss's old comrade to Captain Mayne's Ninth. |
 | roll_names_hung | 6% | Hung the names of the dead on a board in the hall (A Page in the Roll). |
 | roll_struck | 5% | Had Jory strike the pages of the dead through (A Page in the Roll). |
+| count_done | 0% | Did the Treasury's count of the Crown's stores. |
+| penny_sold_fenn | 0% | Sold Mirela Dask's proof about the penny to Fenn. |
+| coop_fund_paid | 0% | Put 60 silver into the co-op's strike fund. |
+| fenn_heard | 0% | Fenn heard the guild out without trusting it: the Treasury needs one lobby step fewer on the Answer. |
+| advice_sell | 0% | Advised Fenn to sell what the Crown still owns: the Treasury's seats vote for it. |
+| advice_tax | 0% | Advised Fenn to tax every household: the Treasury's seats vote for it. |
+| advice_debase | 0% | Advised Fenn to put less silver in the penny: the Treasury's seats vote for it. |
+| advice_default | 0% | Advised Fenn to stop paying the bank: the Treasury's seats vote for it. |
+| advice_none | 0% | Left the Answer to Fenn: the Treasury votes his own way. |
+| seats_bought | 0% | The Fourteen bought Ostrander's two Council seats. |
+| seat_audit_passed | 0% | The Council passed An Audit of the Bought Seats: Ostrander's seats abstain on the Crown's debt. |
+| treaty_exposed | 0% | Told the Council the bank wants to write the next treaty: the lender is undecided on the Answer. |
+| coster_ruined | 0% | Took Coster's vote-selling to the lender's board: the lender is undecided on the Answer. |
+| coster_owned | 0% | Told Coster the lender votes the guild's way now. |
+| coster_left | 0% | Left Coster's vote-selling alone: the lender votes to sell. |
+| orme_votes_bought | 0% | Orme delivers the lender's votes on the Answer to the guild's side (except the penny). |
+| strike_joined | 0% | Stood with the porters' strike: the Lower Town votes the guild's way (except a household tax). |
+| strike_broken | 0% | Opened the quays for the lender: the Lower Town won't hear the guild, and the lender leans to a tax. |
+| vorn_carry | 0% | Promised Vorn to argue for the sale at the Council. |
+| vorn_promise_broken | 0% | Promised Vorn the sale, then backed another answer. |
+| answer_sell | 0% | The Council answered the bank: sell what the Crown still owns. |
+| answer_tax | 0% | The Council answered the bank: tax every household in Varrow. |
+| answer_debase | 0% | The Council answered the bank: put less silver in the penny. |
+| answer_default | 0% | The Council answered the bank: the Crown stops paying. |
+| answer_guild_won | 0% | The answer the guild declared won the vote. |
+| answer_guild_lost | 0% | The answer the guild declared lost the vote. |
+
+**Pending** (read by the Council engine; set by later act PRs or after week 30): count_done, penny_sold_fenn, coop_fund_paid, fenn_heard, advice_sell, advice_tax, advice_debase, advice_default, advice_none, seats_bought, seat_audit_passed, treaty_exposed, coster_ruined, coster_owned, coster_left, orme_votes_bought, strike_joined, strike_broken, vorn_carry, vorn_promise_broken, answer_sell, answer_tax, answer_debase, answer_default, answer_guild_won, answer_guild_lost
 
 ## Codex
 

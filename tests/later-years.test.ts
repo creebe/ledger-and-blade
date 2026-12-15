@@ -9,6 +9,7 @@ import {
   weeklyWages,
   upkeep,
   CLOCK_REST,
+  clockRest,
   CROWN_MISSED,
   CROWN_PAYS_BELOW,
   DUES_FLOOR,
@@ -121,5 +122,60 @@ describe('the clocks after year one', () => {
       advanceWeek(s);
       expect(s.dispatches.some((d) => d.title.startsWith('The Crown m'))).toBe(false);
     }
+  });
+});
+
+describe("the Crown's payment days after the Answer (act2-1, ARC M3)", () => {
+  it('are recorded, paid or missed', () => {
+    const s = at(60);
+    s.council.active = [];
+    s.clocks.arrears = CROWN_PAYS_BELOW - 10;
+    advanceWeek(s);
+    s.week = 72;
+    s.clocks.arrears = 95;
+    s.pendingEvents = [];
+    s.council.question = undefined;
+    advanceWeek(s);
+    expect(s.crownPayments).toEqual([
+      { week: 60, paid: true },
+      { week: 72, paid: false },
+    ]);
+  });
+
+  it('stop once the Crown stops paying, and late payments stay at 100', () => {
+    const s = at(84);
+    s.council.active = [];
+    s.flags.answer_default = true;
+    s.clocks.arrears = 100;
+    for (let i = 0; i < 13; i++) {
+      s.pendingEvents = [];
+      advanceWeek(s);
+    }
+    expect(s.crownPayments).toEqual([]);
+    expect(s.clocks.arrears).toBe(100);
+    expect(s.dispatches.some((d) => d.title.startsWith('The Crown m'))).toBe(false);
+  });
+
+  it("move the clocks' resting levels for good, so the Answer's effect lasts", () => {
+    const run = (answer?: 'sell' | 'tax' | 'debase' | 'default') => {
+      const s = at(73);
+      s.council.active = [];
+      if (answer) s.flags[`answer_${answer}`] = true;
+      for (let i = 0; i < 48; i++) {
+        s.pendingEvents = [];
+        s.crowns = 3000;
+        advanceWeek(s);
+      }
+      return s.clocks;
+    };
+    // a year on, with only the resting levels and lasting drifts at work (no one-time change)
+    expect(clockRest(at(73), 'cointrust')).toBe(CLOCK_REST.cointrust);
+    const sell = run('sell');
+    const debase = run('debase');
+    const tax = run('tax');
+    expect(debase.cointrust).toBeLessThan(sell.cointrust - 8);
+    expect(tax.unrest).toBeGreaterThan(sell.unrest + 4);
+    expect(sell.leverage).toBeGreaterThan(debase.leverage + 5);
+    expect(run('default').arrears).toBe(100);
   });
 });

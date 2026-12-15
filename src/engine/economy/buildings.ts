@@ -1,7 +1,7 @@
 // Guild buildings and crafting: costs, effects and the weekly progress.
 import { FACILITIES, FACILITY_IDS, RECIPE_BY_ID, RECIPES, type FacilityId, type Recipe } from '../data/facilities';
 import { ITEMS } from '../data/items';
-import { modSum } from '../data/decrees';
+import { modProduct, modSum } from '../data/decrees';
 import type { GameState, MaterialId } from '../core/types';
 import { addDispatch, clamp, living } from '../core/util';
 import { addItem } from './items';
@@ -37,7 +37,8 @@ export function licenseDues(s: GameState, crowns = s.crowns, week = s.week): num
   const loot = (Object.keys(s.goods ?? {}) as GoodId[]).reduce((t, g) => t + (s.goods[g] ?? 0) * GOODS[g].value, 0);
   const base = Math.max(0, crowns + loot - DUES_FLOOR) * DUES_RATE;
   const cut = s.factions.exchequer.standing >= DUES_FRIENDLY_STANDING ? 1 - DUES_FRIENDLY_CUT : 1;
-  return Math.round(base * cut);
+  // the Licensed Guilds Tax raises the dues from year two (data/decrees.ts)
+  return Math.round(base * cut * modProduct(s, 'duesRate'));
 }
 
 // ---- effects read by the rest of the engine ----
