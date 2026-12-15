@@ -1,7 +1,7 @@
 // The Crown's Answer: the summer vote of year two, four options (docs/design/ARC.md §1.2, M2).
 import {
   ANSWER_IDS,
-  ANSWER_LOBBY_CLOSES,
+  answerLobbyCloses,
   ANSWERS,
   answerLobbyCost,
   answerTally,
@@ -95,7 +95,7 @@ export function AnswerCard({ g }: { g: GameState }) {
     <div className="decree answer-card">
       <b>The Crown's Answer</b>
       <p className="small muted">
-        The Crown can't make next year's payments to the bank. The Council chooses how it answers at the end of week {q.voteWeek}. Back one answer, then lobby the seat-holders with Influence until the end of week {ANSWER_LOBBY_CLOSES}. A tie goes to the Treasury's choice.
+        The Crown can't make next year's payments to the bank. The Council chooses how it answers at the end of week {q.voteWeek}. Back one answer, then lobby the seat-holders with Influence until the end of week {answerLobbyCloses(q)}. A tie goes to the Treasury's choice.
       </p>
       <div className="answer-opts" role="radiogroup" aria-label="The answer the guild backs">
         {ANSWER_IDS.map((a) => (
@@ -115,6 +115,9 @@ export function AnswerCard({ g }: { g: GameState }) {
         <b>As things stand: {ANSWERS[t.winner].label}</b>
         {t.tied ? " (a tie, decided by the Treasury's choice)" : ''}
       </p>
+      {g.rivals.hobbs.active && g.week < answerLobbyCloses(q) && (
+        <p className="tiny muted">Hobb & Daughters lobby for selling until the end of week {answerLobbyCloses(q) - 1}. They can't move a seat-holder that a scene has settled.</p>
+      )}
       {voteWeek && <p className="tiny muted">The vote is at the end of this week. The guild's answer is locked.</p>}
       {!q.player && <p className="tiny muted">Choose the answer the guild backs before you lobby. Factions on your side gain standing with you, more if you win.</p>}
       <div className="council-factions">

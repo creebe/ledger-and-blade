@@ -45,6 +45,8 @@ export interface DecreeDef {
   weight: (s: GameState) => number; // how likely it is to reach the agenda
   /** whether it can reach the agenda at all (default: always) */
   available?: (s: GameState) => boolean;
+  /** a ruling that lasts for good once passed, instead of a season in force */
+  lasting?: boolean;
   /** a vote about the Crown's debt: Ostrander's seats abstain after An Audit of the Bought Seats */
   debt?: boolean;
   mods?: DecreeMods;
@@ -151,7 +153,8 @@ export const DECREES: DecreeDef[] = [
     title: 'An Audit of the Bought Seats',
     sponsor: 'lowertown',
     text: "Ostrander's took its two Council seats from an alderman who owed it money. The audit asks whether a lender may vote on the debts owed to it.",
-    effects: ["Ostrander's seats no longer vote on the Crown's debt, including the Crown's Answer to the bank."],
+    effects: ["From then on, Ostrander's seats don't vote on the Crown's debt, including the Crown's Answer to the bank."],
+    lasting: true,
     positions: { exchequer: 0, weighhouse: 0, ostranders: -1, lowertown: 1, fourteen: 1, oda: 0 },
     available: (s) => s.week >= LATER_YEARS_FROM && (s.council.seats.ostranders ?? 0) > 0 && !s.flags.seat_audit_passed,
     weight: (s) => 0.6 + s.clocks.leverage / 80,
@@ -163,7 +166,8 @@ export const DECREES: DecreeDef[] = [
     text: 'Porters and tradesmen who stop work together can be fined or jailed.',
     effects: ['Strikes are unlawful while it is in force: a guild that joins one draws more Heat.', 'Unrest +4 at once.'],
     positions: { exchequer: 1, weighhouse: 1, ostranders: 1, lowertown: -1, fourteen: 0, oda: -1 },
-    available: (s) => s.week >= LATER_YEARS_FROM,
+    // the strike it is about arrives in act2-3 (The Porters Stop Work); until then it stays off the agenda
+    available: () => false,
     weight: (s) => 0.4 + s.clocks.unrest / 80,
     once: { unrest: 4 },
   },
@@ -206,7 +210,11 @@ export const DECREE_BY_ID: Record<string, DecreeDef> = Object.fromEntries(DECREE
 /** A decree's modifiers this week (some change from year two). */
 export const decreeMods = (s: GameState, d: DecreeDef): DecreeMods => (s.week >= LATER_YEARS_FROM && d.modsLater ? d.modsLater : d.mods) ?? {};
 /** What a decree does, as the player reads it this week. */
-export const decreeEffects = (s: GameState, d: DecreeDef): string[] => (s.week >= LATER_YEARS_FROM && d.effectsLater ? d.effectsLater : d.effects);
+export const decreeEffects = (s: GameState, d: DecreeDef): string[] => {
+  const lines = s.week >= LATER_YEARS_FROM && d.effectsLater ? d.effectsLater : d.effects;
+  // after the Crown stops paying, Late payments stays at 100: lines about it no longer apply
+  return s.flags?.answer_default ? lines.filter((l) => !/late payments/i.test(l)) : lines;
+};
 
 /** All modifiers in force: decrees, and the Crown's Answer once it has passed. */
 export function activeMods(s: GameState): DecreeMods[] {

@@ -14,7 +14,7 @@ import { FACTIONS } from '../data/factions';
 /** Year two's summer agenda: posted in week 67, voted at the end of week 72; lobbying closes at the end of week 71. */
 export const ANSWER_POST_WEEK = 67;
 export const ANSWER_VOTE_WEEK = 72;
-export const ANSWER_LOBBY_CLOSES = 71;
+export const ANSWER_LOBBY_CLOSES = ANSWER_VOTE_WEEK - 1;
 /** Influence for the first, second and third lobby step on the same holder (1 less at standing 30 or more). */
 export const ANSWER_STEP_COST = [3, 5, 7];
 
@@ -112,16 +112,25 @@ export function answerSetup(s: GameState): Pick<AnswerQuestion, 'positions' | 'l
   return { positions, locks, follows: follows.filter((h) => seatsOf(s, h)), fixed: fixed.filter((h) => seatsOf(s, h)) };
 }
 
-export const isAnswerSeason = (s: GameState) => s.week === ANSWER_POST_WEEK && !passedAnswer(s);
+/**
+ * Whether the Answer is posted when an agenda is due. Normally week 67; a save that was
+ * already past week 67 when the Answer came into the game gets it at its next agenda.
+ */
+export const isAnswerSeason = (s: GameState) => s.week >= ANSWER_POST_WEEK && !passedAnswer(s);
 
-/** Post the Crown's Answer as the summer agenda of year two. */
+/** The last week the guild can lobby on the Answer: the week before the vote. The Hobbs' last move comes a week earlier, so the guild has the last word. */
+export const answerLobbyCloses = (q: AnswerQuestion) => q.voteWeek - 1;
+
+/** Post the Crown's Answer as the summer agenda of year two (votes at the end of the season). */
 export function postAnswer(s: GameState) {
   const setup = answerSetup(s);
-  s.council.question = { id: 'answer', options: [...ANSWER_IDS], ...setup, base: { ...setup.positions }, steps: {}, voteWeek: ANSWER_VOTE_WEEK };
+  const voteWeek = s.week === ANSWER_POST_WEEK ? ANSWER_VOTE_WEEK : Math.ceil(s.week / 12) * 12;
+  s.council.question = { id: 'answer', options: [...ANSWER_IDS], ...setup, base: { ...setup.positions }, steps: {}, voteWeek };
   addDispatch(s, 'politics', "The Council will vote on the Crown's Answer", [
-    "The Crown can't make next year's payments to the bank. At the end of week 72 the Council votes on how it answers. There are four choices:",
+    `The Crown can't make next year's payments to the bank. At the end of week ${voteWeek} the Council votes on how it answers. There are four choices:`,
     ...ANSWER_IDS.map((a) => `${ANSWERS[a].label}. Who pays: ${ANSWERS[a].who}`),
-    'Declare which answer the guild backs on the Realm screen, then lobby the seat-holders with Influence. Lobbying closes at the end of week 71.',
+    `Declare which answer the guild backs on the Realm screen, then lobby the seat-holders with Influence. Lobbying closes at the end of week ${voteWeek - 1}.`,
+    ...(s.rivals.hobbs.active ? ['Hobb & Daughters will lobby for selling what the Crown owns until the end of week ' + (voteWeek - 2) + '.'] : []),
   ]);
 }
 
@@ -176,8 +185,8 @@ const LOCK_REASON: Partial<Record<FactionId, (s: GameState, a: AnswerId) => stri
 export function canLobbyAnswer(s: GameState, h: FactionId): string | undefined {
   const q = s.council.question;
   if (!q) return 'The Answer is not on the agenda';
+  if (s.week > answerLobbyCloses(q)) return `Lobbying closed at the end of week ${answerLobbyCloses(q)}`;
   if (!q.player) return 'Declare which answer the guild backs first';
-  if (s.week > ANSWER_LOBBY_CLOSES) return `Lobbying closed at the end of week ${ANSWER_LOBBY_CLOSES}`;
   if (!seatsOf(s, h)) return `${FACTIONS[h].short} holds no Council seats`;
   const v = answerVote(s, h, q);
   if (v === 'abstain') return `${FACTIONS[h].short} doesn't vote on the Crown's debt since the audit`;
@@ -224,11 +233,14 @@ export function lobbyAnswer(s: GameState, h: FactionId): string | undefined {
   return undefined;
 }
 
-/** Hobb & Daughters lobby for selling, at most one step a week, through week 71, while the firm is active (ARC §1.2). */
+/**
+ * Hobb & Daughters lobby for selling, at most one step a week, while the firm is active (ARC §1.2).
+ * Their last move is at the end of week 70, so the guild can answer it in week 71.
+ */
 export function answerRivalLobbying(s: GameState) {
   const q = s.council.question;
   const r = s.rivals.hobbs;
-  if (!q || !r.active || s.week > ANSWER_LOBBY_CLOSES) return;
+  if (!q || !r.active || s.week >= answerLobbyCloses(q)) return;
   if (!chance(s, 0.25 + r.aggression * 0.35)) return;
   const targets = seatedFactions(s).filter(
     (h) => h !== 'ostranders' && !q.fixed.includes(h) && !q.locks[h]?.includes('sell') && s.council.lobbied[h] !== s.week && ((q.steps[h] ?? 0) > 0 || answerVote(s, h, q) !== 'sell'),
@@ -241,7 +253,7 @@ export function answerRivalLobbying(s: GameState) {
     addDispatch(s, 'rival', 'Hobb & Daughters work the Council', [`Hobb & Daughters have been lobbying ${factionName(h)} for selling what the Crown owns. They undid one step of the guild's work there.`]);
   } else {
     q.positions[h] = 'sell';
-    addDispatch(s, 'rival', 'Hobb & Daughters work the Council', [`Hobb & Daughters have been lobbying ${factionName(h)}. ${factionName(h)} will now vote to sell what the Crown still owns.`]);
+    addDispatch(s, 'rival', 'Hobb & Daughters work the Council', [`Hobb & Daughters have been lobbying ${factionName(h)}. ${FACTIONS[h].name} will now vote to sell what the Crown still owns.`]);
   }
 }
 
@@ -273,7 +285,8 @@ export function resolveAnswer(s: GameState) {
       s.renown += 2;
     } else s.renown = Math.max(0, s.renown - 1);
     for (const h of seatedFactions(s)) {
-      const base = q.base[h];
+      // a holder that followed the guild voted with it
+      const base: AnswerPos | undefined = q.follows.includes(h) && !q.locks[h]?.includes(q.player) ? q.player : q.base[h];
       if (!base || base === 'none' || base === 'abstain') continue;
       if (base === q.player) applyStanding(s, h, won ? 2 : 1);
       else if (won) applyStanding(s, h, -3);

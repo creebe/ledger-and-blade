@@ -191,6 +191,15 @@ export function CouncilSection() {
           ))}
         </>
       )}
+      {g.flags.seat_audit_passed && (seatsOf(g, 'ostranders') > 0) && (
+        <>
+          <h4 className="week-head">Standing rulings</h4>
+          <div className="small">
+            <b>{DECREE_BY_ID.seat_audit.title}</b>
+            <div className="tiny muted">{DECREE_BY_ID.seat_audit.effects.join(' ')}</div>
+          </div>
+        </>
+      )}
       {answer && (
         <>
           <h4 className="week-head">The Crown's Answer</h4>

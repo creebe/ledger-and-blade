@@ -104,13 +104,13 @@ There are four levers. Each one is a real cost, and each one has a cheaper route
 **The Hobbs on the Answer.** While Hobb & Daughters are active (M2 adds the `active` check that `rivalLobbying` lacks today), they lobby for sell through week 71: one step a week on one holder that is neither locked nor fixed. A holder is fixed when a scene set it: the Treasury after `advice_*`, the lender after `coster_owned` or `orme_votes_bought`, the Lower Town after `strike_joined`. A Hobbs step takes one of the guild's steps away from that holder; a holder the Hobbs move to sell must be lobbied back from zero. Wren can't run the firm before week 76, so the Hobbs always lobby on the Answer.
 
 **Built in act2-1** (`politics/answer.ts`):
-- **The Hobbs' step** comes with the same weekly chance as their lobbying on decrees (0.25 + aggression × 0.35), at most once a week. A certain step every week would undo every Treasury route that needs three steps, which §7.1 row 1 counts as the cheapest.
+- **The Hobbs' step** comes with the same weekly chance as their lobbying on decrees (0.25 + aggression × 0.35), at most once a week. A certain step every week would undo every Treasury route that needs three steps, which §7.1 row 1 counts as the cheapest. Their last move is at the end of week 70, a week before lobbying closes, so the guild can answer it in week 71.
 - **Ties** go to the Treasury's answer when it is one of the tied answers; otherwise to the first tied answer in the order sell, tax, debase, default.
 - **The lender's facts, when several are set:** following the guild (`coster_owned`, `orme_votes_bought`) comes first, then `coster_ruined` (undecided), then `coster_left` (locked on sell), then `treaty_exposed` (undecided), then `strike_broken` (leans tax).
 - **Changing the declared answer** starts every holder's steps again from zero.
 - **A holder that follows the guild** (the lender after `coster_owned`, the Lower Town after `strike_joined`) stays on its first answer when the guild declares one it is locked against.
 
-**Left alone, the Council sells.** Sell starts with 4 seats (lender 2 + Ostrander's 2). Fenn's lean puts the Treasury's 3 on sell, debase or tax; the Lower Town's 2 sit on default. A guild that takes none of the Act II levers gets *sell* whatever Fenn leans, so the default world drifts toward the Bought Crown. Two scene outcomes change the passive result even without lobbying, and the player chose both: the Fourteen buying the bank's seats (default, unless Fenn leans sell) and breaking the strike (Fenn's lean, §7.1 row 8). Every other answer takes work, and §7.1 shows the cheapest route to each.
+**Left alone, the Council sells.** Sell starts with 4 seats (lender 2 + Ostrander's 2). Fenn's lean puts the Treasury's 3 on sell, debase or tax; the Lower Town's 2 sit on default. A guild that takes none of the Act II levers gets *sell* whatever Fenn leans, so the default world drifts toward the Bought Crown. Some outcomes the player chose change the passive count even without lobbying: the Fourteen buying the bank's seats (default, unless Fenn leans sell), breaking the strike (Fenn's lean, §7.1 row 8), exposing the treaty or ruining Coster (Fenn's lean, row 5), and passing the audit (Fenn's lean, row 4). Every other answer takes work, and §7.1 shows the cheapest route to each. **As built**, the Hobbs can move the Treasury to sell with one step whenever the guild hasn't fixed it with advice, so in most games those passive results end in sell too (§7.1, "Built in act2-1").
 
 ### 1.3 Fenn's trust and Fenn's lean
 
@@ -132,7 +132,7 @@ There are four levers. Each one is a real cost, and each one has a cheaper route
 
 A player who delivered the silver, helped with the count and handled the tapestry reaches 3 without ever learning what Vorn let slip. A player who abandoned the convoy starts at −2 and can reach at most 2 outside the old-soldiers and Arcanist starts, so Fenn won't take that guild's advice. That is a meant consequence of leaving the Crown's wagons at Wenmouth ford. It closes no answer: scene 42's Influence route still opens the advice choices, and three weeks of lobbying move the Treasury without Fenn's trust (§1.2). Trust saves effort; it never gates an answer.
 
-`fennLean(s)`, the Treasury's choice when he doesn't take the guild's advice: **sell** after `silver_lost` ("we have no time"); otherwise **debase** while Coin Trust is 45 or more ("the coin can stand it"); otherwise **tax**. After `coop_fund_paid`, unless the strike was broken (`strike_broken`, scene 41), a tax lean moves to debase.
+`fennLean(s)`, the Treasury's choice when he doesn't take the guild's advice: **sell** after `silver_lost` ("we have no time"); otherwise **debase** while Coin Trust is 45 or more ("the coin can stand it"); otherwise **tax**. After `coop_fund_paid`, unless the strike was broken (`strike_broken`, scene 41), a tax lean moves to debase. **Built in act2-1:** after *Sale of the Crown Mills* has passed, the lean is sell whatever the Coin Trust (§1.4). The lean, like every holder's starting place, is read once, when the Answer is posted in week 67.
 
 ### 1.4 The Council as the battleground
 
@@ -867,6 +867,12 @@ Seats: T = Treasury (3), L = the lender (2), O = Ostrander's (2), LT = the Lower
 | 7 | `strike_joined` (LT follows the guild) | — | — | LT's 2 go to whatever the guild declares (except tax). |
 | 8 | `strike_broken` | LT locked on default; L leans tax | **Fenn's lean**: debase (T3 against 2, 2 and 2), tax (T3 + L2), or sell (T3 + O2) | Default: lobby T ×3 (LT is already on default). Sell, if Fenn leans otherwise: lobby T ×3. |
 | 9 | Hobbs lobbying | one step a week toward sell on a holder that isn't locked or fixed | — | The guild re-lobbies whomever the Hobbs move. Scene-fixed holders are safe, which is another reason the scenes are worth taking. |
+
+**Built in act2-1: the table checked against the code** (`answerSetup` and `answerTally`, every combination of the levers above with each lean; `docs/reports/path-audit-act2-1.md`). Without the Hobbs, rows 1–8 give the counts and passive answers above. Four corrections:
+- **The lender moves to default in one step.** It is locked only against debase, so in rows 1, 5 and 8, while Fenn doesn't lean sell, lobbying the lender once (3 Influence) wins default: L + LT = 4 against O 2 and T 3. The same step on sell wins sell in row 8 (L + O = 4). Lobbying the Treasury three times is the cheapest route only when Fenn leans sell.
+- **Row 6, sell:** the lender already sits on sell, so L + O = 4 wins with no lobbying.
+- **`coster_left`** (the lender locked on sell, §1.2) has no row. With it, tax can't win without the audit or the Fourteen's seats (T 3 against L + O = 4; the Lower Town won't vote for a tax). With `coster_left` and `strike_broken` together, neither tax nor debase can win. With `coster_owned` and `strike_broken` together, debase can't win: the lender won't follow the guild to debase and stays on sell.
+- **The Hobbs.** They move a holder with none of the guild's steps straight to sell, so one Hobbs step moves the Treasury's three seats unless advice fixed them. Measured over 400 seeds at the Hobbs' starting aggression, the passive results of rows 3, 4, 5 and 8 end in sell in 350.
 
 **The braid (44) adds one move on the day:** LT (Dagny), L to abstain (Brune), F (Aske), O to abstain (Vorn's words), or L for 300 silver. A guild one seat short on the day can still win if it built one of these in Acts I–II.
 

@@ -184,10 +184,10 @@ function resolve(s: GameState) {
     s.council.history.push({ week: s.week, id: item.id, passed: t.passes, votesFor: t.votesFor, votesAgainst: t.votesAgainst, player: item.player });
     lines.push(`${d.title}: ${t.passes ? 'PASSED' : 'FAILED'} (${t.votesFor} for, ${t.votesAgainst} against${t.abstaining ? `, ${t.abstaining} not voting` : ''}).`);
     if (t.passes) {
-      s.council.active.push({ id: d.id, untilWeek: s.week + 12 });
+      if (!d.lasting) s.council.active.push({ id: d.id, untilWeek: s.week + 12 });
       for (const [c, v] of Object.entries(d.once ?? {})) applyClock(s, c as never, v!);
       if (d.id === 'seat_audit') s.flags.seat_audit_passed = true;
-      lines.push(`  In force for the next season: ${decreeEffects(s, d).join(' ')}`);
+      lines.push(d.lasting ? `  ${decreeEffects(s, d).join(' ')}` : `  In force for the next season: ${decreeEffects(s, d).join(' ')}`);
     }
     // the guild's stance has consequences
     if (item.player) {
@@ -232,7 +232,10 @@ export function weeklyCouncil(s: GameState) {
 
 /** Called when a new week begins. */
 export function councilNewWeek(s: GameState) {
-  if (seasonWeek(s.week) !== ANNOUNCE_WEEK || s.council.agenda.length || s.council.question) return;
+  if (s.council.agenda.length || s.council.question) return;
+  // a save from before the Answer, already past week 67 with no agenda, gets it at once if there are weeks left to lobby
+  if (isAnswerSeason(s) && seasonWeek(s.week) >= ANNOUNCE_WEEK && seasonWeek(s.week) <= VOTE_WEEK - 3) return postAnswer(s);
+  if (seasonWeek(s.week) !== ANNOUNCE_WEEK) return;
   if (isAnswerSeason(s)) postAnswer(s);
   else announce(s);
 }

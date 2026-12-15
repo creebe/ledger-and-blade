@@ -287,7 +287,7 @@ export const CODEX: CodexEntry[] = [
     id: 'council',
     title: 'The Council of Varrow',
     category: 'Powers & trades',
-    text: "Nine seats: three for the Crown's officers, two for the merchant aldermen, two for the Lower Town's trades, and two that Ostrander's took from an alderman who owed it money. It meets every season. You can lobby it with Influence, Intel or silver.",
+    text: "Nine seats: three for the Crown's officers, two for the merchant aldermen, two for the Lower Town's trades, and two that Ostrander's took from an alderman who owed it money. It meets every season. You can lobby it with Influence, Intel or silver. Seats can change hands.",
     source: () => 'The Council posted its agenda.',
     unlock: (s) => s.council.agenda.length > 0 || s.council.history.length > 0 || !!s.council.question,
   },

@@ -168,15 +168,14 @@ describe("the Crown's payment days after the Answer (act2-1, ARC M3)", () => {
       }
       return s.clocks;
     };
-    const none = run();
-    expect(clockRest(at(73), 'cointrust')).toBe(CLOCK_REST.cointrust);
     // a year on, with only the resting levels and lasting drifts at work (no one-time change)
-    const debase = run('debase');
-    expect(debase.cointrust).toBeLessThan(none.cointrust - 8);
-    const tax = run('tax');
-    expect(tax.unrest).toBeGreaterThan(none.unrest + 4);
+    expect(clockRest(at(73), 'cointrust')).toBe(CLOCK_REST.cointrust);
     const sell = run('sell');
-    expect(sell.leverage).toBeGreaterThan(none.leverage + 5);
+    const debase = run('debase');
+    const tax = run('tax');
+    expect(debase.cointrust).toBeLessThan(sell.cointrust - 8);
+    expect(tax.unrest).toBeGreaterThan(sell.unrest + 4);
+    expect(sell.leverage).toBeGreaterThan(debase.leverage + 5);
     expect(run('default').arrears).toBe(100);
   });
 });

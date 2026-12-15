@@ -150,7 +150,9 @@ describe('M1: Council seats as state', () => {
     const s = at(40);
     for (const id of ['seat_audit', 'combination_act', 'crown_mills', 'war_levy']) expect(DECREES.find((d) => d.id === id)!.available!(s), id).toBe(false);
     const t = at(50);
-    for (const id of ['seat_audit', 'combination_act', 'crown_mills']) expect(DECREES.find((d) => d.id === id)!.available!(t), id).toBe(true);
+    for (const id of ['seat_audit', 'crown_mills']) expect(DECREES.find((d) => d.id === id)!.available!(t), id).toBe(true);
+    // the Act Against Strikes waits for the strike scene (act2-3)
+    expect(DECREES.find((d) => d.id === 'combination_act')!.available!(t)).toBe(false);
   });
 
   it("puts the audit on the spring agenda of year two while Ostrander's holds seats", () => {
@@ -505,3 +507,41 @@ describe('M2: the Crown’s Answer', () => {
     }
   });
 });
+
+describe('M2 review fixes', () => {
+  it("the Hobbs' last move comes a week before lobbying closes, so the guild has the last word", () => {
+    const s = answerAt([], 60);
+    s.rivals.hobbs.active = true;
+    s.rivals.hobbs.aggression = 1;
+    s.week = ANSWER_LOBBY_CLOSES;
+    const before = JSON.stringify(s.council.question);
+    for (let i = 0; i < 50; i++) answerRivalLobbying(s);
+    expect(JSON.stringify(s.council.question)).toBe(before);
+  });
+
+  it('a save already past week 67 with no agenda gets the Answer, voted at the end of that season', () => {
+    const s = at(69);
+    s.council.agenda = [];
+    councilNewWeek(s);
+    expect(s.council.question?.voteWeek).toBe(72);
+    const late = at(82);
+    councilNewWeek(late);
+    expect(late.council.question).toBeUndefined(); // week 10 of the season: too late, it waits for week 7 of the next
+    late.week = 91;
+    councilNewWeek(late);
+    expect(late.council.question?.voteWeek).toBe(96);
+    expect(canLobbyAnswer(late, 'exchequer')).toMatch(/Declare/);
+    late.week = 96;
+    expect(canLobbyAnswer(late, 'exchequer')).toMatch(/closed at the end of week 95/);
+  });
+
+  it('a holder that followed the guild gains standing with it when it wins', () => {
+    const s = answerAt(['coster_owned'], 60);
+    declareAnswer(s, 'default');
+    const st = s.factions.weighhouse.standing;
+    resolveAnswer(s);
+    expect(s.flags.answer_guild_won).toBe(true);
+    expect(s.factions.weighhouse.standing).toBe(st + 2);
+  });
+});
+
