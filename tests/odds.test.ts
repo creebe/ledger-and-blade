@@ -161,6 +161,13 @@ describe('odds at the door', () => {
     });
   }
 
+  it('asking the odds of a choice changes neither the state nor the mission', () => {
+    const d = atTheDoor('field_shadowed')!;
+    const before = JSON.stringify(d.s);
+    doorOdds(d.s, d.ms, { tag: 'swamp', chain: 1.6, difficulty: 1.2, delay: 1, wounds: 40, fatigue: 40 }, 'A line for the road.');
+    expect(JSON.stringify(d.s)).toBe(before);
+  });
+
   it('the enemy expecting the squad lowers the odds', () => {
     const d = atTheDoor('field_shadowed')!;
     const now = doorOdds(d.s, d.ms)!;

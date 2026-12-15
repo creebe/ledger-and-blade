@@ -11,6 +11,7 @@
 //   confirmed is tried as every one of its candidates, and the odds are given
 //   as a range across them, so a hidden danger can't leak through the numbers.
 import type { Contract, GameState, Member, Mission, MissionEffect, OutcomeTier, TagId } from '../core/types';
+import { clamp } from '../core/util';
 import { runExpedition } from './dive';
 import { delverOf } from './gear';
 import { plannedWeeks, roadWeeks } from './prep';
@@ -126,7 +127,7 @@ function oddsSetup(s: GameState, c: Contract, squad: Member[], plan: ExpPlan, ta
     plan,
     squad: squad.map((m) => delverOf(s, m)),
   };
-  if (ch.fatigue) for (const d of setup.squad) d.fatigue = Math.min(100, Math.max(0, d.fatigue + ch.fatigue));
+  if (ch.fatigue) for (const d of setup.squad) d.fatigue = clamp(d.fatigue + ch.fatigue, 0, 100);
   return setup;
 }
 
@@ -162,7 +163,9 @@ export interface OddsRunner {
 export function oddsRunner(s: GameState, c: Contract, plan: ExpPlan, runs = ODDS_RUNS, changes: TripChanges = {}): OddsRunner {
   const squad = plan.squad.map((id) => s.members.find((m) => m.id === id)).filter((m): m is Member => !!m && m.status !== 'dead' && m.status !== 'left');
   const cases = knownCases(c, changes.extraTags);
-  const per = Math.max(Math.min(runs, MIN_RUNS), Math.min(runs, Math.floor(ODDS_BUDGET / cases.length)));
+  const per0 = Math.max(Math.min(runs, MIN_RUNS), Math.min(runs, Math.floor(ODDS_BUDGET / cases.length)));
+  // with a wound to share out, every member takes it on exactly the same number of walks
+  const per = changes.wounds && squad.length > 1 && per0 >= squad.length ? per0 - (per0 % squad.length) : per0;
   // the frozen squad doesn't depend on the seed: build each case's setup once,
   // on a copy of the plan so a caller changing theirs mid-estimate can't mix two plans
   const frozen = JSON.parse(JSON.stringify(plan)) as ExpPlan;
