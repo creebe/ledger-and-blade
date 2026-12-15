@@ -2,6 +2,15 @@
 
 Newest first. Each entry says what changed for a player, why (quoting the owner's feedback where it came from playtesting), and what was and wasn't checked. The live site is https://creebe.github.io/ledger-and-blade/ and is only republished on the owner's word; each entry notes whether it is live.
 
+## v0.20.2 (2026-12-15): The story shows up on expeditions
+Expedition logs used to read the same whatever happened in the story. Reacting to story facts was an owner item deferred earlier and now on the roadmap.
+- **58 story lines on trips,** at four points: setting out, starting work at the site, the first group the squad meets, and the walk home. Each line is tied to a story fact and sometimes to the world as well: a beaten boss, a feud, Lower Town unrest, who is alive. Examples: the squad passes the Copper Kettle, where the guild paid out the Cassel Ford pensions; Elsie Varley's dye shop is still open, or empty, depending on how you collected her debt for Orme.
+- **Same outcomes.** The lines are chosen when the squad leaves and use none of the trip's random draws. With text blanked, the fingerprint and the sim are identical.
+- **Saves:** version 17. Trips already out get no story lines.
+- **Checked:** `npm run check` (112 tests with main merged; story checker clean, 0 banned terms) and the build; sim careful 74%. Engine, story, writing and plain-words reviewers, and the story-path auditor (`docs/reports/path-audit-dive-facts.md`). The auditor moved some lines behind scene conditions, so that Marta's share is no longer announced on the trip sent to kill her. Samples: `docs/playtest/dive-facts-samples.md`.
+- **Found, for later:** a rules bug where a raid on the Hobbs' own shipment still pays them their quarter share. It's a separate fix, because it changes outcomes.
+- **Not live.**
+
 ## v0.20.1 (2026-12-15): Pressure in years two to four
 A four-year sim (`npm run sim:arc`) showed that a guild that survives year one grows rich with nothing to spend on (median 7,870 silver at week 96, 12,527 at week 144), almost never dies afterwards, and the Debt clocks sit at 100 from week 72. Main asked for a balance pass before Act II.
 - **License dues.** From the second year the Treasury charges a weekly due of 3.5% of what the guild holds above 1,000 silver, counting unsold loot. Treasury standing of 30 or more takes a quarter off. Shown in weekly costs, the ledger projection, the End Week sheet, Help and the Treasury's perks.
