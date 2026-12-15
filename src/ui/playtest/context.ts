@@ -2,7 +2,7 @@
 // player is, what's open, and the guild in brief. IDs follow
 // docs/story/README.md (`scene/node`, `contract:id`, `date:id`) so main can
 // find the code from a pasted note.
-import { PROFESSIONS, currentDate, dateLabel, living, loanStillDue, upkeep, weeklyWages, type ExpPlan, type GameEvent, type GameState } from '../../engine';
+import { PROFESSIONS, currentDate, dateLabel, living, loanStillDue, weeklyCosts, type ExpPlan, type GameEvent, type GameState } from '../../engine';
 import type { Sheet, useStore } from '../../store';
 import { VERSION } from '../../version';
 import { localStamp, type CtxLine, type NoteContext, type SceneCtx } from './notes';
@@ -113,7 +113,7 @@ export function captureContext(st: StoreState): NoteContext {
     if (plan) lines.push(['Plan', planLine(g, plan)]);
   }
 
-  const burn = weeklyWages(g) + upkeep(g);
+  const burn = weeklyCosts(g);
   lines.push(['Silver', `${g.crowns} silver, weekly costs ${burn}; Supplies ${g.supplies}, Intel ${g.intel}, Influence ${g.influence}, Renown ${g.renown}, Heat ${g.heat}`]);
   const loans = g.loans.filter((l) => l.principal > 0 || loanStillDue(l) > 0);
   if (loans.length)

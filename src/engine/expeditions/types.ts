@@ -302,6 +302,15 @@ export interface Delver {
   gear: { weapon?: DiveGear; armor?: DiveGear; trinket?: DiveGear; consumables: DiveGear[] };
 }
 
+/** Ids of the story lines a trip carries (data/lines-story.ts), by the point in the log where each goes. */
+export interface DiveStoryLines {
+  setout?: string;
+  arrive?: string;
+  /** candidates for the first group met: the dive writes the first one that fits it */
+  encounter?: string[];
+  home?: string;
+}
+
 /** Everything about the world the trip needs, fixed when the squad leaves. */
 export interface DiveSetup {
   seed: number;
@@ -326,6 +335,8 @@ export interface DiveSetup {
   foeScale: number;
   /** lines from the door scene, told on the road out */
   fieldLog: string[];
+  /** story lines chosen from the facts when the trip was sealed (expeditions/story.ts). Trips sealed before save version 17 have none */
+  storyLines?: DiveStoryLines;
   plan: ExpPlan;
   squad: Delver[];
 }

@@ -116,7 +116,7 @@ export const SUPPLIES: Record<SupplyId, SupplyDef> = {
   tools: { id: 'tools', name: 'Tools', one: 'set of tools', perSlot: 2, price: 6, text: 'A crowbar and a bag of wedges. They make traps safe and force strongboxes. They also help clear rubble.' },
   masks: { id: 'masks', name: 'Wet masks', one: 'wet mask', perSlot: 2, price: 5, text: 'Linen and charcoal, soaked before use. One keeps a member breathing cleaner in the College Sink: half the Exposure.' },
   reagents: { id: 'reagents', name: 'Reagents', one: 'dose', perSlot: 3, price: 6, text: "Doses for the Arcanist's spells and the Chaplain's censer." },
-  draughts: { id: 'draughts', name: 'Drafts', one: 'draft', perSlot: 1, price: 20, text: 'Brings a member who goes down straight back up. No roll for their life.' },
+  draughts: { id: 'draughts', name: 'Drafts', one: 'draft', perSlot: 1, price: 20, text: 'Brings a member who goes down straight back up. They skip the roll for their life.' },
 };
 
 export const SUPPLY_IDS = Object.keys(SUPPLIES) as SupplyId[];

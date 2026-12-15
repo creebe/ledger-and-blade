@@ -466,7 +466,7 @@ const CORE_STORY: EventDef[] = [
                 label: 'Offer the bank your services',
                 detail: s.flags.ostranders_open ? "Ostrander's +8, Lower Town −6" : "Ostrander's +8, Lower Town −6. Unlocks bank contracts.",
                 effects: { standing: { ostranders: 8, lowertown: -6 }, flag: 'ostranders_open' },
-                resultText: 'Vorn expected you. "Good. We\'re about to be very busy."',
+                resultText: 'Vorn expected you. "Good. We\'re about to be very busy."', // style: voice
               },
               {
                 label: 'Swear to the Lower Town',

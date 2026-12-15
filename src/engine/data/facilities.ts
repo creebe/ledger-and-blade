@@ -48,7 +48,7 @@ export const FACILITIES: Record<FacilityId, FacilityDef> = {
     id: 'stillroom',
     name: 'Stillroom',
     icon: 'flask',
-    blurb: 'Turn reagents into oils, salts and drafts. At level 3, keyed foci.',
+    blurb: 'Turn reagents into oils, salts, drafts and remedies. Level 3 makes keyed foci.',
     start: 0,
     levels: [
       { crowns: 120, materials: { timber: 5, reagents: 4 }, weeks: 2, upkeep: 3, effect: 'Brew fire oil, frost salts, drafts, remedies and smoke. 2 a week.' },

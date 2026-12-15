@@ -1,7 +1,8 @@
 import { activeMods, modProduct, modSum } from '../data/decrees';
 import { councilNewWeek, weeklyCouncil } from '../politics/council';
 import { discoverLore, weeklyCrier, weeklyJory } from '../story/codex';
-import { denIntel, level, trainCost, trainWeeks, upkeep, weeklyWorkshop } from '../economy/buildings';
+import { denIntel, level, licenseDues, trainCost, trainWeeks, upkeep, weeklyWorkshop } from '../economy/buildings';
+import { ARREARS_LATER_DRIFT, CLOCK_RELAX, DUES_FLOOR, DUES_FRIENDLY_STANDING, DUES_RATE, CLOCK_REST, CROWN_MISSED, CROWN_PAID, CROWN_PAYS_BELOW, LATER_YEARS_FROM } from './tuning';
 import { triggerEvents } from '../story/scenes';
 import { dateWarning, datesPhase, scheduleDates } from '../story/dates';
 import { goodsValue, sealExpedition, settleExpedition, sellGoods } from '../expeditions/run';
@@ -23,6 +24,8 @@ export interface Projection {
   week: number;
   wages: number;
   upkeep: number;
+  /** license dues to the Treasury (year two on) */
+  dues: number;
   supplies: number; // supply units consumed
   loan: number; // crowns the loan actually takes this week
   /** a payment falls due this week: paid, put off because a squad is away, or missed (no coin taken, a penalty added) */
@@ -36,6 +39,11 @@ export interface Projection {
 
 export function weeklyWages(s: GameState): number {
   return living(s).reduce((sum, m) => sum + m.wage, 0);
+}
+
+/** Everything the guild pays each week before supplies and the loan: wages, upkeep and license dues. */
+export function weeklyCosts(s: GameState): number {
+  return weeklyWages(s) + upkeep(s) + licenseDues(s);
 }
 
 /**
@@ -61,7 +69,9 @@ export function projectLedger(s: GameState, weeks = 4): Projection[] {
     const expectedIncome = s.missions.filter((m) => !m.report && m.dispatchedWeek + m.plannedWeeks - 1 === week).reduce((sum, m) => sum + m.contract.reward, 0);
     const hungry = Math.max(0, homeCount - supplies);
     supplies = Math.max(0, supplies - homeCount);
-    bal += expectedIncome - wages - upkeep(s);
+    // squads home this week are paid before the dues are reckoned, as in the real week
+    const dues = licenseDues(s, bal + expectedIncome, week);
+    bal += expectedIncome - wages - upkeep(s) - dues;
     let loan = 0;
     let loanStatus: Projection['loanStatus'];
     let loanDue: number | undefined;
@@ -110,7 +120,7 @@ export function projectLedger(s: GameState, weeks = 4): Projection[] {
       l.dueWeek = nextDue;
       l.paymentDue = Math.max(25, Math.round(l.principal * 0.06));
     }
-    out.push({ week, wages, upkeep: upkeep(s), supplies: homeCount, loan, loanStatus, loanDue, hungry: hungry || undefined, expectedIncome, balance: Math.round(bal) });
+    out.push({ week, wages, upkeep: upkeep(s), dues, supplies: homeCount, loan, loanStatus, loanDue, hungry: hungry || undefined, expectedIncome, balance: Math.round(bal) });
   }
   return out;
 }
@@ -122,8 +132,8 @@ export function endWeekWarnings(s: GameState): string[] {
   const home = living(s).filter((m) => m.status !== 'mission').length;
   if (s.supplies < home) w.push(`Supplies will run short: ${s.supplies} for ${home} mouths.`);
   const due = s.loans.find((l) => l.dueWeek === s.week);
-  if (due && loanStillDue(due) > 0 && s.crowns - weeklyWages(s) - upkeep(s) < loanStillDue(due)) w.push(`You can't cover this week's loan payment of ${loanStillDue(due)} silver.`);
-  if (s.crowns - weeklyWages(s) - upkeep(s) < 0) w.push('Wages and upkeep will put you in the red.');
+  if (due && loanStillDue(due) > 0 && s.crowns - weeklyCosts(s) < loanStillDue(due)) w.push(`You can't cover this week's loan payment of ${loanStillDue(due)} silver.`);
+  if (s.crowns - weeklyCosts(s) < 0) w.push(licenseDues(s) ? 'Wages, upkeep and license dues will put you in the red.' : 'Wages and upkeep will put you in the red.');
   const expiring = s.board.filter((c) => c.expiresWeek === s.week);
   const dw = dateWarning(s);
   if (dw) w.push(dw);
@@ -273,8 +283,11 @@ function worldPhase(s: GameState) {
 function economyPhase(s: GameState) {
   const crew = living(s);
   const wages = weeklyWages(s);
+  // dues are reckoned on the silver held as the week closes, before the bills
+  const dues = licenseDues(s);
   spend(s, 'Wages', wages);
   spend(s, 'Hall & buildings upkeep', upkeep(s));
+  if (dues) spend(s, 'License dues', dues);
   if (denIntel(s)) s.intel += denIntel(s);
   weeklyWorkshop(s);
   const mouths = crew.filter((m) => m.status !== 'mission').length;
@@ -387,10 +400,35 @@ function politicsPhase(s: GameState) {
 /** Decrees and the Debt move the world clocks. */
 function clocksPhase(s: GameState) {
   for (const m of activeMods(s)) for (const [c, v] of Object.entries(m.clocks ?? {})) applyClock(s, c as never, v!);
-  applyClock(s, 'arrears', 0.6 + (s.flags.silver_lost ? 1.2 : 0));
+  const later = s.week >= LATER_YEARS_FROM;
+  // the lost silver convoy weighs on the Crown for the rest of year one
+  applyClock(s, 'arrears', later ? ARREARS_LATER_DRIFT : 0.6 + (s.flags.silver_lost ? 1.2 : 0));
   applyClock(s, 'leverage', 0.3 + s.clocks.arrears / 200);
   applyClock(s, 'unrest', 0.2 + (s.clocks.arrears > 50 ? 0.4 : 0) - (s.factions.lowertown.standing > 30 ? 0.3 : 0));
   applyClock(s, 'cointrust', -0.15 - (s.clocks.arrears > 60 ? 0.3 : 0));
+  if (!later) return;
+  // from year two the clocks relax toward their resting levels, so they swing instead of sitting at a limit
+  for (const c of ['arrears', 'leverage', 'unrest'] as const) if (s.clocks[c] > CLOCK_REST[c]) applyClock(s, c, (CLOCK_REST[c] - s.clocks[c]) * CLOCK_RELAX);
+  applyClock(s, 'cointrust', (CLOCK_REST.cointrust - s.clocks.cointrust) * CLOCK_RELAX);
+  crownPaymentDay(s);
+}
+
+/**
+ * The last week of each season from year two: the Crown pays the bank, or misses.
+ * This is the core of docs/design/ARC.md M3. Act II adds the stored record of payments
+ * and stops payment days after the Crown defaults (`answer_default`).
+ */
+function crownPaymentDay(s: GameState) {
+  if (s.week % 12 !== 0) return;
+  if (s.clocks.arrears < CROWN_PAYS_BELOW) {
+    applyClock(s, 'arrears', CROWN_PAID.arrears);
+    applyClock(s, 'cointrust', CROWN_PAID.cointrust);
+    addDispatch(s, 'politics', "The Crown made its payment", [`On the Crown's payment day, the Treasury paid the bank in full. Late payments −${Math.abs(CROWN_PAID.arrears)}, Coin Trust +${CROWN_PAID.cointrust}.`]);
+  } else {
+    applyClock(s, 'leverage', CROWN_MISSED.leverage);
+    applyClock(s, 'unrest', CROWN_MISSED.unrest);
+    addDispatch(s, 'politics', 'The Crown missed its payment', [`On the Crown's payment day, the Treasury couldn't pay the bank. Ostrander's gains more control over the realm. Leverage +${CROWN_MISSED.leverage}, Unrest +${CROWN_MISSED.unrest}.`, `The Crown pays when Late payments is below ${CROWN_PAYS_BELOW}.`]);
+  }
 }
 
 /** Write the week into the ledger. */
@@ -436,6 +474,11 @@ function startNewWeek(s: GameState) {
   refreshMarket(s);
   refreshBoard(s);
   planRival(s);
+  if (s.week === LATER_YEARS_FROM)
+    addDispatch(s, 'economy', 'The Treasury charges license dues', [
+      `From this week, the Treasury charges every licensed guild dues toward the Crown's debt. Each week the guild pays ${Math.round(DUES_RATE * 1000)} silver in every 1,000 it holds above ${DUES_FLOOR.toLocaleString('en-US')}. Unsold loot counts at its market value.`,
+      `With Treasury standing of ${DUES_FRIENDLY_STANDING} or more, the dues are a quarter less. Silver spent on the guild pays no dues.`,
+    ]);
   triggerEvents(s);
   discoverLore(s);
   scheduleDates(s);

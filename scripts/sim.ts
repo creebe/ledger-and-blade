@@ -1,6 +1,8 @@
 // Headless balance simulation: a simple bot plays many games with expeditions.
 // Run with: npm run sim [games] [weeks]
-// `minChance` is kept as the bot's caution (0.35 bold, 0.5 careful, 0.65 cautious).
+// `minChance` is kept as the bot's caution; CAUTION names the three levels the reports use.
+// "Careful" is 0.5: it's the bot whose first-year survival the changelog has reported against the
+// 65–75% target since v0.13.0 (0.65 is "cautious": it turns down so much work that it earns less).
 import {
   advanceWeek,
   buyMaterial,
@@ -62,7 +64,7 @@ export function resolvePending(s: GameState, opts: BotOpts) {
     const ev = s.pendingEvents[0];
     // avoid obviously ruinous choices (selling a share of income)
     const ok = ev.choices.map((c, i) => ({ c, i })).filter(({ c }) => !canChoose(s, c) && c.effects.flag !== 'hobbs_share');
-    const pickIdx = opts.chooser ? opts.chooser(s, ev) : (ok.find(({ c }) => (c.effects.crowns ?? 0) >= 0 && !c.effects.mission?.withdraw)?.i ?? ok[0]?.i ?? 0);
+    const pickIdx = opts.chooser ? opts.chooser(s, ev) : (ok.find(({ c }) => (c.effects.crowns ?? 0) >= 0 && !c.effects.mission?.withdraw && !c.effects.mission?.callBack)?.i ?? ok[0]?.i ?? 0);
     resolveEvent(s, ev.uid, pickIdx);
   }
 }
@@ -77,6 +79,9 @@ export function postingDifficulty(c: Contract) {
 function poorPlan(p: ExpPlan): ExpPlan {
   return { ...p, squad: [...p.squad].reverse(), pack: { food: Math.max(1, Math.floor((p.pack.food ?? 0) / 2)) }, orders: { ...p.orders, retreat: 'stubborn', wanderers: 'fight' } };
 }
+
+/** The bot's caution levels, by the names the reports and CLAUDE.md use. */
+export const CAUTION = { bold: 0.35, careful: 0.5, cautious: 0.65 } as const;
 
 export function botTurn(s: GameState, opts: BotOpts) {
   resolvePending(s, opts);
@@ -134,7 +139,7 @@ export function botTurn(s: GameState, opts: BotOpts) {
   }
 }
 
-export function runSim(games: number, weeks: number, minChance = 0.5, prep: 'good' | 'poor' = 'good') {
+export function runSim(games: number, weeks: number, minChance: number = CAUTION.careful, prep: 'good' | 'poor' = 'good') {
   const results = { survived: 0, bankrupt: 0, charter: 0, collapse: 0, crowns: 0, deaths: 0, missions: 0, wins: 0, renown: 0, members: 0, expDeaths: 0, lost: 0, loot: 0, changes: 0 };
   const byStart: Record<string, [number, number]> = {}; // backer or circumstance -> [survived, games]
   const bySite: Record<string, [number, number, number]> = {}; // site -> [trips, deaths, wins]

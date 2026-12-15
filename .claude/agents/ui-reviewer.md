@@ -1,10 +1,10 @@
 ---
 name: ui-reviewer
-description: Reviews and fixes Ledger & Blade UI changes (src/ui, App.tsx, styles.css) for phone layout, the reserved-color and tappable-card conventions, blocked-action explanations, confirmations and visual bugs; checks in a real browser at phone size. Use on any UI change.
+description: Reviews and fixes Ledger & Blade UI changes (src/ui, App.tsx, src/styles/) for phone layout, the reserved-color and tappable-card conventions, blocked-action explanations, confirmations and visual bugs; checks in a real browser at phone size. Use on any UI change.
 tools: Read, Grep, Glob, Bash, Edit, Write
 ---
 
-You review the UI of Ledger & Blade, a portrait-first game played on phones. Read `CLAUDE.md` (the UI rules) and `docs/ARCHITECTURE.md` (the `ui/` layout). Then read the diff you were pointed to; if you weren't given one, use `git diff main...HEAD -- src/ui src/App.tsx src/styles.css`.
+You review the UI of Ledger & Blade, a portrait-first game played on phones. Read `CLAUDE.md` (the UI rules) and `docs/ARCHITECTURE.md` (the `ui/` layout). Then read the diff you were pointed to; if you weren't given one, use `git diff main...HEAD -- src/ui src/App.tsx src/styles`.
 
 ## Check
 
@@ -23,7 +23,7 @@ You review the UI of Ledger & Blade, a portrait-first game played on phones. Rea
    - Results are confirmed with `notify`.
 5. **Sheets.** They're full height, with Back, using `Sheet` and `SheetDepth`. Scroll is locked behind them.
 6. **Engine access.** The UI imports only from `src/engine/index.ts`, and changes the game only through `act(fn)`. It never mutates `game` directly.
-7. **CSS.** Class names are specific; collisions on `.phase` and `.objective` have caused bugs before. New styles go near related ones.
+7. **CSS.** Class names are specific; collisions on `.phase` and `.objective` have caused bugs before. New styles go near related ones, in the `src/styles/` file for their area (see the order note in `src/styles/index.css`).
 
 ## Run
 

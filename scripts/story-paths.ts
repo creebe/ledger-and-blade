@@ -24,6 +24,7 @@
 //    raw routes each outcome and each combination stands for.
 import './as-library';
 import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { STORY_LINE_BY_ID } from '../src/engine/expeditions/data/lines-story';
 import { SCENES, THREADS, SETTERS, READERS, CONTRACT_BY_ID, ALL_ITEMS, threadScenes, contractTitle, type Scene, type Ref } from './story-export';
 import { CONTRACT_TEMPLATES } from '../src/engine/data/contracts';
 import { EXCLUSIVE_FACTS, FACTS } from '../src/engine/data/facts';
@@ -602,6 +603,10 @@ function refName(r: Ref) {
   return `${r.kind} "${r.title}" (\`${r.id}\`)`;
 }
 function itemHow(r: Ref, f: string): string[] {
+  if (r.kind === 'expedition line') {
+    const l = STORY_LINE_BY_ID[r.id];
+    return l ? [`trip line at ${l.at}${l.sites ? ` (${l.sites.join(', ')})` : ''}: "${l.text}"`] : [];
+  }
   const item = ALL_ITEMS.find((i) => i.id === r.id && i.use.reads.has(f));
   if (!item) return [];
   const re = new RegExp(`\\b${f}\\b`);

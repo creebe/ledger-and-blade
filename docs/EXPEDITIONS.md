@@ -18,7 +18,7 @@ The owner's brief: "make our game feel a lot more like Darkest Dungeon. More abo
 - **Depth carries the danger beyond Old Pellam.** A classic contract's threat now counts from what is usual for its route length (3 short, 5 medium, 8 long), because the deeper zones already make the trip harder.
 - **A contract's dangers come along.** Hidden tags are what is rumoured to be there. Enemy tags bring their own fights (thugs, sell-swords, guards, hedge-wizards, trolls, salamanders, rioters); place tags bring the dark, cold, mud or fever. Lanterns, fur cloaks, remedies and climbing kits cancel them as before.
 - **All eight Professions fight.** The Envoy talks people out of fights or buys them off; the Infiltrator opens locks and traps without tools and gets the squad past sentries.
-- **Classic gear is dive gear.** Weapons, armor and trinkets from the market and the Workshop all work down there; oils and salts key a member's blows for the trip, and a healing draught in their kit saves them once.
+- **Classic gear is dive gear.** Weapons, armor and trinkets from the market and the Workshop all work down there; oils and salts key a member's blows for the trip, and a Healing Draft in their kit saves them once.
 - **Several squads at once:** two, or three with a Muster room. Each trip is sealed when the squad leaves the yard at End Week, simulated in full, and revealed one week at a time. The week report has a Down below row for each squad.
 - **Door scenes.** The classic road scenes fire as a squad sets out for a distant site. What they change (a harder road, a guide, a bonus, a delay) is folded in before the trip is sealed.
 - **At home.** Health, fatigue, morale and loyalty work as before. Members also carry Exposure, Sink changes, scars and habits. The Weighhouse waits for a squad that's away if the money at home is short, after selling the guild's goods. Rivals can wait on the road home and take a third of what the squad carries.
@@ -49,14 +49,14 @@ The first town on the river, under Varrow's Lower Town. The engines are clockwor
 
 - **Squad and ranks.** Four members, ranks 1 (front) to 4 (back). Melee reaches from ranks 1–2; bows and spells work from the back; most enemies hit the front two. A member who goes down leaves the line, and everyone behind steps forward, which is how an Arcanist ends up in front of a hog.
 - **Gear.** Weapon (damage type, power, element), armor (protection against dodge and stealth), one trinket.
-- **The pack: 12 slots.** Food (3 a slot), bandages (3), lamp oil (4), tools (2), wet masks (2), reagents (3), draughts (1). What isn't used comes home, unless nobody does.
+- **The pack: 12 slots.** Food (3 a slot), bandages (3), lamp oil (4), tools (2), wet masks (2), reagents (3), drafts (1). What isn't used comes home, unless nobody does.
   - *Food:* a meal every few rooms and at every camp. A missed meal adds fatigue, and a hungry camp barely heals.
   - *Bandages:* heal between rooms. A Chaplain gets twice as much out of each.
   - *Lamp oil:* the Buried Streets and the Sink are dark. Without oil the squad is ambushed more, misses traps, aims worse and tires faster. Tallow moths eat it.
   - *Tools:* disarm traps, force strongboxes, clear rubble. Without them, a trap goes off or the squad goes the long way round.
   - *Wet masks:* linen and charcoal. One protects one member in the College Sink, halving their Exposure.
   - *Reagents:* doses for the Arcanist's spells and the Chaplain's censer. Without them, the Arcanist casts from their own blood.
-  - *Draughts:* pulls a member who goes down straight back up, and skips the roll for their life.
+  - *Drafts:* pulls a member who goes down straight back up, and skips the roll for their life.
 - **Standing orders** (five, each a choice of two or three):
   - *Turn back:* cautious (anyone badly hurt or worn out, or a death) / steady (two badly hurt or worn out, or a death) / stubborn (only when the squad is falling apart).
   - *Heal first:* worst hurt / the front rank / the back rank.
@@ -83,7 +83,7 @@ Rounds, ordered by speed. Each member's Profession has its own skills and picks 
 | Chaplain | any | Dresses wounds, gives the most tired a second wind, censer (radiant) |
 | Scout | any | Spots traps and ambushes, finds caches, knife in the gap |
 
-Hits roll accuracy against dodge, and damage against armor. Weaknesses and resistances use the existing elements (fire, frost, storm, radiant, shadow) and damage types (slash, pierce, blunt). At 0 HP a member **goes down**: they're out of the fight and roll for their life (worse from a heavy blow or in the dark, better with a Chaplain standing). A draught skips the roll. If the whole squad goes down, the expedition is lost.
+Hits roll accuracy against dodge, and damage against armor. Weaknesses and resistances use the existing elements (fire, frost, storm, radiant, shadow) and damage types (slash, pierce, blunt). At 0 HP a member **goes down**: they're out of the fight and roll for their life (worse from a heavy blow or in the dark, better with a Chaplain standing). A draft skips the roll. If the whole squad goes down, the expedition is lost.
 
 ## 6. Fatigue and Exposure (replaces Grit)
 
@@ -167,6 +167,7 @@ The trial's own numbers, for one squad from a fresh guild (`exp:sim`, 300 seeds)
   - `prep.ts`: suggested plans, blocks and warnings, pack costs.
   - `gear.ts`: classic items read as dive gear.
   - `migrate.ts`: classic saves (version 12) brought across.
+  - `story.ts`: the story lines a trip carries, chosen from the facts when it is sealed (`data/lines-story.ts`; STORY.md §5d, *Story lines on a trip*).
   - `tuning.ts`: the headline numbers.
 - `src/engine/expeditions/data/`: `content.ts` (Professions in a fight, supplies, monsters, sites and zones, goods, marks), `lines.ts` (Old Pellam's log lines), `lines-sites.ts` (the other sites' first zones, their monsters and the Envoy's and Infiltrator's moves) and `lines-deep.ts` (the other sites' deeper zones, their monsters and bosses). `expeditions/bosses.ts` answers whether a site's boss is beaten.
 - `src/ui/sheets/PrepSheet.tsx`, `src/ui/sheets/ExpLogSheet.tsx` and `src/ui/expeditions/` (silhouettes, bars and marks). The Field tab and Watch together are workstream 2.

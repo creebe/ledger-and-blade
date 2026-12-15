@@ -21,7 +21,7 @@ const costerChoices: EventChoice[] = [
     label: 'Take the job',
     detail: 'Adds the story contract "Short Weight at Hesketh\'s". Success: Lender +6, Lower Town +4, loan −40.',
     effects: { unlockContract: 'false_weights', flag: 'coster_job', npc: { id: 'coster', attitude: 10 } },
-    resultText: '"Good. Keep the receipt. Hesketh will say you bought the sack somewhere else."',
+    resultText: '"Good. Keep the receipt. Hesketh will say you bought the sack somewhere else."', // style: voice
   },
   {
     label: 'Ask for something now as well',
@@ -328,7 +328,7 @@ export const CAST_STORY: EventDef[] = [
           label: 'Tell her when the wagons leave',
           detail: "Ostrander's +6. The convoy will meet more trouble on the road.",
           effects: { standing: { ostranders: 6 }, flag: 'vorn_told', addTag: { template: 'silver_convoy', tag: 'soldiers' }, npc: { id: 'vorn', attitude: 10 } },
-          resultText: 'She writes the date in her small book. "Thank you. That\'s very helpful."',
+          resultText: 'She writes the date in her small book. "Thank you. That\'s very helpful."', // style: voice
         },
         {
           label: 'Give her the wrong date',
@@ -609,7 +609,7 @@ export const CAST_RANDOM: EventDef[] = [
         detail: '−250 silver. You keep all your contract pay again, and the Hobbs start competing in earnest.',
         requires: { crowns: 250 },
         effects: { crowns: -250, unflag: 'hobbs_share', rivalAggression: 0.25, npc: { id: 'isbet', attitude: 5 } },
-        resultText: 'Isbet counts the money and tears up the old agreement. "She\'ll be annoyed. I\'m not."',
+        resultText: 'Isbet counts the money and tears up the old agreement. "My mother will be annoyed. I\'m glad to have the silver."',
       },
       { label: 'Keep the arrangement', effects: {}, resultText: '"I\'ll tell her. She\'ll be pleased to be right."' },
     ],

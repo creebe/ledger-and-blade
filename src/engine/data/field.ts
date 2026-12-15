@@ -12,6 +12,8 @@ export function missionOf(s: GameState, m?: Member): Mission | undefined {
 export function squadOf(s: GameState, ms?: Mission): Member[] {
   return ms ? ms.memberIds.map((id) => s.members.find((x) => x.id === id)!).filter((x) => x && x.status === 'mission') : [];
 }
+/** A once-a-game door scene the guild called its squad back from, now come up again (story/scenes.ts). */
+const seenBefore = (s: GameState, id: string) => s.eventWeeks[`recalled:${id}`] !== undefined;
 const first = (m?: Member) => (m ? m.name.split(' ')[0] : 'The squad');
 const pct = (p: number) => `${Math.round(p * 100)}%`;
 /** where the squad is bound, ready to sit inside a sentence ("the Saltfens", "Drover's Road") */
@@ -38,6 +40,18 @@ const onRoad = (s: GameState, m: Member) => {
   return !!ms && !ms.report && ms.contract.travelWeeks > 0;
 };
 
+/**
+ * The last choice of every door scene: keep the squad home. It follows Call off's rules (the pack goes
+ * back to the stores and the job back on the board) and costs the squad a little morale, as a squad
+ * withdrawn at the door always has. See callBackAtDoor() in expeditions/run.ts.
+ */
+const callBack = () => ({
+  label: 'Call them back',
+  detail: 'The squad stays home and the job goes back on the board. Their pack returns to the stores. Squad morale −3.',
+  effects: { mission: { callBack: true } },
+  resultText: 'The squad unpacks and stays in the hall.',
+});
+
 export const FIELD_EVENTS: EventDef[] = [
   {
     id: 'field_bridge',
@@ -59,6 +73,7 @@ export const FIELD_EVENTS: EventDef[] = [
           failEffects: { mission: { wounds: 14, fatigue: 15 }, log: 'While they forded the river as ordered, the current knocked one of them off their feet. The others dragged them out half-drowned.' },
           resultText: 'The squad sets out to ford the river, roped together.',
         },
+        callBack(),
       ];
     },
   },
@@ -83,6 +98,12 @@ export const FIELD_EVENTS: EventDef[] = [
           failText: 'He takes fright and bolts down Tallow Street.',
         },
         { label: 'Send him on his way', effects: {}, resultText: 'He goes off down the street.' },
+        {
+          label: 'Call them back',
+          detail: 'The squad stays home and the job goes back on the board. Their pack returns to the stores. Squad morale −3.',
+          effects: { mission: { callBack: true } },
+          resultText: 'The squad unpacks and stays in the hall. The deserter goes back the way he came.',
+        },
       ];
     },
   },
@@ -115,6 +136,7 @@ export const FIELD_EVENTS: EventDef[] = [
           resultText: 'The squad rides out with orders to lose the riders on the road.',
         },
         { label: 'Let them follow', detail: 'The enemy will be expecting them (the fights there will be harder).', effects: { mission: { chain: 1.1 }, log: 'Riders followed them from the yard all the way there. The enemy was expecting them.' }, resultText: 'The squad rides out with the two riders behind them.' },
+        callBack(),
       ];
     },
   },
@@ -127,6 +149,7 @@ export const FIELD_EVENTS: EventDef[] = [
     choices: [
       { label: 'Hire the guide', detail: '−25 silver. The squad arrives fresher and better placed (the fights a little easier).', requires: { crowns: 25 }, effects: { crowns: -25, mission: { difficulty: 0.94, fatigue: -15 }, log: 'An old drover guided them by the back ways.' }, resultText: 'He finishes his drink and goes with the squad.' },
       { label: 'Decline', effects: {}, resultText: 'The squad will keep to the road.' },
+      callBack(),
     ],
   },
   {
@@ -138,6 +161,12 @@ export const FIELD_EVENTS: EventDef[] = [
     choices: [
       { label: 'Help him', detail: '−3 supplies. Renown +1. Squad fatigue +5.', requires: { supplies: 3 }, effects: { supplies: -3, renown: 1, mission: { fatigue: 5 }, log: 'Before they set out, they splinted a carter\'s leg, and they righted his wagon on the way past.' }, resultText: 'The squad splints his leg and says they will right his wagon on the way past. He promises to tell everyone at the market.' },
       { label: 'Leave him', effects: {}, resultText: 'The squad leaves without him.' },
+      {
+        label: 'Call them back',
+        detail: 'The squad stays home and the job goes back on the board. Their pack returns to the stores. Squad morale −3.',
+        effects: { mission: { callBack: true } },
+        resultText: 'The squad unpacks and stays in the hall. The carter limps off to find help at the market.',
+      },
     ],
   },
   {
@@ -181,6 +210,14 @@ export const FIELD_EVENTS: EventDef[] = [
           effects: { mission: { chain: 1.1 } },
           resultText: s.flags.isbet_betrayed ? 'The Hobbs are out of town by noon. Isbet rides past the hall door without looking at it.' : 'The Hobbs are out of town by noon.',
         },
+        {
+          label: 'Call them back',
+          detail: 'The squad stays home and Hobb & Daughters take the job (their renown +1). The squad\'s pack returns to the stores. Squad morale −3.',
+          effects: { mission: { callBack: true, rivalTakes: true } },
+          resultText: s.flags.isbet_betrayed
+            ? 'The squad unpacks and stays in the hall. The Hobbs leave for the job by noon. Isbet rides past the hall door without looking at it.'
+            : 'The squad unpacks and stays in the hall. The Hobbs leave for the job by noon.',
+        },
       ];
     },
   },
@@ -193,6 +230,7 @@ export const FIELD_EVENTS: EventDef[] = [
     choices: (s, m) => [
       { label: 'Tell them to push on', detail: 'Everyone arrives tired (fatigue +15).', effects: { mission: { fatigue: 15 }, log: 'They marched through the storm, as ordered.' }, resultText: 'They set off into the weather.' },
       { label: 'Tell them to shelter and wait', detail: `One week's delay. Costs ${squadOf(s, missionOf(s, m)).length} supplies.`, effects: { mission: { delay: 1, supplies: -squadOf(s, missionOf(s, m)).length }, log: 'They sat out the storm in a shepherd\'s hut, as ordered.' }, resultText: 'The drover tells them where to find a shepherd\'s hut on the way.' },
+      callBack(),
     ],
   },
   {
@@ -207,6 +245,7 @@ export const FIELD_EVENTS: EventDef[] = [
     choices: [
       { label: 'Follow the tracks', detail: 'Reveals what the squad will face, and the fights there are a little easier. Fatigue +10.', effects: { mission: { reveal: true, chain: 0.9, fatigue: 10 }, log: 'They spent a day on the tracks the tinker had seen, and learned what they were walking into.' }, resultText: 'The tinker draws them a map of where he saw the tracks.' },
       { label: 'Stay on schedule', effects: {}, resultText: 'They will go straight to the job.' },
+      callBack(),
     ],
   },
   {
@@ -216,8 +255,10 @@ export const FIELD_EVENTS: EventDef[] = [
     cooldown: 999,
     npcs: ['fenn'],
     member: (s, m) => onRoad(s, m) && !!s.flags.silver_abandoned && missionOf(s, m)?.contract.expedition?.site === 'anselm',
-    text: (_s, m) =>
-      `A carter in from the coast road tells ${first(m)} that the Crown's wagons are still at Wenmouth ford. The Treasury's guard took them that far to meet the escort the Crown had hired, and the escort never came. When the ships had sailed, the guard took the silver back to the vault. The empty wagons are still there, with a Treasury clerk living in one of them. Nobody has ordered him home.`,
+    text: (s, m) =>
+      seenBefore(s, 'field_crown_wagons')
+        ? `The carter from the coast road is back with the same news for ${first(m)}: the Crown's empty wagons are still at Wenmouth ford, and the Treasury clerk is still living in one of them.`
+        : `A carter in from the coast road tells ${first(m)} that the Crown's wagons are still at Wenmouth ford. The Treasury's guard took them that far to meet the escort the Crown had hired, and the escort never came. When the ships had sailed, the guard took the silver back to the vault. The empty wagons are still there, with a Treasury clerk living in one of them. Nobody has ordered him home.`,
     choices: [
       {
         label: 'Bring the clerk home',
@@ -230,6 +271,12 @@ export const FIELD_EVENTS: EventDef[] = [
         effects: {},
         resultText: 'The squad will leave the clerk at the ford.',
       },
+      {
+        label: 'Call them back',
+        detail: 'The squad stays home and the job goes back on the board. Their pack returns to the stores. Squad morale −3.',
+        effects: { mission: { callBack: true } },
+        resultText: 'The squad unpacks and stays in the hall. The clerk stays at the ford.',
+      },
     ],
   },
   {
@@ -240,7 +287,9 @@ export const FIELD_EVENTS: EventDef[] = [
     npcs: ['fenn'],
     member: (s, m) => onRoad(s, m) && !!s.flags.fenn_ally,
     text: (s, m) =>
-      `A clerk from the Treasury is in the yard with a writ under the Lord Treasurer's seal. Fenn heard at the table that your people are going to ${placeOf(s, m)}, and the writ lets them change horses at the Crown's post-houses on the way. The post-riders wear the Crown's colors, so the Lower Town will see ${first(m)}'s squad riding with them.`,
+      seenBefore(s, 'field_writ')
+        ? `The Treasury clerk is back with the same request. Fenn's writ still lets your people change horses at the Crown's post-houses on the way to ${placeOf(s, m)}, and the Lower Town will see ${first(m)}'s squad riding with the Crown's post-riders.`
+        : `A clerk from the Treasury is in the yard with a writ under the Lord Treasurer's seal. Fenn heard at the table that your people are going to ${placeOf(s, m)}, and the writ lets them change horses at the Crown's post-houses on the way. The post-riders wear the Crown's colors, so the Lower Town will see ${first(m)}'s squad riding with them.`,
     choices: [
       {
         label: 'Take the writ',
@@ -252,6 +301,12 @@ export const FIELD_EVENTS: EventDef[] = [
         label: 'Thank Fenn and walk',
         effects: {},
         resultText: 'The clerk takes the writ back. He says Fenn will understand.',
+      },
+      {
+        label: 'Call them back',
+        detail: 'The squad stays home and the job goes back on the board. Their pack returns to the stores. Squad morale −3.',
+        effects: { mission: { callBack: true } },
+        resultText: 'The squad unpacks and stays in the hall. The clerk takes the writ back to the Treasury.',
       },
     ],
   },

@@ -2,6 +2,45 @@
 
 Newest first. Each entry says what changed for a player, why (quoting the owner's feedback where it came from playtesting), and what was and wasn't checked. The live site is https://creebe.github.io/ledger-and-blade/ and is only republished on the owner's word; each entry notes whether it is live.
 
+## v0.20.3 (2026-12-15): Odds at the door, "Call them back", a clearer verdict bar, and clean-up
+Built as v0.19.3 and merged after v0.20.2.
+- **Odds at the door.** When a scene at the door asks for the squad's last order, the card shows the odds as they stand and what each order does to them ("After this order: job done 28%, chance of a death 65%"). The scene's ending and the squad's card in the Field show the odds after the order.
+- **"Call them back."** Every door scene can now call the squad back. The pack goes back to the stores, the job goes back on the board, and each member loses 3 morale. In a job's last week the choice warns that the job will expire. Calling back from *Hobb's People Are Packing* hands Hobb & Daughters the job. A once-a-game scene that you call back from can come up again, with an opening that says it's the same request. Each person left in the yard gets a line saying what they do.
+- **Every verdict looks different.** In "The odds", each verdict has its own shade and texture, and Failure is red.
+- **American spelling** fixes the style check found (pries, afterward). A few lines are plainer.
+- **For the team:** the style checker skips initials, numbers in words and lines marked as a character's voice; the sim names its bots (careful is caution 0.5); styles.css is split into 18 files by area.
+- **Why:** follow-ups from v0.16.0 (the odds left out door scenes; neighbouring tiers shared colors), and main's decision that new odds should lead to a real choice.
+- **Checked:** `npm run check` (125 tests with main merged; story checker clean, 0 banned terms) and the build. Sim unchanged (careful 74%). The fingerprint changes only through text. The split styles build byte-identical CSS. Engine, UI, writing and plain-words reviewers, and the story-path auditor (`docs/reports/path-audit-field.md`: 1 major fixed).
+- **Not live.**
+
+## v0.20.2 (2026-12-15): The story shows up on expeditions
+Expedition logs used to read the same whatever happened in the story. Reacting to story facts was an owner item deferred earlier and now on the roadmap.
+- **58 story lines on trips,** at four points: setting out, starting work at the site, the first group the squad meets, and the walk home. Each line is tied to a story fact and sometimes to the world as well: a beaten boss, a feud, Lower Town unrest, who is alive. Examples: the squad passes the Copper Kettle, where the guild paid out the Cassel Ford pensions; Elsie Varley's dye shop is still open, or empty, depending on how you collected her debt for Orme.
+- **Same outcomes.** The lines are chosen when the squad leaves and use none of the trip's random draws. With text blanked, the fingerprint and the sim are identical.
+- **Saves:** version 17. Trips already out get no story lines.
+- **Checked:** `npm run check` (112 tests with main merged; story checker clean, 0 banned terms) and the build; sim careful 74%. Engine, story, writing and plain-words reviewers, and the story-path auditor (`docs/reports/path-audit-dive-facts.md`). The auditor moved some lines behind scene conditions, so that Marta's share is no longer announced on the trip sent to kill her. Samples: `docs/playtest/dive-facts-samples.md`.
+- **Found, for later:** a rules bug where a raid on the Hobbs' own shipment still pays them their quarter share. It's a separate fix, because it changes outcomes.
+- **Not live.**
+
+## v0.20.1 (2026-12-15): Pressure in years two to four
+A four-year sim (`npm run sim:arc`) showed that a guild that survives year one grows rich with nothing to spend on (median 7,870 silver at week 96, 12,527 at week 144), almost never dies afterwards, and the Debt clocks sit at 100 from week 72. Main asked for a balance pass before Act II.
+- **License dues.** From the second year the Treasury charges a weekly due of 3.5% of what the guild holds above 1,000 silver, counting unsold loot. Treasury standing of 30 or more takes a quarter off. Shown in weekly costs, the ledger projection, the End Week sheet, Help and the Treasury's perks.
+- **The Debt clocks swing instead of pinning.** From the second year they relax toward resting levels, and the Crown's payment day at the end of each season moves them: the Crown pays (Late payments −8, Coin Trust +2) when Late payments is below 62, or misses (Leverage +4, Unrest +3). Council decrees that cut Late payments make it pay.
+- **Year one is unchanged** (identical play to v0.20.0 for 47 weeks).
+- **Checked:** 1,000 games per bot. Careful bot: year 1 69.3%; year 2 90.9% (was 91.8%); year 3 96.8%; year 4 95.6%; median silver 3,781 at week 96 and 3,739 at week 144; clocks at week 72: 68 / 65 / 63 / 37, all inside ARC §8.3. Feud and war rates unchanged. `npm run check` (102 tests), build, writing, engine, UI, systems and balance reviewers. Door-scene foe scaling measured (equal to one threat point), not changed.
+- **Not checked:** a real phone. Year 3 stays above its target until Act III's blockade exists.
+- Main re-ran `npm run check` (105 tests), the build and the sim on the merged result.
+- **Not live.** The site stays at v0.19.1 until the owner has read the recap.
+
+## v0.19.2 (2026-12-15): Two special reviewers, and the first full story audit
+The owner asked for "a special agent [to] review writing style to enforce plain terms and words we've already decided on" and another to "play through all combinations of our story choices and review if they are logical, consistent, interesting, worth a player's time and emotional investment".
+- **Plain-words reviewer** (`.claude/agents/plain-words-reviewer.md`), backed by a banned-terms check in `npm run check`. A decided-against term in player text (crowns, Weighhouse, Exchequer, charter, arrears, payday, British spellings) now fails the build.
+- **Story-path auditor** (`.claude/agents/story-path-auditor.md`) and `npm run paths`. Every route through every scene, following facts across threads, is written to `docs/reports/story-paths.md`.
+- **First audit of v0.19.1:** 14 threads, 63 scenes, 803 routes and 150 thread-end combinations. It found 86 problems (2 critical, 9 major, 55 minor, 20 notes); 31 are fixed here and 55 go to the audit-fixes workstream. Plain words made 38 fixes, mostly introducing a name the first time you meet it, and 9 British spellings were corrected ("Healing Draft", Coldharbor).
+- **Fixes in play:** two Hobb scenes can no longer fire after Marta is dead, and four backer payoff scenes now show all their choices in the story export.
+- **Checked:** `npm run check` (95 tests, 0 banned terms) and the build. With text blanked, the fingerprint matches v0.19.1. Main re-ran both checks and the sim (careful 74%).
+- **Not live.** The site stays at v0.19.1 until the owner has read the full recap.
+
 ## v0.19.1 (2026-12-04): Gil Hendry
 - **The old soldiers' spokesman is now Gil Hendry** (was Hamo Prentice), the owner's pick from four proposed names.
 - **Backer characters' names** (Gil, Tobin, Matthias, Nan, Mirela, Amos and their surnames) are now on the list random recruits can never draw, so a recruit can't share a name with one of them.

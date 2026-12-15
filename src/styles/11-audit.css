@@ -1,0 +1,355 @@
+/* ---------- v0.11: UI audit follow-ups ---------- */
+/* toast: above the End Week bar in play; over the sheet header when a sheet is open */
+.toast.in-game {
+  top: auto;
+  bottom: calc(var(--nav-h) + 64px + env(safe-area-inset-bottom));
+}
+.toast.over-sheet {
+  top: calc(8px + var(--safe-top));
+}
+
+/* top bar: number on top, a label under it in the first season */
+.res {
+  flex-direction: column;
+  gap: 0;
+}
+.res-v {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.res .res-l {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  line-height: 1.1;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.res .res-v span {
+  opacity: 1;
+}
+
+/* the End Week bar's "N to check" opens the warnings */
+.endweek-check {
+  background: none;
+  border: none;
+  padding: 8px 0;
+  color: var(--mid);
+  font: inherit;
+  font-size: var(--fs-s);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* the order chip on a Roster row: its own tap target inside the card */
+.order-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: var(--fs-s);
+  cursor: pointer;
+}
+.order-chip:active {
+  background: var(--paper);
+}
+/* a member laid up can't take orders: the chip says why, at full strength, and explains on tap */
+.order-chip.order-chip-resting,
+.order-chip.order-chip-resting.is-blocked {
+  opacity: 1;
+  border-style: dashed;
+  color: var(--ink-2);
+}
+.order-chip-wrap {
+  display: inline-flex;
+}
+/* the roster's profession line and order chip: at 360 px a long chip drops to its own line, still on the right, rather than breaking mid-label */
+.member-row-orders {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.member-row-orders > .meta,
+.member-row-orders > .order-chip,
+.member-row-orders > .order-chip-wrap {
+  white-space: nowrap;
+}
+.member-row-orders > .order-chip,
+.member-row-orders > .order-chip-wrap {
+  margin-left: auto;
+}
+.member-resting .icon {
+  vertical-align: -2px;
+}
+.orders-who {
+  margin-bottom: 8px;
+}
+
+/* Contracts: squads in the field as one-line rows */
+.mission-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 9px 12px;
+  margin-bottom: 8px;
+  color: inherit;
+  font: inherit;
+}
+.mission-row-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.mission-row-main b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mission-row-dots {
+  display: inline-flex;
+  gap: 3px;
+  flex: none;
+}
+.mission-row-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--muted);
+}
+.mission-row-dots i.done {
+  background: var(--muted);
+}
+.mission-row-dots i.current {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.mission-row-dots i.r-strong,
+.mission-row-dots i.r-success {
+  background: var(--good);
+  border-color: var(--good);
+}
+.mission-row-dots i.r-fail {
+  background: var(--mid);
+  border-color: var(--mid);
+}
+.mission-row-dots i.r-severe {
+  background: var(--bad);
+  border-color: var(--bad);
+}
+.mission-collapse {
+  display: block;
+  margin: 0 0 4px auto;
+}
+
+/* Hall: alerts that lead somewhere, and the loan line in the ledger */
+.alerts li.has-target {
+  padding: 0;
+  overflow: hidden;
+}
+.alert-go {
+  width: 100%;
+  text-align: left;
+  border: none;
+  border-radius: 0;
+  box-shadow: none !important;
+  padding: 9px 10px;
+  color: inherit;
+  font: inherit;
+}
+.loan-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  margin: 8px 0 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: var(--fs-m);
+}
+
+/* Realm sub-tabs: a dot when something waits on that tab */
+.seg-l {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.seg-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* planner: the Squad heading carries the Best squad button */
+.planner-squad-head {
+  margin-top: 12px;
+  border-bottom: none;
+}
+.planner-squad-head .subhead {
+  margin: 0;
+}
+
+/* a card's own heading inside a panel (notes card, faction and rival cards) */
+.card-title {
+  color: var(--ink);
+  font-size: var(--fs-body);
+}
+.guide-card .card-title {
+  font-size: var(--fs-lead);
+}
+
+/* neutral progress bars: XP, construction, notes */
+.progress-fill {
+  background: var(--ink-2);
+}
+.xp-track {
+  margin: 4px 0;
+}
+
+/* scenes: a talk choice carries a speech icon */
+.choice-talk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.exchange .you .icon {
+  vertical-align: -1px;
+}
+
+/* week report: routine changes are neutral */
+.delta-chip.flat {
+  color: var(--ink-2);
+  border-color: var(--line);
+}
+.report-date {
+  margin: 0 0 6px;
+}
+
+/* bigger hit areas for small controls, without changing how they look */
+.tag,
+.bar-btn,
+.th-btn,
+.link-btn,
+.res,
+.ap-chip,
+.endweek-check {
+  position: relative;
+}
+.tag::before,
+.bar-btn::before,
+.th-btn::before,
+.link-btn::before,
+.res::before,
+.ap-chip::before,
+.endweek-check::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 44px;
+  min-height: 100%;
+  transform: translateY(-50%);
+}
+/* where small controls sit close together, the padding must not reach into a
+   neighbour, or a tap lands on the wrong control. Tags wrap in rows: grow the
+   row gap a little and pad each tag only into half of it. */
+.tags {
+  row-gap: 8px;
+}
+.tag::before {
+  top: -4px;
+  bottom: -4px;
+  height: auto;
+  min-height: 0;
+  transform: none;
+}
+/* matrix headers: pad upward only, never over the first member row */
+.th-btn::before {
+  top: auto;
+  bottom: 0;
+  transform: none;
+}
+/* an alert or a note that scrolls to a section stops below the fixed top bar */
+[data-guide] {
+  scroll-margin-top: calc(112px + var(--safe-top));
+}
+/* the top bar's Journal and Menu buttons win over the resource padding below them */
+.topbar .icon-btn {
+  position: relative;
+  z-index: 1;
+}
+
+/* the End Week bar: keep the check label on one line beside the notes nudge */
+.endweek-info {
+  min-width: 0;
+  align-items: center;
+}
+.endweek-check {
+  white-space: nowrap;
+}
+.endweek-info .guide-nudge {
+  min-width: 0;
+  flex-shrink: 1;
+}
+/* the resource labels need the full width of each chip */
+.resources.labelled .res {
+  padding-left: 0;
+  padding-right: 0;
+}
+.resources.labelled {
+  gap: 3px;
+}
+
+/* the toast keeps its centring while it rises in */
+.toast {
+  animation: toastrise 0.2s;
+}
+@keyframes toastrise {
+  from {
+    transform: translate(-50%, 30px);
+    opacity: 0;
+  }
+}
+/* order chip: a full-size hit area like the other small controls */
+.order-chip {
+  position: relative;
+  min-height: 34px;
+}
+.order-chip::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
+}
+/* "Influence" must fit under its number at 360 px */
+.resources.labelled .res-l {
+  letter-spacing: -0.03em;
+}
+/* planner: two columns on phones so professions and warnings like Exhausted are not cut */
+@media (max-width: 420px) {
+  .member-pick {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+

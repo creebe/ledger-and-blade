@@ -6,7 +6,7 @@
 import { chance, pick } from '../core/rng';
 import { level } from '../economy/buildings';
 import { RIVALS } from '../data/factions';
-import type { GameState, Member, RivalId, RivalPlan } from '../core/types';
+import type { Contract, GameState, Member, RivalId, RivalPlan } from '../core/types';
 import { addDispatch, clamp, living } from '../core/util';
 import { applyStanding, spend } from '../core/effects';
 import { describeHostile, executeHostile, hostilePlan, inTruce } from './war';
@@ -148,14 +148,18 @@ function executeOne(state: GameState, id: RivalId) {
   }
   // opportunistic: contested contracts about to expire are taken
   for (const c of [...state.board]) {
-    if (c.contestedBy === id && c.expiresWeek <= state.week && chance(state, id === 'hobbs' ? 0.5 : 0.25)) {
-      state.board = state.board.filter((x) => x.id !== c.id);
-      r.renown += 1;
-      r.contractsWon += 1;
-      addDispatch(state, 'rival', `${name} took "${c.title}"`, ['It was about to expire, so they took it.']);
-    }
+    if (c.contestedBy === id && c.expiresWeek <= state.week && chance(state, id === 'hobbs' ? 0.5 : 0.25)) rivalTakesContract(state, id, c, 'It was about to expire, so they took it.');
   }
   r.aggression = clamp(r.aggression + (state.renown > r.renown ? 0.02 : -0.01), 0.1, 1);
+}
+
+/** A rival takes a job off the board: it's gone, and the rival gains 1 renown and a job won. */
+export function rivalTakesContract(state: GameState, id: RivalId, c: Contract, why: string) {
+  const r = state.rivals[id];
+  state.board = state.board.filter((x) => x.id !== c.id);
+  r.renown += 1;
+  r.contractsWon += 1;
+  addDispatch(state, 'rival', `${RIVALS[id].name} took "${c.title}"`, [why]);
 }
 
 export function executeRival(state: GameState) {

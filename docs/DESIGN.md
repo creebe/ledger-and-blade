@@ -214,6 +214,8 @@ The realm's position is tracked by **world clocks** that advance every week and 
 - **Unrest**: how close the Lower Town is to open revolt.
 - **Coin Trust**: whether people still trust the Crown Penny. Debasement makes it fall, which raises market prices.
 
+> **Implemented (v0.20.1):** in year one the clocks drift as before. From year two they relax toward resting levels instead of sitting at a limit, and the Crown's payment day at the end of each season moves them: paid (Late payments down, Coin Trust up) or missed (Leverage and Unrest up). The numbers are in `core/tuning.ts`, "Years two to four".
+
 The guild can play every side: collect for the bank, smuggle for the Mudlarks, guard Exchequer silver convoys, or hide the Fourteen's treasures from foreclosure. Different sides pay best at different times.
 
 ## 10. Rival Guilds
