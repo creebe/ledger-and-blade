@@ -112,9 +112,10 @@ describe('expedition odds', () => {
 
 describe('odds at the door', () => {
   /** A game with a squad just sent and a door scene of the given kind waiting, or undefined. */
-  function atTheDoor(defId: string) {
+  function atTheDoor(defId: string, setup?: (s: GameState) => void) {
     for (let seed = 1; seed < 800; seed++) {
       const s = newGame(seed);
+      setup?.(s);
       s.pendingEvents = [];
       for (let w = 0; w < 3; w++) {
         advanceWeek(s);
@@ -208,5 +209,31 @@ describe('odds at the door', () => {
     d.s.week += 1;
     expect(planBlocked(d.s, d.ms.contract, d.ms.plan) ?? '').not.toMatch(/next week/);
     for (const [k, n] of Object.entries(pack)) if (k !== 'food') expect(d.s.stores[k as keyof typeof stores]).toBe((stores[k as keyof typeof stores] ?? 0) + (n ?? 0));
+  });
+
+  it('calling back from the Hobbs race gives them the job', () => {
+    const d = atTheDoor('field_rivals')!;
+    expect(d).toBeDefined();
+    const renown = d.s.rivals.hobbs.renown;
+    const won = d.s.rivals.hobbs.contractsWon;
+    const i = d.ev.choices.findIndex((c) => c.label === 'Call them back');
+    expect(d.ev.choices[i].effects.mission?.rivalTakes).toBe(true);
+    expect(resolveEvent(d.s, d.ev.uid, i)).toBeUndefined();
+    expect(d.s.board.some((c) => c.id === d.ms.contract.id)).toBe(false);
+    expect(d.s.rivals.hobbs.renown).toBe(renown + 1);
+    expect(d.s.rivals.hobbs.contractsWon).toBe(won + 1);
+  });
+
+  it('a once-a-game door scene called back from can come up again', () => {
+    const d = atTheDoor('field_writ', (s) => (s.flags.fenn_ally = true))!;
+    expect(d).toBeDefined();
+    expect(d.s.eventWeeks.field_writ).toBe(d.s.week);
+    const i = d.ev.choices.findIndex((c) => c.label === 'Call them back');
+    expect(resolveEvent(d.s, d.ev.uid, i)).toBeUndefined();
+    expect(d.s.eventWeeks.field_writ).toBeUndefined();
+    // an ordinary door scene stays on its cooldown
+    const e = atTheDoor('field_guide')!;
+    expect(resolveEvent(e.s, e.ev.uid, e.ev.choices.findIndex((c) => c.label === 'Call them back'))).toBeUndefined();
+    expect(e.s.eventWeeks.field_guide).toBe(e.s.week);
   });
 });

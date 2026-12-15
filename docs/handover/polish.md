@@ -48,7 +48,11 @@ Main's brief (2026-12-15) listed six small open items from the backlog and the o
 
 ## What's open
 
-- **"Call them back": loose ends for the owner** (from the story review).
+- **"Call them back": main's decisions are built** (`HEAD`).
+  - In the Hobbs race, the Hobbs take the job: renown +1 and a job won, the existing rule for a rival taking a job. No feud change exists for a rival winning, so none was added.
+  - Once-a-game scenes are un-fired when the squad is called back.
+  - The carter, the deserter and the clerk each get a result line. The carter "limps off to find help at the market", not "drives on", because his wagon is overturned on the road.
+- **Earlier notes from the story review, kept for the record:**
   - In *Hobb's People Are Packing*, calling back leaves the Hobbs' race without effect: the job just goes back on our board.
   - *The Crown's Wagons* and *A Treasury Writ* fire once a game, so calling back from them uses them up.
   - The carter, the deserter and the Treasury clerk are left in the yard without a line.

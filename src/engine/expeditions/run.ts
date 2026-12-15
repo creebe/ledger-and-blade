@@ -13,6 +13,7 @@ import { triggerDoorScene } from '../story/scenes';
 import { addRecord } from '../missions/narrative';
 import { raiseFeud, resolveOperation } from '../rivals/war';
 import { FEUD_CONTESTED } from '../core/tuning';
+import { rivalTakesContract } from '../rivals/rival';
 import { chance, uid } from '../core/rng';
 import type { Approach, Contract, GameState, MaterialId, Member, Mission, MissionReport, OutcomeTier } from '../core/types';
 import { addDispatch, clamp, living } from '../core/util';
@@ -278,7 +279,7 @@ function standDown(s: GameState, ms: Mission) {
  * "Call them back", the last choice of a door scene: Call off's rules, plus the morale a squad
  * withdrawn at the door loses (−3 each).
  */
-export function callBackAtDoor(s: GameState, ms: Mission) {
+export function callBackAtDoor(s: GameState, ms: Mission, rivalTakes = false) {
   if (ms.sealed || ms.report) return;
   for (const id of ms.memberIds) {
     const m = s.members.find((x) => x.id === id);
@@ -288,6 +289,9 @@ export function callBackAtDoor(s: GameState, ms: Mission) {
   }
   s.eventWeeks[calledBackKey(ms.contract.id)] = s.week;
   standDown(s, ms);
+  // the rival racing for the job goes without us (Hobb's People Are Packing)
+  const rival = ms.contract.contestedBy;
+  if (rivalTakes && rival && s.board.some((c) => c.id === ms.contract.id)) rivalTakesContract(s, rival, ms.contract, `Your squad was called back at the door, so they took it.`);
 }
 
 function returnPack(s: GameState, pack: Partial<Record<SupplyId, number>>) {

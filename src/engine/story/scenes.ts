@@ -300,7 +300,7 @@ export function applyEventEffect(state: GameState, e: EventEffect, ev: GameEvent
   }
   if (e.mission || e.log) {
     const ms = ev.missionId ? state.missions.find((m) => m.id === ev.missionId) : undefined;
-    if (ms) applyMissionEffect(state, ms, e, lines);
+    if (ms) applyMissionEffect(state, ms, e, lines, ev);
   }
   for (const x of [e.npc, ...(e.npcs ?? [])]) {
     if (!x) continue;
@@ -325,10 +325,12 @@ export function applyEventEffect(state: GameState, e: EventEffect, ev: GameEvent
   }
 }
 
-function applyMissionEffect(state: GameState, ms: GameState['missions'][number], e: EventEffect, lines: string[]) {
+function applyMissionEffect(state: GameState, ms: GameState['missions'][number], e: EventEffect, lines: string[], ev: GameEvent) {
   const x = e.mission ?? {};
   if (x.callBack) {
-    callBackAtDoor(state, ms);
+    callBackAtDoor(state, ms, !!x.rivalTakes);
+    // a once-a-game door scene that was called back from hasn't been used: it can come up on a later trip
+    if ((FIELD_EVENTS.find((d) => d.id === ev.defId)?.cooldown ?? 0) >= 999) delete state.eventWeeks[ev.defId];
     return;
   }
   const squad = squadOf(state, ms);

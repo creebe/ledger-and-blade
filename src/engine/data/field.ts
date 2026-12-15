@@ -90,7 +90,12 @@ export const FIELD_EVENTS: EventDef[] = [
           failText: 'He takes fright and bolts down Tallow Street.',
         },
         { label: 'Send him on his way', effects: {}, resultText: 'He goes off down the street.' },
-        callBack(),
+        {
+          label: 'Call them back',
+          detail: 'The squad stays home and the job goes back on the board. Their pack returns to the stores. Squad morale −3.',
+          effects: { mission: { callBack: true } },
+          resultText: 'The squad unpacks and stays in the hall. The deserter goes back the way he came.',
+        },
       ];
     },
   },
@@ -150,7 +155,12 @@ export const FIELD_EVENTS: EventDef[] = [
     choices: [
       { label: 'Help him', detail: '−3 supplies. Renown +1. Squad fatigue +5.', requires: { supplies: 3 }, effects: { supplies: -3, renown: 1, mission: { fatigue: 5 }, log: 'Before they set out, they splinted a carter\'s leg, and they righted his wagon on the way past.' }, resultText: 'The squad splints his leg and rights his wagon. He promises to tell everyone at the market.' },
       { label: 'Leave him', effects: {}, resultText: 'The squad leaves without him.' },
-      callBack(),
+      {
+        label: 'Call them back',
+        detail: 'The squad stays home and the job goes back on the board. Their pack returns to the stores. Squad morale −3.',
+        effects: { mission: { callBack: true } },
+        resultText: 'The squad unpacks and stays in the hall. The carter limps off to find help at the market.',
+      },
     ],
   },
   {
@@ -194,7 +204,12 @@ export const FIELD_EVENTS: EventDef[] = [
           effects: { mission: { chain: 1.1 } },
           resultText: s.flags.isbet_betrayed ? 'The Hobbs are out of town by noon. Isbet rides past the hall door without looking at it.' : 'The Hobbs are out of town by noon.',
         },
-        callBack(),
+        {
+          label: 'Call them back',
+          detail: 'The squad stays home and Hobb & Daughters take the job (their renown +1). The squad\'s pack returns to the stores. Squad morale −3.',
+          effects: { mission: { callBack: true, rivalTakes: true } },
+          resultText: 'The squad unpacks and stays in the hall. The Hobbs leave for the job by noon.',
+        },
       ];
     },
   },
@@ -270,7 +285,12 @@ export const FIELD_EVENTS: EventDef[] = [
         effects: {},
         resultText: 'The clerk takes the writ back. He says Fenn will understand.',
       },
-      callBack(),
+      {
+        label: 'Call them back',
+        detail: 'The squad stays home and the job goes back on the board. Their pack returns to the stores. Squad morale −3.',
+        effects: { mission: { callBack: true } },
+        resultText: 'The squad unpacks and stays in the hall. The clerk takes the writ back to the Treasury.',
+      },
     ],
   },
 ];
