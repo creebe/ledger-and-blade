@@ -49,4 +49,19 @@ describe('story-path audit fixes', () => {
     }
     expect(cond('volunteer', s)).toBe(false);
   });
+
+  it('Dagny comes to the hall after every riot outcome, with an opening for each', () => {
+    const def = EVENT_DEFS.dagny_brother;
+    const texts = new Set<string>();
+    for (const riot of ['riot_fed', 'riot_held', 'riot_broken', 'riot_barred'] as const) {
+      const s = newGame(7);
+      s.flags[riot] = true;
+      if (riot === 'riot_fed') s.flags.met_dagny = s.flags.dagny_friend = true;
+      expect(def.condition?.(s) ?? true).toBe(true);
+      texts.add((def.text as (s: GameState) => string)(s));
+      const choices = (def.choices as (s: GameState) => { effects: { flags?: string[] } }[])(s);
+      for (const c of choices) expect(riot === 'riot_fed' || c.effects.flags?.includes('met_dagny')).toBe(true);
+    }
+    expect(texts.size).toBe(4);
+  });
 });

@@ -1,6 +1,10 @@
 // The wider cast of Act I: a face for every faction and rival, and follow-ups
 // that react to what the guild did earlier. See docs/STORY.md, sections 4 and 5.
 import type { EventChoice, GameState, Member } from '../core/types';
+import type { FactId } from './facts';
+
+/** Met Dagny already. A save from before v0.19.4 has dagny_contact or dagny_friend but no met_dagny. */
+const metDagny = (s: GameState) => !!(s.flags.met_dagny || s.flags.dagny_contact || s.flags.dagny_friend);
 import type { EventDef } from './events';
 import { epithetOptions, signatureOptions, SIGNATURES } from '../people/legends';
 
@@ -355,41 +359,55 @@ export const CAST_STORY: EventDef[] = [
     after: ['bread_riot'],
     window: [11, 15],
     chance: 0.5,
-    condition: (s) => !!(s.flags.dagny_contact || s.flags.dagny_friend),
     title: 'Dagny Asks',
     speaker: 'Dagny Fell',
+    // Every riot outcome leads here. A guild that fed the crowd already knows her; any other guild meets her now,
+    // and how it handled the riot sets how she starts with it.
     text: (s) =>
-      "Dagny comes in without knocking.\n\n" +
-      '"My idiot brother Ansel got caught under the chain with a boatload of wool. The bank\'s toll-men have him in the chain-house. In ten days they send him to the galleys at Anselm."\n\n"I hate asking for help. I\'m asking."' +
-      (s.flags.dagny_friend ? ' "You helped us with the bread. I\'m hoping you\'ll help again."' : ''),
-    choices: (s) =>
-      [
+      (metDagny(s)
+        ? 'Dagny comes in without knocking.\n\n'
+        : 'A big woman with a cargo hook on her belt comes in without knocking. "Dagny Fell. I carry for the Porters\' Fraternity on the docks."\n\n') +
+      '"My idiot brother Ansel got caught under the chain with a boatload of wool. The bank\'s toll-men have him in the chain-house. When the next galley cart leaves for Anselm, he goes with it."\n\n' +
+      (metDagny(s)
+        ? '"I hate asking for help. I\'m asking."' + (s.flags.dagny_friend ? ' "You helped us with the bread. I\'m hoping you\'ll help again."' : '')
+        : s.flags.riot_held
+          ? '"Your people held the line in the bread market and nobody got hurt. The porters noticed. That\'s why I\'m asking you."'
+          : s.flags.riot_broken
+            ? '"Your people broke heads in the bread market for the Treasury. I haven\'t forgotten it. But the chain-house needs people who can break heads, and I know where to find yours."'
+            : '"You barred your doors when the Lower Town was rioting. Everyone on the river knows it. I\'m asking anyway, because nobody else will take the job."'),
+    choices: (s) => {
+      // how she starts with a guild she meets here: warmer after the held line, colder after the broken crowd or the barred doors
+      const start = metDagny(s) ? 0 : s.flags.riot_held ? 10 : s.flags.riot_broken ? -15 : -10;
+      const met: FactId[] = metDagny(s) ? [] : ['met_dagny'];
+      const cold = !metDagny(s) && !s.flags.riot_held;
+      return [
         {
           label: "We'll get him out.",
-          detail: 'Adds the story contract "Ansel Fell at the Chain". Success: Lower Town +10.',
-          effects: { unlockContract: 'ansel_chain', npc: { id: 'dagny', attitude: 10 } },
-          resultText: '"Right. I owe you."',
+          detail: 'Adds the story contract "Ansel Fell at the Chain". Success: Lower Town +10, and Dagny sends you news from the docks.',
+          effects: { unlockContract: 'ansel_chain', flags: met, npc: { id: 'dagny', attitude: start + 10 } },
+          resultText: cold ? '"Right. Get him out and we\'re square."' : '"Right. I owe you."',
         },
         !!s.flags.pask_deal && {
           label: 'Get him out, and ask Wenna Pask about the chain-house',
           detail: 'Adds the contract and reveals one of its dangers. Mudlarks +3.',
-          effects: { unlockContract: 'ansel_chain', revealContract: 'ansel_chain', standing: { mudlarks: 3 }, npc: { id: 'dagny', attitude: 10 } },
+          effects: { unlockContract: 'ansel_chain', revealContract: 'ansel_chain', standing: { mudlarks: 3 }, flags: met, npc: { id: 'dagny', attitude: start + 10 } },
           resultText: 'Two of Pask\'s cousins have been held in the chain-house. She draws you a plan of it.',
         },
         {
           label: 'Pay his fine',
-          detail: '−90 silver. Ansel is freed. Lower Town +6.',
+          detail: '−90 silver. Ansel is freed. Lower Town +6, and Dagny sends you news from the docks.',
           requires: { crowns: 90 },
-          effects: { crowns: -90, flag: 'ansel_freed', standing: { lowertown: 6 }, npc: { id: 'dagny', attitude: 15 } },
+          effects: { crowns: -90, flag: 'ansel_freed', flags: met, standing: { lowertown: 6 }, npc: { id: 'dagny', attitude: start + 15 } },
           resultText: "The toll-captain takes the fine and lets Ansel out. Dagny takes him home.",
         },
         {
           label: "We can't.",
           detail: 'Dagny −25, Lower Town −3.' + (s.flags.dagny_contact ? ' She stops sending you dock gossip.' : ''),
-          effects: { unflag: 'dagny_contact', standing: { lowertown: -3 }, npc: { id: 'dagny', attitude: -25 } },
-          resultText: '"I didn\'t think so."' + (s.flags.dagny_contact ? ' After that she stops sending you news from the docks.' : ''),
+          effects: { unflag: 'dagny_contact', flags: met, standing: { lowertown: -3 }, npc: { id: 'dagny', attitude: start - 25 } },
+          resultText: (cold ? '"I didn\'t expect anything else from you."' : '"I didn\'t think so."') + (s.flags.dagny_contact ? ' After that she stops sending you news from the docks.' : ''),
         },
-      ].filter(Boolean) as EventChoice[],
+      ].filter(Boolean) as EventChoice[];
+    },
   },
   {
     id: 'isbet_kettle',
@@ -602,7 +620,7 @@ export const CAST_RANDOM: EventDef[] = [
     condition: (s) => !!s.flags.bank_paid_loan && !s.flags.coster_squeezed,
     text: (s) =>
       "Alderman Coster comes to the hall.\n\n" +
-      '"I hear the bank holds part of your note now," he says. "I lent you that money when nobody else at the lender would.' +
+      '"I hear the bank paid off part of your note," he says. "I lent you that money when nobody else at the lender would.' +
       (s.flags.coster_terms ? ' I took twenty off it for you without being asked twice.' : s.flags.coster_job ? ' I gave you work.' : '') +
       ' I\'d like to know what I did wrong."',
     choices: [
@@ -616,7 +634,7 @@ export const CAST_RANDOM: EventDef[] = [
         label: 'Tell him the bank offered a better rate',
         detail: 'Lender −3, Coster −15',
         effects: { standing: { weighhouse: -3 }, npc: { id: 'coster', attitude: -15 } },
-        resultText: '"Their rate is better this quarter. Ask them what their favors cost you next quarter."',
+        resultText: '"Their rate is better this quarter. Next quarter, ask them what first call on your time is costing you."',
       },
     ],
   },

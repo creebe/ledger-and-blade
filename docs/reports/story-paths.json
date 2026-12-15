@@ -7,11 +7,11 @@
  "totals": {
   "threads": 14,
   "scenes": 63,
-  "routes": 817,
-  "outcomes": 291,
-  "combos": 160,
+  "routes": 840,
+  "outcomes": 303,
+  "combos": 166,
   "stuck": [],
-  "unseen": 62
+  "unseen": 70
  },
  "threads": [
   {
@@ -9208,7 +9208,7 @@
      "id": "fenn_tapestry",
      "title": "The Last Tapestry",
      "kind": "story",
-     "file": "src/engine/data/cast.ts:466",
+     "file": "src/engine/data/cast.ts:484",
      "trigger": [
       "Weeks 15–20",
       "after The Crown's Payment Day (`quarter_day`)",
@@ -9277,7 +9277,7 @@
              "contracts": [
               "last_tapestry"
              ],
-             "line": 484
+             "line": 502
             }
            ]
           }
@@ -9306,7 +9306,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 490
+             "line": 508
             }
            ]
           }
@@ -9331,7 +9331,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 497
+             "line": 515
             }
            ]
           }
@@ -9395,7 +9395,7 @@
              "contracts": [
               "last_tapestry"
              ],
-             "line": 484
+             "line": 502
             }
            ]
           }
@@ -9424,7 +9424,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 490
+             "line": 508
             }
            ]
           }
@@ -9449,7 +9449,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 497
+             "line": 515
             }
            ]
           }
@@ -9513,7 +9513,7 @@
              "contracts": [
               "last_tapestry"
              ],
-             "line": 484
+             "line": 502
             }
            ]
           }
@@ -9542,7 +9542,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 490
+             "line": 508
             }
            ]
           }
@@ -9567,7 +9567,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 497
+             "line": 515
             }
            ]
           }
@@ -9702,7 +9702,7 @@
      "id": "audit",
      "title": "The Treasury Audits",
      "kind": "follow-up",
-     "file": "src/engine/data/events.ts:701",
+     "file": "src/engine/data/events.ts:702",
      "trigger": [
       "when heat >= 30",
       "random draw, weight 4",
@@ -9734,7 +9734,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 709
+             "line": 710
             }
            ]
           },
@@ -9751,7 +9751,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 710
+             "line": 711
             }
            ]
           },
@@ -9768,7 +9768,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 710
+             "line": 711
             }
            ]
           },
@@ -9784,7 +9784,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 719
+             "line": 720
             }
            ]
           }
@@ -9798,7 +9798,7 @@
      "id": "fenn_letter",
      "title": "A Letter from Fenn",
      "kind": "follow-up",
-     "file": "src/engine/data/cast.ts:724",
+     "file": "src/engine/data/cast.ts:742",
      "trigger": [
       "when scene bread_riot has happened and scene silver_summons has happened",
       "needs alive: Lord Treasurer Aubrey Fenn",
@@ -9839,7 +9839,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 741
+             "line": 759
             }
            ]
           },
@@ -9855,7 +9855,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 742
+             "line": 760
             }
            ]
           }
@@ -9890,7 +9890,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 741
+             "line": 759
             }
            ]
           },
@@ -9906,7 +9906,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 742
+             "line": 760
             }
            ]
           }
@@ -9941,7 +9941,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 741
+             "line": 759
             }
            ]
           },
@@ -9957,7 +9957,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 742
+             "line": 760
             }
            ]
           }
@@ -9992,7 +9992,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 741
+             "line": 759
             }
            ]
           },
@@ -10008,7 +10008,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 742
+             "line": 760
             }
            ]
           }
@@ -10649,230 +10649,230 @@
       "ostranders_open": false
      },
      "routes": 675840,
-     "seen": 5,
-     "examples": [
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": true,
-      "silver_accepted": true,
-      "silver_bonus": false,
-      "silver_delivered": true,
-      "silver_lost": false,
-      "silver_abandoned": false,
-      "fenn_ally": false,
-      "tapestry_bought": true,
-      "ostranders_open": false
-     },
-     "routes": 168960,
-     "seen": 3,
-     "examples": [
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": true,
-      "silver_accepted": true,
-      "silver_bonus": false,
-      "silver_delivered": true,
-      "silver_lost": false,
-      "silver_abandoned": false,
-      "fenn_ally": true,
-      "tapestry_bought": false,
-      "ostranders_open": false
-     },
-     "routes": 337920,
-     "seen": 0,
-     "examples": [
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#2",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#2",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#2",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": true,
-      "silver_accepted": true,
-      "silver_bonus": false,
-      "silver_delivered": true,
-      "silver_lost": false,
-      "silver_abandoned": false,
-      "fenn_ally": true,
-      "tapestry_bought": true,
-      "ostranders_open": false
-     },
-     "routes": 84480,
-     "seen": 3,
-     "examples": [
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#2",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#2",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#2",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": true,
-      "silver_accepted": true,
-      "silver_bonus": false,
-      "silver_delivered": false,
-      "silver_lost": true,
-      "silver_abandoned": false,
-      "ostranders_open": true,
-      "fenn_ally": false,
-      "tapestry_bought": false
-     },
-     "routes": 337920,
-     "seen": 14,
-     "examples": [
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy failed",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy failed",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy failed",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": true,
-      "silver_accepted": true,
-      "silver_bonus": false,
-      "silver_delivered": false,
-      "silver_lost": true,
-      "silver_abandoned": false,
-      "ostranders_open": true,
-      "fenn_ally": false,
-      "tapestry_bought": true
-     },
-     "routes": 84480,
      "seen": 4,
      "examples": [
       [
        "charter#1",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": true,
+      "silver_accepted": true,
+      "silver_bonus": false,
+      "silver_delivered": true,
+      "silver_lost": false,
+      "silver_abandoned": false,
+      "fenn_ally": false,
+      "tapestry_bought": true,
+      "ostranders_open": false
+     },
+     "routes": 168960,
+     "seen": 4,
+     "examples": [
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": true,
+      "silver_accepted": true,
+      "silver_bonus": false,
+      "silver_delivered": true,
+      "silver_lost": false,
+      "silver_abandoned": false,
+      "fenn_ally": true,
+      "tapestry_bought": false,
+      "ostranders_open": false
+     },
+     "routes": 337920,
+     "seen": 0,
+     "examples": [
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#2",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#2",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#2",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": true,
+      "silver_accepted": true,
+      "silver_bonus": false,
+      "silver_delivered": true,
+      "silver_lost": false,
+      "silver_abandoned": false,
+      "fenn_ally": true,
+      "tapestry_bought": true,
+      "ostranders_open": false
+     },
+     "routes": 84480,
+     "seen": 3,
+     "examples": [
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#2",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#2",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#2",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": true,
+      "silver_accepted": true,
+      "silver_bonus": false,
+      "silver_delivered": false,
+      "silver_lost": true,
+      "silver_abandoned": false,
+      "ostranders_open": true,
+      "fenn_ally": false,
+      "tapestry_bought": false
+     },
+     "routes": 337920,
+     "seen": 13,
+     "examples": [
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy failed",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy failed",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy failed",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": true,
+      "silver_accepted": true,
+      "silver_bonus": false,
+      "silver_delivered": false,
+      "silver_lost": true,
+      "silver_abandoned": false,
+      "ostranders_open": true,
+      "fenn_ally": false,
+      "tapestry_bought": true
+     },
+     "routes": 84480,
+     "seen": 5,
+     "examples": [
+      [
+       "charter#1",
        "silver_summons#3 + silver_convoy failed",
        "quarter_day#1",
        "fenn_tapestry#2",
@@ -10913,7 +10913,7 @@
       "ostranders_open": false
      },
      "routes": 675840,
-     "seen": 19,
+     "seen": 18,
      "examples": [
       [
        "charter#1",
@@ -11089,7 +11089,7 @@
       "ostranders_open": false
      },
      "routes": 675840,
-     "seen": 2,
+     "seen": 3,
      "examples": [
       [
        "charter#1",
@@ -11177,7 +11177,7 @@
       "ostranders_open": false
      },
      "routes": 675840,
-     "seen": 31,
+     "seen": 34,
      "examples": [
       [
        "charter#1",
@@ -11221,7 +11221,7 @@
       "ostranders_open": false
      },
      "routes": 168960,
-     "seen": 10,
+     "seen": 7,
      "examples": [
       [
        "charter#1",
@@ -11265,7 +11265,7 @@
       "ostranders_open": false
      },
      "routes": 706560,
-     "seen": 0,
+     "seen": 1,
      "examples": [
       [
        "charter#2",
@@ -11309,7 +11309,7 @@
       "ostranders_open": false
      },
      "routes": 176640,
-     "seen": 1,
+     "seen": 0,
      "examples": [
       [
        "charter#2",
@@ -11793,7 +11793,7 @@
       "ostranders_open": false
      },
      "routes": 706560,
-     "seen": 5,
+     "seen": 6,
      "examples": [
       [
        "charter#2",
@@ -11837,7 +11837,7 @@
       "ostranders_open": false
      },
      "routes": 176640,
-     "seen": 1,
+     "seen": 0,
      "examples": [
       [
        "charter#2",
@@ -11881,7 +11881,7 @@
       "ostranders_open": false
      },
      "routes": 1351680,
-     "seen": 15,
+     "seen": 13,
      "examples": [
       [
        "charter#2",
@@ -11925,7 +11925,7 @@
       "ostranders_open": false
      },
      "routes": 337920,
-     "seen": 5,
+     "seen": 3,
      "examples": [
       [
        "charter#2",
@@ -11969,7 +11969,7 @@
       "ostranders_open": false
      },
      "routes": 675840,
-     "seen": 6,
+     "seen": 7,
      "examples": [
       [
        "charter#2",
@@ -12013,7 +12013,7 @@
       "ostranders_open": false
      },
      "routes": 168960,
-     "seen": 1,
+     "seen": 4,
      "examples": [
       [
        "charter#2",
@@ -12057,7 +12057,7 @@
       "tapestry_bought": false
      },
      "routes": 675840,
-     "seen": 20,
+     "seen": 21,
      "examples": [
       [
        "charter#2",
@@ -12145,7 +12145,7 @@
       "ostranders_open": false
      },
      "routes": 1351680,
-     "seen": 35,
+     "seen": 31,
      "examples": [
       [
        "charter#2",
@@ -12189,7 +12189,7 @@
       "ostranders_open": false
      },
      "routes": 337920,
-     "seen": 1,
+     "seen": 2,
      "examples": [
       [
        "charter#2",
@@ -12277,7 +12277,7 @@
       "tapestry_bought": true
      },
      "routes": 168960,
-     "seen": 0,
+     "seen": 1,
      "examples": [
       [
        "charter#2",
@@ -12409,7 +12409,7 @@
       "ostranders_open": false
      },
      "routes": 1351680,
-     "seen": 55,
+     "seen": 57,
      "examples": [
       [
        "charter#2",
@@ -12453,7 +12453,7 @@
       "ostranders_open": false
      },
      "routes": 337920,
-     "seen": 16,
+     "seen": 14,
      "examples": [
       [
        "charter#2",
@@ -17930,7 +17930,7 @@
      "id": "vorn_board",
      "title": "Vorn Asks About the Silver",
      "kind": "story",
-     "file": "src/engine/data/cast.ts:307",
+     "file": "src/engine/data/cast.ts:311",
      "trigger": [
       "Weeks 8–14",
       "after A Visitor from Ostrander's (`ostrander_agent`), Summoned to the Treasury (`silver_summons`)",
@@ -17977,7 +17977,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 322
+             "line": 326
             }
            ]
           }
@@ -18003,7 +18003,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 328
+             "line": 332
             }
            ]
           },
@@ -18020,7 +18020,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 328
+             "line": 332
             }
            ]
           },
@@ -18036,7 +18036,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 343
+             "line": 347
             }
            ]
           }
@@ -18065,7 +18065,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 337
+             "line": 341
             }
            ]
           }
@@ -18106,7 +18106,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 322
+             "line": 326
             }
            ]
           }
@@ -18132,7 +18132,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 328
+             "line": 332
             }
            ]
           },
@@ -18149,7 +18149,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 328
+             "line": 332
             }
            ]
           },
@@ -18165,7 +18165,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 343
+             "line": 347
             }
            ]
           }
@@ -18179,7 +18179,7 @@
      "id": "bank_offer",
      "title": "An Offer from the Bank",
      "kind": "follow-up",
-     "file": "src/engine/data/events.ts:757",
+     "file": "src/engine/data/events.ts:758",
      "trigger": [
       "when ostranders standing >= 15 and loans.length > 0",
       "needs alive: Factor Maelis Vorn",
@@ -18216,7 +18216,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 767
+             "line": 768
             }
            ]
           }
@@ -18241,7 +18241,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 768
+             "line": 769
             }
            ]
           }
@@ -18316,7 +18316,7 @@
       "bank_paid_loan": false
      },
      "routes": 192,
-     "seen": 16,
+     "seen": 15,
      "examples": [
       [
        "ostrander_agent#1",
@@ -18345,7 +18345,7 @@
       "bank_paid_loan": true
      },
      "routes": 96,
-     "seen": 0,
+     "seen": 1,
      "examples": [
       [
        "ostrander_agent#1",
@@ -18639,7 +18639,7 @@
       "bank_paid_loan": false
      },
      "routes": 264,
-     "seen": 52,
+     "seen": 51,
      "examples": [
       [
        "ostrander_agent#3",
@@ -18668,7 +18668,7 @@
       "bank_paid_loan": true
      },
      "routes": 132,
-     "seen": 1,
+     "seen": 2,
      "examples": [
       [
        "ostrander_agent#3",
@@ -19237,7 +19237,7 @@
       "bank_paid_loan": false
      },
      "routes": 40,
-     "seen": 8,
+     "seen": 7,
      "examples": [
       [
        "ostrander_agent#9",
@@ -19295,7 +19295,7 @@
       "bank_paid_loan": false
      },
      "routes": 120,
-     "seen": 64,
+     "seen": 69,
      "examples": [
       [
        "ostrander_agent#9",
@@ -19324,7 +19324,7 @@
       "bank_paid_loan": true
      },
      "routes": 60,
-     "seen": 2,
+     "seen": 1,
      "examples": [
       [
        "ostrander_agent#9",
@@ -19406,7 +19406,7 @@
       "bank_paid_loan": false
      },
      "routes": 24,
-     "seen": 17,
+     "seen": 19,
      "examples": [
       [
        "ostrander_agent#10",
@@ -19435,7 +19435,7 @@
       "ostranders_open": false
      },
      "routes": 12,
-     "seen": 1,
+     "seen": 0,
      "examples": [
       [
        "ostrander_agent#10",
@@ -19464,7 +19464,7 @@
       "bank_paid_loan": false
      },
      "routes": 72,
-     "seen": 197,
+     "seen": 193,
      "examples": [
       [
        "ostrander_agent#10",
@@ -19583,7 +19583,7 @@
      "id": "coster_interest",
      "title": "The Man with the Scales",
      "kind": "story",
-     "file": "src/engine/data/cast.ts:182",
+     "file": "src/engine/data/cast.ts:186",
      "trigger": [
       "Weeks 3–5",
       "needs alive: Alderman Piet Coster",
@@ -19644,7 +19644,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 195
+             "line": 199
             },
             {
              "node": "job",
@@ -19654,7 +19654,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 209
+             "line": 213
             },
             {
              "node": "who",
@@ -19669,7 +19669,7 @@
              "contracts": [
               "false_weights"
              ],
-             "line": 16
+             "line": 20
             }
            ]
           },
@@ -19684,7 +19684,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 195
+             "line": 199
             },
             {
              "node": "job",
@@ -19694,7 +19694,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 209
+             "line": 213
             },
             {
              "node": "who",
@@ -19710,7 +19710,7 @@
              "contracts": [
               "false_weights"
              ],
-             "line": 22
+             "line": 26
             }
            ]
           },
@@ -19725,7 +19725,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 195
+             "line": 199
             },
             {
              "node": "job",
@@ -19740,7 +19740,7 @@
              "contracts": [
               "false_weights"
              ],
-             "line": 16
+             "line": 20
             }
            ]
           },
@@ -19755,7 +19755,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 195
+             "line": 199
             },
             {
              "node": "job",
@@ -19771,7 +19771,7 @@
              "contracts": [
               "false_weights"
              ],
-             "line": 22
+             "line": 26
             }
            ]
           }
@@ -19826,7 +19826,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 195
+             "line": 199
             },
             {
              "node": "job",
@@ -19836,7 +19836,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 209
+             "line": 213
             },
             {
              "node": "who",
@@ -19853,7 +19853,7 @@
              "contracts": [
               "false_weights"
              ],
-             "line": 22
+             "line": 26
             }
            ]
           },
@@ -19868,7 +19868,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 195
+             "line": 199
             },
             {
              "node": "job",
@@ -19885,7 +19885,7 @@
              "contracts": [
               "false_weights"
              ],
-             "line": 22
+             "line": 26
             }
            ]
           }
@@ -19909,7 +19909,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 195
+             "line": 199
             },
             {
              "node": "job",
@@ -19919,7 +19919,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 209
+             "line": 213
             },
             {
              "node": "who",
@@ -19930,7 +19930,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 31
+             "line": 35
             }
            ]
           },
@@ -19945,7 +19945,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 195
+             "line": 199
             },
             {
              "node": "job",
@@ -19956,7 +19956,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 31
+             "line": 35
             }
            ]
           },
@@ -19972,7 +19972,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 196
+             "line": 200
             }
            ]
           }
@@ -19986,7 +19986,7 @@
      "id": "coster_bank",
      "title": "Coster Takes It Personally",
      "kind": "follow-up",
-     "file": "src/engine/data/cast.ts:594",
+     "file": "src/engine/data/cast.ts:612",
      "trigger": [
       "when bank_paid_loan and not coster_squeezed",
       "needs alive: Alderman Piet Coster",
@@ -20041,7 +20041,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 609
+             "line": 627
             }
            ]
           },
@@ -20053,11 +20053,11 @@
              "choice": "coster_bank/root/c2",
              "label": "Tell him the bank offered a better rate",
              "outcome": "chosen",
-             "result": "\"Their rate is better this quarter. Ask them what their favors cost you next quarter.\"",
+             "result": "\"Their rate is better this quarter. Next quarter, ask them what first call on your time is costing you.\"",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 615
+             "line": 633
             }
            ]
           }
@@ -20093,7 +20093,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 609
+             "line": 627
             }
            ]
           },
@@ -20105,11 +20105,11 @@
              "choice": "coster_bank/root/c2",
              "label": "Tell him the bank offered a better rate",
              "outcome": "chosen",
-             "result": "\"Their rate is better this quarter. Ask them what their favors cost you next quarter.\"",
+             "result": "\"Their rate is better this quarter. Next quarter, ask them what first call on your time is costing you.\"",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 615
+             "line": 633
             }
            ]
           }
@@ -20145,7 +20145,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 609
+             "line": 627
             }
            ]
           },
@@ -20157,11 +20157,11 @@
              "choice": "coster_bank/root/c2",
              "label": "Tell him the bank offered a better rate",
              "outcome": "chosen",
-             "result": "\"Their rate is better this quarter. Ask them what their favors cost you next quarter.\"",
+             "result": "\"Their rate is better this quarter. Next quarter, ask them what first call on your time is costing you.\"",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 615
+             "line": 633
             }
            ]
           }
@@ -20175,7 +20175,7 @@
      "id": "coster_page",
      "title": "Coster's Page",
      "kind": "follow-up",
-     "file": "src/engine/data/cast.ts:659",
+     "file": "src/engine/data/cast.ts:677",
      "trigger": [
       "when coster_ledger and not coster_exposed",
       "needs alive: Alderman Piet Coster",
@@ -20219,7 +20219,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 669
+             "line": 687
             }
            ]
           },
@@ -20237,7 +20237,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 681
+             "line": 699
             }
            ]
           }
@@ -20266,7 +20266,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 675
+             "line": 693
             }
            ]
           }
@@ -20304,7 +20304,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 669
+             "line": 687
             }
            ]
           }
@@ -20333,7 +20333,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 675
+             "line": 693
             }
            ]
           }
@@ -20366,7 +20366,7 @@
       "coster_exposed": false
      },
      "routes": 104,
-     "seen": 1,
+     "seen": 0,
      "examples": [
       [
        "coster_interest#1 + false_weights done",
@@ -20424,7 +20424,7 @@
       "coster_exposed": false
      },
      "routes": 64,
-     "seen": 64,
+     "seen": 66,
      "examples": [
       [
        "coster_interest#1 + false_weights done",
@@ -20453,7 +20453,7 @@
       "coster_exposed": true
      },
      "routes": 32,
-     "seen": 1,
+     "seen": 0,
      "examples": [
       [
        "coster_interest#1 + false_weights done",
@@ -20888,7 +20888,7 @@
       "coster_exposed": false
      },
      "routes": 48,
-     "seen": 264,
+     "seen": 263,
      "examples": [
       [
        "coster_interest#3",
@@ -20917,7 +20917,7 @@
       "coster_exposed": true
      },
      "routes": 24,
-     "seen": 2,
+     "seen": 3,
      "examples": [
       [
        "coster_interest#3",
@@ -21117,7 +21117,7 @@
      "id": "isbet_kettle",
      "title": "The Copper Kettle",
      "kind": "story",
-     "file": "src/engine/data/cast.ts:394",
+     "file": "src/engine/data/cast.ts:412",
      "trigger": [
       "Weeks 12–16",
       "after Hobb & Daughters (`hobbs_arrive`)",
@@ -21155,7 +21155,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 408
+             "line": 426
             },
             {
              "node": "mother",
@@ -21168,7 +21168,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 137
+             "line": 141
             }
            ]
           },
@@ -21186,7 +21186,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 137
+             "line": 141
             }
            ]
           }
@@ -21212,7 +21212,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 408
+             "line": 426
             },
             {
              "node": "mother",
@@ -21225,7 +21225,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 143
+             "line": 147
             }
            ]
           },
@@ -21243,7 +21243,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 143
+             "line": 147
             }
            ]
           }
@@ -21267,7 +21267,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 408
+             "line": 426
             },
             {
              "node": "mother",
@@ -21278,7 +21278,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 149
+             "line": 153
             }
            ]
           },
@@ -21294,7 +21294,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 149
+             "line": 153
             }
            ]
           }
@@ -21328,7 +21328,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 408
+             "line": 426
             },
             {
              "node": "mother",
@@ -21341,7 +21341,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 137
+             "line": 141
             }
            ]
           },
@@ -21359,7 +21359,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 137
+             "line": 141
             }
            ]
           }
@@ -21385,7 +21385,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 408
+             "line": 426
             },
             {
              "node": "mother",
@@ -21398,7 +21398,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 143
+             "line": 147
             }
            ]
           },
@@ -21416,7 +21416,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 143
+             "line": 147
             }
            ]
           }
@@ -21440,7 +21440,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 408
+             "line": 426
             },
             {
              "node": "mother",
@@ -21451,7 +21451,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 149
+             "line": 153
             }
            ]
           },
@@ -21467,7 +21467,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 149
+             "line": 153
             }
            ]
           }
@@ -21481,7 +21481,7 @@
      "id": "marta_cake",
      "title": "A Cake from Hobb & Daughters",
      "kind": "follow-up",
-     "file": "src/engine/data/cast.ts:537",
+     "file": "src/engine/data/cast.ts:555",
      "trigger": [
       "when scene hobbs_arrive has happened",
       "picks a member where m.level >= 3 and m.status is not 'mission'",
@@ -21519,7 +21519,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 557
+             "line": 575
             }
            ]
           },
@@ -21535,7 +21535,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 558
+             "line": 576
             }
            ]
           },
@@ -21551,7 +21551,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 564
+             "line": 582
             }
            ]
           }
@@ -21584,7 +21584,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 557
+             "line": 575
             }
            ]
           },
@@ -21600,7 +21600,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 558
+             "line": 576
             }
            ]
           }
@@ -21614,7 +21614,7 @@
      "id": "hobbs_audit",
      "title": "Isbet Checks the Books",
      "kind": "follow-up",
-     "file": "src/engine/data/cast.ts:572",
+     "file": "src/engine/data/cast.ts:590",
      "trigger": [
       "when hobbs_share and week >= 14",
       "needs alive: Marta Hobb, Isbet Hobb",
@@ -21655,7 +21655,7 @@
               "hobbs_share"
              ],
              "contracts": [],
-             "line": 584
+             "line": 602
             }
            ]
           }
@@ -21680,7 +21680,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 591
+             "line": 609
             }
            ]
           }
@@ -21707,7 +21707,7 @@
       "isbet_betrayed": false
      },
      "routes": 28,
-     "seen": 26,
+     "seen": 28,
      "examples": [
       [
        "hobbs_arrive#1",
@@ -21736,7 +21736,7 @@
       "isbet_betrayed": false
      },
      "routes": 70,
-     "seen": 101,
+     "seen": 93,
      "examples": [
       [
        "hobbs_arrive#1",
@@ -21765,7 +21765,7 @@
       "isbet_pact": false
      },
      "routes": 28,
-     "seen": 16,
+     "seen": 17,
      "examples": [
       [
        "hobbs_arrive#1",
@@ -21794,7 +21794,7 @@
       "isbet_pact": false
      },
      "routes": 70,
-     "seen": 107,
+     "seen": 113,
      "examples": [
       [
        "hobbs_arrive#1",
@@ -21823,7 +21823,7 @@
       "isbet_betrayed": false
      },
      "routes": 28,
-     "seen": 18,
+     "seen": 15,
      "examples": [
       [
        "hobbs_arrive#1",
@@ -21852,7 +21852,7 @@
       "isbet_betrayed": false
      },
      "routes": 70,
-     "seen": 132,
+     "seen": 134,
      "examples": [
       [
        "hobbs_arrive#1",
@@ -21882,7 +21882,7 @@
    "inputs": [
     "pask_deal"
    ],
-   "rawCombos": 82,
+   "rawCombos": 156,
    "truncated": false,
    "scenes": [
     {
@@ -21906,6 +21906,7 @@
         {
          "sets": [
           "dagny_contact",
+          "met_dagny",
           "riot_fed"
          ],
          "clears": [],
@@ -21936,7 +21937,8 @@
              "outcome": "chosen",
              "result": "\"All right. If something comes off a boat, I'll know about it, and then you will too.\"",
              "sets": [
-              "dagny_contact"
+              "dagny_contact",
+              "met_dagny"
              ],
              "clears": [],
              "contracts": [],
@@ -21967,7 +21969,8 @@
              "outcome": "chosen",
              "result": "\"All right. If something comes off a boat, I'll know about it, and then you will too.\"",
              "sets": [
-              "dagny_contact"
+              "dagny_contact",
+              "met_dagny"
              ],
              "clears": [],
              "contracts": [],
@@ -21980,6 +21983,7 @@
         {
          "sets": [
           "dagny_friend",
+          "met_dagny",
           "riot_fed"
          ],
          "clears": [],
@@ -22010,7 +22014,8 @@
              "outcome": "chosen",
              "result": "She laughs. \"You're mad. All right.\" By the end of the week she has told the story in every tavern on the river.",
              "sets": [
-              "dagny_friend"
+              "dagny_friend",
+              "met_dagny"
              ],
              "clears": [],
              "contracts": [],
@@ -22041,7 +22046,8 @@
              "outcome": "chosen",
              "result": "She laughs. \"You're mad. All right.\" By the end of the week she has told the story in every tavern on the river.",
              "sets": [
-              "dagny_friend"
+              "dagny_friend",
+              "met_dagny"
              ],
              "clears": [],
              "contracts": [],
@@ -22178,7 +22184,9 @@
              "label": "Bar the doors",
              "outcome": "chosen",
              "result": "You lock up and wait. The riot is over by nightfall, and the city is angrier than before.",
-             "sets": [],
+             "sets": [
+              "riot_barred"
+             ],
              "clears": [],
              "contracts": [],
              "line": 342
@@ -22195,26 +22203,565 @@
      "id": "dagny_brother",
      "title": "Dagny Asks",
      "kind": "story",
-     "file": "src/engine/data/cast.ts:351",
+     "file": "src/engine/data/cast.ts:355",
      "trigger": [
       "Weeks 11–15",
       "after Bread and Stones (`bread_riot`)",
-      "when (dagny_contact or dagny_friend)",
       "needs alive: Dagny Fell",
       "50% a week inside the window"
      ],
      "reads": [
       "dagny_contact",
       "dagny_friend",
-      "pask_deal"
+      "pask_deal",
+      "riot_broken",
+      "riot_held"
      ],
-     "routes": 14,
+     "routes": 35,
      "variants": [
       {
        "when": {
-        "dagny_contact": true,
         "dagny_friend": false,
-        "pask_deal": true
+        "riot_held": false,
+        "riot_broken": false,
+        "pask_deal": true,
+        "dagny_contact": true
+       },
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [],
+         "clears": [],
+         "contracts": [
+          {
+           "id": "ansel_chain",
+           "title": "Ansel Fell at the Chain",
+           "ends": [
+            {
+             "id": "ansel_chain",
+             "end": "done",
+             "sets": [
+              "ansel_freed"
+             ]
+            },
+            {
+             "id": "ansel_chain",
+             "end": "failed",
+             "sets": [
+              "ansel_lost"
+             ]
+            },
+            {
+             "id": "ansel_chain",
+             "end": "never sent",
+             "sets": [
+              "ansel_lost"
+             ]
+            }
+           ]
+          }
+         ],
+         "end": "closes",
+         "routes": 2,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "dagny_brother/root/c1",
+             "label": "We'll get him out.",
+             "outcome": "chosen",
+             "result": "[IF (not metDagny(s) and not riot_held)] \"Right. Get him out and we're square.\" [ELSE] \"Right. I owe you.\" [END]",
+             "sets": [],
+             "clears": [],
+             "contracts": [
+              "ansel_chain"
+             ],
+             "line": 384
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "dagny_brother/root/c2",
+             "label": "Get him out, and ask Wenna Pask about the chain-house",
+             "outcome": "chosen",
+             "result": "Two of Pask's cousins have been held in the chain-house. She draws you a plan of it.",
+             "sets": [],
+             "clears": [],
+             "contracts": [
+              "ansel_chain"
+             ],
+             "line": 390
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "ansel_freed"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "dagny_brother/root/c3",
+             "label": "Pay his fine",
+             "outcome": "chosen",
+             "result": "The toll-captain takes the fine and lets Ansel out. Dagny takes him home.",
+             "sets": [
+              "ansel_freed"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 396
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [],
+         "clears": [
+          "dagny_contact"
+         ],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "dagny_brother/root/c4",
+             "label": "We can't.",
+             "outcome": "chosen",
+             "result": "[IF (not metDagny(s) and not riot_held)] \"I didn't expect anything else from you.\" [ELSE] \"I didn't think so.\" [END] After that she stops sending you news from the docks.",
+             "sets": [],
+             "clears": [
+              "dagny_contact"
+             ],
+             "contracts": [],
+             "line": 403
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "dagny_friend": false,
+        "riot_held": false,
+        "riot_broken": false,
+        "pask_deal": false,
+        "dagny_contact": true
+       },
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [],
+         "clears": [],
+         "contracts": [
+          {
+           "id": "ansel_chain",
+           "title": "Ansel Fell at the Chain",
+           "ends": [
+            {
+             "id": "ansel_chain",
+             "end": "done",
+             "sets": [
+              "ansel_freed"
+             ]
+            },
+            {
+             "id": "ansel_chain",
+             "end": "failed",
+             "sets": [
+              "ansel_lost"
+             ]
+            },
+            {
+             "id": "ansel_chain",
+             "end": "never sent",
+             "sets": [
+              "ansel_lost"
+             ]
+            }
+           ]
+          }
+         ],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "dagny_brother/root/c1",
+             "label": "We'll get him out.",
+             "outcome": "chosen",
+             "result": "[IF (not metDagny(s) and not riot_held)] \"Right. Get him out and we're square.\" [ELSE] \"Right. I owe you.\" [END]",
+             "sets": [],
+             "clears": [],
+             "contracts": [
+              "ansel_chain"
+             ],
+             "line": 384
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "ansel_freed"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "dagny_brother/root/c3",
+             "label": "Pay his fine",
+             "outcome": "chosen",
+             "result": "The toll-captain takes the fine and lets Ansel out. Dagny takes him home.",
+             "sets": [
+              "ansel_freed"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 396
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [],
+         "clears": [
+          "dagny_contact"
+         ],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "dagny_brother/root/c4",
+             "label": "We can't.",
+             "outcome": "chosen",
+             "result": "[IF (not metDagny(s) and not riot_held)] \"I didn't expect anything else from you.\" [ELSE] \"I didn't think so.\" [END] After that she stops sending you news from the docks.",
+             "sets": [],
+             "clears": [
+              "dagny_contact"
+             ],
+             "contracts": [],
+             "line": 403
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "dagny_friend": true,
+        "riot_held": false,
+        "riot_broken": false,
+        "pask_deal": true,
+        "dagny_contact": false
+       },
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [],
+         "clears": [],
+         "contracts": [
+          {
+           "id": "ansel_chain",
+           "title": "Ansel Fell at the Chain",
+           "ends": [
+            {
+             "id": "ansel_chain",
+             "end": "done",
+             "sets": [
+              "ansel_freed"
+             ]
+            },
+            {
+             "id": "ansel_chain",
+             "end": "failed",
+             "sets": [
+              "ansel_lost"
+             ]
+            },
+            {
+             "id": "ansel_chain",
+             "end": "never sent",
+             "sets": [
+              "ansel_lost"
+             ]
+            }
+           ]
+          }
+         ],
+         "end": "closes",
+         "routes": 2,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "dagny_brother/root/c1",
+             "label": "We'll get him out.",
+             "outcome": "chosen",
+             "result": "[IF (not metDagny(s) and not riot_held)] \"Right. Get him out and we're square.\" [ELSE] \"Right. I owe you.\" [END]",
+             "sets": [],
+             "clears": [],
+             "contracts": [
+              "ansel_chain"
+             ],
+             "line": 384
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "dagny_brother/root/c2",
+             "label": "Get him out, and ask Wenna Pask about the chain-house",
+             "outcome": "chosen",
+             "result": "Two of Pask's cousins have been held in the chain-house. She draws you a plan of it.",
+             "sets": [],
+             "clears": [],
+             "contracts": [
+              "ansel_chain"
+             ],
+             "line": 390
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "ansel_freed"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "dagny_brother/root/c3",
+             "label": "Pay his fine",
+             "outcome": "chosen",
+             "result": "The toll-captain takes the fine and lets Ansel out. Dagny takes him home.",
+             "sets": [
+              "ansel_freed"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 396
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [],
+         "clears": [
+          "dagny_contact"
+         ],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "dagny_brother/root/c4",
+             "label": "We can't.",
+             "outcome": "chosen",
+             "result": "[IF (not metDagny(s) and not riot_held)] \"I didn't expect anything else from you.\" [ELSE] \"I didn't think so.\" [END]",
+             "sets": [],
+             "clears": [
+              "dagny_contact"
+             ],
+             "contracts": [],
+             "line": 403
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "dagny_friend": true,
+        "riot_held": false,
+        "riot_broken": false,
+        "pask_deal": false,
+        "dagny_contact": false
+       },
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [],
+         "clears": [],
+         "contracts": [
+          {
+           "id": "ansel_chain",
+           "title": "Ansel Fell at the Chain",
+           "ends": [
+            {
+             "id": "ansel_chain",
+             "end": "done",
+             "sets": [
+              "ansel_freed"
+             ]
+            },
+            {
+             "id": "ansel_chain",
+             "end": "failed",
+             "sets": [
+              "ansel_lost"
+             ]
+            },
+            {
+             "id": "ansel_chain",
+             "end": "never sent",
+             "sets": [
+              "ansel_lost"
+             ]
+            }
+           ]
+          }
+         ],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "dagny_brother/root/c1",
+             "label": "We'll get him out.",
+             "outcome": "chosen",
+             "result": "[IF (not metDagny(s) and not riot_held)] \"Right. Get him out and we're square.\" [ELSE] \"Right. I owe you.\" [END]",
+             "sets": [],
+             "clears": [],
+             "contracts": [
+              "ansel_chain"
+             ],
+             "line": 384
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "ansel_freed"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "dagny_brother/root/c3",
+             "label": "Pay his fine",
+             "outcome": "chosen",
+             "result": "The toll-captain takes the fine and lets Ansel out. Dagny takes him home.",
+             "sets": [
+              "ansel_freed"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 396
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [],
+         "clears": [
+          "dagny_contact"
+         ],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "dagny_brother/root/c4",
+             "label": "We can't.",
+             "outcome": "chosen",
+             "result": "[IF (not metDagny(s) and not riot_held)] \"I didn't expect anything else from you.\" [ELSE] \"I didn't think so.\" [END]",
+             "sets": [],
+             "clears": [
+              "dagny_contact"
+             ],
+             "contracts": [],
+             "line": 403
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "dagny_friend": false,
+        "riot_held": true,
+        "riot_broken": false,
+        "pask_deal": true,
+        "dagny_contact": false
        },
        "truncated": false,
        "outcomes": [
@@ -22267,7 +22814,7 @@
              "contracts": [
               "ansel_chain"
              ],
-             "line": 367
+             "line": 384
             }
            ]
           },
@@ -22285,7 +22832,7 @@
              "contracts": [
               "ansel_chain"
              ],
-             "line": 373
+             "line": 390
             }
            ]
           }
@@ -22314,7 +22861,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 379
+             "line": 396
             }
            ]
           }
@@ -22337,13 +22884,13 @@
              "choice": "dagny_brother/root/c4",
              "label": "We can't.",
              "outcome": "chosen",
-             "result": "\"I didn't think so.\" After that she stops sending you news from the docks.",
+             "result": "\"I didn't think so.\"",
              "sets": [],
              "clears": [
               "dagny_contact"
              ],
              "contracts": [],
-             "line": 386
+             "line": 403
             }
            ]
           }
@@ -22353,9 +22900,11 @@
       },
       {
        "when": {
-        "dagny_contact": true,
         "dagny_friend": false,
-        "pask_deal": false
+        "riot_held": true,
+        "riot_broken": false,
+        "pask_deal": false,
+        "dagny_contact": false
        },
        "truncated": false,
        "outcomes": [
@@ -22408,7 +22957,7 @@
              "contracts": [
               "ansel_chain"
              ],
-             "line": 367
+             "line": 384
             }
            ]
           }
@@ -22437,148 +22986,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 379
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "sets": [],
-         "clears": [
-          "dagny_contact"
-         ],
-         "contracts": [],
-         "end": "closes",
-         "routes": 1,
-         "paths": [
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "dagny_brother/root/c4",
-             "label": "We can't.",
-             "outcome": "chosen",
-             "result": "\"I didn't think so.\" After that she stops sending you news from the docks.",
-             "sets": [],
-             "clears": [
-              "dagny_contact"
-             ],
-             "contracts": [],
-             "line": 386
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "when": {
-        "dagny_contact": false,
-        "dagny_friend": true,
-        "pask_deal": true
-       },
-       "truncated": false,
-       "outcomes": [
-        {
-         "sets": [],
-         "clears": [],
-         "contracts": [
-          {
-           "id": "ansel_chain",
-           "title": "Ansel Fell at the Chain",
-           "ends": [
-            {
-             "id": "ansel_chain",
-             "end": "done",
-             "sets": [
-              "ansel_freed"
-             ]
-            },
-            {
-             "id": "ansel_chain",
-             "end": "failed",
-             "sets": [
-              "ansel_lost"
-             ]
-            },
-            {
-             "id": "ansel_chain",
-             "end": "never sent",
-             "sets": [
-              "ansel_lost"
-             ]
-            }
-           ]
-          }
-         ],
-         "end": "closes",
-         "routes": 2,
-         "paths": [
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "dagny_brother/root/c1",
-             "label": "We'll get him out.",
-             "outcome": "chosen",
-             "result": "\"Right. I owe you.\"",
-             "sets": [],
-             "clears": [],
-             "contracts": [
-              "ansel_chain"
-             ],
-             "line": 367
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "dagny_brother/root/c2",
-             "label": "Get him out, and ask Wenna Pask about the chain-house",
-             "outcome": "chosen",
-             "result": "Two of Pask's cousins have been held in the chain-house. She draws you a plan of it.",
-             "sets": [],
-             "clears": [],
-             "contracts": [
-              "ansel_chain"
-             ],
-             "line": 373
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "sets": [
-          "ansel_freed"
-         ],
-         "clears": [],
-         "contracts": [],
-         "end": "closes",
-         "routes": 1,
-         "paths": [
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "dagny_brother/root/c3",
-             "label": "Pay his fine",
-             "outcome": "chosen",
-             "result": "The toll-captain takes the fine and lets Ansel out. Dagny takes him home.",
-             "sets": [
-              "ansel_freed"
-             ],
-             "clears": [],
-             "contracts": [],
-             "line": 379
+             "line": 396
             }
            ]
           }
@@ -22607,7 +23015,7 @@
               "dagny_contact"
              ],
              "contracts": [],
-             "line": 386
+             "line": 403
             }
            ]
           }
@@ -22617,138 +23025,275 @@
       },
       {
        "when": {
-        "dagny_contact": false,
-        "dagny_friend": true,
-        "pask_deal": false
-       },
-       "truncated": false,
-       "outcomes": [
-        {
-         "sets": [],
-         "clears": [],
-         "contracts": [
-          {
-           "id": "ansel_chain",
-           "title": "Ansel Fell at the Chain",
-           "ends": [
-            {
-             "id": "ansel_chain",
-             "end": "done",
-             "sets": [
-              "ansel_freed"
-             ]
-            },
-            {
-             "id": "ansel_chain",
-             "end": "failed",
-             "sets": [
-              "ansel_lost"
-             ]
-            },
-            {
-             "id": "ansel_chain",
-             "end": "never sent",
-             "sets": [
-              "ansel_lost"
-             ]
-            }
-           ]
-          }
-         ],
-         "end": "closes",
-         "routes": 1,
-         "paths": [
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "dagny_brother/root/c1",
-             "label": "We'll get him out.",
-             "outcome": "chosen",
-             "result": "\"Right. I owe you.\"",
-             "sets": [],
-             "clears": [],
-             "contracts": [
-              "ansel_chain"
-             ],
-             "line": 367
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "sets": [
-          "ansel_freed"
-         ],
-         "clears": [],
-         "contracts": [],
-         "end": "closes",
-         "routes": 1,
-         "paths": [
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "dagny_brother/root/c3",
-             "label": "Pay his fine",
-             "outcome": "chosen",
-             "result": "The toll-captain takes the fine and lets Ansel out. Dagny takes him home.",
-             "sets": [
-              "ansel_freed"
-             ],
-             "clears": [],
-             "contracts": [],
-             "line": 379
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "sets": [],
-         "clears": [
-          "dagny_contact"
-         ],
-         "contracts": [],
-         "end": "closes",
-         "routes": 1,
-         "paths": [
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "dagny_brother/root/c4",
-             "label": "We can't.",
-             "outcome": "chosen",
-             "result": "\"I didn't think so.\"",
-             "sets": [],
-             "clears": [
-              "dagny_contact"
-             ],
-             "contracts": [],
-             "line": 386
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "when": {
-        "dagny_contact": false,
-        "dagny_friend": false
+        "dagny_friend": false,
+        "riot_held": false,
+        "pask_deal": true,
+        "dagny_contact": false
        },
        "varies": [
-        "pask_deal"
+        "riot_broken"
        ],
-       "skipped": "its trigger (((dagny_contact or dagny_friend))) is false here",
        "truncated": false,
-       "outcomes": []
+       "outcomes": [
+        {
+         "sets": [],
+         "clears": [],
+         "contracts": [
+          {
+           "id": "ansel_chain",
+           "title": "Ansel Fell at the Chain",
+           "ends": [
+            {
+             "id": "ansel_chain",
+             "end": "done",
+             "sets": [
+              "ansel_freed"
+             ]
+            },
+            {
+             "id": "ansel_chain",
+             "end": "failed",
+             "sets": [
+              "ansel_lost"
+             ]
+            },
+            {
+             "id": "ansel_chain",
+             "end": "never sent",
+             "sets": [
+              "ansel_lost"
+             ]
+            }
+           ]
+          }
+         ],
+         "end": "closes",
+         "routes": 2,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "dagny_brother/root/c1",
+             "label": "We'll get him out.",
+             "outcome": "chosen",
+             "result": "[IF (not metDagny(s) and not riot_held)] \"Right. Get him out and we're square.\" [ELSE] \"Right. I owe you.\" [END]",
+             "sets": [],
+             "clears": [],
+             "contracts": [
+              "ansel_chain"
+             ],
+             "line": 384
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "dagny_brother/root/c2",
+             "label": "Get him out, and ask Wenna Pask about the chain-house",
+             "outcome": "chosen",
+             "result": "Two of Pask's cousins have been held in the chain-house. She draws you a plan of it.",
+             "sets": [],
+             "clears": [],
+             "contracts": [
+              "ansel_chain"
+             ],
+             "line": 390
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "ansel_freed"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "dagny_brother/root/c3",
+             "label": "Pay his fine",
+             "outcome": "chosen",
+             "result": "The toll-captain takes the fine and lets Ansel out. Dagny takes him home.",
+             "sets": [
+              "ansel_freed"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 396
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [],
+         "clears": [
+          "dagny_contact"
+         ],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "dagny_brother/root/c4",
+             "label": "We can't.",
+             "outcome": "chosen",
+             "result": "[IF (not metDagny(s) and not riot_held)] \"I didn't expect anything else from you.\" [ELSE] \"I didn't think so.\" [END]",
+             "sets": [],
+             "clears": [
+              "dagny_contact"
+             ],
+             "contracts": [],
+             "line": 403
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "dagny_friend": false,
+        "riot_held": false,
+        "pask_deal": false,
+        "dagny_contact": false
+       },
+       "varies": [
+        "riot_broken"
+       ],
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [],
+         "clears": [],
+         "contracts": [
+          {
+           "id": "ansel_chain",
+           "title": "Ansel Fell at the Chain",
+           "ends": [
+            {
+             "id": "ansel_chain",
+             "end": "done",
+             "sets": [
+              "ansel_freed"
+             ]
+            },
+            {
+             "id": "ansel_chain",
+             "end": "failed",
+             "sets": [
+              "ansel_lost"
+             ]
+            },
+            {
+             "id": "ansel_chain",
+             "end": "never sent",
+             "sets": [
+              "ansel_lost"
+             ]
+            }
+           ]
+          }
+         ],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "dagny_brother/root/c1",
+             "label": "We'll get him out.",
+             "outcome": "chosen",
+             "result": "[IF (not metDagny(s) and not riot_held)] \"Right. Get him out and we're square.\" [ELSE] \"Right. I owe you.\" [END]",
+             "sets": [],
+             "clears": [],
+             "contracts": [
+              "ansel_chain"
+             ],
+             "line": 384
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "ansel_freed"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "dagny_brother/root/c3",
+             "label": "Pay his fine",
+             "outcome": "chosen",
+             "result": "The toll-captain takes the fine and lets Ansel out. Dagny takes him home.",
+             "sets": [
+              "ansel_freed"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 396
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [],
+         "clears": [
+          "dagny_contact"
+         ],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "dagny_brother/root/c4",
+             "label": "We can't.",
+             "outcome": "chosen",
+             "result": "[IF (not metDagny(s) and not riot_held)] \"I didn't expect anything else from you.\" [ELSE] \"I didn't think so.\" [END]",
+             "sets": [],
+             "clears": [
+              "dagny_contact"
+             ],
+             "contracts": [],
+             "line": 403
+            }
+           ]
+          }
+         ]
+        }
+       ]
       }
      ]
     },
@@ -22758,20 +23303,23 @@
      "kind": "follow-up",
      "file": "src/engine/data/events.ts:668",
      "trigger": [
-      "when dagny_contact",
+      "when (dagny_contact or ansel_freed)",
       "needs alive: Dagny Fell",
       "random draw, weight 2",
       "not again for 6 weeks"
      ],
      "reads": [
+      "ansel_freed",
       "dagny_contact"
      ],
-     "routes": 1,
+     "routes": 3,
      "variants": [
       {
-       "when": {
-        "dagny_contact": true
-       },
+       "when": {},
+       "varies": [
+        "ansel_freed",
+        "dagny_contact"
+       ],
        "truncated": false,
        "outcomes": [
         {
@@ -22793,7 +23341,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 677
+             "line": 678
             }
            ]
           }
@@ -22803,9 +23351,10 @@
       },
       {
        "when": {
-        "dagny_contact": false
+        "dagny_contact": false,
+        "ansel_freed": false
        },
-       "skipped": "its trigger ((dagny_contact)) is false here",
+       "skipped": "its trigger (((dagny_contact or ansel_freed))) is false here",
        "truncated": false,
        "outcomes": []
       }
@@ -22816,6 +23365,7 @@
     {
      "state": {
       "dagny_contact": true,
+      "met_dagny": true,
       "riot_fed": true,
       "dagny_friend": false,
       "riot_held": false,
@@ -22846,6 +23396,7 @@
     {
      "state": {
       "dagny_contact": true,
+      "met_dagny": true,
       "riot_fed": true,
       "dagny_friend": false,
       "riot_held": false,
@@ -22876,6 +23427,7 @@
     {
      "state": {
       "dagny_contact": false,
+      "met_dagny": true,
       "riot_fed": true,
       "dagny_friend": false,
       "riot_held": false,
@@ -22901,6 +23453,7 @@
     {
      "state": {
       "dagny_friend": true,
+      "met_dagny": true,
       "riot_fed": true,
       "dagny_contact": false,
       "riot_held": false,
@@ -22908,29 +23461,30 @@
       "ansel_freed": true,
       "ansel_lost": false
      },
-     "routes": 10,
+     "routes": 20,
      "seen": 34,
      "examples": [
       [
        "bread_riot#2",
        "dagny_brother#1 + ansel_chain done",
-       "dagny_tip: does not fire"
+       "dagny_tip: not drawn"
       ],
       [
        "bread_riot#2",
        "dagny_brother#2",
-       "dagny_tip: does not fire"
+       "dagny_tip: not drawn"
       ],
       [
        "bread_riot#2",
        "dagny_brother#1 + ansel_chain done",
-       "dagny_tip: does not fire"
+       "dagny_tip: not drawn"
       ]
      ]
     },
     {
      "state": {
       "dagny_friend": true,
+      "met_dagny": true,
       "riot_fed": true,
       "dagny_contact": false,
       "riot_held": false,
@@ -22961,6 +23515,7 @@
     {
      "state": {
       "dagny_friend": true,
+      "met_dagny": true,
       "riot_fed": true,
       "dagny_contact": false,
       "riot_held": false,
@@ -22988,22 +23543,85 @@
       "riot_held": true,
       "riot_fed": false,
       "dagny_contact": false,
+      "met_dagny": false,
+      "dagny_friend": false,
+      "riot_broken": false,
+      "ansel_freed": true,
+      "ansel_lost": false
+     },
+     "routes": 10,
+     "seen": 0,
+     "examples": [
+      [
+       "bread_riot#3",
+       "dagny_brother#1 + ansel_chain done",
+       "dagny_tip: not drawn"
+      ],
+      [
+       "bread_riot#3",
+       "dagny_brother#2",
+       "dagny_tip: not drawn"
+      ],
+      [
+       "bread_riot#3",
+       "dagny_brother#1 + ansel_chain done",
+       "dagny_tip: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "riot_held": true,
+      "riot_fed": false,
+      "dagny_contact": false,
+      "met_dagny": false,
+      "dagny_friend": false,
+      "riot_broken": false,
+      "ansel_freed": false,
+      "ansel_lost": true
+     },
+     "routes": 6,
+     "seen": 0,
+     "examples": [
+      [
+       "bread_riot#3",
+       "dagny_brother#1 + ansel_chain failed",
+       "dagny_tip: does not fire"
+      ],
+      [
+       "bread_riot#3",
+       "dagny_brother#1 + ansel_chain never sent",
+       "dagny_tip: does not fire"
+      ],
+      [
+       "bread_riot#3",
+       "dagny_brother#1 + ansel_chain failed",
+       "dagny_tip: does not fire"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "riot_held": true,
+      "riot_fed": false,
+      "dagny_contact": false,
+      "met_dagny": false,
       "dagny_friend": false,
       "riot_broken": false,
       "ansel_freed": false,
       "ansel_lost": false
      },
      "routes": 2,
-     "seen": 22,
+     "seen": 1,
      "examples": [
       [
        "bread_riot#3",
-       "dagny_brother: does not fire",
+       "dagny_brother#3",
        "dagny_tip: does not fire"
       ],
       [
        "bread_riot#3",
-       "dagny_brother: does not fire",
+       "dagny_brother#3",
        "dagny_tip: does not fire"
       ]
      ]
@@ -23013,22 +23631,85 @@
       "riot_broken": true,
       "riot_fed": false,
       "dagny_contact": false,
+      "met_dagny": false,
+      "dagny_friend": false,
+      "riot_held": false,
+      "ansel_freed": true,
+      "ansel_lost": false
+     },
+     "routes": 20,
+     "seen": 0,
+     "examples": [
+      [
+       "bread_riot#4",
+       "dagny_brother#1 + ansel_chain done",
+       "dagny_tip: not drawn"
+      ],
+      [
+       "bread_riot#4",
+       "dagny_brother#2",
+       "dagny_tip: not drawn"
+      ],
+      [
+       "bread_riot#4",
+       "dagny_brother#1 + ansel_chain done",
+       "dagny_tip: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "riot_broken": true,
+      "riot_fed": false,
+      "dagny_contact": false,
+      "met_dagny": false,
+      "dagny_friend": false,
+      "riot_held": false,
+      "ansel_freed": false,
+      "ansel_lost": true
+     },
+     "routes": 12,
+     "seen": 0,
+     "examples": [
+      [
+       "bread_riot#4",
+       "dagny_brother#1 + ansel_chain failed",
+       "dagny_tip: does not fire"
+      ],
+      [
+       "bread_riot#4",
+       "dagny_brother#1 + ansel_chain never sent",
+       "dagny_tip: does not fire"
+      ],
+      [
+       "bread_riot#4",
+       "dagny_brother#1 + ansel_chain failed",
+       "dagny_tip: does not fire"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "riot_broken": true,
+      "riot_fed": false,
+      "dagny_contact": false,
+      "met_dagny": false,
       "dagny_friend": false,
       "riot_held": false,
       "ansel_freed": false,
       "ansel_lost": false
      },
      "routes": 4,
-     "seen": 84,
+     "seen": 5,
      "examples": [
       [
        "bread_riot#4",
-       "dagny_brother: does not fire",
+       "dagny_brother#3",
        "dagny_tip: does not fire"
       ],
       [
        "bread_riot#4",
-       "dagny_brother: does not fire",
+       "dagny_brother#3",
        "dagny_tip: does not fire"
       ]
      ]
@@ -23037,6 +23718,69 @@
      "state": {
       "riot_fed": false,
       "dagny_contact": false,
+      "met_dagny": false,
+      "dagny_friend": false,
+      "riot_held": false,
+      "riot_broken": false,
+      "ansel_freed": true,
+      "ansel_lost": false
+     },
+     "routes": 10,
+     "seen": 0,
+     "examples": [
+      [
+       "bread_riot#5",
+       "dagny_brother#1 + ansel_chain done",
+       "dagny_tip: not drawn"
+      ],
+      [
+       "bread_riot#5",
+       "dagny_brother#2",
+       "dagny_tip: not drawn"
+      ],
+      [
+       "bread_riot#5",
+       "dagny_brother#1 + ansel_chain done",
+       "dagny_tip: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "riot_fed": false,
+      "dagny_contact": false,
+      "met_dagny": false,
+      "dagny_friend": false,
+      "riot_held": false,
+      "riot_broken": false,
+      "ansel_freed": false,
+      "ansel_lost": true
+     },
+     "routes": 6,
+     "seen": 0,
+     "examples": [
+      [
+       "bread_riot#5",
+       "dagny_brother#1 + ansel_chain failed",
+       "dagny_tip: does not fire"
+      ],
+      [
+       "bread_riot#5",
+       "dagny_brother#1 + ansel_chain never sent",
+       "dagny_tip: does not fire"
+      ],
+      [
+       "bread_riot#5",
+       "dagny_brother#1 + ansel_chain failed",
+       "dagny_tip: does not fire"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "riot_fed": false,
+      "dagny_contact": false,
+      "met_dagny": false,
       "dagny_friend": false,
       "riot_held": false,
       "riot_broken": false,
@@ -23044,16 +23788,16 @@
       "ansel_lost": false
      },
      "routes": 2,
-     "seen": 104,
+     "seen": 4,
      "examples": [
       [
        "bread_riot#5",
-       "dagny_brother: does not fire",
+       "dagny_brother#3",
        "dagny_tip: does not fire"
       ],
       [
        "bread_riot#5",
-       "dagny_brother: does not fire",
+       "dagny_brother#3",
        "dagny_tip: does not fire"
       ]
      ]
@@ -23074,7 +23818,7 @@
      "id": "pask_chain",
      "title": "Under the Chain",
      "kind": "story",
-     "file": "src/engine/data/cast.ts:218",
+     "file": "src/engine/data/cast.ts:222",
      "trigger": [
       "Weeks 6–10",
       "needs alive: Wenna Pask",
@@ -23114,7 +23858,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 233
+             "line": 237
             },
             {
              "node": "pitch",
@@ -23128,7 +23872,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 41
+             "line": 45
             }
            ]
           },
@@ -23143,7 +23887,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 234
+             "line": 238
             },
             {
              "node": "why",
@@ -23157,7 +23901,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 41
+             "line": 45
             }
            ]
           }
@@ -23183,7 +23927,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 233
+             "line": 237
             },
             {
              "node": "pitch",
@@ -23196,7 +23940,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 47
+             "line": 51
             }
            ]
           },
@@ -23211,7 +23955,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 233
+             "line": 237
             },
             {
              "node": "pitch",
@@ -23224,7 +23968,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 60
+             "line": 64
             }
            ]
           },
@@ -23239,7 +23983,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 234
+             "line": 238
             },
             {
              "node": "why",
@@ -23252,7 +23996,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 47
+             "line": 51
             }
            ]
           },
@@ -23267,7 +24011,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 234
+             "line": 238
             },
             {
              "node": "why",
@@ -23280,7 +24024,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 60
+             "line": 64
             }
            ]
           }
@@ -23307,7 +24051,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 233
+             "line": 237
             },
             {
              "node": "pitch",
@@ -23321,7 +24065,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 54
+             "line": 58
             }
            ]
           },
@@ -23336,7 +24080,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 234
+             "line": 238
             },
             {
              "node": "why",
@@ -23350,7 +24094,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 54
+             "line": 58
             }
            ]
           }
@@ -23386,7 +24130,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 233
+             "line": 237
             },
             {
              "node": "pitch",
@@ -23400,7 +24144,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 41
+             "line": 45
             }
            ]
           },
@@ -23415,7 +24159,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 234
+             "line": 238
             },
             {
              "node": "why",
@@ -23429,7 +24173,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 41
+             "line": 45
             }
            ]
           }
@@ -23455,7 +24199,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 233
+             "line": 237
             },
             {
              "node": "pitch",
@@ -23468,7 +24212,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 47
+             "line": 51
             }
            ]
           },
@@ -23483,7 +24227,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 233
+             "line": 237
             },
             {
              "node": "pitch",
@@ -23496,7 +24240,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 60
+             "line": 64
             }
            ]
           },
@@ -23511,7 +24255,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 234
+             "line": 238
             },
             {
              "node": "why",
@@ -23524,7 +24268,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 47
+             "line": 51
             }
            ]
           },
@@ -23539,7 +24283,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 234
+             "line": 238
             },
             {
              "node": "why",
@@ -23552,7 +24296,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 60
+             "line": 64
             }
            ]
           }
@@ -23579,7 +24323,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 233
+             "line": 237
             },
             {
              "node": "pitch",
@@ -23593,7 +24337,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 54
+             "line": 58
             }
            ]
           },
@@ -23608,7 +24352,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 234
+             "line": 238
             },
             {
              "node": "why",
@@ -23622,7 +24366,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 54
+             "line": 58
             }
            ]
           }
@@ -23658,7 +24402,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 233
+             "line": 237
             },
             {
              "node": "pitch",
@@ -23672,7 +24416,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 41
+             "line": 45
             }
            ]
           },
@@ -23687,7 +24431,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 234
+             "line": 238
             },
             {
              "node": "why",
@@ -23701,7 +24445,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 41
+             "line": 45
             }
            ]
           }
@@ -23727,7 +24471,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 233
+             "line": 237
             },
             {
              "node": "pitch",
@@ -23740,7 +24484,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 47
+             "line": 51
             }
            ]
           },
@@ -23755,7 +24499,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 233
+             "line": 237
             },
             {
              "node": "pitch",
@@ -23768,7 +24512,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 60
+             "line": 64
             }
            ]
           },
@@ -23783,7 +24527,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 234
+             "line": 238
             },
             {
              "node": "why",
@@ -23796,7 +24540,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 47
+             "line": 51
             }
            ]
           },
@@ -23811,7 +24555,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 234
+             "line": 238
             },
             {
              "node": "why",
@@ -23824,7 +24568,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 60
+             "line": 64
             }
            ]
           }
@@ -23851,7 +24595,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 233
+             "line": 237
             },
             {
              "node": "pitch",
@@ -23865,7 +24609,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 54
+             "line": 58
             }
            ]
           },
@@ -23880,7 +24624,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 234
+             "line": 238
             },
             {
              "node": "why",
@@ -23894,7 +24638,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 54
+             "line": 58
             }
            ]
           }
@@ -23908,7 +24652,7 @@
      "id": "informant",
      "title": "A Mudlark Informant",
      "kind": "follow-up",
-     "file": "src/engine/data/events.ts:679",
+     "file": "src/engine/data/events.ts:680",
      "trigger": [
       "random draw, weight 2",
       "not again for 4 weeks"
@@ -23939,7 +24683,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 686
+             "line": 687
             }
            ]
           },
@@ -23955,7 +24699,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 687
+             "line": 688
             }
            ]
           }
@@ -23969,7 +24713,7 @@
      "id": "pask_strongbox",
      "title": "What Came Up in the Strongbox",
      "kind": "follow-up",
-     "file": "src/engine/data/cast.ts:623",
+     "file": "src/engine/data/cast.ts:641",
      "trigger": [
       "when met_mudlarks and not pask_reported and week >= 13",
       "needs alive: Wenna Pask",
@@ -24012,7 +24756,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 637
+             "line": 655
             }
            ]
           },
@@ -24030,7 +24774,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 644
+             "line": 662
             }
            ]
           }
@@ -24055,7 +24799,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 651
+             "line": 669
             }
            ]
           }
@@ -24083,7 +24827,7 @@
       "coster_ledger": false
      },
      "routes": 36,
-     "seen": 81,
+     "seen": 89,
      "examples": [
       [
        "pask_chain#1",
@@ -24109,7 +24853,7 @@
       "coster_ledger": true
      },
      "routes": 36,
-     "seen": 17,
+     "seen": 9,
      "examples": [
       [
        "pask_chain#1",
@@ -24135,7 +24879,7 @@
       "coster_ledger": false
      },
      "routes": 90,
-     "seen": 276,
+     "seen": 272,
      "examples": [
       [
        "pask_chain#2",
@@ -24161,7 +24905,7 @@
       "coster_ledger": true
      },
      "routes": 72,
-     "seen": 24,
+     "seen": 28,
      "examples": [
       [
        "pask_chain#2",
@@ -24195,7 +24939,7 @@
      "id": "brune_salts",
      "title": "Fever Salts",
      "kind": "story",
-     "file": "src/engine/data/cast.ts:258",
+     "file": "src/engine/data/cast.ts:262",
      "trigger": [
       "Weeks 8–11",
       "needs alive: Sister Agathe Brune",
@@ -24263,7 +25007,7 @@
              "contracts": [
               "fever_salts"
              ],
-             "line": 71
+             "line": 75
             }
            ]
           }
@@ -24320,7 +25064,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 77
+             "line": 81
             },
             {
              "node": "bank",
@@ -24335,7 +25079,7 @@
              "contracts": [
               "fever_salts"
              ],
-             "line": 71
+             "line": 75
             }
            ]
           }
@@ -24364,7 +25108,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 77
+             "line": 81
             },
             {
              "node": "bank",
@@ -24377,7 +25121,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 83
+             "line": 87
             }
            ]
           },
@@ -24394,7 +25138,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 77
+             "line": 81
             },
             {
              "node": "bank",
@@ -24407,7 +25151,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 90
+             "line": 94
             }
            ]
           }
@@ -24436,7 +25180,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 83
+             "line": 87
             }
            ]
           },
@@ -24454,7 +25198,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 90
+             "line": 94
             }
            ]
           }
@@ -24468,7 +25212,7 @@
      "id": "festival",
      "title": "Saint Oda's Feast",
      "kind": "follow-up",
-     "file": "src/engine/data/events.ts:745",
+     "file": "src/engine/data/events.ts:746",
      "trigger": [
       "when seasonOf(week) is 'Summer'",
       "random draw, weight 3",
@@ -24500,7 +25244,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 753
+             "line": 754
             }
            ]
           },
@@ -24516,7 +25260,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 754
+             "line": 755
             }
            ]
           }
@@ -24530,7 +25274,7 @@
      "id": "brune_donation",
      "title": "The Bank's Gift",
      "kind": "follow-up",
-     "file": "src/engine/data/cast.ts:689",
+     "file": "src/engine/data/cast.ts:707",
      "trigger": [
       "when met_oda and ostranders_open and week >= 16",
       "needs alive: Sister Agathe Brune",
@@ -24571,7 +25315,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 703
+             "line": 721
             }
            ]
           },
@@ -24587,7 +25331,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 709
+             "line": 727
             }
            ]
           },
@@ -24603,7 +25347,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 716
+             "line": 734
             }
            ]
           }
@@ -24650,7 +25394,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 703
+             "line": 721
             }
            ]
           },
@@ -24666,7 +25410,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 709
+             "line": 727
             }
            ]
           },
@@ -24682,7 +25426,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 716
+             "line": 734
             }
            ]
           }
@@ -24701,7 +25445,7 @@
       "salts_failed": false
      },
      "routes": 30,
-     "seen": 41,
+     "seen": 43,
      "examples": [
       [
        "brune_salts#1 + fever_salts done",
@@ -24727,7 +25471,7 @@
       "salts_failed": true
      },
      "routes": 60,
-     "seen": 69,
+     "seen": 67,
      "examples": [
       [
        "brune_salts#1 + fever_salts failed",
@@ -24785,7 +25529,7 @@
      "id": "mayne_offer",
      "title": "An Offer for Your Best",
      "kind": "story",
-     "file": "src/engine/data/cast.ts:281",
+     "file": "src/engine/data/cast.ts:285",
      "trigger": [
       "Weeks 10–14",
       "picks a member where m.status is 'idle' and (FIGHTERS.includes(m.profession) or m.level >= 2)",
@@ -24823,7 +25567,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 103
+             "line": 107
             },
             {
              "node": "ford",
@@ -24836,7 +25580,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 109
+             "line": 113
             }
            ]
           },
@@ -24853,7 +25597,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 103
+             "line": 107
             },
             {
              "node": "ford",
@@ -24866,7 +25610,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 115
+             "line": 119
             }
            ]
           },
@@ -24883,7 +25627,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 103
+             "line": 107
             },
             {
              "node": "ford",
@@ -24896,7 +25640,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 125
+             "line": 129
             }
            ]
           },
@@ -24914,7 +25658,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 109
+             "line": 113
             }
            ]
           },
@@ -24932,7 +25676,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 115
+             "line": 119
             }
            ]
           },
@@ -24950,7 +25694,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 125
+             "line": 129
             }
            ]
           }
@@ -24989,7 +25733,7 @@
      "id": "plaice_inspection",
      "title": "Clause Eleven",
      "kind": "story",
-     "file": "src/engine/data/cast.ts:417",
+     "file": "src/engine/data/cast.ts:435",
      "trigger": [
       "Weeks 12–18",
       "needs alive: Master Assayer Corwin Plaice",
@@ -25032,7 +25776,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 434
+             "line": 452
             }
            ]
           },
@@ -25052,7 +25796,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 441
+             "line": 459
             }
            ]
           }
@@ -25082,7 +25826,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 441
+             "line": 459
             }
            ]
           },
@@ -25101,7 +25845,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 451
+             "line": 469
             }
            ]
           },
@@ -25119,7 +25863,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 458
+             "line": 476
             }
            ]
           }
@@ -25133,7 +25877,7 @@
      "id": "peddler",
      "title": "An Assay-Peddler",
      "kind": "follow-up",
-     "file": "src/engine/data/events.ts:722",
+     "file": "src/engine/data/events.ts:723",
      "trigger": [
       "random draw, weight 1.5",
       "not again for 8 weeks"
@@ -25164,7 +25908,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 729
+             "line": 730
             }
            ]
           },
@@ -25180,7 +25924,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 730
+             "line": 731
             }
            ]
           }
@@ -25198,7 +25942,7 @@
       "assay_licensed": true
      },
      "routes": 24,
-     "seen": 92,
+     "seen": 96,
      "examples": [
       [
        "plaice_inspection#1",
@@ -25220,7 +25964,7 @@
       "assay_licensed": false
      },
      "routes": 36,
-     "seen": 272,
+     "seen": 266,
      "examples": [
       [
        "plaice_inspection#2",
@@ -25251,7 +25995,7 @@
      "id": "aske_plate",
      "title": "The Family Silver",
      "kind": "story",
-     "file": "src/engine/data/cast.ts:505",
+     "file": "src/engine/data/cast.ts:523",
      "trigger": [
       "Weeks 17–22",
       "after The Crown's Payment Day (`quarter_day`)",
@@ -25317,7 +26061,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 521
+             "line": 539
             },
             {
              "node": "why",
@@ -25332,7 +26076,7 @@
              "contracts": [
               "aske_plate"
              ],
-             "line": 160
+             "line": 164
             }
            ]
           },
@@ -25352,7 +26096,7 @@
              "contracts": [
               "aske_plate"
              ],
-             "line": 160
+             "line": 164
             }
            ]
           }
@@ -25379,7 +26123,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 521
+             "line": 539
             },
             {
              "node": "why",
@@ -25393,7 +26137,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 166
+             "line": 170
             }
            ]
           },
@@ -25412,7 +26156,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 166
+             "line": 170
             }
            ]
           }
@@ -25438,7 +26182,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 521
+             "line": 539
             },
             {
              "node": "why",
@@ -25451,7 +26195,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 172
+             "line": 176
             }
            ]
           },
@@ -25469,7 +26213,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 172
+             "line": 176
             }
            ]
           }
@@ -25531,7 +26275,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 521
+             "line": 539
             },
             {
              "node": "why",
@@ -25546,7 +26290,7 @@
              "contracts": [
               "aske_plate"
              ],
-             "line": 160
+             "line": 164
             }
            ]
           },
@@ -25566,7 +26310,7 @@
              "contracts": [
               "aske_plate"
              ],
-             "line": 160
+             "line": 164
             }
            ]
           }
@@ -25593,7 +26337,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 521
+             "line": 539
             },
             {
              "node": "why",
@@ -25607,7 +26351,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 166
+             "line": 170
             }
            ]
           },
@@ -25626,7 +26370,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 166
+             "line": 170
             }
            ]
           }
@@ -25652,7 +26396,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 521
+             "line": 539
             },
             {
              "node": "why",
@@ -25665,7 +26409,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 172
+             "line": 176
             }
            ]
           },
@@ -25683,7 +26427,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 172
+             "line": 176
             }
            ]
           }
@@ -25703,7 +26447,7 @@
       "aske_betrayed": false
      },
      "routes": 4,
-     "seen": 40,
+     "seen": 38,
      "examples": [
       [
        "aske_plate#1 + aske_plate done"
@@ -25721,7 +26465,7 @@
       "aske_betrayed": false
      },
      "routes": 8,
-     "seen": 34,
+     "seen": 37,
      "examples": [
       [
        "aske_plate#1 + aske_plate failed"
@@ -25742,7 +26486,7 @@
       "aske_plate_lost": false
      },
      "routes": 4,
-     "seen": 118,
+     "seen": 102,
      "examples": [
       [
        "aske_plate#2"
@@ -25760,7 +26504,7 @@
       "aske_betrayed": false
      },
      "routes": 4,
-     "seen": 105,
+     "seen": 112,
      "examples": [
       [
        "aske_plate#3"
@@ -33452,7 +34196,7 @@
      "id": "volunteer",
      "title": "A Volunteer",
      "kind": "follow-up",
-     "file": "src/engine/data/events.ts:733",
+     "file": "src/engine/data/events.ts:734",
      "trigger": [
       "when lowertown standing >= 10 and living(s).length < rosterCap(s)",
       "random draw, weight 1.2",
@@ -33484,7 +34228,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 741
+             "line": 742
             }
            ]
           },
@@ -33500,7 +34244,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 742
+             "line": 743
             }
            ]
           }
@@ -33514,7 +34258,7 @@
      "id": "jory_page",
      "title": "A Page in the Roll",
      "kind": "follow-up",
-     "file": "src/engine/data/cast.ts:745",
+     "file": "src/engine/data/cast.ts:763",
      "trigger": [
       "when members.some((m) => m.status is 'dead')",
       "needs alive: Jory Abbot",
@@ -33547,7 +34291,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 761
+             "line": 779
             }
            ]
           },
@@ -33563,7 +34307,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 768
+             "line": 786
             }
            ]
           }
@@ -33577,7 +34321,7 @@
      "id": "legend_named",
      "title": "A Name in the Streets",
      "kind": "queued",
-     "file": "src/engine/data/cast.ts:813",
+     "file": "src/engine/data/cast.ts:831",
      "trigger": [],
      "reads": [],
      "routes": 1,
@@ -33606,7 +34350,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 821
+             "line": 839
             },
             {
              "node": "signature",
@@ -33618,7 +34362,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 829
+             "line": 847
             }
            ]
           }
@@ -33740,7 +34484,7 @@
      "id": "petition",
      "title": "A Petition at the Gate",
      "kind": "world",
-     "file": "src/engine/data/events.ts:690",
+     "file": "src/engine/data/events.ts:691",
      "trigger": [
       "random draw, weight 2",
       "not again for 5 weeks"
@@ -33771,7 +34515,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 697
+             "line": 698
             }
            ]
           },
@@ -33787,7 +34531,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 698
+             "line": 699
             }
            ]
           }
@@ -33801,7 +34545,7 @@
      "id": "ninth_colours",
      "title": "The Ninth's Colors",
      "kind": "queued",
-     "file": "src/engine/data/cast.ts:783",
+     "file": "src/engine/data/cast.ts:801",
      "trigger": [
       "needs alive: Captain Rufus Mayne"
      ],
@@ -33831,7 +34575,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 793
+             "line": 811
             }
            ]
           },
@@ -33847,7 +34591,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 799
+             "line": 817
             }
            ]
           },
@@ -33863,7 +34607,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 805
+             "line": 823
             }
            ]
           }

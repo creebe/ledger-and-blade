@@ -726,7 +726,7 @@ export const CONTRACT_TEMPLATES: ContractTemplate[] = [
     type: 'Story',
     titles: ['Ansel Fell at the Chain'],
     patrons: ['lowertown'],
-    description: "Dagny's brother Ansel was caught smuggling wool under the river chain. The bank's toll-men are holding him in the chain-house, and in ten days he goes to the galleys at Anselm. Get him out by talk, bribe or force.",
+    description: "Dagny's brother Ansel was caught smuggling wool under the river chain. The bank's toll-men are holding him in the chain-house, and he goes to the galleys at Anselm with the next galley cart. Get him out by talk, bribe or force.",
     regions: ['varrow'],
     threat: [3, 3],
     tags: ['urban', 'guards'],

@@ -150,8 +150,8 @@ export const CODEX: CodexEntry[] = [
     title: 'Dagny Fell',
     category: 'People',
     text: "A carrier in the Porters' Fraternity. She is blunt and dislikes charity. She hears dock news before anyone else.",
-    source: () => 'You met her during the bread riot.',
-    unlock: (s) => !!(s.flags.dagny_contact || s.flags.dagny_friend),
+    source: (s) => (s.flags.dagny_contact || s.flags.dagny_friend ? 'You met her during the bread riot.' : 'She came to the hall to ask for help with her brother.'),
+    unlock: (s) => !!(s.flags.met_dagny || s.flags.dagny_contact || s.flags.dagny_friend),
   },
   {
     id: 'fenn',
