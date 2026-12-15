@@ -22,3 +22,13 @@ Every workstream reads this before making a creative call on its own. Add any ne
 - Balance targets: careful first-year survival 65–75%. Feuds about a third of passive games in year one, war rare unless provoked, and 1–2 Legends per game by the end of year two.
 - The owner dropped a separate economy rework ("expeditions balance it").
 - Phone first. Everything readable without scrolling sideways. Press-and-hold for End Week.
+
+## The arc, Acts II–IV (decided by main from `docs/design/ARC.md` Appendix C, 2026-12-15)
+- **Balance targets for years 2–4** (ARC.md §8): careful-bot survival of 88–94% in year 2, 80–88% in year 3 (the war year) and 88–94% in year 4, each counted among guilds that survived the year before. Each of the four non-Ruin endings should come up in 8–40% of games that reach the Settlement. Reason: these follow on from the year-1 target of 65–75%. They put pressure in the war year and keep every ending in play.
+- **Ruin (the realm) carries on into the After**; only Ruin (the guild) ends the game. Reason: the player's guild survived, so the player should get to play on in the broken city. This is the same choice as "Story choices should matter later".
+- **The Free Realm needs the river chain broken** in Act III. Reason: it makes the Act III braid matter to the ending, so losing there costs something.
+- **Retirement only after the ending.** Reason: the scripted story needs the roster as it is, and earlier retirement would let a player cut wages during the story.
+- **A Council seat for the guild** can be one of the terms at the Settlement table, and the guild gets one in the House ending. Reason: it is the natural payoff for a guild that worked the Council for three years.
+- **Act II starts in week 30 of year 1**, filling the empty half year after *Half a Year*. Reason: the brief says to fill the empty weeks, and the vote needs time to build up to.
+- **The year-2 money surplus and the pinned Debt clocks get their own balance PR before act2.** Reason: both are problems in the current game, measured in ARC.md §8.1. The act2 scenes should be built on top of an economy that has already been fixed.
+- **Still open:** the three central new names (Roelofs, Sallis, Overy) are with the owner. Until the owner chooses, they stay as proposed in ARC.md Appendix B.

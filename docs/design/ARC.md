@@ -1115,6 +1115,8 @@ DECISIONS.md: avoid AI-cliché fantasy names and adjective-noun compounds, no "W
 
 ## Appendix C. Creative questions DECISIONS.md doesn't settle
 
+**Decided by main, 2026-12-15:** questions 2–7 stand as written here. Question 8: a separate balance PR comes before act2 and fixes the money surplus and the pinned Debt clocks. Question 1 is with the owner. All of this is recorded in `docs/plan/DECISIONS.md`.
+
 Settled here by extrapolation and listed for main, in case the owner wants a say.
 
 1. **The three central names** (Appendix B). DECISIONS asks for the owner's pick on central names; the brief asked this session to pick. The picks stand unless the owner chooses an alternative.
