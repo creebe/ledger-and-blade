@@ -25,6 +25,7 @@ import {
 import { LINES as PELLAM_LINES } from './data/lines';
 import { SITE_LINES } from './data/lines-sites';
 import { DEEP_LINES } from './data/lines-deep';
+import { STORY_LINE_BY_ID } from './data/lines-story';
 import { EXP_TUNING as T } from './tuning';
 import type { Delver, DelverOutcome, DiveGear, DiveSetup, EnemySnap, ExpeditionResult, GoodId, LogKind, LogLine, MonsterId, SquadSnap, SupplyId, ZoneId } from './types';
 
@@ -293,6 +294,20 @@ export function runExpedition(setup: DiveSetup, opts: { quiet?: boolean } = {}):
     // a placeholder can start a sentence: give it a capital
     return out.replace(/(^|[.!?]["”]?\s+)([a-z])/g, (_, p: string, c: string) => p + c.toUpperCase());
   };
+  /**
+   * Write one of the trip's story lines (data/lines-story.ts). These are chosen
+   * when the trip is sealed and use none of the dive's random draws, so the
+   * trip plays out the same with or without them. The odds estimate (quiet)
+   * leaves them out altogether.
+   */
+  const tell = (id: string | undefined, kind: LogKind) => {
+    const l = id ? STORY_LINE_BY_ID[id] : undefined;
+    if (quiet || !l) return;
+    const lead = standing()[0] ?? A.find((a) => a.state !== 'dead');
+    const out = fill(l.text, { a: lead?.name, p: site.name });
+    put(kind, out.replace(/(^|[.!?]["”]?\s+)([a-z])/g, (_, p: string, c: string) => p + c.toUpperCase()));
+  };
+  let encounterTold = false;
   const snapSquad = (): SquadSnap => ({
     hp: A.map((a) => Math.max(0, Math.round(a.hp))),
     maxHp: A.map((a) => a.maxHp),
@@ -758,6 +773,11 @@ export function runExpedition(setup: DiveSetup, opts: { quiet?: boolean } = {}):
     // the first sight of each kind of monster
     const kinds = [...new Set(ids)];
     put('fight', say(o.boss ? 'boss_sight' : resolve(`sight_${lead.id}`) ? `sight_${lead.id}` : `sight_${lead.voice ?? 'beast'}`, { m: foes[0].label, n: foes.length, a: standing()[0]?.name }), { big: !!o.boss });
+    // the first group the squad meets may carry a story line about who they are
+    if (!encounterTold) {
+      encounterTold = true;
+      tell(setup.storyLines?.encounter?.find((id) => !STORY_LINE_BY_ID[id]?.meets || STORY_LINE_BY_ID[id].meets!.includes(lead.id)), 'room');
+    }
     // an Envoy can talk people out of a fight, or buy them off with what the squad found
     const envoy = standing().find((a) => a.prof === 'envoy');
     if (envoy && !o.boss && foes.every((f) => f.def.people)) {
@@ -1172,13 +1192,16 @@ export function runExpedition(setup: DiveSetup, opts: { quiet?: boolean } = {}):
   for (let w = 1; w <= setup.roadOut; w++) {
     week = w;
     if (w === 1) for (const l of setup.fieldLog) put('road', l);
+    if (w === 1) tell(setup.storyLines?.setout, 'road');
     put('road', say(w === 1 ? 'road_out' : 'road_on', { a: pick(r, A).name, p: site.name }));
     tireAll(T.fatigue.road);
   }
   week = setup.roadOut + 1;
   if (!setup.roadOut) for (const l of setup.fieldLog) put('road', l);
+  if (!setup.roadOut) tell(setup.storyLines?.setout, 'road');
   put('room', say(`setout_${setup.length}`, { a: A[0].name, b: A[A.length - 1].name, p: site.name }));
   if (setup.rivalAhead) put('room', say(setup.rivalAhead === 'hobbs' && chance(r, 0.5) ? 'rival_ahead_hobbs' : 'rival_ahead', {}));
+  tell(setup.storyLines?.arrive, 'room');
   let i = 0;
   for (; i < route.length; i++) {
     const room = route[i];
@@ -1324,6 +1347,7 @@ export function runExpedition(setup: DiveSetup, opts: { quiet?: boolean } = {}):
       outcome = 'lost';
       put('end', say(A.some((a) => a.state === 'dead') ? 'lost_home' : 'lost_home_beaten', { p: site.name }), { big: true });
     } else if (!setup.roadBack) {
+      tell(setup.storyLines?.home, 'road');
       put('end', say(outcome === 'complete' ? `home_${setup.length}` : 'home_retreat', { p: site.name }), { big: true });
     }
   }
@@ -1332,6 +1356,7 @@ export function runExpedition(setup: DiveSetup, opts: { quiet?: boolean } = {}):
     for (let w = 1; w <= setup.roadBack; w++) {
       week += 1;
       const last = w === setup.roadBack;
+      if (last && outcome !== 'lost') tell(setup.storyLines?.home, 'road');
       put(last ? 'end' : 'road', say(last ? (outcome === 'complete' ? 'road_home' : outcome === 'lost' ? (A.some((a) => a.state === 'dead') ? 'road_home_lost' : 'road_home_beaten') : 'home_retreat') : 'road_back', { a: pick(r, A.filter((x) => x.state !== 'dead')).name, p: site.name }), { big: last });
     }
   }

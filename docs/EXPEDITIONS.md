@@ -167,6 +167,7 @@ The trial's own numbers, for one squad from a fresh guild (`exp:sim`, 300 seeds)
   - `prep.ts`: suggested plans, blocks and warnings, pack costs.
   - `gear.ts`: classic items read as dive gear.
   - `migrate.ts`: classic saves (version 12) brought across.
+  - `story.ts`: the story lines a trip carries, chosen from the facts when it is sealed (`data/lines-story.ts`; STORY.md §5d, *Story lines on a trip*).
   - `tuning.ts`: the headline numbers.
 - `src/engine/expeditions/data/`: `content.ts` (Professions in a fight, supplies, monsters, sites and zones, goods, marks), `lines.ts` (Old Pellam's log lines), `lines-sites.ts` (the other sites' first zones, their monsters and the Envoy's and Infiltrator's moves) and `lines-deep.ts` (the other sites' deeper zones, their monsters and bosses). `expeditions/bosses.ts` answers whether a site's boss is beaten.
 - `src/ui/sheets/PrepSheet.tsx`, `src/ui/sheets/ExpLogSheet.tsx` and `src/ui/expeditions/` (silhouettes, bars and marks). The Field tab and Watch together are workstream 2.

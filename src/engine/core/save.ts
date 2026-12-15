@@ -10,7 +10,7 @@ import { stageOfFeud } from '../rivals/war';
 import { freshDates, scheduleDates } from '../story/dates';
 import { migrateToExpeditions } from '../expeditions/migrate';
 
-export const SAVE_VERSION = 16;
+export const SAVE_VERSION = 17;
 
 /** Upgrade older saves in place. Returns null if the save can't be used. */
 export function migrateSave(g: GameState): GameState | null {
@@ -95,6 +95,11 @@ export function migrateSave(g: GameState): GameState | null {
     // early loan repayments now count toward the next collection; older saves start with no credit
     for (const l of g.loans) l.paidAhead = l.paidAhead ?? 0;
     g.version = 16;
+  }
+  if (g.version === 16) {
+    // trips can carry story lines (DiveSetup.storyLines), chosen when a trip is sealed.
+    // Trips already out were sealed without them and keep reading as they did
+    g.version = 17;
   }
   return g.version === SAVE_VERSION ? g : null;
 }

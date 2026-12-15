@@ -26,6 +26,7 @@ import { CHANGES, DELVER_PROFS, GOODS, HABITS, LENGTHS, MONSTERS, SCARS, SITES, 
 import { LINES as PELLAM_LINES } from '../src/engine/expeditions/data/lines';
 import { SITE_LINES } from '../src/engine/expeditions/data/lines-sites';
 import { DEEP_LINES } from '../src/engine/expeditions/data/lines-deep';
+import { STORY_LINES } from '../src/engine/expeditions/data/lines-story';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const rel = (p: string) => relative(ROOT, p);
@@ -871,6 +872,7 @@ const EXP_SITES = lineGroups(SITES_FILE, 'SITE_LINES', SITE_LINES);
 const DEEP_FILE = 'src/engine/expeditions/data/lines-deep.ts';
 const EXP_DEEP = lineGroups(DEEP_FILE, 'DEEP_LINES', DEEP_LINES);
 const EXP_LINE_COUNT = [...EXP_PELLAM, ...EXP_SITES, ...EXP_DEEP].reduce((n, g) => n + g.keys.reduce((m, k) => m + k.lines.length, 0), 0);
+const STORY_FILE = 'src/engine/expeditions/data/lines-story.ts';
 const EXP_ITEM_COUNT = [SITES, ZONES, MONSTERS, DELVER_PROFS, SUPPLIES, GOODS, SCARS, HABITS, CHANGES].reduce((n, r) => n + Object.keys(r).length, 0);
 
 // fact index: who sets and who reads each fact
@@ -901,6 +903,8 @@ for (const i of ALL_ITEMS) {
 const CONTRACT_THREAD: Record<string, { thread: string; scene: string }> = {};
 for (const s of SCENES) for (const n of s.nodes) for (const c of n.choices) for (const k of c.contracts) CONTRACT_THREAD[k] ??= { thread: s.thread, scene: s.id };
 for (const [k, v] of Object.entries(CONTRACT_THREAD)) for (const list of [SETTERS, READERS]) for (const refs of Object.values(list)) for (const r of refs) if (r.kind === 'contract' && r.id === k) r.thread = v.thread;
+// story lines on expeditions read their facts
+for (const l of STORY_LINES) for (const f of [...l.facts, ...(l.not ?? [])]) add(READERS, f, { kind: 'expedition line', id: l.id, title: `expedition line ${l.id}` });
 // rules code that reads facts (e.g. war.ts) also counts as a reader
 for (const f of ENGINE_FILES) {
   if (ITEM_FILES.has(f)) continue;
@@ -1361,6 +1365,36 @@ function expSections(): Section[] {
       logMd('Expedition log: the deeper zones and the bosses', ["Lines for each site's second and third zones, the monsters and people met there, and its boss: the boss's room, its blows, its fall, and its room once it is gone. `boss_sight:<site>` and `boss_won:<site>` replace the Kiln Engine's lines there."], DEEP_FILE, EXP_DEEP),
     ].join('\n'),
   });
+  // the story lines
+  {
+    const POINT: Record<string, string> = { setout: 'Setting out', arrive: 'At the site', encounter: 'The first group met', home: 'Coming home' };
+    const L = [
+      '## Expedition log: story lines',
+      '',
+      "Extra lines that show the story on a trip. Each one is tied to facts, and some also to the world: a beaten boss, a feud, the Lower Town's unrest, who is alive. They are chosen when the squad leaves, from the facts as they are then, and written into the log at four points: setting out, at the site, after the first sight of the first group met (only if the line names that group), and just before the last line home (not on a trip that is lost). A trip carries at most one line at each point; when several fit, the trip's seed picks one. They use none of the dive's random draws, so a trip plays out the same with or without them. `{a}` is the squad's lead and `{p}` the site's name.",
+      '',
+    ];
+    for (const at of Object.keys(POINT)) {
+      L.push(`### ${POINT[at]}`, '', '| ID | When | Line |', '|---|---|---|');
+      for (const l of STORY_LINES.filter((x) => x.at === at)) {
+        const when = [
+          l.facts.map((f) => `\`${f}\``).join(' and '),
+          l.not?.length && `not ${l.not.map((f) => `\`${f}\``).join(', ')}`,
+          l.sites && `at ${l.sites.map((x) => SITES[x].name).join(', ')}`,
+          l.meets && `meeting ${l.meets.map((m) => MONSTERS[m].plural ?? MONSTERS[m].name).join(', ')}`,
+          l.bossBeaten && `once ${monsterName(SITES[l.bossBeaten].boss!.monster)} is beaten`,
+          l.feud && `${l.feud.stage === 2 ? 'at open war' : 'in a feud or war'} with ${l.feud.rival === 'hobbs' ? 'Hobb & Daughters' : l.feud.rival}`,
+          l.unrest !== undefined && `unrest ${l.unrest}+`,
+          l.alive?.length && `while ${l.alive.map((n) => NPCS[n].name).join(' and ')} ${l.alive.length > 1 ? 'are' : 'is'} alive`,
+          l.dead?.length && `once ${l.dead.map((n) => NPCS[n].name).join(' and ')} ${l.dead.length > 1 ? 'are' : 'is'} dead`,
+        ].filter(Boolean);
+        L.push(`| \`story:${l.id}\` | ${tableEsc(when.join('; '))} | ${tableEsc(l.text)} |`);
+      }
+      L.push('');
+    }
+    L.push(`_Source: ${at(STORY_FILE, 1)}._`, '');
+    S.push({ key: 'exp-story', md: L.join('\n') });
+  }
   // the reports
   {
     const L = ['## Down below and expedition reports', '', 'Lines the expedition rules write: the Down below row in the week report, squad cards, the report when a squad comes home, the prep sheet\'s warnings and the save migration. IDs are `file#function.n`.', ''];
