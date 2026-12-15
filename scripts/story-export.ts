@@ -382,8 +382,32 @@ function rawChoices(ctx: Ctx, n: ts.Node | undefined, shownIf: string[] = [], de
     if (!fn.body) return [];
     if (!ts.isBlock(fn.body)) return rawChoices(ctx, fn.body, shownIf, depth + 1);
     const c = withLocals(ctx, fn.body);
-    const ret = fn.body.statements.filter(ts.isReturnStatement);
-    return ret.flatMap((r) => rawChoices(c, r.expression, shownIf, depth + 1));
+    // every return, including those inside `if (…) return [...]`, with the conditions that lead to it
+    const out: RawChoice[] = [];
+    const stmts = (st: ts.Statement) => (ts.isBlock(st) ? [...st.statements] : [st]);
+    const ends = (sts: ts.Statement[]): boolean => {
+      const last = sts[sts.length - 1];
+      return !!last && (ts.isReturnStatement(last) || (ts.isIfStatement(last) && !!last.elseStatement && ends(stmts(last.thenStatement)) && ends(stmts(last.elseStatement))));
+    };
+    const walkSts = (sts: ts.Statement[], conds: string[]) => {
+      for (const st of sts) {
+        if (ts.isReturnStatement(st)) {
+          out.push(...rawChoices(c, st.expression, conds, depth + 1));
+          return;
+        }
+        if (ts.isIfStatement(st)) {
+          const k = cond(c, st.expression);
+          const then = stmts(st.thenStatement);
+          walkSts(then, [...conds, `(${k})`]);
+          if (st.elseStatement) {
+            walkSts(stmts(st.elseStatement), [...conds, `not (${k})`]);
+            if (ends(then) && ends(stmts(st.elseStatement))) return;
+          } else if (ends(then)) conds = [...conds, `not (${k})`];
+        }
+      }
+    };
+    walkSts([...fn.body.statements], shownIf);
+    return out;
   }
   if (ts.isConditionalExpression(u)) {
     const t = rawChoices(ctx, u.whenTrue, [...shownIf, cond(ctx, u.condition)], depth + 1);

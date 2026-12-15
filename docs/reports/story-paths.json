@@ -7,8 +7,8 @@
  "totals": {
   "threads": 14,
   "scenes": 63,
-  "routes": 835,
-  "outcomes": 287,
+  "routes": 803,
+  "outcomes": 291,
   "combos": 205,
   "stuck": [],
   "unseen": 39
@@ -8725,19 +8725,22 @@
       "70% a week inside the window"
      ],
      "reads": [
+      "ostranders_open",
+      "silver_abandoned",
       "silver_declined",
       "silver_delivered",
       "silver_lost",
       "vorn_honest",
       "vorn_told"
      ],
-     "routes": 16,
+     "routes": 22,
      "variants": [
       {
        "when": {
         "silver_delivered": true,
         "silver_lost": false,
-        "silver_declined": false
+        "silver_declined": false,
+        "silver_abandoned": false
        },
        "varies": [
         "vorn_honest"
@@ -8821,7 +8824,8 @@
         "silver_delivered": false,
         "silver_lost": true,
         "silver_declined": false,
-        "vorn_honest": true
+        "vorn_honest": true,
+        "silver_abandoned": false
        },
        "truncated": false,
        "outcomes": [
@@ -8902,7 +8906,172 @@
         "silver_delivered": false,
         "silver_lost": true,
         "silver_declined": false,
-        "vorn_honest": false
+        "vorn_honest": false,
+        "silver_abandoned": false
+       },
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [
+          "ostranders_open"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "quarter_day/root/c4",
+             "label": "Offer the bank your services",
+             "outcome": "chosen",
+             "result": "Vorn expected you. \"Good. We're about to be very busy.\"",
+             "sets": [
+              "ostranders_open"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 459
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 2,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "quarter_day/root/c5",
+             "label": "Swear to the Lower Town",
+             "outcome": "chosen",
+             "result": "You send Vorn's note back with a loaf of bread. The Lower Town hears about it within the hour.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 465
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "quarter_day/root/c6",
+             "label": "Stay out of it",
+             "outcome": "chosen",
+             "result": "You stay out of it, like most of the city.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 471
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "silver_delivered": false,
+        "silver_lost": true,
+        "silver_declined": false,
+        "vorn_honest": true,
+        "silver_abandoned": true
+       },
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [
+          "ostranders_open"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "quarter_day/root/c4",
+             "label": "Offer the bank your services",
+             "outcome": "chosen",
+             "result": "Vorn expected you. \"Good. We're about to be very busy.\"",
+             "sets": [
+              "ostranders_open"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 459
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 2,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "quarter_day/root/c5",
+             "label": "Swear to the Lower Town",
+             "outcome": "chosen",
+             "result": "You send Vorn's note back with a loaf of bread. The Lower Town hears about it within the hour.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 465
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "quarter_day/root/c6",
+             "label": "Stay out of it",
+             "outcome": "chosen",
+             "result": "You stay out of it, like most of the city.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 471
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "silver_delivered": false,
+        "silver_lost": true,
+        "silver_declined": false,
+        "vorn_honest": false,
+        "silver_abandoned": true
        },
        "truncated": false,
        "outcomes": [
@@ -8982,7 +9151,8 @@
        "when": {
         "silver_delivered": false,
         "silver_lost": false,
-        "silver_declined": true
+        "silver_declined": true,
+        "silver_abandoned": false
        },
        "varies": [
         "vorn_honest"
@@ -9038,7 +9208,7 @@
      "id": "fenn_tapestry",
      "title": "The Last Tapestry",
      "kind": "story",
-     "file": "src/engine/data/cast.ts:464",
+     "file": "src/engine/data/cast.ts:465",
      "trigger": [
       "Weeks 15–20",
       "after The Crown's Payment Day (`quarter_day`)",
@@ -9107,7 +9277,7 @@
              "contracts": [
               "last_tapestry"
              ],
-             "line": 482
+             "line": 483
             }
            ]
           }
@@ -9136,7 +9306,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 488
+             "line": 489
             }
            ]
           }
@@ -9161,7 +9331,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 495
+             "line": 496
             }
            ]
           }
@@ -9225,7 +9395,7 @@
              "contracts": [
               "last_tapestry"
              ],
-             "line": 482
+             "line": 483
             }
            ]
           }
@@ -9254,7 +9424,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 488
+             "line": 489
             }
            ]
           }
@@ -9279,7 +9449,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 495
+             "line": 496
             }
            ]
           }
@@ -9343,7 +9513,7 @@
              "contracts": [
               "last_tapestry"
              ],
-             "line": 482
+             "line": 483
             }
            ]
           }
@@ -9372,7 +9542,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 488
+             "line": 489
             }
            ]
           }
@@ -9397,7 +9567,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 495
+             "line": 496
             }
            ]
           }
@@ -9627,7 +9797,7 @@
      "id": "fenn_letter",
      "title": "A Letter from Fenn",
      "kind": "follow-up",
-     "file": "src/engine/data/cast.ts:721",
+     "file": "src/engine/data/cast.ts:722",
      "trigger": [
       "when scene bread_riot has happened and scene silver_summons has happened",
       "needs alive: Lord Treasurer Aubrey Fenn",
@@ -9668,7 +9838,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 738
+             "line": 739
             }
            ]
           },
@@ -9684,7 +9854,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 739
+             "line": 740
             }
            ]
           }
@@ -9719,7 +9889,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 738
+             "line": 739
             }
            ]
           },
@@ -9735,7 +9905,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 739
+             "line": 740
             }
            ]
           }
@@ -9770,7 +9940,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 738
+             "line": 739
             }
            ]
           },
@@ -9786,7 +9956,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 739
+             "line": 740
             }
            ]
           }
@@ -9821,7 +9991,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 738
+             "line": 739
             }
            ]
           },
@@ -9837,7 +10007,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 739
+             "line": 740
             }
            ]
           }
@@ -16009,7 +16179,7 @@
      "id": "vorn_board",
      "title": "Vorn Asks About the Silver",
      "kind": "story",
-     "file": "src/engine/data/cast.ts:306",
+     "file": "src/engine/data/cast.ts:307",
      "trigger": [
       "Weeks 10–14",
       "after A Visitor from Ostrander's (`ostrander_agent`), Summoned to the Treasury (`silver_summons`)",
@@ -16074,7 +16244,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 320
+             "line": 321
             }
            ]
           }
@@ -16100,7 +16270,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 326
+             "line": 327
             }
            ]
           },
@@ -16117,7 +16287,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 326
+             "line": 327
             }
            ]
           },
@@ -16133,7 +16303,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 341
+             "line": 342
             }
            ]
           }
@@ -16162,7 +16332,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 335
+             "line": 336
             }
            ]
           }
@@ -16203,7 +16373,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 320
+             "line": 321
             }
            ]
           }
@@ -16229,7 +16399,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 326
+             "line": 327
             }
            ]
           },
@@ -16246,7 +16416,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 326
+             "line": 327
             }
            ]
           },
@@ -16262,7 +16432,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 341
+             "line": 342
             }
            ]
           }
@@ -18542,7 +18712,7 @@
              "label": "Ask for something now as well",
              "outcome": "failure",
              "check": "guile check, difficulty 13",
-             "result": "\"No,\" he says. \"The job is still yours if you want it.\"",
+             "result": "\"No,\" he says. \"The job is still yours.\"",
              "sets": [
               "coster_job"
              ],
@@ -18603,7 +18773,7 @@
              "label": "Ask for something now as well",
              "outcome": "failure",
              "check": "guile check, difficulty 13",
-             "result": "\"No,\" he says. \"The job is still yours if you want it.\"",
+             "result": "\"No,\" he says. \"The job is still yours.\"",
              "sets": [
               "coster_job"
              ],
@@ -18826,7 +18996,7 @@
      "id": "coster_bank",
      "title": "Coster Takes It Personally",
      "kind": "follow-up",
-     "file": "src/engine/data/cast.ts:592",
+     "file": "src/engine/data/cast.ts:593",
      "trigger": [
       "when bank_paid_loan",
       "needs alive: Alderman Piet Coster",
@@ -18867,7 +19037,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 606
+             "line": 607
             }
            ]
           },
@@ -18883,7 +19053,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 612
+             "line": 613
             }
            ]
           }
@@ -18930,7 +19100,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 606
+             "line": 607
             }
            ]
           },
@@ -18946,7 +19116,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 612
+             "line": 613
             }
            ]
           }
@@ -18981,7 +19151,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 606
+             "line": 607
             }
            ]
           },
@@ -18997,7 +19167,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 612
+             "line": 613
             }
            ]
           }
@@ -19011,7 +19181,7 @@
      "id": "coster_page",
      "title": "Coster's Page",
      "kind": "follow-up",
-     "file": "src/engine/data/cast.ts:656",
+     "file": "src/engine/data/cast.ts:657",
      "trigger": [
       "when coster_ledger and not coster_exposed",
       "needs alive: Alderman Piet Coster",
@@ -19051,7 +19221,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 666
+             "line": 667
             }
            ]
           },
@@ -19067,7 +19237,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 678
+             "line": 679
             }
            ]
           }
@@ -19096,7 +19266,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 672
+             "line": 673
             }
            ]
           }
@@ -19130,7 +19300,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 666
+             "line": 667
             }
            ]
           }
@@ -19159,7 +19329,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 672
+             "line": 673
             }
            ]
           }
@@ -19778,11 +19948,11 @@
      "id": "isbet_kettle",
      "title": "The Copper Kettle",
      "kind": "story",
-     "file": "src/engine/data/cast.ts:392",
+     "file": "src/engine/data/cast.ts:393",
      "trigger": [
       "Weeks 12–16",
       "after Hobb & Daughters (`hobbs_arrive`)",
-      "needs alive: Isbet Hobb",
+      "needs alive: Marta Hobb, Isbet Hobb",
       "45% a week inside the window"
      ],
      "reads": [
@@ -19816,7 +19986,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 406
+             "line": 407
             },
             {
              "node": "mother",
@@ -19873,7 +20043,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 406
+             "line": 407
             },
             {
              "node": "mother",
@@ -19928,7 +20098,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 406
+             "line": 407
             },
             {
              "node": "mother",
@@ -19989,7 +20159,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 406
+             "line": 407
             },
             {
              "node": "mother",
@@ -20046,7 +20216,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 406
+             "line": 407
             },
             {
              "node": "mother",
@@ -20101,7 +20271,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 406
+             "line": 407
             },
             {
              "node": "mother",
@@ -20142,7 +20312,7 @@
      "id": "marta_cake",
      "title": "A Cake from Hobb & Daughters",
      "kind": "follow-up",
-     "file": "src/engine/data/cast.ts:535",
+     "file": "src/engine/data/cast.ts:536",
      "trigger": [
       "when scene hobbs_arrive has happened",
       "picks a member where m.level >= 3 and m.status is not 'mission'",
@@ -20180,7 +20350,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 555
+             "line": 556
             }
            ]
           },
@@ -20196,7 +20366,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 556
+             "line": 557
             }
            ]
           },
@@ -20212,7 +20382,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 562
+             "line": 563
             }
            ]
           }
@@ -20245,7 +20415,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 555
+             "line": 556
             }
            ]
           },
@@ -20261,7 +20431,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 556
+             "line": 557
             }
            ]
           }
@@ -20275,10 +20445,10 @@
      "id": "hobbs_audit",
      "title": "Isbet Checks the Books",
      "kind": "follow-up",
-     "file": "src/engine/data/cast.ts:570",
+     "file": "src/engine/data/cast.ts:571",
      "trigger": [
       "when hobbs_share and week >= 14",
-      "needs alive: Isbet Hobb",
+      "needs alive: Marta Hobb, Isbet Hobb",
       "random draw, weight 2",
       "fires once"
      ],
@@ -20316,7 +20486,7 @@
               "hobbs_share"
              ],
              "contracts": [],
-             "line": 582
+             "line": 583
             }
            ]
           }
@@ -20341,7 +20511,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 589
+             "line": 590
             }
            ]
           }
@@ -20856,7 +21026,7 @@
      "id": "dagny_brother",
      "title": "Dagny Asks",
      "kind": "story",
-     "file": "src/engine/data/cast.ts:349",
+     "file": "src/engine/data/cast.ts:350",
      "trigger": [
       "Weeks 11–15",
       "after Bread and Stones (`bread_riot`)",
@@ -20928,7 +21098,7 @@
              "contracts": [
               "ansel_chain"
              ],
-             "line": 365
+             "line": 366
             }
            ]
           },
@@ -20946,7 +21116,7 @@
              "contracts": [
               "ansel_chain"
              ],
-             "line": 371
+             "line": 372
             }
            ]
           }
@@ -20975,7 +21145,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 377
+             "line": 378
             }
            ]
           }
@@ -21004,7 +21174,7 @@
               "dagny_contact"
              ],
              "contracts": [],
-             "line": 384
+             "line": 385
             }
            ]
           }
@@ -21069,7 +21239,7 @@
              "contracts": [
               "ansel_chain"
              ],
-             "line": 365
+             "line": 366
             }
            ]
           }
@@ -21098,7 +21268,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 377
+             "line": 378
             }
            ]
           }
@@ -21127,7 +21297,7 @@
               "dagny_contact"
              ],
              "contracts": [],
-             "line": 384
+             "line": 385
             }
            ]
           }
@@ -21192,7 +21362,7 @@
              "contracts": [
               "ansel_chain"
              ],
-             "line": 365
+             "line": 366
             }
            ]
           },
@@ -21210,7 +21380,7 @@
              "contracts": [
               "ansel_chain"
              ],
-             "line": 371
+             "line": 372
             }
            ]
           }
@@ -21239,7 +21409,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 377
+             "line": 378
             }
            ]
           }
@@ -21262,13 +21432,13 @@
              "choice": "dagny_brother/root/c4",
              "label": "We can't.",
              "outcome": "chosen",
-             "result": "\"I didn't think so.\" After that she stops sending you news from the docks.",
+             "result": "\"I didn't think so.\"",
              "sets": [],
              "clears": [
               "dagny_contact"
              ],
              "contracts": [],
-             "line": 384
+             "line": 385
             }
            ]
           }
@@ -21333,7 +21503,7 @@
              "contracts": [
               "ansel_chain"
              ],
-             "line": 365
+             "line": 366
             }
            ]
           }
@@ -21362,7 +21532,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 377
+             "line": 378
             }
            ]
           }
@@ -21385,13 +21555,13 @@
              "choice": "dagny_brother/root/c4",
              "label": "We can't.",
              "outcome": "chosen",
-             "result": "\"I didn't think so.\" After that she stops sending you news from the docks.",
+             "result": "\"I didn't think so.\"",
              "sets": [],
              "clears": [
               "dagny_contact"
              ],
              "contracts": [],
-             "line": 384
+             "line": 385
             }
            ]
           }
@@ -22624,7 +22794,7 @@
      "id": "pask_strongbox",
      "title": "What Came Up in the Strongbox",
      "kind": "follow-up",
-     "file": "src/engine/data/cast.ts:620",
+     "file": "src/engine/data/cast.ts:621",
      "trigger": [
       "when met_mudlarks and not pask_reported and week >= 13",
       "needs alive: Wenna Pask",
@@ -22667,7 +22837,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 634
+             "line": 635
             }
            ]
           },
@@ -22685,7 +22855,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 641
+             "line": 642
             }
            ]
           }
@@ -22710,7 +22880,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 648
+             "line": 649
             }
            ]
           }
@@ -22900,7 +23070,7 @@
      "id": "brune_salts",
      "title": "Fever Salts",
      "kind": "story",
-     "file": "src/engine/data/cast.ts:257",
+     "file": "src/engine/data/cast.ts:258",
      "trigger": [
       "Weeks 8–11",
       "needs alive: Sister Agathe Brune",
@@ -23239,7 +23409,7 @@
      "id": "brune_donation",
      "title": "The Bank's Gift",
      "kind": "follow-up",
-     "file": "src/engine/data/cast.ts:686",
+     "file": "src/engine/data/cast.ts:687",
      "trigger": [
       "when met_oda and ostranders_open and week >= 16",
       "needs alive: Sister Agathe Brune",
@@ -23280,7 +23450,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 700
+             "line": 701
             }
            ]
           },
@@ -23296,7 +23466,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 706
+             "line": 707
             }
            ]
           },
@@ -23312,7 +23482,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 713
+             "line": 714
             }
            ]
           }
@@ -23359,7 +23529,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 700
+             "line": 701
             }
            ]
           },
@@ -23375,7 +23545,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 706
+             "line": 707
             }
            ]
           },
@@ -23391,7 +23561,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 713
+             "line": 714
             }
            ]
           }
@@ -23497,7 +23667,7 @@
      "id": "mayne_offer",
      "title": "An Offer for Your Best",
      "kind": "story",
-     "file": "src/engine/data/cast.ts:280",
+     "file": "src/engine/data/cast.ts:281",
      "trigger": [
       "Weeks 10–14",
       "picks a member where m.status is 'idle' and (FIGHTERS.includes(m.profession) or m.level >= 2)",
@@ -23701,7 +23871,7 @@
      "id": "plaice_inspection",
      "title": "Clause Eleven",
      "kind": "story",
-     "file": "src/engine/data/cast.ts:415",
+     "file": "src/engine/data/cast.ts:416",
      "trigger": [
       "Weeks 12–18",
       "needs alive: Master Assayer Corwin Plaice",
@@ -23744,7 +23914,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 432
+             "line": 433
             }
            ]
           },
@@ -23764,7 +23934,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 439
+             "line": 440
             }
            ]
           }
@@ -23794,7 +23964,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 439
+             "line": 440
             }
            ]
           },
@@ -23813,7 +23983,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 449
+             "line": 450
             }
            ]
           },
@@ -23831,7 +24001,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 456
+             "line": 457
             }
            ]
           }
@@ -23963,7 +24133,7 @@
      "id": "aske_plate",
      "title": "The Family Silver",
      "kind": "story",
-     "file": "src/engine/data/cast.ts:503",
+     "file": "src/engine/data/cast.ts:504",
      "trigger": [
       "Weeks 17–22",
       "after The Crown's Payment Day (`quarter_day`)",
@@ -24029,7 +24199,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 519
+             "line": 520
             },
             {
              "node": "why",
@@ -24091,7 +24261,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 519
+             "line": 520
             },
             {
              "node": "why",
@@ -24150,7 +24320,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 519
+             "line": 520
             },
             {
              "node": "why",
@@ -24243,7 +24413,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 519
+             "line": 520
             },
             {
              "node": "why",
@@ -24305,7 +24475,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 519
+             "line": 520
             },
             {
              "node": "why",
@@ -24364,7 +24534,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 519
+             "line": 520
             },
             {
              "node": "why",
@@ -24514,7 +24684,7 @@
     "college_tests",
     "college_brew"
    ],
-   "rawCombos": 20015424,
+   "rawCombos": 17122752,
    "truncated": false,
    "scenes": [
     {
@@ -25681,7 +25851,7 @@
       "vets_shut",
       "vets_turned_away"
      ],
-     "routes": 108,
+     "routes": 84,
      "variants": [
       {
        "when": {
@@ -25709,10 +25879,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c1",
+             "choice": "vets_year/root/c5",
              "label": "Take their 60 silver off the loan",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
+             "shownIf": "not (vets_share) and not (vets_shut) and owesLoan(s)",
              "result": "Gil takes the money to the lender himself and brings back the receipt.",
              "sets": [],
              "clears": [],
@@ -25726,10 +25896,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c2",
+             "choice": "vets_year/root/c6",
              "label": "Take their 60 silver for the strongbox",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
+             "shownIf": "not (vets_share) and not (vets_shut) and not (owesLoan(s))",
              "result": "Gil counts the silver into the strongbox himself.",
              "sets": [],
              "clears": [],
@@ -25743,7 +25913,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c3",
+             "choice": "vets_year/root/c7",
              "label": "Ask them to speak for the guild at the Treasury",
              "outcome": "chosen",
              "result": "\"We'll go to the Treasury this week,\" Gil says.",
@@ -25784,10 +25954,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c1",
+             "choice": "vets_year/root/c5",
              "label": "Take their 60 silver off the loan",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
+             "shownIf": "not (vets_share) and not (vets_shut) and owesLoan(s)",
              "result": "Gil takes the money to the lender himself and brings back the receipt.",
              "sets": [],
              "clears": [],
@@ -25801,10 +25971,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c2",
+             "choice": "vets_year/root/c6",
              "label": "Take their 60 silver for the strongbox",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
+             "shownIf": "not (vets_share) and not (vets_shut) and not (owesLoan(s))",
              "result": "Gil counts the silver into the strongbox himself.",
              "sets": [],
              "clears": [],
@@ -25818,7 +25988,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c3",
+             "choice": "vets_year/root/c7",
              "label": "Ask them to speak for the guild at the Treasury",
              "outcome": "chosen",
              "result": "\"We'll go to the Treasury this week,\" Gil says.",
@@ -25859,10 +26029,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c1",
+             "choice": "vets_year/root/c5",
              "label": "Take their 60 silver off the loan",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
+             "shownIf": "not (vets_share) and not (vets_shut) and owesLoan(s)",
              "result": "Gil takes the money to the lender himself and brings back the receipt.",
              "sets": [],
              "clears": [],
@@ -25876,10 +26046,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c2",
+             "choice": "vets_year/root/c6",
              "label": "Take their 60 silver for the strongbox",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
+             "shownIf": "not (vets_share) and not (vets_shut) and not (owesLoan(s))",
              "result": "Gil counts the silver into the strongbox himself.",
              "sets": [],
              "clears": [],
@@ -25893,7 +26063,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c3",
+             "choice": "vets_year/root/c7",
              "label": "Ask them to speak for the guild at the Treasury",
              "outcome": "chosen",
              "result": "\"We'll go to the Treasury this week,\" Gil says.",
@@ -25934,10 +26104,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c1",
+             "choice": "vets_year/root/c5",
              "label": "Take their 60 silver off the loan",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
+             "shownIf": "not (vets_share) and not (vets_shut) and owesLoan(s)",
              "result": "Gil takes the money to the lender himself and brings back the receipt.",
              "sets": [],
              "clears": [],
@@ -25951,10 +26121,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c2",
+             "choice": "vets_year/root/c6",
              "label": "Take their 60 silver for the strongbox",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
+             "shownIf": "not (vets_share) and not (vets_shut) and not (owesLoan(s))",
              "result": "Gil counts the silver into the strongbox himself.",
              "sets": [],
              "clears": [],
@@ -25968,7 +26138,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c3",
+             "choice": "vets_year/root/c7",
              "label": "Ask them to speak for the guild at the Treasury",
              "outcome": "chosen",
              "result": "\"We'll go to the Treasury this week,\" Gil says.",
@@ -26009,10 +26179,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c1",
+             "choice": "vets_year/root/c5",
              "label": "Take their 60 silver off the loan",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
+             "shownIf": "not (vets_share) and not (vets_shut) and owesLoan(s)",
              "result": "Gil takes the money to the lender himself and brings back the receipt.",
              "sets": [],
              "clears": [],
@@ -26026,10 +26196,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c2",
+             "choice": "vets_year/root/c6",
              "label": "Take their 60 silver for the strongbox",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
+             "shownIf": "not (vets_share) and not (vets_shut) and not (owesLoan(s))",
              "result": "Gil counts the silver into the strongbox himself.",
              "sets": [],
              "clears": [],
@@ -26043,7 +26213,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c3",
+             "choice": "vets_year/root/c7",
              "label": "Ask them to speak for the guild at the Treasury",
              "outcome": "chosen",
              "result": "\"We'll go to the Treasury this week,\" Gil says.",
@@ -26084,10 +26254,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c1",
+             "choice": "vets_year/root/c5",
              "label": "Take their 60 silver off the loan",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
+             "shownIf": "not (vets_share) and not (vets_shut) and owesLoan(s)",
              "result": "Gil takes the money to the lender himself and brings back the receipt.",
              "sets": [],
              "clears": [],
@@ -26101,10 +26271,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c2",
+             "choice": "vets_year/root/c6",
              "label": "Take their 60 silver for the strongbox",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
+             "shownIf": "not (vets_share) and not (vets_shut) and not (owesLoan(s))",
              "result": "Gil counts the silver into the strongbox himself.",
              "sets": [],
              "clears": [],
@@ -26118,7 +26288,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c3",
+             "choice": "vets_year/root/c7",
              "label": "Ask them to speak for the guild at the Treasury",
              "outcome": "chosen",
              "result": "\"We'll go to the Treasury this week,\" Gil says.",
@@ -26159,10 +26329,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c1",
+             "choice": "vets_year/root/c5",
              "label": "Take their 60 silver off the loan",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
+             "shownIf": "not (vets_share) and not (vets_shut) and owesLoan(s)",
              "result": "Gil takes the money to the lender himself and brings back the receipt.",
              "sets": [],
              "clears": [],
@@ -26176,10 +26346,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c2",
+             "choice": "vets_year/root/c6",
              "label": "Take their 60 silver for the strongbox",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
+             "shownIf": "not (vets_share) and not (vets_shut) and not (owesLoan(s))",
              "result": "Gil counts the silver into the strongbox himself.",
              "sets": [],
              "clears": [],
@@ -26193,7 +26363,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c3",
+             "choice": "vets_year/root/c7",
              "label": "Ask them to speak for the guild at the Treasury",
              "outcome": "chosen",
              "result": "\"We'll go to the Treasury this week,\" Gil says.",
@@ -26234,10 +26404,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c1",
+             "choice": "vets_year/root/c5",
              "label": "Take their 60 silver off the loan",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
+             "shownIf": "not (vets_share) and not (vets_shut) and owesLoan(s)",
              "result": "Gil takes the money to the lender himself and brings back the receipt.",
              "sets": [],
              "clears": [],
@@ -26251,10 +26421,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c2",
+             "choice": "vets_year/root/c6",
              "label": "Take their 60 silver for the strongbox",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
+             "shownIf": "not (vets_share) and not (vets_shut) and not (owesLoan(s))",
              "result": "Gil counts the silver into the strongbox himself.",
              "sets": [],
              "clears": [],
@@ -26268,7 +26438,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c3",
+             "choice": "vets_year/root/c7",
              "label": "Ask them to speak for the guild at the Treasury",
              "outcome": "chosen",
              "result": "\"We'll go to the Treasury this week,\" Gil says.",
@@ -26309,10 +26479,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c1",
+             "choice": "vets_year/root/c5",
              "label": "Take their 60 silver off the loan",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
+             "shownIf": "not (vets_share) and not (vets_shut) and owesLoan(s)",
              "result": "Gil takes the money to the lender himself and brings back the receipt.",
              "sets": [],
              "clears": [],
@@ -26326,10 +26496,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c2",
+             "choice": "vets_year/root/c6",
              "label": "Take their 60 silver for the strongbox",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
+             "shownIf": "not (vets_share) and not (vets_shut) and not (owesLoan(s))",
              "result": "Gil counts the silver into the strongbox himself.",
              "sets": [],
              "clears": [],
@@ -26343,7 +26513,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c3",
+             "choice": "vets_year/root/c7",
              "label": "Ask them to speak for the guild at the Treasury",
              "outcome": "chosen",
              "result": "\"We'll go to the Treasury this week,\" Gil says.",
@@ -26384,10 +26554,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c1",
+             "choice": "vets_year/root/c5",
              "label": "Take their 60 silver off the loan",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
+             "shownIf": "not (vets_share) and not (vets_shut) and owesLoan(s)",
              "result": "Gil takes the money to the lender himself and brings back the receipt.",
              "sets": [],
              "clears": [],
@@ -26401,10 +26571,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c2",
+             "choice": "vets_year/root/c6",
              "label": "Take their 60 silver for the strongbox",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
+             "shownIf": "not (vets_share) and not (vets_shut) and not (owesLoan(s))",
              "result": "Gil counts the silver into the strongbox himself.",
              "sets": [],
              "clears": [],
@@ -26418,7 +26588,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c3",
+             "choice": "vets_year/root/c7",
              "label": "Ask them to speak for the guild at the Treasury",
              "outcome": "chosen",
              "result": "\"We'll go to the Treasury this week,\" Gil says.",
@@ -26459,10 +26629,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c1",
+             "choice": "vets_year/root/c5",
              "label": "Take their 60 silver off the loan",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
+             "shownIf": "not (vets_share) and not (vets_shut) and owesLoan(s)",
              "result": "Gil takes the money to the lender himself and brings back the receipt.",
              "sets": [],
              "clears": [],
@@ -26476,10 +26646,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c2",
+             "choice": "vets_year/root/c6",
              "label": "Take their 60 silver for the strongbox",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
+             "shownIf": "not (vets_share) and not (vets_shut) and not (owesLoan(s))",
              "result": "Gil counts the silver into the strongbox himself.",
              "sets": [],
              "clears": [],
@@ -26493,7 +26663,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c3",
+             "choice": "vets_year/root/c7",
              "label": "Ask them to speak for the guild at the Treasury",
              "outcome": "chosen",
              "result": "\"We'll go to the Treasury this week,\" Gil says.",
@@ -26534,10 +26704,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c1",
+             "choice": "vets_year/root/c5",
              "label": "Take their 60 silver off the loan",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
+             "shownIf": "not (vets_share) and not (vets_shut) and owesLoan(s)",
              "result": "Gil takes the money to the lender himself and brings back the receipt.",
              "sets": [],
              "clears": [],
@@ -26551,10 +26721,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c2",
+             "choice": "vets_year/root/c6",
              "label": "Take their 60 silver for the strongbox",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
+             "shownIf": "not (vets_share) and not (vets_shut) and not (owesLoan(s))",
              "result": "Gil counts the silver into the strongbox himself.",
              "sets": [],
              "clears": [],
@@ -26568,7 +26738,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c3",
+             "choice": "vets_year/root/c7",
              "label": "Ask them to speak for the guild at the Treasury",
              "outcome": "chosen",
              "result": "\"We'll go to the Treasury this week,\" Gil says.",
@@ -26602,7 +26772,7 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 3,
+         "routes": 2,
          "paths": [
           {
            "orders": 1,
@@ -26610,14 +26780,13 @@
             {
              "node": "root",
              "choice": "vets_year/root/c1",
-             "label": "Take their 60 silver off the loan",
+             "label": "Pay them the 100 silver",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
-             "result": "Gil takes the money to the lender himself and brings back the receipt.",
+             "result": "\"That's what you promised,\" Gil says. \"We'll tell the Kettle you keep your word.\"",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 64
+             "line": 31
             }
            ]
           },
@@ -26627,30 +26796,13 @@
             {
              "node": "root",
              "choice": "vets_year/root/c2",
-             "label": "Take their 60 silver for the strongbox",
+             "label": "Tell them the guild has no silver to spare",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
-             "result": "Gil counts the silver into the strongbox himself.",
+             "result": "\"Then the Kettle will hear that you broke your word,\" Gil says.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 70
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "vets_year/root/c3",
-             "label": "Ask them to speak for the guild at the Treasury",
-             "outcome": "chosen",
-             "result": "\"We'll go to the Treasury this week,\" Gil says.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 76
+             "line": 38
             }
            ]
           }
@@ -26677,7 +26829,7 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 3,
+         "routes": 2,
          "paths": [
           {
            "orders": 1,
@@ -26685,14 +26837,13 @@
             {
              "node": "root",
              "choice": "vets_year/root/c1",
-             "label": "Take their 60 silver off the loan",
+             "label": "Pay them the 100 silver",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
-             "result": "Gil takes the money to the lender himself and brings back the receipt.",
+             "result": "\"That's what you promised,\" Gil says. \"We'll tell the Kettle you keep your word.\"",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 64
+             "line": 31
             }
            ]
           },
@@ -26702,30 +26853,13 @@
             {
              "node": "root",
              "choice": "vets_year/root/c2",
-             "label": "Take their 60 silver for the strongbox",
+             "label": "Tell them the guild has no silver to spare",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
-             "result": "Gil counts the silver into the strongbox himself.",
+             "result": "\"Then the Kettle will hear that you broke your word,\" Gil says.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 70
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "vets_year/root/c3",
-             "label": "Ask them to speak for the guild at the Treasury",
-             "outcome": "chosen",
-             "result": "\"We'll go to the Treasury this week,\" Gil says.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 76
+             "line": 38
             }
            ]
           }
@@ -26752,7 +26886,7 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 3,
+         "routes": 2,
          "paths": [
           {
            "orders": 1,
@@ -26760,14 +26894,13 @@
             {
              "node": "root",
              "choice": "vets_year/root/c1",
-             "label": "Take their 60 silver off the loan",
+             "label": "Pay them the 100 silver",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
-             "result": "Gil takes the money to the lender himself and brings back the receipt.",
+             "result": "\"That's what you promised,\" Gil says. \"We'll tell the Kettle you keep your word.\"",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 64
+             "line": 31
             }
            ]
           },
@@ -26777,30 +26910,13 @@
             {
              "node": "root",
              "choice": "vets_year/root/c2",
-             "label": "Take their 60 silver for the strongbox",
+             "label": "Tell them the guild has no silver to spare",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
-             "result": "Gil counts the silver into the strongbox himself.",
+             "result": "\"Then the Kettle will hear that you broke your word,\" Gil says.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 70
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "vets_year/root/c3",
-             "label": "Ask them to speak for the guild at the Treasury",
-             "outcome": "chosen",
-             "result": "\"We'll go to the Treasury this week,\" Gil says.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 76
+             "line": 38
             }
            ]
           }
@@ -26827,7 +26943,7 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 3,
+         "routes": 2,
          "paths": [
           {
            "orders": 1,
@@ -26835,14 +26951,13 @@
             {
              "node": "root",
              "choice": "vets_year/root/c1",
-             "label": "Take their 60 silver off the loan",
+             "label": "Pay them the 100 silver",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
-             "result": "Gil takes the money to the lender himself and brings back the receipt.",
+             "result": "\"That's what you promised,\" Gil says. \"We'll tell the Kettle you keep your word.\"",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 64
+             "line": 31
             }
            ]
           },
@@ -26852,30 +26967,13 @@
             {
              "node": "root",
              "choice": "vets_year/root/c2",
-             "label": "Take their 60 silver for the strongbox",
+             "label": "Tell them the guild has no silver to spare",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
-             "result": "Gil counts the silver into the strongbox himself.",
+             "result": "\"Then the Kettle will hear that you broke your word,\" Gil says.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 70
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "vets_year/root/c3",
-             "label": "Ask them to speak for the guild at the Treasury",
-             "outcome": "chosen",
-             "result": "\"We'll go to the Treasury this week,\" Gil says.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 76
+             "line": 38
             }
            ]
           }
@@ -26902,7 +27000,7 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 3,
+         "routes": 2,
          "paths": [
           {
            "orders": 1,
@@ -26910,14 +27008,13 @@
             {
              "node": "root",
              "choice": "vets_year/root/c1",
-             "label": "Take their 60 silver off the loan",
+             "label": "Pay them the 100 silver",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
-             "result": "Gil takes the money to the lender himself and brings back the receipt.",
+             "result": "\"That's what you promised,\" Gil says. \"We'll tell the Kettle you keep your word.\"",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 64
+             "line": 31
             }
            ]
           },
@@ -26927,30 +27024,13 @@
             {
              "node": "root",
              "choice": "vets_year/root/c2",
-             "label": "Take their 60 silver for the strongbox",
+             "label": "Tell them the guild has no silver to spare",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
-             "result": "Gil counts the silver into the strongbox himself.",
+             "result": "\"Then the Kettle will hear that you broke your word,\" Gil says.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 70
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "vets_year/root/c3",
-             "label": "Ask them to speak for the guild at the Treasury",
-             "outcome": "chosen",
-             "result": "\"We'll go to the Treasury this week,\" Gil says.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 76
+             "line": 38
             }
            ]
           }
@@ -26977,7 +27057,7 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 3,
+         "routes": 2,
          "paths": [
           {
            "orders": 1,
@@ -26985,14 +27065,13 @@
             {
              "node": "root",
              "choice": "vets_year/root/c1",
-             "label": "Take their 60 silver off the loan",
+             "label": "Pay them the 100 silver",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
-             "result": "Gil takes the money to the lender himself and brings back the receipt.",
+             "result": "\"That's what you promised,\" Gil says. \"We'll tell the Kettle you keep your word.\"",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 64
+             "line": 31
             }
            ]
           },
@@ -27002,30 +27081,13 @@
             {
              "node": "root",
              "choice": "vets_year/root/c2",
-             "label": "Take their 60 silver for the strongbox",
+             "label": "Tell them the guild has no silver to spare",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
-             "result": "Gil counts the silver into the strongbox himself.",
+             "result": "\"Then the Kettle will hear that you broke your word,\" Gil says.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 70
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "vets_year/root/c3",
-             "label": "Ask them to speak for the guild at the Treasury",
-             "outcome": "chosen",
-             "result": "\"We'll go to the Treasury this week,\" Gil says.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 76
+             "line": 38
             }
            ]
           }
@@ -27052,7 +27114,7 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 3,
+         "routes": 2,
          "paths": [
           {
            "orders": 1,
@@ -27060,14 +27122,13 @@
             {
              "node": "root",
              "choice": "vets_year/root/c1",
-             "label": "Take their 60 silver off the loan",
+             "label": "Pay them the 100 silver",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
-             "result": "Gil takes the money to the lender himself and brings back the receipt.",
+             "result": "\"That's what you promised,\" Gil says. \"We'll tell the Kettle you keep your word.\"",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 64
+             "line": 31
             }
            ]
           },
@@ -27077,30 +27138,13 @@
             {
              "node": "root",
              "choice": "vets_year/root/c2",
-             "label": "Take their 60 silver for the strongbox",
+             "label": "Tell them the guild has no silver to spare",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
-             "result": "Gil counts the silver into the strongbox himself.",
+             "result": "\"Then the Kettle will hear that you broke your word,\" Gil says.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 70
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "vets_year/root/c3",
-             "label": "Ask them to speak for the guild at the Treasury",
-             "outcome": "chosen",
-             "result": "\"We'll go to the Treasury this week,\" Gil says.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 76
+             "line": 38
             }
            ]
           }
@@ -27127,7 +27171,7 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 3,
+         "routes": 2,
          "paths": [
           {
            "orders": 1,
@@ -27135,14 +27179,13 @@
             {
              "node": "root",
              "choice": "vets_year/root/c1",
-             "label": "Take their 60 silver off the loan",
+             "label": "Pay them the 100 silver",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
-             "result": "Gil takes the money to the lender himself and brings back the receipt.",
+             "result": "\"That's what you promised,\" Gil says. \"We'll tell the Kettle you keep your word.\"",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 64
+             "line": 31
             }
            ]
           },
@@ -27152,30 +27195,13 @@
             {
              "node": "root",
              "choice": "vets_year/root/c2",
-             "label": "Take their 60 silver for the strongbox",
+             "label": "Tell them the guild has no silver to spare",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
-             "result": "Gil counts the silver into the strongbox himself.",
+             "result": "\"Then the Kettle will hear that you broke your word,\" Gil says.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 70
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "vets_year/root/c3",
-             "label": "Ask them to speak for the guild at the Treasury",
-             "outcome": "chosen",
-             "result": "\"We'll go to the Treasury this week,\" Gil says.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 76
+             "line": 38
             }
            ]
           }
@@ -27202,7 +27228,7 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 3,
+         "routes": 2,
          "paths": [
           {
            "orders": 1,
@@ -27210,14 +27236,13 @@
             {
              "node": "root",
              "choice": "vets_year/root/c1",
-             "label": "Take their 60 silver off the loan",
+             "label": "Pay them the 100 silver",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
-             "result": "Gil takes the money to the lender himself and brings back the receipt.",
+             "result": "\"That's what you promised,\" Gil says. \"We'll tell the Kettle you keep your word.\"",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 64
+             "line": 31
             }
            ]
           },
@@ -27227,30 +27252,13 @@
             {
              "node": "root",
              "choice": "vets_year/root/c2",
-             "label": "Take their 60 silver for the strongbox",
+             "label": "Tell them the guild has no silver to spare",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
-             "result": "Gil counts the silver into the strongbox himself.",
+             "result": "\"Then the Kettle will hear that you broke your word,\" Gil says.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 70
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "vets_year/root/c3",
-             "label": "Ask them to speak for the guild at the Treasury",
-             "outcome": "chosen",
-             "result": "\"We'll go to the Treasury this week,\" Gil says.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 76
+             "line": 38
             }
            ]
           }
@@ -27277,7 +27285,7 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 3,
+         "routes": 2,
          "paths": [
           {
            "orders": 1,
@@ -27285,14 +27293,13 @@
             {
              "node": "root",
              "choice": "vets_year/root/c1",
-             "label": "Take their 60 silver off the loan",
+             "label": "Pay them the 100 silver",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
-             "result": "Gil takes the money to the lender himself and brings back the receipt.",
+             "result": "\"That's what you promised,\" Gil says. \"We'll tell the Kettle you keep your word.\"",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 64
+             "line": 31
             }
            ]
           },
@@ -27302,30 +27309,13 @@
             {
              "node": "root",
              "choice": "vets_year/root/c2",
-             "label": "Take their 60 silver for the strongbox",
+             "label": "Tell them the guild has no silver to spare",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
-             "result": "Gil counts the silver into the strongbox himself.",
+             "result": "\"Then the Kettle will hear that you broke your word,\" Gil says.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 70
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "vets_year/root/c3",
-             "label": "Ask them to speak for the guild at the Treasury",
-             "outcome": "chosen",
-             "result": "\"We'll go to the Treasury this week,\" Gil says.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 76
+             "line": 38
             }
            ]
           }
@@ -27352,7 +27342,7 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 3,
+         "routes": 2,
          "paths": [
           {
            "orders": 1,
@@ -27360,14 +27350,13 @@
             {
              "node": "root",
              "choice": "vets_year/root/c1",
-             "label": "Take their 60 silver off the loan",
+             "label": "Pay them the 100 silver",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
-             "result": "Gil takes the money to the lender himself and brings back the receipt.",
+             "result": "\"That's what you promised,\" Gil says. \"We'll tell the Kettle you keep your word.\"",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 64
+             "line": 31
             }
            ]
           },
@@ -27377,30 +27366,13 @@
             {
              "node": "root",
              "choice": "vets_year/root/c2",
-             "label": "Take their 60 silver for the strongbox",
+             "label": "Tell them the guild has no silver to spare",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
-             "result": "Gil counts the silver into the strongbox himself.",
+             "result": "\"Then the Kettle will hear that you broke your word,\" Gil says.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 70
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "vets_year/root/c3",
-             "label": "Ask them to speak for the guild at the Treasury",
-             "outcome": "chosen",
-             "result": "\"We'll go to the Treasury this week,\" Gil says.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 76
+             "line": 38
             }
            ]
           }
@@ -27427,7 +27399,7 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 3,
+         "routes": 2,
          "paths": [
           {
            "orders": 1,
@@ -27435,14 +27407,13 @@
             {
              "node": "root",
              "choice": "vets_year/root/c1",
-             "label": "Take their 60 silver off the loan",
+             "label": "Pay them the 100 silver",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
-             "result": "Gil takes the money to the lender himself and brings back the receipt.",
+             "result": "\"That's what you promised,\" Gil says. \"We'll tell the Kettle you keep your word.\"",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 64
+             "line": 31
             }
            ]
           },
@@ -27452,30 +27423,13 @@
             {
              "node": "root",
              "choice": "vets_year/root/c2",
-             "label": "Take their 60 silver for the strongbox",
+             "label": "Tell them the guild has no silver to spare",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
-             "result": "Gil counts the silver into the strongbox himself.",
+             "result": "\"Then the Kettle will hear that you broke your word,\" Gil says.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 70
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "vets_year/root/c3",
-             "label": "Ask them to speak for the guild at the Treasury",
-             "outcome": "chosen",
-             "result": "\"We'll go to the Treasury this week,\" Gil says.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 76
+             "line": 38
             }
            ]
           }
@@ -27502,55 +27456,37 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 3,
+         "routes": 2,
          "paths": [
           {
            "orders": 1,
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c1",
-             "label": "Take their 60 silver off the loan",
-             "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
-             "result": "Gil takes the money to the lender himself and brings back the receipt.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 64
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "vets_year/root/c2",
-             "label": "Take their 60 silver for the strongbox",
-             "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
-             "result": "Gil counts the silver into the strongbox himself.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 70
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
              "choice": "vets_year/root/c3",
-             "label": "Ask them to speak for the guild at the Treasury",
+             "label": "Pay back 80 silver",
              "outcome": "chosen",
-             "result": "\"We'll go to the Treasury this week,\" Gil says.",
+             "result": "Gil counts it. \"That squares it,\" he says.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 76
+             "line": 47
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "vets_year/root/c4",
+             "label": "Refuse",
+             "outcome": "chosen",
+             "result": "\"Then we'll tell every old soldier in Varrow what you did,\" Gil says.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 54
             }
            ]
           }
@@ -27577,55 +27513,37 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 3,
+         "routes": 2,
          "paths": [
           {
            "orders": 1,
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c1",
-             "label": "Take their 60 silver off the loan",
-             "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
-             "result": "Gil takes the money to the lender himself and brings back the receipt.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 64
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "vets_year/root/c2",
-             "label": "Take their 60 silver for the strongbox",
-             "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
-             "result": "Gil counts the silver into the strongbox himself.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 70
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
              "choice": "vets_year/root/c3",
-             "label": "Ask them to speak for the guild at the Treasury",
+             "label": "Pay back 80 silver",
              "outcome": "chosen",
-             "result": "\"We'll go to the Treasury this week,\" Gil says.",
+             "result": "Gil counts it. \"That squares it,\" he says.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 76
+             "line": 47
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "vets_year/root/c4",
+             "label": "Refuse",
+             "outcome": "chosen",
+             "result": "\"Then we'll tell every old soldier in Varrow what you did,\" Gil says.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 54
             }
            ]
           }
@@ -27652,55 +27570,37 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 3,
+         "routes": 2,
          "paths": [
           {
            "orders": 1,
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c1",
-             "label": "Take their 60 silver off the loan",
-             "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
-             "result": "Gil takes the money to the lender himself and brings back the receipt.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 64
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "vets_year/root/c2",
-             "label": "Take their 60 silver for the strongbox",
-             "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
-             "result": "Gil counts the silver into the strongbox himself.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 70
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
              "choice": "vets_year/root/c3",
-             "label": "Ask them to speak for the guild at the Treasury",
+             "label": "Pay back 80 silver",
              "outcome": "chosen",
-             "result": "\"We'll go to the Treasury this week,\" Gil says.",
+             "result": "Gil counts it. \"That squares it,\" he says.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 76
+             "line": 47
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "vets_year/root/c4",
+             "label": "Refuse",
+             "outcome": "chosen",
+             "result": "\"Then we'll tell every old soldier in Varrow what you did,\" Gil says.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 54
             }
            ]
           }
@@ -27727,55 +27627,37 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 3,
+         "routes": 2,
          "paths": [
           {
            "orders": 1,
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c1",
-             "label": "Take their 60 silver off the loan",
-             "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
-             "result": "Gil takes the money to the lender himself and brings back the receipt.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 64
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "vets_year/root/c2",
-             "label": "Take their 60 silver for the strongbox",
-             "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
-             "result": "Gil counts the silver into the strongbox himself.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 70
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
              "choice": "vets_year/root/c3",
-             "label": "Ask them to speak for the guild at the Treasury",
+             "label": "Pay back 80 silver",
              "outcome": "chosen",
-             "result": "\"We'll go to the Treasury this week,\" Gil says.",
+             "result": "Gil counts it. \"That squares it,\" he says.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 76
+             "line": 47
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "vets_year/root/c4",
+             "label": "Refuse",
+             "outcome": "chosen",
+             "result": "\"Then we'll tell every old soldier in Varrow what you did,\" Gil says.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 54
             }
            ]
           }
@@ -27802,55 +27684,37 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 3,
+         "routes": 2,
          "paths": [
           {
            "orders": 1,
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c1",
-             "label": "Take their 60 silver off the loan",
-             "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
-             "result": "Gil takes the money to the lender himself and brings back the receipt.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 64
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "vets_year/root/c2",
-             "label": "Take their 60 silver for the strongbox",
-             "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
-             "result": "Gil counts the silver into the strongbox himself.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 70
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
              "choice": "vets_year/root/c3",
-             "label": "Ask them to speak for the guild at the Treasury",
+             "label": "Pay back 80 silver",
              "outcome": "chosen",
-             "result": "\"We'll go to the Treasury this week,\" Gil says.",
+             "result": "Gil counts it. \"That squares it,\" he says.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 76
+             "line": 47
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "vets_year/root/c4",
+             "label": "Refuse",
+             "outcome": "chosen",
+             "result": "\"Then we'll tell every old soldier in Varrow what you did,\" Gil says.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 54
             }
            ]
           }
@@ -27877,55 +27741,37 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 3,
+         "routes": 2,
          "paths": [
           {
            "orders": 1,
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c1",
-             "label": "Take their 60 silver off the loan",
-             "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
-             "result": "Gil takes the money to the lender himself and brings back the receipt.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 64
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "vets_year/root/c2",
-             "label": "Take their 60 silver for the strongbox",
-             "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
-             "result": "Gil counts the silver into the strongbox himself.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 70
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
              "choice": "vets_year/root/c3",
-             "label": "Ask them to speak for the guild at the Treasury",
+             "label": "Pay back 80 silver",
              "outcome": "chosen",
-             "result": "\"We'll go to the Treasury this week,\" Gil says.",
+             "result": "Gil counts it. \"That squares it,\" he says.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 76
+             "line": 47
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "vets_year/root/c4",
+             "label": "Refuse",
+             "outcome": "chosen",
+             "result": "\"Then we'll tell every old soldier in Varrow what you did,\" Gil says.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 54
             }
            ]
           }
@@ -27952,55 +27798,37 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 3,
+         "routes": 2,
          "paths": [
           {
            "orders": 1,
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c1",
-             "label": "Take their 60 silver off the loan",
-             "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
-             "result": "Gil takes the money to the lender himself and brings back the receipt.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 64
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "vets_year/root/c2",
-             "label": "Take their 60 silver for the strongbox",
-             "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
-             "result": "Gil counts the silver into the strongbox himself.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 70
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
              "choice": "vets_year/root/c3",
-             "label": "Ask them to speak for the guild at the Treasury",
+             "label": "Pay back 80 silver",
              "outcome": "chosen",
-             "result": "\"We'll go to the Treasury this week,\" Gil says.",
+             "result": "Gil counts it. \"That squares it,\" he says.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 76
+             "line": 47
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "vets_year/root/c4",
+             "label": "Refuse",
+             "outcome": "chosen",
+             "result": "\"Then we'll tell every old soldier in Varrow what you did,\" Gil says.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 54
             }
            ]
           }
@@ -28027,55 +27855,37 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 3,
+         "routes": 2,
          "paths": [
           {
            "orders": 1,
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c1",
-             "label": "Take their 60 silver off the loan",
-             "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
-             "result": "Gil takes the money to the lender himself and brings back the receipt.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 64
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "vets_year/root/c2",
-             "label": "Take their 60 silver for the strongbox",
-             "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
-             "result": "Gil counts the silver into the strongbox himself.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 70
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
              "choice": "vets_year/root/c3",
-             "label": "Ask them to speak for the guild at the Treasury",
+             "label": "Pay back 80 silver",
              "outcome": "chosen",
-             "result": "\"We'll go to the Treasury this week,\" Gil says.",
+             "result": "Gil counts it. \"That squares it,\" he says.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 76
+             "line": 47
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "vets_year/root/c4",
+             "label": "Refuse",
+             "outcome": "chosen",
+             "result": "\"Then we'll tell every old soldier in Varrow what you did,\" Gil says.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 54
             }
            ]
           }
@@ -28102,55 +27912,37 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 3,
+         "routes": 2,
          "paths": [
           {
            "orders": 1,
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c1",
-             "label": "Take their 60 silver off the loan",
-             "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
-             "result": "Gil takes the money to the lender himself and brings back the receipt.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 64
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "vets_year/root/c2",
-             "label": "Take their 60 silver for the strongbox",
-             "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
-             "result": "Gil counts the silver into the strongbox himself.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 70
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
              "choice": "vets_year/root/c3",
-             "label": "Ask them to speak for the guild at the Treasury",
+             "label": "Pay back 80 silver",
              "outcome": "chosen",
-             "result": "\"We'll go to the Treasury this week,\" Gil says.",
+             "result": "Gil counts it. \"That squares it,\" he says.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 76
+             "line": 47
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "vets_year/root/c4",
+             "label": "Refuse",
+             "outcome": "chosen",
+             "result": "\"Then we'll tell every old soldier in Varrow what you did,\" Gil says.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 54
             }
            ]
           }
@@ -28177,55 +27969,37 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 3,
+         "routes": 2,
          "paths": [
           {
            "orders": 1,
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c1",
-             "label": "Take their 60 silver off the loan",
-             "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
-             "result": "Gil takes the money to the lender himself and brings back the receipt.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 64
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "vets_year/root/c2",
-             "label": "Take their 60 silver for the strongbox",
-             "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
-             "result": "Gil counts the silver into the strongbox himself.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 70
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
              "choice": "vets_year/root/c3",
-             "label": "Ask them to speak for the guild at the Treasury",
+             "label": "Pay back 80 silver",
              "outcome": "chosen",
-             "result": "\"We'll go to the Treasury this week,\" Gil says.",
+             "result": "Gil counts it. \"That squares it,\" he says.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 76
+             "line": 47
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "vets_year/root/c4",
+             "label": "Refuse",
+             "outcome": "chosen",
+             "result": "\"Then we'll tell every old soldier in Varrow what you did,\" Gil says.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 54
             }
            ]
           }
@@ -28252,55 +28026,37 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 3,
+         "routes": 2,
          "paths": [
           {
            "orders": 1,
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c1",
-             "label": "Take their 60 silver off the loan",
-             "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
-             "result": "Gil takes the money to the lender himself and brings back the receipt.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 64
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "vets_year/root/c2",
-             "label": "Take their 60 silver for the strongbox",
-             "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
-             "result": "Gil counts the silver into the strongbox himself.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 70
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
              "choice": "vets_year/root/c3",
-             "label": "Ask them to speak for the guild at the Treasury",
+             "label": "Pay back 80 silver",
              "outcome": "chosen",
-             "result": "\"We'll go to the Treasury this week,\" Gil says.",
+             "result": "Gil counts it. \"That squares it,\" he says.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 76
+             "line": 47
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "vets_year/root/c4",
+             "label": "Refuse",
+             "outcome": "chosen",
+             "result": "\"Then we'll tell every old soldier in Varrow what you did,\" Gil says.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 54
             }
            ]
           }
@@ -28327,55 +28083,37 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 3,
+         "routes": 2,
          "paths": [
           {
            "orders": 1,
            "steps": [
             {
              "node": "root",
-             "choice": "vets_year/root/c1",
-             "label": "Take their 60 silver off the loan",
-             "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
-             "result": "Gil takes the money to the lender himself and brings back the receipt.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 64
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "vets_year/root/c2",
-             "label": "Take their 60 silver for the strongbox",
-             "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
-             "result": "Gil counts the silver into the strongbox himself.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 70
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
              "choice": "vets_year/root/c3",
-             "label": "Ask them to speak for the guild at the Treasury",
+             "label": "Pay back 80 silver",
              "outcome": "chosen",
-             "result": "\"We'll go to the Treasury this week,\" Gil says.",
+             "result": "Gil counts it. \"That squares it,\" he says.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 76
+             "line": 47
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "vets_year/root/c4",
+             "label": "Refuse",
+             "outcome": "chosen",
+             "result": "\"Then we'll tell every old soldier in Varrow what you did,\" Gil says.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 54
             }
            ]
           }
@@ -29523,10 +29261,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "orme_board/root/c1",
+             "choice": "orme_board/root/c4",
              "label": "Ask him to cut your loan",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
+             "shownIf": "not (orme_refused or orme_job_refused) and owesLoan(s)",
              "result": "The board agrees. Orme sends you the new note the same day.",
              "sets": [],
              "clears": [],
@@ -29540,10 +29278,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "orme_board/root/c2",
+             "choice": "orme_board/root/c5",
              "label": "Ask him for the board's fee instead",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
+             "shownIf": "not (orme_refused or orme_job_refused) and not (owesLoan(s))",
              "result": "Orme pays the guild 60 silver from the board's fund.",
              "sets": [],
              "clears": [],
@@ -29557,7 +29295,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "orme_board/root/c3",
+             "choice": "orme_board/root/c6",
              "label": "Take a seat at the wool merchants' table",
              "outcome": "chosen",
              "result": "\"The table meets on market days,\" Orme says. \"Now you owe me a favor.\"",
@@ -29595,10 +29333,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "orme_board/root/c1",
+             "choice": "orme_board/root/c4",
              "label": "Ask him to cut your loan",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
+             "shownIf": "not (orme_refused or orme_job_refused) and owesLoan(s)",
              "result": "The board agrees. Orme sends you the new note the same day.",
              "sets": [],
              "clears": [],
@@ -29612,10 +29350,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "orme_board/root/c2",
+             "choice": "orme_board/root/c5",
              "label": "Ask him for the board's fee instead",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
+             "shownIf": "not (orme_refused or orme_job_refused) and not (owesLoan(s))",
              "result": "Orme pays the guild 60 silver from the board's fund.",
              "sets": [],
              "clears": [],
@@ -29629,7 +29367,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "orme_board/root/c3",
+             "choice": "orme_board/root/c6",
              "label": "Take a seat at the wool merchants' table",
              "outcome": "chosen",
              "result": "\"The table meets on market days,\" Orme says. \"Now you owe me a favor.\"",
@@ -29670,14 +29408,13 @@
             {
              "node": "root",
              "choice": "orme_board/root/c1",
-             "label": "Ask him to cut your loan",
+             "label": "Pay Orme 60 silver to speak for you",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
-             "result": "The board agrees. Orme sends you the new note the same day.",
+             "result": "Orme puts the silver in his purse. \"I'll tell the board you are a careful borrower.\"",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 262
+             "line": 239
             }
            ]
           },
@@ -29687,14 +29424,14 @@
             {
              "node": "root",
              "choice": "orme_board/root/c2",
-             "label": "Ask him for the board's fee instead",
+             "label": "Let the board decide",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
-             "result": "Orme pays the guild 60 silver from the board's fund.",
+             "shownIf": "(orme_refused or orme_job_refused) and owesLoan(s)",
+             "result": "The board adds a fee of 60 silver to your loan.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 268
+             "line": 247
             }
            ]
           },
@@ -29704,13 +29441,14 @@
             {
              "node": "root",
              "choice": "orme_board/root/c3",
-             "label": "Take a seat at the wool merchants' table",
+             "label": "Let the board decide",
              "outcome": "chosen",
-             "result": "\"The table meets on market days,\" Orme says. \"Now you owe me a favor.\"",
+             "shownIf": "(orme_refused or orme_job_refused) and not (owesLoan(s))",
+             "result": "The board marks the guild as a bad risk.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 274
+             "line": 253
             }
            ]
           }
@@ -29741,10 +29479,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "orme_board/root/c1",
+             "choice": "orme_board/root/c4",
              "label": "Ask him to cut your loan",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
+             "shownIf": "not (orme_refused or orme_job_refused) and owesLoan(s)",
              "result": "The board agrees. Orme sends you the new note the same day.",
              "sets": [],
              "clears": [],
@@ -29758,10 +29496,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "orme_board/root/c2",
+             "choice": "orme_board/root/c5",
              "label": "Ask him for the board's fee instead",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
+             "shownIf": "not (orme_refused or orme_job_refused) and not (owesLoan(s))",
              "result": "Orme pays the guild 60 silver from the board's fund.",
              "sets": [],
              "clears": [],
@@ -29775,7 +29513,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "orme_board/root/c3",
+             "choice": "orme_board/root/c6",
              "label": "Take a seat at the wool merchants' table",
              "outcome": "chosen",
              "result": "\"The table meets on market days,\" Orme says. \"Now you owe me a favor.\"",
@@ -29813,10 +29551,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "orme_board/root/c1",
+             "choice": "orme_board/root/c4",
              "label": "Ask him to cut your loan",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
+             "shownIf": "not (orme_refused or orme_job_refused) and owesLoan(s)",
              "result": "The board agrees. Orme sends you the new note the same day.",
              "sets": [],
              "clears": [],
@@ -29830,10 +29568,10 @@
            "steps": [
             {
              "node": "root",
-             "choice": "orme_board/root/c2",
+             "choice": "orme_board/root/c5",
              "label": "Ask him for the board's fee instead",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
+             "shownIf": "not (orme_refused or orme_job_refused) and not (owesLoan(s))",
              "result": "Orme pays the guild 60 silver from the board's fund.",
              "sets": [],
              "clears": [],
@@ -29847,7 +29585,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "orme_board/root/c3",
+             "choice": "orme_board/root/c6",
              "label": "Take a seat at the wool merchants' table",
              "outcome": "chosen",
              "result": "\"The table meets on market days,\" Orme says. \"Now you owe me a favor.\"",
@@ -29886,14 +29624,13 @@
             {
              "node": "root",
              "choice": "orme_board/root/c1",
-             "label": "Ask him to cut your loan",
+             "label": "Pay Orme 60 silver to speak for you",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
-             "result": "The board agrees. Orme sends you the new note the same day.",
+             "result": "Orme puts the silver in his purse. \"I'll tell the board you are a careful borrower.\"",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 262
+             "line": 239
             }
            ]
           },
@@ -29903,14 +29640,14 @@
             {
              "node": "root",
              "choice": "orme_board/root/c2",
-             "label": "Ask him for the board's fee instead",
+             "label": "Let the board decide",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
-             "result": "Orme pays the guild 60 silver from the board's fund.",
+             "shownIf": "(orme_refused or orme_job_refused) and owesLoan(s)",
+             "result": "The board adds a fee of 60 silver to your loan.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 268
+             "line": 247
             }
            ]
           },
@@ -29920,13 +29657,14 @@
             {
              "node": "root",
              "choice": "orme_board/root/c3",
-             "label": "Take a seat at the wool merchants' table",
+             "label": "Let the board decide",
              "outcome": "chosen",
-             "result": "\"The table meets on market days,\" Orme says. \"Now you owe me a favor.\"",
+             "shownIf": "(orme_refused or orme_job_refused) and not (owesLoan(s))",
+             "result": "The board marks the guild as a bad risk.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 274
+             "line": 253
             }
            ]
           }
@@ -29958,14 +29696,13 @@
             {
              "node": "root",
              "choice": "orme_board/root/c1",
-             "label": "Ask him to cut your loan",
+             "label": "Pay Orme 60 silver to speak for you",
              "outcome": "chosen",
-             "shownIf": "owesLoan(s)",
-             "result": "The board agrees. Orme sends you the new note the same day.",
+             "result": "Orme puts the silver in his purse. \"I'll tell the board you are a careful borrower.\"",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 262
+             "line": 239
             }
            ]
           },
@@ -29975,14 +29712,14 @@
             {
              "node": "root",
              "choice": "orme_board/root/c2",
-             "label": "Ask him for the board's fee instead",
+             "label": "Let the board decide",
              "outcome": "chosen",
-             "shownIf": "not (owesLoan(s))",
-             "result": "Orme pays the guild 60 silver from the board's fund.",
+             "shownIf": "(orme_refused or orme_job_refused) and owesLoan(s)",
+             "result": "The board adds a fee of 60 silver to your loan.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 268
+             "line": 247
             }
            ]
           },
@@ -29992,13 +29729,14 @@
             {
              "node": "root",
              "choice": "orme_board/root/c3",
-             "label": "Take a seat at the wool merchants' table",
+             "label": "Let the board decide",
              "outcome": "chosen",
-             "result": "\"The table meets on market days,\" Orme says. \"Now you owe me a favor.\"",
+             "shownIf": "(orme_refused or orme_job_refused) and not (owesLoan(s))",
+             "result": "The board marks the guild as a bad risk.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 274
+             "line": 253
             }
            ]
           }
@@ -30670,7 +30408,7 @@
       "coop_stayed_out",
       "coop_stood"
      ],
-     "routes": 36,
+     "routes": 26,
      "variants": [
       {
        "when": {},
@@ -30704,7 +30442,7 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 4,
+         "routes": 2,
          "paths": [
           {
            "orders": 1,
@@ -30712,13 +30450,13 @@
             {
              "node": "root",
              "choice": "coop_meeting/root/c1",
-             "label": "Pay back {owed} silver",
+             "label": "Ask the porters to watch the river for you",
              "outcome": "chosen",
-             "result": "Nan counts it out to the people who need it most.",
+             "result": "The first notes come up from the river steps the next morning.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 415
+             "line": 393
             }
            ]
           },
@@ -30728,47 +30466,13 @@
             {
              "node": "root",
              "choice": "coop_meeting/root/c2",
-             "label": "Tell them what the guild has done with the money",
-             "outcome": "success",
-             "check": "guile check, difficulty 14",
-             "result": "They hear you out. By the end they are asking which jobs pay best.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 422
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "coop_meeting/root/c2",
-             "label": "Tell them what the guild has done with the money",
-             "outcome": "failure",
-             "check": "guile check, difficulty 14",
-             "result": "They shout you down. Nan takes the money box home.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 422
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "coop_meeting/root/c3",
-             "label": "Leave the meeting",
+             "label": "Ask them to carry for the guild",
              "outcome": "chosen",
-             "result": "Nan tells the room the guild has gone over to the bank.",
+             "result": "Porters bring sacks up from the river steps all week.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 431
+             "line": 399
             }
            ]
           }
@@ -30800,7 +30504,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "coop_meeting/root/c1",
+             "choice": "coop_meeting/root/c4",
              "label": "Pay back {owed} silver",
              "outcome": "chosen",
              "result": "Nan counts it out to the people who need it most.",
@@ -30816,7 +30520,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "coop_meeting/root/c2",
+             "choice": "coop_meeting/root/c5",
              "label": "Tell them what the guild has done with the money",
              "outcome": "success",
              "check": "guile check, difficulty 14",
@@ -30833,7 +30537,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "coop_meeting/root/c2",
+             "choice": "coop_meeting/root/c5",
              "label": "Tell them what the guild has done with the money",
              "outcome": "failure",
              "check": "guile check, difficulty 14",
@@ -30850,7 +30554,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "coop_meeting/root/c3",
+             "choice": "coop_meeting/root/c6",
              "label": "Leave the meeting",
              "outcome": "chosen",
              "result": "Nan tells the room the guild has gone over to the bank.",
@@ -30884,7 +30588,7 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 4,
+         "routes": 3,
          "paths": [
           {
            "orders": 1,
@@ -30892,13 +30596,13 @@
             {
              "node": "root",
              "choice": "coop_meeting/root/c1",
-             "label": "Pay back {owed} silver",
+             "label": "Ask the porters to watch the river for you",
              "outcome": "chosen",
-             "result": "Nan counts it out to the people who need it most.",
+             "result": "The first notes come up from the river steps the next morning.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 415
+             "line": 393
             }
            ]
           },
@@ -30908,31 +30612,13 @@
             {
              "node": "root",
              "choice": "coop_meeting/root/c2",
-             "label": "Tell them what the guild has done with the money",
-             "outcome": "success",
-             "check": "guile check, difficulty 14",
-             "result": "They hear you out. By the end they are asking which jobs pay best.",
+             "label": "Ask them to carry for the guild",
+             "outcome": "chosen",
+             "result": "Porters bring sacks up from the river steps all week.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 422
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "coop_meeting/root/c2",
-             "label": "Tell them what the guild has done with the money",
-             "outcome": "failure",
-             "check": "guile check, difficulty 14",
-             "result": "They shout you down. Nan takes the money box home.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 422
+             "line": 399
             }
            ]
           },
@@ -30942,13 +30628,14 @@
             {
              "node": "root",
              "choice": "coop_meeting/root/c3",
-             "label": "Leave the meeting",
+             "label": "Take on a co-op member, as you promised",
              "outcome": "chosen",
-             "result": "Nan tells the room the guild has gone over to the bank.",
+             "shownIf": "(coop_stood or coop_paid) and not hallFull(s) and coop_hire",
+             "result": "The co-op sends one of its porters up to the hall to join the guild.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 431
+             "line": 405
             }
            ]
           }
@@ -30980,7 +30667,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "coop_meeting/root/c1",
+             "choice": "coop_meeting/root/c4",
              "label": "Pay back {owed} silver",
              "outcome": "chosen",
              "result": "Nan counts it out to the people who need it most.",
@@ -30996,7 +30683,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "coop_meeting/root/c2",
+             "choice": "coop_meeting/root/c5",
              "label": "Tell them what the guild has done with the money",
              "outcome": "success",
              "check": "guile check, difficulty 14",
@@ -31013,7 +30700,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "coop_meeting/root/c2",
+             "choice": "coop_meeting/root/c5",
              "label": "Tell them what the guild has done with the money",
              "outcome": "failure",
              "check": "guile check, difficulty 14",
@@ -31030,7 +30717,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "coop_meeting/root/c3",
+             "choice": "coop_meeting/root/c6",
              "label": "Leave the meeting",
              "outcome": "chosen",
              "result": "Nan tells the room the guild has gone over to the bank.",
@@ -31064,7 +30751,7 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 4,
+         "routes": 2,
          "paths": [
           {
            "orders": 1,
@@ -31072,13 +30759,13 @@
             {
              "node": "root",
              "choice": "coop_meeting/root/c1",
-             "label": "Pay back {owed} silver",
+             "label": "Ask the porters to watch the river for you",
              "outcome": "chosen",
-             "result": "Nan counts it out to the people who need it most.",
+             "result": "The first notes come up from the river steps the next morning.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 415
+             "line": 393
             }
            ]
           },
@@ -31088,47 +30775,13 @@
             {
              "node": "root",
              "choice": "coop_meeting/root/c2",
-             "label": "Tell them what the guild has done with the money",
-             "outcome": "success",
-             "check": "guile check, difficulty 14",
-             "result": "They hear you out. By the end they are asking which jobs pay best.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 422
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "coop_meeting/root/c2",
-             "label": "Tell them what the guild has done with the money",
-             "outcome": "failure",
-             "check": "guile check, difficulty 14",
-             "result": "They shout you down. Nan takes the money box home.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 422
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "coop_meeting/root/c3",
-             "label": "Leave the meeting",
+             "label": "Ask them to carry for the guild",
              "outcome": "chosen",
-             "result": "Nan tells the room the guild has gone over to the bank.",
+             "result": "Porters bring sacks up from the river steps all week.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 431
+             "line": 399
             }
            ]
           }
@@ -31160,7 +30813,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "coop_meeting/root/c1",
+             "choice": "coop_meeting/root/c4",
              "label": "Pay back {owed} silver",
              "outcome": "chosen",
              "result": "Nan counts it out to the people who need it most.",
@@ -31176,7 +30829,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "coop_meeting/root/c2",
+             "choice": "coop_meeting/root/c5",
              "label": "Tell them what the guild has done with the money",
              "outcome": "success",
              "check": "guile check, difficulty 14",
@@ -31193,7 +30846,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "coop_meeting/root/c2",
+             "choice": "coop_meeting/root/c5",
              "label": "Tell them what the guild has done with the money",
              "outcome": "failure",
              "check": "guile check, difficulty 14",
@@ -31210,7 +30863,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "coop_meeting/root/c3",
+             "choice": "coop_meeting/root/c6",
              "label": "Leave the meeting",
              "outcome": "chosen",
              "result": "Nan tells the room the guild has gone over to the bank.",
@@ -31642,13 +31295,13 @@
             {
              "node": "root",
              "choice": "college_proof/root/c1",
-             "label": "Pay the Office's fine",
+             "label": "Sell the proof to the college",
              "outcome": "chosen",
-             "result": "The clerk writes a receipt and seals the still.",
+             "result": "The college pays in full and keeps the receipts.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 581
+             "line": 552
             }
            ]
           },
@@ -31658,13 +31311,13 @@
             {
              "node": "root",
              "choice": "college_proof/root/c2",
-             "label": "Refuse to pay",
+             "label": "Give the proof to [IF alive(s, 'plaice')] Master Assayer Plaice [ELSE] the Assay Office [END]",
              "outcome": "chosen",
-             "result": "The clerk writes down your refusal and takes the still with him.",
+             "result": "The Office reopens its report on the fire. Your founders are cleared by the end of the month.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 588
+             "line": 558
             }
            ]
           }
@@ -31699,13 +31352,13 @@
             {
              "node": "root",
              "choice": "college_proof/root/c1",
-             "label": "Pay the Office's fine",
+             "label": "Sell the proof to the college",
              "outcome": "chosen",
-             "result": "The clerk writes a receipt and seals the still.",
+             "result": "The college pays in full and keeps the receipts.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 581
+             "line": 552
             }
            ]
           },
@@ -31715,13 +31368,13 @@
             {
              "node": "root",
              "choice": "college_proof/root/c2",
-             "label": "Refuse to pay",
+             "label": "Give the proof to [IF alive(s, 'plaice')] Master Assayer Plaice [ELSE] the Assay Office [END]",
              "outcome": "chosen",
-             "result": "The clerk writes down your refusal and takes the still with him.",
+             "result": "The Office reopens its report on the fire. Your founders are cleared by the end of the month.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 588
+             "line": 558
             }
            ]
           }
@@ -31756,13 +31409,13 @@
             {
              "node": "root",
              "choice": "college_proof/root/c1",
-             "label": "Pay the Office's fine",
+             "label": "Sell the proof to the college",
              "outcome": "chosen",
-             "result": "The clerk writes a receipt and seals the still.",
+             "result": "The college pays in full and keeps the receipts.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 581
+             "line": 552
             }
            ]
           },
@@ -31772,13 +31425,13 @@
             {
              "node": "root",
              "choice": "college_proof/root/c2",
-             "label": "Refuse to pay",
+             "label": "Give the proof to [IF alive(s, 'plaice')] Master Assayer Plaice [ELSE] the Assay Office [END]",
              "outcome": "chosen",
-             "result": "The clerk writes down your refusal and takes the still with him.",
+             "result": "The Office reopens its report on the fire. Your founders are cleared by the end of the month.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 588
+             "line": 558
             }
            ]
           }
@@ -31810,14 +31463,14 @@
            "steps": [
             {
              "node": "root",
-             "choice": "college_proof/root/c1",
-             "label": "Pay the Office's fine",
+             "choice": "college_proof/root/c3",
+             "label": "Keep her brewing under your license",
              "outcome": "chosen",
-             "result": "The clerk writes a receipt and seals the still.",
+             "result": "Mirela brings up the first flask that evening.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 581
+             "line": 567
             }
            ]
           },
@@ -31826,14 +31479,14 @@
            "steps": [
             {
              "node": "root",
-             "choice": "college_proof/root/c2",
-             "label": "Refuse to pay",
+             "choice": "college_proof/root/c4",
+             "label": "Send her back to her tests",
              "outcome": "chosen",
-             "result": "The clerk writes down your refusal and takes the still with him.",
+             "result": "Mirela packs up her still and goes back to testing the college's reagents.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 588
+             "line": 573
             }
            ]
           }
@@ -31865,14 +31518,14 @@
            "steps": [
             {
              "node": "root",
-             "choice": "college_proof/root/c1",
-             "label": "Pay the Office's fine",
+             "choice": "college_proof/root/c3",
+             "label": "Keep her brewing under your license",
              "outcome": "chosen",
-             "result": "The clerk writes a receipt and seals the still.",
+             "result": "Mirela brings up the first flask that evening.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 581
+             "line": 567
             }
            ]
           },
@@ -31881,14 +31534,14 @@
            "steps": [
             {
              "node": "root",
-             "choice": "college_proof/root/c2",
-             "label": "Refuse to pay",
+             "choice": "college_proof/root/c4",
+             "label": "Send her back to her tests",
              "outcome": "chosen",
-             "result": "The clerk writes down your refusal and takes the still with him.",
+             "result": "Mirela packs up her still and goes back to testing the college's reagents.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 588
+             "line": 573
             }
            ]
           }
@@ -31920,14 +31573,14 @@
            "steps": [
             {
              "node": "root",
-             "choice": "college_proof/root/c1",
-             "label": "Pay the Office's fine",
+             "choice": "college_proof/root/c3",
+             "label": "Keep her brewing under your license",
              "outcome": "chosen",
-             "result": "The clerk writes a receipt and seals the still.",
+             "result": "Mirela brings up the first flask that evening.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 581
+             "line": 567
             }
            ]
           },
@@ -31936,14 +31589,14 @@
            "steps": [
             {
              "node": "root",
-             "choice": "college_proof/root/c2",
-             "label": "Refuse to pay",
+             "choice": "college_proof/root/c4",
+             "label": "Send her back to her tests",
              "outcome": "chosen",
-             "result": "The clerk writes down your refusal and takes the still with him.",
+             "result": "Mirela packs up her still and goes back to testing the college's reagents.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 588
+             "line": 573
             }
            ]
           }
@@ -31975,7 +31628,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "college_proof/root/c1",
+             "choice": "college_proof/root/c5",
              "label": "Pay the Office's fine",
              "outcome": "chosen",
              "result": "The clerk writes a receipt and seals the still.",
@@ -31991,7 +31644,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "college_proof/root/c2",
+             "choice": "college_proof/root/c6",
              "label": "Refuse to pay",
              "outcome": "chosen",
              "result": "The clerk writes down your refusal and takes the still with him.",
@@ -32030,7 +31683,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "college_proof/root/c1",
+             "choice": "college_proof/root/c5",
              "label": "Pay the Office's fine",
              "outcome": "chosen",
              "result": "The clerk writes a receipt and seals the still.",
@@ -32046,7 +31699,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "college_proof/root/c2",
+             "choice": "college_proof/root/c6",
              "label": "Refuse to pay",
              "outcome": "chosen",
              "result": "The clerk writes down your refusal and takes the still with him.",
@@ -32085,7 +31738,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "college_proof/root/c1",
+             "choice": "college_proof/root/c5",
              "label": "Pay the Office's fine",
              "outcome": "chosen",
              "result": "The clerk writes a receipt and seals the still.",
@@ -32101,7 +31754,7 @@
            "steps": [
             {
              "node": "root",
-             "choice": "college_proof/root/c2",
+             "choice": "college_proof/root/c6",
              "label": "Refuse to pay",
              "outcome": "chosen",
              "result": "The clerk writes down your refusal and takes the still with him.",
@@ -32124,7 +31777,7 @@
      "state": {
       "@backer": "veterans"
      },
-     "routes": 8817984,
+     "routes": 6858432,
      "seen": 104,
      "examples": [
       [
@@ -32232,7 +31885,7 @@
      "state": {
       "@backer": "coop"
      },
-     "routes": 3359232,
+     "routes": 2426112,
      "seen": 103,
      "examples": [
       [
@@ -32743,7 +32396,7 @@
      "id": "jory_page",
      "title": "A Page in the Roll",
      "kind": "follow-up",
-     "file": "src/engine/data/cast.ts:742",
+     "file": "src/engine/data/cast.ts:743",
      "trigger": [
       "when members.some((m) => m.status is 'dead')",
       "needs alive: Jory Abbot",
@@ -32776,7 +32429,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 758
+             "line": 759
             }
            ]
           },
@@ -32792,7 +32445,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 765
+             "line": 766
             }
            ]
           }
@@ -32806,7 +32459,7 @@
      "id": "legend_named",
      "title": "A Name in the Streets",
      "kind": "queued",
-     "file": "src/engine/data/cast.ts:810",
+     "file": "src/engine/data/cast.ts:811",
      "trigger": [],
      "reads": [],
      "routes": 1,
@@ -32835,7 +32488,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 818
+             "line": 819
             },
             {
              "node": "signature",
@@ -32847,7 +32500,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 826
+             "line": 827
             }
            ]
           }
@@ -33030,7 +32683,7 @@
      "id": "ninth_colours",
      "title": "The Ninth's Colors",
      "kind": "queued",
-     "file": "src/engine/data/cast.ts:780",
+     "file": "src/engine/data/cast.ts:781",
      "trigger": [
       "needs alive: Captain Rufus Mayne"
      ],
@@ -33060,7 +32713,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 790
+             "line": 791
             }
            ]
           },
@@ -33076,7 +32729,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 796
+             "line": 797
             }
            ]
           },
@@ -33092,7 +32745,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 802
+             "line": 803
             }
            ]
           }
@@ -33136,7 +32789,7 @@
     "silver_abandoned",
     "fenn_ally"
    ],
-   "rawCombos": 5248800,
+   "rawCombos": 2332800,
    "truncated": false,
    "scenes": [
     {
@@ -33918,13 +33571,12 @@
      "reads": [
       "silver_abandoned"
      ],
-     "routes": 4,
+     "routes": 2,
      "variants": [
       {
-       "when": {},
-       "varies": [
-        "silver_abandoned"
-       ],
+       "when": {
+        "silver_abandoned": true
+       },
        "truncated": false,
        "outcomes": [
         {
@@ -33969,6 +33621,14 @@
          ]
         }
        ]
+      },
+      {
+       "when": {
+        "silver_abandoned": false
+       },
+       "skipped": "its trigger ((onRoad(s, m) and silver_abandoned and missionOf(s, m).contract.expedition.site is 'anselm')) is false here",
+       "truncated": false,
+       "outcomes": []
       }
      ]
     },
@@ -33986,13 +33646,12 @@
      "reads": [
       "fenn_ally"
      ],
-     "routes": 4,
+     "routes": 2,
      "variants": [
       {
-       "when": {},
-       "varies": [
-        "fenn_ally"
-       ],
+       "when": {
+        "fenn_ally": true
+       },
        "truncated": false,
        "outcomes": [
         {
@@ -34037,6 +33696,14 @@
          ]
         }
        ]
+      },
+      {
+       "when": {
+        "fenn_ally": false
+       },
+       "skipped": "its trigger ((onRoad(s, m) and fenn_ally)) is false here",
+       "truncated": false,
+       "outcomes": []
       }
      ]
     }
@@ -34044,7 +33711,7 @@
    "combos": [
     {
      "state": {},
-     "routes": 5248800,
+     "routes": 2332800,
      "seen": 400,
      "examples": [
       [

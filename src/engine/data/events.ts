@@ -279,7 +279,7 @@ const CORE_STORY: EventDef[] = [
         choices: [
           {
             label: 'Sell her the share',
-            detail: '+150 silver now, Lender +6. She takes 25% of all contract pay. Renown −3. The Hobbs compete far less.',
+            detail: "+150 silver now, Lender +6. She takes 25% of all contract pay. Renown −3, the Hobbs' renown +5. The Hobbs compete far less.",
             effects: { crowns: 150, renown: -3, rivalRenown: 5, rivalAggression: -0.35, flag: 'hobbs_share', standing: { weighhouse: 6 }, npc: { id: 'marta', attitude: 15 } },
             resultText: 'Marta counts out the coins herself and has Isbet write you a receipt.',
           },
@@ -445,7 +445,7 @@ const CORE_STORY: EventDef[] = [
         : s.flags.silver_lost
           ? 'At noon there are no bells. For the first time in twenty-two years, the Crown has missed a payment to Ostrander\'s.\n\nBy evening the bank\'s clerks are going door to door with lists. A note from Vorn asks to see you.' +
             (s.flags.vorn_honest ? ' At the bottom she has written, "I did tell you which stretch of road to watch."' : '') +
-            (s.flags.vorn_told ? ' You gave her the date the wagons would leave. She may have passed it on.' : '')
+            (s.flags.vorn_told && !s.flags.silver_abandoned ? ' You gave her the date the wagons would leave. She may have passed it on.' : '')
           : 'At noon the bells ring. Hobb & Daughters carried the payment to Port Anselm, and the criers are praising Marta.\n\nThat night someone slips a note under your door: the wagons reached the coast with less silver than they left with.',
     choices: (s) =>
       s.flags.silver_delivered
@@ -458,7 +458,7 @@ const CORE_STORY: EventDef[] = [
           ? [
               {
                 label: 'Offer the bank your services',
-                detail: "Ostrander's +8, Lower Town −6. Unlocks bank contracts.",
+                detail: s.flags.ostranders_open ? "Ostrander's +8, Lower Town −6" : "Ostrander's +8, Lower Town −6. Unlocks bank contracts.",
                 effects: { standing: { ostranders: 8, lowertown: -6 }, flag: 'ostranders_open' },
                 resultText: 'Vorn expected you. "Good. We\'re about to be very busy."',
               },
@@ -503,7 +503,7 @@ const CORE_STORY: EventDef[] = [
         s.flags.aske_plate_saved && "Two hundred years of Aske silver is sitting under straw in a barn on the Drover's Road.",
         s.flags.aske_betrayed && 'The Fourteen have stopped inviting your guild to anything.',
         s.flags.tapestry_bought && 'The Siege of Carrow hangs in your hall, and visitors stop to look at it.',
-        s.flags.isbet_pact && 'Isbet Hobb is keeping to your pact.',
+        s.flags.isbet_pact && s.npcs.isbet?.status === 'alive' && 'Isbet Hobb is keeping to your pact.',
         s.flags.coster_exposed && 'Alderman Coster has left Varrow.',
         s.flags.coster_job && s.flags.weights_exposed && "Hesketh's bushels are full measure again, and the bakers know who to thank.",
         s.flags.coster_terms && !s.flags.coster_exposed && 'Coster still mentions the twenty silver he took off your note, usually when he wants something.',
@@ -544,7 +544,7 @@ function summonsChoices(s: GameState): EventChoice[] {
       !s.flags.fenn_haggled &&
       !s.flags.silver_bonus && {
         label: 'Haggle',
-        detail: 'Guile check. Success: +60 silver on the contract.',
+        detail: 'Guile check. Success: +60 silver on the contract. Failure: Treasury −2, Fenn −5.',
         check: { approach: 'guile', difficulty: 14 },
         effects: { flag: 'silver_bonus' },
         failEffects: { flag: 'fenn_haggled', standing: { exchequer: -2 }, npc: { id: 'fenn', attitude: -5 } },
@@ -555,14 +555,14 @@ function summonsChoices(s: GameState): EventChoice[] {
     {
       label: 'Accept the commission',
       detail: s.flags.fenn_route
-        ? "Adds \"The Crown's Last Silver\". Fenn's tip reveals one of its dangers."
-        : "Adds the story contract \"The Crown's Last Silver\".",
+        ? "Treasury +3. Adds \"The Crown's Last Silver\". Fenn's tip reveals one of its dangers."
+        : "Treasury +3. Adds the story contract \"The Crown's Last Silver\".",
       effects: { unlockContract: 'silver_convoy', standing: { exchequer: 3 }, flag: 'silver_accepted', ...(s.flags.fenn_route ? { revealContract: 'silver_convoy' } : {}) },
       resultText: '"Thank you. Pick your people carefully. Somebody out there knows the route."',
     },
     {
       label: 'Decline',
-      detail: 'Treasury −12. The Crown will find someone else, probably Hobb & Daughters.',
+      detail: 'Treasury −12, Late payments +4. The Crown will find someone else, probably Hobb & Daughters. Hobb & Daughters gain renown.',
       effects: { standing: { exchequer: -12 }, rivalRenown: 4, flag: 'silver_declined', clocks: { arrears: 4 }, npc: { id: 'fenn', attitude: -15 } },
       resultText: 'Fenn nods. "I understand." By evening the commission will have gone to Hobb & Daughters.',
     },

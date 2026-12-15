@@ -149,7 +149,7 @@ Weeks are windows. A beat fires on a random week inside its window, or at the en
 | 9 | `mayne_offer` An Offer for Your Best | 10–14 | — | An idle fighter or senior member | Mayne |
 | 10 | `vorn_board` Vorn Asks About the Silver | 10–14 | 2, 6 | Silver accepted and not yet resolved | Vorn |
 | 11 | `dagny_brother` Dagny Asks | 11–15 | 5 | Met Dagny | Dagny |
-| 12 | `isbet_kettle` The Copper Kettle | 12–16 | 4 | — | Isbet |
+| 12 | `isbet_kettle` The Copper Kettle | 12–16 | 4 | — | Isbet (Marta must be alive: the scene is about going behind her back) |
 | 13 | `quarter_day` The Crown's Payment Day | 9–18 | 6 | The silver's fate is known | (varies) |
 | 14 | `plaice_inspection` Clause Eleven | 12–18 | — | — | Plaice |
 | 15 | `fenn_tapestry` The Last Tapestry | 15–20 | 13 | — | Fenn |
@@ -170,7 +170,7 @@ Only one beat fires a week. Beats whose window closes first are checked first (`
 - **The Crown's Last Silver** (story contract, threat 4, Port Anselm). Success sets `silver_delivered` (Late payments −15). Failure sets `silver_lost` (Late payments +12; the Crown defaults). Letting it expire sets `silver_abandoned` and `silver_lost`: the Treasury's own guard took the wagons as far as Wenmouth ford and waited there for the guild until the ships had sailed, then took the silver back to the vault and went home.
 - **13. The Crown's Payment Day (`quarter_day`): the act's braid point.** One of three versions:
   - *Delivered:* Fenn offers a purse, a writ of good conduct (Heat −20), or a seat at the Treasury table (`fenn_ally`, Influence +4).
-  - *Lost or abandoned:* the first default in 22 years. Vorn sends for you: serve the bank, swear to the Lower Town, or stay out.
+  - *Lost or abandoned:* the first default in 22 years. Vorn sends for you: serve the bank, swear to the Lower Town, or stay out. Her note recalls the warning she gave (`vorn_honest`); after `vorn_told` the narrator says she may have passed the date on, except when the convoy was abandoned, since no squad went.
   - *Declined:* the Hobbs delivered it, lighter than it left. You can spend 3 Intel to prove they skimmed.
 
 - **3. Coster.** Ask about Hesketh's buyers (+1 Intel). Take the job (`coster_job`, story contract *Short Weight at Hesketh's*: success `weights_exposed`, Lender +6, Lower Town +4, loan −40; failure or expiry `weights_failed`), haggle (Guile: `coster_terms`, loan −20 now), or decline.
@@ -185,7 +185,7 @@ Only one beat fires a week. Beats whose window closes first are checked first (`
 - **16. Aske.** Move the silver (`met_fourteen`, illegal story contract: `aske_plate_saved` / `aske_plate_lost`), tell the assessors (`aske_betrayed`), or stay out.
 - **17. Half a Year.** Summarizes the silver and the other threads that resolved. Every Act I outcome has a line here, including the ones nothing else reacts to: `silver_abandoned` (the Crown's wagons waited at Wenmouth ford for an escort that never came), `fenn_ally` (the guild sits at the Treasury's table on Thursdays), `weights_failed`, `isbet_betrayed` (Isbet avoids the Copper Kettle when your people are there; only while she is alive), `tapestry_sold`, `tapestry_lost` and `aske_plate_lost`.
 
-**Follow-ups** (random events that fire once, when their conditions hold): `marta_cake` (a member reaches level 3; the card depends on Marta's attitude), `hobbs_audit` (`hobbs_share`: buy it back for 250), `coster_bank` (`bank_paid_loan`), `pask_strongbox` (met Pask, not reported: buy `coster_ledger`), `coster_page` (`coster_ledger`: lean on him for loan −150, expose him (`coster_exposed`), or sell the page to Vorn), `brune_donation` (met Brune and bank work open), `fenn_letter` (text depends on the riot flags), `jory_page` (after the first death).
+**Follow-ups** (random events that fire once, when their conditions hold): `marta_cake` (a member reaches level 3; the card depends on Marta's attitude), `hobbs_audit` (`hobbs_share`: buy it back for 250; needs Marta and Isbet alive, since Isbet speaks for her mother), `coster_bank` (`bank_paid_loan`), `pask_strongbox` (met Pask, not reported: buy `coster_ledger`), `coster_page` (`coster_ledger`: lean on him for loan −150, expose him (`coster_exposed`), or sell the page to Vorn), `brune_donation` (met Brune and bank work open), `fenn_letter` (text depends on the riot flags), `jory_page` (after the first death).
 
 **Story contracts** carry their own outcome facts (`successFlag`, `failFlag`, `expireFlags` in `contracts.ts`), so a contract that is accepted and never sent still resolves the story.
 

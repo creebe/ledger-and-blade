@@ -206,7 +206,7 @@ export const CODEX: CodexEntry[] = [
     title: 'Master Assayer Corwin Plaice',
     category: 'People',
     text: 'Runs the Assay Office, which licenses every reagent and enchantment sold in Varrow. He can quote the clause that covers each of them, and he works slowly and by the rules.',
-    source: () => 'He came to inspect the guild.',
+    source: (s) => (fired(s, 'plaice_inspection') ? 'He came to inspect the guild.' : 'Your founders told you about him.'),
     unlock: (s) => !!s.flags.assay_active,
   },
   {
@@ -280,7 +280,7 @@ export const CODEX: CodexEntry[] = [
     title: 'The Mudlarks',
     category: 'Powers & trades',
     text: "Children and grown thieves who work the riverbank at low tide. They know which barges cross the chain after dark. They sell what they know to whoever pays first.",
-    source: () => 'One of them sold you information.',
+    source: (s) => (fired(s, 'informant') ? 'One of them offered to sell you information.' : 'Heard in the streets.'),
     unlock: (s) => fired(s, 'informant') || crier(s, 'strongbox'),
   },
   {

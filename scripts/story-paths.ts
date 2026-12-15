@@ -23,7 +23,7 @@
 //    in the order questions were asked merge, and the counts say how many
 //    raw routes each outcome and each combination stands for.
 import './as-library';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { SCENES, THREADS, SETTERS, READERS, CONTRACT_BY_ID, ALL_ITEMS, threadScenes, contractTitle, type Scene, type Ref } from './story-export';
 import { CONTRACT_TEMPLATES } from '../src/engine/data/contracts';
 import { EXCLUSIVE_FACTS, FACTS } from '../src/engine/data/facts';
@@ -209,7 +209,7 @@ function renderSegs(segs: Seg[], c: CondCtx): string {
           if (v === undefined) {
             // unknown from here on: show the remaining versions
             const rest = s.branches.slice(k);
-            return rest.map((r, j) => `${r.cond === undefined ? '[ELSE]' : `[${j ? 'ELSE IF' : 'IF'} ${r.cond}]`} ${renderSegs(r.body, c)}`).join(' ') + ' [END]';
+            return rest.map((r, j) => `${r.cond === undefined ? '[ELSE]' : `[${j ? 'ELSE IF' : 'IF'} ${r.cond}]`}${renderSegs(r.body, c)}`).join('') + '[END]';
           }
         }
         return '';
@@ -427,7 +427,12 @@ function sceneReads(scene: Scene): Set<string> {
   return out;
 }
 
-const triggerCond = (scene: Scene) => scene.trigger.filter((t) => t.startsWith('when ')).map((t) => `(${t.slice(5)})`).join(' and ');
+// "when …" and the member a scene picks ("picks a member where …") both gate it
+const triggerCond = (scene: Scene) =>
+  scene.trigger
+    .filter((t) => t.startsWith('when ') || t.startsWith('picks a member where '))
+    .map((t) => `(${t.replace(/^when |^picks a member where /, '')})`)
+    .join(' and ');
 const optional = (scene: Scene) => scene.kind !== 'story';
 
 // ---------------------------------------------------------------------------
@@ -834,6 +839,25 @@ function leadsMd(sr: SceneReport, scene: Scene): string[] {
   return L;
 }
 
+/** Where the rules queue a scene (for queued scenes, whose gate lives in code). */
+function queuedBy(id: string): string[] {
+  const out: string[] = [];
+  const walk = (dir: string) => {
+    for (const f of readdirSync(dir)) {
+      const p = `${dir}/${f}`;
+      if (statSync(p).isDirectory()) walk(p);
+      else if (/\.ts$/.test(f) && !/\/data\//.test(p))
+        readFileSync(p, 'utf8')
+          .split('\n')
+          .forEach((l, i) => {
+            if (l.includes(`'${id}'`) || l.includes(`EVENT_DEFS.${id}`)) out.push(`\`${p.replace(/^src\/engine\//, '')}:${i + 1}\``);
+          });
+    }
+  };
+  walk('src/engine');
+  return out.slice(0, 4);
+}
+
 function threadMd(r: ThreadReport, n: number): string[] {
   const L: string[] = [];
   const pathTotal = r.scenes.reduce((a, s) => a + s.rawPaths, 0);
@@ -847,6 +871,7 @@ function threadMd(r: ThreadReport, n: number): string[] {
     const s = sr.scene;
     L.push(`### ${n}.${si + 1} ${s.title} (\`${s.id}\`)`, '');
     L.push(`${s.kind === 'story' ? 'Story beat' : s.kind === 'follow-up' ? 'Follow-up (random draw)' : s.kind === 'road' ? 'Road decision' : s.kind === 'queued' ? 'Queued scene' : 'World event'} · ${s.file}:${s.line} · **When:** ${s.trigger.join('; ') || 'see source'}.`, '');
+    if (s.kind === 'queued') L.push(`**Queued by the rules, not drawn:** its real gate is in code (${queuedBy(s.id).join(', ') || 'not found'}); this report treats it as possible.`, '');
     if (sr.reads.length) L.push(`**Reads:** ${sr.reads.map((k) => (k === '@backer' ? 'who backed the guild' : `\`${k}\``)).join(', ')}.`, '');
     sr.variants.forEach((v, vi) => {
       const tag = sr.variants.length > 1 ? `Variant ${String.fromCharCode(65 + vi)}: ` : '';
@@ -866,11 +891,15 @@ function threadMd(r: ThreadReport, n: number): string[] {
         const routes = distinctRoutes(o.paths);
         const head = [o.sets.length ? `sets ${facts(o.sets)}` : 'sets no fact', o.clears.length && `clears ${facts(o.clears)}`, o.contracts.length && `adds ${o.contracts.map((k) => `\`${k}\``).join(', ')}`, o.end !== 'closes' && `**ends ${o.end === 'no-choices' ? 'with no choice available' : 'cut off'}**`].filter(Boolean).join('; ');
         L.push(`**Path ${n}.${si + 1}${sr.variants.length > 1 ? String.fromCharCode(65 + vi) : ''}.${oi + 1}** · ${head} · ${o.paths.length} route${o.paths.length === 1 ? '' : 's'}${routes.length < o.paths.length ? ` (${routes.length} once question order is ignored)` : ''}`, '');
-        L.push(...scriptMd(routes[0].rep, opening));
-        if (routes.length > 1) {
+        // write out up to four routes in full (they differ in results and failure text); list the rest
+        routes.slice(0, 4).forEach((rt, ri) => {
+          if (ri) L.push(`*Route ${ri + 1}:*`, '');
+          L.push(...scriptMd(rt.rep, opening));
+        });
+        if (routes.length > 4) {
           L.push(`Other routes to the same outcome:`);
-          for (const rt of routes.slice(1, 8)) L.push(`- ${routeName(rt.rep)}${rt.orders > 1 ? ` (${rt.orders} orders)` : ''}`);
-          if (routes.length > 8) L.push(`- …and ${routes.length - 8} more`);
+          for (const rt of routes.slice(4, 12)) L.push(`- ${routeName(rt.rep)}${rt.orders > 1 ? ` (${rt.orders} orders)` : ''}`);
+          if (routes.length > 12) L.push(`- …and ${routes.length - 12} more`);
           L.push('');
         }
         for (const k of o.contracts) L.push(...contractMd(k));
@@ -919,7 +948,7 @@ const md: string[] = [
   '',
   '**How to read it.** Each thread lists its scenes in order. A scene is shown once for each combination of the earlier facts it reads (a _variant_), with the text resolved as the player sees it under those facts. Text that still depends on something unknown keeps its `[IF …] … [END]` markers. Under each variant, routes that set the same facts are one _path_: one route is written out as a script, the others are listed by their choices. "What this path changes later" names every scene, contract, Date, Codex entry or rule that reads the facts it sets, and how. The table at the end of each thread groups every combination of routes by the facts later content reads, with how often random games reach it.',
   '',
-  '**Limits.** Conditions the export cannot read as facts (standing, silver, a member\'s level, whether a character is alive) are shown as "shown only if" and treated as possible. Follow-up scenes are random draws, so each may also not happen. A story contract\'s three endings (done, failed, never sent) are followed as branches. Order across threads is by beat, not by week, so two threads\' scenes can interleave differently in play.',
+  '**Limits.** Conditions the export cannot read as facts (standing, silver, a member\'s level, whether a character is alive) are shown as "shown only if" and treated as possible. Follow-up scenes are random draws, so each may also not happen. A story contract\'s three endings (done, failed, never sent) are followed as branches. Order across threads is by beat, not by week, so two threads\' scenes can interleave differently in play. Facts from other threads are split true/false where first read, so a variant can pair facts that never meet in play: check the source, and the Seen column, before calling one a bug. Values computed in code (`{owed}`, a difficulty that depends on a fact) stay as placeholders. **Effects** lists facts and contracts only; silver, standing and other costs are in each choice\'s detail line. Queued scenes\' real gates are in the code named under them.',
   '',
   totals.stuck.length ? `**Routes that end without closing the scene: ${totals.stuck.length}.** ${totals.stuck.slice(0, 10).join('; ')}` : '**Every route closes its scene.**',
   '',
