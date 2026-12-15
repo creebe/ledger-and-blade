@@ -7,11 +7,11 @@
  "totals": {
   "threads": 14,
   "scenes": 63,
-  "routes": 803,
+  "routes": 814,
   "outcomes": 291,
   "combos": 150,
   "stuck": [],
-  "unseen": 51
+  "unseen": 53
  },
  "threads": [
   {
@@ -10032,7 +10032,7 @@
       "ostranders_open": false
      },
      "routes": 353280,
-     "seen": 1,
+     "seen": 0,
      "examples": [
       [
        "charter#1",
@@ -10296,7 +10296,7 @@
       "ostranders_open": false
      },
      "routes": 353280,
-     "seen": 0,
+     "seen": 1,
      "examples": [
       [
        "charter#1",
@@ -10644,1326 +10644,6 @@
       "silver_lost": false,
       "silver_abandoned": false,
       "fenn_ally": false,
-      "tapestry_bought": false,
-      "ostranders_open": false
-     },
-     "routes": 675840,
-     "seen": 5,
-     "examples": [
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": true,
-      "silver_accepted": true,
-      "silver_bonus": false,
-      "silver_delivered": true,
-      "silver_lost": false,
-      "silver_abandoned": false,
-      "fenn_ally": false,
-      "tapestry_bought": true,
-      "ostranders_open": false
-     },
-     "routes": 168960,
-     "seen": 5,
-     "examples": [
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": true,
-      "silver_accepted": true,
-      "silver_bonus": false,
-      "silver_delivered": true,
-      "silver_lost": false,
-      "silver_abandoned": false,
-      "fenn_ally": true,
-      "tapestry_bought": false,
-      "ostranders_open": false
-     },
-     "routes": 337920,
-     "seen": 2,
-     "examples": [
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#2",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#2",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#2",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": true,
-      "silver_accepted": true,
-      "silver_bonus": false,
-      "silver_delivered": true,
-      "silver_lost": false,
-      "silver_abandoned": false,
-      "fenn_ally": true,
-      "tapestry_bought": true,
-      "ostranders_open": false
-     },
-     "routes": 84480,
-     "seen": 0,
-     "examples": [
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#2",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#2",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#2",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": true,
-      "silver_accepted": true,
-      "silver_bonus": false,
-      "silver_delivered": false,
-      "silver_lost": true,
-      "silver_abandoned": false,
-      "ostranders_open": true,
-      "fenn_ally": false,
-      "tapestry_bought": false
-     },
-     "routes": 337920,
-     "seen": 17,
-     "examples": [
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy failed",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy failed",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy failed",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": true,
-      "silver_accepted": true,
-      "silver_bonus": false,
-      "silver_delivered": false,
-      "silver_lost": true,
-      "silver_abandoned": false,
-      "ostranders_open": true,
-      "fenn_ally": false,
-      "tapestry_bought": true
-     },
-     "routes": 84480,
-     "seen": 3,
-     "examples": [
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy failed",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy failed",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy failed",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": true,
-      "silver_accepted": true,
-      "silver_bonus": false,
-      "silver_delivered": false,
-      "silver_lost": true,
-      "silver_abandoned": false,
-      "fenn_ally": false,
-      "tapestry_bought": false,
-      "ostranders_open": false
-     },
-     "routes": 675840,
-     "seen": 18,
-     "examples": [
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy failed",
-       "quarter_day#2",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy failed",
-       "quarter_day#2",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy failed",
-       "quarter_day#2",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": true,
-      "silver_accepted": true,
-      "silver_bonus": false,
-      "silver_delivered": false,
-      "silver_lost": true,
-      "silver_abandoned": false,
-      "fenn_ally": false,
-      "tapestry_bought": true,
-      "ostranders_open": false
-     },
-     "routes": 168960,
-     "seen": 1,
-     "examples": [
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy failed",
-       "quarter_day#2",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy failed",
-       "quarter_day#2",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy failed",
-       "quarter_day#2",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": true,
-      "silver_accepted": true,
-      "silver_bonus": false,
-      "silver_delivered": false,
-      "silver_lost": true,
-      "silver_abandoned": true,
-      "ostranders_open": true,
-      "fenn_ally": false,
-      "tapestry_bought": false
-     },
-     "routes": 337920,
-     "seen": 1,
-     "examples": [
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy never sent",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy never sent",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy never sent",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": true,
-      "silver_accepted": true,
-      "silver_bonus": false,
-      "silver_delivered": false,
-      "silver_lost": true,
-      "silver_abandoned": true,
-      "ostranders_open": true,
-      "fenn_ally": false,
-      "tapestry_bought": true
-     },
-     "routes": 84480,
-     "seen": 1,
-     "examples": [
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy never sent",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy never sent",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy never sent",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": true,
-      "silver_accepted": true,
-      "silver_bonus": false,
-      "silver_delivered": false,
-      "silver_lost": true,
-      "silver_abandoned": true,
-      "fenn_ally": false,
-      "tapestry_bought": false,
-      "ostranders_open": false
-     },
-     "routes": 675840,
-     "seen": 2,
-     "examples": [
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy never sent",
-       "quarter_day#2",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy never sent",
-       "quarter_day#2",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy never sent",
-       "quarter_day#2",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": true,
-      "silver_accepted": true,
-      "silver_bonus": false,
-      "silver_delivered": false,
-      "silver_lost": true,
-      "silver_abandoned": true,
-      "fenn_ally": false,
-      "tapestry_bought": true,
-      "ostranders_open": false
-     },
-     "routes": 168960,
-     "seen": 0,
-     "examples": [
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy never sent",
-       "quarter_day#2",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy never sent",
-       "quarter_day#2",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#3 + silver_convoy never sent",
-       "quarter_day#2",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": true,
-      "silver_bonus": false,
-      "silver_accepted": false,
-      "silver_delivered": false,
-      "silver_lost": false,
-      "silver_abandoned": false,
-      "fenn_ally": false,
-      "tapestry_bought": false,
-      "ostranders_open": false
-     },
-     "routes": 675840,
-     "seen": 31,
-     "examples": [
-      [
-       "charter#1",
-       "silver_summons#4",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#4",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#4",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": true,
-      "silver_bonus": false,
-      "silver_accepted": false,
-      "silver_delivered": false,
-      "silver_lost": false,
-      "silver_abandoned": false,
-      "fenn_ally": false,
-      "tapestry_bought": true,
-      "ostranders_open": false
-     },
-     "routes": 168960,
-     "seen": 10,
-     "examples": [
-      [
-       "charter#1",
-       "silver_summons#4",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#4",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#1",
-       "silver_summons#4",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": false,
-      "silver_accepted": true,
-      "silver_bonus": true,
-      "silver_delivered": true,
-      "silver_lost": false,
-      "silver_abandoned": false,
-      "fenn_ally": false,
-      "tapestry_bought": false,
-      "ostranders_open": false
-     },
-     "routes": 706560,
-     "seen": 0,
-     "examples": [
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy done",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy done",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy done",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": false,
-      "silver_accepted": true,
-      "silver_bonus": true,
-      "silver_delivered": true,
-      "silver_lost": false,
-      "silver_abandoned": false,
-      "fenn_ally": false,
-      "tapestry_bought": true,
-      "ostranders_open": false
-     },
-     "routes": 176640,
-     "seen": 0,
-     "examples": [
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy done",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy done",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy done",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": false,
-      "silver_accepted": true,
-      "silver_bonus": true,
-      "silver_delivered": true,
-      "silver_lost": false,
-      "silver_abandoned": false,
-      "fenn_ally": true,
-      "tapestry_bought": false,
-      "ostranders_open": false
-     },
-     "routes": 353280,
-     "seen": 1,
-     "examples": [
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy done",
-       "quarter_day#2",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy done",
-       "quarter_day#2",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy done",
-       "quarter_day#2",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": false,
-      "silver_accepted": true,
-      "silver_bonus": true,
-      "silver_delivered": true,
-      "silver_lost": false,
-      "silver_abandoned": false,
-      "fenn_ally": true,
-      "tapestry_bought": true,
-      "ostranders_open": false
-     },
-     "routes": 88320,
-     "seen": 0,
-     "examples": [
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy done",
-       "quarter_day#2",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy done",
-       "quarter_day#2",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy done",
-       "quarter_day#2",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": false,
-      "silver_accepted": true,
-      "silver_bonus": true,
-      "silver_delivered": false,
-      "silver_lost": true,
-      "silver_abandoned": false,
-      "ostranders_open": true,
-      "fenn_ally": false,
-      "tapestry_bought": false
-     },
-     "routes": 353280,
-     "seen": 3,
-     "examples": [
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy failed",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy failed",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy failed",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": false,
-      "silver_accepted": true,
-      "silver_bonus": true,
-      "silver_delivered": false,
-      "silver_lost": true,
-      "silver_abandoned": false,
-      "ostranders_open": true,
-      "fenn_ally": false,
-      "tapestry_bought": true
-     },
-     "routes": 88320,
-     "seen": 0,
-     "examples": [
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy failed",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy failed",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy failed",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": false,
-      "silver_accepted": true,
-      "silver_bonus": true,
-      "silver_delivered": false,
-      "silver_lost": true,
-      "silver_abandoned": false,
-      "fenn_ally": false,
-      "tapestry_bought": false,
-      "ostranders_open": false
-     },
-     "routes": 706560,
-     "seen": 2,
-     "examples": [
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy failed",
-       "quarter_day#2",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy failed",
-       "quarter_day#2",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy failed",
-       "quarter_day#2",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": false,
-      "silver_accepted": true,
-      "silver_bonus": true,
-      "silver_delivered": false,
-      "silver_lost": true,
-      "silver_abandoned": false,
-      "fenn_ally": false,
-      "tapestry_bought": true,
-      "ostranders_open": false
-     },
-     "routes": 176640,
-     "seen": 0,
-     "examples": [
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy failed",
-       "quarter_day#2",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy failed",
-       "quarter_day#2",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy failed",
-       "quarter_day#2",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": false,
-      "silver_accepted": true,
-      "silver_bonus": true,
-      "silver_delivered": false,
-      "silver_lost": true,
-      "silver_abandoned": true,
-      "ostranders_open": true,
-      "fenn_ally": false,
-      "tapestry_bought": false
-     },
-     "routes": 353280,
-     "seen": 1,
-     "examples": [
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy never sent",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy never sent",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy never sent",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": false,
-      "silver_accepted": true,
-      "silver_bonus": true,
-      "silver_delivered": false,
-      "silver_lost": true,
-      "silver_abandoned": true,
-      "ostranders_open": true,
-      "fenn_ally": false,
-      "tapestry_bought": true
-     },
-     "routes": 88320,
-     "seen": 0,
-     "examples": [
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy never sent",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy never sent",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy never sent",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": false,
-      "silver_accepted": true,
-      "silver_bonus": true,
-      "silver_delivered": false,
-      "silver_lost": true,
-      "silver_abandoned": true,
-      "fenn_ally": false,
-      "tapestry_bought": false,
-      "ostranders_open": false
-     },
-     "routes": 706560,
-     "seen": 0,
-     "examples": [
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy never sent",
-       "quarter_day#2",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy never sent",
-       "quarter_day#2",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy never sent",
-       "quarter_day#2",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": false,
-      "silver_accepted": true,
-      "silver_bonus": true,
-      "silver_delivered": false,
-      "silver_lost": true,
-      "silver_abandoned": true,
-      "fenn_ally": false,
-      "tapestry_bought": true,
-      "ostranders_open": false
-     },
-     "routes": 176640,
-     "seen": 0,
-     "examples": [
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy never sent",
-       "quarter_day#2",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy never sent",
-       "quarter_day#2",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy never sent",
-       "quarter_day#2",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": false,
-      "silver_bonus": true,
-      "silver_accepted": false,
-      "silver_delivered": false,
-      "silver_lost": false,
-      "silver_abandoned": false,
-      "fenn_ally": false,
-      "tapestry_bought": false,
-      "ostranders_open": false
-     },
-     "routes": 706560,
-     "seen": 5,
-     "examples": [
-      [
-       "charter#2",
-       "silver_summons#2",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#2",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#2",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": false,
-      "silver_bonus": true,
-      "silver_accepted": false,
-      "silver_delivered": false,
-      "silver_lost": false,
-      "silver_abandoned": false,
-      "fenn_ally": false,
-      "tapestry_bought": true,
-      "ostranders_open": false
-     },
-     "routes": 176640,
-     "seen": 1,
-     "examples": [
-      [
-       "charter#2",
-       "silver_summons#2",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#2",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#2",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": false,
-      "silver_accepted": true,
-      "silver_bonus": false,
-      "silver_delivered": true,
-      "silver_lost": false,
-      "silver_abandoned": false,
-      "fenn_ally": false,
-      "tapestry_bought": false,
-      "ostranders_open": false
-     },
-     "routes": 1351680,
-     "seen": 12,
-     "examples": [
-      [
-       "charter#2",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": false,
-      "silver_accepted": true,
-      "silver_bonus": false,
-      "silver_delivered": true,
-      "silver_lost": false,
-      "silver_abandoned": false,
-      "fenn_ally": false,
-      "tapestry_bought": true,
-      "ostranders_open": false
-     },
-     "routes": 337920,
-     "seen": 3,
-     "examples": [
-      [
-       "charter#2",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#3 + silver_convoy done",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": false,
-      "silver_accepted": true,
-      "silver_bonus": false,
-      "silver_delivered": true,
-      "silver_lost": false,
-      "silver_abandoned": false,
-      "fenn_ally": true,
       "tapestry_bought": false,
       "ostranders_open": false
      },
@@ -11971,6 +10651,1326 @@
      "seen": 9,
      "examples": [
       [
+       "charter#1",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": true,
+      "silver_accepted": true,
+      "silver_bonus": false,
+      "silver_delivered": true,
+      "silver_lost": false,
+      "silver_abandoned": false,
+      "fenn_ally": false,
+      "tapestry_bought": true,
+      "ostranders_open": false
+     },
+     "routes": 168960,
+     "seen": 1,
+     "examples": [
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": true,
+      "silver_accepted": true,
+      "silver_bonus": false,
+      "silver_delivered": true,
+      "silver_lost": false,
+      "silver_abandoned": false,
+      "fenn_ally": true,
+      "tapestry_bought": false,
+      "ostranders_open": false
+     },
+     "routes": 337920,
+     "seen": 1,
+     "examples": [
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#2",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#2",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#2",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": true,
+      "silver_accepted": true,
+      "silver_bonus": false,
+      "silver_delivered": true,
+      "silver_lost": false,
+      "silver_abandoned": false,
+      "fenn_ally": true,
+      "tapestry_bought": true,
+      "ostranders_open": false
+     },
+     "routes": 84480,
+     "seen": 0,
+     "examples": [
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#2",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#2",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#2",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": true,
+      "silver_accepted": true,
+      "silver_bonus": false,
+      "silver_delivered": false,
+      "silver_lost": true,
+      "silver_abandoned": false,
+      "ostranders_open": true,
+      "fenn_ally": false,
+      "tapestry_bought": false
+     },
+     "routes": 337920,
+     "seen": 11,
+     "examples": [
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy failed",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy failed",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy failed",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": true,
+      "silver_accepted": true,
+      "silver_bonus": false,
+      "silver_delivered": false,
+      "silver_lost": true,
+      "silver_abandoned": false,
+      "ostranders_open": true,
+      "fenn_ally": false,
+      "tapestry_bought": true
+     },
+     "routes": 84480,
+     "seen": 2,
+     "examples": [
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy failed",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy failed",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy failed",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": true,
+      "silver_accepted": true,
+      "silver_bonus": false,
+      "silver_delivered": false,
+      "silver_lost": true,
+      "silver_abandoned": false,
+      "fenn_ally": false,
+      "tapestry_bought": false,
+      "ostranders_open": false
+     },
+     "routes": 675840,
+     "seen": 17,
+     "examples": [
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy failed",
+       "quarter_day#2",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy failed",
+       "quarter_day#2",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy failed",
+       "quarter_day#2",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": true,
+      "silver_accepted": true,
+      "silver_bonus": false,
+      "silver_delivered": false,
+      "silver_lost": true,
+      "silver_abandoned": false,
+      "fenn_ally": false,
+      "tapestry_bought": true,
+      "ostranders_open": false
+     },
+     "routes": 168960,
+     "seen": 1,
+     "examples": [
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy failed",
+       "quarter_day#2",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy failed",
+       "quarter_day#2",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy failed",
+       "quarter_day#2",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": true,
+      "silver_accepted": true,
+      "silver_bonus": false,
+      "silver_delivered": false,
+      "silver_lost": true,
+      "silver_abandoned": true,
+      "ostranders_open": true,
+      "fenn_ally": false,
+      "tapestry_bought": false
+     },
+     "routes": 337920,
+     "seen": 1,
+     "examples": [
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy never sent",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy never sent",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy never sent",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": true,
+      "silver_accepted": true,
+      "silver_bonus": false,
+      "silver_delivered": false,
+      "silver_lost": true,
+      "silver_abandoned": true,
+      "ostranders_open": true,
+      "fenn_ally": false,
+      "tapestry_bought": true
+     },
+     "routes": 84480,
+     "seen": 2,
+     "examples": [
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy never sent",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy never sent",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy never sent",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": true,
+      "silver_accepted": true,
+      "silver_bonus": false,
+      "silver_delivered": false,
+      "silver_lost": true,
+      "silver_abandoned": true,
+      "fenn_ally": false,
+      "tapestry_bought": false,
+      "ostranders_open": false
+     },
+     "routes": 675840,
+     "seen": 3,
+     "examples": [
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy never sent",
+       "quarter_day#2",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy never sent",
+       "quarter_day#2",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy never sent",
+       "quarter_day#2",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": true,
+      "silver_accepted": true,
+      "silver_bonus": false,
+      "silver_delivered": false,
+      "silver_lost": true,
+      "silver_abandoned": true,
+      "fenn_ally": false,
+      "tapestry_bought": true,
+      "ostranders_open": false
+     },
+     "routes": 168960,
+     "seen": 0,
+     "examples": [
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy never sent",
+       "quarter_day#2",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy never sent",
+       "quarter_day#2",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#3 + silver_convoy never sent",
+       "quarter_day#2",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": true,
+      "silver_bonus": false,
+      "silver_accepted": false,
+      "silver_delivered": false,
+      "silver_lost": false,
+      "silver_abandoned": false,
+      "fenn_ally": false,
+      "tapestry_bought": false,
+      "ostranders_open": false
+     },
+     "routes": 675840,
+     "seen": 35,
+     "examples": [
+      [
+       "charter#1",
+       "silver_summons#4",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#4",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#4",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": true,
+      "silver_bonus": false,
+      "silver_accepted": false,
+      "silver_delivered": false,
+      "silver_lost": false,
+      "silver_abandoned": false,
+      "fenn_ally": false,
+      "tapestry_bought": true,
+      "ostranders_open": false
+     },
+     "routes": 168960,
+     "seen": 9,
+     "examples": [
+      [
+       "charter#1",
+       "silver_summons#4",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#4",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#1",
+       "silver_summons#4",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": false,
+      "silver_accepted": true,
+      "silver_bonus": true,
+      "silver_delivered": true,
+      "silver_lost": false,
+      "silver_abandoned": false,
+      "fenn_ally": false,
+      "tapestry_bought": false,
+      "ostranders_open": false
+     },
+     "routes": 706560,
+     "seen": 1,
+     "examples": [
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy done",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy done",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy done",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": false,
+      "silver_accepted": true,
+      "silver_bonus": true,
+      "silver_delivered": true,
+      "silver_lost": false,
+      "silver_abandoned": false,
+      "fenn_ally": false,
+      "tapestry_bought": true,
+      "ostranders_open": false
+     },
+     "routes": 176640,
+     "seen": 0,
+     "examples": [
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy done",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy done",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy done",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": false,
+      "silver_accepted": true,
+      "silver_bonus": true,
+      "silver_delivered": true,
+      "silver_lost": false,
+      "silver_abandoned": false,
+      "fenn_ally": true,
+      "tapestry_bought": false,
+      "ostranders_open": false
+     },
+     "routes": 353280,
+     "seen": 1,
+     "examples": [
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy done",
+       "quarter_day#2",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy done",
+       "quarter_day#2",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy done",
+       "quarter_day#2",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": false,
+      "silver_accepted": true,
+      "silver_bonus": true,
+      "silver_delivered": true,
+      "silver_lost": false,
+      "silver_abandoned": false,
+      "fenn_ally": true,
+      "tapestry_bought": true,
+      "ostranders_open": false
+     },
+     "routes": 88320,
+     "seen": 0,
+     "examples": [
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy done",
+       "quarter_day#2",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy done",
+       "quarter_day#2",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy done",
+       "quarter_day#2",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": false,
+      "silver_accepted": true,
+      "silver_bonus": true,
+      "silver_delivered": false,
+      "silver_lost": true,
+      "silver_abandoned": false,
+      "ostranders_open": true,
+      "fenn_ally": false,
+      "tapestry_bought": false
+     },
+     "routes": 353280,
+     "seen": 2,
+     "examples": [
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy failed",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy failed",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy failed",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": false,
+      "silver_accepted": true,
+      "silver_bonus": true,
+      "silver_delivered": false,
+      "silver_lost": true,
+      "silver_abandoned": false,
+      "ostranders_open": true,
+      "fenn_ally": false,
+      "tapestry_bought": true
+     },
+     "routes": 88320,
+     "seen": 0,
+     "examples": [
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy failed",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy failed",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy failed",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": false,
+      "silver_accepted": true,
+      "silver_bonus": true,
+      "silver_delivered": false,
+      "silver_lost": true,
+      "silver_abandoned": false,
+      "fenn_ally": false,
+      "tapestry_bought": false,
+      "ostranders_open": false
+     },
+     "routes": 706560,
+     "seen": 1,
+     "examples": [
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy failed",
+       "quarter_day#2",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy failed",
+       "quarter_day#2",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy failed",
+       "quarter_day#2",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": false,
+      "silver_accepted": true,
+      "silver_bonus": true,
+      "silver_delivered": false,
+      "silver_lost": true,
+      "silver_abandoned": false,
+      "fenn_ally": false,
+      "tapestry_bought": true,
+      "ostranders_open": false
+     },
+     "routes": 176640,
+     "seen": 0,
+     "examples": [
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy failed",
+       "quarter_day#2",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy failed",
+       "quarter_day#2",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy failed",
+       "quarter_day#2",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": false,
+      "silver_accepted": true,
+      "silver_bonus": true,
+      "silver_delivered": false,
+      "silver_lost": true,
+      "silver_abandoned": true,
+      "ostranders_open": true,
+      "fenn_ally": false,
+      "tapestry_bought": false
+     },
+     "routes": 353280,
+     "seen": 0,
+     "examples": [
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy never sent",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy never sent",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy never sent",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": false,
+      "silver_accepted": true,
+      "silver_bonus": true,
+      "silver_delivered": false,
+      "silver_lost": true,
+      "silver_abandoned": true,
+      "ostranders_open": true,
+      "fenn_ally": false,
+      "tapestry_bought": true
+     },
+     "routes": 88320,
+     "seen": 0,
+     "examples": [
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy never sent",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy never sent",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy never sent",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": false,
+      "silver_accepted": true,
+      "silver_bonus": true,
+      "silver_delivered": false,
+      "silver_lost": true,
+      "silver_abandoned": true,
+      "fenn_ally": false,
+      "tapestry_bought": false,
+      "ostranders_open": false
+     },
+     "routes": 706560,
+     "seen": 0,
+     "examples": [
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy never sent",
+       "quarter_day#2",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy never sent",
+       "quarter_day#2",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy never sent",
+       "quarter_day#2",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": false,
+      "silver_accepted": true,
+      "silver_bonus": true,
+      "silver_delivered": false,
+      "silver_lost": true,
+      "silver_abandoned": true,
+      "fenn_ally": false,
+      "tapestry_bought": true,
+      "ostranders_open": false
+     },
+     "routes": 176640,
+     "seen": 0,
+     "examples": [
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy never sent",
+       "quarter_day#2",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy never sent",
+       "quarter_day#2",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy never sent",
+       "quarter_day#2",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": false,
+      "silver_bonus": true,
+      "silver_accepted": false,
+      "silver_delivered": false,
+      "silver_lost": false,
+      "silver_abandoned": false,
+      "fenn_ally": false,
+      "tapestry_bought": false,
+      "ostranders_open": false
+     },
+     "routes": 706560,
+     "seen": 5,
+     "examples": [
+      [
+       "charter#2",
+       "silver_summons#2",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#2",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#2",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": false,
+      "silver_bonus": true,
+      "silver_accepted": false,
+      "silver_delivered": false,
+      "silver_lost": false,
+      "silver_abandoned": false,
+      "fenn_ally": false,
+      "tapestry_bought": true,
+      "ostranders_open": false
+     },
+     "routes": 176640,
+     "seen": 0,
+     "examples": [
+      [
+       "charter#2",
+       "silver_summons#2",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#2",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#2",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": false,
+      "silver_accepted": true,
+      "silver_bonus": false,
+      "silver_delivered": true,
+      "silver_lost": false,
+      "silver_abandoned": false,
+      "fenn_ally": false,
+      "tapestry_bought": false,
+      "ostranders_open": false
+     },
+     "routes": 1351680,
+     "seen": 13,
+     "examples": [
+      [
+       "charter#2",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": false,
+      "silver_accepted": true,
+      "silver_bonus": false,
+      "silver_delivered": true,
+      "silver_lost": false,
+      "silver_abandoned": false,
+      "fenn_ally": false,
+      "tapestry_bought": true,
+      "ostranders_open": false
+     },
+     "routes": 337920,
+     "seen": 3,
+     "examples": [
+      [
+       "charter#2",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#3 + silver_convoy done",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": false,
+      "silver_accepted": true,
+      "silver_bonus": false,
+      "silver_delivered": true,
+      "silver_lost": false,
+      "silver_abandoned": false,
+      "fenn_ally": true,
+      "tapestry_bought": false,
+      "ostranders_open": false
+     },
+     "routes": 675840,
+     "seen": 10,
+     "examples": [
+      [
        "charter#2",
        "silver_summons#3 + silver_convoy done",
        "quarter_day#2",
@@ -12012,7 +12012,7 @@
       "ostranders_open": false
      },
      "routes": 168960,
-     "seen": 3,
+     "seen": 2,
      "examples": [
       [
        "charter#2",
@@ -12056,7 +12056,7 @@
       "tapestry_bought": false
      },
      "routes": 675840,
-     "seen": 22,
+     "seen": 29,
      "examples": [
       [
        "charter#2",
@@ -12100,7 +12100,7 @@
       "tapestry_bought": true
      },
      "routes": 168960,
-     "seen": 2,
+     "seen": 3,
      "examples": [
       [
        "charter#2",
@@ -12144,7 +12144,7 @@
       "ostranders_open": false
      },
      "routes": 1351680,
-     "seen": 32,
+     "seen": 34,
      "examples": [
       [
        "charter#2",
@@ -12188,7 +12188,7 @@
       "ostranders_open": false
      },
      "routes": 337920,
-     "seen": 3,
+     "seen": 1,
      "examples": [
       [
        "charter#2",
@@ -12232,7 +12232,7 @@
       "tapestry_bought": false
      },
      "routes": 675840,
-     "seen": 8,
+     "seen": 4,
      "examples": [
       [
        "charter#2",
@@ -12276,7 +12276,7 @@
       "tapestry_bought": true
      },
      "routes": 168960,
-     "seen": 1,
+     "seen": 0,
      "examples": [
       [
        "charter#2",
@@ -12320,7 +12320,7 @@
       "ostranders_open": false
      },
      "routes": 1351680,
-     "seen": 8,
+     "seen": 6,
      "examples": [
       [
        "charter#2",
@@ -12408,7 +12408,7 @@
       "ostranders_open": false
      },
      "routes": 1351680,
-     "seen": 55,
+     "seen": 58,
      "examples": [
       [
        "charter#2",
@@ -12452,7 +12452,7 @@
       "ostranders_open": false
      },
      "routes": 337920,
-     "seen": 16,
+     "seen": 18,
      "examples": [
       [
        "charter#2",
@@ -18282,7 +18282,7 @@
       "vorn_honest": false
      },
      "routes": 256,
-     "seen": 15,
+     "seen": 18,
      "examples": [
       [
        "ostrander_agent#1",
@@ -18311,7 +18311,7 @@
       "vorn_honest": false
      },
      "routes": 128,
-     "seen": 1,
+     "seen": 0,
      "examples": [
       [
        "ostrander_agent#1",
@@ -18340,7 +18340,7 @@
       "bank_paid_loan": false
      },
      "routes": 32,
-     "seen": 1,
+     "seen": 2,
      "examples": [
       [
        "ostrander_agent#1",
@@ -18383,7 +18383,7 @@
       "bank_paid_loan": false
      },
      "routes": 32,
-     "seen": 2,
+     "seen": 1,
      "examples": [
       [
        "ostrander_agent#1",
@@ -18426,7 +18426,7 @@
       "vorn_honest": false
      },
      "routes": 128,
-     "seen": 4,
+     "seen": 5,
      "examples": [
       [
        "ostrander_agent#2",
@@ -18527,7 +18527,7 @@
       "bank_paid_loan": false
      },
      "routes": 16,
-     "seen": 2,
+     "seen": 1,
      "examples": [
       [
        "ostrander_agent#2",
@@ -18570,7 +18570,7 @@
       "vorn_honest": false
      },
      "routes": 352,
-     "seen": 50,
+     "seen": 43,
      "examples": [
       [
        "ostrander_agent#3",
@@ -18599,7 +18599,7 @@
       "vorn_honest": false
      },
      "routes": 176,
-     "seen": 1,
+     "seen": 4,
      "examples": [
       [
        "ostrander_agent#3",
@@ -18628,7 +18628,7 @@
       "bank_paid_loan": false
      },
      "routes": 44,
-     "seen": 5,
+     "seen": 6,
      "examples": [
       [
        "ostrander_agent#3",
@@ -18657,7 +18657,7 @@
       "bank_paid_loan": true
      },
      "routes": 22,
-     "seen": 0,
+     "seen": 1,
      "examples": [
       [
        "ostrander_agent#3",
@@ -18681,7 +18681,7 @@
       "bank_paid_loan": false
      },
      "routes": 32,
-     "seen": 2,
+     "seen": 1,
      "examples": [
       [
        "ostrander_agent#3",
@@ -18724,7 +18724,7 @@
       "vorn_honest": false
      },
      "routes": 176,
-     "seen": 13,
+     "seen": 11,
      "examples": [
       [
        "ostrander_agent#4",
@@ -18782,7 +18782,7 @@
       "bank_paid_loan": false
      },
      "routes": 22,
-     "seen": 2,
+     "seen": 4,
      "examples": [
       [
        "ostrander_agent#4",
@@ -18936,7 +18936,7 @@
       "bank_paid_loan": false
      },
      "routes": 12,
-     "seen": 1,
+     "seen": 2,
      "examples": [
       [
        "ostrander_agent#7",
@@ -19166,7 +19166,7 @@
       "vorn_honest": false
      },
      "routes": 160,
-     "seen": 68,
+     "seen": 60,
      "examples": [
       [
        "ostrander_agent#9",
@@ -19195,7 +19195,7 @@
       "vorn_honest": false
      },
      "routes": 80,
-     "seen": 3,
+     "seen": 4,
      "examples": [
       [
        "ostrander_agent#9",
@@ -19224,7 +19224,7 @@
       "bank_paid_loan": false
      },
      "routes": 20,
-     "seen": 9,
+     "seen": 10,
      "examples": [
       [
        "ostrander_agent#9",
@@ -19320,7 +19320,7 @@
       "vorn_honest": false
      },
      "routes": 96,
-     "seen": 179,
+     "seen": 177,
      "examples": [
       [
        "ostrander_agent#10",
@@ -19378,7 +19378,7 @@
       "bank_paid_loan": false
      },
      "routes": 12,
-     "seen": 30,
+     "seen": 37,
      "examples": [
       [
        "ostrander_agent#10",
@@ -19407,7 +19407,7 @@
       "ostranders_open": false
      },
      "routes": 6,
-     "seen": 0,
+     "seen": 1,
      "examples": [
       [
        "ostrander_agent#10",
@@ -20249,7 +20249,7 @@
       "coster_exposed": false
      },
      "routes": 112,
-     "seen": 65,
+     "seen": 69,
      "examples": [
       [
        "coster_interest#1 + false_weights done",
@@ -20277,7 +20277,7 @@
       "coster_exposed": true
      },
      "routes": 32,
-     "seen": 1,
+     "seen": 0,
      "examples": [
       [
        "coster_interest#1 + false_weights done",
@@ -20305,7 +20305,7 @@
       "coster_exposed": false
      },
      "routes": 224,
-     "seen": 30,
+     "seen": 23,
      "examples": [
       [
        "coster_interest#1 + false_weights failed",
@@ -20361,7 +20361,7 @@
       "coster_exposed": false
      },
      "routes": 56,
-     "seen": 23,
+     "seen": 26,
      "examples": [
       [
        "coster_interest#2 + false_weights done",
@@ -20389,7 +20389,7 @@
       "coster_exposed": true
      },
      "routes": 16,
-     "seen": 0,
+     "seen": 1,
      "examples": [
       [
        "coster_interest#2 + false_weights done",
@@ -20417,7 +20417,7 @@
       "coster_exposed": false
      },
      "routes": 112,
-     "seen": 11,
+     "seen": 10,
      "examples": [
       [
        "coster_interest#2 + false_weights failed",
@@ -20473,7 +20473,7 @@
       "coster_exposed": false
      },
      "routes": 84,
-     "seen": 268,
+     "seen": 271,
      "examples": [
       [
        "coster_interest#3",
@@ -20501,7 +20501,7 @@
       "coster_exposed": true
      },
      "routes": 24,
-     "seen": 2,
+     "seen": 0,
      "examples": [
       [
        "coster_interest#3",
@@ -21233,7 +21233,7 @@
              "choice": "hobbs_audit/root/c1",
              "label": "Buy it back",
              "outcome": "chosen",
-             "result": "Isbet counts the money and tears up the old agreement. \"She'll be annoyed. I'm not.\"",
+             "result": "Isbet counts the money and tears up the old agreement. \"My mother will be annoyed. I'm glad to have the silver.\"",
              "sets": [],
              "clears": [
               "hobbs_share"
@@ -21291,7 +21291,7 @@
       "isbet_betrayed": false
      },
      "routes": 28,
-     "seen": 23,
+     "seen": 22,
      "examples": [
       [
        "hobbs_arrive#1",
@@ -21320,7 +21320,7 @@
       "isbet_betrayed": false
      },
      "routes": 70,
-     "seen": 103,
+     "seen": 105,
      "examples": [
       [
        "hobbs_arrive#1",
@@ -21349,7 +21349,7 @@
       "isbet_pact": false
      },
      "routes": 28,
-     "seen": 16,
+     "seen": 15,
      "examples": [
       [
        "hobbs_arrive#1",
@@ -21378,7 +21378,7 @@
       "isbet_pact": false
      },
      "routes": 70,
-     "seen": 111,
+     "seen": 105,
      "examples": [
       [
        "hobbs_arrive#1",
@@ -21407,7 +21407,7 @@
       "isbet_betrayed": false
      },
      "routes": 28,
-     "seen": 20,
+     "seen": 26,
      "examples": [
       [
        "hobbs_arrive#1",
@@ -22408,7 +22408,7 @@
       "ansel_lost": false
      },
      "routes": 20,
-     "seen": 32,
+     "seen": 40,
      "examples": [
       [
        "bread_riot#1",
@@ -22438,7 +22438,7 @@
       "ansel_lost": true
      },
      "routes": 24,
-     "seen": 18,
+     "seen": 13,
      "examples": [
       [
        "bread_riot#1",
@@ -22468,7 +22468,7 @@
       "ansel_lost": false
      },
      "routes": 4,
-     "seen": 35,
+     "seen": 33,
      "examples": [
       [
        "bread_riot#1",
@@ -22493,7 +22493,7 @@
       "ansel_lost": false
      },
      "routes": 10,
-     "seen": 34,
+     "seen": 39,
      "examples": [
       [
        "bread_riot#2",
@@ -22523,7 +22523,7 @@
       "ansel_lost": true
      },
      "routes": 12,
-     "seen": 19,
+     "seen": 17,
      "examples": [
       [
        "bread_riot#2",
@@ -22553,7 +22553,7 @@
       "ansel_lost": false
      },
      "routes": 4,
-     "seen": 39,
+     "seen": 40,
      "examples": [
       [
        "bread_riot#2",
@@ -22578,7 +22578,7 @@
       "ansel_lost": false
      },
      "routes": 2,
-     "seen": 22,
+     "seen": 28,
      "examples": [
       [
        "bread_riot#3",
@@ -22603,7 +22603,7 @@
       "ansel_lost": false
      },
      "routes": 4,
-     "seen": 84,
+     "seen": 79,
      "examples": [
       [
        "bread_riot#4",
@@ -22628,7 +22628,7 @@
       "ansel_lost": false
      },
      "routes": 2,
-     "seen": 104,
+     "seen": 99,
      "examples": [
       [
        "bread_riot#5",
@@ -23667,7 +23667,7 @@
       "coster_ledger": false
      },
      "routes": 36,
-     "seen": 85,
+     "seen": 84,
      "examples": [
       [
        "pask_chain#1",
@@ -23693,7 +23693,7 @@
       "coster_ledger": true
      },
      "routes": 36,
-     "seen": 13,
+     "seen": 10,
      "examples": [
       [
        "pask_chain#1",
@@ -23719,7 +23719,7 @@
       "coster_ledger": false
      },
      "routes": 90,
-     "seen": 276,
+     "seen": 280,
      "examples": [
       [
        "pask_chain#2",
@@ -24290,7 +24290,7 @@
       "salts_failed": false
      },
      "routes": 30,
-     "seen": 38,
+     "seen": 47,
      "examples": [
       [
        "brune_salts#1 + fever_salts done",
@@ -24317,7 +24317,7 @@
       "salts_failed": true
      },
      "routes": 60,
-     "seen": 68,
+     "seen": 72,
      "examples": [
       [
        "brune_salts#1 + fever_salts failed",
@@ -24344,7 +24344,7 @@
       "salts_failed": false
      },
      "routes": 60,
-     "seen": 266,
+     "seen": 262,
      "examples": [
       [
        "brune_salts#3",
@@ -24558,7 +24558,7 @@
       "ninth_active": true
      },
      "routes": 6,
-     "seen": 381,
+     "seen": 384,
      "examples": [
       [
        "mayne_offer#1"
@@ -24789,7 +24789,7 @@
       "assay_licensed": true
      },
      "routes": 24,
-     "seen": 77,
+     "seen": 105,
      "examples": [
       [
        "plaice_inspection#1",
@@ -24811,7 +24811,7 @@
       "assay_licensed": false
      },
      "routes": 36,
-     "seen": 290,
+     "seen": 268,
      "examples": [
       [
        "plaice_inspection#2",
@@ -25294,7 +25294,7 @@
       "aske_betrayed": false
      },
      "routes": 4,
-     "seen": 43,
+     "seen": 34,
      "examples": [
       [
        "aske_plate#1 + aske_plate done"
@@ -25312,7 +25312,7 @@
       "aske_betrayed": false
      },
      "routes": 8,
-     "seen": 36,
+     "seen": 47,
      "examples": [
       [
        "aske_plate#1 + aske_plate failed"
@@ -25333,7 +25333,7 @@
       "aske_plate_lost": false
      },
      "routes": 4,
-     "seen": 114,
+     "seen": 126,
      "examples": [
       [
        "aske_plate#2"
@@ -25351,7 +25351,7 @@
       "aske_betrayed": false
      },
      "routes": 4,
-     "seen": 99,
+     "seen": 102,
      "examples": [
       [
        "aske_plate#3"
@@ -33498,204 +33498,14 @@
     "silver_abandoned",
     "fenn_ally"
    ],
-   "rawCombos": 2332800,
+   "rawCombos": 22579200,
    "truncated": false,
    "scenes": [
     {
      "id": "field_bridge",
      "title": "The Bridge Is Out",
      "kind": "road",
-     "file": "src/engine/data/field.ts:35",
-     "trigger": [
-      "picks a member where onRoad",
-      "random draw, weight 2"
-     ],
-     "reads": [],
-     "routes": 4,
-     "variants": [
-      {
-       "when": {},
-       "truncated": false,
-       "outcomes": [
-        {
-         "sets": [],
-         "clears": [],
-         "contracts": [],
-         "end": "closes",
-         "routes": 4,
-         "paths": [
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "field_bridge/root/c1",
-             "label": "Send them by the marsh road",
-             "outcome": "chosen",
-             "result": "The squad sets out by the marsh road.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 45
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "field_bridge/root/c2",
-             "label": "Tell them to wait for the ferry",
-             "outcome": "chosen",
-             "result": "The squad sets out for the ferry crossing, a week behind.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 46
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "field_bridge/root/c3",
-             "label": "Tell them to ford the river",
-             "outcome": "success",
-             "check": "endurance check, difficulty 8 + (ms?.contract.threat ?? 3)",
-             "result": "At the river they rope themselves together and get across, soaked to the chest.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 47
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "field_bridge/root/c3",
-             "label": "Tell them to ford the river",
-             "outcome": "failure",
-             "check": "endurance check, difficulty 8 + (ms?.contract.threat ?? 3)",
-             "result": "At the river the current knocks someone off their feet. The others drag them out half-drowned.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 47
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "field_deserter",
-     "title": "A Deserter at the Door",
-     "kind": "road",
-     "file": "src/engine/data/field.ts:59",
-     "trigger": [
-      "picks a member where onRoad(s, m) and missionOf(s, m).contract.hidden.some((h) => not h.revealed)",
-      "random draw, weight 2"
-     ],
-     "reads": [],
-     "routes": 4,
-     "variants": [
-      {
-       "when": {},
-       "truncated": false,
-       "outcomes": [
-        {
-         "sets": [],
-         "clears": [],
-         "contracts": [],
-         "end": "closes",
-         "routes": 4,
-         "paths": [
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "field_deserter/root/c1",
-             "label": "Pay him",
-             "outcome": "chosen",
-             "result": "He tells the squad what they will face, then leaves quickly.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 69
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "field_deserter/root/c2",
-             "label": "Talk it out of him",
-             "outcome": "success",
-             "check": "guile check, difficulty 11",
-             "result": "After a couple of drinks he tells them everything he knows.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 70
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "field_deserter/root/c2",
-             "label": "Talk it out of him",
-             "outcome": "failure",
-             "check": "guile check, difficulty 11",
-             "result": "He takes fright and bolts down Tallow Street.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 70
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "field_deserter/root/c3",
-             "label": "Send him on his way",
-             "outcome": "chosen",
-             "result": "He goes off down the street.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 79
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "field_shadowed",
-     "title": "Watched",
-     "kind": "road",
-     "file": "src/engine/data/field.ts:83",
+     "file": "src/engine/data/field.ts:47",
      "trigger": [
       "picks a member where onRoad",
       "random draw, weight 2"
@@ -33719,6 +33529,228 @@
            "steps": [
             {
              "node": "root",
+             "choice": "field_bridge/root/c1",
+             "label": "Send them by the marsh road",
+             "outcome": "chosen",
+             "result": "The squad sets out by the marsh road.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 57
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "field_bridge/root/c2",
+             "label": "Tell them to wait for the ferry",
+             "outcome": "chosen",
+             "result": "The squad sets out for the ferry crossing, a week behind.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 58
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "field_bridge/root/c3",
+             "label": "Tell them to ford the river",
+             "outcome": "success",
+             "check": "endurance check, difficulty 8 + (ms?.contract.threat ?? 3)",
+             "result": "At the river they rope themselves together and get across, soaked to the chest.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 59
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "field_bridge/root/c3",
+             "label": "Tell them to ford the river",
+             "outcome": "failure",
+             "check": "endurance check, difficulty 8 + (ms?.contract.threat ?? 3)",
+             "result": "At the river the current knocks someone off their feet. The others drag them out half-drowned.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 59
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "field_bridge/root/c4",
+             "label": "Call them back",
+             "outcome": "chosen",
+             "result": "The squad unpacks and stays in the hall.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 39
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "field_deserter",
+     "title": "A Deserter at the Door",
+     "kind": "road",
+     "file": "src/engine/data/field.ts:72",
+     "trigger": [
+      "picks a member where onRoad(s, m) and missionOf(s, m).contract.hidden.some((h) => not h.revealed)",
+      "random draw, weight 2"
+     ],
+     "reads": [],
+     "routes": 5,
+     "variants": [
+      {
+       "when": {},
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 5,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "field_deserter/root/c1",
+             "label": "Pay him",
+             "outcome": "chosen",
+             "result": "He tells the squad what they will face, then leaves quickly.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 82
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "field_deserter/root/c2",
+             "label": "Talk it out of him",
+             "outcome": "success",
+             "check": "guile check, difficulty 11",
+             "result": "After a couple of drinks he tells them everything he knows.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 83
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "field_deserter/root/c2",
+             "label": "Talk it out of him",
+             "outcome": "failure",
+             "check": "guile check, difficulty 11",
+             "result": "He takes fright and bolts down Tallow Street.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 83
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "field_deserter/root/c3",
+             "label": "Send him on his way",
+             "outcome": "chosen",
+             "result": "He goes off down the street.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 92
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "field_deserter/root/c4",
+             "label": "Call them back",
+             "outcome": "chosen",
+             "result": "The squad unpacks and stays in the hall. The deserter goes back the way he came.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 93
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "field_shadowed",
+     "title": "Watched",
+     "kind": "road",
+     "file": "src/engine/data/field.ts:102",
+     "trigger": [
+      "picks a member where onRoad",
+      "random draw, weight 2"
+     ],
+     "reads": [],
+     "routes": 6,
+     "variants": [
+      {
+       "when": {},
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 6,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
              "choice": "field_shadowed/root/c1",
              "label": "Ambush them on the road",
              "outcome": "success",
@@ -33727,7 +33759,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 95
+             "line": 114
             }
            ]
           },
@@ -33744,7 +33776,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 95
+             "line": 114
             }
            ]
           },
@@ -33761,7 +33793,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 104
+             "line": 123
             }
            ]
           },
@@ -33778,7 +33810,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 104
+             "line": 123
             }
            ]
           },
@@ -33794,7 +33826,23 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 113
+             "line": 132
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "field_shadowed/root/c4",
+             "label": "Call them back",
+             "outcome": "chosen",
+             "result": "The squad unpacks and stays in the hall.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 39
             }
            ]
           }
@@ -33808,13 +33856,13 @@
      "id": "field_guide",
      "title": "A Local Guide",
      "kind": "road",
-     "file": "src/engine/data/field.ts:117",
+     "file": "src/engine/data/field.ts:137",
      "trigger": [
       "picks a member where onRoad",
       "random draw, weight 1.5"
      ],
      "reads": [],
-     "routes": 2,
+     "routes": 3,
      "variants": [
       {
        "when": {},
@@ -33825,7 +33873,7 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 2,
+         "routes": 3,
          "paths": [
           {
            "orders": 1,
@@ -33839,7 +33887,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 124
+             "line": 144
             }
            ]
           },
@@ -33855,7 +33903,23 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 125
+             "line": 145
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "field_guide/root/c3",
+             "label": "Call them back",
+             "outcome": "chosen",
+             "result": "The squad unpacks and stays in the hall.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 39
             }
            ]
           }
@@ -33869,13 +33933,13 @@
      "id": "field_traveler",
      "title": "A Wounded Carter",
      "kind": "road",
-     "file": "src/engine/data/field.ts:128",
+     "file": "src/engine/data/field.ts:149",
      "trigger": [
       "picks a member where onRoad",
       "random draw, weight 1.5"
      ],
      "reads": [],
-     "routes": 2,
+     "routes": 3,
      "variants": [
       {
        "when": {},
@@ -33886,7 +33950,7 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 2,
+         "routes": 3,
          "paths": [
           {
            "orders": 1,
@@ -33900,7 +33964,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 135
+             "line": 156
             }
            ]
           },
@@ -33916,7 +33980,23 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 136
+             "line": 157
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "field_traveler/root/c3",
+             "label": "Call them back",
+             "outcome": "chosen",
+             "result": "The squad unpacks and stays in the hall. The carter limps off to find help at the market.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 158
             }
            ]
           }
@@ -33930,7 +34010,7 @@
      "id": "field_rivals",
      "title": "Hobb's People Are Packing",
      "kind": "road",
-     "file": "src/engine/data/field.ts:139",
+     "file": "src/engine/data/field.ts:166",
      "trigger": [
       "picks a member where onRoad(s, m) and missionOf(s, m).contract.contestedBy is 'hobbs' and isbet status is 'alive'",
       "random draw, weight 3"
@@ -33938,7 +34018,7 @@
      "reads": [
       "isbet_betrayed"
      ],
-     "routes": 10,
+     "routes": 12,
      "variants": [
       {
        "when": {
@@ -33951,7 +34031,7 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 5,
+         "routes": 6,
          "paths": [
           {
            "orders": 1,
@@ -33966,7 +34046,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 156
+             "line": 183
             }
            ]
           },
@@ -33983,7 +34063,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 156
+             "line": 183
             }
            ]
           },
@@ -34000,7 +34080,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 165
+             "line": 192
             }
            ]
           },
@@ -34017,7 +34097,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 165
+             "line": 192
             }
            ]
           },
@@ -34033,7 +34113,23 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 174
+             "line": 201
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "field_rivals/root/c4",
+             "label": "Call them back",
+             "outcome": "chosen",
+             "result": "The squad unpacks and stays in the hall. The Hobbs leave for the job by noon.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 207
             }
            ]
           }
@@ -34052,7 +34148,7 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 5,
+         "routes": 6,
          "paths": [
           {
            "orders": 1,
@@ -34067,7 +34163,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 156
+             "line": 183
             }
            ]
           },
@@ -34084,7 +34180,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 156
+             "line": 183
             }
            ]
           },
@@ -34101,7 +34197,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 165
+             "line": 192
             }
            ]
           },
@@ -34118,7 +34214,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 165
+             "line": 192
             }
            ]
           },
@@ -34134,7 +34230,23 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 174
+             "line": 201
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "field_rivals/root/c4",
+             "label": "Call them back",
+             "outcome": "chosen",
+             "result": "The squad unpacks and stays in the hall. The Hobbs leave for the job by noon.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 207
             }
            ]
           }
@@ -34148,13 +34260,13 @@
      "id": "field_weather",
      "title": "The Weather Turns",
      "kind": "road",
-     "file": "src/engine/data/field.ts:183",
+     "file": "src/engine/data/field.ts:216",
      "trigger": [
       "picks a member where onRoad(s, m) and ['Autumn', 'Winter'].includes(seasonOf(week))",
       "random draw, weight 2"
      ],
      "reads": [],
-     "routes": 2,
+     "routes": 3,
      "variants": [
       {
        "when": {},
@@ -34165,7 +34277,7 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 2,
+         "routes": 3,
          "paths": [
           {
            "orders": 1,
@@ -34179,7 +34291,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 190
+             "line": 223
             }
            ]
           },
@@ -34195,7 +34307,23 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 191
+             "line": 224
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "field_weather/root/c3",
+             "label": "Call them back",
+             "outcome": "chosen",
+             "result": "The squad unpacks and stays in the hall.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 39
             }
            ]
           }
@@ -34209,13 +34337,13 @@
      "id": "field_tracks",
      "title": "Fresh Tracks",
      "kind": "road",
-     "file": "src/engine/data/field.ts:194",
+     "file": "src/engine/data/field.ts:228",
      "trigger": [
       "picks a member where onRoad(s, m) and squadOf(s, missionOf(s, m)).some((x) => x.profession is 'scout' or x.profession is 'skirmisher') and missionOf(s, m).contract.hidden.some((h) => not h.revealed)",
       "random draw, weight 2.5"
      ],
      "reads": [],
-     "routes": 2,
+     "routes": 3,
      "variants": [
       {
        "when": {},
@@ -34226,7 +34354,7 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 2,
+         "routes": 3,
          "paths": [
           {
            "orders": 1,
@@ -34240,7 +34368,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 204
+             "line": 238
             }
            ]
           },
@@ -34256,7 +34384,23 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 205
+             "line": 239
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "field_tracks/root/c3",
+             "label": "Call them back",
+             "outcome": "chosen",
+             "result": "The squad unpacks and stays in the hall.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 39
             }
            ]
           }
@@ -34270,7 +34414,7 @@
      "id": "field_crown_wagons",
      "title": "The Crown's Wagons",
      "kind": "road",
-     "file": "src/engine/data/field.ts:208",
+     "file": "src/engine/data/field.ts:243",
      "trigger": [
       "picks a member where onRoad(s, m) and silver_abandoned and missionOf(s, m).contract.expedition.site is 'anselm'",
       "needs alive: Lord Treasurer Aubrey Fenn",
@@ -34280,7 +34424,7 @@
      "reads": [
       "silver_abandoned"
      ],
-     "routes": 2,
+     "routes": 3,
      "variants": [
       {
        "when": {
@@ -34293,7 +34437,7 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 2,
+         "routes": 3,
          "paths": [
           {
            "orders": 1,
@@ -34307,7 +34451,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 218
+             "line": 253
             }
            ]
           },
@@ -34323,7 +34467,23 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 224
+             "line": 259
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "field_crown_wagons/root/c3",
+             "label": "Call them back",
+             "outcome": "chosen",
+             "result": "The squad unpacks and stays in the hall.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 39
             }
            ]
           }
@@ -34345,7 +34505,7 @@
      "id": "field_writ",
      "title": "A Treasury Writ",
      "kind": "road",
-     "file": "src/engine/data/field.ts:231",
+     "file": "src/engine/data/field.ts:267",
      "trigger": [
       "picks a member where onRoad(s, m) and fenn_ally",
       "needs alive: Lord Treasurer Aubrey Fenn",
@@ -34355,7 +34515,7 @@
      "reads": [
       "fenn_ally"
      ],
-     "routes": 2,
+     "routes": 3,
      "variants": [
       {
        "when": {
@@ -34368,7 +34528,7 @@
          "clears": [],
          "contracts": [],
          "end": "closes",
-         "routes": 2,
+         "routes": 3,
          "paths": [
           {
            "orders": 1,
@@ -34382,7 +34542,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 241
+             "line": 277
             }
            ]
           },
@@ -34398,7 +34558,23 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 247
+             "line": 283
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "field_writ/root/c3",
+             "label": "Call them back",
+             "outcome": "chosen",
+             "result": "The squad unpacks and stays in the hall. The clerk takes the writ back to the Treasury.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 288
             }
            ]
           }
@@ -34420,7 +34596,7 @@
    "combos": [
     {
      "state": {},
-     "routes": 2332800,
+     "routes": 22579200,
      "seen": 400,
      "examples": [
       [
