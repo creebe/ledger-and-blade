@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { advanceWeek, canChoose, changesTrip, dispatchExpedition, doorOdds, resolveEvent, buildSetup, expeditionOdds, generateContract, newGame, oddsRunner, openingPlan, runExpedition, SITE_IDS, suggestPlan, type Contract, type GameState, type Mission } from '../src/engine';
+import { advanceWeek, canChoose, planBlocked, changesTrip, dispatchExpedition, doorOdds, resolveEvent, buildSetup, expeditionOdds, generateContract, newGame, oddsRunner, openingPlan, runExpedition, SITE_IDS, suggestPlan, type Contract, type GameState, type Mission } from '../src/engine';
 import { CONTRACT_TEMPLATES, TEMPLATE_BY_ID } from '../src/engine/data/contracts';
 
 function post(s: GameState, templateId: string): Contract {
@@ -203,6 +203,10 @@ describe('odds at the door', () => {
     }
     // what they packed is back in the stores
     expect(d.s.supplies).toBe(food + (pack.food ?? 0));
+    // and it can't be sent again this week to draw a different door scene
+    expect(dispatchExpedition(d.s, d.ms.contract.id, d.ms.plan)).toMatch(/next week/);
+    d.s.week += 1;
+    expect(planBlocked(d.s, d.ms.contract, d.ms.plan) ?? '').not.toMatch(/next week/);
     for (const [k, n] of Object.entries(pack)) if (k !== 'food') expect(d.s.stores[k as keyof typeof stores]).toBe((stores[k as keyof typeof stores] ?? 0) + (n ?? 0));
   });
 });

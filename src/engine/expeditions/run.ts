@@ -22,7 +22,7 @@ import { runExpedition } from './dive';
 import { bossBeaten, markBossBeaten } from './bosses';
 import { delverOf } from './gear';
 import { FIT_HEALTH } from '../people/health';
-import { goalText, packCost, planBlocked, plannedWeeks, roadWeeks, stockOf, supplyUnitPrice } from './prep';
+import { calledBackKey, goalText, packCost, planBlocked, plannedWeeks, roadWeeks, stockOf, supplyUnitPrice } from './prep';
 import { EXP_TUNING as T } from './tuning';
 import type { DiveSetup, ExpeditionResult, ExpPlan, GoodId, LogLine, StoreId, SupplyId } from './types';
 
@@ -286,6 +286,7 @@ export function callBackAtDoor(s: GameState, ms: Mission) {
     m.morale = clamp(m.morale - 3, 0, 100);
     addRecord(m, `Week ${s.week} · "${ms.contract.title}": called back at the door.`);
   }
+  s.eventWeeks[calledBackKey(ms.contract.id)] = s.week;
   standDown(s, ms);
 }
 

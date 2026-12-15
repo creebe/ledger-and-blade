@@ -91,7 +91,7 @@ Every conversation node in every story beat was reached.
 - **college_note/root**: Pay for the tests (43) · Ask her to brew for the guild instead (57)
 - **isbet_kettle/mother**: No arrangement (33) · Agreed (29) · Tell Marta about this (24)
 - **vorn_board/root**: Tell her it's guild business (48) · Give her the wrong date (64) · Tell her when the wagons leave (63) · Ask her straight out whether the bank wants the silver to fail (9)
-- **college_surety/root**: Pay his bond (22) · Leave him to the Office (21) · Speak for him to Master Assayer Plaice (33)
+- **college_surety/root**: Pay his bond (23) · Leave him to the Office (21) · Speak for him to Master Assayer Plaice (32)
 - **college_proof/root**: Sell the proof to the college (20) · Send her back to her tests (10) · Refuse to pay (15) · Pay the Office's fine (7) · Give the proof to Master Assayer Plaice (12) · Keep her brewing under your license (6)
 - **bread_riot/dagny**: "Nothing. Eat." (96) · "Your ears on the docks." (99)
 - **brune_salts/bank**: We'll fetch the salts. (35) · Give her the money instead (26) · We can't spare anyone. (29)
@@ -240,10 +240,10 @@ Every conversation node in every story beat was reached.
 - petition: 152
 - informant: 140
 - brawl: 112
-- fenn_letter: 101
+- fenn_letter: 100
 - peddler: 96
-- lead: 87
-- pask_strongbox: 74
+- lead: 88
+- pask_strongbox: 75
 - homesick: 68
 - marta_cake: 62
 - raise: 55

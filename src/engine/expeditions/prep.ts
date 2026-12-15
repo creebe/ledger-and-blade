@@ -68,9 +68,16 @@ export function memberBlocked(s: GameState, m: Member): string | undefined {
 }
 
 /** Why a plan can't go, if it can't. */
+/**
+ * Where a job called back at the door is remembered (in `eventWeeks`, so saves keep their shape): it can't
+ * go out again the same week, or a player could call back and resend it until a door scene they like comes up.
+ */
+export const calledBackKey = (contractId: string) => `called_back:${contractId}`;
+
 export function planBlocked(s: GameState, c: Contract, plan: ExpPlan): string | undefined {
   if (s.gameOver) return 'The guild is closed.';
   if (!s.board.some((x) => x.id === c.id)) return 'That contract is no longer on the board.';
+  if (s.eventWeeks[calledBackKey(c.id)] === s.week) return 'You called a squad back from this job at the door this week. It can go out again next week.';
   const out = squadsOut(s);
   if (out >= squadLimit(s)) return squadLimit(s) < T.squadsMuster ? `${out} squads are already out, and the hall can send no more. A Muster room would let a third go.` : `${out} squads are already out, which is all the hall can send.`;
   const size = squadSize(c);
