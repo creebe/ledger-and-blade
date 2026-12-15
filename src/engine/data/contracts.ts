@@ -544,7 +544,7 @@ export const CONTRACT_TEMPLATES: ContractTemplate[] = [
   {
     id: 'fever_village',
     type: 'Expedition',
-    titles: ['Fever at Coldharbour', 'The Fen Villages', 'Carry the Sisters Out'],
+    titles: ['Fever at Coldharbor', 'The Fen Villages', 'Carry the Sisters Out'],
     patrons: ['oda'],
     description: "Marsh fever has spread in the fen villages. Escort two Sisters with medicines through the marsh and bring them home again.",
     regions: ['saltfens'],
