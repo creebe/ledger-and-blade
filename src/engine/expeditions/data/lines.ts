@@ -367,7 +367,7 @@ export const LINES: Record<string, string[]> = {
     '{t} sits {a} down on a step and bandages them properly.',
   ],
   draught: [
-    '{a} goes down. Somebody gets a draft into them, and they come back up coughing.',
+    '{a} goes down. They come back up coughing after somebody gets a draft into them.',
     '{a} drops, then drinks a draft and sits up again.',
     'A draft brings {a} back up off the stones.',
   ],

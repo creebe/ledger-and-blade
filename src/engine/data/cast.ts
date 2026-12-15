@@ -585,7 +585,7 @@ export const CAST_RANDOM: EventDef[] = [
         detail: '−250 silver. You keep all your contract pay again, and the Hobbs start competing in earnest.',
         requires: { crowns: 250 },
         effects: { crowns: -250, unflag: 'hobbs_share', rivalAggression: 0.25, npc: { id: 'isbet', attitude: 5 } },
-        resultText: 'Isbet counts the money and tears up the old agreement. "She\'ll be annoyed. I\'m not."', // style: voice
+        resultText: 'Isbet counts the money and tears up the old agreement. "My mother will be annoyed. I\'m glad to have the silver."',
       },
       { label: 'Keep the arrangement', effects: {}, resultText: '"I\'ll tell her. She\'ll be pleased to be right."' },
     ],
