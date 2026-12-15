@@ -229,12 +229,12 @@ Varrow, medium route, "The Warehouse Dogs". Squad: Yvette Brack, Orla Fallow, Da
 
 Facts: `silver_lost`, `ostranders_open`, `college_amos_fined`, `hobbs_share`. Marta Hobb alive.
 
-Port Anselm, medium route, "The Insurers' Survey". Squad: Yvette Brack, Orla Fallow, Dace Dunmore, Bertil Ludd. Outcome: complete.
+Port Anselm, long route, "The Lantern Lit Again". Squad: Simeon Birch, Cora Birch, Kester Wick, Bram Eskett. Outcome: complete.
 
 
 **Week 1**
 
-- They go out past the green and take the road to Port Anselm. Dace sets the pace.
+- The squad sets out for Port Anselm with full packs. Cora leads.
 
 **Week 2**
 
@@ -242,98 +242,205 @@ Port Anselm, medium route, "The Insurers' Survey". Squad: Yvette Brack, Orla Fal
 
 **Week 3**
 
-- They reach Port Anselm with two weeks of work ahead and food for about that long. Yvette leads off.
-- ◆ The guild lost the Crown's silver on this road. Ostrander's ships sailed without it, and the Crown missed its first payment in twenty-two years.
+- Simeon takes the first step into Port Anselm. A farmer warned them last night that people get hurt here.
+- ◆ Amos Kettering came to Port Anselm after the Assay Office fined him. He sells reagents to the ships' surgeons here.
 - They come out on the Wenmouth road. The wind off the sea is full of sand.
 - There are crossbows behind the rocks. "Purses on the road," says the first road agent.
-- Bertil steps forward with empty hands and offers to let them leave. The first road agent and the rest stand aside.
-- There is a carters' inn at the ford, with a few horses outside.
-- Orla digs 3 purses of old coin out of a hole under a marker stone.
+- Bram starts to talk, and the first road agent attacks.
+- Kester aims carefully and puts an arrow in the second road agent.
+- Bram throws a knife over the front rank. It sticks in the second road agent.
+- The first road agent lunges at Bram and overreaches.
+- Simeon knocks the blow aside.
+- The third road agent gets in close and lands a hard blow on Bram.
+- Cora lunges, slips in the mud and misses the second road agent.
+- Cora follows through and cuts the second road agent a second time.
+- Cora gets the second road agent on the ground, and the second road agent stays there.
+- Simeon slams a shoulder into the third road agent.
+- Cora gets the spear into the third road agent and twists.
+- Cora cuts again and hits the third road agent.
+- The third road agent sits down hard and gives up.
+- The first road agent clubs Simeon across the side of the head.
+- Simeon puts their weight behind the arming sword and hits the first road agent.
+- Kester's shot goes over the front rank and into the first road agent.
+- The first road agent sees the fight is lost and runs.
+- They wipe their blades and count the bandages.
 - They cross the Wenmouth ford with the packs held over their heads.
-- While the others rest, Dace goes through a heap of junk by the path and comes back with a purse of old coin.
-- Deserters in old Ninth coats wait by the road with spears. The first deserter looks the squad over.
-- Bertil offers the first deserter a way out. The first deserter laughs and attacks.
-- The first deserter kicks Yvette in the knee and hits them while they are bent over.
-- Orla gets the spear into the first deserter and twists.
-- Orla cuts again and hits the first deserter.
-- Dace aims carefully and puts an arrow in the first deserter.
-- The first deserter steps back, and Yvette stumbles past it.
-- "Is this worth what they're paying you?" Bertil asks the first deserter. The first deserter lowers the blade to think about it.
-- The second deserter lunges at Orla and overreaches.
-- Orla chops at the first deserter and connects.
-- Orla's second strike hits the first deserter.
-- The first deserter drops their weapon and puts both hands up. Orla lets them go.
-- Dace shoots between two of the squad and hits the second deserter.
-- Bertil throws a knife over the front rank. It sticks in the second deserter.
-- The second deserter clubs Yvette across the side of the head.
-- Yvette charges the second deserter and misses.
-- Orla catches the second deserter with the spear.
-- Orla comes back the other way and catches the second deserter.
-- Dace's shot goes over the front rank and into the second deserter.
-- Dace knocks the second deserter senseless.
-- The fight is over. Everybody checks their wounds.
-- They stop and eat cold bread and hard cheese.
-- They sleep in a ferryman's shed at a river mouth.
-- They eat hot food for the first time in days. Bertil sees to everyone's cuts before they sleep.
+- While the others rest, Kester goes through a heap of junk by the path and comes back with a purse of old coin.
+- Somebody's buckle clinks, and the road agents turn toward them.
+- The first road agent steps out from behind a wall with a crossbow and demands a toll.
+- Bram offers the first road agent a way out. The first road agent laughs and attacks.
+- The first road agent comes in from the side and is already among them.
+- The second road agent drives the point into Kester's shoulder.
+- The first road agent catches Simeon with a knife on the backswing.
+- Kester shoots, and the arrow hits the second road agent.
+- Cora brings the spear down on the second road agent.
+- Cora lands a full-strength blow on the second road agent.
+- Cora knocks the second road agent senseless.
+- Simeon swings and misses.
+- Bram tells the first road agent that the guild knows where they live. The first road agent stops to think about it.
+- Kester takes a poor shot and misses.
+- Cora finds an opening and hits the first road agent.
+- Cora attacks again before the first road agent recovers.
+- "Is this worth what they're paying you?" Bram asks the first road agent. The first road agent lowers the blade to think about it.
+- Simeon misses the first road agent and swears.
+- Cora chops at the first road agent and connects.
+- Cora puts the first road agent down for good.
+- They win. They take a moment to recover.
+- The road runs between the dunes and the marsh. Kester sets the pace.
+- The road runs out into soft sand at the edge of the Burrows. Simeon is slowed by the sand.
+- Simeon prises the planks off a wreck's hold with the tools and climbs in. They come out with something worth having.
+- They eat sitting on the packs out of the wind.
+- Somebody signals, and they wait while the wreckers go past.
+- They walk along the bottom of a dune, out of the wind.
 
 **Week 4**
 
-- They leave the road and go into the Burrows: miles of dunes and marram grass, with old wrecks half buried in the sand.
-- The wrecker comes over the dune with a crowbar and a lantern, ready to rob the squad.
-- The second flock of gulls bites Yvette on the arm and shakes.
-- The wrecker gets a blade into Yvette.
-- Orla puts their weight behind the spear and hits the first flock of gulls.
-- Orla puts the first flock of gulls down at last.
-- Orla attacks again before the second flock of gulls recovers.
-- Dace shoots, and the arrow hits the second flock of gulls.
-- The second flock of gulls limps off a few yards and falls over.
-- The wrecker hears Bertil out and attacks anyway.
-- Yvette batters the wrecker with the flat of the arming sword.
-- The wrecker goes down and is slow getting up.
-- A bolt from Dace hits the wrecker.
-- Orla brings the spear down on the wrecker.
-- Orla follows through and cuts the wrecker a second time.
-- The wrecker sits down hard and gives up.
-- They win that one.
-- Someone puts a bandage on Yvette.
-- The dunes open onto the beach, where a wrecked ship lies on its side in the tide.
-- Orla finds 2 lumps of ambergris buried in a hut made of ship's timbers.
-- The first deserter still has a regiment's spear and mail. They want what the squad is carrying.
-- Bertil asks the first deserter how much they are being paid. They agree it is too little, and they leave.
-- They share out bread and the end of a sausage.
-- They reach the wreck on the point that the job named. It is a big ship, broken in two, and wreckers are stripping it.
-- The first flock of gulls has followed them from the road. Now the gulls dive, beaks first, for the food.
-- The third flock of gulls catches Dace with a glancing blow.
-- The first flock of gulls twists away from the spear.
-- Orla goes for a second cut, and the second flock of gulls blocks it.
-- Dace's arrow flies over the third flock of gulls.
-- The first flock of gulls gets its teeth into Yvette.
-- The second flock of gulls knocks Yvette flat and goes for them on the ground.
-- Bertil throws a blade into the second flock of gulls from the back.
-- Yvette finds an opening and hits the second flock of gulls.
-- Yvette finishes the second flock of gulls with a blow behind the head.
-- The first flock of gulls clamps its jaws on Yvette and holds on.
-- Dace gets out of the way of the third flock of gulls.
-- Orla misses the third flock of gulls and swears.
-- Orla's second cut goes wide.
-- Dace aims carefully and puts an arrow in the first flock of gulls.
-- The first flock of gulls gives a last kick and lies still.
-- Bertil throws a knife over the front rank. It sticks in the third flock of gulls.
-- Yvette lunges, slips in the mud and misses the third flock of gulls.
-- The third flock of gulls slams into Yvette from the side.
-- Orla swings at the third flock of gulls and hits the dirt.
-- Orla cuts again and hits the third flock of gulls.
-- Orla hits the third flock of gulls in the right place, and it drops.
-- They win. They take a moment to recover.
-- In the hold of the wreck on the point Yvette finds 3 lumps of ambergris, still dry.
-- The packs are full. They turn round and start back out of Port Anselm, watching both sides of the path.
-- They keep still in cover, and the deserters go by close.
+- There are crossbows behind the rocks. "Purses on the road," says the road agent.
+- Bram tries talking to the road agent, and it fails.
+- The wrecker swings at Simeon and misses.
+- Cora steps in and hits the wrecker hard with the spear.
+- Cora's second cut goes wide.
+- Kester shoots between two of the squad and hits the wrecker.
+- The road agent kicks Simeon in the knee and hits them while they are bent over.
+- Bram tries to reason with the road agent, and the road agent keeps coming.
+- Simeon catches the wrecker with the arming sword.
+- The wrecker drops their weapon and puts both hands up. Simeon lets them go.
+- The road agent gets a blade into Simeon.
+- Simeon goes down. Somebody gets a draught into them, and they come back up coughing.
+- Kester hits the road agent very hard.
+- Simeon batters the road agent with the flat of the arming sword.
+- The road agent is stunned.
+- Cora times the blow well, and the road agent takes the full force.
+- Cora knocks the road agent senseless.
+- The fight is over. They rest for a minute.
+- Simeon wraps a bandage round the worst wound and pulls it tight.
+- Cora finds a lantern on a pole on top of a dune, facing the sea. It was lit recently.
+- They make camp in the hut of ship's timbers.
+- They eat hot food for the first time in days. Kester sees to everyone's cuts before they sleep.
+- They come into Port Anselm along the Strand, past the customs sheds and Ostrander's warehouses. The bank's ships are anchored offshore.
+- They reach the end of a pier, with a crane on it and ships moored alongside.
+- Kester buys a lump of ambergris from a man in a doorway.
+- They leave the path and give the herring gulls a wide berth.
+- The first wrecker comes over the dune with a crowbar and a lantern, ready to rob the squad.
+- Bram pays the first wrecker out of the squad's finds to go away. The squad loses some of the haul and avoids a fight.
 
 **Week 5**
 
-- It is another week on the road home. Yvette checks the packs to make sure the haul is still in them.
+- The first tidewaiter steps out of a customs shed with a lantern and a ledger, and asks for their papers. The squad has none.
+- Bram tries talking to the first tidewaiter, and it fails.
+- Kester shoots, and the first tidewaiter moves at the last moment.
+- Cora swings the spear into the second tidewaiter.
+- Cora comes back the other way and catches the second tidewaiter.
+- Simeon swings at the second tidewaiter and hits the dirt.
+- Bram throws a blade into the second tidewaiter from the back.
+- Cora ducks, and the second tidewaiter stumbles past.
+- The first tidewaiter catches Simeon with a knife on the backswing.
+- Cora finds a weak spot on the second tidewaiter and hits hard.
+- The second tidewaiter is losing blood.
+- The second tidewaiter goes down at last from the bleeding.
+- A bolt from Kester hits the first tidewaiter.
+- The first tidewaiter gets a blade into Simeon.
+- Simeon chops at the first tidewaiter and connects.
+- Bram throws a blade into the first tidewaiter from the back.
+- Kester aims carefully and puts an arrow in the first tidewaiter.
+- The first tidewaiter sees the fight is lost and runs.
+- The fight is over. Everybody checks their wounds.
+- They share out bread and the end of a sausage.
+- Simeon binds their own cuts with a fresh bandage.
+- They try to hide, and the herring gulls find them anyway.
+- The flock of gulls drops out of the sky onto the squad's packs, screaming.
+- The flock of gulls strikes first, before anyone sees it.
+- The flock of gulls knocks Bram flat and goes for them on the ground.
+- The flock of gulls twists away from the spear.
+- Cora's second strike hits the flock of gulls.
+- Kester shoots between two of the squad and hits the flock of gulls.
+- The flock of gulls limps off a few yards and falls over.
+- They win that one.
+- "You need the bank's permission to pass," says the first tidewaiter, and calls for the others.
+- Bram talks to the first tidewaiter about wages and risk. In the end the first tidewaiter and the rest decide to leave.
+- They camp in an empty net loft above the fish market.
+- They eat and sleep in turns. Cora takes the first watch.
+- Mags Tull's cove is at the end of the Strand, where the Burrows come down to the sea. Tull stands on the beach with the false lantern and calls the wreckers out.
+- Cora brings the spear down on Mags Tull.
+- Cora cuts again and hits Mags Tull.
+- Bram throws a knife over the front rank. It sticks in Mags Tull.
+- Simeon puts their weight behind the arming sword and hits Mags Tull.
+- Kester's arrow flies over Mags Tull.
+- Mags Tull catches Simeon with her hook and pulls them off their feet.
+- The first wrecker feints at Simeon, and Simeon steps back out of reach.
+- The second wrecker waits behind the others for a gap.
+- Kester's shot goes over the front rank and into Mags Tull.
+- Simeon gets the arming sword into Mags Tull and twists.
+- The first wrecker goes for Cora and gets in the way of their own side.
+- Cora finds an opening and hits Mags Tull.
+- Cora attacks again before Mags Tull recovers.
+- Bram throws a blade into Mags Tull from the back.
+- Mags Tull kicks sand in Simeon's face and cuts them while they are blinded.
+- Cora cuts Mags Tull deep enough to keep it bleeding.
+- The second wrecker pushes at the ones in front and stays stuck behind them.
+- The first wrecker gets in close and lands a hard blow on Simeon.
+- A draught brings Simeon back up off the stones.
+- Simeon steps in and hits Mags Tull hard with the arming sword.
+- The wind takes Kester's arrow wide of Mags Tull.
+- Mags Tull is bleeding badly.
+- Mags Tull swings a wrecker's crowbar into Simeon's ribs.
+- Simeon goes down and stays down.
+- Bram throws a knife over the front rank. It sticks in Mags Tull.
+- The first wrecker kicks Cora in the knee and hits them while they are bent over.
+- Bram tells Mags Tull that the others have left them at the front to die. Mags Tull looks round to check.
+- The second wrecker pushes at the ones in front and stays stuck behind them.
+- Mags Tull is bleeding badly.
+- Kester shoots, and the arrow hits Mags Tull.
+- Cora catches Mags Tull with the spear.
+- Cora comes back the other way and catches Mags Tull.
+- Bram shouts that the watch is coming, and Mags Tull stops to look.
+- Cora swings the spear into Mags Tull.
+- Cora tries a second strike and nearly drops the spear.
+- Kester shoots, and Mags Tull moves at the last moment.
+- The second wrecker waits behind the others for a gap.
+- Kester knocks the blow aside.
+- Cora gets the spear into Mags Tull and twists.
+- Cora follows through and cuts Mags Tull a second time.
+- Mags Tull falls on the beach and stays down.
+- A bolt from Kester hits the first wrecker.
+- The first wrecker drives the point into Cora's shoulder.
+- The second wrecker clubs Cora across the side of the head.
+- Cora falls. The others close up in front of them.
+- Bram swings the dagger into the first wrecker.
+- The second wrecker kicks Kester in the knee and hits them while they are bent over.
+- Bram catches the first wrecker with the dagger.
+- The first wrecker gets in close and lands a hard blow on Kester.
+- Kester takes a poor shot and misses.
+- Kester's arrow flies over the first wrecker.
+- Bram ducks, and the first wrecker stumbles past.
+- The second wrecker goes for Kester and gets in the way of their own side.
+- Bram tells the first wrecker that the guild knows where they live. The first wrecker stops to think about it.
+- Kester's shot goes over the front rank and into the first wrecker.
+- The first wrecker sits down hard and gives up.
+- The second wrecker lunges at Kester and overreaches.
+- "Is this worth what they're paying you?" Bram asks the second wrecker. The second wrecker lowers the blade to think about it.
+- Kester shoots between two of the squad and hits the second wrecker.
+- Bram steps in and hits the second wrecker hard with the dagger.
+- The second wrecker clubs Kester across the side of the head.
+- In the scuffle the second wrecker gets away with Tull's salvage.
+- Kester collapses, and somebody drags them back by the collar.
+- Bram chops at the second wrecker and connects.
+- Bram shouts that the watch is coming, and the second wrecker stops to look.
+- The second wrecker swings at Bram and misses.
+- Bram finds an opening and hits the second wrecker.
+- Bram puts the second wrecker down for good.
+- The cove is taken. Bram blows out Mags Tull's false lantern.
+- Simeon comes round and gets up slowly.
+- Somebody slaps Cora awake. They are alive, but badly hurt.
+- Kester gets up on the second try.
+- At the end of the Strand Kester finds 6 purses of old coin, hidden under an upturned boat.
+- The packs are full. They turn round and start back out of Port Anselm, watching both sides of the path.
 
 **Week 6**
+
+- Bram keeps the squad moving on the way back.
+
+**Week 7**
 
 - ◆ Marta Hobb takes a quarter of whatever this job pays. The guild sold her that share.
 - They come in through the gate at dusk and carry the haul up Tallow Street. Jory meets them at the hall door with the ledger open.
@@ -342,128 +449,144 @@ Port Anselm, medium route, "The Insurers' Survey". Squad: Yvette Brack, Orla Fal
 
 Facts: `ostranders_open`, `assay_active`, `pask_deal`, `coop_stood`, `met_oda`, `salts_delivered`. The Kiln Engine beaten.
 
-Old Pellam, medium route, "A Survey of the Streets". Squad: Yvette Brack, Orla Fallow, Dace Dunmore, Bertil Ludd. Outcome: complete.
+Old Pellam, medium route, "Silver by Weight". Squad: Garrick Dray, Orla Kemp, Wat Holloway, Wynn Stroud. Outcome: complete.
 
 
 **Week 1**
 
 - ◆ Nan Tolley's porters on the river steps watch the squad go. They remember the guild stood between them and the bank's collectors.
-- The squad goes down into Old Pellam with food for two weeks.
-- ◆ The Kiln Engine is broken. Ostrander's holds a note on the college, so Vorn wants the guild's account of what is left in the Sink.
+- They lower the packs on a rope and climb down after them. Wynn checks the knots.
+- ◆ Saint Oda's buys reagent salts from the Sink for its fever beds. Sister Brune would rather buy them from the guild than from the apothecaries.
 - The Culverts start under the chandler's cellar. This is the first and easiest part of the way down.
-- Rats come squealing out of the dark.
-- The first knot of rats twists away from the spear.
-- Orla follows through and cuts the second knot of rats a second time.
-- The rats run at Orla and miss.
-- Dace's shot goes over the front rank and into the second knot of rats.
-- Dace stamps on the slowest of the second knot of rats, and the rest run.
-- Yvette finds an opening and hits the third knot of rats.
-- The third knot of rats breaks up and flees down the pipes.
-- Bertil hits the first knot of rats very hard.
-- Orla brings the spear down on the first knot of rats.
-- Orla kills enough of the first knot of rats that the rest scatter.
-- The fight is over. They rest for a minute.
-- There is a grubber stash under a flagstone. Orla takes the coin and the food.
-- The first knot of rats pours out of a broken pipe. Some of the rats are the size of cats.
-- Dace shoots, and the arrow hits the second knot of rats.
+- Someone throws a stone, and then the grubbers attack out of a side tunnel.
+- The first knot of rats swarms up Garrick's legs, biting.
+- Wynn shouts for everyone to get down and casts the plain working wide.
+- Wynn releases the spell into the grubber.
+- Wynn gets the figure wrong, and the spell fails.
+- Wynn opens a hand, and the focus fires at the second knot of rats.
+- The grubber swings a pick into Garrick.
+- Garrick swings at the grubber and hits the wall.
+- Orla shoots, and the arrow hits the second knot of rats.
 - Most of the second knot of rats are dead. The rest run off.
-- Yvette stamps, and the rats scatter.
-- Orla swings the spear into the grubber.
-- Orla cuts again and hits the grubber.
-- Bertil throws a knife over the front rank. It sticks in the grubber.
-- The grubber hits Yvette across the head with a shovel.
-- In the scuffle the grubber gets away with a purse of old coin.
-- Yvette puts their weight behind the arming sword and hits the grubber.
-- Yvette kills the grubber.
-- Orla catches the first knot of rats with the spear.
-- Orla comes back the other way and catches the first knot of rats.
-- Most of the first knot of rats are dead. The rest run off.
+- Wat is too far back to reach anything.
+- Wynn flicks a spark off the plain focus rod at the grubber.
+- Orla shoots between two of the squad and hits the grubber.
+- The grubber hits Garrick across the head with a shovel.
+- The rats get under Garrick's guard and bite.
+- Wat presses a pad on Garrick until the bleeding stops.
+- Garrick chops at the grubber and connects.
+- The grubber goes down and stays down.
+- The rats run at Garrick and miss.
+- Garrick swings at the first knot of rats and misses.
+- A bolt from Orla hits the first knot of rats.
+- Wynn has no doses to spare and throws a spark at the first knot of rats.
+- Wynn kills enough of the first knot of rats that the rest scatter.
 - They win that one.
-- Dace spots the loosened grate and pins it in place.
-- They share out bread and the end of a sausage.
-- They make camp in a dry cellar under a grate.
-- They get a small fire going under a pot. They see to their wounds and sleep.
+- Orla spots the loosened grate and pins it in place.
+- A cloud of moths as wide as a hand comes down the drain toward the lamps.
+- Moths land on the flasks and drink through the corks. The squad loses some oil.
+- The moths flutter round Garrick and away.
+- The first cloud of moths smothers Garrick's lamp hand.
+- Wynn's spark fades before it reaches the first cloud of moths.
+- Orla's shot goes over the front rank and into the knot of rats.
+- The knot of rats breaks up and flees down the pipes.
+- Wat tries to push forward past the others and gets stuck.
+- Garrick's blow misses.
+- Moths get into Garrick's mouth and eyes.
+- The moths cover Garrick. When they lift, Garrick is bleeding from dozens of small cuts.
+- Orla aims carefully and puts an arrow in the second cloud of moths.
+- The second cloud of moths falls apart in a shower of pale powder.
+- Garrick swings the arming sword into the first cloud of moths.
+- Garrick swats the last of the first cloud of moths out of the air.
+- The fight is over. Everybody checks their wounds.
+- Wat bandages Garrick. A chaplain gets twice the use out of a bandage.
+- Orla spots a tripwire at shin height and cuts it carefully. A crossbow on the far wall fires harmlessly.
+- They eat sitting on a step.
+- They camp in an old pump room and wedge the door shut.
+- The chaplain makes everyone eat and cleans every cut before sleeping.
+- The watch shouts that something is coming.
+- A lamp goes out ahead of them, and grubbers with picks step into the light. They mean to fight.
+- Wynn lands a clean, heavy blow on the grubber.
+- The grubber hits Orla with a length of chain.
+- Garrick batters the grubber with the flat of the arming sword.
+- Orla's arrow goes past the grubber into the dark.
+- Wat is in the back rank and loses the turn.
+- The grubber stabs Garrick with a short knife.
+- Wynn casts a small working at the grubber, and it lands.
+- The grubber drops the pick and falls.
+- They win. They take a moment to recover.
 
 **Week 2**
 
-- The drain opens out into a buried street. Varrow's foundations sit on its roofs.
+- They come out into the Buried Streets. The houses are full of silt, and it is completely dark.
 - They light the lamps.
-- "This is ours," says a grubber. There are more behind them, armed with picks.
-- The spider waits behind the others for a gap.
-- Orla chops at the first grubber and connects.
-- Orla's second strike hits the first grubber.
-- The second grubber drives the pick deep into Yvette.
-- Bertil throws a knife and misses. They have one knife fewer.
-- Dace lands a full-strength blow on the first grubber.
-- The first grubber drops the pick and falls.
-- The second grubber steps back, and Yvette stumbles past it.
-- Orla cuts the second grubber deep enough to keep it bleeding.
-- The spider sinks both fangs into Yvette and holds on.
-- A draught brings Yvette back up off the stones.
-- A bolt from Dace hits the second grubber.
-- "Is this worth what they're paying you?" Bertil asks the second grubber. The second grubber lowers the blade to think about it.
-- The second grubber is bleeding badly.
-- Yvette steps in and hits the second grubber hard with the arming sword.
-- The second grubber goes down and stays down.
-- Orla gets the spear into the spider and twists.
-- Orla attacks again before the spider recovers.
-- Yvette gets an arm up just in time.
-- Dace shoots between two of the squad and hits the spider.
-- Dace splits the spider open.
+- They go into a merchant's house. The upper floor has collapsed, but the ground floor is whole.
+- Wynn opens an old sideboard and finds a piece of Pellam silver.
+- Somebody signals, and they wait in the dark while sink eels go past.
+- They cross a square with a dry fountain in the middle.
+- They try to slip past the tallow moths and get caught in the open.
+- Pale moths come down out of the dark toward the lamps. They are after the oil.
+- The moths get into the oil flasks before anyone can stop them.
+- The cloud of moths comes in from the side and is already among them.
+- Orla swats through the moths.
+- Garrick steps in and hits the cloud of moths hard with the arming sword.
+- Garrick swats the last of the cloud of moths out of the air.
+- The fight is over. They rest for a minute.
+- They go along an arcade of shops with the shutters down. Silt fills them to the counters.
+- The lamps go out one by one. They are out of oil.
+- They eat standing up. Orla hands out the food.
+- They try to hide, and the cellar spiders find them anyway.
+- A spider the color of wet plaster unfolds from the ceiling.
+- The spider strikes first, before anyone sees it.
+- The spider's fangs go through Orla's sleeve.
+- Orla is sick from the venom.
+- Orla shoots, and the arrow hits the spider.
+- Wynn casts a small working at the spider. It costs no dose.
+- Garrick steps in front of Orla. "Get behind me."
+- Wat drags Orla back a yard and stops the worst of the bleeding.
+- The spider drops onto Garrick from above.
+- The spider's venom is still working in Garrick.
+- Garrick shoves the spider back.
+- The spider curls its legs in and dies.
 - The fight is over. They catch their breath and check each other for wounds.
-- Yvette wraps a bandage round the worst wound and pulls it tight.
-- They climb into a chapel with no roof. Silt has filled it up to the altar rail.
-- Orla forces open a cupboard and finds 2 purses of old coin.
-- Hooves sound on the stone, and a white hog comes down the street at a run.
-- Orla puts their weight behind the spear and hits the first knot of rats.
-- Orla goes for a second cut, and the first knot of rats blocks it.
-- The rats get under Yvette's guard and bite.
-- Dace aims carefully and puts an arrow in the first knot of rats.
-- Dace stamps on the slowest of the first knot of rats, and the rest run.
-- Yvette slams a shoulder into the second knot of rats.
-- The second knot of rats reels and loses its next move.
-- The hog charges past Orla into the wall.
-- Bertil's thrown knife misses and lands in the dark.
-- Orla steps in and hits the second knot of rats hard with the spear.
-- The second knot of rats breaks up and flees down the pipes.
-- Orla comes back the other way and catches the hog.
-- Bertil's thrown knife misses and lands in the dark.
-- The hog slams into Yvette.
-- Yvette goes down and stays down.
-- Dace's arrow skips off the wall.
-- Orla catches the hog with the spear.
-- Orla's second strike hits the hog.
-- The hog tramples Dace.
-- Dace's arrow goes past the hog into the dark.
-- Bertil throws a blade into the hog from the back.
-- Orla brings the spear down on the hog.
-- Orla cuts again and hits the hog.
-- Orla kills the hog at last.
-- They win. They take a moment to recover.
-- Yvette lives, but Saint Oda's will mark them down as "cracked ribs", for good.
-- They eat standing up. Yvette hands out the food.
-- They stop to bandage Yvette.
-- They find the counting house. Something is waiting among the desks.
-- There are thick webs across the doorway. The spider that made them is coming down the wall.
-- The second spider's fangs go through Yvette's sleeve.
-- Yvette dies down here, under the Lower Town. A spider killed them.
-- The first spider drops onto Dace from above.
-- Orla chops at the second spider and connects.
-- Orla follows through and cuts the second spider a second time.
-- Dace is sick from the venom.
-- Dace shoots, and the second spider moves at the last moment.
-- Bertil throws a knife over the front rank. It sticks in the second spider.
-- The second spider curls its legs in and dies.
-- Orla gets the spear into the first spider and twists.
-- Orla attacks again before the first spider recovers.
-- The first spider bites Orla. The bite goes numb at once.
-- Dace sways. The bite has gone purple and hot.
-- Dace takes a poor shot and misses.
-- Bertil throws a blade into the first spider from the back.
-- The first spider curls its legs in and dies.
-- They wipe their blades and count the bandages.
-- The counting house vault is still locked. Orla gets it open and finds 5 purses of old coin inside.
-- They climb back up with what they found.
-- They hear grubbers coming and hide in a doorway until they have gone by.
+- The counting house of Pellam stands at the bottom of the street. Something is moving inside.
+- Grubbers are digging here. They see the squad and pick up their tools to fight.
+- The spider waits behind the others for a gap.
+- The second grubber hits Garrick across the head with a shovel.
+- In the scuffle the second grubber gets away with a piece of Pellam silver.
+- Orla shoots between two of the squad and hits the first grubber.
+- Wat stitches Garrick up quickly.
+- Wynn casts, and the first grubber takes the spell full on.
+- The first grubber stabs Garrick with a short knife.
+- Garrick catches the first grubber with the arming sword.
+- Garrick kills the first grubber.
+- The spider bites Orla. The bite goes numb at once.
+- Garrick finds an opening and hits the spider.
+- Wynn hits the spider with a small spark.
+- The second grubber drives the pick deep into Garrick.
+- Garrick goes down. Somebody gets a draught into them, and they come back up coughing.
+- Orla sways. The bite has gone purple and hot.
+- Orla's arrow skips off the wall.
+- "Hold still," Wat tells Orla, and cleans the cut.
+- The spider sinks both fangs into Garrick and holds on.
+- Orla is sweating. The venom has numbed their hands.
+- A bolt from Orla hits the spider.
+- Orla splits the spider open.
+- Garrick's arm has swollen up from the venom.
+- Garrick brings the arming sword down on the second grubber.
+- Wat gets a quick, tight dressing on Garrick.
+- Wynn has no doses to spare and throws a spark at the second grubber.
+- The second grubber hits Orla with a length of chain.
+- Orla hits the stones and lies there.
+- The second grubber swings a pick into Garrick.
+- Garrick falls. The others close up in front of them.
+- Wynn hits the second grubber with a small spark.
+- Wat puts their weight behind the flanged mace and hits the second grubber.
+- The second grubber drops the pick and falls.
+- The last of them goes down. The fight is won.
+- Garrick lives, but Saint Oda's will mark them down as "half an ear", for good.
+- Orla gets up again with a lasting injury. Jory will write "stitched brow" next to their name in the roster.
+- The counting house vault is still locked. Orla gets it open and finds 5 pieces of Pellam silver inside.
+- They climb back up toward the Lower Town with full packs.
 - ◆ Saint Oda's is on the way home. Its fever beds treat the Sink fever with the salts the guild brought from the fens.
-- Two weeks after they went down, the squad climbs out into daylight.
+- They come back up out of Pellam. The porters at the top count them in.

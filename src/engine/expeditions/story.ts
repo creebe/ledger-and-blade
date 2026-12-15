@@ -16,6 +16,19 @@ const spin = (seed: number, salt: number) => {
   return (h ^ (h >>> 16)) >>> 0;
 };
 
+const idHash = (id: string) => {
+  let h = 0;
+  for (let i = 0; i < id.length; i++) h = (Math.imul(h, 31) + id.charCodeAt(i)) | 0;
+  return h;
+};
+
+/**
+ * A line that fits is offered on about half of trips, so a guild that walks the
+ * same streets every week reads the same line on some trips only. Encounter
+ * lines are rare enough already and are always offered.
+ */
+const offered = (l: StoryLineDef, seed: number) => l.at === 'encounter' || spin(seed, idHash(l.id)) % 2 === 0;
+
 /** Whether a story line fits this trip and the world as it is now. */
 export function storyLineFits(s: GameState, site: SiteId, l: StoryLineDef): boolean {
   // facts first, so the story checker sees every fact read on every trip
@@ -31,9 +44,9 @@ export function storyLineFits(s: GameState, site: SiteId, l: StoryLineDef): bool
   return true;
 }
 
-/** The story lines a trip carries: one for each point that has a line that fits, and a short list for the first encounter. */
+/** The story lines a trip carries: one for each point that has a line that fits and is offered, and a short list for the first encounter. */
 export function chooseStoryLines(s: GameState, site: SiteId, seed: number): DiveStoryLines | undefined {
-  const fits = STORY_LINES.filter((l) => storyLineFits(s, site, l));
+  const fits = STORY_LINES.filter((l) => storyLineFits(s, site, l) && offered(l, seed));
   if (!fits.length) return undefined;
   const out: DiveStoryLines = {};
   STORY_POINTS.forEach((at: StoryPoint, i) => {
