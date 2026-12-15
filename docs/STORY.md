@@ -59,7 +59,11 @@ The owner's playtest notes 18–24 (2026-12-03) asked for plain words a new play
 | the Ninth (Mayne's first scene) | **the Ninth, a royal regiment disbanded after the war that now works for hire** | |
 | Pellam (early contracts) | **Old Pellam, the first town buried under the Lower Town** | |
 | the Porters' Fraternity (week-1 board) | **the porters of the Lower Town** | |
-| Coster, Fenn (early Dates) | **the lender**, **the Lord Treasurer** | named only once the player has met them |
+| Coster, Fenn (early Dates) | **the lender**, **the Lord Treasurer** | named only once the player has met them (the first Date's "who" is "The lender's clerk") |
+| Cassel Ford (Gil's pension job, street talk) | **Cassel Ford, the battle that lost the war** | as in Mayne's first scene |
+| the Copper Kettle (where no drinking is shown) | **the Copper Kettle tavern** | |
+| Harrowmere (a member's letter from home) | **the lake town of Harrowmere** | |
+| Port Anselm (Vorn, weeks 2–3) | **Port Anselm** in full, never "Anselm" alone before the silver job | |
 
 Each name is introduced once, the first time the player can meet it, with what it is. Names of real characters and places stay once introduced.
 

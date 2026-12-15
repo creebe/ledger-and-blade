@@ -513,8 +513,8 @@ export const CAST_STORY: EventDef[] = [
       'An old carriage stops outside the hall. A noblewoman in a mended coat climbs down. Her family is one of the Fourteen, the noble families who founded Varrow.\n\n' +
       '"Honora Aske. Lady Aske, if you like.' +
       (s.flags.silver_lost
-        ? ' Since the Crown missed its payment, the bank has started listing what it\'s owed. They reach Aske next week."'
-        : ' The bank is listing what it will take if the Crown ever misses a payment. They reach Aske next month."') +
+        ? ' Since the Crown missed its payment, the bank has started listing what it\'s owed. They reach my castle at Aske next week."'
+        : ' The bank is listing what it will take if the Crown ever misses a payment. They reach my castle at Aske next month."') +
       '\n\n"I would like my family\'s silver to be somewhere else when they arrive. There are two hundred years of it, most of it engraved with our name. I\'m told hiding it is illegal. I\'m also told you\'re short of money."',
     choices: () => [{ label: 'Why not sell it and pay the bank?', effects: {}, next: 'why', resultText: '' }, ...askeChoices()],
     nodes: {
@@ -730,7 +730,7 @@ export const CAST_RANDOM: EventDef[] = [
       (s.flags.riot_broken
         ? '"My clerk tells me you cleared the bread market for us. I\'m grateful, and I\'m sorry it had to be your people. The Lower Town will remember it. So will I."'
         : s.flags.riot_held
-          ? '"My clerk tells me you held the bread market without bloodshed. I have spent six years telling the Council that was possible. Thank you."'
+          ? '"My clerk tells me you held the bread market without bloodshed. I have spent six years telling the city council that was possible. Thank you."'
           : s.flags.riot_fed
             ? '"I hear you fed the Lower Town when the levy came in, at your own expense. Officially, the Treasury can\'t approve. Unofficially, thank you. I wish we had done it."'
             : '"I hear you kept your doors shut during the bread riot. That was sensible. I wish I could have done the same."') ,
@@ -827,7 +827,7 @@ export const QUEUED_EVENTS: EventDef[] = [
                 label: SIGNATURES[id].name,
                 detail: SIGNATURES[id].text,
                 effects: { member: { signature: id } },
-                resultText: `The newer members start copying ${first(m)}.`,
+                resultText: `Jory writes it in the roll: ${SIGNATURES[id].name}.`,
               }))
             : [],
       },

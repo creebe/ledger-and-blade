@@ -702,7 +702,7 @@ Also set on some of these routes, read by nothing later: `fenn_haggled`, `fenn_p
   - scene The Last Tapestry (`fenn_tapestry`)
     - text at `root`: [IF silver_delivered]  "You did us a great service with the silver. I'm sorry to ask for another."  [IF silver_lost]  "You'll know we missed the payment. The bank has frozen the Crown's accounts on Quay Street, so I can't pay my own clerks."  [ELSE]  "I gave the silver to Marta Hobb last time, and some of it went missing on the way. That was my mistake." …
   - scene The Family Silver (`aske_plate`) (thread: The Fourteen)
-    - text at `root`: [IF silver_lost]  Since the Crown missed its payment, the bank has started listing what it's owed. They reach Aske next week."  [ELSE]  The bank is listing what it will take if the Crown ever misses a payment. They reach Aske next month."  [END]
+    - text at `root`: [IF silver_lost]  Since the Crown missed its payment, the bank has started listing what it's owed. They reach my castle at Aske next week."  [ELSE]  The bank is listing what it will take if the Crown ever misses a payment. They reach my castle at Aske next month."  [END]
   - scene Half a Year (`act1_slice_end`)
     - text at `root`: [IF silver_delivered]  The Crown's silver reached Port Anselm, and the realm has a few more months of grace. In the Treasury, people know your guild's name now.  [IF silver_lost]  The Crown's silver never reached the coast. The realm has defaulted for the first time, and Ostrander's factors are walking the city with lists.  [ELSE]  The Crown's silver went…
   - codex "The Treaty of Cassel" (`the_treaty`)
@@ -971,7 +971,7 @@ Story beat · src/engine/data/events.ts:484 · **When:** Weeks 22–26; after Th
 >
 > {people.join(' ')} [END]
 >
-> This is where the scripted story ends for now. Contracts, rivals, the Council and the Debt carry on. You can keep playing.
+> This is where the scripted story ends for now. Contracts, rivals, the city council and the Debt carry on. You can keep playing.
 
 1 route, 1 outcome.
 
@@ -988,7 +988,7 @@ Story beat · src/engine/data/events.ts:484 · **When:** Weeks 22–26; after Th
 >
 > {people.join(' ')} [END]
 >
-> This is where the scripted story ends for now. Contracts, rivals, the Council and the Debt carry on. You can keep playing.
+> This is where the scripted story ends for now. Contracts, rivals, the city council and the Debt carry on. You can keep playing.
 
 1 route, 1 outcome.
 
@@ -1005,7 +1005,7 @@ Story beat · src/engine/data/events.ts:484 · **When:** Weeks 22–26; after Th
 >
 > {people.join(' ')} [END]
 >
-> This is where the scripted story ends for now. Contracts, rivals, the Council and the Debt carry on. You can keep playing.
+> This is where the scripted story ends for now. Contracts, rivals, the city council and the Debt carry on. You can keep playing.
 
 1 route, 1 outcome.
 
@@ -1066,7 +1066,7 @@ Other routes to the same outcome:
 
 > A short letter from Lord Treasurer Fenn, in his own hand:
 >
->  "My clerk tells me you held the bread market without bloodshed. I have spent six years telling the Council that was possible. Thank you."
+>  "My clerk tells me you held the bread market without bloodshed. I have spent six years telling the city council that was possible. Thank you."
 
 2 routes, 1 outcome.
 
@@ -1225,7 +1225,7 @@ Story beat · src/engine/data/events.ts:175 · **When:** Weeks 2–3; needs aliv
 
 *Node `hobbs`, Factor Vorn:*
 
-> "We use them. Marta charges what she likes and her girls are rough with people. When a street riots, it's the bank's name on the stones. I'd like someone else on the list."
+> "We use them. Marta Hobb charges what she likes and her girls are rough with people. When a street riots, it's the bank's name on the stones. I'd like someone else on the list."
 >
 > "Marta will be angry about it. Better you hear that from me."
 
@@ -1234,7 +1234,7 @@ Story beat · src/engine/data/events.ts:175 · **When:** Weeks 2–3; needs aliv
 
 *Node `want`, Factor Vorn:*
 
-> "Getting paid. And something to hold in case we aren't: the Anselm tolls and the rights to the Kell mines' silver."
+> "Getting paid. And something to hold in case we aren't: the tolls at Port Anselm and the rights to the Kell mines' silver."
 >
 > "If the Crown misses a payment, the treaty lets us write the next one." Then she moves on to rates.
 
@@ -1283,7 +1283,7 @@ Also set on some of these routes, read by nothing later: `vorn_q_hobbs`.
 
 *Node `hobbs`, Factor Vorn:*
 
-> "We use them. Marta charges what she likes and her girls are rough with people. When a street riots, it's the bank's name on the stones. I'd like someone else on the list."
+> "We use them. Marta Hobb charges what she likes and her girls are rough with people. When a street riots, it's the bank's name on the stones. I'd like someone else on the list."
 >
 > "Marta will be angry about it. Better you hear that from me."
 
@@ -1292,7 +1292,7 @@ Also set on some of these routes, read by nothing later: `vorn_q_hobbs`.
 
 *Node `want`, Factor Vorn:*
 
-> "Getting paid. And something to hold in case we aren't: the Anselm tolls and the rights to the Kell mines' silver."
+> "Getting paid. And something to hold in case we aren't: the tolls at Port Anselm and the rights to the Kell mines' silver."
 >
 > "If the Crown misses a payment, the treaty lets us write the next one." Then she moves on to rates.
 
@@ -1336,7 +1336,7 @@ Also set on some of these routes, read by nothing later: `vorn_q_hobbs`.
 
 *Node `hobbs`, Factor Vorn:*
 
-> "We use them. Marta charges what she likes and her girls are rough with people. When a street riots, it's the bank's name on the stones. I'd like someone else on the list."
+> "We use them. Marta Hobb charges what she likes and her girls are rough with people. When a street riots, it's the bank's name on the stones. I'd like someone else on the list."
 >
 > "Marta will be angry about it. Better you hear that from me."
 
@@ -1392,7 +1392,7 @@ Also set on some of these routes, read by nothing later: `vorn_q_hobbs`.
 
 *Node `hobbs`, Factor Vorn:*
 
-> "We use them. Marta charges what she likes and her girls are rough with people. When a street riots, it's the bank's name on the stones. I'd like someone else on the list."
+> "We use them. Marta Hobb charges what she likes and her girls are rough with people. When a street riots, it's the bank's name on the stones. I'd like someone else on the list."
 >
 > "Marta will be angry about it. Better you hear that from me."
 
@@ -1443,7 +1443,7 @@ Also set on some of these routes, read by nothing later: `vorn_q_hobbs`.
 
 *Node `hobbs`, Factor Vorn:*
 
-> "We use them. Marta charges what she likes and her girls are rough with people. When a street riots, it's the bank's name on the stones. I'd like someone else on the list."
+> "We use them. Marta Hobb charges what she likes and her girls are rough with people. When a street riots, it's the bank's name on the stones. I'd like someone else on the list."
 >
 > "Marta will be angry about it. Better you hear that from me."
 
@@ -1490,7 +1490,7 @@ Also set on some of these routes, read by nothing later: `vorn_q_hobbs`.
 
 *Node `hobbs`, Factor Vorn:*
 
-> "We use them. Marta charges what she likes and her girls are rough with people. When a street riots, it's the bank's name on the stones. I'd like someone else on the list."
+> "We use them. Marta Hobb charges what she likes and her girls are rough with people. When a street riots, it's the bank's name on the stones. I'd like someone else on the list."
 >
 > "Marta will be angry about it. Better you hear that from me."
 
@@ -1524,7 +1524,7 @@ Also set on some of these routes, read by nothing later: `vorn_q_hobbs`.
 
 *Node `hobbs`, Factor Vorn:*
 
-> "We use them. Marta charges what she likes and her girls are rough with people. When a street riots, it's the bank's name on the stones. I'd like someone else on the list."
+> "We use them. Marta Hobb charges what she likes and her girls are rough with people. When a street riots, it's the bank's name on the stones. I'd like someone else on the list."
 >
 > "Marta will be angry about it. Better you hear that from me."
 
@@ -1533,7 +1533,7 @@ Also set on some of these routes, read by nothing later: `vorn_q_hobbs`.
 
 *Node `want`, Factor Vorn:*
 
-> "Getting paid. And something to hold in case we aren't: the Anselm tolls and the rights to the Kell mines' silver."
+> "Getting paid. And something to hold in case we aren't: the tolls at Port Anselm and the rights to the Kell mines' silver."
 >
 > "If the Crown misses a payment, the treaty lets us write the next one." Then she moves on to rates.
 
@@ -1571,7 +1571,7 @@ Also set on some of these routes, read by nothing later: `vorn_q_hobbs`.
 
 *Node `hobbs`, Factor Vorn:*
 
-> "We use them. Marta charges what she likes and her girls are rough with people. When a street riots, it's the bank's name on the stones. I'd like someone else on the list."
+> "We use them. Marta Hobb charges what she likes and her girls are rough with people. When a street riots, it's the bank's name on the stones. I'd like someone else on the list."
 >
 > "Marta will be angry about it. Better you hear that from me."
 
@@ -1580,7 +1580,7 @@ Also set on some of these routes, read by nothing later: `vorn_q_hobbs`.
 
 *Node `want`, Factor Vorn:*
 
-> "Getting paid. And something to hold in case we aren't: the Anselm tolls and the rights to the Kell mines' silver."
+> "Getting paid. And something to hold in case we aren't: the tolls at Port Anselm and the rights to the Kell mines' silver."
 >
 > "If the Crown misses a payment, the treaty lets us write the next one." Then she moves on to rates.
 
@@ -1614,7 +1614,7 @@ Also set on some of these routes, read by nothing later: `vorn_q_hobbs`.
 
 *Node `hobbs`, Factor Vorn:*
 
-> "We use them. Marta charges what she likes and her girls are rough with people. When a street riots, it's the bank's name on the stones. I'd like someone else on the list."
+> "We use them. Marta Hobb charges what she likes and her girls are rough with people. When a street riots, it's the bank's name on the stones. I'd like someone else on the list."
 >
 > "Marta will be angry about it. Better you hear that from me."
 
@@ -1659,7 +1659,7 @@ Also set on some of these routes, read by nothing later: `vorn_q_hobbs`.
 
 *Node `hobbs`, Factor Vorn:*
 
-> "We use them. Marta charges what she likes and her girls are rough with people. When a street riots, it's the bank's name on the stones. I'd like someone else on the list."
+> "We use them. Marta Hobb charges what she likes and her girls are rough with people. When a street riots, it's the bank's name on the stones. I'd like someone else on the list."
 >
 > "Marta will be angry about it. Better you hear that from me."
 
@@ -1700,7 +1700,7 @@ Also set on some of these routes, read by nothing later: `vorn_q_hobbs`.
 
 *Node `hobbs`, Factor Vorn:*
 
-> "We use them. Marta charges what she likes and her girls are rough with people. When a street riots, it's the bank's name on the stones. I'd like someone else on the list."
+> "We use them. Marta Hobb charges what she likes and her girls are rough with people. When a street riots, it's the bank's name on the stones. I'd like someone else on the list."
 >
 > "Marta will be angry about it. Better you hear that from me."
 
@@ -1736,7 +1736,7 @@ Also set on some of these routes, read by nothing later: `vorn_q_hobbs`.
 
 *Node `hobbs`, Factor Vorn:*
 
-> "We use them. Marta charges what she likes and her girls are rough with people. When a street riots, it's the bank's name on the stones. I'd like someone else on the list."
+> "We use them. Marta Hobb charges what she likes and her girls are rough with people. When a street riots, it's the bank's name on the stones. I'd like someone else on the list."
 >
 > "Marta will be angry about it. Better you hear that from me."
 
@@ -2657,7 +2657,7 @@ Other routes to the same outcome:
   - scene A Debt on Tallow Street (`orme_debt`) (thread: The backers)
     - text at `root`: [IF riot_broken]  Varley was in the crowd your people broke up at the bread market.  [END]
   - scene A Letter from Fenn (`fenn_letter`) (thread: The Crown's silver)
-    - text at `root`: [IF riot_broken]  "My clerk tells me you cleared the bread market for us. I'm grateful, and I'm sorry it had to be your people. The Lower Town will remember it. So will I."  [IF riot_held]  "My clerk tells me you held the bread market without bloodshed. I have spent six years telling the Council that was possible. Thank you."  [IF riot_fed]  "I hear you f…
+    - text at `root`: [IF riot_broken]  "My clerk tells me you cleared the bread market for us. I'm grateful, and I'm sorry it had to be your people. The Lower Town will remember it. So will I."  [IF riot_held]  "My clerk tells me you held the bread market without bloodshed. I have spent six years telling the city council that was possible. Thank you."  [IF riot_fed]  "I hear …
 - `riot_fed` changes:
   - scene The Co-op's Money (`coop_box`) (thread: The backers)
     - text at `root`: [IF riot_fed]  "The bread you handed out helped."  [ELSE]  [IF riot_broken] "Some of them were in the crowd you broke up at the bread market." [END]  [END]
@@ -2666,10 +2666,10 @@ Other routes to the same outcome:
   - scene A Debt on Tallow Street (`orme_debt`) (thread: The backers)
     - text at `root`: [IF riot_fed]  Varley was in the bread line when your guild handed out bread.  [ELSE]  [IF riot_broken] Varley was in the crowd your people broke up at the bread market. [END]  [END]
   - scene A Letter from Fenn (`fenn_letter`) (thread: The Crown's silver)
-    - text at `root`: [IF riot_broken]  "My clerk tells me you cleared the bread market for us. I'm grateful, and I'm sorry it had to be your people. The Lower Town will remember it. So will I."  [IF riot_held]  "My clerk tells me you held the bread market without bloodshed. I have spent six years telling the Council that was possible. Thank you."  [IF riot_fed]  "I hear you f…
+    - text at `root`: [IF riot_broken]  "My clerk tells me you cleared the bread market for us. I'm grateful, and I'm sorry it had to be your people. The Lower Town will remember it. So will I."  [IF riot_held]  "My clerk tells me you held the bread market without bloodshed. I have spent six years telling the city council that was possible. Thank you."  [IF riot_fed]  "I hear …
 - `riot_held` changes:
   - scene A Letter from Fenn (`fenn_letter`) (thread: The Crown's silver)
-    - text at `root`: [IF riot_broken]  "My clerk tells me you cleared the bread market for us. I'm grateful, and I'm sorry it had to be your people. The Lower Town will remember it. So will I."  [IF riot_held]  "My clerk tells me you held the bread market without bloodshed. I have spent six years telling the Council that was possible. Thank you."  [IF riot_fed]  "I hear you f…
+    - text at `root`: [IF riot_broken]  "My clerk tells me you cleared the bread market for us. I'm grateful, and I'm sorry it had to be your people. The Lower Town will remember it. So will I."  [IF riot_held]  "My clerk tells me you held the bread market without bloodshed. I have spent six years telling the city council that was possible. Thank you."  [IF riot_fed]  "I hear …
 
 ### 5.2 Dagny Asks (`dagny_brother`)
 
@@ -3113,7 +3113,7 @@ Follow-up (random draw) · src/engine/data/events.ts:674 · **When:** random dra
 
 *Opening:*
 
-> A mudlark girl, about ten years old, offers to tell you what she's heard on the docks if you pay her.
+> A girl of about ten offers to tell you what she's heard on the docks if you pay her. She is one of the mudlarks, the scavengers and smugglers who work the river flats.
 
 2 routes, 1 outcome.
 
@@ -3511,7 +3511,7 @@ Follow-up (random draw) · src/engine/data/events.ts:717 · **When:** random dra
 
 *Opening:*
 
-> A peddler with an Assay Office license that expired last spring offers you a fire-keyed focus for well under the going price. It is probably stolen.
+> A peddler offers you a fire-keyed focus for well under the going price. It is probably stolen. His license from the Assay Office, which licenses magic in Varrow, ran out last spring.
 
 2 routes, 1 outcome.
 
@@ -3552,7 +3552,7 @@ Story beat · src/engine/data/cast.ts:503 · **When:** Weeks 17–22; after The 
 
 > An old carriage stops outside the hall. A noblewoman in a mended coat climbs down. Her family is one of the Fourteen, the noble families who founded Varrow.
 >
-> "Honora Aske. Lady Aske, if you like. Since the Crown missed its payment, the bank has started listing what it's owed. They reach Aske next week." 
+> "Honora Aske. Lady Aske, if you like. Since the Crown missed its payment, the bank has started listing what it's owed. They reach my castle at Aske next week." 
 >
 > "I would like my family's silver to be somewhere else when they arrive. There are two hundred years of it, most of it engraved with our name. I'm told hiding it is illegal. I'm also told you're short of money."
 
@@ -3614,7 +3614,7 @@ Other routes to the same outcome:
 
 > An old carriage stops outside the hall. A noblewoman in a mended coat climbs down. Her family is one of the Fourteen, the noble families who founded Varrow.
 >
-> "Honora Aske. Lady Aske, if you like. The bank is listing what it will take if the Crown ever misses a payment. They reach Aske next month." 
+> "Honora Aske. Lady Aske, if you like. The bank is listing what it will take if the Crown ever misses a payment. They reach my castle at Aske next month." 
 >
 > "I would like my family's silver to be somewhere else when they arrive. There are two hundred years of it, most of it engraved with our name. I'm told hiding it is illegal. I'm also told you're short of money."
 
@@ -3714,7 +3714,7 @@ Story beat · src/engine/data/backer-scenes.ts:86 · **When:** Weeks 4–8; when
 
 *Opening, Gil Hendry:*
 
-> Gil Hendry comes to the hall. He is one of the four old soldiers who paid for your guild license, and he speaks for the other three. He was a quartermaster sergeant in the Ninth until the treaty disbanded it.
+> Gil Hendry comes to the hall. He is one of the four old soldiers who paid for your guild license, and he speaks for the other three. He was a quartermaster sergeant in the Ninth, a royal regiment, until the treaty disbanded it.
 >
 > "We put our back pay into this guild," he says. "I want to see where it went."
 >
@@ -3744,7 +3744,7 @@ Story beat · src/engine/data/backer-scenes.ts:86 · **When:** Weeks 4–8; when
 
 *Opening, Gil Hendry:*
 
-> Gil Hendry comes to the hall. He is one of the four old soldiers who paid for your guild license, and he speaks for the other three. He was a quartermaster sergeant in the Ninth until the treaty disbanded it.
+> Gil Hendry comes to the hall. He is one of the four old soldiers who paid for your guild license, and he speaks for the other three. He was a quartermaster sergeant in the Ninth, a royal regiment, until the treaty disbanded it.
 >
 > "We put our back pay into this guild," he says. "I want to see where it went."
 >
@@ -3800,7 +3800,7 @@ Story beat · src/engine/data/backer-scenes.ts:121 · **When:** Weeks 9–13; af
 
 > Gil Hendry is back. 
 >
-> "The Treasury owes a pension to everyone who fought at Cassel Ford," he says. "It has missed the last three quarters. Now it has found 300 silver for the ones who live in the Lower Town. It needs a guild to carry the money to the Copper Kettle and pay it out."
+> "The Treasury owes a pension to everyone who fought at Cassel Ford, the battle that lost the war," he says. "It has missed the last three quarters. Now it has found 300 silver for the ones who live in the Lower Town. It needs a guild to carry the money to the Copper Kettle tavern and pay it out."
 >
 > "The Treasury's muster clerk served with me. He'll give you the job if I ask him."
 
@@ -3829,7 +3829,7 @@ Story beat · src/engine/data/backer-scenes.ts:121 · **When:** Weeks 9–13; af
 
 > Gil Hendry is back. "Tobin made me come," he says. 
 >
-> "The Treasury owes a pension to everyone who fought at Cassel Ford," he says. "It has missed the last three quarters. Now it has found 300 silver for the ones who live in the Lower Town. It needs a guild to carry the money to the Copper Kettle and pay it out."
+> "The Treasury owes a pension to everyone who fought at Cassel Ford, the battle that lost the war," he says. "It has missed the last three quarters. Now it has found 300 silver for the ones who live in the Lower Town. It needs a guild to carry the money to the Copper Kettle tavern and pay it out."
 >
 > "The Treasury's muster clerk served with me. He'll give you the job if I ask him."
 
@@ -6166,7 +6166,7 @@ Follow-up (random draw) · src/engine/data/events.ts:615 · **When:** picks a me
 
 *Opening:*
 
-> A letter comes for {member full name}. Their mother is ill in Harrowmere, and the physician wants paying before he'll come out.
+> A letter comes for {member full name}. Their mother is ill in the lake town of Harrowmere, and the physician wants paying before he'll come out.
 
 3 routes, 1 outcome.
 
@@ -6214,7 +6214,7 @@ Follow-up (random draw) · src/engine/data/events.ts:728 · **When:** when lower
 
 **Path 12.5.1** · sets no fact · 2 routes
 
-- **You choose:** Take them in · _A free recruit joins_ · `volunteer/root/c1`
+- **You choose:** Take them in · _A free recruit joins. Lower Town +2_ · `volunteer/root/c1`
   - **Result:** They're green, but they turn up early every day.
 
 Other routes to the same outcome:
@@ -6264,7 +6264,7 @@ Queued scene · src/engine/data/cast.ts:810 · **When:** see source.
 > {member} has a way of working that the others have started to rely on. Jory asks what to write down.
 
 - **You choose:** {SIGNATURES[id].name} · _{SIGNATURES[id].text}_ (shown only if m) · `legend_named/signature/c1`
-  - **Result:** The newer members start copying {member}.
+  - **Result:** Jory writes it in the roll: {SIGNATURES[id].name}.
 
 ### 12.8 Combinations at the end of the thread
 
@@ -6389,7 +6389,7 @@ Road decision · src/engine/data/field.ts:59 · **When:** picks a member where o
 
 *Opening:*
 
-> A man is waiting at the hall door as the squad gets ready for {placeOf(s, m)}. He says he deserted from the people they're going to fight, and he'll tell them what he knows for a price.
+> A man is waiting at the hall door as the squad gets ready for {placeOf(s, m)}. He is a deserter who has just come back along that road, and he'll tell them what is waiting at the job for a price.
 
 4 routes, 1 outcome.
 
@@ -6422,8 +6422,8 @@ Road decision · src/engine/data/field.ts:83 · **When:** picks a member where o
 
 Other routes to the same outcome:
 - Ambush them on the road (fails)
-- Lose them in the hills (passes)
-- Lose them in the hills (fails)
+- Lose them on the road (passes)
+- Lose them on the road (fails)
 - Let them follow
 
 ### 14.4 A Local Guide (`field_guide`)

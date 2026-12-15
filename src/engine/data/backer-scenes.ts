@@ -93,7 +93,7 @@ const VETERANS: EventDef[] = [
     speaker: 'Gil Hendry',
     text: (s) =>
       lines(
-        'Gil Hendry comes to the hall. He is one of the four old soldiers who paid for your guild license, and he speaks for the other three. He was a quartermaster sergeant in the Ninth until the treaty disbanded it.',
+        'Gil Hendry comes to the hall. He is one of the four old soldiers who paid for your guild license, and he speaks for the other three. He was a quartermaster sergeant in the Ninth, a royal regiment, until the treaty disbanded it.',
         '"We put our back pay into this guild," he says. "I want to see where it went."',
         s.flags.start_arms ? 'He looks at the mail on the rack. "Good. You spent some of it on armor."' : s.crowns < 150 && 'He has heard that the guild is short of money.',
       ),
@@ -130,7 +130,7 @@ const VETERANS: EventDef[] = [
     text: (s) =>
       lines(
         s.flags.vets_shut ? 'Gil Hendry is back. "Tobin made me come," he says.' : 'Gil Hendry is back.',
-        '"The Treasury owes a pension to everyone who fought at Cassel Ford," he says. "It has missed the last three quarters. Now it has found 300 silver for the ones who live in the Lower Town. It needs a guild to carry the money to the Copper Kettle and pay it out."',
+        '"The Treasury owes a pension to everyone who fought at Cassel Ford, the battle that lost the war," he says. "It has missed the last three quarters. Now it has found 300 silver for the ones who live in the Lower Town. It needs a guild to carry the money to the Copper Kettle tavern and pay it out."',
         '"The Treasury\'s muster clerk served with me. He\'ll give you the job if I ask him."',
       ),
     choices: [

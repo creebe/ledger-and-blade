@@ -209,14 +209,14 @@ const CORE_STORY: EventDef[] = [
       hobbs: {
         speaker: 'Factor Vorn',
         text:
-          '"We use them. Marta charges what she likes and her girls are rough with people. When a street riots, it\'s the bank\'s name on the stones. I\'d like someone else on the list."\n\n' +
+          '"We use them. Marta Hobb charges what she likes and her girls are rough with people. When a street riots, it\'s the bank\'s name on the stones. I\'d like someone else on the list."\n\n' +
           '"Marta will be angry about it. Better you hear that from me."',
         choices: (s) => [...vornQuestions(s)],
       },
       want: {
         speaker: 'Factor Vorn',
         text:
-          '"Getting paid. And something to hold in case we aren\'t: the Anselm tolls and the rights to the Kell mines\' silver."\n\n' +
+          '"Getting paid. And something to hold in case we aren\'t: the tolls at Port Anselm and the rights to the Kell mines\' silver."\n\n' +
           '"If the Crown misses a payment, the treaty lets us write the next one." Then she moves on to rates.',
         choices: vornQuestions,
       },
@@ -518,7 +518,7 @@ const CORE_STORY: EventDef[] = [
       return (
         `Half a year has passed since the Treasury issued your guild license. ${silver}` +
         (people.length ? `\n\n${people.join(' ')}` : '') +
-        "\n\nThis is where the scripted story ends for now. Contracts, rivals, the Council and the Debt carry on. You can keep playing."
+        "\n\nThis is where the scripted story ends for now. Contracts, rivals, the city council and the Debt carry on. You can keep playing."
       );
     },
     choices: [{ label: 'Continue', effects: {}, resultText: 'Back to work.' }],
@@ -618,7 +618,7 @@ const WORLD_EVENTS: EventDef[] = [
     weight: 1.2,
     cooldown: 12,
     member: (_s, m) => m.status === 'idle',
-    text: (_s, m) => `A letter comes for ${m?.name}. Their mother is ill in Harrowmere, and the physician wants paying before he'll come out.`,
+    text: (_s, m) => `A letter comes for ${m?.name}. Their mother is ill in the lake town of Harrowmere, and the physician wants paying before he'll come out.`,
     choices: (_s, m) => [
       { label: 'Pay the physician', detail: `−20 silver. ${first(m)}: loyalty +20, morale +10`, requires: { crowns: 20 }, effects: { crowns: -20, member: { loyalty: 20, morale: 10 } }, resultText: `${first(m)} thanks you and sends the money home.` },
       { label: 'Give them time off', detail: `${first(m)}: fatigue cleared, health −20, morale +5`, effects: { member: { fatigue: -100, health: -20, morale: 5 } }, resultText: 'They ride to Harrowmere to see their mother. The journey wears them down, but they come back grateful.' },
@@ -641,7 +641,7 @@ const WORLD_EVENTS: EventDef[] = [
         ? [{ label: 'Send the Chaplain to talk with them', detail: `${first(m)}: morale +18`, effects: { member: { morale: 18 } }, resultText: `They talk until dawn. ${first(m)} feels better for it.` }]
         : []),
       { label: 'Drink with them', detail: `${first(m)}: morale +10. Might pick up a habit.`, effects: { member: { morale: 10, trait: 'drunkard' } }, resultText: 'You drink to the dead together until late. It helps for now.' },
-      { label: 'Tell them to toughen up', detail: `${first(m)}: morale −10, loyalty −5, but they might come out Brave`, effects: { member: { morale: -10, loyalty: -5, trait: 'brave' } }, resultText: "They take it badly. A few days later they're the first one up for drill." },
+      { label: 'Tell them to toughen up', detail: `${first(m)}: morale −10, loyalty −5, but they might come out Brave`, effects: { member: { morale: -10, loyalty: -5, trait: 'brave' } }, resultText: 'They take it badly.' },
     ],
   },
   {
@@ -676,7 +676,7 @@ const WORLD_EVENTS: EventDef[] = [
     title: 'A Mudlark Informant',
     weight: 2,
     cooldown: 4,
-    text: 'A mudlark girl, about ten years old, offers to tell you what she\'s heard on the docks if you pay her.',
+    text: 'A girl of about ten offers to tell you what she\'s heard on the docks if you pay her. She is one of the mudlarks, the scavengers and smugglers who work the river flats.',
     choices: [
       { label: 'Pay her', detail: '−15 silver, +3 Intel', requires: { crowns: 15 }, effects: { crowns: -15, intel: 3 }, resultText: 'She knows more than you expected.' },
       { label: 'Send her off', effects: {}, resultText: 'She goes to sell it to someone else, perhaps Marta Hobb.' },
@@ -719,7 +719,7 @@ const WORLD_EVENTS: EventDef[] = [
     title: 'An Assay-Peddler',
     weight: 1.5,
     cooldown: 8,
-    text: 'A peddler with an Assay Office license that expired last spring offers you a fire-keyed focus for well under the going price. It is probably stolen.',
+    text: 'A peddler offers you a fire-keyed focus for well under the going price. It is probably stolen. His license from the Assay Office, which licenses magic in Varrow, ran out last spring.',
     choices: [
       { label: 'Buy it', detail: '−55 silver, gain an Ember Focus, Heat +2', requires: { crowns: 55 }, effects: { crowns: -55, grantItem: 'ember_focus', heat: 2 }, resultText: 'The focus works.' },
       { label: 'Decline', effects: {}, resultText: 'He goes to try another guild.' },
@@ -732,9 +732,9 @@ const WORLD_EVENTS: EventDef[] = [
     cooldown: 10,
     condition: (s) => s.factions.lowertown.standing >= 10,
     text: "A kid from the Lower Town, sixteen at most, has heard about your guild and wants in. They'll work for a bed and a small wage.",
-    choices: [
-      { label: 'Take them in', detail: 'A free recruit joins', effects: { freeRecruit: true, standing: { lowertown: 2 } }, resultText: "They're green, but they turn up early every day." },
-      { label: 'Send them home', effects: {}, resultText: 'They leave to try Hobb & Daughters instead.' },
+    choices: (s) => [
+      { label: 'Take them in', detail: 'A free recruit joins. Lower Town +2', effects: { freeRecruit: true, standing: { lowertown: 2 } }, resultText: "They're green, but they turn up early every day." },
+      { label: 'Send them home', effects: {}, resultText: s.rivals.hobbs?.active ? 'They leave to try Hobb & Daughters instead.' : 'They leave to look for work on the docks instead.' },
     ],
   },
   {
