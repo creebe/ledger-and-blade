@@ -250,7 +250,7 @@ export const ANSWERS: Record<AnswerId, AnswerDef> = {
     who: "What the Crown still owns: the chain house, the Crown mills, the Treasury's buildings on Quay Street and one of the Treasury's Council seats.",
     once: { arrears: -35, leverage: 15 },
     mods: { rewardPatron: { ostranders: 1.15 } },
-    rest: { arrears: -20, leverage: 15 },
+    rest: { leverage: 10 },
     effects: ['Late payments −35 and Leverage +15 at once.', "One of the Treasury's seats goes to Ostrander's.", "Ostrander's contracts pay 15% more."],
   },
   tax: {
@@ -259,7 +259,7 @@ export const ANSWERS: Record<AnswerId, AnswerDef> = {
     who: 'The Lower Town.',
     once: { arrears: -25, unrest: 15 },
     mods: { supplyPrice: 1.2, clocks: { unrest: 0.4 } },
-    rest: { arrears: -15, unrest: 10 },
+    rest: { arrears: -5, unrest: 5 },
     effects: ['Late payments −25 and Unrest +15 at once.', 'Supplies cost 20% more.', 'Unrest rises every week.'],
   },
   debase: {
@@ -268,7 +268,7 @@ export const ANSWERS: Record<AnswerId, AnswerDef> = {
     who: 'Everyone who holds pennies.',
     once: { arrears: -30, cointrust: -25 },
     mods: { clocks: { cointrust: -0.2 } },
-    rest: { arrears: -15, cointrust: -15 },
+    rest: { arrears: -5, cointrust: -12 },
     effects: ['Late payments −30 and Coin Trust −25 at once, so prices rise.', 'Coin Trust falls every week.'],
   },
   default: {
@@ -277,7 +277,7 @@ export const ANSWERS: Record<AnswerId, AnswerDef> = {
     who: 'Whoever the bank collects from.',
     once: { cointrust: -10, leverage: 10 },
     mods: {},
-    rest: { leverage: 10, cointrust: -10 },
+    rest: { leverage: 10, cointrust: -8 },
     effects: ["Late payments go to 100 and stay there: the Crown makes no more payments.", 'Coin Trust −10 and Leverage +10 at once.'],
   },
 };
