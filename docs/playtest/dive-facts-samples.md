@@ -307,7 +307,7 @@ Port Anselm, long route, "The Lantern Lit Again". Squad: Simeon Birch, Cora Birc
 - Simeon catches the wrecker with the arming sword.
 - The wrecker drops their weapon and puts both hands up. Simeon lets them go.
 - The road agent gets a blade into Simeon.
-- Simeon goes down. Somebody gets a draught into them, and they come back up coughing.
+- Simeon goes down. Somebody gets a draft into them, and they come back up coughing.
 - Kester hits the road agent very hard.
 - Simeon batters the road agent with the flat of the arming sword.
 - The road agent is stunned.
@@ -381,7 +381,7 @@ Port Anselm, long route, "The Lantern Lit Again". Squad: Simeon Birch, Cora Birc
 - Cora cuts Mags Tull deep enough to keep it bleeding.
 - The second wrecker pushes at the ones in front and stays stuck behind them.
 - The first wrecker gets in close and lands a hard blow on Simeon.
-- A draught brings Simeon back up off the stones.
+- A draft brings Simeon back up off the stones.
 - Simeon steps in and hits Mags Tull hard with the arming sword.
 - The wind takes Kester's arrow wide of Mags Tull.
 - Mags Tull is bleeding badly.
@@ -566,7 +566,7 @@ Old Pellam, medium route, "Silver by Weight". Squad: Garrick Dray, Orla Kemp, Wa
 - Garrick finds an opening and hits the spider.
 - Wynn hits the spider with a small spark.
 - The second grubber drives the pick deep into Garrick.
-- Garrick goes down. Somebody gets a draught into them, and they come back up coughing.
+- Garrick goes down. Somebody gets a draft into them, and they come back up coughing.
 - Orla sways. The bite has gone purple and hot.
 - Orla's arrow skips off the wall.
 - "Hold still," Wat tells Orla, and cleans the cut.
