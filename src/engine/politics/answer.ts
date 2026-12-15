@@ -164,6 +164,8 @@ export function answerTally(s: GameState, q: AnswerQuestion | undefined = s.coun
 
 /** Lobby steps a holder needs to move to the guild's answer. */
 export function stepsNeeded(s: GameState, h: FactionId) {
+  // the lender holds Crown paper too: it takes two steps to vote to stop paying the bank
+  if (h === 'weighhouse') return s.council.question?.player === 'default' ? 2 : 1;
   if (h !== 'exchequer') return 1;
   return s.flags.fenn_ally ? 1 : s.flags.fenn_heard ? 2 : 3;
 }
@@ -192,6 +194,7 @@ export function canLobbyAnswer(s: GameState, h: FactionId): string | undefined {
   if (v === 'abstain') return `${FACTIONS[h].short} doesn't vote on the Crown's debt since the audit`;
   if (v === q.player) return 'Already on your side';
   if (q.locks[h]?.includes(q.player)) return LOCK_REASON[h]?.(s, q.player) ?? `${FACTIONS[h].short} won't vote for that`;
+  if (h === 'exchequer' && q.fixed.includes(h)) return 'Fenn is voting the way the guild advised him';
   if (s.council.lobbied[h] === s.week) return `${FACTIONS[h].short} has already been lobbied this week`;
   return undefined;
 }
@@ -242,8 +245,14 @@ export function answerRivalLobbying(s: GameState) {
   const r = s.rivals.hobbs;
   if (!q || !r.active || s.week >= answerLobbyCloses(q)) return;
   if (!chance(s, 0.25 + r.aggression * 0.35)) return;
+  // they can undo the guild's steps on the Treasury, but the Crown's officers don't move on the bank's collectors' word alone
   const targets = seatedFactions(s).filter(
-    (h) => h !== 'ostranders' && !q.fixed.includes(h) && !q.locks[h]?.includes('sell') && s.council.lobbied[h] !== s.week && ((q.steps[h] ?? 0) > 0 || answerVote(s, h, q) !== 'sell'),
+    (h) =>
+      h !== 'ostranders' &&
+      !q.fixed.includes(h) &&
+      !q.locks[h]?.includes('sell') &&
+      s.council.lobbied[h] !== s.week &&
+      ((q.steps[h] ?? 0) > 0 || (h !== 'exchequer' && answerVote(s, h, q) !== 'sell')),
   );
   if (!targets.length) return;
   const h = pick(s, targets);

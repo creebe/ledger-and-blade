@@ -543,5 +543,22 @@ describe('M2 review fixes', () => {
     expect(s.flags.answer_guild_won).toBe(true);
     expect(s.factions.weighhouse.standing).toBe(st + 2);
   });
-});
 
+  it('path-audit fixes: the lender takes two steps to vote to stop paying, the Hobbs never move the Treasury, and the advice holds', () => {
+    const s = answerAt([], 60);
+    declareAnswer(s, 'default');
+    lobbyRoute(s, ['weighhouse']);
+    expect(answerVote(s, 'weighhouse')).toBe('sell');
+    lobbyRoute(s, ['weighhouse']);
+    expect(answerVote(s, 'weighhouse')).toBe('default');
+    expect(winner(s)).toBe('default'); // L2 + LT2 against O2 and T3 on debase
+    const h = answerAt([], 60);
+    h.rivals.hobbs.active = true;
+    h.rivals.hobbs.aggression = 1;
+    for (let i = 0; i < 60; i++) answerRivalLobbying(h);
+    expect(answerVote(h, 'exchequer')).toBe('debase');
+    const a = answerAt(['advice_tax']);
+    declareAnswer(a, 'default');
+    expect(canLobbyAnswer(a, 'exchequer')).toMatch(/advised/);
+  });
+});
