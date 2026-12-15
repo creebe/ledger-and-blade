@@ -361,7 +361,7 @@ export const JORY: HallLine[] = [
   { id: 'j_candle', text: 'Jory has left a candle burning in the hall for the dead.', when: (s) => s.members.some((m) => m.status === 'dead' && (m.diedWeek ?? -99) >= s.week - 1), weight: 4 },
   // the roll of the dead, as the guildmaster chose in A Page in the Roll
   { id: 'j_roll_board', text: 'Jory has painted the newest name on the board of the dead in the hall.', when: (s) => !!s.flags.roll_names_hung && newDeathSinceRoll(s), weight: 5 },
-  { id: 'j_roll_struck', text: 'Jory has struck the newest page in the guild roll through with his ruler.', when: (s) => !!s.flags.roll_struck && newDeathSinceRoll(s), weight: 5 },
+  { id: 'j_roll_struck', text: 'Jory has struck through the newest page in the guild roll with his ruler.', when: (s) => !!s.flags.roll_struck && newDeathSinceRoll(s), weight: 5 },
   { id: 'j_pegs', text: 'Jory says the hall is crowded. More people means a bigger wage bill.', when: (s) => crew(s).length >= 8 },
   { id: 'j_stores', text: 'Jory says the stores are low. Soon there will be too few supplies to feed everyone at home.', when: (s) => s.supplies < home(s).length * 2, weight: 2 },
   { id: 'j_quiet', text: 'Jory says supper was very quiet tonight. Morale is low, and people who stay unhappy for long will desert.', when: (s) => crew(s).length > 0 && crew(s).reduce((a, m) => a + m.morale, 0) / crew(s).length < 35, weight: 2 },

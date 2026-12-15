@@ -367,14 +367,14 @@ export const CAST_STORY: EventDef[] = [
     text: (s) =>
       (metDagny(s)
         ? 'Dagny comes in without knocking.\n\n'
-        : 'A big woman with a cargo hook on her belt comes in without knocking. "Dagny Fell. I carry for the Porters\' Fraternity on the docks."\n\n') +
-      '"My idiot brother Ansel got caught under the chain with a boatload of wool. The bank\'s toll-men have him in the chain-house. When the next galley cart leaves for Anselm, he goes with it."\n\n' +
+        : 'A big woman with a cargo hook on her belt comes in without knocking. "Dagny Fell. I carry for the Porters\' Fraternity, the porters of the Lower Town."\n\n') +
+      '"My idiot brother Ansel got caught under the chain with a boatload of wool. The bank\'s toll-men have him in the chain-house. When the next cart of prisoners leaves for the galleys at Port Anselm, he goes with it."\n\n' +
       (metDagny(s)
         ? '"I hate asking for help. I\'m asking."' + (s.flags.dagny_friend ? ' "You helped us with the bread. I\'m hoping you\'ll help again."' : '')
         : s.flags.riot_held
           ? '"Your people held the line in the bread market without hurting anyone. The porters noticed. That\'s why I\'m asking you."'
           : s.flags.riot_broken
-            ? '"Your people broke heads in the bread market for the Treasury. I haven\'t forgotten it. But the chain-house needs people who can break heads, and I know where to find yours."'
+            ? '"Your people broke heads in the bread market for the Treasury. I haven\'t forgotten it. But getting Ansel out of the chain-house will take a fight, and your people can fight."'
             : '"You barred your doors when the Lower Town was rioting. Everyone on the river knows it. I\'m asking anyway. The other guilds want more than I can pay."'),
     choices: (s) => {
       // how she starts with a guild she meets here: warmer after the held line, colder after the broken crowd or the barred doors
@@ -403,9 +403,9 @@ export const CAST_STORY: EventDef[] = [
         },
         {
           label: "We can't.",
-          detail: 'Dagny −25, Lower Town −3.' + (s.flags.dagny_contact ? ' She stops sending you dock gossip.' : ''),
+          detail: `Dagny −${25 - start}, Lower Town −3. Ansel goes to the galleys.` + (s.flags.dagny_contact ? ' She stops sending you dock gossip.' : ''),
           effects: { unflag: 'dagny_contact', flags: [...met, 'ansel_lost'], standing: { lowertown: -3 }, npc: { id: 'dagny', attitude: start - 25 } },
-          resultText: (cold ? '"I didn\'t expect anything else from you."' : '"I didn\'t think so."') + (s.flags.dagny_contact ? ' After that she stops sending you news from the docks.' : ''),
+          resultText: (cold ? '"I didn\'t expect anything else from you."' : '"I didn\'t think so."') + ' Ansel goes to the galleys at Port Anselm.' + (s.flags.dagny_contact ? ' After that she stops sending you news from the docks.' : ''),
         },
       ].filter(Boolean) as EventChoice[];
     },
@@ -639,13 +639,14 @@ export const CAST_RANDOM: EventDef[] = [
         label: 'Tell him the bank made a better offer',
         detail: 'Lender −3, Coster −15',
         effects: { standing: { weighhouse: -3 }, npc: { id: 'coster', attitude: -15 } },
-        resultText: '"The bank\'s money is cheap this quarter. Next quarter, ask them what first call on your time is costing you."',
+        resultText: '"The bank\'s offer looks good this quarter. Next quarter, ask them what first call on your time is costing you."',
       },
     ],
   },
   {
     id: 'pask_strongbox',
-    npcs: ['pask'],
+    // the page is about Coster, so the scene needs him in Varrow
+    npcs: ['pask', 'coster'],
     title: 'What Came Up in the Strongbox',
     speaker: 'Wenna Pask',
     weight: 2,

@@ -178,7 +178,8 @@ const CORE_STORY: EventDef[] = [
   {
     id: 'ostrander_agent',
     story: true,
-    npcs: ['vorn'],
+    // Vorn talks about Marta; she is always alive in weeks 2-3, and listing her keeps the path tool's check honest
+    npcs: ['vorn', 'marta'],
     window: [2, 3],
     chance: 0.6,
     title: "A Visitor from Ostrander's",
@@ -277,7 +278,7 @@ const CORE_STORY: EventDef[] = [
       details: {
         speaker: 'Marta Hobb',
         text:
-          '"Peace and quiet, dear. My girls stop bidding against you. And I play cards with two of the aldermen who run the lender. They think poorly of you at the moment. I could fix that. I\'ll pay you a hundred and fifty silver for the share today."\n\n' +
+          '"Peace and quiet, dear. My girls stop bidding against you. And I play cards with two of the aldermen who run the lender. They think poorly of you at the moment. I could fix that. I\'ll pay you a hundred and fifty silver today for that quarter share."\n\n' +
           'Her eldest daughter, Isbet, is at your weapon rack, checking the edge on one of your swords.',
         choices: [
           {
@@ -445,7 +446,7 @@ const CORE_STORY: EventDef[] = [
     text: (s) =>
       s.flags.silver_delivered
         ? 'At noon the cathedral bells ring to say the payment has reached Port Anselm. The Crown has paid for one more quarter.' +
-          (s.flags.vorn_misled ? ' Vorn\'s factor at Anselm was waiting for the wagons a week too late.' : '') +
+          (s.flags.vorn_misled ? ' The bank\'s factor at Port Anselm went by the date you gave Vorn and was a week too late for the wagons.' : '') +
           '\n\nA courier brings you a letter from Fenn. He thanks you and offers you a reward.'
         : s.flags.silver_lost
           ? 'At noon there are no bells. For the first time in twenty-two years, the Crown has missed a payment to Ostrander\'s.\n\nBy evening the bank\'s clerks are going door to door with lists. A note from Vorn asks to see you.' +
@@ -512,7 +513,7 @@ const CORE_STORY: EventDef[] = [
         s.flags.isbet_pact && s.npcs.isbet?.status === 'alive' && 'Isbet Hobb is keeping to your pact.',
         s.flags.coster_exposed && 'Alderman Coster has left Varrow.',
         s.flags.coster_job && s.flags.weights_exposed && "Hesketh's bushels are full measure again, and the bakers know who to thank.",
-        s.flags.coster_squeezed && !s.flags.coster_exposed && 'Alderman Coster avoids your people since you used his page against him.',
+        s.flags.coster_squeezed && !s.flags.coster_exposed && 'Alderman Coster has avoided your people since you used the page from his ledger against him.',
         s.flags.coster_terms && !s.flags.coster_exposed && !s.flags.coster_squeezed && 'Coster still mentions the twenty silver he took off your note, usually when he wants something.',
         s.flags.silver_abandoned && "The Crown's wagons waited at Wenmouth ford for an escort that never came.",
         s.flags.fenn_ally && "You sit at the Treasury's table on Thursdays. As Fenn said, it's mostly arguing about money.",
@@ -769,7 +770,7 @@ const WORLD_EVENTS: EventDef[] = [
     cooldown: 12,
     condition: (s) => s.factions.ostranders.standing >= 15 && (s.loans[0]?.principal ?? 0) >= 200,
     speaker: 'Factor Vorn',
-    text: 'Vorn offers to buy part of your loan. The bank would pay off 200 silver of it. In return, she says, the bank would expect "first call" on your time.',
+    text: 'Vorn offers to buy part of your loan. The bank would pay off 200 silver of it. In return, she says, the bank would expect "first call" on your time: its jobs would come before anyone else\'s.',
     choices: [
       { label: 'Accept', detail: "Loan −200, Ostrander's +5, Lender −8, Lower Town −4", effects: { flag: 'bank_paid_loan', standing: { ostranders: 5, weighhouse: -8, lowertown: -4 } }, resultText: 'Vorn pays 200 silver of your loan to the lender. The bank will expect first call on your time.' },
       { label: 'Decline', detail: "Ostrander's −2", effects: { standing: { ostranders: -2 } }, resultText: '"Fine," says Vorn. She writes it down in her small book.' },

@@ -56,7 +56,7 @@ export const FIELD_EVENTS: EventDef[] = [
           detail: `Endurance check (${pct(p)}). Failure: someone is swept off their feet and everyone arrives exhausted.`,
           check: { approach: 'endurance', difficulty: 8 + (ms?.contract.threat ?? 3) },
           effects: { log: 'They forded the flooded river, roped together, as ordered.' },
-          failEffects: { mission: { wounds: 14, fatigue: 15 }, log: 'Fording the river, as ordered, the current knocked one of them off their feet. The others dragged them out half-drowned.' },
+          failEffects: { mission: { wounds: 14, fatigue: 15 }, log: 'While they forded the river as ordered, the current knocked one of them off their feet. The others dragged them out half-drowned.' },
           resultText: 'The squad sets out to ford the river, roped together.',
         },
       ];
@@ -228,7 +228,7 @@ export const FIELD_EVENTS: EventDef[] = [
       {
         label: 'Leave him there',
         effects: {},
-        resultText: 'The squad will pass the clerk at the ford.',
+        resultText: 'The squad will leave the clerk at the ford.',
       },
     ],
   },

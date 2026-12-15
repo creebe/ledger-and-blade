@@ -35,6 +35,17 @@ export interface StoryReport {
   neverLearned: string[];
   reached: number[]; // reached[w]: games still running at the start of week w
   finals: { facts: string[]; backer?: string }[]; // per game: the facts true at the end, and who backed the guild (read by npm run paths)
+  fired: Record<string, number>; // every scene (story, follow-up, road): times it fired
+  /** scene id → "<story job template>:board|road" → firings that found that job open in that state (read by npm run paths) */
+  jobsAtFiring: Record<string, Record<string, number>>;
+}
+
+/** Where each open story job is: still on the board, or out with a squad. */
+export function storyJobs(s: GameState): string[] {
+  return [
+    ...s.board.filter((c) => c.story).map((c) => `${c.templateId}:board`),
+    ...s.missions.filter((m) => m.contract.story && !m.report).map((m) => `${m.contract.templateId}:road`),
+  ];
 }
 
 /** Games still running when a beat's window closed (or at the horizon): the fair denominator for how often it fires. */
@@ -72,6 +83,8 @@ export function exploreStory(runs: number, weeks: number): StoryReport {
     neverLearned: [],
     reached: [],
     finals: [],
+    fired: {},
+    jobsAtFiring: {},
   };
   const setAnywhere = new Set<string>();
 
@@ -115,6 +128,15 @@ export function exploreStory(runs: number, weeks: number): StoryReport {
         for (const target of [c.next, c.failNext]) if (target && !def?.nodes?.[target]) violate('dead-branch', `${ev.defId}/${node} → "${target}" does not exist`);
       }
       if (!ev.choices.length) violate('no-choices', `${ev.defId}/${node} has no available choices`);
+      // a choice that changes a story job must find it on the board: once a squad has left with it, the trip is sealed
+      for (const c of ev.choices) {
+        const e = c.effects ?? {};
+        for (const t of [e.addTag?.template, e.revealContract].filter((x): x is string => !!x && x !== 'any')) {
+          if (e.unlockContract === t || st.board.some((b) => b.templateId === t)) continue;
+          const where = st.missions.some((m) => m.contract.templateId === t && !m.report) ? 'on the road' : 'not open';
+          violate('job-gone', `${ev.defId}/${node} "${c.label}" acts on ${t}, which is ${where}`);
+        }
+      }
       const ok = ev.choices.map((c, i) => ({ c, i })).filter(({ c }) => !canChoose(st, c));
       if (!ok.length) {
         violate('stuck', `${ev.defId}/${node}: every choice is unaffordable`);
@@ -143,8 +165,11 @@ export function exploreStory(runs: number, weeks: number): StoryReport {
       advanceWeek(s);
 
       // newly fired events
-      for (const ev of s.pendingEvents) {
+      for (const ev of s.pendingEvents.filter((e) => !before.has(e.uid))) {
         const def = EVENT_DEFS[ev.defId];
+        report.fired[ev.defId] = (report.fired[ev.defId] ?? 0) + 1;
+        const jobs = (report.jobsAtFiring[ev.defId] ??= {});
+        for (const j of storyJobs(s)) jobs[j] = (jobs[j] ?? 0) + 1;
         if (!def) {
           violate('unknown-event', ev.defId);
           continue;

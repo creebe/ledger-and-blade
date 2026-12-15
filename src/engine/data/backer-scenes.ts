@@ -12,7 +12,7 @@ import { rosterCap } from '../economy/buildings';
 const backedBy = (id: BackerId) => (s: GameState) => s.start?.backer === id;
 // a thread's first beat: only early in a campaign, so a save from before v0.19.0 doesn't get the whole thread late
 const opensFor = (id: BackerId) => (s: GameState) => backedBy(id)(s) && s.week <= 20;
-const alive = (s: GameState, id: 'mayne' | 'plaice') => s.npcs[id]?.status === 'alive';
+const alive = (s: GameState, id: 'mayne' | 'plaice' | 'coster') => s.npcs[id]?.status === 'alive';
 // Hobb & Daughters close for good if Marta and Isbet are both killed (rivals/war.ts)
 const hobbsOpen = (s: GameState) => !!s.rivals.hobbs?.active;
 const owesLoan = (s: GameState) => (s.loans[0]?.principal ?? 0) > 0;
@@ -295,9 +295,10 @@ const MERCHANT: EventDef[] = [
       lines(
         "Matthias Orme comes to the hall. He is the wool merchant who paid for your guild license, and he sits on the board of the lender, the group of merchants who lent you the money for the hall.",
         '"I paid for your license because I need a guild I can call on," he says. "My wool goes out on bad roads. When I need people, I want yours first."',
-        s.flags.weights_exposed
+        alive(s, 'coster') &&
+          (s.flags.weights_exposed
           ? '"I hear you proved Hesketh\'s short weights for Alderman Coster. Good. Coster pays on time."'
-          : s.flags.coster_job && !s.flags.weights_failed && '"I hear Alderman Coster has you checking the weights at Hesketh\'s. Good. Coster pays on time."',
+          : s.flags.coster_job && !s.flags.weights_failed && '"I hear Alderman Coster has you checking the weights at Hesketh\'s. Good. Coster pays on time."'),
       ),
     choices: [
       {
@@ -349,7 +350,7 @@ const MERCHANT: EventDef[] = [
         check: { approach: 'guile', difficulty: 13 },
         effects: { crowns: 15, standing: { weighhouse: 2, lowertown: 2 }, flag: 'orme_dyer_plan' },
         failEffects: { standing: { weighhouse: -3 }, flag: 'orme_job_refused' },
-        resultText: 'Varley pays 45 silver now, and Orme gives you a third of it. She agrees to pay him 10 silver a month after that. Orme accepts the plan.',
+        resultText: 'Varley pays Orme 45 silver now and agrees to pay him 10 silver a month after that. Orme gives you a third of the 45, 15 silver, and accepts the plan.',
         failText: `Varley offers 2 silver a month. Orme says that is no use to him and gives the job to ${hobbsOpen(s) ? 'Hobb & Daughters' : 'another firm'}.`,
       },
       {
@@ -680,8 +681,8 @@ const COLLEGE: EventDef[] = [
         s.flags.college_tests
           ? '"I have it," Mirela says. "The college bought cheap reagents from a dealer in the Saltfens. They burn far hotter than they should. The fire was the college\'s fault." She has the dealer\'s receipts and her test notes.'
           : s.flags.college_brew && s.flags.assay_licensed
-            ? "An Assay Office clerk inspects your cellar and finds Mirela's still. Your license covers it. \"The clerk wants to know what I'm brewing next,\" Mirela says."
-            : "An Assay Office clerk inspects your cellar and finds Mirela brewing without a license. The fine is 50 silver. \"The clerk has my still,\" Mirela says. \"I need it back.\"",
+            ? "An Assay Office clerk inspects your cellar and finds Mirela's still. Your license covers it. \"Your license covers my still,\" Mirela says. \"The clerk has to let me work.\""
+            : "An Assay Office clerk inspects your cellar and finds Mirela brewing without a license. The fine is 50 silver. \"The Office wants its fine before I brew again,\" Mirela says.",
         s.flags.college_bond
           ? 'Amos kept to the terms of his bond.'
           : s.flags.college_spoke
