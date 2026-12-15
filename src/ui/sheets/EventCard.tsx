@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { current, isDraft } from 'immer';
-import { APPROACH_INFO, PROFESSIONS, canChoose, changesTrip, checkDetail, dateLabel, resolveEvent, type GameEvent, type GameState, type Mission } from '../../engine';
+import { APPROACH_INFO, PROFESSIONS, canChoose, changesTrip, checkDetail, dateLabel, resolveEvent, type GameEvent, type GameState, type Mission, type MissionEffect } from '../../engine';
 import { useStore } from '../../store';
 import { pct, weeks } from '../kit/format';
 import { Icon } from '../kit/icons';
@@ -29,6 +29,9 @@ function costParts(e: Effects | undefined): string[] {
 /** "a", "a and b", "a, b and c" */
 const joinParts = (parts: string[]) => (parts.length < 3 ? parts.join(' and ') : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`);
 
+/** An outcome that leaves the trip as it is: compared with the odds now, so its line says they stay the same. */
+const NO_CHANGE: MissionEffect = {};
+
 /**
  * What an order at the door does to the odds, while the squad is still in the
  * yard: one line, or two for an order that needs a check.
@@ -40,8 +43,8 @@ function ChoiceOdds({ g, ms, c }: { g: GameState; ms: Mission; c: Choice }) {
   if (!c.check) return <DoorOddsLine g={g} ms={ms} lead="After this order" effect={c.effects.mission} log={c.effects.log} />;
   return (
     <>
-      <DoorOddsLine g={g} ms={ms} lead="If it works" effect={c.effects.mission} log={c.effects.log} />
-      <DoorOddsLine g={g} ms={ms} lead="If it fails" effect={c.failEffects?.mission} log={c.failEffects?.log} />
+      <DoorOddsLine g={g} ms={ms} lead="If it works" effect={c.effects.mission ?? NO_CHANGE} log={c.effects.log} />
+      <DoorOddsLine g={g} ms={ms} lead="If it fails" effect={c.failEffects?.mission ?? NO_CHANGE} log={c.failEffects?.log} />
     </>
   );
 }

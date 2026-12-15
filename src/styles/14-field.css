@@ -174,8 +174,16 @@
   display: block;
   color: var(--ink-2);
 }
+/* while the figures are worked out, hold the two lines they'll take, so the orders below don't jump under a finger */
+.x-door-odds-wait {
+  min-height: 2.8em;
+}
 .x-door-odds-now {
   flex-basis: 100%;
+}
+/* the death figure stays on one line with its words, so its tone colors one phrase */
+.x-door-odds-death {
+  white-space: nowrap;
 }
 .x-yard {
   display: grid;

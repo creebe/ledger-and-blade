@@ -33,7 +33,7 @@ function useRunnerOdds(fresh: OddsRunner | undefined, delay: number) {
     const tick = () => {
       if (stopped) return;
       const t0 = performance.now();
-      while (!runner.step(4) && performance.now() - t0 < SLICE_MS);
+      while (!runner.step(1) && performance.now() - t0 < SLICE_MS);
       if (runner.done) setLast(runner.result());
       else handle = setTimeout(tick, 0);
     };
@@ -77,7 +77,7 @@ export function DoorOddsLine({ g, ms, lead, effect, log, className = '' }: { g: 
   const same = !!effect && !!odds && !!now.odds && !updating && !now.updating && shownFigures(odds) === shownFigures(now.odds);
   const tone = odds ? deathTone((odds.death.min + odds.death.max) / 2) : 'muted';
   return (
-    <span className={`small x-door-odds ${updating ? 'x-odds-updating' : ''} ${className}`} aria-busy={updating}>
+    <span className={`small x-door-odds ${odds ? '' : 'x-door-odds-wait'} ${updating ? 'x-odds-updating' : ''} ${className}`} aria-busy={updating}>
       {lead}:{' '}
       {!odds ? (
         'working out the odds…'
@@ -85,7 +85,7 @@ export function DoorOddsLine({ g, ms, lead, effect, log, className = '' }: { g: 
         'the odds stay the same.'
       ) : (
         <>
-          job done <b>{chanceText(shown(odds.goal.min), shown(odds.goal.max))}</b>, <span className={tone === 'muted' ? undefined : tone}>chance of a death <b>{deathPct(odds.death.min, odds.death.max)}</b></span>.
+          job done <b>{chanceText(shown(odds.goal.min), shown(odds.goal.max))}</b>, <span className={`x-door-odds-death ${tone === 'muted' ? '' : tone}`}>chance of a death <b>{deathPct(odds.death.min, odds.death.max)}</b></span>.
         </>
       )}
     </span>
