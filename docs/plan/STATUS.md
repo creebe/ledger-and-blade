@@ -5,7 +5,7 @@
 | 0 | review-tools | merged 2026-12-15 | #30 | 803 routes audited; 86 findings, 31 fixed; 55 reported, to go to an audit-fixes workstream |
 | 1 | polish | ready; rebases after #30 | #32 | adds "Call them back" at door scenes |
 | 1 | dive-facts | ready; rebases after #30 and runs the new reviewers | #29 | 57 story lines on trips; outcomes identical |
-| 1 | arc-design | ready (docs) | #31 | waiting on the owner to pick three central names |
+| 1 | arc-design | merged 2026-12-15 | #31 | names: Roelofs, Sallis, Ferrers |
 | 1b | balance-long | ready | #33 | years 2–4 pressure: license dues, clocks relax, the Crown's payment day |
 | — | audit-fixes | started 2026-12-15 | | the 55 reported findings, including 1 critical and 5 major |
 
