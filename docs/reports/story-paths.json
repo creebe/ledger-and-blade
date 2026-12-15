@@ -8,7 +8,7 @@
   "threads": 14,
   "scenes": 63,
   "routes": 835,
-  "outcomes": 286,
+  "outcomes": 287,
   "combos": 205,
   "stuck": [],
   "unseen": 39
@@ -30012,7 +30012,7 @@
      "id": "coop_box",
      "title": "The Co-op's Money",
      "kind": "story",
-     "file": "src/engine/data/backer-scenes.ts:440",
+     "file": "src/engine/data/backer-scenes.ts:441",
      "trigger": [
       "Weeks 4–8",
       "when opensFor('coop')"
@@ -30066,7 +30066,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 455
+             "line": 456
             }
            ]
           }
@@ -30095,7 +30095,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 462
+             "line": 463
             }
            ]
           }
@@ -30124,7 +30124,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 468
+             "line": 469
             }
            ]
           }
@@ -30163,7 +30163,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 455
+             "line": 456
             }
            ]
           }
@@ -30192,7 +30192,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 462
+             "line": 463
             }
            ]
           }
@@ -30221,7 +30221,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 468
+             "line": 469
             }
            ]
           }
@@ -30260,7 +30260,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 455
+             "line": 456
             }
            ]
           }
@@ -30289,7 +30289,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 462
+             "line": 463
             }
            ]
           }
@@ -30318,7 +30318,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 468
+             "line": 469
             }
            ]
           }
@@ -30332,7 +30332,7 @@
      "id": "coop_cart",
      "title": "The Collectors on the River Steps",
      "kind": "story",
-     "file": "src/engine/data/backer-scenes.ts:476",
+     "file": "src/engine/data/backer-scenes.ts:477",
      "trigger": [
       "Weeks 10–15",
       "after The Co-op's Money (`coop_box`)",
@@ -30387,7 +30387,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 492
+             "line": 493
             }
            ]
           }
@@ -30416,7 +30416,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 498
+             "line": 499
             }
            ]
           }
@@ -30445,7 +30445,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 505
+             "line": 506
             }
            ]
           }
@@ -30484,7 +30484,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 492
+             "line": 493
             }
            ]
           }
@@ -30513,7 +30513,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 498
+             "line": 499
             }
            ]
           }
@@ -30542,7 +30542,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 505
+             "line": 506
             }
            ]
           }
@@ -30583,7 +30583,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 492
+             "line": 493
             }
            ]
           }
@@ -30612,7 +30612,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 498
+             "line": 499
             }
            ]
           }
@@ -30641,7 +30641,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 505
+             "line": 506
             }
            ]
           }
@@ -30655,7 +30655,7 @@
      "id": "coop_meeting",
      "title": "The Co-op's Meeting",
      "kind": "story",
-     "file": "src/engine/data/backer-scenes.ts:513",
+     "file": "src/engine/data/backer-scenes.ts:514",
      "trigger": [
       "Weeks 17–21",
       "after The Collectors on the River Steps (`coop_cart`)",
@@ -30663,6 +30663,7 @@
      ],
      "reads": [
       "@backer",
+      "coop_hire",
       "coop_paid",
       "coop_repaid",
       "coop_snub",
@@ -30689,7 +30690,8 @@
         "@backer": "coop",
         "coop_repaid": true,
         "coop_stayed_out": false,
-        "coop_snub": false
+        "coop_snub": false,
+        "coop_hire": false
        },
        "varies": [
         "coop_paid",
@@ -30716,7 +30718,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 414
+             "line": 415
             }
            ]
           },
@@ -30733,7 +30735,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 421
+             "line": 422
             }
            ]
           },
@@ -30750,7 +30752,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 421
+             "line": 422
             }
            ]
           },
@@ -30766,7 +30768,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 430
+             "line": 431
             }
            ]
           }
@@ -30781,7 +30783,8 @@
         "coop_stood": false,
         "coop_paid": false,
         "coop_stayed_out": true,
-        "coop_snub": false
+        "coop_snub": false,
+        "coop_hire": false
        },
        "truncated": false,
        "outcomes": [
@@ -30804,7 +30807,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 414
+             "line": 415
             }
            ]
           },
@@ -30821,7 +30824,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 421
+             "line": 422
             }
            ]
           },
@@ -30838,7 +30841,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 421
+             "line": 422
             }
            ]
           },
@@ -30854,7 +30857,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 430
+             "line": 431
             }
            ]
           }
@@ -30866,11 +30869,12 @@
        "when": {
         "@backer": "coop",
         "coop_repaid": false,
-        "coop_stayed_out": false
+        "coop_stayed_out": false,
+        "coop_snub": false,
+        "coop_hire": true
        },
        "varies": [
         "coop_paid",
-        "coop_snub",
         "coop_stood"
        ],
        "truncated": false,
@@ -30894,7 +30898,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 414
+             "line": 415
             }
            ]
           },
@@ -30911,7 +30915,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 421
+             "line": 422
             }
            ]
           },
@@ -30928,7 +30932,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 421
+             "line": 422
             }
            ]
           },
@@ -30944,7 +30948,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 430
+             "line": 431
             }
            ]
           }
@@ -30959,7 +30963,8 @@
         "coop_stood": false,
         "coop_paid": false,
         "coop_stayed_out": true,
-        "coop_snub": false
+        "coop_snub": false,
+        "coop_hire": true
        },
        "truncated": false,
        "outcomes": [
@@ -30982,7 +30987,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 414
+             "line": 415
             }
            ]
           },
@@ -30999,7 +31004,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 421
+             "line": 422
             }
            ]
           },
@@ -31016,7 +31021,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 421
+             "line": 422
             }
            ]
           },
@@ -31032,7 +31037,98 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 430
+             "line": 431
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "@backer": "coop",
+        "coop_repaid": false,
+        "coop_stayed_out": false,
+        "coop_snub": true,
+        "coop_hire": false
+       },
+       "varies": [
+        "coop_paid",
+        "coop_stood"
+       ],
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 4,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "coop_meeting/root/c1",
+             "label": "Pay back {owed} silver",
+             "outcome": "chosen",
+             "result": "Nan counts it out to the people who need it most.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 415
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "coop_meeting/root/c2",
+             "label": "Tell them what the guild has done with the money",
+             "outcome": "success",
+             "check": "guile check, difficulty 14",
+             "result": "They hear you out. By the end they are asking which jobs pay best.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 422
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "coop_meeting/root/c2",
+             "label": "Tell them what the guild has done with the money",
+             "outcome": "failure",
+             "check": "guile check, difficulty 14",
+             "result": "They shout you down. Nan takes the money box home.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 422
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "coop_meeting/root/c3",
+             "label": "Leave the meeting",
+             "outcome": "chosen",
+             "result": "Nan tells the room the guild has gone over to the bank.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 431
             }
            ]
           }
@@ -31047,7 +31143,8 @@
         "coop_stood": false,
         "coop_paid": false,
         "coop_stayed_out": true,
-        "coop_snub": true
+        "coop_snub": true,
+        "coop_hire": false
        },
        "truncated": false,
        "outcomes": [
@@ -31070,7 +31167,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 414
+             "line": 415
             }
            ]
           },
@@ -31087,7 +31184,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 421
+             "line": 422
             }
            ]
           },
@@ -31104,7 +31201,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 421
+             "line": 422
             }
            ]
           },
@@ -31120,7 +31217,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 430
+             "line": 431
             }
            ]
           }
@@ -31134,7 +31231,7 @@
      "id": "college_note",
      "title": "What Started the Fire",
      "kind": "story",
-     "file": "src/engine/data/backer-scenes.ts:593",
+     "file": "src/engine/data/backer-scenes.ts:598",
      "trigger": [
       "Weeks 4–8",
       "when opensFor('college')"
@@ -31176,13 +31273,13 @@
              "choice": "college_note/root/c1",
              "label": "Pay for the tests",
              "outcome": "chosen",
-             "result": "\"I'll have results in six weeks,\" she says.",
+             "result": "\"I'll have results in a few months,\" she says.",
              "sets": [
               "college_tests"
              ],
              "clears": [],
              "contracts": [],
-             "line": 606
+             "line": 611
             }
            ]
           }
@@ -31211,7 +31308,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 613
+             "line": 618
             }
            ]
           }
@@ -31225,7 +31322,7 @@
      "id": "college_surety",
      "title": "Amos Is Summoned",
      "kind": "story",
-     "file": "src/engine/data/backer-scenes.ts:621",
+     "file": "src/engine/data/backer-scenes.ts:626",
      "trigger": [
       "Weeks 14–18",
       "after What Started the Fire (`college_note`), Clause Eleven (`plaice_inspection`)",
@@ -31277,7 +31374,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 638
+             "line": 643
             }
            ]
           }
@@ -31308,7 +31405,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 645
+             "line": 650
             }
            ]
           }
@@ -31339,7 +31436,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 645
+             "line": 650
             }
            ]
           },
@@ -31357,7 +31454,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 654
+             "line": 659
             }
            ]
           }
@@ -31395,7 +31492,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 638
+             "line": 643
             }
            ]
           }
@@ -31426,7 +31523,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 645
+             "line": 650
             }
            ]
           }
@@ -31457,7 +31554,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 645
+             "line": 650
             }
            ]
           },
@@ -31475,7 +31572,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 654
+             "line": 659
             }
            ]
           }
@@ -31489,7 +31586,7 @@
      "id": "college_proof",
      "title": "The Stillroom Report",
      "kind": "story",
-     "file": "src/engine/data/backer-scenes.ts:662",
+     "file": "src/engine/data/backer-scenes.ts:667",
      "trigger": [
       "Weeks 18–21",
       "after Amos Is Summoned (`college_surety`)",
@@ -31551,7 +31648,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 576
+             "line": 581
             }
            ]
           },
@@ -31567,7 +31664,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 583
+             "line": 588
             }
            ]
           }
@@ -31608,7 +31705,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 576
+             "line": 581
             }
            ]
           },
@@ -31624,7 +31721,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 583
+             "line": 588
             }
            ]
           }
@@ -31665,7 +31762,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 576
+             "line": 581
             }
            ]
           },
@@ -31681,7 +31778,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 583
+             "line": 588
             }
            ]
           }
@@ -31720,7 +31817,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 576
+             "line": 581
             }
            ]
           },
@@ -31736,7 +31833,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 583
+             "line": 588
             }
            ]
           }
@@ -31775,7 +31872,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 576
+             "line": 581
             }
            ]
           },
@@ -31791,7 +31888,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 583
+             "line": 588
             }
            ]
           }
@@ -31830,7 +31927,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 576
+             "line": 581
             }
            ]
           },
@@ -31846,7 +31943,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 583
+             "line": 588
             }
            ]
           }
@@ -31885,7 +31982,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 576
+             "line": 581
             }
            ]
           },
@@ -31901,7 +31998,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 583
+             "line": 588
             }
            ]
           }
@@ -31940,7 +32037,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 576
+             "line": 581
             }
            ]
           },
@@ -31956,7 +32053,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 583
+             "line": 588
             }
            ]
           }
@@ -31995,7 +32092,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 576
+             "line": 581
             }
            ]
           },
@@ -32011,7 +32108,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 583
+             "line": 588
             }
            ]
           }
