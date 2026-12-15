@@ -127,6 +127,9 @@ export const FACTS = {
   answer_default: 'The Council answered the bank: the Crown stops paying.',
   answer_guild_won: "The answer the guild declared won the vote.",
   answer_guild_lost: "The answer the guild declared lost the vote.",
+  // Act II, part A: the Crown's numbers (act2-2; docs/design/ARC.md §1.6)
+  count_failed: "Failed or let lapse the Treasury's count of the Crown's stores.",
+  fenn_q_lean: 'Asked Fenn which answer to the bank he leans toward.',
 } as const;
 
 /**
@@ -136,7 +139,7 @@ export const FACTS = {
  * scene setting one removes it from here (tests/story.test.ts holds the list honest).
  */
 export const PENDING_FACTS = [
-  'count_done', 'penny_sold_fenn', 'coop_fund_paid', 'fenn_heard',
+  'penny_sold_fenn', 'coop_fund_paid', 'fenn_heard',
   'advice_sell', 'advice_tax', 'advice_debase', 'advice_default', 'advice_none',
   'seats_bought', 'seat_audit_passed', 'treaty_exposed', 'coster_ruined', 'coster_owned', 'coster_left', 'orme_votes_bought',
   'strike_joined', 'strike_broken', 'vorn_carry', 'vorn_promise_broken',
@@ -189,9 +192,10 @@ export const EXCLUSIVE_FACTS: FactId[][] = [
   ['strike_joined', 'strike_broken'],
   ['answer_sell', 'answer_tax', 'answer_debase', 'answer_default'],
   ['answer_guild_won', 'answer_guild_lost'],
+  ['count_done', 'count_failed'],
 ];
 
-export type NpcId = 'vorn' | 'fenn' | 'marta' | 'isbet' | 'dagny' | 'coster' | 'brune' | 'aske' | 'pask' | 'mayne' | 'plaice' | 'jory';
+export type NpcId = 'vorn' | 'fenn' | 'marta' | 'isbet' | 'dagny' | 'coster' | 'brune' | 'aske' | 'pask' | 'mayne' | 'plaice' | 'jory' | 'wren';
 export type NpcStatus = 'alive' | 'dead' | 'gone';
 
 export const NPCS: Record<NpcId, { name: string; role: string; faction: string }> = {
@@ -206,6 +210,7 @@ export const NPCS: Record<NpcId, { name: string; role: string; faction: string }
   pask: { name: 'Wenna Pask', role: 'Runs the low-tide market on the river flats, where things that fell off barges are sold.', faction: 'mudlarks' },
   mayne: { name: 'Captain Rufus Mayne', role: 'Commands the Ninth. He was a sergeant at Cassel Ford. He is always recruiting.', faction: 'ninth' },
   plaice: { name: 'Master Assayer Corwin Plaice', role: 'Runs the Assay Office. He enforces the licensing rules clause by clause.', faction: 'assay' },
+  wren: { name: 'Wren Hobb', role: "Marta's younger daughter. She deals with the people Hobb & Daughters collect from, and gives them time to pay.", faction: 'hobbs' },
   jory: { name: 'Jory Abbot', role: 'The hall\'s clerk. He came with the building and has kept its books through three guildmasters.', faction: 'guild' },
 };
 
@@ -219,6 +224,8 @@ export const STORY_NAMES: string[] = [
   'Ansel', 'Hesketh', 'Harl', 'Moyle', 'Crewe', 'Abner', 'Rudd', 'Tull',
   // the backers' people (data/backer-scenes.ts)
   'Gil', 'Hendry', 'Tobin', 'Moss', 'Matthias', 'Orme', 'Nan', 'Tolley', 'Mirela', 'Dask', 'Amos', 'Kettering',
+  // Act II's minor people (docs/design/ARC.md Appendix B): Marta's youngest daughter, and the lender's alderman
+  'Lotte', 'Joan', 'Pruitt',
 ];
 
 /** Every named character alive, with no opinion of the guild yet. */

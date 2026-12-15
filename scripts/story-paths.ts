@@ -29,7 +29,7 @@ import { SCENES, THREADS, SETTERS, READERS, CONTRACT_BY_ID, ALL_ITEMS, threadSce
 import { CONTRACT_TEMPLATES } from '../src/engine/data/contracts';
 import { EXCLUSIVE_FACTS, FACTS, NPCS } from '../src/engine/data/facts';
 import { BACKERS } from '../src/engine/data/starts';
-import { exploreStory } from './story-check';
+import { exploreAll } from './story-check';
 
 const MAX_PATHS_PER_SCENE = 4000;
 const MAX_SPLITS = 4; // unknown facts split per scene; more are left as conditions
@@ -825,7 +825,8 @@ function contractOfThread(id: string, sceneIds: Set<string>): boolean {
 // Explorer: which combinations real (random-choice) games reach
 // ---------------------------------------------------------------------------
 
-const explorer = exploreStory(EXPLORER_RUNS, EXPLORER_WEEKS);
+// Act I from week 1, and Act II from the week-26 starts (scripts/story-check.ts, exploreAll)
+const explorer = exploreAll(EXPLORER_RUNS, EXPLORER_WEEKS).all;
 function seenIn(st: State): number {
   let n = 0;
   for (const g of explorer.finals) {

@@ -3,6 +3,7 @@ import type { EventChoice, GameState, Member, NpcId } from '../core/types';
 import { PROFESSIONS } from './professions';
 import { CAST_RANDOM, CAST_STORY } from './cast';
 import { BACKER_STORY } from './backer-scenes';
+import { ACT2_STORY } from './act2-scenes';
 import { rosterCap } from '../economy/buildings';
 
 type Txt = string | ((s: GameState, m?: Member) => string);
@@ -533,15 +534,15 @@ const CORE_STORY: EventDef[] = [
       return (
         `Half a year has passed since the Treasury issued your guild license. ${silver}` +
         (people.length ? `\n\n${people.join(' ')}` : '') +
-        "\n\nThis is where the scripted story ends for now. Contracts, rivals, the city council and the Debt carry on. You can keep playing."
+        "\n\nNext year the Crown owes the bank more than it can pay. Lord Treasurer Fenn has asked to see you."
       );
     },
     choices: [{ label: 'Continue', effects: {}, resultText: 'Back to work.' }],
   },
 ];
 
-/** Every Act I beat. Beats whose window closes first are checked first, since only one fires a week. */
-export const STORY_EVENTS: EventDef[] = [...CORE_STORY, ...CAST_STORY, ...BACKER_STORY].sort((a, b) => (a.window?.[1] ?? 0) - (b.window?.[1] ?? 0));
+/** Every story beat (Act I, the backers, Act II). Beats whose window closes first are checked first, since only one fires a week. */
+export const STORY_EVENTS: EventDef[] = [...CORE_STORY, ...CAST_STORY, ...BACKER_STORY, ...ACT2_STORY].sort((a, b) => (a.window?.[1] ?? 0) - (b.window?.[1] ?? 0));
 
 function summonsChoices(s: GameState): EventChoice[] {
   const c: (EventChoice | false)[] = [

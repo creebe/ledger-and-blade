@@ -66,7 +66,50 @@ function rng(seed: number) {
   };
 }
 
-export function exploreStory(runs: number, weeks: number): StoryReport {
+/**
+ * Week-26 starting states for exploring Act II (docs/design/ARC.md §9): games played from week 1 with
+ * random story choices, the same bot and the same story-job dispatching as the explorer, kept at the
+ * start of week 26. `perBacker` games for each of the four backers, so every backer's Act II beat is
+ * reachable. Deterministic and cached; callers get fresh copies.
+ */
+const baseCache = new Map<number, string>();
+export function weekBases(perBacker = 3, week = 26): GameState[] {
+  let json = baseCache.get(perBacker * 1000 + week);
+  if (!json) {
+    const got: Record<string, GameState[]> = {};
+    for (let i = 0; Object.values(got).reduce((n, g) => n + g.length, 0) < perBacker * 4 && i < 400; i++) {
+      const seed = 9000 + i * 7919;
+      const s = newGame(seed);
+      const backer = s.start?.backer ?? 'merchant';
+      if ((got[backer]?.length ?? 0) >= perBacker) continue;
+      const rand = rng(seed ^ 0x51ed27);
+      const chooser = (st: GameState, ev: GameState['pendingEvents'][number]) => {
+        const ok = ev.choices.map((c, i) => ({ c, i })).filter(({ c }) => !canChoose(st, c));
+        return ok.length ? ok[Math.floor(rand() * ok.length)].i : 0;
+      };
+      while (s.week < week && !s.gameOver) {
+        botTurn(s, { minChance: 0.45, chooser });
+        for (const c of s.board.filter((x) => x.story)) {
+          if (rand() > 0.75) continue;
+          const plan = suggestPlan(s, c);
+          if (s.supplies < 30) s.supplies += 20;
+          if (planBlocked(s, c, plan)) continue;
+          dispatchExpedition(s, c.id, plan);
+          resolvePending(s, { minChance: 0.45, chooser });
+        }
+        advanceWeek(s);
+      }
+      if (s.gameOver || s.week !== week) continue;
+      resolvePending(s, { minChance: 0.45, chooser });
+      (got[backer] ??= []).push(s);
+    }
+    json = JSON.stringify(Object.values(got).flat());
+    baseCache.set(perBacker * 1000 + week, json);
+  }
+  return JSON.parse(json) as GameState[];
+}
+
+export function exploreStory(runs: number, weeks: number, opts: { bases?: GameState[] } = {}): StoryReport {
   const report: StoryReport = {
     runs,
     weeks,
@@ -93,7 +136,9 @@ export function exploreStory(runs: number, weeks: number): StoryReport {
 
   for (let run = 0; run < runs; run++) {
     const seed = 5000 + run * 104729;
-    const s = newGame(seed);
+    // from a week-26 base, each run replays it with its own random stream
+    const s: GameState = opts.bases?.length ? { ...structuredClone(opts.bases[run % opts.bases.length]), rng: seed } : newGame(seed);
+    const firstWeek = s.week;
     const rand = rng(seed ^ 0x9e3779b9);
     const setThisRun = new Set<string>();
     const violate = (kind: string, detail: string) => report.violations.push({ seed, week: s.week, kind, detail });
@@ -151,6 +196,7 @@ export function exploreStory(runs: number, weeks: number): StoryReport {
       return pick.i;
     };
 
+    const horizon = firstWeek - 1 + weeks;
     for (let w = 0; w < weeks && !s.gameOver; w++) {
       const before = new Set(s.pendingEvents.map((e) => e.uid));
       botTurn(s, { minChance: 0.45, chooser });
@@ -210,14 +256,14 @@ export function exploreStory(runs: number, weeks: number): StoryReport {
       if (e) checkText(`codex ${id}`, `${e.text} ${e.source(s)}`);
     }
     // story beats charter (week 1) fires inside newGame, count it
-    if (s.eventWeeks.charter === 1 && !report.beats.charter.weeks.includes(-run - 1)) {
+    if (!opts.bases && s.eventWeeks.charter === 1 && !report.beats.charter.weeks.includes(-run - 1)) {
       report.beats.charter.fired++;
       report.beats.charter.weeks.push(1);
     }
     const lastWeek = s.gameOver ? s.gameOver.week : s.week;
-    for (let w = 1; w <= lastWeek; w++) report.reached[w] = (report.reached[w] ?? 0) + 1;
+    for (let w = firstWeek; w <= lastWeek; w++) report.reached[w] = (report.reached[w] ?? 0) + 1;
     for (const def of STORY_EVENTS) {
-      const end = Math.min(def.window?.[1] ?? 1, weeks);
+      const end = Math.min(def.window?.[1] ?? 1, horizon);
       if (s.eventWeeks[def.id] !== undefined || lastWeek > end) report.beats[def.id].eligible++;
     }
     const end = s.gameOver ? `guild fell first (${s.gameOver.reason})` : s.flags.silver_delivered ? 'delivered' : s.flags.silver_abandoned ? 'abandoned' : s.flags.silver_lost ? 'lost' : s.flags.silver_declined ? 'declined (Hobbs carried it)' : 'unresolved';
@@ -234,12 +280,61 @@ export function exploreStory(runs: number, weeks: number): StoryReport {
   return report;
 }
 
+/** The first week of Act II's beats: they are judged by the games that start from week-26 bases. */
+export const ACT2_FROM = 27;
+
+/**
+ * One report from two explorations: `early` from week 1 (Act I and the backers) and `late` from
+ * the week-26 bases (Act II). Beats that open in week 27 or later take the late run's numbers;
+ * facts, nodes and choices are the union of both.
+ */
+export function mergeReports(early: StoryReport, late: StoryReport): StoryReport {
+  const lateBeat = (id: string) => (STORY_EVENTS.find((e) => e.id === id)?.window?.[0] ?? 1) >= ACT2_FROM;
+  const r: StoryReport = {
+    ...early,
+    runs: early.runs,
+    violations: [...early.violations, ...late.violations],
+    beats: Object.fromEntries(Object.keys(early.beats).map((id) => [id, lateBeat(id) ? late.beats[id] : early.beats[id]])),
+    nodesVisited: { ...early.nodesVisited },
+    choicesTaken: { ...early.choicesTaken },
+    factsSet: { ...early.factsSet },
+    factsRead: new Set([...early.factsRead, ...late.factsRead]),
+    finals: [...early.finals, ...late.finals],
+    fired: { ...early.fired },
+    jobsAtFiring: { ...early.jobsAtFiring },
+    codexUnlocked: { ...early.codexUnlocked },
+  };
+  for (const [id, ns] of Object.entries(late.nodesVisited)) r.nodesVisited[id] = new Set([...(r.nodesVisited[id] ?? []), ...ns]);
+  for (const [k, cs] of Object.entries(late.choicesTaken)) for (const [l, n] of Object.entries(cs)) (r.choicesTaken[k] ??= {})[l] = (r.choicesTaken[k][l] ?? 0) + n;
+  // a fact first set in Act II is counted as a share of the Act II games, scaled to the week-1 run count
+  for (const [f, n] of Object.entries(late.factsSet)) if (!(f in early.factsSet)) r.factsSet[f] = Math.round((n * early.runs) / late.runs);
+  for (const [f, n] of Object.entries(late.fired)) r.fired[f] = (r.fired[f] ?? 0) + n;
+  for (const [f, n] of Object.entries(late.codexUnlocked)) r.codexUnlocked[f] = Math.max(r.codexUnlocked[f] ?? 0, n);
+  for (const [id, js] of Object.entries(late.jobsAtFiring)) for (const [j, n] of Object.entries(js)) (r.jobsAtFiring[id] ??= {})[j] = (r.jobsAtFiring[id][j] ?? 0) + n;
+  const setAnywhere = new Set(Object.keys(r.factsSet));
+  const pending = PENDING_FACTS as readonly string[];
+  r.readNeverSet = [...r.factsRead].filter((f) => !setAnywhere.has(f) && !pending.includes(f));
+  r.neverSet = Object.keys(FACTS).filter((f) => !setAnywhere.has(f) && !pending.includes(f));
+  r.pendingSet = PENDING_FACTS.filter((f) => setAnywhere.has(f));
+  r.neverLearned = early.neverLearned.filter((id) => !late.codexUnlocked[id]);
+  r.unreachedNodes = [];
+  for (const def of STORY_EVENTS) for (const n of ['root', ...Object.keys(def.nodes ?? {})]) if (!r.nodesVisited[def.id]?.has(n)) r.unreachedNodes.push(`${def.id}/${n}`);
+  return r;
+}
+
+/** The whole story checker: Act I from week 1, Act II from the week-26 bases (to week 56 by default). */
+export function exploreAll(runs = 400, weeks = 30, lateRuns = 240, lateWeeks = 31): { early: StoryReport; late: StoryReport; all: StoryReport } {
+  const early = exploreStory(runs, weeks);
+  const late = exploreStory(lateRuns, lateWeeks, { bases: weekBases(3) });
+  return { early, late, all: mergeReports(early, late) };
+}
+
 const median = (xs: number[]) => (xs.length ? [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)] : NaN);
 
 export function reportMarkdown(r: StoryReport): string {
   const L: string[] = [];
   L.push('# Story coverage report', '');
-  L.push(`Generated by \`npm run story\`: ${r.runs} games × ${r.weeks} weeks, random story choices, careful management bot.`, '');
+  L.push(`Generated by \`npm run story\`: ${r.runs} games × ${r.weeks} weeks from week 1, plus Act II games from twelve week-26 starts (three per backer) to week 56; random story choices, careful management bot. Beats that open in week ${ACT2_FROM} or later are counted in the Act II games.`, '');
   L.push(`## Problems: ${r.violations.length}`, '');
   if (!r.violations.length) L.push('None found.', '');
   const byKind: Record<string, Violation[]> = {};

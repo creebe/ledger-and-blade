@@ -11,7 +11,7 @@ import { stageOfFeud } from '../rivals/war';
 import { freshDates, scheduleDates } from '../story/dates';
 import { migrateToExpeditions } from '../expeditions/migrate';
 
-export const SAVE_VERSION = 18;
+export const SAVE_VERSION = 19;
 
 /** Upgrade older saves in place. Returns null if the save can't be used. */
 export function migrateSave(g: GameState): GameState | null {
@@ -108,6 +108,11 @@ export function migrateSave(g: GameState): GameState | null {
     g.council.seats = { ...START_SEATS };
     g.crownPayments = [];
     g.version = 18;
+  }
+  if (g.version === 18) {
+    // act2-2 tracks Wren Hobb, Marta's younger daughter (docs/design/ARC.md M11): alive, with no opinion of the guild yet
+    g.npcs.wren = g.npcs.wren ?? { status: 'alive', attitude: 0 };
+    g.version = 19;
   }
   return g.version === SAVE_VERSION ? g : null;
 }

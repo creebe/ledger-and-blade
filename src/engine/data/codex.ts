@@ -332,6 +332,8 @@ export const CRIER: CrierLine[] = [
   { id: 'ice', text: 'Ice has formed on the river chain. Supplies cost more in winter.', when: (s) => ((s.week - 1) % 48) >= 36 },
   { id: 'fair', text: "The summer wool fair at Harrowmere is smaller than last year, because the buyers from the coast stayed away.", when: (s) => ((s.week - 1) % 48) >= 12 && ((s.week - 1) % 48) < 24 },
   { id: 'default_talk', text: 'Since the missed payment, every tavern argument ends with the same question: what will the bank take first?', when: (s) => !!s.flags.silver_lost, weight: 3 },
+  // Act II: what the guild's choices set in motion, until the scene that pays them off
+  { id: 'count_failed', text: "Ostrander's clerks on the Quays say the Treasury can't count its own stores. Fenn will take figures from before the war to the Council.", when: (s) => !!s.flags.count_failed, weight: 3, once: true },
   { id: 'paid_talk', text: "People are still talking about the silver reaching the coast. Someone has written a popular song about it.", when: (s) => !!s.flags.silver_delivered, weight: 3, once: true },
 ];
 
