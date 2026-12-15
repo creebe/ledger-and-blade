@@ -7390,7 +7390,7 @@ The scene does not fire: its trigger ((opensFor('veterans'))) is false here. Tha
     - choice "Refuse" at `root` shown only if not (vets_share) and (vets_shut)
     - choice "Take their 60 silver off the loan" at `root` shown only if not (vets_share) and not (vets_shut) and owesLoan(s)
     - …and 2 more places in it
-  - scene The Old Soldiers Count Heads (`vets_muster`)
+  - scene The Old Soldiers Offer to Fight (`vets_muster`)
     - text at `root`: [IF vets_shut]  Tobin Moss comes to the hall alone. Gil Hendry stopped speaking for the guild when you told him it was yours to run.  [ELSE]  Gil Hendry comes to the hall with Tobin Moss.  [END]
     - text at `root`: [IF vets_shut]  Tobin  [ELSE]  Gil  [END]
     - choice "Ask them to be ready": [IF vets_shut]  Tobin  [ELSE]  Gil  [END]
@@ -7481,7 +7481,7 @@ The scene does not fire: its trigger ((backedBy('veterans'))) is false here. Tha
   - scene The Old Soldiers' Half Year (`vets_year`)
     - text at `root`: [IF vets_pensions_paid]  The pension money reached every soldier at the Kettle. The Treasury's muster clerk has told his office who carried it.  [IF vets_pensions_lost]  The old soldiers at the Kettle still talk about the pension chest your people lost.  [ELSE]  [IF vets_pensions_skipped] The Treasury guard carried the pensions in the end. [END]  [END]
     - choice "Ask them to speak for the guild at the Treasury": [IF (vets_pensions_paid)]  Treasury +7, Influence +2 (the muster clerk remembers the pensions).  [ELSE]  Treasury +5, Influence +1.  [END]
-  - scene The Old Soldiers Count Heads (`vets_muster`)
+  - scene The Old Soldiers Offer to Fight (`vets_muster`)
     - text at `root`: [IF vets_pensions_paid]  "The men at the Kettle remember who carried their pensions."  [END]
   - expedition line "expedition line vets_pensions_paid" (`vets_pensions_paid`)
     - trip line at setout (pellam, varrow): "The squad passes the Copper Kettle, where the guild paid out the Cassel Ford pensions to Gil Hendry's old comrades."
@@ -8681,7 +8681,7 @@ The scene does not fire: its trigger ((backedBy('veterans'))) is false here. Tha
 **What the facts this scene sets change later** (`vets_year`):
 
 - `vets_owed` changes:
-  - scene The Old Soldiers Count Heads (`vets_muster`)
+  - scene The Old Soldiers Offer to Fight (`vets_muster`)
     - text at `root`: [IF vets_owed]  "The guild still owes the four of us. If you want the men ready, you pay for their kit and something toward that debt."  [END]
     - choice "Ask them to be ready" at `root` shown only if vets_owed
     - choice "Ask them to be ready" at `root` shown only if not (vets_owed)
@@ -10235,7 +10235,7 @@ The scene does not fire: its trigger ((backedBy('college'))) is false here. That
 - **You choose:** Refuse to pay · _[IF assayActive(s)] Assay Office feud +12.[IF (college_bond ? 30 : 0)] +30 silver: the Assay Office returns half of Amos's bond. [END] [ELSE] Heat +4.[IF (college_bond ? 30 : 0)] +30 silver: the Assay Office returns half of Amos's bond. [END] [END]_ · `college_proof/root/c6`
   - **Result:** The clerk writes down your refusal and takes the still with him.
 
-### 11.14 The Old Soldiers Count Heads (`vets_muster`)
+### 11.14 The Old Soldiers Offer to Fight (`vets_muster`)
 
 Story beat · src/engine/data/act2-scenes.ts:269 · **When:** Weeks 40–56; after The Old Soldiers' Half Year (`vets_year`), The Crown Can't Pay (`fenn_numbers`); when backedBy('veterans').
 
@@ -10978,17 +10978,17 @@ Story beat · src/engine/data/act2-scenes.ts:42 · **When:** Weeks 30–36; afte
 
 *Opening, Lord Treasurer Fenn:*
 
-> Lord Treasurer Fenn comes to Tallow Street. He apologizes for coming without warning.
+> Lord Treasurer Fenn comes to Tallow Street.
 >
 >  "The payment you carried to Port Anselm bought the Crown this year," he says. "It won't buy us the next one." 
 >
 >  "You sit at the Treasury's table, so you have seen some of these figures." 
 >
-> "Next year the Crown owes the bank four payments. Together they come to more than the Crown will take in all year. The Council will choose how we answer the bank at the summer vote next year."
+> "Next year the Crown owes the bank four payments. Together they come to more than the Crown will take in all year. The Council will vote next summer on how the Crown answers the bank. That vote is called the Crown's Answer."
 >
-> "There are four answers. We can sell what the Crown still owns: the chain house on the river, the Crown mills, and the Treasury's buildings on Quay Street. We can tax every household in Varrow. We can put less silver in the penny and pay the bank in more pennies. Or we can stop paying, and the treaty lets the bank collect however it likes."
+> "There are four answers. We can sell what the Crown still owns: the chain house that works the river chain, the Crown mills, and the Treasury's buildings on Quay Street. We can tax every household in Varrow. We can put less silver in the penny and pay the bank in more pennies. Or we can stop paying, and the treaty lets the bank collect however it likes."
 >
-> "Before the Council votes, I need to know what the Crown still holds. Our bonded stores on the Quays were last counted before the war. I want them counted at night, before the bank's clerks hear about it and put their own figure on them."
+> "I'm sorry to ask this of you. Before the Council votes, I need to know what the Crown still holds. The Crown keeps grain, wool and salt in its bonded stores, the warehouses on the river Quays. They were last counted before the war. I want them counted at night, before the bank's clerks hear about it and put their own figure on them."
 
 4 routes, 2 outcomes.
 
@@ -11007,16 +11007,16 @@ Story beat · src/engine/data/act2-scenes.ts:42 · **When:** Weeks 30–36; afte
 
 > [IF cointrust clock >= 45] "People still trust the penny. I would put less silver in it and pay the bank in more pennies. Prices would rise a little for everyone." [ELSE] "People already distrust the penny, so I can't thin it any further. I would tax every household. The Lower Town would pay most of it." [END]
 >
-> "I'll decide when the Answer is posted next summer, and it depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
+> "I'll make up my mind before the Council votes on the Answer next summer. It depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
 
 - **You choose:** We'll count the stores for you. · _Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/lean/c1`
   - **Result:** "Thank you. The keys will be at the Treasury door. Please go at night."
   - **Effects:** adds contract The Crown's Bonded Stores (`treasury_count`)
 
-*Story contract The Crown's Bonded Stores (`treasury_count`):* The Crown keeps grain, wool and salt in bonded stores on the Quays. They were last counted before the war. Fenn wants a true count before the Council votes on how to answer the bank. Do it at night: Ostrander's toll-men watch the Quays, and the bank would put its own figure on anything it finds.
+*Story contract The Crown's Bonded Stores (`treasury_count`):* The Crown keeps grain, wool and salt in its bonded stores, the warehouses on the river Quays. They were last counted before the war. Fenn wants a true count before the Council votes on how to answer the bank. Do it at night: Ostrander's toll-men watch the Quays, and the bank would put its own figure on anything it finds.
 - Done: sets `count_done`.
 - Failed: sets `count_failed`.
-- Never sent: sets `count_failed`. Player reads: **The stores went uncounted.** You sent no one to the Quays. Fenn will go to the Council with the Treasury's old figures from before the war.
+- Never sent: sets `count_failed`. Player reads: **The stores went uncounted.** The time for the count ran out. Fenn will go to the Council with the Treasury's old figures from before the war.
 
 Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 
@@ -11029,7 +11029,7 @@ Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 
 > [IF cointrust clock >= 45] "People still trust the penny. I would put less silver in it and pay the bank in more pennies. Prices would rise a little for everyone." [ELSE] "People already distrust the penny, so I can't thin it any further. I would tax every household. The Lower Town would pay most of it." [END]
 >
-> "I'll decide when the Answer is posted next summer, and it depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
+> "I'll make up my mind before the Council votes on the Answer next summer. It depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
 
 - **You choose:** The guild will speak when the Council votes. · _Fenn +2. No job._ · `fenn_numbers/lean/c3`
   - **Result:** "Of course. I'll be glad to hear from you then."
@@ -11045,15 +11045,15 @@ Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 
 *Opening, Lord Treasurer Fenn:*
 
-> Lord Treasurer Fenn comes to Tallow Street. He apologizes for coming without warning.
+> Lord Treasurer Fenn comes to Tallow Street.
 >
 >  "The payment you carried to Port Anselm bought the Crown this year," he says. "It won't buy us the next one." 
 >
-> "Next year the Crown owes the bank four payments. Together they come to more than the Crown will take in all year. The Council will choose how we answer the bank at the summer vote next year."
+> "Next year the Crown owes the bank four payments. Together they come to more than the Crown will take in all year. The Council will vote next summer on how the Crown answers the bank. That vote is called the Crown's Answer."
 >
-> "There are four answers. We can sell what the Crown still owns: the chain house on the river, the Crown mills, and the Treasury's buildings on Quay Street. We can tax every household in Varrow. We can put less silver in the penny and pay the bank in more pennies. Or we can stop paying, and the treaty lets the bank collect however it likes."
+> "There are four answers. We can sell what the Crown still owns: the chain house that works the river chain, the Crown mills, and the Treasury's buildings on Quay Street. We can tax every household in Varrow. We can put less silver in the penny and pay the bank in more pennies. Or we can stop paying, and the treaty lets the bank collect however it likes."
 >
-> "Before the Council votes, I need to know what the Crown still holds. Our bonded stores on the Quays were last counted before the war. I want them counted at night, before the bank's clerks hear about it and put their own figure on them."
+> "I'm sorry to ask this of you. Before the Council votes, I need to know what the Crown still holds. The Crown keeps grain, wool and salt in its bonded stores, the warehouses on the river Quays. They were last counted before the war. I want them counted at night, before the bank's clerks hear about it and put their own figure on them."
 
 4 routes, 2 outcomes.
 
@@ -11072,16 +11072,16 @@ Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 
 > [IF cointrust clock >= 45] "People still trust the penny. I would put less silver in it and pay the bank in more pennies. Prices would rise a little for everyone." [ELSE] "People already distrust the penny, so I can't thin it any further. I would tax every household. The Lower Town would pay most of it." [END]
 >
-> "I'll decide when the Answer is posted next summer, and it depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
+> "I'll make up my mind before the Council votes on the Answer next summer. It depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
 
 - **You choose:** We'll count the stores for you. · _Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/lean/c1`
   - **Result:** "Thank you. The keys will be at the Treasury door. Please go at night."
   - **Effects:** adds contract The Crown's Bonded Stores (`treasury_count`)
 
-*Story contract The Crown's Bonded Stores (`treasury_count`):* The Crown keeps grain, wool and salt in bonded stores on the Quays. They were last counted before the war. Fenn wants a true count before the Council votes on how to answer the bank. Do it at night: Ostrander's toll-men watch the Quays, and the bank would put its own figure on anything it finds.
+*Story contract The Crown's Bonded Stores (`treasury_count`):* The Crown keeps grain, wool and salt in its bonded stores, the warehouses on the river Quays. They were last counted before the war. Fenn wants a true count before the Council votes on how to answer the bank. Do it at night: Ostrander's toll-men watch the Quays, and the bank would put its own figure on anything it finds.
 - Done: sets `count_done`.
 - Failed: sets `count_failed`.
-- Never sent: sets `count_failed`. Player reads: **The stores went uncounted.** You sent no one to the Quays. Fenn will go to the Council with the Treasury's old figures from before the war.
+- Never sent: sets `count_failed`. Player reads: **The stores went uncounted.** The time for the count ran out. Fenn will go to the Council with the Treasury's old figures from before the war.
 
 Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 
@@ -11094,7 +11094,7 @@ Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 
 > [IF cointrust clock >= 45] "People still trust the penny. I would put less silver in it and pay the bank in more pennies. Prices would rise a little for everyone." [ELSE] "People already distrust the penny, so I can't thin it any further. I would tax every household. The Lower Town would pay most of it." [END]
 >
-> "I'll decide when the Answer is posted next summer, and it depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
+> "I'll make up my mind before the Council votes on the Answer next summer. It depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
 
 - **You choose:** The guild will speak when the Council votes. · _Fenn +2. No job._ · `fenn_numbers/lean/c3`
   - **Result:** "Of course. I'll be glad to hear from you then."
@@ -11110,17 +11110,17 @@ Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 
 *Opening, Lord Treasurer Fenn:*
 
-> Lord Treasurer Fenn comes to Tallow Street. He apologizes for coming without warning.
+> Lord Treasurer Fenn comes to Tallow Street.
 >
 >  "We have already missed one payment," he says. "The bank will want an answer from us sooner than I would like." 
 >
 >  "You sit at the Treasury's table, so you have seen some of these figures." 
 >
-> "Next year the Crown owes the bank four payments. Together they come to more than the Crown will take in all year. The Council will choose how we answer the bank at the summer vote next year."
+> "Next year the Crown owes the bank four payments. Together they come to more than the Crown will take in all year. The Council will vote next summer on how the Crown answers the bank. That vote is called the Crown's Answer."
 >
-> "There are four answers. We can sell what the Crown still owns: the chain house on the river, the Crown mills, and the Treasury's buildings on Quay Street. We can tax every household in Varrow. We can put less silver in the penny and pay the bank in more pennies. Or we can stop paying, and the treaty lets the bank collect however it likes."
+> "There are four answers. We can sell what the Crown still owns: the chain house that works the river chain, the Crown mills, and the Treasury's buildings on Quay Street. We can tax every household in Varrow. We can put less silver in the penny and pay the bank in more pennies. Or we can stop paying, and the treaty lets the bank collect however it likes."
 >
-> "Before the Council votes, I need to know what the Crown still holds. Our bonded stores on the Quays were last counted before the war. I want them counted at night, before the bank's clerks hear about it and put their own figure on them."
+> "I'm sorry to ask this of you. Before the Council votes, I need to know what the Crown still holds. The Crown keeps grain, wool and salt in its bonded stores, the warehouses on the river Quays. They were last counted before the war. I want them counted at night, before the bank's clerks hear about it and put their own figure on them."
 
 4 routes, 2 outcomes.
 
@@ -11139,16 +11139,16 @@ Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 
 > "We have already missed a payment, so we have no time for anything slow. I would sell what the Crown still owns." 
 >
-> "I'll decide when the Answer is posted next summer, and it depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
+> "I'll make up my mind before the Council votes on the Answer next summer. It depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
 
 - **You choose:** We'll count the stores for you. · _Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/lean/c1`
   - **Result:** "Thank you. The keys will be at the Treasury door. Please go at night."
   - **Effects:** adds contract The Crown's Bonded Stores (`treasury_count`)
 
-*Story contract The Crown's Bonded Stores (`treasury_count`):* The Crown keeps grain, wool and salt in bonded stores on the Quays. They were last counted before the war. Fenn wants a true count before the Council votes on how to answer the bank. Do it at night: Ostrander's toll-men watch the Quays, and the bank would put its own figure on anything it finds.
+*Story contract The Crown's Bonded Stores (`treasury_count`):* The Crown keeps grain, wool and salt in its bonded stores, the warehouses on the river Quays. They were last counted before the war. Fenn wants a true count before the Council votes on how to answer the bank. Do it at night: Ostrander's toll-men watch the Quays, and the bank would put its own figure on anything it finds.
 - Done: sets `count_done`.
 - Failed: sets `count_failed`.
-- Never sent: sets `count_failed`. Player reads: **The stores went uncounted.** You sent no one to the Quays. Fenn will go to the Council with the Treasury's old figures from before the war.
+- Never sent: sets `count_failed`. Player reads: **The stores went uncounted.** The time for the count ran out. Fenn will go to the Council with the Treasury's old figures from before the war.
 
 Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 
@@ -11161,7 +11161,7 @@ Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 
 > "We have already missed a payment, so we have no time for anything slow. I would sell what the Crown still owns." 
 >
-> "I'll decide when the Answer is posted next summer, and it depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
+> "I'll make up my mind before the Council votes on the Answer next summer. It depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
 
 - **You choose:** The guild will speak when the Council votes. · _Fenn +2. No job._ · `fenn_numbers/lean/c3`
   - **Result:** "Of course. I'll be glad to hear from you then."
@@ -11177,15 +11177,15 @@ Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 
 *Opening, Lord Treasurer Fenn:*
 
-> Lord Treasurer Fenn comes to Tallow Street. He apologizes for coming without warning.
+> Lord Treasurer Fenn comes to Tallow Street.
 >
 >  "We have already missed one payment," he says. "The bank will want an answer from us sooner than I would like." 
 >
-> "Next year the Crown owes the bank four payments. Together they come to more than the Crown will take in all year. The Council will choose how we answer the bank at the summer vote next year."
+> "Next year the Crown owes the bank four payments. Together they come to more than the Crown will take in all year. The Council will vote next summer on how the Crown answers the bank. That vote is called the Crown's Answer."
 >
-> "There are four answers. We can sell what the Crown still owns: the chain house on the river, the Crown mills, and the Treasury's buildings on Quay Street. We can tax every household in Varrow. We can put less silver in the penny and pay the bank in more pennies. Or we can stop paying, and the treaty lets the bank collect however it likes."
+> "There are four answers. We can sell what the Crown still owns: the chain house that works the river chain, the Crown mills, and the Treasury's buildings on Quay Street. We can tax every household in Varrow. We can put less silver in the penny and pay the bank in more pennies. Or we can stop paying, and the treaty lets the bank collect however it likes."
 >
-> "Before the Council votes, I need to know what the Crown still holds. Our bonded stores on the Quays were last counted before the war. I want them counted at night, before the bank's clerks hear about it and put their own figure on them."
+> "I'm sorry to ask this of you. Before the Council votes, I need to know what the Crown still holds. The Crown keeps grain, wool and salt in its bonded stores, the warehouses on the river Quays. They were last counted before the war. I want them counted at night, before the bank's clerks hear about it and put their own figure on them."
 
 4 routes, 2 outcomes.
 
@@ -11204,16 +11204,16 @@ Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 
 > "We have already missed a payment, so we have no time for anything slow. I would sell what the Crown still owns." 
 >
-> "I'll decide when the Answer is posted next summer, and it depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
+> "I'll make up my mind before the Council votes on the Answer next summer. It depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
 
 - **You choose:** We'll count the stores for you. · _Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/lean/c1`
   - **Result:** "Thank you. The keys will be at the Treasury door. Please go at night."
   - **Effects:** adds contract The Crown's Bonded Stores (`treasury_count`)
 
-*Story contract The Crown's Bonded Stores (`treasury_count`):* The Crown keeps grain, wool and salt in bonded stores on the Quays. They were last counted before the war. Fenn wants a true count before the Council votes on how to answer the bank. Do it at night: Ostrander's toll-men watch the Quays, and the bank would put its own figure on anything it finds.
+*Story contract The Crown's Bonded Stores (`treasury_count`):* The Crown keeps grain, wool and salt in its bonded stores, the warehouses on the river Quays. They were last counted before the war. Fenn wants a true count before the Council votes on how to answer the bank. Do it at night: Ostrander's toll-men watch the Quays, and the bank would put its own figure on anything it finds.
 - Done: sets `count_done`.
 - Failed: sets `count_failed`.
-- Never sent: sets `count_failed`. Player reads: **The stores went uncounted.** You sent no one to the Quays. Fenn will go to the Council with the Treasury's old figures from before the war.
+- Never sent: sets `count_failed`. Player reads: **The stores went uncounted.** The time for the count ran out. Fenn will go to the Council with the Treasury's old figures from before the war.
 
 Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 
@@ -11226,7 +11226,7 @@ Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 
 > "We have already missed a payment, so we have no time for anything slow. I would sell what the Crown still owns." 
 >
-> "I'll decide when the Answer is posted next summer, and it depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
+> "I'll make up my mind before the Council votes on the Answer next summer. It depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
 
 - **You choose:** The guild will speak when the Council votes. · _Fenn +2. No job._ · `fenn_numbers/lean/c3`
   - **Result:** "Of course. I'll be glad to hear from you then."
@@ -11242,17 +11242,17 @@ Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 
 *Opening, Lord Treasurer Fenn:*
 
-> Lord Treasurer Fenn comes to Tallow Street. He apologizes for coming without warning.
+> Lord Treasurer Fenn comes to Tallow Street.
 >
 >  "Hobb & Daughters carried the last payment," he says. "Some of it went missing on the road, and the Treasury made up the difference." 
 >
 >  "You sit at the Treasury's table, so you have seen some of these figures." 
 >
-> "Next year the Crown owes the bank four payments. Together they come to more than the Crown will take in all year. The Council will choose how we answer the bank at the summer vote next year."
+> "Next year the Crown owes the bank four payments. Together they come to more than the Crown will take in all year. The Council will vote next summer on how the Crown answers the bank. That vote is called the Crown's Answer."
 >
-> "There are four answers. We can sell what the Crown still owns: the chain house on the river, the Crown mills, and the Treasury's buildings on Quay Street. We can tax every household in Varrow. We can put less silver in the penny and pay the bank in more pennies. Or we can stop paying, and the treaty lets the bank collect however it likes."
+> "There are four answers. We can sell what the Crown still owns: the chain house that works the river chain, the Crown mills, and the Treasury's buildings on Quay Street. We can tax every household in Varrow. We can put less silver in the penny and pay the bank in more pennies. Or we can stop paying, and the treaty lets the bank collect however it likes."
 >
-> "Before the Council votes, I need to know what the Crown still holds. Our bonded stores on the Quays were last counted before the war. I want them counted at night, before the bank's clerks hear about it and put their own figure on them."
+> "I'm sorry to ask this of you. Before the Council votes, I need to know what the Crown still holds. The Crown keeps grain, wool and salt in its bonded stores, the warehouses on the river Quays. They were last counted before the war. I want them counted at night, before the bank's clerks hear about it and put their own figure on them."
 
 4 routes, 2 outcomes.
 
@@ -11271,16 +11271,16 @@ Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 
 > [IF cointrust clock >= 45] "People still trust the penny. I would put less silver in it and pay the bank in more pennies. Prices would rise a little for everyone." [ELSE] "People already distrust the penny, so I can't thin it any further. I would tax every household. The Lower Town would pay most of it." [END]
 >
-> "I'll decide when the Answer is posted next summer, and it depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
+> "I'll make up my mind before the Council votes on the Answer next summer. It depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
 
 - **You choose:** We'll count the stores for you. · _Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/lean/c1`
   - **Result:** "Thank you. The keys will be at the Treasury door. Please go at night."
   - **Effects:** adds contract The Crown's Bonded Stores (`treasury_count`)
 
-*Story contract The Crown's Bonded Stores (`treasury_count`):* The Crown keeps grain, wool and salt in bonded stores on the Quays. They were last counted before the war. Fenn wants a true count before the Council votes on how to answer the bank. Do it at night: Ostrander's toll-men watch the Quays, and the bank would put its own figure on anything it finds.
+*Story contract The Crown's Bonded Stores (`treasury_count`):* The Crown keeps grain, wool and salt in its bonded stores, the warehouses on the river Quays. They were last counted before the war. Fenn wants a true count before the Council votes on how to answer the bank. Do it at night: Ostrander's toll-men watch the Quays, and the bank would put its own figure on anything it finds.
 - Done: sets `count_done`.
 - Failed: sets `count_failed`.
-- Never sent: sets `count_failed`. Player reads: **The stores went uncounted.** You sent no one to the Quays. Fenn will go to the Council with the Treasury's old figures from before the war.
+- Never sent: sets `count_failed`. Player reads: **The stores went uncounted.** The time for the count ran out. Fenn will go to the Council with the Treasury's old figures from before the war.
 
 Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 
@@ -11293,7 +11293,7 @@ Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 
 > [IF cointrust clock >= 45] "People still trust the penny. I would put less silver in it and pay the bank in more pennies. Prices would rise a little for everyone." [ELSE] "People already distrust the penny, so I can't thin it any further. I would tax every household. The Lower Town would pay most of it." [END]
 >
-> "I'll decide when the Answer is posted next summer, and it depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
+> "I'll make up my mind before the Council votes on the Answer next summer. It depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
 
 - **You choose:** The guild will speak when the Council votes. · _Fenn +2. No job._ · `fenn_numbers/lean/c3`
   - **Result:** "Of course. I'll be glad to hear from you then."
@@ -11309,15 +11309,15 @@ Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 
 *Opening, Lord Treasurer Fenn:*
 
-> Lord Treasurer Fenn comes to Tallow Street. He apologizes for coming without warning.
+> Lord Treasurer Fenn comes to Tallow Street.
 >
 >  "Hobb & Daughters carried the last payment," he says. "Some of it went missing on the road, and the Treasury made up the difference." 
 >
-> "Next year the Crown owes the bank four payments. Together they come to more than the Crown will take in all year. The Council will choose how we answer the bank at the summer vote next year."
+> "Next year the Crown owes the bank four payments. Together they come to more than the Crown will take in all year. The Council will vote next summer on how the Crown answers the bank. That vote is called the Crown's Answer."
 >
-> "There are four answers. We can sell what the Crown still owns: the chain house on the river, the Crown mills, and the Treasury's buildings on Quay Street. We can tax every household in Varrow. We can put less silver in the penny and pay the bank in more pennies. Or we can stop paying, and the treaty lets the bank collect however it likes."
+> "There are four answers. We can sell what the Crown still owns: the chain house that works the river chain, the Crown mills, and the Treasury's buildings on Quay Street. We can tax every household in Varrow. We can put less silver in the penny and pay the bank in more pennies. Or we can stop paying, and the treaty lets the bank collect however it likes."
 >
-> "Before the Council votes, I need to know what the Crown still holds. Our bonded stores on the Quays were last counted before the war. I want them counted at night, before the bank's clerks hear about it and put their own figure on them."
+> "I'm sorry to ask this of you. Before the Council votes, I need to know what the Crown still holds. The Crown keeps grain, wool and salt in its bonded stores, the warehouses on the river Quays. They were last counted before the war. I want them counted at night, before the bank's clerks hear about it and put their own figure on them."
 
 4 routes, 2 outcomes.
 
@@ -11336,16 +11336,16 @@ Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 
 > [IF cointrust clock >= 45] "People still trust the penny. I would put less silver in it and pay the bank in more pennies. Prices would rise a little for everyone." [ELSE] "People already distrust the penny, so I can't thin it any further. I would tax every household. The Lower Town would pay most of it." [END]
 >
-> "I'll decide when the Answer is posted next summer, and it depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
+> "I'll make up my mind before the Council votes on the Answer next summer. It depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
 
 - **You choose:** We'll count the stores for you. · _Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/lean/c1`
   - **Result:** "Thank you. The keys will be at the Treasury door. Please go at night."
   - **Effects:** adds contract The Crown's Bonded Stores (`treasury_count`)
 
-*Story contract The Crown's Bonded Stores (`treasury_count`):* The Crown keeps grain, wool and salt in bonded stores on the Quays. They were last counted before the war. Fenn wants a true count before the Council votes on how to answer the bank. Do it at night: Ostrander's toll-men watch the Quays, and the bank would put its own figure on anything it finds.
+*Story contract The Crown's Bonded Stores (`treasury_count`):* The Crown keeps grain, wool and salt in its bonded stores, the warehouses on the river Quays. They were last counted before the war. Fenn wants a true count before the Council votes on how to answer the bank. Do it at night: Ostrander's toll-men watch the Quays, and the bank would put its own figure on anything it finds.
 - Done: sets `count_done`.
 - Failed: sets `count_failed`.
-- Never sent: sets `count_failed`. Player reads: **The stores went uncounted.** You sent no one to the Quays. Fenn will go to the Council with the Treasury's old figures from before the war.
+- Never sent: sets `count_failed`. Player reads: **The stores went uncounted.** The time for the count ran out. Fenn will go to the Council with the Treasury's old figures from before the war.
 
 Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 
@@ -11358,7 +11358,7 @@ Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 
 > [IF cointrust clock >= 45] "People still trust the penny. I would put less silver in it and pay the bank in more pennies. Prices would rise a little for everyone." [ELSE] "People already distrust the penny, so I can't thin it any further. I would tax every household. The Lower Town would pay most of it." [END]
 >
-> "I'll decide when the Answer is posted next summer, and it depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
+> "I'll make up my mind before the Council votes on the Answer next summer. It depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
 
 - **You choose:** The guild will speak when the Council votes. · _Fenn +2. No job._ · `fenn_numbers/lean/c3`
   - **Result:** "Of course. I'll be glad to hear from you then."
@@ -11416,7 +11416,7 @@ Story beat · src/engine/data/act2-scenes.ts:172 · **When:** Weeks 32–42; aft
 **Path 12.2A.3** · sets `first_call_refused`, `vorn_refused` · 1 route
 
 - **You choose:** We'll decide later what to say. · _Ostrander's −10: you refuse the bank's first call. Vorn −5. You can still read her words to the Council on the day of the vote._ · `vorn_treaty/root/c3`
-  - **Result:** "Then the bank will plan as if the Council knows," Vorn says.
+  - **Result:** "Then the bank will assume the Council knows," Vorn says.
   - **Effects:** sets `vorn_refused`, `first_call_refused`
 
 #### 12.2B Variant B: `bank_paid_loan`, not `fenn_stakes`, `vorn_slip`, and one of: `ostranders_open` / not `ostranders_open`
@@ -11448,7 +11448,7 @@ Story beat · src/engine/data/act2-scenes.ts:172 · **When:** Weeks 32–42; aft
 **Path 12.2B.3** · sets `first_call_refused`, `vorn_refused` · 1 route
 
 - **You choose:** We'll decide later what to say. · _Ostrander's −10: you refuse the bank's first call. Vorn −5. You can still read her words to the Council on the day of the vote._ · `vorn_treaty/root/c3`
-  - **Result:** "Then the bank will plan as if the Council knows," Vorn says.
+  - **Result:** "Then the bank will assume the Council knows," Vorn says.
   - **Effects:** sets `vorn_refused`, `first_call_refused`
 
 #### 12.2C Variant C: not `bank_paid_loan`, `fenn_stakes`, `vorn_slip`, and one of: `ostranders_open` / not `ostranders_open`
@@ -11480,7 +11480,7 @@ Story beat · src/engine/data/act2-scenes.ts:172 · **When:** Weeks 32–42; aft
 **Path 12.2C.3** · sets `vorn_refused` · 1 route
 
 - **You choose:** Keep your silver. We'll decide later what to say. · _Vorn −5. You can still read her words to the Council on the day of the vote._ · `vorn_treaty/root/c6`
-  - **Result:** "Then the bank will plan as if the Council knows," Vorn says.
+  - **Result:** "Then the bank will assume the Council knows," Vorn says.
   - **Effects:** sets `vorn_refused`
 
 #### 12.2D Variant D: not `bank_paid_loan`, not `fenn_stakes`, `vorn_slip`, and one of: `ostranders_open` / not `ostranders_open`
@@ -11510,7 +11510,7 @@ Story beat · src/engine/data/act2-scenes.ts:172 · **When:** Weeks 32–42; aft
 **Path 12.2D.3** · sets `vorn_refused` · 1 route
 
 - **You choose:** Keep your silver. We'll decide later what to say. · _Vorn −5. You can still read her words to the Council on the day of the vote._ · `vorn_treaty/root/c6`
-  - **Result:** "Then the bank will plan as if the Council knows," Vorn says.
+  - **Result:** "Then the bank will assume the Council knows," Vorn says.
   - **Effects:** sets `vorn_refused`
 
 #### 12.2E Variant E: `bank_paid_loan`, not `vorn_slip`, and one of: `fenn_stakes`, `ostranders_open` / not `fenn_stakes`, `ostranders_open` / `fenn_stakes`, not `ostranders_open` / not `fenn_stakes`, not `ostranders_open`
@@ -11530,7 +11530,7 @@ Story beat · src/engine/data/act2-scenes.ts:172 · **When:** Weeks 32–42; aft
 **Path 12.2E.1** · sets `vorn_carry`, `vorn_first_look` · 1 route
 
 - **You choose:** We'll argue for the sale. · _No silver: the bank already paid 200 off your loan for this. Ostrander's +10. Vorn will show the guild anything the bank sells before anyone else sees it. If you back any other answer at the Council, the promise breaks: Ostrander's −20, Vorn −30._ · `vorn_treaty/root/c7`
-  - **Result:** "Good," Vorn says. "The Answer is posted in the summer. I'll expect your guild to back the sale when it is."
+  - **Result:** "Good," Vorn says. "The Council votes on the Answer in the summer. I'll expect your guild to back the sale then."
   - **Effects:** sets `vorn_carry`, `vorn_first_look`
 
 **Path 12.2E.2** · sets `first_call_refused`, `vorn_declined` · 1 route
@@ -11554,7 +11554,7 @@ Story beat · src/engine/data/act2-scenes.ts:172 · **When:** Weeks 32–42; aft
 **Path 12.2F.1** · sets `vorn_carry`, `vorn_first_look` · 1 route
 
 - **You choose:** We'll argue for the sale. · _+100 silver. Ostrander's +10. Vorn will show the guild anything the bank sells before anyone else sees it. If you back any other answer at the Council, the promise breaks: Ostrander's −20, Vorn −30._ · `vorn_treaty/root/c9`
-  - **Result:** "Good," Vorn says. "The Answer is posted in the summer. I'll expect your guild to back the sale when it is."
+  - **Result:** "Good," Vorn says. "The Council votes on the Answer in the summer. I'll expect your guild to back the sale then."
   - **Effects:** sets `vorn_carry`, `vorn_first_look`
 
 **Path 12.2F.2** · sets `vorn_declined` · 1 route
@@ -11610,8 +11610,8 @@ Story beat · src/engine/data/act2-scenes.ts:204 · **When:** Weeks 36–46; aft
 
 "")
 - checked: Isbet Hobb in root/Isbet. label ("Isbet.")
-- checked: Isbet Hobb in root/Isbet. detail ("Isbet +15, Marta +5. When Marta steps down next year, Isbet runs the firm and keeps the ba")
-- checked: Isbet Hobb in root/Wren. detail ("Marta +10, Wren +15, Isbet −20. When Marta steps down next year, Wren runs the firm and gi")
+- checked: Isbet Hobb in root/Isbet. detail ("Isbet +15, Marta +5. When Marta steps down next year, Isbet runs the firm and keeps it col")
+- checked: Isbet Hobb in root/Wren. detail ("Marta +10, Wren +15, Isbet −20. When Marta steps down next year, Wren runs the firm and st")
 - checked: Isbet Hobb in root/Wren. result (""Wren, then," Marta says. "Isbet won't thank you for it."")
 - checked: Isbet Hobb in root/That's for your family to decide. detail ("Marta −5. Marta will choose Isbet.")
 - checked: Isbet Hobb in root/That's for your family to decide. result (""Then it's Isbet," Marta says. "I hoped you'd help me more than that."")
@@ -11626,15 +11626,15 @@ Story beat · src/engine/data/act2-scenes.ts:204 · **When:** Weeks 36–46; aft
 >
 > "The physician says I should stop working by next summer, dear," she says. "So someone else will run the firm. I have two daughters in it. You know Isbet. Wren is my younger girl. She deals with the families we collect from, and she gives them time to pay."
 >
-> "Isbet would keep the bank's retainer and run the firm her own way, which is colder than mine. Wren would give the retainer up. Isbet has told me that if I choose Wren, she'll go and work for the bank herself."
+> "Isbet would keep the firm collecting for the bank and run it her own way, which is colder than mine. Wren would stop working for the bank. Isbet has told me that if I choose Wren, she'll go and work for the bank herself."
 >
 >  "I hear Isbet already does business with you." 
 >
 >  "You own a quarter of our pay, so you have a say." 
 >
-> "You've worked against both of them for a year now. Which of them should run Hobb & Daughters?" [ELSE] Marta Hobb comes to the hall. She has been ill since the winter and walks with a stick.
+> "You've worked against my girls for a year now. Which of them should run Hobb & Daughters?" [ELSE] Marta Hobb comes to the hall. She has been ill since the winter and walks with a stick.
 >
-> "The physician says I should stop working by next summer, dear," she says. "Isbet is dead, so my younger girl, Wren, will run the firm when I stop. Wren deals with the families we collect from, and she gives them time to pay. She'll give up the bank's retainer."
+> "The physician says I should stop working by next summer, dear," she says. "Isbet is dead, so my younger girl, Wren, will run the firm when I stop. Wren deals with the families we collect from, and she gives them time to pay. She'll stop working for the bank."
 >
 > "Until then I run it myself. I wanted you to hear it from me." [END]
 
@@ -11642,19 +11642,19 @@ Story beat · src/engine/data/act2-scenes.ts:204 · **When:** Weeks 36–46; aft
 
 **Path 12.3A.1** · sets `heir_isbet` · 1 route
 
-- **You choose:** Isbet. · _Isbet +15, Marta +5. When Marta steps down next year, Isbet runs the firm and keeps the bank's retainer._ (shown only if isbet status is 'alive') · `marta_succession/root/c1`
+- **You choose:** Isbet. · _Isbet +15, Marta +5. When Marta steps down next year, Isbet runs the firm and keeps it collecting for the bank._ (shown only if isbet status is 'alive') · `marta_succession/root/c1`
   - **Result:** "I thought you'd say that," Marta says. "She's the better collector."
   - **Effects:** sets `heir_isbet`
 
 **Path 12.3A.2** · sets `heir_wren` · 2 routes
 
-- **You choose:** Wren. · _Marta +10, Wren +15, Isbet −20. When Marta steps down next year, Wren runs the firm and gives up the bank's retainer. Isbet goes to work for the bank._ (shown only if isbet status is 'alive') · `marta_succession/root/c2`
+- **You choose:** Wren. · _Marta +10, Wren +15, Isbet −20. When Marta steps down next year, Wren runs the firm and stops it working for the bank. Isbet goes to work for the bank._ (shown only if isbet status is 'alive') · `marta_succession/root/c2`
   - **Result:** "Wren, then," Marta says. "Isbet won't thank you for it."
   - **Effects:** sets `heir_wren`
 
 *Route 2:*
 
-- **You choose:** Continue · _Wren runs Hobb & Daughters from next summer and gives up the bank's retainer._ (shown only if not (isbet status is 'alive')) · `marta_succession/root/c4`
+- **You choose:** Continue · _Wren runs Hobb & Daughters from next summer and stops it working for the bank._ (shown only if not (isbet status is 'alive')) · `marta_succession/root/c4`
   - **Result:** "Wren will come and see you," Marta says.
   - **Effects:** sets `heir_wren`
 
@@ -11672,13 +11672,13 @@ Story beat · src/engine/data/act2-scenes.ts:204 · **When:** Weeks 36–46; aft
 >
 > "The physician says I should stop working by next summer, dear," she says. "So someone else will run the firm. I have two daughters in it. You know Isbet. Wren is my younger girl. She deals with the families we collect from, and she gives them time to pay."
 >
-> "Isbet would keep the bank's retainer and run the firm her own way, which is colder than mine. Wren would give the retainer up. Isbet has told me that if I choose Wren, she'll go and work for the bank herself."
+> "Isbet would keep the firm collecting for the bank and run it her own way, which is colder than mine. Wren would stop working for the bank. Isbet has told me that if I choose Wren, she'll go and work for the bank herself."
 >
 >  "I hear Isbet already does business with you." 
 >
-> "You've worked against both of them for a year now. Which of them should run Hobb & Daughters?" [ELSE] Marta Hobb comes to the hall. She has been ill since the winter and walks with a stick.
+> "You've worked against my girls for a year now. Which of them should run Hobb & Daughters?" [ELSE] Marta Hobb comes to the hall. She has been ill since the winter and walks with a stick.
 >
-> "The physician says I should stop working by next summer, dear," she says. "Isbet is dead, so my younger girl, Wren, will run the firm when I stop. Wren deals with the families we collect from, and she gives them time to pay. She'll give up the bank's retainer."
+> "The physician says I should stop working by next summer, dear," she says. "Isbet is dead, so my younger girl, Wren, will run the firm when I stop. Wren deals with the families we collect from, and she gives them time to pay. She'll stop working for the bank."
 >
 > "Until then I run it myself. I wanted you to hear it from me." [END]
 
@@ -11686,19 +11686,19 @@ Story beat · src/engine/data/act2-scenes.ts:204 · **When:** Weeks 36–46; aft
 
 **Path 12.3B.1** · sets `heir_isbet` · 1 route
 
-- **You choose:** Isbet. · _Isbet +15, Marta +5. When Marta steps down next year, Isbet runs the firm and keeps the bank's retainer._ (shown only if isbet status is 'alive') · `marta_succession/root/c1`
+- **You choose:** Isbet. · _Isbet +15, Marta +5. When Marta steps down next year, Isbet runs the firm and keeps it collecting for the bank._ (shown only if isbet status is 'alive') · `marta_succession/root/c1`
   - **Result:** "I thought you'd say that," Marta says. "She's the better collector."
   - **Effects:** sets `heir_isbet`
 
 **Path 12.3B.2** · sets `heir_wren` · 2 routes
 
-- **You choose:** Wren. · _Marta +10, Wren +15, Isbet −20. When Marta steps down next year, Wren runs the firm and gives up the bank's retainer. Isbet goes to work for the bank._ (shown only if isbet status is 'alive') · `marta_succession/root/c2`
+- **You choose:** Wren. · _Marta +10, Wren +15, Isbet −20. When Marta steps down next year, Wren runs the firm and stops it working for the bank. Isbet goes to work for the bank._ (shown only if isbet status is 'alive') · `marta_succession/root/c2`
   - **Result:** "Wren, then," Marta says. "Isbet won't thank you for it."
   - **Effects:** sets `heir_wren`
 
 *Route 2:*
 
-- **You choose:** Continue · _Wren runs Hobb & Daughters from next summer and gives up the bank's retainer._ (shown only if not (isbet status is 'alive')) · `marta_succession/root/c4`
+- **You choose:** Continue · _Wren runs Hobb & Daughters from next summer and stops it working for the bank._ (shown only if not (isbet status is 'alive')) · `marta_succession/root/c4`
   - **Result:** "Wren will come and see you," Marta says.
   - **Effects:** sets `heir_wren`
 
@@ -11716,15 +11716,15 @@ Story beat · src/engine/data/act2-scenes.ts:204 · **When:** Weeks 36–46; aft
 >
 > "The physician says I should stop working by next summer, dear," she says. "So someone else will run the firm. I have two daughters in it. You know Isbet. Wren is my younger girl. She deals with the families we collect from, and she gives them time to pay."
 >
-> "Isbet would keep the bank's retainer and run the firm her own way, which is colder than mine. Wren would give the retainer up. Isbet has told me that if I choose Wren, she'll go and work for the bank herself."
+> "Isbet would keep the firm collecting for the bank and run it her own way, which is colder than mine. Wren would stop working for the bank. Isbet has told me that if I choose Wren, she'll go and work for the bank herself."
 >
 >  "You told me about Isbet's private offer last year. I remember that." 
 >
 >  "You own a quarter of our pay, so you have a say." 
 >
-> "You've worked against both of them for a year now. Which of them should run Hobb & Daughters?" [ELSE] Marta Hobb comes to the hall. She has been ill since the winter and walks with a stick.
+> "You've worked against my girls for a year now. Which of them should run Hobb & Daughters?" [ELSE] Marta Hobb comes to the hall. She has been ill since the winter and walks with a stick.
 >
-> "The physician says I should stop working by next summer, dear," she says. "Isbet is dead, so my younger girl, Wren, will run the firm when I stop. Wren deals with the families we collect from, and she gives them time to pay. She'll give up the bank's retainer."
+> "The physician says I should stop working by next summer, dear," she says. "Isbet is dead, so my younger girl, Wren, will run the firm when I stop. Wren deals with the families we collect from, and she gives them time to pay. She'll stop working for the bank."
 >
 > "Until then I run it myself. I wanted you to hear it from me." [END]
 
@@ -11732,19 +11732,19 @@ Story beat · src/engine/data/act2-scenes.ts:204 · **When:** Weeks 36–46; aft
 
 **Path 12.3C.1** · sets `heir_isbet` · 1 route
 
-- **You choose:** Isbet. · _Isbet +15, Marta +5. When Marta steps down next year, Isbet runs the firm and keeps the bank's retainer._ (shown only if isbet status is 'alive') · `marta_succession/root/c1`
+- **You choose:** Isbet. · _Isbet +15, Marta +5. When Marta steps down next year, Isbet runs the firm and keeps it collecting for the bank._ (shown only if isbet status is 'alive') · `marta_succession/root/c1`
   - **Result:** "I thought you'd say that," Marta says. "She's the better collector."
   - **Effects:** sets `heir_isbet`
 
 **Path 12.3C.2** · sets `heir_wren` · 2 routes
 
-- **You choose:** Wren. · _Marta +10, Wren +15, Isbet −20. When Marta steps down next year, Wren runs the firm and gives up the bank's retainer. Isbet goes to work for the bank._ (shown only if isbet status is 'alive') · `marta_succession/root/c2`
+- **You choose:** Wren. · _Marta +10, Wren +15, Isbet −20. When Marta steps down next year, Wren runs the firm and stops it working for the bank. Isbet goes to work for the bank._ (shown only if isbet status is 'alive') · `marta_succession/root/c2`
   - **Result:** "Wren, then," Marta says. "Isbet won't thank you for it."
   - **Effects:** sets `heir_wren`
 
 *Route 2:*
 
-- **You choose:** Continue · _Wren runs Hobb & Daughters from next summer and gives up the bank's retainer._ (shown only if not (isbet status is 'alive')) · `marta_succession/root/c4`
+- **You choose:** Continue · _Wren runs Hobb & Daughters from next summer and stops it working for the bank._ (shown only if not (isbet status is 'alive')) · `marta_succession/root/c4`
   - **Result:** "Wren will come and see you," Marta says.
   - **Effects:** sets `heir_wren`
 
@@ -11762,13 +11762,13 @@ Story beat · src/engine/data/act2-scenes.ts:204 · **When:** Weeks 36–46; aft
 >
 > "The physician says I should stop working by next summer, dear," she says. "So someone else will run the firm. I have two daughters in it. You know Isbet. Wren is my younger girl. She deals with the families we collect from, and she gives them time to pay."
 >
-> "Isbet would keep the bank's retainer and run the firm her own way, which is colder than mine. Wren would give the retainer up. Isbet has told me that if I choose Wren, she'll go and work for the bank herself."
+> "Isbet would keep the firm collecting for the bank and run it her own way, which is colder than mine. Wren would stop working for the bank. Isbet has told me that if I choose Wren, she'll go and work for the bank herself."
 >
 >  "You told me about Isbet's private offer last year. I remember that." 
 >
-> "You've worked against both of them for a year now. Which of them should run Hobb & Daughters?" [ELSE] Marta Hobb comes to the hall. She has been ill since the winter and walks with a stick.
+> "You've worked against my girls for a year now. Which of them should run Hobb & Daughters?" [ELSE] Marta Hobb comes to the hall. She has been ill since the winter and walks with a stick.
 >
-> "The physician says I should stop working by next summer, dear," she says. "Isbet is dead, so my younger girl, Wren, will run the firm when I stop. Wren deals with the families we collect from, and she gives them time to pay. She'll give up the bank's retainer."
+> "The physician says I should stop working by next summer, dear," she says. "Isbet is dead, so my younger girl, Wren, will run the firm when I stop. Wren deals with the families we collect from, and she gives them time to pay. She'll stop working for the bank."
 >
 > "Until then I run it myself. I wanted you to hear it from me." [END]
 
@@ -11776,19 +11776,19 @@ Story beat · src/engine/data/act2-scenes.ts:204 · **When:** Weeks 36–46; aft
 
 **Path 12.3D.1** · sets `heir_isbet` · 1 route
 
-- **You choose:** Isbet. · _Isbet +15, Marta +5. When Marta steps down next year, Isbet runs the firm and keeps the bank's retainer._ (shown only if isbet status is 'alive') · `marta_succession/root/c1`
+- **You choose:** Isbet. · _Isbet +15, Marta +5. When Marta steps down next year, Isbet runs the firm and keeps it collecting for the bank._ (shown only if isbet status is 'alive') · `marta_succession/root/c1`
   - **Result:** "I thought you'd say that," Marta says. "She's the better collector."
   - **Effects:** sets `heir_isbet`
 
 **Path 12.3D.2** · sets `heir_wren` · 2 routes
 
-- **You choose:** Wren. · _Marta +10, Wren +15, Isbet −20. When Marta steps down next year, Wren runs the firm and gives up the bank's retainer. Isbet goes to work for the bank._ (shown only if isbet status is 'alive') · `marta_succession/root/c2`
+- **You choose:** Wren. · _Marta +10, Wren +15, Isbet −20. When Marta steps down next year, Wren runs the firm and stops it working for the bank. Isbet goes to work for the bank._ (shown only if isbet status is 'alive') · `marta_succession/root/c2`
   - **Result:** "Wren, then," Marta says. "Isbet won't thank you for it."
   - **Effects:** sets `heir_wren`
 
 *Route 2:*
 
-- **You choose:** Continue · _Wren runs Hobb & Daughters from next summer and gives up the bank's retainer._ (shown only if not (isbet status is 'alive')) · `marta_succession/root/c4`
+- **You choose:** Continue · _Wren runs Hobb & Daughters from next summer and stops it working for the bank._ (shown only if not (isbet status is 'alive')) · `marta_succession/root/c4`
   - **Result:** "Wren will come and see you," Marta says.
   - **Effects:** sets `heir_wren`
 
@@ -11806,15 +11806,15 @@ Story beat · src/engine/data/act2-scenes.ts:204 · **When:** Weeks 36–46; aft
 >
 > "The physician says I should stop working by next summer, dear," she says. "So someone else will run the firm. I have two daughters in it. You know Isbet. Wren is my younger girl. She deals with the families we collect from, and she gives them time to pay."
 >
-> "Isbet would keep the bank's retainer and run the firm her own way, which is colder than mine. Wren would give the retainer up. Isbet has told me that if I choose Wren, she'll go and work for the bank herself."
+> "Isbet would keep the firm collecting for the bank and run it her own way, which is colder than mine. Wren would stop working for the bank. Isbet has told me that if I choose Wren, she'll go and work for the bank herself."
 >
 >
 >
 >  "You own a quarter of our pay, so you have a say." 
 >
-> "You've worked against both of them for a year now. Which of them should run Hobb & Daughters?" [ELSE] Marta Hobb comes to the hall. She has been ill since the winter and walks with a stick.
+> "You've worked against my girls for a year now. Which of them should run Hobb & Daughters?" [ELSE] Marta Hobb comes to the hall. She has been ill since the winter and walks with a stick.
 >
-> "The physician says I should stop working by next summer, dear," she says. "Isbet is dead, so my younger girl, Wren, will run the firm when I stop. Wren deals with the families we collect from, and she gives them time to pay. She'll give up the bank's retainer."
+> "The physician says I should stop working by next summer, dear," she says. "Isbet is dead, so my younger girl, Wren, will run the firm when I stop. Wren deals with the families we collect from, and she gives them time to pay. She'll stop working for the bank."
 >
 > "Until then I run it myself. I wanted you to hear it from me." [END]
 
@@ -11822,19 +11822,19 @@ Story beat · src/engine/data/act2-scenes.ts:204 · **When:** Weeks 36–46; aft
 
 **Path 12.3E.1** · sets `heir_isbet` · 1 route
 
-- **You choose:** Isbet. · _Isbet +15, Marta +5. When Marta steps down next year, Isbet runs the firm and keeps the bank's retainer._ (shown only if isbet status is 'alive') · `marta_succession/root/c1`
+- **You choose:** Isbet. · _Isbet +15, Marta +5. When Marta steps down next year, Isbet runs the firm and keeps it collecting for the bank._ (shown only if isbet status is 'alive') · `marta_succession/root/c1`
   - **Result:** "I thought you'd say that," Marta says. "She's the better collector."
   - **Effects:** sets `heir_isbet`
 
 **Path 12.3E.2** · sets `heir_wren` · 2 routes
 
-- **You choose:** Wren. · _Marta +10, Wren +15, Isbet −20. When Marta steps down next year, Wren runs the firm and gives up the bank's retainer. Isbet goes to work for the bank._ (shown only if isbet status is 'alive') · `marta_succession/root/c2`
+- **You choose:** Wren. · _Marta +10, Wren +15, Isbet −20. When Marta steps down next year, Wren runs the firm and stops it working for the bank. Isbet goes to work for the bank._ (shown only if isbet status is 'alive') · `marta_succession/root/c2`
   - **Result:** "Wren, then," Marta says. "Isbet won't thank you for it."
   - **Effects:** sets `heir_wren`
 
 *Route 2:*
 
-- **You choose:** Continue · _Wren runs Hobb & Daughters from next summer and gives up the bank's retainer._ (shown only if not (isbet status is 'alive')) · `marta_succession/root/c4`
+- **You choose:** Continue · _Wren runs Hobb & Daughters from next summer and stops it working for the bank._ (shown only if not (isbet status is 'alive')) · `marta_succession/root/c4`
   - **Result:** "Wren will come and see you," Marta says.
   - **Effects:** sets `heir_wren`
 
@@ -11852,13 +11852,13 @@ Story beat · src/engine/data/act2-scenes.ts:204 · **When:** Weeks 36–46; aft
 >
 > "The physician says I should stop working by next summer, dear," she says. "So someone else will run the firm. I have two daughters in it. You know Isbet. Wren is my younger girl. She deals with the families we collect from, and she gives them time to pay."
 >
-> "Isbet would keep the bank's retainer and run the firm her own way, which is colder than mine. Wren would give the retainer up. Isbet has told me that if I choose Wren, she'll go and work for the bank herself."
+> "Isbet would keep the firm collecting for the bank and run it her own way, which is colder than mine. Wren would stop working for the bank. Isbet has told me that if I choose Wren, she'll go and work for the bank herself."
 >
 >
 >
-> "You've worked against both of them for a year now. Which of them should run Hobb & Daughters?" [ELSE] Marta Hobb comes to the hall. She has been ill since the winter and walks with a stick.
+> "You've worked against my girls for a year now. Which of them should run Hobb & Daughters?" [ELSE] Marta Hobb comes to the hall. She has been ill since the winter and walks with a stick.
 >
-> "The physician says I should stop working by next summer, dear," she says. "Isbet is dead, so my younger girl, Wren, will run the firm when I stop. Wren deals with the families we collect from, and she gives them time to pay. She'll give up the bank's retainer."
+> "The physician says I should stop working by next summer, dear," she says. "Isbet is dead, so my younger girl, Wren, will run the firm when I stop. Wren deals with the families we collect from, and she gives them time to pay. She'll stop working for the bank."
 >
 > "Until then I run it myself. I wanted you to hear it from me." [END]
 
@@ -11866,19 +11866,19 @@ Story beat · src/engine/data/act2-scenes.ts:204 · **When:** Weeks 36–46; aft
 
 **Path 12.3F.1** · sets `heir_isbet` · 1 route
 
-- **You choose:** Isbet. · _Isbet +15, Marta +5. When Marta steps down next year, Isbet runs the firm and keeps the bank's retainer._ (shown only if isbet status is 'alive') · `marta_succession/root/c1`
+- **You choose:** Isbet. · _Isbet +15, Marta +5. When Marta steps down next year, Isbet runs the firm and keeps it collecting for the bank._ (shown only if isbet status is 'alive') · `marta_succession/root/c1`
   - **Result:** "I thought you'd say that," Marta says. "She's the better collector."
   - **Effects:** sets `heir_isbet`
 
 **Path 12.3F.2** · sets `heir_wren` · 2 routes
 
-- **You choose:** Wren. · _Marta +10, Wren +15, Isbet −20. When Marta steps down next year, Wren runs the firm and gives up the bank's retainer. Isbet goes to work for the bank._ (shown only if isbet status is 'alive') · `marta_succession/root/c2`
+- **You choose:** Wren. · _Marta +10, Wren +15, Isbet −20. When Marta steps down next year, Wren runs the firm and stops it working for the bank. Isbet goes to work for the bank._ (shown only if isbet status is 'alive') · `marta_succession/root/c2`
   - **Result:** "Wren, then," Marta says. "Isbet won't thank you for it."
   - **Effects:** sets `heir_wren`
 
 *Route 2:*
 
-- **You choose:** Continue · _Wren runs Hobb & Daughters from next summer and gives up the bank's retainer._ (shown only if not (isbet status is 'alive')) · `marta_succession/root/c4`
+- **You choose:** Continue · _Wren runs Hobb & Daughters from next summer and stops it working for the bank._ (shown only if not (isbet status is 'alive')) · `marta_succession/root/c4`
   - **Result:** "Wren will come and see you," Marta says.
   - **Effects:** sets `heir_wren`
 

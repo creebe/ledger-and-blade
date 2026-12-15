@@ -43272,7 +43272,7 @@
     },
     {
      "id": "vets_muster",
-     "title": "The Old Soldiers Count Heads",
+     "title": "The Old Soldiers Offer to Fight",
      "kind": "story",
      "file": "src/engine/data/act2-scenes.ts:269",
      "trigger": [
@@ -82277,7 +82277,7 @@
              "choice": "vorn_treaty/root/c3",
              "label": "We'll decide later what to say.",
              "outcome": "chosen",
-             "result": "\"Then the bank will plan as if the Council knows,\" Vorn says.",
+             "result": "\"Then the bank will assume the Council knows,\" Vorn says.",
              "sets": [
               "vorn_refused",
               "first_call_refused"
@@ -82383,7 +82383,7 @@
              "choice": "vorn_treaty/root/c3",
              "label": "We'll decide later what to say.",
              "outcome": "chosen",
-             "result": "\"Then the bank will plan as if the Council knows,\" Vorn says.",
+             "result": "\"Then the bank will assume the Council knows,\" Vorn says.",
              "sets": [
               "vorn_refused",
               "first_call_refused"
@@ -82486,7 +82486,7 @@
              "choice": "vorn_treaty/root/c6",
              "label": "Keep your silver. We'll decide later what to say.",
              "outcome": "chosen",
-             "result": "\"Then the bank will plan as if the Council knows,\" Vorn says.",
+             "result": "\"Then the bank will assume the Council knows,\" Vorn says.",
              "sets": [
               "vorn_refused"
              ],
@@ -82588,7 +82588,7 @@
              "choice": "vorn_treaty/root/c6",
              "label": "Keep your silver. We'll decide later what to say.",
              "outcome": "chosen",
-             "result": "\"Then the bank will plan as if the Council knows,\" Vorn says.",
+             "result": "\"Then the bank will assume the Council knows,\" Vorn says.",
              "sets": [
               "vorn_refused"
              ],
@@ -82631,7 +82631,7 @@
              "choice": "vorn_treaty/root/c7",
              "label": "We'll argue for the sale.",
              "outcome": "chosen",
-             "result": "\"Good,\" Vorn says. \"The Answer is posted in the summer. I'll expect your guild to back the sale when it is.\"",
+             "result": "\"Good,\" Vorn says. \"The Council votes on the Answer in the summer. I'll expect your guild to back the sale then.\"",
              "sets": [
               "vorn_carry",
               "vorn_first_look"
@@ -82706,7 +82706,7 @@
              "choice": "vorn_treaty/root/c9",
              "label": "We'll argue for the sale.",
              "outcome": "chosen",
-             "result": "\"Good,\" Vorn says. \"The Answer is posted in the summer. I'll expect your guild to back the sale when it is.\"",
+             "result": "\"Good,\" Vorn says. \"The Council votes on the Answer in the summer. I'll expect your guild to back the sale then.\"",
              "sets": [
               "vorn_carry",
               "vorn_first_look"

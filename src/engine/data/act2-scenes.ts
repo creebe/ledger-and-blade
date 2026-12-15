@@ -20,7 +20,7 @@ const fennNumbersChoices = (s: GameState): EventChoice[] =>
   [
     {
       label: "We'll count the stores for you.",
-      detail: 'Adds the story contract "The Crown\'s Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3.',
+      detail: 'Fenn +5. Adds the story contract "The Crown\'s Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3.',
       effects: { unlockContract: 'treasury_count', npc: { id: 'fenn', attitude: 5 } },
       resultText: '"Thank you. The keys will be at the Treasury door. Please go at night."',
     },
@@ -141,7 +141,7 @@ const vornTreatyChoices = (s: GameState): EventChoice[] => {
     return [
       {
         label: "We'll argue for the sale.",
-        detail: `No silver: the bank already paid 200 off your loan for this. Ostrander's +10. ${FIRST_LOOK} ${BROKEN}`,
+        detail: `No silver: the bank already paid 200 off your loan for this. Ostrander's +10, Vorn +10. ${FIRST_LOOK} ${BROKEN}`,
         effects: { standing: { ostranders: 10 }, flag: 'vorn_carry', flags: ['vorn_first_look'], npc: { id: 'vorn', attitude: 10 } },
         resultText: '"Good," Vorn says. "The Council votes on the Answer in the summer. I\'ll expect your guild to back the sale then."',
       },
@@ -156,7 +156,7 @@ const vornTreatyChoices = (s: GameState): EventChoice[] => {
   return [
     {
       label: "We'll argue for the sale.",
-      detail: `+100 silver. Ostrander's +10. ${FIRST_LOOK} ${BROKEN}`,
+      detail: `+100 silver. Ostrander's +10, Vorn +10. ${FIRST_LOOK} ${BROKEN}`,
       effects: { crowns: 100, standing: { ostranders: 10 }, flag: 'vorn_carry', flags: ['vorn_first_look'], npc: { id: 'vorn', attitude: 10 } },
       resultText: '"Good," Vorn says. "The Council votes on the Answer in the summer. I\'ll expect your guild to back the sale then."',
     },
@@ -175,7 +175,9 @@ const VORN_TREATY: EventDef = {
   npcs: ['vorn'],
   after: ['act1_slice_end'],
   window: [32, 42],
-  condition: (s) => !!(s.flags.vorn_slip || s.flags.ostranders_open || s.flags.bank_paid_loan),
+  // a story beat stays ready after its window closes, and bank work (a petition) or the bank's offer can
+  // come at any week: without the bound Vorn could ask for "next summer's" vote after the vote
+  condition: (s) => s.week <= 42 && !!(s.flags.vorn_slip || s.flags.ostranders_open || s.flags.bank_paid_loan),
   title: 'The Next Treaty',
   speaker: 'Factor Vorn',
   text: (s) =>
