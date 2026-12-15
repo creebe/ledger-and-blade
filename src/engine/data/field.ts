@@ -208,7 +208,9 @@ export const FIELD_EVENTS: EventDef[] = [
           label: 'Call them back',
           detail: 'The squad stays home and Hobb & Daughters take the job (their renown +1). The squad\'s pack returns to the stores. Squad morale −3.',
           effects: { mission: { callBack: true, rivalTakes: true } },
-          resultText: 'The squad unpacks and stays in the hall. The Hobbs leave for the job by noon.',
+          resultText: s.flags.isbet_betrayed
+            ? 'The squad unpacks and stays in the hall. The Hobbs leave for the job by noon. Isbet rides past the hall door without looking at it.'
+            : 'The squad unpacks and stays in the hall. The Hobbs leave for the job by noon.',
         },
       ];
     },
@@ -261,7 +263,12 @@ export const FIELD_EVENTS: EventDef[] = [
         effects: {},
         resultText: 'The clerk stays at the ford.',
       },
-      callBack(),
+      {
+        label: 'Call them back',
+        detail: 'The squad stays home and the job goes back on the board. Their pack returns to the stores. Squad morale −3.',
+        effects: { mission: { callBack: true } },
+        resultText: 'The squad unpacks and stays in the hall. The clerk stays at the ford.',
+      },
     ],
   },
   {

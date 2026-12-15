@@ -115,12 +115,12 @@ describe('odds at the door', () => {
   function atTheDoor(defId: string, setup?: (s: GameState) => void) {
     for (let seed = 1; seed < 800; seed++) {
       const s = newGame(seed);
-      setup?.(s);
       s.pendingEvents = [];
       for (let w = 0; w < 3; w++) {
         advanceWeek(s);
         s.pendingEvents = [];
       }
+      setup?.(s);
       const c = s.board.find((x) => x.travelWeeks > 0);
       if (!c) continue;
       const plan = openingPlan(s, c);
@@ -235,5 +235,17 @@ describe('odds at the door', () => {
     const e = atTheDoor('field_guide')!;
     expect(resolveEvent(e.s, e.ev.uid, e.ev.choices.findIndex((c) => c.label === 'Call them back'))).toBeUndefined();
     expect(e.s.eventWeeks.field_guide).toBe(e.s.week);
+  });
+
+  it("in the job's last week, Call them back says the job will expire, and only that scene says so", () => {
+    const d = atTheDoor('field_guide', (s) => {
+      for (const c of s.board) c.expiresWeek = s.week;
+    })!;
+    expect(d).toBeDefined();
+    expect(d.ms.contract.expiresWeek).toBe(d.s.week);
+    const last = d.ev.choices[d.ev.choices.length - 1];
+    expect(last.detail).toMatch(/last week, so it will expire/);
+    const fresh = atTheDoor('field_guide')!;
+    if (fresh.ms.contract.expiresWeek > fresh.s.week) expect(fresh.ev.choices[fresh.ev.choices.length - 1].detail).not.toMatch(/last week/);
   });
 });

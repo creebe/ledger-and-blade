@@ -4712,6 +4712,7 @@ Story beat · src/engine/data/cast.ts:393 · **When:** Weeks 12–16; after Hobb
   - scene Hobb's People Are Packing (`field_rivals`) (thread: On the road)
     - text at `root`: [IF isbet_betrayed and marta status is 'alive']   He has a message from Isbet. She sends her mother's regards.  [END]
     - choice "Let them go first": [IF isbet_betrayed]  The Hobbs are out of town by noon. Isbet rides past the hall door without looking at it.  [ELSE]  The Hobbs are out of town by noon.  [END]
+    - choice "Call them back": [IF isbet_betrayed]  The squad unpacks and stays in the hall. The Hobbs leave for the job by noon. Isbet rides past the hall door without looking at it.  [ELSE]  The squad unpacks and stays in the hall. The Hobbs leave for the job by noon.  [END]
 - `isbet_pact` changes:
   - scene Half a Year (`act1_slice_end`) (thread: The Crown's silver)
     - reads it in code the export cannot show as text (see the scene source)
@@ -9216,7 +9217,7 @@ Follow-up (random draw) · src/engine/data/cast.ts:743 · **When:** when members
 
 Queued scene · src/engine/data/cast.ts:811 · **When:** see source.
 
-**Queued by the rules, not drawn:** its real gate is in code (`story/scenes.ts:67`); this report treats it as possible.
+**Queued by the rules, not drawn:** its real gate is in code (`story/scenes.ts:71`); this report treats it as possible.
 
 #### 12.7 any earlier choices
 
@@ -9300,7 +9301,7 @@ World event · src/engine/data/events.ts:685 · **When:** random draw, weight 2;
 
 Queued scene · src/engine/data/cast.ts:781 · **When:** needs alive: Captain Rufus Mayne.
 
-**Queued by the rules, not drawn:** its real gate is in code (`expeditions/run.ts:330`, `story/scenes.ts:71`); this report treats it as possible.
+**Queued by the rules, not drawn:** its real gate is in code (`expeditions/run.ts:330`, `story/scenes.ts:75`); this report treats it as possible.
 
 #### 13.3 any earlier choices
 
@@ -9577,7 +9578,7 @@ Other routes to the same outcome:
 
 ### 14.7 The Weather Turns (`field_weather`)
 
-Road decision · src/engine/data/field.ts:216 · **When:** picks a member where onRoad(s, m) and ['Autumn', 'Winter'].includes(seasonOf(week)); random draw, weight 2.
+Road decision · src/engine/data/field.ts:218 · **When:** picks a member where onRoad(s, m) and ['Autumn', 'Winter'].includes(seasonOf(week)); random draw, weight 2.
 
 #### 14.7 any earlier choices
 
@@ -9604,7 +9605,7 @@ Road decision · src/engine/data/field.ts:216 · **When:** picks a member where 
 
 ### 14.8 Fresh Tracks (`field_tracks`)
 
-Road decision · src/engine/data/field.ts:228 · **When:** picks a member where onRoad(s, m) and squadOf(s, missionOf(s, m)).some((x) => x.profession is 'scout' or x.profession is 'skirmisher') and missionOf(s, m).contract.hidden.some((h) => not h.revealed); random draw, weight 2.5.
+Road decision · src/engine/data/field.ts:230 · **When:** picks a member where onRoad(s, m) and squadOf(s, missionOf(s, m)).some((x) => x.profession is 'scout' or x.profession is 'skirmisher') and missionOf(s, m).contract.hidden.some((h) => not h.revealed); random draw, weight 2.5.
 
 #### 14.8 any earlier choices
 
@@ -9631,7 +9632,7 @@ Road decision · src/engine/data/field.ts:228 · **When:** picks a member where 
 
 ### 14.9 The Crown's Wagons (`field_crown_wagons`)
 
-Road decision · src/engine/data/field.ts:243 · **When:** picks a member where onRoad(s, m) and silver_abandoned and missionOf(s, m).contract.expedition.site is 'anselm'; needs alive: Lord Treasurer Aubrey Fenn; random draw, weight 4; fires once.
+Road decision · src/engine/data/field.ts:245 · **When:** picks a member where onRoad(s, m) and silver_abandoned and missionOf(s, m).contract.expedition.site is 'anselm'; needs alive: Lord Treasurer Aubrey Fenn; random draw, weight 4; fires once.
 
 **Reads:** `silver_abandoned`.
 
@@ -9656,7 +9657,7 @@ Road decision · src/engine/data/field.ts:243 · **When:** picks a member where 
 *Route 3:*
 
 - **You choose:** Call them back · _The squad stays home and the job goes back on the board. Their pack returns to the stores. Squad morale −3._ · `field_crown_wagons/root/c3`
-  - **Result:** The squad unpacks and stays in the hall.
+  - **Result:** The squad unpacks and stays in the hall. The clerk stays at the ford.
 
 #### 14.9B Variant B: does not fire
 
@@ -9664,7 +9665,7 @@ The scene does not fire: its trigger ((onRoad(s, m) and silver_abandoned and mis
 
 ### 14.10 A Treasury Writ (`field_writ`)
 
-Road decision · src/engine/data/field.ts:267 · **When:** picks a member where onRoad(s, m) and fenn_ally; needs alive: Lord Treasurer Aubrey Fenn; random draw, weight 4; fires once.
+Road decision · src/engine/data/field.ts:274 · **When:** picks a member where onRoad(s, m) and fenn_ally; needs alive: Lord Treasurer Aubrey Fenn; random draw, weight 4; fires once.
 
 **Reads:** `fenn_ally`.
 

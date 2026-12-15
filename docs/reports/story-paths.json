@@ -34125,7 +34125,7 @@
              "choice": "field_rivals/root/c4",
              "label": "Call them back",
              "outcome": "chosen",
-             "result": "The squad unpacks and stays in the hall. The Hobbs leave for the job by noon.",
+             "result": "The squad unpacks and stays in the hall. The Hobbs leave for the job by noon. Isbet rides past the hall door without looking at it.",
              "sets": [],
              "clears": [],
              "contracts": [],
@@ -34260,7 +34260,7 @@
      "id": "field_weather",
      "title": "The Weather Turns",
      "kind": "road",
-     "file": "src/engine/data/field.ts:216",
+     "file": "src/engine/data/field.ts:218",
      "trigger": [
       "picks a member where onRoad(s, m) and ['Autumn', 'Winter'].includes(seasonOf(week))",
       "random draw, weight 2"
@@ -34291,7 +34291,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 223
+             "line": 225
             }
            ]
           },
@@ -34307,7 +34307,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 224
+             "line": 226
             }
            ]
           },
@@ -34337,7 +34337,7 @@
      "id": "field_tracks",
      "title": "Fresh Tracks",
      "kind": "road",
-     "file": "src/engine/data/field.ts:228",
+     "file": "src/engine/data/field.ts:230",
      "trigger": [
       "picks a member where onRoad(s, m) and squadOf(s, missionOf(s, m)).some((x) => x.profession is 'scout' or x.profession is 'skirmisher') and missionOf(s, m).contract.hidden.some((h) => not h.revealed)",
       "random draw, weight 2.5"
@@ -34368,7 +34368,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 238
+             "line": 240
             }
            ]
           },
@@ -34384,7 +34384,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 239
+             "line": 241
             }
            ]
           },
@@ -34414,7 +34414,7 @@
      "id": "field_crown_wagons",
      "title": "The Crown's Wagons",
      "kind": "road",
-     "file": "src/engine/data/field.ts:243",
+     "file": "src/engine/data/field.ts:245",
      "trigger": [
       "picks a member where onRoad(s, m) and silver_abandoned and missionOf(s, m).contract.expedition.site is 'anselm'",
       "needs alive: Lord Treasurer Aubrey Fenn",
@@ -34451,7 +34451,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 253
+             "line": 255
             }
            ]
           },
@@ -34467,7 +34467,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 259
+             "line": 261
             }
            ]
           },
@@ -34479,11 +34479,11 @@
              "choice": "field_crown_wagons/root/c3",
              "label": "Call them back",
              "outcome": "chosen",
-             "result": "The squad unpacks and stays in the hall.",
+             "result": "The squad unpacks and stays in the hall. The clerk stays at the ford.",
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 39
+             "line": 266
             }
            ]
           }
@@ -34505,7 +34505,7 @@
      "id": "field_writ",
      "title": "A Treasury Writ",
      "kind": "road",
-     "file": "src/engine/data/field.ts:267",
+     "file": "src/engine/data/field.ts:274",
      "trigger": [
       "picks a member where onRoad(s, m) and fenn_ally",
       "needs alive: Lord Treasurer Aubrey Fenn",
@@ -34542,7 +34542,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 277
+             "line": 284
             }
            ]
           },
@@ -34558,7 +34558,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 283
+             "line": 290
             }
            ]
           },
@@ -34574,7 +34574,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 288
+             "line": 295
             }
            ]
           }

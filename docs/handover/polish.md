@@ -52,6 +52,11 @@ Main's brief (2026-12-15) listed six small open items from the backlog and the o
   - In the Hobbs race, the Hobbs take the job: renown +1 and a job won, the existing rule for a rival taking a job. No feud change exists for a rival winning, so none was added.
   - Once-a-game scenes are un-fired when the squad is called back.
   - The carter, the deserter and the clerk each get a result line. The carter "limps off to find help at the market", not "drives on", because his wagon is overturned on the road.
+- **From the story-path audit** (`docs/reports/path-audit-field.md`). Fixed: in a job's last week, calling back now warns that the job will expire, and the Set out block says so (for the silver convoy, expiring sets `silver_abandoned` and `silver_lost`). Isbet rides past the door when the guild calls back after betraying her. The Wagons clerk stays at the ford. Left open:
+  - *The Crown's Wagons* can come up again word for word on the next trip after a call-back. Options: a wait of about 6 weeks, or a second opening for players who have already seen it.
+  - Calling back a short trip saves the writ for a longer one, at 3 morale per member.
+  - `withdrawAtDoor` and its Withdrawn tier can't be reached any more: no scene uses `withdraw`.
+- **Rebased onto #30.** The fingerprint is identical to main's (`5e095368…`), raw and with text blanked. The banned-terms check passes. `plain-words-reviewer` and `story-path-auditor` ran from their briefs, because they arrived after this session loaded its agent list.
 - **Earlier notes from the story review, kept for the record:**
   - In *Hobb's People Are Packing*, calling back leaves the Hobbs' race without effect: the job just goes back on our board.
   - *The Crown's Wagons* and *A Treasury Writ* fire once a game, so calling back from them uses them up.

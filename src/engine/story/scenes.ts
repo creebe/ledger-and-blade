@@ -57,6 +57,10 @@ export function triggerDoorScene(state: GameState, ms: GameState['missions'][num
   state.eventWeeks[def.id] = state.week;
   const ev = instantiate(state, def, who, ms.id);
   ev.title = `At the door: ${def.title}`;
+  // in the job's last week, calling back means it expires before it can go out again: say so before the choice
+  if (ms.contract.expiresWeek <= state.week)
+    // a copy: the choice may be the scene's own shared data
+    ev.choices = ev.choices.map((c) => (c.effects.mission?.callBack ? { ...c, detail: `${c.detail ?? ''} This is the job's last week, so it will expire.`.trim() } : c));
   state.pendingEvents.push(ev);
 }
 
