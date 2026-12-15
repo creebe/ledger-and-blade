@@ -68,7 +68,7 @@ export const FACTIONS: Record<FactionId, FactionDef> = {
     short: 'Fourteen',
     color: '#6b3f2e',
     sigil: '♜',
-    who: 'The fourteen founding families of the realm. Their castles and estates are pledged to the bank as collateral for the Debt.',
+    who: 'The Fourteen, the noble families who founded Varrow. Their castles and estates are pledged to the bank as collateral for the Debt.',
     stance: 'They want to keep their land and their names. Some would pay the bank anything to do it. Others want the treaty torn up.',
     perks: 'At 25 or more, a family vouches for the guild: +1 Influence every four weeks. Their work often costs standing with Ostrander\'s.',
   },
@@ -94,7 +94,7 @@ export function factionKnown(s: { flags: Partial<Record<FactId, boolean>> }, f: 
 export const RIVALS: Record<RivalId, { name: string; short: string; who: string; color: string; sigil: string }> = {
   hobbs: {
     name: 'Hobb & Daughters',
-    short: 'Hobbs want it',
+    short: 'Hobb & Daughters want it',
     who: "A family firm of debt collectors on retainer to Ostrander's. Old Marta Hobb runs it with her three daughters, and the bank pays them very well.",
     color: '#5b3b5e',
     sigil: '⚔',

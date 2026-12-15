@@ -382,8 +382,32 @@ function rawChoices(ctx: Ctx, n: ts.Node | undefined, shownIf: string[] = [], de
     if (!fn.body) return [];
     if (!ts.isBlock(fn.body)) return rawChoices(ctx, fn.body, shownIf, depth + 1);
     const c = withLocals(ctx, fn.body);
-    const ret = fn.body.statements.filter(ts.isReturnStatement);
-    return ret.flatMap((r) => rawChoices(c, r.expression, shownIf, depth + 1));
+    // every return, including those inside `if (…) return [...]`, with the conditions that lead to it
+    const out: RawChoice[] = [];
+    const stmts = (st: ts.Statement) => (ts.isBlock(st) ? [...st.statements] : [st]);
+    const ends = (sts: ts.Statement[]): boolean => {
+      const last = sts[sts.length - 1];
+      return !!last && (ts.isReturnStatement(last) || (ts.isIfStatement(last) && !!last.elseStatement && ends(stmts(last.thenStatement)) && ends(stmts(last.elseStatement))));
+    };
+    const walkSts = (sts: ts.Statement[], conds: string[]) => {
+      for (const st of sts) {
+        if (ts.isReturnStatement(st)) {
+          out.push(...rawChoices(c, st.expression, conds, depth + 1));
+          return;
+        }
+        if (ts.isIfStatement(st)) {
+          const k = cond(c, st.expression);
+          const then = stmts(st.thenStatement);
+          walkSts(then, [...conds, `(${k})`]);
+          if (st.elseStatement) {
+            walkSts(stmts(st.elseStatement), [...conds, `not (${k})`]);
+            if (ends(then) && ends(stmts(st.elseStatement))) return;
+          } else if (ends(then)) conds = [...conds, `not (${k})`];
+        }
+      }
+    };
+    walkSts([...fn.body.statements], shownIf);
+    return out;
   }
   if (ts.isConditionalExpression(u)) {
     const t = rawChoices(ctx, u.whenTrue, [...shownIf, cond(ctx, u.condition)], depth + 1);
@@ -1440,14 +1464,24 @@ function widget(): string {
 // Write
 // ---------------------------------------------------------------------------
 
-const repoMd = [header(), ...sections('repo').map((s) => s.md)].join('\n');
-mkdirSync(join(ROOT, 'docs/story'), { recursive: true });
-writeFileSync(join(ROOT, 'docs/story/all-writing.md'), repoMd);
-if (process.argv.includes('--snapshot')) {
-  const dir = join(ROOT, 'docs/story/doc-snapshot');
-  mkdirSync(dir, { recursive: true });
-  for (const s of sections('doc')) writeFileSync(join(dir, `${s.key}.md`), s.md);
-  writeFileSync(join(dir, 'thread-map.widget.js'), widget());
+/** Writes docs/story/all-writing.md (and the doc snapshot with --snapshot). */
+export function writeStoryExport(argv: string[] = process.argv) {
+  const repoMd = [header(), ...sections('repo').map((s) => s.md)].join('\n');
+  mkdirSync(join(ROOT, 'docs/story'), { recursive: true });
+  writeFileSync(join(ROOT, 'docs/story/all-writing.md'), repoMd);
+  if (argv.includes('--snapshot')) {
+    const dir = join(ROOT, 'docs/story/doc-snapshot');
+    mkdirSync(dir, { recursive: true });
+    for (const s of sections('doc')) writeFileSync(join(dir, `${s.key}.md`), s.md);
+    writeFileSync(join(dir, 'thread-map.widget.js'), widget());
+  }
+  const c = counts();
+  console.log(`docs/story/all-writing.md: ${c.scenes} scenes, ${c.nodes} nodes, ${c.choices} choices, ${c.items} items, ${c.engine} rules lines, ${c.ui} UI lines, ${c.expItems} expedition entries, ${c.expLines} log lines, ${c.expRules} expedition report lines; ${PROBLEMS.length} things to look at; ${Math.round(repoMd.length / 1024)} KB`);
 }
-const c = counts();
-console.log(`docs/story/all-writing.md: ${c.scenes} scenes, ${c.nodes} nodes, ${c.choices} choices, ${c.items} items, ${c.engine} rules lines, ${c.ui} UI lines, ${c.expItems} expedition entries, ${c.expLines} log lines, ${c.expRules} expedition report lines; ${PROBLEMS.length} things to look at; ${Math.round(repoMd.length / 1024)} KB`);
+
+// The scene model above is shared with scripts/story-paths.ts, which imports
+// this file after scripts/as-library.ts so that nothing is written.
+export { SCENES, SCENE_BY_ID, THREADS, THREAD_OF, SETTERS, READERS, CONTRACT_BY_ID, CONTRACT_THREAD, BEAT_NO, ALL_ITEMS, threadScenes, contractTitle, sceneRef, PROBLEMS };
+export type { Scene, SceneNode, Choice, Thread, Ref, Item, FactUse };
+
+if (!(globalThis as { __storyExportAsLibrary?: boolean }).__storyExportAsLibrary) writeStoryExport();

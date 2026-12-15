@@ -178,7 +178,7 @@ export function RealmScreen() {
                     title: `Court ${f.name}?`,
                     body: [
                       `You call in favors and send gifts. Standing with ${f.name} rises by 6 (now ${v}).`,
-                      id === 'ostranders' && !g.flags.ostranders_open ? 'This also tells Factor Vorn you are open to bank work.' : 'You can court each faction once a week.',
+                      id === 'ostranders' && !g.flags.ostranders_open ? 'This also tells Factor Vorn, who runs Ostrander\'s office in Varrow, that you are open to bank work.' : 'You can court each faction once a week.',
                     ],
                     cost: `Costs ${PETITION_COST} Influence · you have ${g.influence}`,
                     confirmLabel: `Spend ${PETITION_COST} Influence`,

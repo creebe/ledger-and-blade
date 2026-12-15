@@ -34,6 +34,7 @@ export interface StoryReport {
   codexUnlocked: Record<string, number>; // runs in which each entry was learned
   neverLearned: string[];
   reached: number[]; // reached[w]: games still running at the start of week w
+  finals: { facts: string[]; backer?: string }[]; // per game: the facts true at the end, and who backed the guild (read by npm run paths)
 }
 
 /** Games still running when a beat's window closed (or at the horizon): the fair denominator for how often it fires. */
@@ -70,6 +71,7 @@ export function exploreStory(runs: number, weeks: number): StoryReport {
     codexUnlocked: {},
     neverLearned: [],
     reached: [],
+    finals: [],
   };
   const setAnywhere = new Set<string>();
 
@@ -173,6 +175,7 @@ export function exploreStory(runs: number, weeks: number): StoryReport {
       for (const m of s.history.slice(-3)) for (const p of m.report?.phases ?? []) for (const l of p.story ?? []) checkText(`journal ${m.contract.title}`, l);
     }
     for (const f of setThisRun) report.factsSet[f] = (report.factsSet[f] ?? 0) + 1;
+    report.finals.push({ facts: Object.keys(FACTS).filter((f) => s.flags[f as FactId]), backer: s.start?.backer });
     for (const id of s.codex.unlocked) {
       report.codexUnlocked[id] = (report.codexUnlocked[id] ?? 0) + 1;
       const e = CODEX_BY_ID[id];

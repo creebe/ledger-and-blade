@@ -26,7 +26,7 @@ const costerChoices: EventChoice[] = [
     effects: { unlockContract: 'false_weights', flag: 'coster_terms', flags: ['coster_job'], loan: -20, npc: { id: 'coster', attitude: 5 } },
     failEffects: { unlockContract: 'false_weights', flag: 'coster_job', npc: { id: 'coster', attitude: -5 } },
     resultText: 'He does a quick sum and agrees to take twenty off the note today.',
-    failText: '"No," he says. "The job is still yours if you want it."',
+    failText: '"No," he says. "The job is still yours."',
   },
   {
     label: 'Decline',
@@ -108,7 +108,7 @@ function mayneChoices(s: GameState, m?: Member): EventChoice[] {
     },
     {
       label: 'Match his offer',
-      detail: `${first(m)}: wage +2, loyalty +15. The Ninth will remember being outbid.`,
+      detail: `${first(m)}: wage +2, loyalty +15. Mayne −5. The Ninth will remember being outbid.`,
       effects: { flag: 'ninth_active', member: { wage: 2, loyalty: 15 }, rival: 'ninth', rivalAggression: 0.1, npc: { id: 'mayne', attitude: -5 } },
       resultText: 'Mayne laughs. "Fair enough! I\'d have done the same."',
     },
@@ -224,7 +224,7 @@ export const CAST_STORY: EventDef[] = [
     title: 'Under the Chain',
     text: (s) =>
       (fired(s, 'informant')
-        ? 'The mudlark girl who sold you gossip comes back with a message. '
+        ? 'The mudlark girl who offered you gossip comes back with a message. '
         : 'A girl from the river, filthy to the knees, brings you a message. ') +
       'Someone wants to meet you on the flats under Fish Quay at low tide.\n\n' +
       'She is a small woman in an oilskin coat, sitting on a crate in the mud beside a brazier with a kettle on it. People around her are selling salvage from the river. They are the Mudlarks, the scavengers and smugglers who work the river flats.\n\n' +
@@ -242,7 +242,8 @@ export const CAST_STORY: EventDef[] = [
             : s.flags.riot_broken
               ? '"Who broke heads in the bread market for the Treasury? A guild like that can stomach a little smuggling."'
               : '"Who else is new in town and short of money?"') +
-          '\n\n"The bank takes a toll on everything that comes under the chain, your supplies included." She points at a gap in the river wall where the water runs shallow. "Some things come in another way."',
+          '\n\n"The bank takes a toll on everything that comes under the chain, your supplies included." She points at a gap in the river wall where the water runs shallow. "Some things come in another way."\n\n' +
+          '"Buy through me and you\'ll pay what things are worth instead of what Ostrander\'s charges. It breaks the treaty, but what has the treaty done for you?"',
         choices: paskChoices,
       },
       pitch: {
@@ -383,16 +384,16 @@ export const CAST_STORY: EventDef[] = [
         },
         {
           label: "We can't.",
-          detail: 'Dagny −25, Lower Town −3. She stops sending you dock gossip.',
+          detail: 'Dagny −25, Lower Town −3.' + (s.flags.dagny_contact ? ' She stops sending you dock gossip.' : ''),
           effects: { unflag: 'dagny_contact', standing: { lowertown: -3 }, npc: { id: 'dagny', attitude: -25 } },
-          resultText: '"I didn\'t think so." After that she stops sending you news from the docks.',
+          resultText: '"I didn\'t think so."' + (s.flags.dagny_contact ? ' After that she stops sending you news from the docks.' : ''),
         },
       ].filter(Boolean) as EventChoice[],
   },
   {
     id: 'isbet_kettle',
     story: true,
-    npcs: ['isbet'],
+    npcs: ['marta', 'isbet'],
     after: ['hobbs_arrive'],
     window: [12, 16],
     chance: 0.45,
@@ -513,8 +514,8 @@ export const CAST_STORY: EventDef[] = [
       'An old carriage stops outside the hall. A noblewoman in a mended coat climbs down. Her family is one of the Fourteen, the noble families who founded Varrow.\n\n' +
       '"Honora Aske. Lady Aske, if you like.' +
       (s.flags.silver_lost
-        ? ' Since the Crown missed its payment, the bank has started listing what it\'s owed. They reach Aske next week."'
-        : ' The bank is listing what it will take if the Crown ever misses a payment. They reach Aske next month."') +
+        ? ' Since the Crown missed its payment, the bank has started listing what it\'s owed. They could reach my castle at Aske any day."'
+        : ' The bank is listing what it will take if the Crown ever misses a payment. They reach my castle at Aske next month."') +
       '\n\n"I would like my family\'s silver to be somewhere else when they arrive. There are two hundred years of it, most of it engraved with our name. I\'m told hiding it is illegal. I\'m also told you\'re short of money."',
     choices: () => [{ label: 'Why not sell it and pay the bank?', effects: {}, next: 'why', resultText: '' }, ...askeChoices()],
     nodes: {
@@ -569,7 +570,7 @@ export const CAST_RANDOM: EventDef[] = [
   },
   {
     id: 'hobbs_audit',
-    npcs: ['isbet'],
+    npcs: ['marta', 'isbet'],
     title: 'Isbet Checks the Books',
     speaker: 'Isbet Hobb',
     weight: 2,
@@ -626,9 +627,9 @@ export const CAST_RANDOM: EventDef[] = [
     cooldown: 999,
     condition: (s) => !!s.flags.met_mudlarks && !s.flags.pask_reported && s.week >= 13,
     text: (s) =>
-      ((s.crierSeen ?? []).includes('strongbox') ? 'You heard about the strongbox the mudlarks pulled out of the river, the one that was empty. ' : '') +
+      ((s.crierSeen ?? []).includes('strongbox') ? 'You heard about the strongbox the mudlarks pulled out of the river, the one that was empty. ' : 'The mudlarks have pulled an empty strongbox out of the river. ') +
       "Wenna Pask sends for you at low tide. She has a wet strongbox open on her crate.\n\n" +
-      '"Was it empty? Someone emptied it, threw it in the river and claimed the loss from the bank\'s insurers. They left the lining in." She peels back the leather. Underneath is a folded page from a ledger, with the lender\'s assay mark on every line and a signature at the bottom.\n\n' +
+      '"Was it empty? Someone emptied it, threw it in the river and claimed the loss from the bank\'s insurers. They left the lining in." She peels back the leather. Underneath is a folded page from a ledger, with the lender\'s stamp on every line and a signature at the bottom.\n\n' +
       '"Piet Coster\'s signature. Who\'d have thought it?"',
     choices: [
       {
@@ -730,7 +731,7 @@ export const CAST_RANDOM: EventDef[] = [
       (s.flags.riot_broken
         ? '"My clerk tells me you cleared the bread market for us. I\'m grateful, and I\'m sorry it had to be your people. The Lower Town will remember it. So will I."'
         : s.flags.riot_held
-          ? '"My clerk tells me you held the bread market without bloodshed. I have spent six years telling the Council that was possible. Thank you."'
+          ? '"My clerk tells me you held the bread market without bloodshed. I have spent six years telling the city council that was possible. Thank you."'
           : s.flags.riot_fed
             ? '"I hear you fed the Lower Town when the levy came in, at your own expense. Officially, the Treasury can\'t approve. Unofficially, thank you. I wish we had done it."'
             : '"I hear you kept your doors shut during the bread riot. That was sensible. I wish I could have done the same."') ,
@@ -827,7 +828,7 @@ export const QUEUED_EVENTS: EventDef[] = [
                 label: SIGNATURES[id].name,
                 detail: SIGNATURES[id].text,
                 effects: { member: { signature: id } },
-                resultText: `The newer members start copying ${first(m)}.`,
+                resultText: `Jory writes it in the roll: ${SIGNATURES[id].name}.`,
               }))
             : [],
       },

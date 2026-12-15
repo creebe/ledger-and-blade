@@ -60,7 +60,7 @@ export const DATES: DateDef[] = [
   {
     id: 'first_payment',
     title: 'The Lender Collects',
-    who: "Alderman Coster's clerk",
+    who: "The lender's clerk",
     faction: 'weighhouse',
     order: 1,
     once: true,

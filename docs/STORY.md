@@ -22,6 +22,8 @@ Every story change goes through these checks. None of them are optional.
 5. **The coverage report** (`npm run story` → `docs/reports/story-coverage.md`) shows when each beat really fires, how often each branch is taken, and how story arcs resolve.
 6. **Sample playthroughs** (`npm run playthroughs` → `docs/playthroughs/`) are full games written out as a player would read them. They're the final check on whether the story reads well.
 7. **The story document** (`npm run story-export` → `docs/story/all-writing.md`) lists all the game's writing by thread, with each scene's triggers and the facts that link it to later scenes. The owner's editable copy, and how their comments come back into the code, are described in `docs/story/README.md`.
+8. **Every path** (`npm run paths` → `docs/reports/story-paths.md` and `.json`) walks every choice, check result and story-contract ending in every scene, follows the facts each sets across the thread, and groups the combinations by the facts later content reads. The `story-path-auditor` agent reads it and judges each path; its findings go to `docs/reports/path-audit-<scope>.md`.
+9. **Plain words** (`npm run style`): a banned term from the decided list (`scripts/plain-words.ts`, §2 "Plain names") in player text fails `npm run check`. The `plain-words-reviewer` agent checks the rest of §7 by hand, and that every proper noun is introduced plainly where a player first meets it.
 
 **Structure rule: braided, not tree-shaped.** Choices split the story, but each act rejoins at a small number of key beats. Those beats read the state of the world (facts, the Debt clocks, faction standing, character attitudes) and change their text and options to match. This keeps the number of branches manageable while choices still clearly matter.
 
@@ -57,7 +59,11 @@ The owner's playtest notes 18–24 (2026-12-03) asked for plain words a new play
 | the Ninth (Mayne's first scene) | **the Ninth, a royal regiment disbanded after the war that now works for hire** | |
 | Pellam (early contracts) | **Old Pellam, the first town buried under the Lower Town** | |
 | the Porters' Fraternity (week-1 board) | **the porters of the Lower Town** | |
-| Coster, Fenn (early Dates) | **the lender**, **the Lord Treasurer** | named only once the player has met them |
+| Coster, Fenn (early Dates) | **the lender**, **the Lord Treasurer** | named only once the player has met them (the first Date's "who" is "The lender's clerk") |
+| Cassel Ford (Gil's pension job, street talk) | **Cassel Ford, the battle that lost the war** | as in Mayne's first scene |
+| the Copper Kettle (where no drinking is shown) | **the Copper Kettle tavern** | |
+| Harrowmere (a member's letter from home) | **the lake town of Harrowmere** | |
+| Port Anselm (Vorn, weeks 2–3) | **Port Anselm** in full, never "Anselm" alone before the silver job | |
 
 Each name is introduced once, the first time the player can meet it, with what it is. Names of real characters and places stay once introduced.
 
@@ -143,7 +149,7 @@ Weeks are windows. A beat fires on a random week inside its window, or at the en
 | 9 | `mayne_offer` An Offer for Your Best | 10–14 | — | An idle fighter or senior member | Mayne |
 | 10 | `vorn_board` Vorn Asks About the Silver | 10–14 | 2, 6 | Silver accepted and not yet resolved | Vorn |
 | 11 | `dagny_brother` Dagny Asks | 11–15 | 5 | Met Dagny | Dagny |
-| 12 | `isbet_kettle` The Copper Kettle | 12–16 | 4 | — | Isbet |
+| 12 | `isbet_kettle` The Copper Kettle | 12–16 | 4 | — | Isbet (Marta must be alive: the scene is about going behind her back) |
 | 13 | `quarter_day` The Crown's Payment Day | 9–18 | 6 | The silver's fate is known | (varies) |
 | 14 | `plaice_inspection` Clause Eleven | 12–18 | — | — | Plaice |
 | 15 | `fenn_tapestry` The Last Tapestry | 15–20 | 13 | — | Fenn |
@@ -164,7 +170,7 @@ Only one beat fires a week. Beats whose window closes first are checked first (`
 - **The Crown's Last Silver** (story contract, threat 4, Port Anselm). Success sets `silver_delivered` (Late payments −15). Failure sets `silver_lost` (Late payments +12; the Crown defaults). Letting it expire sets `silver_abandoned` and `silver_lost`: the Treasury's own guard took the wagons as far as Wenmouth ford and waited there for the guild until the ships had sailed, then took the silver back to the vault and went home.
 - **13. The Crown's Payment Day (`quarter_day`): the act's braid point.** One of three versions:
   - *Delivered:* Fenn offers a purse, a writ of good conduct (Heat −20), or a seat at the Treasury table (`fenn_ally`, Influence +4).
-  - *Lost or abandoned:* the first default in 22 years. Vorn sends for you: serve the bank, swear to the Lower Town, or stay out.
+  - *Lost or abandoned:* the first default in 22 years. Vorn sends for you: serve the bank, swear to the Lower Town, or stay out. Her note recalls the warning she gave (`vorn_honest`); after `vorn_told` the narrator says she may have passed the date on, except when the convoy was abandoned, since no squad went.
   - *Declined:* the Hobbs delivered it, lighter than it left. You can spend 3 Intel to prove they skimmed.
 
 - **3. Coster.** Ask about Hesketh's buyers (+1 Intel). Take the job (`coster_job`, story contract *Short Weight at Hesketh's*: success `weights_exposed`, Lender +6, Lower Town +4, loan −40; failure or expiry `weights_failed`), haggle (Guile: `coster_terms`, loan −20 now), or decline.
@@ -179,7 +185,7 @@ Only one beat fires a week. Beats whose window closes first are checked first (`
 - **16. Aske.** Move the silver (`met_fourteen`, illegal story contract: `aske_plate_saved` / `aske_plate_lost`), tell the assessors (`aske_betrayed`), or stay out.
 - **17. Half a Year.** Summarizes the silver and the other threads that resolved. Every Act I outcome has a line here, including the ones nothing else reacts to: `silver_abandoned` (the Crown's wagons waited at Wenmouth ford for an escort that never came), `fenn_ally` (the guild sits at the Treasury's table on Thursdays), `weights_failed`, `isbet_betrayed` (Isbet avoids the Copper Kettle when your people are there; only while she is alive), `tapestry_sold`, `tapestry_lost` and `aske_plate_lost`.
 
-**Follow-ups** (random events that fire once, when their conditions hold): `marta_cake` (a member reaches level 3; the card depends on Marta's attitude), `hobbs_audit` (`hobbs_share`: buy it back for 250), `coster_bank` (`bank_paid_loan`), `pask_strongbox` (met Pask, not reported: buy `coster_ledger`), `coster_page` (`coster_ledger`: lean on him for loan −150, expose him (`coster_exposed`), or sell the page to Vorn), `brune_donation` (met Brune and bank work open), `fenn_letter` (text depends on the riot flags), `jory_page` (after the first death).
+**Follow-ups** (random events that fire once, when their conditions hold): `marta_cake` (a member reaches level 3; the card depends on Marta's attitude), `hobbs_audit` (`hobbs_share`: buy it back for 250; needs Marta and Isbet alive, since Isbet speaks for her mother), `coster_bank` (`bank_paid_loan`), `pask_strongbox` (met Pask, not reported: buy `coster_ledger`), `coster_page` (`coster_ledger`: lean on him for loan −150, expose him (`coster_exposed`), or sell the page to Vorn), `brune_donation` (met Brune and bank work open), `fenn_letter` (text depends on the riot flags), `jory_page` (after the first death).
 
 **Story contracts** carry their own outcome facts (`successFlag`, `failFlag`, `expireFlags` in `contracts.ts`), so a contract that is accepted and never sent still resolves the story.
 
@@ -376,19 +382,19 @@ The owner's note 18 (2026-12-03): "Shouldn't the fact that 4 soldiers bought the
 - **The wool merchant.** Matthias Orme paid for the license and sits on the board of the lender (the Weighhouse before the renaming), which holds the guild's loan.
   - *22.* Give him first call (`orme_first_call`, the lender +5, Lower Town −2), the posted rate (`orme_fair`, the lender +1), or tell him the license bought nothing more (`orme_refused`, the lender −4, Lower Town +3). He mentions Hesketh's weights if `weights_exposed`, or `coster_job` while that contract is still open (not after `weights_failed`).
   - *23, the favor.* Collect 120 silver from Elsie Varley, a dyer on Tallow Street. All of it (`orme_dyer_squeezed`, +40, the lender +3, Lower Town −6, Unrest +2), a payment plan (Guile 13: `orme_dyer_plan`, +15, the lender +2, Lower Town +2; on failure `orme_job_refused`, the lender −3), or refuse (`orme_job_refused`, the lender −3, or −8 after `orme_first_call`). The text reads the riot outcome.
-  - *24, the payoff.* The lender's half-year board. After `orme_refused` or `orme_job_refused`: pay Orme 60 or the loan grows by 60 (the lender −3). Otherwise: the loan falls by 60, or a seat at the wool merchants' table (the lender +8, Influence +2, Lower Town −2).
+  - *24, the payoff.* The lender's half-year board. After `orme_refused` or `orme_job_refused` (Orme names the debt job if it went elsewhere, otherwise the license): pay Orme 60 or the loan grows by 60 (the lender −3). Otherwise: the loan falls by 60, or a seat at the wool merchants' table (the lender +8, Influence +2, Lower Town −2).
 - **The Lower Town co-op.** The porters and small trades each put in a week's wages. Nan Tolley keeps the money box.
   - *25.* Pay 30 back (`coop_repaid`, Lower Town +5), promise co-op families first hire (`coop_hire`, Lower Town +3; the recruit is offered in beat 27 only if the guild stood by the co-op in beat 26), or call it a gift (`coop_snub`, Lower Town −5). Reads the riot outcome.
   - *26, the favor.* Ostrander's collectors are taking three porters' handcarts for late tolls. Stand in the way (`coop_stood`, Lower Town +6, Ostrander's −6, Heat +3), pay the tolls (`coop_paid`, −50, Lower Town +4), or stay out (`coop_stayed_out`, Lower Town −4). Reads `coop_snub` and `ostranders_open`.
-  - *27, the payoff and the door.* The co-op meets at the Copper Kettle. After `coop_stood` or `coop_paid` the porters offer their eyes on the river (+4 Intel) or to carry (+25 supplies), and after `coop_hire` a recruit. Otherwise they want 80 silver back (50 after `coop_repaid`): pay it (Lower Town +6), talk them round (Guile 14: Lower Town +4, or −4 and Unrest +3), or leave (Lower Town −6).
+  - *27, the payoff and the door.* The co-op meets at the Copper Kettle. After `coop_stood` or `coop_paid` the porters offer their eyes on the river (+4 Intel) or to carry (+25 supplies), and after `coop_hire` a recruit (Nan says one porter is ready, while the hall has room). After `coop_hire` without that help, Nan says none of the families want to join. Otherwise they want 80 silver back (50 after `coop_repaid`): pay it (Lower Town +6), talk them round (Guile 14: Lower Town +4, or −4 and Unrest +3), or leave (Lower Town −6).
 - **The Arcanists.** Mirela Dask and Amos Kettering were expelled after the fire in the college stillroom. Master Assayer Plaice wrote the report on it (beat 14).
-  - *28.* Pay 40 silver for Mirela's tests (`college_tests`), or have her brew for the guild instead (`college_brew`, a Fire Oil).
+  - *28.* Pay 40 silver for Mirela's tests, which take "a few months" (`college_tests`), or have her brew for the guild instead (`college_brew`, a Fire Oil).
   - *29, the favor.* Amos is summoned by the Assay Office for selling reagents without a license. Pay his 60-silver bond (`college_bond`; half comes back in beat 30), speak for him to Plaice (needs Plaice alive; Guile 15, or 11 with `assay_licensed`: `college_spoke`, Plaice +3; on failure `college_amos_fined`, Assay feud +10, and Amos leaves for Port Anselm), or leave him to the Office (`college_amos_fined`, Heat +3; he leaves for Port Anselm).
   - *30, the payoff.* After `college_tests`: the college's cheap Saltfens reagents caused the fire. Sell the proof to the college (+120) or give it to Plaice or the Office (the Assay Office competes less, Renown +2, Plaice +10 if alive). After `college_brew`: an Assay clerk finds her still; with `assay_licensed`, keep her brewing (a Storm Flask) or send her back to her tests (Renown +1); without, pay a 50-silver fine or refuse (Assay feud +12, or Heat +4 while the Office is dormant after Plaice's death). `college_bond` returns half the bond, 30 silver, in every choice.
 
 Facts that can never be true together: the three answers in each of beats 18, 20, 22, 23, 25, 26 and 29, the three pension outcomes, and `college_tests` ⟂ `college_brew` (`EXCLUSIVE_FACTS`).
 
-**Open (for main):** the start screen still says "The Exchequer likes old soldiers." (`starts.ts`, the plain-terms session's file); note 18 asks for that line to go. Half a Year (beat 17) has no backer lines yet.
+**Open (for main):** Half a Year (beat 17) has no backer lines yet. (The start screen's old "The Exchequer likes old soldiers." line, which note 18 asked to go, is gone.)
 
 
 ## 6. Acts II–IV (Draft outline, not yet written)
@@ -447,3 +453,4 @@ The owner's first playtest with notes (v0.17.0) rejected the old "dry wit" style
 6. Run `npm run playthroughs` and read at least one transcript end to end.
 7. Update this file.
 8. A Date that names a character lists them in `npcs`. Its met and missed lines must not contradict a beat that can fire in the same weeks.
+9. Run the `plain-words-reviewer` and `story-path-auditor` agents on the change, and fix what they find before the pull request.
