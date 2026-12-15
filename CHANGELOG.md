@@ -2,6 +2,16 @@
 
 Newest first. Each entry says what changed for a player, why (quoting the owner's feedback where it came from playtesting), and what was and wasn't checked. The live site is https://creebe.github.io/ledger-and-blade/ and is only republished on the owner's word; each entry notes whether it is live.
 
+## v0.20.1 (2026-12-15): Pressure in years two to four
+A four-year sim (`npm run sim:arc`) showed that a guild that survives year one grows rich with nothing to spend on (median 7,870 silver at week 96, 12,527 at week 144), almost never dies afterwards, and the Debt clocks sit at 100 from week 72. Main asked for a balance pass before Act II.
+- **License dues.** From the second year the Treasury charges a weekly due of 3.5% of what the guild holds above 1,000 silver, counting unsold loot. Treasury standing of 30 or more takes a quarter off. Shown in weekly costs, the ledger projection, the End Week sheet, Help and the Treasury's perks.
+- **The Debt clocks swing instead of pinning.** From the second year they relax toward resting levels, and the Crown's payment day at the end of each season moves them: the Crown pays (Late payments −8, Coin Trust +2) when Late payments is below 62, or misses (Leverage +4, Unrest +3). Council decrees that cut Late payments make it pay.
+- **Year one is unchanged** (identical play to v0.20.0 for 47 weeks).
+- **Checked:** 1,000 games per bot. Careful bot: year 1 69.3%; year 2 90.9% (was 91.8%); year 3 96.8%; year 4 95.6%; median silver 3,781 at week 96 and 3,739 at week 144; clocks at week 72: 68 / 65 / 63 / 37, all inside ARC §8.3. Feud and war rates unchanged. `npm run check` (102 tests), build, writing, engine, UI, systems and balance reviewers. Door-scene foe scaling measured (equal to one threat point), not changed.
+- **Not checked:** a real phone. Year 3 stays above its target until Act III's blockade exists.
+- Main re-ran `npm run check` (105 tests), the build and the sim on the merged result.
+- **Not live.** The site stays at v0.19.1 until the owner has read the recap.
+
 ## v0.19.2 (2026-12-15): Two special reviewers, and the first full story audit
 The owner asked for "a special agent [to] review writing style to enforce plain terms and words we've already decided on" and another to "play through all combinations of our story choices and review if they are logical, consistent, interesting, worth a player's time and emotional investment".
 - **Plain-words reviewer** (`.claude/agents/plain-words-reviewer.md`), backed by a banned-terms check in `npm run check`. A decided-against term in player text (crowns, Weighhouse, Exchequer, charter, arrears, payday, British spellings) now fails the build.
