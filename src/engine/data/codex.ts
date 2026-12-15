@@ -213,7 +213,7 @@ export const CODEX: CodexEntry[] = [
     id: 'aske',
     title: 'Lady Honora Aske',
     category: 'People',
-    text: "Head of one of the Fourteen, the old noble families. Her castle at Aske is pledged to the bank. She is charming and generous, but she usually forgets to say how much she's paying until afterwards.",
+    text: "Head of one of the Fourteen, the old noble families. Her castle at Aske is pledged to the bank. She is charming and generous, but she usually forgets to say how much she's paying until afterward.",
     source: () => 'She asked you to move her family silver.',
     unlock: (s) => !!s.flags.met_fourteen,
   },

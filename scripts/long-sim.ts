@@ -7,7 +7,7 @@
 // - Legends per game by week 96, and the week of the first.
 // Targets are in .claude/agents/balance-reviewer.md.
 import { advanceWeek, fameTier, feudStage, newGame, type GameState, type RivalId } from '../src/engine';
-import { botTurn, type BotOpts } from './sim';
+import { CAUTION, botTurn, type BotOpts } from './sim';
 
 const topStage = (s: GameState) => Math.max(0, ...(Object.keys(s.rivals) as RivalId[]).filter((id) => s.rivals[id].active).map((id) => feudStage(s, id)));
 
@@ -18,7 +18,7 @@ export function longSim(games: number, provoke = false) {
   const feudLengths: number[] = [];
   for (let g = 0; g < games; g++) {
     const s = newGame(1000 + g * 7919);
-    const opts: BotOpts = { minChance: 0.5, prep: 'good', provoke };
+    const opts: BotOpts = { minChance: CAUTION.careful, prep: 'good', provoke };
     const seen = new Set<string>();
     let maxY1 = 0, max96 = 0;
     const last: Partial<Record<RivalId, { stage: number; week: number }>> = {};

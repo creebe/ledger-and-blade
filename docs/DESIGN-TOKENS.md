@@ -2,11 +2,11 @@
 
 This is the record of how Ledger & Blade looks and why. The owner reviewed it on 2026-11-24. Every value below is a decision, not a default.
 
-- **Where the values live:** the `:root` blocks at the top of `src/styles.css`.
+- **Where the values live:** the `:root` blocks in `src/styles/01-tokens.css`, the first of the style files that `src/styles/index.css` imports in order.
 - **What guards them:** `tests/theme.test.ts`, which fails if the two copies of the dark theme drift apart, or if any text pairing below drops under 4.5:1.
 
 **To change a token:**
-- change it here and in `styles.css` in the same pull request;
+- change it here and in `src/styles/01-tokens.css` in the same pull request;
 - run `npm test`;
 - get the owner's yes.
 
@@ -55,6 +55,18 @@ Contrast is against `--bg` / `--paper`. Every text color is at least 4.5:1 on bo
 - Before the split, dark buttons had dark text on a bright red at 4.1:1.
 
 **Gold against orange.** Gold (yellow) means Story. Orange (`--mid`) means a warning. Red means bad. The three are kept apart in hue so a Story card never looks like a risky one. In the light theme, gold moved from #a07a1f to #7e6018, and green from #3d7a3a to #397136, so both pass 4.5:1 as text.
+
+**The verdict bar in "The odds"** uses only the meaning colors, in order from good to bad, and gives each verdict its own texture so neighbours stay apart without color:
+
+| Verdict | Fill |
+|---|---|
+| Triumph | `--good`, solid |
+| Success | `--good` with a lighter `--good` stripe (/) |
+| Costly Success | `--mid` with a lighter `--mid` stripe (\|) |
+| Failure | `--bad` with a lighter `--bad` stripe (\\) |
+| Disaster | `--bad` crosshatched with `--paper` |
+
+The lighter stripe is the color mixed 40% into `--paper`. The key under the bar shows each verdict's name beside a swatch of the same fill.
 
 **`--info`** is nearly retired: alerts and tags now use neutral colors. Don't use it for new things.
 
@@ -120,7 +132,7 @@ Nothing else is loaded. Asking for any other weight or style makes the browser f
 
 - Use an existing token. A new color needs a meaning that isn't covered, a light and a dark value, and the owner's yes.
 - Text colors must reach 4.5:1 on `--bg` and `--paper` in both themes. Add them to `tests/theme.test.ts`.
-- Put new dark values in **both** dark blocks in `styles.css`, the `prefers-color-scheme` one and the `[data-theme='dark']` one. The test checks they match.
+- Put new dark values in **both** dark blocks in `src/styles/01-tokens.css`, the `prefers-color-scheme` one and the `[data-theme='dark']` one. The test checks they match.
 
 ## 8. Alternatives considered
 

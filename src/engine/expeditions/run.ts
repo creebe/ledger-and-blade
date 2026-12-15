@@ -13,6 +13,7 @@ import { triggerDoorScene } from '../story/scenes';
 import { addRecord } from '../missions/narrative';
 import { raiseFeud, resolveOperation } from '../rivals/war';
 import { FEUD_CONTESTED } from '../core/tuning';
+import { rivalTakesContract } from '../rivals/rival';
 import { chance, uid } from '../core/rng';
 import type { Approach, Contract, GameState, MaterialId, Member, Mission, MissionReport, OutcomeTier } from '../core/types';
 import { addDispatch, clamp, living } from '../core/util';
@@ -23,7 +24,7 @@ import { chooseStoryLines } from './story';
 import { bossBeaten, markBossBeaten } from './bosses';
 import { delverOf } from './gear';
 import { FIT_HEALTH } from '../people/health';
-import { goalText, packCost, planBlocked, plannedWeeks, roadWeeks, stockOf, supplyUnitPrice } from './prep';
+import { calledBackKey, goalText, packCost, planBlocked, plannedWeeks, roadWeeks, stockOf, supplyUnitPrice } from './prep';
 import { EXP_TUNING as T } from './tuning';
 import type { DiveSetup, ExpeditionResult, ExpPlan, GoodId, LogLine, StoreId, SupplyId } from './types';
 
@@ -261,6 +262,12 @@ export function cancelExpedition(s: GameState, missionId: string): string | unde
   if (!ms) return 'No such expedition.';
   if (ms.sealed || ms.report) return 'They have already left.';
   if (ms.fieldWeeks?.length) return 'They have had their last orders at the door. It is too late to call them back.';
+  standDown(s, ms);
+  return undefined;
+}
+
+/** A squad kept home before it leaves: the pack goes back to the stores and the contract returns to the board. */
+function standDown(s: GameState, ms: Mission) {
   returnPack(s, ms.plan.pack);
   for (const id of ms.memberIds) {
     const m = s.members.find((x) => x.id === id);
@@ -271,7 +278,25 @@ export function cancelExpedition(s: GameState, missionId: string): string | unde
   }
   s.missions = s.missions.filter((x) => x !== ms);
   if (ms.contract.expiresWeek >= s.week) s.board.unshift(ms.contract);
-  return undefined;
+}
+
+/**
+ * "Call them back", the last choice of a door scene: Call off's rules, plus the morale a squad
+ * withdrawn at the door loses (−3 each).
+ */
+export function callBackAtDoor(s: GameState, ms: Mission, rivalTakes = false) {
+  if (ms.sealed || ms.report) return;
+  for (const id of ms.memberIds) {
+    const m = s.members.find((x) => x.id === id);
+    if (!m) continue;
+    m.morale = clamp(m.morale - 3, 0, 100);
+    addRecord(m, `Week ${s.week} · "${ms.contract.title}": called back at the door.`);
+  }
+  s.eventWeeks[calledBackKey(ms.contract.id)] = s.week;
+  standDown(s, ms);
+  // the rival racing for the job goes without us (Hobb's People Are Packing)
+  const rival = ms.contract.contestedBy;
+  if (rivalTakes && rival && s.board.some((c) => c.id === ms.contract.id)) rivalTakesContract(s, rival, ms.contract, `You called your squad back at the door, so they took it.`);
 }
 
 function returnPack(s: GameState, pack: Partial<Record<SupplyId, number>>) {
