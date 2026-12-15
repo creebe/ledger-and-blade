@@ -87,6 +87,4 @@ Done: engine and Field UI (v0.13.0), story bible and export (v0.13.1), Act I pay
 - The end-game: Acts III and IV, endings, and what happens after.
 
 ## Housekeeping
-- `src/styles.css` is one 1,700-line file. Split it by area when a UI workstream next touches it.
-- The style checker has about 26 flags, mostly false positives (initials, "two hundred and eighty", deliberate character voice). Consider teaching it those cases.
 - Engine clean-up for the final audit: `withdrawAtDoor` (`expeditions/run.ts`), the `withdraw` mission effect and the Withdrawn tier can no longer be reached, since every door scene now offers "Call them back" instead (v0.19.3). Remove them, or keep them with a reason.

@@ -3,7 +3,7 @@
 | Phase | Workstream | State | PR | Notes |
 |---|---|---|---|---|
 | 0 | review-tools | merged 2026-12-15 | #30 | 803 routes audited; 86 findings, 31 fixed; 55 reported, to go to an audit-fixes workstream |
-| 1 | polish | ready; rebases after #30 | #32 | adds "Call them back" at door scenes |
+| 1 | polish | merged 2026-12-15 as v0.20.3 | #32 | adds "Call them back" at door scenes |
 | 1 | dive-facts | merged 2026-12-15 as v0.20.2 | #29 | 58 story lines on trips; outcomes identical |
 | 1 | arc-design | merged 2026-12-15 | #31 | names: Roelofs, Sallis, Ferrers |
 | 2 | act2-1 council engine | started 2026-12-15 | | |

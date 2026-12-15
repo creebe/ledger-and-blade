@@ -2,6 +2,17 @@
 
 Newest first. Each entry says what changed for a player, why (quoting the owner's feedback where it came from playtesting), and what was and wasn't checked. The live site is https://creebe.github.io/ledger-and-blade/ and is only republished on the owner's word; each entry notes whether it is live.
 
+## v0.20.3 (2026-12-15): Odds at the door, "Call them back", a clearer verdict bar, and clean-up
+Built as v0.19.3 and merged after v0.20.2.
+- **Odds at the door.** When a scene at the door asks for the squad's last order, the card shows the odds as they stand and what each order does to them ("After this order: job done 28%, chance of a death 65%"). The scene's ending and the squad's card in the Field show the odds after the order.
+- **"Call them back."** Every door scene can now call the squad back. The pack goes back to the stores, the job goes back on the board, and each member loses 3 morale. In a job's last week the choice warns that the job will expire. Calling back from *Hobb's People Are Packing* hands Hobb & Daughters the job. A once-a-game scene that you call back from can come up again, with an opening that says it's the same request. Each person left in the yard gets a line saying what they do.
+- **Every verdict looks different.** In "The odds", each verdict has its own shade and texture, and Failure is red.
+- **American spelling** fixes the style check found (pries, afterward). A few lines are plainer.
+- **For the team:** the style checker skips initials, numbers in words and lines marked as a character's voice; the sim names its bots (careful is caution 0.5); styles.css is split into 18 files by area.
+- **Why:** follow-ups from v0.16.0 (the odds left out door scenes; neighbouring tiers shared colors), and main's decision that new odds should lead to a real choice.
+- **Checked:** `npm run check` (125 tests with main merged; story checker clean, 0 banned terms) and the build. Sim unchanged (careful 74%). The fingerprint changes only through text. The split styles build byte-identical CSS. Engine, UI, writing and plain-words reviewers, and the story-path auditor (`docs/reports/path-audit-field.md`: 1 major fixed).
+- **Not live.**
+
 ## v0.20.2 (2026-12-15): The story shows up on expeditions
 Expedition logs used to read the same whatever happened in the story. Reacting to story facts was an owner item deferred earlier and now on the roadmap.
 - **58 story lines on trips,** at four points: setting out, starting work at the site, the first group the squad meets, and the walk home. Each line is tied to a story fact and sometimes to the world as well: a beaten boss, a feud, Lower Town unrest, who is alive. Examples: the squad passes the Copper Kettle, where the guild paid out the Cassel Ford pensions; Elsie Varley's dye shop is still open, or empty, depending on how you collected her debt for Orme.
