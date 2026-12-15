@@ -26,6 +26,7 @@ npm run style          # banned terms (fail the check) and writing-style flags (
 npm run paths          # every story path; writes docs/reports/story-paths.md and .json
 npm run sim            # balance bot; careful-bot first-year survival should stay ~65-75%
 npm run sim:long       # two years: feud and war rates (passive and provoking bot), Legends per game
+npm run sim:arc        # four years: survival by year, median silver, the Debt clocks, wars (targets: docs/design/ARC.md §8)
 npm run playthroughs   # readable sample games in docs/playthroughs/
 npm run fingerprint    # behaviour hash: must not change in a pure refactor
 npm run build          # typecheck + production build

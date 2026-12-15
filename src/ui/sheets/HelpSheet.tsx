@@ -37,7 +37,7 @@ export function HelpSheet() {
         </div>
         <h4>The ledger</h4>
         <p>
-          You pay wages, hall upkeep and supplies every week. A payment on your loan is due every four weeks. The guild is finished if you can't pay wages four weeks in a row, or if you miss three loan payments.
+          You pay wages, hall upkeep and supplies every week. From the second year, the Treasury also charges license dues on the silver you hold. A payment on your loan is due every four weeks. The guild is finished if you can't pay wages four weeks in a row, or if you miss three loan payments.
           The Hall shows what your coin will be over the next four weeks.
         </p>
         <h4>Contracts</h4>

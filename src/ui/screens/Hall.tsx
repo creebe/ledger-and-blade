@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { dateLabel, living, loanStillDue, projectLedger, repayLoan, type GameState, type Loan, upkeep, weeklyWages } from '../../engine';
+import { DUES_FLOOR, DUES_FRIENDLY_STANDING, DUES_RATE, dateLabel, licenseDues, living, loanStillDue, projectLedger, repayLoan, type GameState, type Loan, upkeep, weeklyCosts, weeklyWages } from '../../engine';
 import { useStore } from '../../store';
 import { goTo, type NavTarget } from '../kit/navigate';
 import { crowns, crownsDelta, num, plural, weeks } from '../kit/format';
@@ -94,9 +94,10 @@ export function HallScreen() {
         <div className="ledger-grid">
           <div>
             <span className="muted small">Weekly costs</span>
-            <b>{crowns(weeklyWages(g) + upkeep(g))}</b>
+            <b>{crowns(weeklyCosts(g))}</b>
             <span className="tiny muted">
               wages {weeklyWages(g)} + upkeep {upkeep(g)}
+              {licenseDues(g) > 0 && ` + dues ${licenseDues(g)}`}
             </span>
           </div>
           <div>
@@ -132,7 +133,7 @@ export function HallScreen() {
             {proj.map((p) => (
               <tr key={p.week}>
                 <td>{p.week === g.week ? 'Now' : `+${p.week - g.week}`}</td>
-                <td>{num(-(p.wages + p.upkeep))}</td>
+                <td>{num(-(p.wages + p.upkeep + p.dues))}</td>
                 <td className={p.loanStatus === 'missed' ? 'neg' : undefined}>{p.loanStatus === 'waits' ? 'waits' : p.loanStatus === 'missed' ? 'missed' : p.loan ? num(-p.loan) : '—'}</td>
                 <td>{p.expectedIncome ? `+${p.expectedIncome}` : '—'}</td>
                 <td className={p.balance < 0 ? 'neg' : ''}>{num(p.balance)}</td>
@@ -141,6 +142,11 @@ export function HallScreen() {
           </tbody>
         </table>
         <p className="tiny muted">The projection counts known costs and the listed pay of squads already in the field. It assumes every job succeeds. Supplies are bought separately.</p>
+        {proj.some((p) => p.dues > 0) && (
+          <p className="tiny muted">
+            Costs include the Treasury's license dues: each week, {Math.round(DUES_RATE * 100)} silver in every 100 the guild holds above {DUES_FLOOR}. The dues are a quarter less while Treasury standing is {DUES_FRIENDLY_STANDING} or more.
+          </p>
+        )}
         {proj.some((p) => p.loanStatus === 'waits') && <p className="tiny muted">"Waits": the coin will be short on the day, but a squad is still away, so the lender holds off until it's home, for up to three weeks.</p>}
         {proj.some((p) => p.loanStatus === 'missed') && <p className="tiny bad">"Missed": the coin will be short on the day. A missed payment adds 20 silver to the debt, and a third missed payment means ruin.</p>}
         {proj.find((p) => p.hungry) && (
@@ -203,7 +209,7 @@ export function HallScreen() {
                       body: [
                         `Your debt falls from ${Math.ceil(loan.principal)} to ${Math.ceil(loan.principal - n)}, saving about ${crowns(Math.round(n * loan.weeklyRate * 10) / 10)} interest every week.`,
                         aheadLine(loan, n),
-                        `Make sure you can still cover weekly costs: ${crowns(weeklyWages(g) + upkeep(g))}.`,
+                        `Make sure you can still cover weekly costs: ${crowns(weeklyCosts(g))}.`,
                       ],
                       cost: `Your silver ${g.crowns}\u00a0→\u00a0${g.crowns - n}`,
                       confirmLabel: `Repay ${n}`,

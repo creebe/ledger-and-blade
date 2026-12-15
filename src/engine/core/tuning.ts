@@ -61,3 +61,39 @@ export const FEUD_THEIR_MOVE = 1;
 export const FEUD_CONTESTED = 9;
 /** Intel to search the hall for spies. */
 export const SWEEP_COST = 3;
+
+// ---- Years two to four ----
+// Measured with `npm run sim:arc` (docs/handover/balance-long.md). Year one is untouched:
+// every rule below starts in the first week of year two.
+/** First week the later-year rules below apply (the first week of year two). */
+export const LATER_YEARS_FROM = 49;
+/**
+ * License dues: from year two the Treasury, behind on the Crown's debt, charges
+ * every licensed guild a weekly share of the silver it holds above a floor. A guild
+ * with little silver pays nothing; a hoard costs the most. Treasury standing of
+ * DUES_FRIENDLY_STANDING or more takes DUES_FRIENDLY_CUT off.
+ */
+export const DUES_RATE = 0.03;
+export const DUES_FLOOR = 1000;
+export const DUES_FRIENDLY_STANDING = 30;
+/** Player text calls this cut "a quarter": change the text if it changes. */
+export const DUES_FRIENDLY_CUT = 0.25;
+/** Each level up to VETERAN_LEVEL adds 1 to a member's wage; each level from it on adds VETERAN_WAGE_STEP. */
+export const VETERAN_LEVEL = 5;
+export const VETERAN_WAGE_STEP = 2;
+/**
+ * From year two the Debt clocks relax: each week a clock above its resting level
+ * (below it, for Coin Trust) moves CLOCK_RELAX of the way back, so a clock can
+ * swing but doesn't sit at its limit.
+ */
+export const CLOCK_RELAX = 0.06;
+export const CLOCK_REST = { arrears: 50, leverage: 40, unrest: 45, cointrust: 40 } as const;
+/** From year two Late payments rises by this much a week (in year one: 0.6, or 1.8 after the silver convoy was lost). */
+export const ARREARS_LATER_DRIFT = 1.4;
+/**
+ * The Crown's payment day, the last week of each season from year two: it pays
+ * if Late payments is below CROWN_PAYS_BELOW, else it misses.
+ */
+export const CROWN_PAYS_BELOW = 75;
+export const CROWN_PAID = { arrears: -10, cointrust: 2 } as const;
+export const CROWN_MISSED = { leverage: 6, unrest: 3 } as const;
