@@ -42,7 +42,8 @@ None found.
 | aske_plate | 17–22 | 100% | 17 / 19 / 23 | 3 |
 | act1_slice_end | 22–26 | 100% | 22 / 23 / 30 | 12 |
 | fenn_numbers | 30–36 | 100% | 30 / 31 / 36 | 0 |
-| vorn_treaty | 32–42 | 46% | 32 / 33 / 38 | 0 |
+| vorn_treaty | 32–42 | 46% | 32 / 33 / 37 | 0 |
+| marta_succession | 36–46 | 100% | 36 / 37 / 42 | 0 |
 
 ## The Crown's silver: how it resolved
 
@@ -115,7 +116,8 @@ Every conversation node in every story beat was reached.
 - **coster_interest/who**: Ask for something now as well (12) · Decline (21) · Take the job (10)
 - **silver_summons/stakes**: Decline (6) · "Who knows the route?" (2) · Accept the commission (3) · "What does it pay?" (2) · Haggle (1)
 - **silver_summons/pay_fail**: Accept the commission (13) · Decline (12) · "Who knows the route?" (4) · Tell him what Vorn let slip about the next treaty (1)
-- **vorn_treaty/root**: Agreed. We'll keep it quiet. (6) · We'll argue for the sale. (32) · The guild will decide for itself. (28) · The Council should hear it. (4) · Keep your silver. We'll decide later what to say. (4)
+- **vorn_treaty/root**: Agreed. We'll keep it quiet. (6) · We'll argue for the sale. (32) · The guild will decide for itself. (28) · The Council should hear it. (5) · Keep your silver. We'll decide later what to say. (3)
+- **marta_succession/root**: Wren. (63) · That's for your family to decide. (53) · Isbet. (53)
 
 ## Facts
 
@@ -210,7 +212,7 @@ Every conversation node in every story beat was reached.
 | vets_comrade_ninth | 8% | Sent Tobin Moss's old comrade to Captain Mayne's Ninth. |
 | roll_names_hung | 5% | Hung the names of the dead on a board in the hall (A Page in the Roll). |
 | roll_struck | 5% | Had Jory strike the pages of the dead through (A Page in the Roll). |
-| count_done | 23% | Did the Treasury's count of the Crown's stores. |
+| count_done | 24% | Did the Treasury's count of the Crown's stores. |
 | penny_sold_fenn | 0% | Sold Mirela Dask's proof about the penny to Fenn. |
 | coop_fund_paid | 0% | Put 60 silver into the co-op's strike fund. |
 | fenn_heard | 0% | Fenn heard the guild out without trusting it: the Treasury needs one lobby step fewer on the Answer. |
@@ -221,7 +223,7 @@ Every conversation node in every story beat was reached.
 | advice_none | 0% | Left the Answer to Fenn: the Treasury votes his own way. |
 | seats_bought | 0% | The Fourteen bought Ostrander's two Council seats. |
 | seat_audit_passed | 0% | The Council passed An Audit of the Bought Seats: Ostrander's seats abstain on the Crown's debt. |
-| treaty_exposed | 1% | Told the Council the bank wants to write the next treaty: the lender is undecided on the Answer. |
+| treaty_exposed | 2% | Told the Council the bank wants to write the next treaty: the lender is undecided on the Answer. |
 | coster_ruined | 0% | Took Coster's vote-selling to the lender's board: the lender is undecided on the Answer. |
 | coster_owned | 0% | Told Coster the lender votes the guild's way now. |
 | coster_left | 0% | Left Coster's vote-selling alone: the lender votes to sell. |
@@ -242,6 +244,9 @@ Every conversation node in every story beat was reached.
 | vorn_first_look | 13% | Vorn promised to show the guild anything the bank sells before anyone else sees it. |
 | vorn_refused | 1% | Refused Vorn's offer and kept what she said about the treaty to use later. |
 | vorn_declined | 9% | Told Vorn the guild decides for itself which answer it backs. |
+| heir_isbet | 18% | Told Marta that Isbet should run Hobb & Daughters after her. |
+| heir_wren | 21% | Told Marta that Wren should run Hobb & Daughters after her (or Isbet is dead, so Wren will). |
+| heir_none | 18% | Told Marta her heir is for her family to decide: she will choose Isbet. |
 | first_call_refused | 3% | Refused the bank's first call on the guild's time after the bank paid 200 silver of the loan for it. |
 
 **Pending** (read by the Council engine; set by later act PRs or after week 30): penny_sold_fenn, coop_fund_paid, fenn_heard, advice_sell, advice_tax, advice_debase, advice_default, advice_none, seats_bought, seat_audit_passed, coster_ruined, coster_owned, coster_left, orme_votes_bought, strike_joined, strike_broken, vorn_promise_broken, answer_sell, answer_tax, answer_debase, answer_default, answer_guild_won, answer_guild_lost
@@ -261,9 +266,10 @@ Every conversation node in every story beat was reached.
 | Harrowmere (Places) | 71% |
 | Kell Mines (Places) | 53% |
 | The Saltfens (Places) | 70% |
-| Port Anselm (Places) | 50% |
+| Port Anselm (Places) | 49% |
 | Factor Maelis Vorn (People) | 100% |
 | Marta Hobb (People) | 100% |
+| Wren Hobb (People) | 42% |
 | Dagny Fell (People) | 98% |
 | Lord Treasurer Aubrey Fenn (People) | 100% |
 | Jory Abbot (People) | 100% |
@@ -276,7 +282,7 @@ Every conversation node in every story beat was reached.
 | Hill trolls (Foes) | 49% |
 | Fireborn (Foes) | 19% |
 | Hedge-wards (Foes) | 38% |
-| Swarms (Foes) | 49% |
+| Swarms (Foes) | 50% |
 | Sell-swords (Foes) | 74% |
 | The Assay Office (Powers & trades) | 100% |
 | Saint Oda's (Powers & trades) | 99% |

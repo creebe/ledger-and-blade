@@ -146,6 +146,19 @@ export const CODEX: CodexEntry[] = [
     unlock: (s) => fired(s, 'hobbs_arrive'),
   },
   {
+    id: 'wren',
+    title: 'Wren Hobb',
+    category: 'People',
+    text: "Marta Hobb's younger daughter. She deals with the families Hobb & Daughters collect from, and gives them time to pay.",
+    source: (s) =>
+      s.flags.heir_wren
+        ? 'Marta told you about her. Wren will run Hobb & Daughters when Marta steps down next summer.'
+        : s.flags.heir_isbet || s.flags.heir_none
+          ? 'Marta told you about her. Isbet will run Hobb & Daughters when Marta steps down next summer.'
+          : 'Marta told you about her.',
+    unlock: (s) => fired(s, 'marta_succession'),
+  },
+  {
     id: 'dagny',
     title: 'Dagny Fell',
     category: 'People',

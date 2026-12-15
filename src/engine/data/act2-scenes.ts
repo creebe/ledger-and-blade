@@ -193,7 +193,72 @@ const VORN_TREATY: EventDef = {
   choices: vornTreatyChoices,
 };
 
-export const ACT2_STORY: EventDef[] = [FENN_NUMBERS, VORN_TREATY];
+// ---------------------------------------------------------------------------
+// 33 Marta Asks a Question (Marta). Introduces Wren Hobb, Marta's younger daughter. The answer
+// decides who runs Hobb & Daughters when Marta steps down next year (scene 53, act2-5).
+// If Isbet is dead, Marta only tells the guild Wren will take over.
+// ---------------------------------------------------------------------------
+
+const MARTA_SUCCESSION: EventDef = {
+  id: 'marta_succession',
+  story: true,
+  npcs: ['marta'],
+  after: ['hobbs_arrive'],
+  window: [36, 46],
+  // Marta doesn't ask a guild her firm is at open war with
+  condition: (s) => !!s.rivals.hobbs?.active && (s.rivals.hobbs?.stage ?? 0) < 2,
+  title: 'Marta Asks a Question',
+  speaker: 'Marta Hobb',
+  text: (s) =>
+    s.npcs.isbet?.status === 'alive'
+      ? lines(
+          'Marta Hobb comes to the hall. She has been ill since the winter and walks with a stick.',
+          '"The physician says I should stop working by next summer, dear," she says. "So someone else will run the firm. I have two daughters in it. You know Isbet. Wren is my younger girl. She deals with the families we collect from, and she gives them time to pay."',
+          '"Isbet would keep the bank\'s retainer and run the firm her own way, which is colder than mine. Wren would give the retainer up. Isbet has told me that if I choose Wren, she\'ll go and work for the bank herself."',
+          s.flags.isbet_pact
+            ? '"I hear Isbet already does business with you."'
+            : s.flags.isbet_betrayed && '"You told me about Isbet\'s private offer last year. I remember that."',
+          s.flags.hobbs_share && '"You own a quarter of our pay, so you have a say."',
+          '"You\'ve worked against both of them for a year now. Which of them should run Hobb & Daughters?"',
+        )
+      : lines(
+          'Marta Hobb comes to the hall. She has been ill since the winter and walks with a stick.',
+          '"The physician says I should stop working by next summer, dear," she says. "Isbet is dead, so my younger girl, Wren, will run the firm when I stop. Wren deals with the families we collect from, and she gives them time to pay. She\'ll give up the bank\'s retainer."',
+          '"Until then I run it myself. I wanted you to hear it from me."',
+        ),
+  choices: (s) =>
+    s.npcs.isbet?.status === 'alive'
+      ? [
+          {
+            label: 'Isbet.',
+            detail: 'Isbet +15, Marta +5. When Marta steps down next year, Isbet runs the firm and keeps the bank\'s retainer.',
+            effects: { flag: 'heir_isbet', npc: { id: 'isbet', attitude: 15 }, npcs: [{ id: 'marta', attitude: 5 }] },
+            resultText: '"I thought you\'d say that," Marta says. "She\'s the better collector."',
+          },
+          {
+            label: 'Wren.',
+            detail: 'Marta +10, Wren +15, Isbet −20. When Marta steps down next year, Wren runs the firm and gives up the bank\'s retainer. Isbet goes to work for the bank.',
+            effects: { flag: 'heir_wren', npc: { id: 'marta', attitude: 10 }, npcs: [{ id: 'wren', attitude: 15 }, { id: 'isbet', attitude: -20 }] },
+            resultText: '"Wren, then," Marta says. "Isbet won\'t thank you for it."',
+          },
+          {
+            label: "That's for your family to decide.",
+            detail: 'Marta −5. Marta will choose Isbet.',
+            effects: { flag: 'heir_none', npc: { id: 'marta', attitude: -5 } },
+            resultText: '"Then it\'s Isbet," Marta says. "I hoped you\'d help me more than that."',
+          },
+        ]
+      : [
+          {
+            label: 'Continue',
+            detail: 'Wren runs Hobb & Daughters from next summer and gives up the bank\'s retainer.',
+            effects: { flag: 'heir_wren' },
+            resultText: '"Wren will come and see you," Marta says.',
+          },
+        ],
+};
+
+export const ACT2_STORY: EventDef[] = [FENN_NUMBERS, VORN_TREATY, MARTA_SUCCESSION];
 
 // ---------------------------------------------------------------------------
 // Act II story contracts

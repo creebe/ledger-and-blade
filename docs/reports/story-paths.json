@@ -6,12 +6,12 @@
  },
  "totals": {
   "threads": 15,
-  "scenes": 65,
-  "routes": 943,
-  "outcomes": 339,
-  "combos": 564,
+  "scenes": 66,
+  "routes": 967,
+  "outcomes": 357,
+  "combos": 596,
   "stuck": [],
-  "unseen": 401,
+  "unseen": 421,
   "unchecked": [],
   "jobGone": []
  },
@@ -27307,7 +27307,7 @@
       "bank_paid_loan": false
      },
      "routes": 176,
-     "seen": 63,
+     "seen": 64,
      "examples": [
       [
        "ostrander_agent#3",
@@ -27337,7 +27337,7 @@
       "bank_paid_loan": true
      },
      "routes": 88,
-     "seen": 13,
+     "seen": 12,
      "examples": [
       [
        "ostrander_agent#3",
@@ -27767,7 +27767,7 @@
       "bank_paid_loan": false
      },
      "routes": 48,
-     "seen": 33,
+     "seen": 32,
      "examples": [
       [
        "ostrander_agent#7",
@@ -27797,7 +27797,7 @@
       "bank_paid_loan": true
      },
      "routes": 24,
-     "seen": 3,
+     "seen": 4,
      "examples": [
       [
        "ostrander_agent#7",
@@ -28217,7 +28217,7 @@
       "bank_paid_loan": false
      },
      "routes": 80,
-     "seen": 84,
+     "seen": 87,
      "examples": [
       [
        "ostrander_agent#9",
@@ -28247,7 +28247,7 @@
       "bank_paid_loan": true
      },
      "routes": 40,
-     "seen": 27,
+     "seen": 24,
      "examples": [
       [
        "ostrander_agent#9",
@@ -29357,7 +29357,7 @@
       "coster_exposed": false
      },
      "routes": 104,
-     "seen": 1,
+     "seen": 3,
      "examples": [
       [
        "coster_interest#1 + false_weights done",
@@ -29415,7 +29415,7 @@
       "coster_exposed": false
      },
      "routes": 64,
-     "seen": 99,
+     "seen": 97,
      "examples": [
       [
        "coster_interest#1 + false_weights done",
@@ -29821,7 +29821,7 @@
       "coster_exposed": false
      },
      "routes": 78,
-     "seen": 11,
+     "seen": 12,
      "examples": [
       [
        "coster_interest#3",
@@ -29879,7 +29879,7 @@
       "coster_exposed": false
      },
      "routes": 48,
-     "seen": 490,
+     "seen": 493,
      "examples": [
       [
        "coster_interest#3",
@@ -29908,7 +29908,7 @@
       "coster_exposed": true
      },
      "routes": 24,
-     "seen": 10,
+     "seen": 6,
      "examples": [
       [
        "coster_interest#3",
@@ -30814,7 +30814,7 @@
       "isbet_betrayed": false
      },
      "routes": 28,
-     "seen": 29,
+     "seen": 28,
      "examples": [
       [
        "hobbs_arrive#1",
@@ -30843,7 +30843,7 @@
       "isbet_betrayed": false
      },
      "routes": 70,
-     "seen": 200,
+     "seen": 201,
      "examples": [
       [
        "hobbs_arrive#1",
@@ -33356,7 +33356,7 @@
       "coster_ledger": false
      },
      "routes": 36,
-     "seen": 135,
+     "seen": 141,
      "examples": [
       [
        "pask_chain#1",
@@ -33383,7 +33383,7 @@
       "coster_ledger": true
      },
      "routes": 36,
-     "seen": 26,
+     "seen": 20,
      "examples": [
       [
        "pask_chain#1",
@@ -33410,7 +33410,7 @@
       "coster_ledger": false
      },
      "routes": 72,
-     "seen": 270,
+     "seen": 269,
      "examples": [
       [
        "pask_chain#2",
@@ -33437,7 +33437,7 @@
       "coster_ledger": true
      },
      "routes": 72,
-     "seen": 68,
+     "seen": 69,
      "examples": [
       [
        "pask_chain#2",
@@ -55245,9 +55245,12 @@
     "vorn_slip",
     "ostranders_open",
     "bank_paid_loan",
-    "fenn_stakes"
+    "fenn_stakes",
+    "isbet_pact",
+    "isbet_betrayed",
+    "hobbs_share"
    ],
-   "rawCombos": 1824,
+   "rawCombos": 43776,
    "truncated": false,
    "scenes": [
     {
@@ -56749,6 +56752,740 @@
        "outcomes": []
       }
      ]
+    },
+    {
+     "id": "marta_succession",
+     "title": "Marta Asks a Question",
+     "kind": "story",
+     "file": "src/engine/data/act2-scenes.ts:202",
+     "trigger": [
+      "Weeks 36–46",
+      "after Hobb & Daughters (`hobbs_arrive`)",
+      "when hobbs active and (hobbs stage ?? 0) < 2",
+      "needs alive: Marta Hobb"
+     ],
+     "reads": [
+      "hobbs_share",
+      "isbet_betrayed",
+      "isbet_pact"
+     ],
+     "routes": 24,
+     "variants": [
+      {
+       "when": {
+        "isbet_pact": true,
+        "isbet_betrayed": false,
+        "hobbs_share": true
+       },
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [
+          "heir_isbet"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "marta_succession/root/c1",
+             "label": "Isbet.",
+             "outcome": "chosen",
+             "shownIf": "isbet status is 'alive'",
+             "result": "\"I thought you'd say that,\" Marta says. \"She's the better collector.\"",
+             "sets": [
+              "heir_isbet"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 232
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "heir_wren"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 2,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "marta_succession/root/c2",
+             "label": "Wren.",
+             "outcome": "chosen",
+             "shownIf": "isbet status is 'alive'",
+             "result": "\"Wren, then,\" Marta says. \"Isbet won't thank you for it.\"",
+             "sets": [
+              "heir_wren"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 238
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "marta_succession/root/c4",
+             "label": "Continue",
+             "outcome": "chosen",
+             "shownIf": "not (isbet status is 'alive')",
+             "result": "\"Wren will come and see you,\" Marta says.",
+             "sets": [
+              "heir_wren"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 252
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "heir_none"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "marta_succession/root/c3",
+             "label": "That's for your family to decide.",
+             "outcome": "chosen",
+             "shownIf": "isbet status is 'alive'",
+             "result": "\"Then it's Isbet,\" Marta says. \"I hoped you'd help me more than that.\"",
+             "sets": [
+              "heir_none"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 244
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "isbet_pact": true,
+        "isbet_betrayed": false,
+        "hobbs_share": false
+       },
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [
+          "heir_isbet"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "marta_succession/root/c1",
+             "label": "Isbet.",
+             "outcome": "chosen",
+             "shownIf": "isbet status is 'alive'",
+             "result": "\"I thought you'd say that,\" Marta says. \"She's the better collector.\"",
+             "sets": [
+              "heir_isbet"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 232
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "heir_wren"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 2,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "marta_succession/root/c2",
+             "label": "Wren.",
+             "outcome": "chosen",
+             "shownIf": "isbet status is 'alive'",
+             "result": "\"Wren, then,\" Marta says. \"Isbet won't thank you for it.\"",
+             "sets": [
+              "heir_wren"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 238
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "marta_succession/root/c4",
+             "label": "Continue",
+             "outcome": "chosen",
+             "shownIf": "not (isbet status is 'alive')",
+             "result": "\"Wren will come and see you,\" Marta says.",
+             "sets": [
+              "heir_wren"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 252
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "heir_none"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "marta_succession/root/c3",
+             "label": "That's for your family to decide.",
+             "outcome": "chosen",
+             "shownIf": "isbet status is 'alive'",
+             "result": "\"Then it's Isbet,\" Marta says. \"I hoped you'd help me more than that.\"",
+             "sets": [
+              "heir_none"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 244
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "isbet_pact": false,
+        "isbet_betrayed": true,
+        "hobbs_share": true
+       },
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [
+          "heir_isbet"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "marta_succession/root/c1",
+             "label": "Isbet.",
+             "outcome": "chosen",
+             "shownIf": "isbet status is 'alive'",
+             "result": "\"I thought you'd say that,\" Marta says. \"She's the better collector.\"",
+             "sets": [
+              "heir_isbet"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 232
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "heir_wren"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 2,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "marta_succession/root/c2",
+             "label": "Wren.",
+             "outcome": "chosen",
+             "shownIf": "isbet status is 'alive'",
+             "result": "\"Wren, then,\" Marta says. \"Isbet won't thank you for it.\"",
+             "sets": [
+              "heir_wren"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 238
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "marta_succession/root/c4",
+             "label": "Continue",
+             "outcome": "chosen",
+             "shownIf": "not (isbet status is 'alive')",
+             "result": "\"Wren will come and see you,\" Marta says.",
+             "sets": [
+              "heir_wren"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 252
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "heir_none"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "marta_succession/root/c3",
+             "label": "That's for your family to decide.",
+             "outcome": "chosen",
+             "shownIf": "isbet status is 'alive'",
+             "result": "\"Then it's Isbet,\" Marta says. \"I hoped you'd help me more than that.\"",
+             "sets": [
+              "heir_none"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 244
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "isbet_pact": false,
+        "isbet_betrayed": true,
+        "hobbs_share": false
+       },
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [
+          "heir_isbet"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "marta_succession/root/c1",
+             "label": "Isbet.",
+             "outcome": "chosen",
+             "shownIf": "isbet status is 'alive'",
+             "result": "\"I thought you'd say that,\" Marta says. \"She's the better collector.\"",
+             "sets": [
+              "heir_isbet"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 232
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "heir_wren"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 2,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "marta_succession/root/c2",
+             "label": "Wren.",
+             "outcome": "chosen",
+             "shownIf": "isbet status is 'alive'",
+             "result": "\"Wren, then,\" Marta says. \"Isbet won't thank you for it.\"",
+             "sets": [
+              "heir_wren"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 238
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "marta_succession/root/c4",
+             "label": "Continue",
+             "outcome": "chosen",
+             "shownIf": "not (isbet status is 'alive')",
+             "result": "\"Wren will come and see you,\" Marta says.",
+             "sets": [
+              "heir_wren"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 252
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "heir_none"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "marta_succession/root/c3",
+             "label": "That's for your family to decide.",
+             "outcome": "chosen",
+             "shownIf": "isbet status is 'alive'",
+             "result": "\"Then it's Isbet,\" Marta says. \"I hoped you'd help me more than that.\"",
+             "sets": [
+              "heir_none"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 244
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "isbet_pact": false,
+        "isbet_betrayed": false,
+        "hobbs_share": true
+       },
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [
+          "heir_isbet"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "marta_succession/root/c1",
+             "label": "Isbet.",
+             "outcome": "chosen",
+             "shownIf": "isbet status is 'alive'",
+             "result": "\"I thought you'd say that,\" Marta says. \"She's the better collector.\"",
+             "sets": [
+              "heir_isbet"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 232
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "heir_wren"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 2,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "marta_succession/root/c2",
+             "label": "Wren.",
+             "outcome": "chosen",
+             "shownIf": "isbet status is 'alive'",
+             "result": "\"Wren, then,\" Marta says. \"Isbet won't thank you for it.\"",
+             "sets": [
+              "heir_wren"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 238
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "marta_succession/root/c4",
+             "label": "Continue",
+             "outcome": "chosen",
+             "shownIf": "not (isbet status is 'alive')",
+             "result": "\"Wren will come and see you,\" Marta says.",
+             "sets": [
+              "heir_wren"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 252
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "heir_none"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "marta_succession/root/c3",
+             "label": "That's for your family to decide.",
+             "outcome": "chosen",
+             "shownIf": "isbet status is 'alive'",
+             "result": "\"Then it's Isbet,\" Marta says. \"I hoped you'd help me more than that.\"",
+             "sets": [
+              "heir_none"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 244
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "isbet_pact": false,
+        "isbet_betrayed": false,
+        "hobbs_share": false
+       },
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [
+          "heir_isbet"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "marta_succession/root/c1",
+             "label": "Isbet.",
+             "outcome": "chosen",
+             "shownIf": "isbet status is 'alive'",
+             "result": "\"I thought you'd say that,\" Marta says. \"She's the better collector.\"",
+             "sets": [
+              "heir_isbet"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 232
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "heir_wren"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 2,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "marta_succession/root/c2",
+             "label": "Wren.",
+             "outcome": "chosen",
+             "shownIf": "isbet status is 'alive'",
+             "result": "\"Wren, then,\" Marta says. \"Isbet won't thank you for it.\"",
+             "sets": [
+              "heir_wren"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 238
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "marta_succession/root/c4",
+             "label": "Continue",
+             "outcome": "chosen",
+             "shownIf": "not (isbet status is 'alive')",
+             "result": "\"Wren will come and see you,\" Marta says.",
+             "sets": [
+              "heir_wren"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 252
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "heir_none"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "marta_succession/root/c3",
+             "label": "That's for your family to decide.",
+             "outcome": "chosen",
+             "shownIf": "isbet status is 'alive'",
+             "result": "\"Then it's Isbet,\" Marta says. \"I hoped you'd help me more than that.\"",
+             "sets": [
+              "heir_none"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 244
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "combos": [
@@ -56760,76 +57497,292 @@
       "first_call_refused": false,
       "vorn_refused": false,
       "vorn_carry": false,
-      "vorn_declined": false
+      "vorn_declined": false,
+      "heir_isbet": true,
+      "heir_wren": false,
+      "heir_none": false
      },
-     "routes": 192,
-     "seen": 5,
+     "routes": 1152,
+     "seen": 2,
      "examples": [
       [
        "fenn_numbers#1 + treasury_count done",
-       "vorn_treaty#1"
+       "vorn_treaty#1",
+       "marta_succession#1"
       ],
       [
        "fenn_numbers#2",
-       "vorn_treaty#1"
+       "vorn_treaty#1",
+       "marta_succession#1"
       ],
       [
        "fenn_numbers#1 + treasury_count done",
-       "vorn_treaty#1"
+       "vorn_treaty#1",
+       "marta_succession#1"
       ]
      ]
     },
     {
      "state": {
       "count_failed": false,
-      "first_call_refused": true,
-      "vorn_silence": false,
-      "vorn_first_look": false,
+      "vorn_first_look": true,
+      "vorn_silence": true,
+      "first_call_refused": false,
       "vorn_refused": false,
       "vorn_carry": false,
-      "vorn_declined": false
+      "vorn_declined": false,
+      "heir_wren": true,
+      "heir_isbet": false,
+      "heir_none": false
      },
-     "routes": 96,
-     "seen": 1,
+     "routes": 2304,
+     "seen": 3,
      "examples": [
       [
        "fenn_numbers#1 + treasury_count done",
-       "vorn_treaty#2"
+       "vorn_treaty#1",
+       "marta_succession#2"
       ],
       [
        "fenn_numbers#2",
-       "vorn_treaty#2"
+       "vorn_treaty#1",
+       "marta_succession#2"
       ],
       [
        "fenn_numbers#1 + treasury_count done",
-       "vorn_treaty#2"
+       "vorn_treaty#1",
+       "marta_succession#2"
       ]
      ]
     },
     {
      "state": {
       "count_failed": false,
-      "first_call_refused": true,
-      "vorn_refused": true,
-      "vorn_silence": false,
-      "vorn_first_look": false,
+      "vorn_first_look": true,
+      "vorn_silence": true,
+      "first_call_refused": false,
+      "vorn_refused": false,
       "vorn_carry": false,
-      "vorn_declined": false
+      "vorn_declined": false,
+      "heir_none": true,
+      "heir_isbet": false,
+      "heir_wren": false
      },
-     "routes": 96,
+     "routes": 1152,
      "seen": 0,
      "examples": [
       [
        "fenn_numbers#1 + treasury_count done",
-       "vorn_treaty#3"
+       "vorn_treaty#1",
+       "marta_succession#3"
       ],
       [
        "fenn_numbers#2",
-       "vorn_treaty#3"
+       "vorn_treaty#1",
+       "marta_succession#3"
       ],
       [
        "fenn_numbers#1 + treasury_count done",
-       "vorn_treaty#3"
+       "vorn_treaty#1",
+       "marta_succession#3"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": false,
+      "first_call_refused": true,
+      "vorn_silence": false,
+      "vorn_first_look": false,
+      "vorn_refused": false,
+      "vorn_carry": false,
+      "vorn_declined": false,
+      "heir_isbet": true,
+      "heir_wren": false,
+      "heir_none": false
+     },
+     "routes": 576,
+     "seen": 0,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#2",
+       "marta_succession#1"
+      ],
+      [
+       "fenn_numbers#2",
+       "vorn_treaty#2",
+       "marta_succession#1"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#2",
+       "marta_succession#1"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": false,
+      "first_call_refused": true,
+      "vorn_silence": false,
+      "vorn_first_look": false,
+      "vorn_refused": false,
+      "vorn_carry": false,
+      "vorn_declined": false,
+      "heir_wren": true,
+      "heir_isbet": false,
+      "heir_none": false
+     },
+     "routes": 1152,
+     "seen": 0,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#2",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#2",
+       "vorn_treaty#2",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#2",
+       "marta_succession#2"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": false,
+      "first_call_refused": true,
+      "vorn_silence": false,
+      "vorn_first_look": false,
+      "vorn_refused": false,
+      "vorn_carry": false,
+      "vorn_declined": false,
+      "heir_none": true,
+      "heir_isbet": false,
+      "heir_wren": false
+     },
+     "routes": 576,
+     "seen": 1,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#2",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#2",
+       "vorn_treaty#2",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#2",
+       "marta_succession#3"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": false,
+      "first_call_refused": true,
+      "vorn_refused": true,
+      "vorn_silence": false,
+      "vorn_first_look": false,
+      "vorn_carry": false,
+      "vorn_declined": false,
+      "heir_isbet": true,
+      "heir_wren": false,
+      "heir_none": false
+     },
+     "routes": 576,
+     "seen": 0,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#3",
+       "marta_succession#1"
+      ],
+      [
+       "fenn_numbers#2",
+       "vorn_treaty#3",
+       "marta_succession#1"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#3",
+       "marta_succession#1"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": false,
+      "first_call_refused": true,
+      "vorn_refused": true,
+      "vorn_silence": false,
+      "vorn_first_look": false,
+      "vorn_carry": false,
+      "vorn_declined": false,
+      "heir_wren": true,
+      "heir_isbet": false,
+      "heir_none": false
+     },
+     "routes": 1152,
+     "seen": 0,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#3",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#2",
+       "vorn_treaty#3",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#3",
+       "marta_succession#2"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": false,
+      "first_call_refused": true,
+      "vorn_refused": true,
+      "vorn_silence": false,
+      "vorn_first_look": false,
+      "vorn_carry": false,
+      "vorn_declined": false,
+      "heir_none": true,
+      "heir_isbet": false,
+      "heir_wren": false
+     },
+     "routes": 576,
+     "seen": 0,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#3",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#2",
+       "vorn_treaty#3",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#3",
+       "marta_succession#3"
       ]
      ]
     },
@@ -56841,22 +57794,94 @@
       "first_call_refused": false,
       "vorn_refused": false,
       "vorn_carry": false,
-      "vorn_declined": false
+      "vorn_declined": false,
+      "heir_isbet": true,
+      "heir_wren": false,
+      "heir_none": false
      },
-     "routes": 144,
-     "seen": 612,
+     "routes": 864,
+     "seen": 31,
      "examples": [
       [
        "fenn_numbers#1 + treasury_count done",
-       "vorn_treaty#2"
+       "vorn_treaty#2",
+       "marta_succession#1"
       ],
       [
        "fenn_numbers#2",
-       "vorn_treaty#2"
+       "vorn_treaty#2",
+       "marta_succession#1"
       ],
       [
        "fenn_numbers#1 + treasury_count done",
-       "vorn_treaty#2"
+       "vorn_treaty#2",
+       "marta_succession#1"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": false,
+      "vorn_silence": false,
+      "vorn_first_look": false,
+      "first_call_refused": false,
+      "vorn_refused": false,
+      "vorn_carry": false,
+      "vorn_declined": false,
+      "heir_wren": true,
+      "heir_isbet": false,
+      "heir_none": false
+     },
+     "routes": 1728,
+     "seen": 34,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#2",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#2",
+       "vorn_treaty#2",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#2",
+       "marta_succession#2"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": false,
+      "vorn_silence": false,
+      "vorn_first_look": false,
+      "first_call_refused": false,
+      "vorn_refused": false,
+      "vorn_carry": false,
+      "vorn_declined": false,
+      "heir_none": true,
+      "heir_isbet": false,
+      "heir_wren": false
+     },
+     "routes": 864,
+     "seen": 25,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#2",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#2",
+       "vorn_treaty#2",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#2",
+       "marta_succession#3"
       ]
      ]
     },
@@ -56868,22 +57893,94 @@
       "vorn_first_look": false,
       "first_call_refused": false,
       "vorn_carry": false,
-      "vorn_declined": false
+      "vorn_declined": false,
+      "heir_isbet": true,
+      "heir_wren": false,
+      "heir_none": false
      },
-     "routes": 96,
-     "seen": 4,
+     "routes": 576,
+     "seen": 0,
      "examples": [
       [
        "fenn_numbers#1 + treasury_count done",
-       "vorn_treaty#3"
+       "vorn_treaty#3",
+       "marta_succession#1"
       ],
       [
        "fenn_numbers#2",
-       "vorn_treaty#3"
+       "vorn_treaty#3",
+       "marta_succession#1"
       ],
       [
        "fenn_numbers#1 + treasury_count done",
-       "vorn_treaty#3"
+       "vorn_treaty#3",
+       "marta_succession#1"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": false,
+      "vorn_refused": true,
+      "vorn_silence": false,
+      "vorn_first_look": false,
+      "first_call_refused": false,
+      "vorn_carry": false,
+      "vorn_declined": false,
+      "heir_wren": true,
+      "heir_isbet": false,
+      "heir_none": false
+     },
+     "routes": 1152,
+     "seen": 2,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#3",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#2",
+       "vorn_treaty#3",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#3",
+       "marta_succession#2"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": false,
+      "vorn_refused": true,
+      "vorn_silence": false,
+      "vorn_first_look": false,
+      "first_call_refused": false,
+      "vorn_carry": false,
+      "vorn_declined": false,
+      "heir_none": true,
+      "heir_isbet": false,
+      "heir_wren": false
+     },
+     "routes": 576,
+     "seen": 0,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#3",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#2",
+       "vorn_treaty#3",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#3",
+       "marta_succession#3"
       ]
      ]
     },
@@ -56895,22 +57992,94 @@
       "vorn_silence": false,
       "first_call_refused": false,
       "vorn_refused": false,
-      "vorn_declined": false
+      "vorn_declined": false,
+      "heir_isbet": true,
+      "heir_wren": false,
+      "heir_none": false
      },
-     "routes": 144,
-     "seen": 27,
+     "routes": 864,
+     "seen": 8,
      "examples": [
       [
        "fenn_numbers#1 + treasury_count done",
-       "vorn_treaty#1"
+       "vorn_treaty#1",
+       "marta_succession#1"
       ],
       [
        "fenn_numbers#2",
-       "vorn_treaty#1"
+       "vorn_treaty#1",
+       "marta_succession#1"
       ],
       [
        "fenn_numbers#1 + treasury_count done",
-       "vorn_treaty#1"
+       "vorn_treaty#1",
+       "marta_succession#1"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": false,
+      "vorn_carry": true,
+      "vorn_first_look": true,
+      "vorn_silence": false,
+      "first_call_refused": false,
+      "vorn_refused": false,
+      "vorn_declined": false,
+      "heir_wren": true,
+      "heir_isbet": false,
+      "heir_none": false
+     },
+     "routes": 1728,
+     "seen": 6,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#1",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#2",
+       "vorn_treaty#1",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#1",
+       "marta_succession#2"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": false,
+      "vorn_carry": true,
+      "vorn_first_look": true,
+      "vorn_silence": false,
+      "first_call_refused": false,
+      "vorn_refused": false,
+      "vorn_declined": false,
+      "heir_none": true,
+      "heir_isbet": false,
+      "heir_wren": false
+     },
+     "routes": 864,
+     "seen": 13,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#1",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#2",
+       "vorn_treaty#1",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#1",
+       "marta_succession#3"
       ]
      ]
     },
@@ -56922,22 +58091,94 @@
       "vorn_silence": false,
       "vorn_first_look": false,
       "vorn_refused": false,
-      "vorn_carry": false
+      "vorn_carry": false,
+      "heir_isbet": true,
+      "heir_wren": false,
+      "heir_none": false
      },
-     "routes": 96,
-     "seen": 7,
+     "routes": 576,
+     "seen": 4,
      "examples": [
       [
        "fenn_numbers#1 + treasury_count done",
-       "vorn_treaty#2"
+       "vorn_treaty#2",
+       "marta_succession#1"
       ],
       [
        "fenn_numbers#2",
-       "vorn_treaty#2"
+       "vorn_treaty#2",
+       "marta_succession#1"
       ],
       [
        "fenn_numbers#1 + treasury_count done",
-       "vorn_treaty#2"
+       "vorn_treaty#2",
+       "marta_succession#1"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": false,
+      "first_call_refused": true,
+      "vorn_declined": true,
+      "vorn_silence": false,
+      "vorn_first_look": false,
+      "vorn_refused": false,
+      "vorn_carry": false,
+      "heir_wren": true,
+      "heir_isbet": false,
+      "heir_none": false
+     },
+     "routes": 1152,
+     "seen": 2,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#2",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#2",
+       "vorn_treaty#2",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#2",
+       "marta_succession#2"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": false,
+      "first_call_refused": true,
+      "vorn_declined": true,
+      "vorn_silence": false,
+      "vorn_first_look": false,
+      "vorn_refused": false,
+      "vorn_carry": false,
+      "heir_none": true,
+      "heir_isbet": false,
+      "heir_wren": false
+     },
+     "routes": 576,
+     "seen": 1,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#2",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#2",
+       "vorn_treaty#2",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#2",
+       "marta_succession#3"
       ]
      ]
     },
@@ -56949,22 +58190,94 @@
       "vorn_first_look": false,
       "first_call_refused": false,
       "vorn_refused": false,
-      "vorn_carry": false
+      "vorn_carry": false,
+      "heir_isbet": true,
+      "heir_wren": false,
+      "heir_none": false
      },
-     "routes": 48,
-     "seen": 19,
+     "routes": 288,
+     "seen": 6,
      "examples": [
       [
        "fenn_numbers#1 + treasury_count done",
-       "vorn_treaty#2"
+       "vorn_treaty#2",
+       "marta_succession#1"
       ],
       [
        "fenn_numbers#2",
-       "vorn_treaty#2"
+       "vorn_treaty#2",
+       "marta_succession#1"
       ],
       [
        "fenn_numbers#1 + treasury_count done",
-       "vorn_treaty#2"
+       "vorn_treaty#2",
+       "marta_succession#1"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": false,
+      "vorn_declined": true,
+      "vorn_silence": false,
+      "vorn_first_look": false,
+      "first_call_refused": false,
+      "vorn_refused": false,
+      "vorn_carry": false,
+      "heir_wren": true,
+      "heir_isbet": false,
+      "heir_none": false
+     },
+     "routes": 576,
+     "seen": 8,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#2",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#2",
+       "vorn_treaty#2",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#2",
+       "marta_succession#2"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": false,
+      "vorn_declined": true,
+      "vorn_silence": false,
+      "vorn_first_look": false,
+      "first_call_refused": false,
+      "vorn_refused": false,
+      "vorn_carry": false,
+      "heir_none": true,
+      "heir_isbet": false,
+      "heir_wren": false
+     },
+     "routes": 288,
+     "seen": 5,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#2",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#2",
+       "vorn_treaty#2",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count done",
+       "vorn_treaty#2",
+       "marta_succession#3"
       ]
      ]
     },
@@ -56976,22 +58289,94 @@
       "first_call_refused": false,
       "vorn_refused": false,
       "vorn_carry": false,
-      "vorn_declined": false
+      "vorn_declined": false,
+      "heir_isbet": true,
+      "heir_wren": false,
+      "heir_none": false
      },
-     "routes": 192,
-     "seen": 1,
+     "routes": 1152,
+     "seen": 0,
      "examples": [
       [
        "fenn_numbers#1 + treasury_count failed",
-       "vorn_treaty#1"
+       "vorn_treaty#1",
+       "marta_succession#1"
       ],
       [
        "fenn_numbers#1 + treasury_count never sent",
-       "vorn_treaty#1"
+       "vorn_treaty#1",
+       "marta_succession#1"
       ],
       [
        "fenn_numbers#1 + treasury_count failed",
-       "vorn_treaty#1"
+       "vorn_treaty#1",
+       "marta_succession#1"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": true,
+      "vorn_first_look": true,
+      "vorn_silence": true,
+      "first_call_refused": false,
+      "vorn_refused": false,
+      "vorn_carry": false,
+      "vorn_declined": false,
+      "heir_wren": true,
+      "heir_isbet": false,
+      "heir_none": false
+     },
+     "routes": 2304,
+     "seen": 0,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#1",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count never sent",
+       "vorn_treaty#1",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#1",
+       "marta_succession#2"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": true,
+      "vorn_first_look": true,
+      "vorn_silence": true,
+      "first_call_refused": false,
+      "vorn_refused": false,
+      "vorn_carry": false,
+      "vorn_declined": false,
+      "heir_none": true,
+      "heir_isbet": false,
+      "heir_wren": false
+     },
+     "routes": 1152,
+     "seen": 0,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#1",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count never sent",
+       "vorn_treaty#1",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#1",
+       "marta_succession#3"
       ]
      ]
     },
@@ -57003,22 +58388,94 @@
       "vorn_first_look": false,
       "vorn_refused": false,
       "vorn_carry": false,
-      "vorn_declined": false
+      "vorn_declined": false,
+      "heir_isbet": true,
+      "heir_wren": false,
+      "heir_none": false
      },
-     "routes": 96,
+     "routes": 576,
      "seen": 0,
      "examples": [
       [
        "fenn_numbers#1 + treasury_count failed",
-       "vorn_treaty#2"
+       "vorn_treaty#2",
+       "marta_succession#1"
       ],
       [
        "fenn_numbers#1 + treasury_count never sent",
-       "vorn_treaty#2"
+       "vorn_treaty#2",
+       "marta_succession#1"
       ],
       [
        "fenn_numbers#1 + treasury_count failed",
-       "vorn_treaty#2"
+       "vorn_treaty#2",
+       "marta_succession#1"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": true,
+      "first_call_refused": true,
+      "vorn_silence": false,
+      "vorn_first_look": false,
+      "vorn_refused": false,
+      "vorn_carry": false,
+      "vorn_declined": false,
+      "heir_wren": true,
+      "heir_isbet": false,
+      "heir_none": false
+     },
+     "routes": 1152,
+     "seen": 0,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#2",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count never sent",
+       "vorn_treaty#2",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#2",
+       "marta_succession#2"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": true,
+      "first_call_refused": true,
+      "vorn_silence": false,
+      "vorn_first_look": false,
+      "vorn_refused": false,
+      "vorn_carry": false,
+      "vorn_declined": false,
+      "heir_none": true,
+      "heir_isbet": false,
+      "heir_wren": false
+     },
+     "routes": 576,
+     "seen": 0,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#2",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count never sent",
+       "vorn_treaty#2",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#2",
+       "marta_succession#3"
       ]
      ]
     },
@@ -57030,22 +58487,94 @@
       "vorn_silence": false,
       "vorn_first_look": false,
       "vorn_carry": false,
-      "vorn_declined": false
+      "vorn_declined": false,
+      "heir_isbet": true,
+      "heir_wren": false,
+      "heir_none": false
      },
-     "routes": 96,
+     "routes": 576,
      "seen": 0,
      "examples": [
       [
        "fenn_numbers#1 + treasury_count failed",
-       "vorn_treaty#3"
+       "vorn_treaty#3",
+       "marta_succession#1"
       ],
       [
        "fenn_numbers#1 + treasury_count never sent",
-       "vorn_treaty#3"
+       "vorn_treaty#3",
+       "marta_succession#1"
       ],
       [
        "fenn_numbers#1 + treasury_count failed",
-       "vorn_treaty#3"
+       "vorn_treaty#3",
+       "marta_succession#1"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": true,
+      "first_call_refused": true,
+      "vorn_refused": true,
+      "vorn_silence": false,
+      "vorn_first_look": false,
+      "vorn_carry": false,
+      "vorn_declined": false,
+      "heir_wren": true,
+      "heir_isbet": false,
+      "heir_none": false
+     },
+     "routes": 1152,
+     "seen": 0,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#3",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count never sent",
+       "vorn_treaty#3",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#3",
+       "marta_succession#2"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": true,
+      "first_call_refused": true,
+      "vorn_refused": true,
+      "vorn_silence": false,
+      "vorn_first_look": false,
+      "vorn_carry": false,
+      "vorn_declined": false,
+      "heir_none": true,
+      "heir_isbet": false,
+      "heir_wren": false
+     },
+     "routes": 576,
+     "seen": 0,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#3",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count never sent",
+       "vorn_treaty#3",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#3",
+       "marta_succession#3"
       ]
      ]
     },
@@ -57057,22 +58586,94 @@
       "first_call_refused": false,
       "vorn_refused": false,
       "vorn_carry": false,
-      "vorn_declined": false
+      "vorn_declined": false,
+      "heir_isbet": true,
+      "heir_wren": false,
+      "heir_none": false
      },
-     "routes": 144,
-     "seen": 17,
+     "routes": 864,
+     "seen": 2,
      "examples": [
       [
        "fenn_numbers#1 + treasury_count failed",
-       "vorn_treaty#2"
+       "vorn_treaty#2",
+       "marta_succession#1"
       ],
       [
        "fenn_numbers#1 + treasury_count never sent",
-       "vorn_treaty#2"
+       "vorn_treaty#2",
+       "marta_succession#1"
       ],
       [
        "fenn_numbers#1 + treasury_count failed",
-       "vorn_treaty#2"
+       "vorn_treaty#2",
+       "marta_succession#1"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": true,
+      "vorn_silence": false,
+      "vorn_first_look": false,
+      "first_call_refused": false,
+      "vorn_refused": false,
+      "vorn_carry": false,
+      "vorn_declined": false,
+      "heir_wren": true,
+      "heir_isbet": false,
+      "heir_none": false
+     },
+     "routes": 1728,
+     "seen": 3,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#2",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count never sent",
+       "vorn_treaty#2",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#2",
+       "marta_succession#2"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": true,
+      "vorn_silence": false,
+      "vorn_first_look": false,
+      "first_call_refused": false,
+      "vorn_refused": false,
+      "vorn_carry": false,
+      "vorn_declined": false,
+      "heir_none": true,
+      "heir_isbet": false,
+      "heir_wren": false
+     },
+     "routes": 864,
+     "seen": 6,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#2",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count never sent",
+       "vorn_treaty#2",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#2",
+       "marta_succession#3"
       ]
      ]
     },
@@ -57084,22 +58685,94 @@
       "vorn_first_look": false,
       "first_call_refused": false,
       "vorn_carry": false,
-      "vorn_declined": false
+      "vorn_declined": false,
+      "heir_isbet": true,
+      "heir_wren": false,
+      "heir_none": false
      },
-     "routes": 96,
+     "routes": 576,
      "seen": 0,
      "examples": [
       [
        "fenn_numbers#1 + treasury_count failed",
-       "vorn_treaty#3"
+       "vorn_treaty#3",
+       "marta_succession#1"
       ],
       [
        "fenn_numbers#1 + treasury_count never sent",
-       "vorn_treaty#3"
+       "vorn_treaty#3",
+       "marta_succession#1"
       ],
       [
        "fenn_numbers#1 + treasury_count failed",
-       "vorn_treaty#3"
+       "vorn_treaty#3",
+       "marta_succession#1"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": true,
+      "vorn_refused": true,
+      "vorn_silence": false,
+      "vorn_first_look": false,
+      "first_call_refused": false,
+      "vorn_carry": false,
+      "vorn_declined": false,
+      "heir_wren": true,
+      "heir_isbet": false,
+      "heir_none": false
+     },
+     "routes": 1152,
+     "seen": 0,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#3",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count never sent",
+       "vorn_treaty#3",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#3",
+       "marta_succession#2"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": true,
+      "vorn_refused": true,
+      "vorn_silence": false,
+      "vorn_first_look": false,
+      "first_call_refused": false,
+      "vorn_carry": false,
+      "vorn_declined": false,
+      "heir_none": true,
+      "heir_isbet": false,
+      "heir_wren": false
+     },
+     "routes": 576,
+     "seen": 0,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#3",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count never sent",
+       "vorn_treaty#3",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#3",
+       "marta_succession#3"
       ]
      ]
     },
@@ -57111,22 +58784,94 @@
       "vorn_silence": false,
       "first_call_refused": false,
       "vorn_refused": false,
-      "vorn_declined": false
+      "vorn_declined": false,
+      "heir_isbet": true,
+      "heir_wren": false,
+      "heir_none": false
      },
-     "routes": 144,
-     "seen": 5,
+     "routes": 864,
+     "seen": 0,
      "examples": [
       [
        "fenn_numbers#1 + treasury_count failed",
-       "vorn_treaty#1"
+       "vorn_treaty#1",
+       "marta_succession#1"
       ],
       [
        "fenn_numbers#1 + treasury_count never sent",
-       "vorn_treaty#1"
+       "vorn_treaty#1",
+       "marta_succession#1"
       ],
       [
        "fenn_numbers#1 + treasury_count failed",
-       "vorn_treaty#1"
+       "vorn_treaty#1",
+       "marta_succession#1"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": true,
+      "vorn_carry": true,
+      "vorn_first_look": true,
+      "vorn_silence": false,
+      "first_call_refused": false,
+      "vorn_refused": false,
+      "vorn_declined": false,
+      "heir_wren": true,
+      "heir_isbet": false,
+      "heir_none": false
+     },
+     "routes": 1728,
+     "seen": 4,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#1",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count never sent",
+       "vorn_treaty#1",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#1",
+       "marta_succession#2"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": true,
+      "vorn_carry": true,
+      "vorn_first_look": true,
+      "vorn_silence": false,
+      "first_call_refused": false,
+      "vorn_refused": false,
+      "vorn_declined": false,
+      "heir_none": true,
+      "heir_isbet": false,
+      "heir_wren": false
+     },
+     "routes": 864,
+     "seen": 1,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#1",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count never sent",
+       "vorn_treaty#1",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#1",
+       "marta_succession#3"
       ]
      ]
     },
@@ -57138,22 +58883,94 @@
       "vorn_silence": false,
       "vorn_first_look": false,
       "vorn_refused": false,
-      "vorn_carry": false
+      "vorn_carry": false,
+      "heir_isbet": true,
+      "heir_wren": false,
+      "heir_none": false
      },
-     "routes": 96,
+     "routes": 576,
      "seen": 0,
      "examples": [
       [
        "fenn_numbers#1 + treasury_count failed",
-       "vorn_treaty#2"
+       "vorn_treaty#2",
+       "marta_succession#1"
       ],
       [
        "fenn_numbers#1 + treasury_count never sent",
-       "vorn_treaty#2"
+       "vorn_treaty#2",
+       "marta_succession#1"
       ],
       [
        "fenn_numbers#1 + treasury_count failed",
-       "vorn_treaty#2"
+       "vorn_treaty#2",
+       "marta_succession#1"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": true,
+      "first_call_refused": true,
+      "vorn_declined": true,
+      "vorn_silence": false,
+      "vorn_first_look": false,
+      "vorn_refused": false,
+      "vorn_carry": false,
+      "heir_wren": true,
+      "heir_isbet": false,
+      "heir_none": false
+     },
+     "routes": 1152,
+     "seen": 0,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#2",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count never sent",
+       "vorn_treaty#2",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#2",
+       "marta_succession#2"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": true,
+      "first_call_refused": true,
+      "vorn_declined": true,
+      "vorn_silence": false,
+      "vorn_first_look": false,
+      "vorn_refused": false,
+      "vorn_carry": false,
+      "heir_none": true,
+      "heir_isbet": false,
+      "heir_wren": false
+     },
+     "routes": 576,
+     "seen": 0,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#2",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count never sent",
+       "vorn_treaty#2",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#2",
+       "marta_succession#3"
       ]
      ]
     },
@@ -57165,22 +58982,94 @@
       "vorn_first_look": false,
       "first_call_refused": false,
       "vorn_refused": false,
-      "vorn_carry": false
+      "vorn_carry": false,
+      "heir_isbet": true,
+      "heir_wren": false,
+      "heir_none": false
      },
-     "routes": 48,
-     "seen": 2,
+     "routes": 288,
+     "seen": 0,
      "examples": [
       [
        "fenn_numbers#1 + treasury_count failed",
-       "vorn_treaty#2"
+       "vorn_treaty#2",
+       "marta_succession#1"
       ],
       [
        "fenn_numbers#1 + treasury_count never sent",
-       "vorn_treaty#2"
+       "vorn_treaty#2",
+       "marta_succession#1"
       ],
       [
        "fenn_numbers#1 + treasury_count failed",
-       "vorn_treaty#2"
+       "vorn_treaty#2",
+       "marta_succession#1"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": true,
+      "vorn_declined": true,
+      "vorn_silence": false,
+      "vorn_first_look": false,
+      "first_call_refused": false,
+      "vorn_refused": false,
+      "vorn_carry": false,
+      "heir_wren": true,
+      "heir_isbet": false,
+      "heir_none": false
+     },
+     "routes": 576,
+     "seen": 1,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#2",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count never sent",
+       "vorn_treaty#2",
+       "marta_succession#2"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#2",
+       "marta_succession#2"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "count_failed": true,
+      "vorn_declined": true,
+      "vorn_silence": false,
+      "vorn_first_look": false,
+      "first_call_refused": false,
+      "vorn_refused": false,
+      "vorn_carry": false,
+      "heir_none": true,
+      "heir_isbet": false,
+      "heir_wren": false
+     },
+     "routes": 288,
+     "seen": 1,
+     "examples": [
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#2",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count never sent",
+       "vorn_treaty#2",
+       "marta_succession#3"
+      ],
+      [
+       "fenn_numbers#1 + treasury_count failed",
+       "vorn_treaty#2",
+       "marta_succession#3"
       ]
      ]
     }
@@ -57730,7 +59619,7 @@
       "roll_struck": false
      },
      "routes": 1920,
-     "seen": 562,
+     "seen": 560,
      "examples": [
       [
        "brawl: not drawn",
@@ -57767,7 +59656,7 @@
       "roll_struck": false
      },
      "routes": 1920,
-     "seen": 62,
+     "seen": 68,
      "examples": [
       [
        "brawl: not drawn",
@@ -57804,7 +59693,7 @@
       "roll_names_hung": false
      },
      "routes": 1920,
-     "seen": 76,
+     "seen": 72,
      "examples": [
       [
        "brawl: not drawn",

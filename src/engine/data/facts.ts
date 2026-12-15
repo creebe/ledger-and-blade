@@ -134,6 +134,9 @@ export const FACTS = {
   vorn_first_look: 'Vorn promised to show the guild anything the bank sells before anyone else sees it.',
   vorn_refused: "Refused Vorn's offer and kept what she said about the treaty to use later.",
   vorn_declined: 'Told Vorn the guild decides for itself which answer it backs.',
+  heir_isbet: 'Told Marta that Isbet should run Hobb & Daughters after her.',
+  heir_wren: 'Told Marta that Wren should run Hobb & Daughters after her (or Isbet is dead, so Wren will).',
+  heir_none: 'Told Marta her heir is for her family to decide: she will choose Isbet.',
   first_call_refused: "Refused the bank's first call on the guild's time after the bank paid 200 silver of the loan for it.",
 } as const;
 
@@ -199,6 +202,7 @@ export const EXCLUSIVE_FACTS: FactId[][] = [
   ['answer_guild_won', 'answer_guild_lost'],
   ['count_done', 'count_failed'],
   ['vorn_silence', 'treaty_exposed', 'vorn_refused', 'vorn_carry', 'vorn_declined'],
+  ['heir_isbet', 'heir_wren', 'heir_none'],
   ['vorn_silence', 'first_call_refused'],
   ['vorn_carry', 'first_call_refused'],
 ];
