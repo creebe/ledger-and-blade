@@ -261,7 +261,8 @@ export function resolveAnswer(s: GameState) {
   for (const [c, v] of Object.entries(def.once)) applyClock(s, c as never, v!);
   if (a === 'default') s.clocks.arrears = 100;
   if (a === 'sell' && moveSeats(s, 'exchequer', 'ostranders', 1)) lines.push("One of the Treasury's Council seats now belongs to Ostrander's.");
-  lines.push(...def.effects);
+  // the seat move is said above, with what happened
+  lines.push(...def.effects.filter((e) => !e.includes('seats goes to')));
   const ended = endReplacedDecrees(s);
   if (ended.length) lines.push(`The Answer replaces ${ended.join(' and ')}, which ${ended.length > 1 ? 'end' : 'ends'} now.`);
   if (q.player) {

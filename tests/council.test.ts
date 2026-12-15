@@ -112,7 +112,7 @@ describe('M1: Council seats as state', () => {
     const lines: string[] = [];
     applyEventEffect(s, { seat: { from: 'ostranders', to: 'fourteen', n: 2 } }, s.pendingEvents[0] ?? ({} as never), lines);
     expect(seatsOf(s, 'fourteen')).toBe(2);
-    expect(lines.join(' ')).toMatch(/Fourteen: 2 of nine/);
+    expect(lines.join(' ')).toMatch(/The Fourteen now holds 2 of the nine Council seats/);
   });
 
   it('empty seats abstain, and a tie fails a decree', () => {

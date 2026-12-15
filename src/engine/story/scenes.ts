@@ -14,7 +14,8 @@ import { addItem } from '../economy/items';
 import { addStoryContract } from '../economy/board';
 import { applyContractEffect, earn, spend } from '../core/effects';
 import { createMember } from '../people/members';
-import { holderName, moveSeats, seatsOf } from '../politics/council';
+import { moveSeats, seatsOf } from '../politics/council';
+import { FACTIONS } from '../data/factions';
 
 function memberOf(state: GameState, ev: { memberId?: string }): Member | undefined {
   return ev.memberId ? state.members.find((m) => m.id === ev.memberId) : undefined;
@@ -222,7 +223,7 @@ export function applyEventEffect(state: GameState, e: EventEffect, ev: GameEvent
   if (e.rivalAggression) rival.aggression = clamp(rival.aggression + e.rivalAggression, 0, 1);
   if (e.feud) raiseFeud(state, e.rival ?? 'hobbs', e.feud);
   if (e.unflag) delete state.flags[e.unflag];
-  if (e.seat && moveSeats(state, e.seat.from, e.seat.to, e.seat.n)) lines.push(`Council seats held by ${holderName(e.seat.to)}: ${seatsOf(state, e.seat.to)} of nine.`);
+  if (e.seat && moveSeats(state, e.seat.from, e.seat.to, e.seat.n)) lines.push(`${e.seat.to === 'guild' ? 'The guild' : e.seat.to === 'vacant' ? 'Empty seats' : FACTIONS[e.seat.to].name} now ${e.seat.to === 'vacant' ? 'make up' : 'holds'} ${seatsOf(state, e.seat.to)} of the nine Council seats.`);
   for (const f of e.flags ?? []) {
     state.flags[f] = true;
     if (f === 'ninth_active') state.rivals.ninth.active = true;

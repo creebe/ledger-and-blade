@@ -17,7 +17,7 @@ export const SEAT_NOTE: Record<SeatHolder, string> = {
   fourteen: 'The noble families who founded the city',
   oda: 'The hospital church by the river gate',
   mudlarks: 'River scavengers and smugglers',
-  guild: 'Your guild',
+  guild: 'Seats your guild votes',
   vacant: 'They don\'t vote',
 };
 
@@ -172,11 +172,11 @@ export const DECREES: DecreeDef[] = [
     title: 'Sale of the Crown Mills',
     sponsor: 'ostranders',
     text: "The Crown sells its river mills to Ostrander's and pays the price to the debt.",
-    effects: ['Leverage +6 at once.', 'Market prices fall 5%: the bank runs the mills well.', "The Treasury will lean toward selling what the Crown owns when it answers the bank."],
+    effects: ['Leverage +6 at once.', 'Market prices fall 5%: the bank runs the mills well.', 'When the Council votes this summer on how the Crown answers the bank, the Treasury will lean toward selling what the Crown owns.'],
     positions: { exchequer: 0, weighhouse: 1, ostranders: 1, lowertown: -1, fourteen: -1, oda: 0 },
     debt: true,
     // a sale happens once
-    available: (s) => s.week >= LATER_YEARS_FROM && !s.council.history.some((h) => h.id === 'crown_mills' && h.passed),
+    available: (s) => s.week >= LATER_YEARS_FROM && s.week < ANSWER_SETTLED_FROM && !s.council.history.some((h) => h.id === 'crown_mills' && h.passed),
     weight: (s) => 0.5 + s.clocks.arrears / 100,
     mods: { prices: 0.95 },
     once: { leverage: 6 },
