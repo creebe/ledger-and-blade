@@ -29,6 +29,8 @@ export const FACTS = {
   bank_paid_loan: "Let Ostrander's buy part of the guild's loan.",
   // Act I: the wider cast
   vorn_told: 'Told Vorn when the silver wagons would leave.',
+  vorn_misled: 'Gave Vorn the wrong date for the silver wagons, and she believed it.',
+  hobbs_skim_proved: "Proved that Hobb & Daughters skimmed the Crown's silver; the firm paid it back.",
   vorn_honest: 'Asked Vorn straight out whether the bank wants the silver to fail.',
   riot_fed: 'Fed the bread riot (supplies or bakers).',
   riot_held: 'Held the line in the bread market without drawing blood.',
@@ -92,6 +94,10 @@ export const FACTS = {
   college_bond: "Paid Amos Kettering's bond to the Assay Office.",
   college_spoke: 'Spoke for Amos Kettering to Plaice, and the charge was dropped.',
   college_amos_fined: 'Amos Kettering was fined by the Assay Office and left for Port Anselm.',
+  vets_comrade_ninth: "Sent Tobin Moss's old comrade to Captain Mayne's Ninth.",
+  // The hall
+  roll_names_hung: 'Hung the names of the dead on a board in the hall (A Page in the Roll).',
+  roll_struck: 'Had Jory strike the pages of the dead through (A Page in the Roll).',
 } as const;
 
 export type FactId = keyof typeof FACTS;
@@ -103,6 +109,10 @@ export const EXCLUSIVE_FACTS: FactId[][] = [
   ['silver_accepted', 'silver_declined'],
   ['silver_bonus', 'fenn_haggled'],
   ['vorn_slip', 'vorn_q_want'],
+  ['vorn_told', 'vorn_misled'],
+  ['coster_exposed', 'coster_squeezed'],
+  ['vorn_told', 'vorn_honest'],
+  ['vorn_misled', 'vorn_honest'],
   ['dagny_contact', 'dagny_friend'],
   ['riot_fed', 'riot_held'],
   ['riot_fed', 'riot_broken'],
@@ -123,7 +133,8 @@ export const EXCLUSIVE_FACTS: FactId[][] = [
   ['aske_plate_lost', 'aske_betrayed'],
   ['vets_books', 'vets_share', 'vets_shut'],
   ['vets_pensions_skipped', 'vets_pensions_paid', 'vets_pensions_lost'],
-  ['vets_comrade_hired', 'vets_debt_paid', 'vets_turned_away'],
+  ['vets_comrade_hired', 'vets_debt_paid', 'vets_turned_away', 'vets_comrade_ninth'],
+  ['roll_names_hung', 'roll_struck'],
   ['orme_first_call', 'orme_fair', 'orme_refused'],
   ['orme_dyer_squeezed', 'orme_dyer_plan', 'orme_job_refused'],
   ['coop_repaid', 'coop_hire', 'coop_snub'],

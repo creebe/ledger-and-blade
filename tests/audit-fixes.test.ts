@@ -44,7 +44,7 @@ describe('story-path audit fixes', () => {
       const before = s.members.length;
       applyEventEffect(s, take, fakeEvent('volunteer'), []);
       const m = s.members[before];
-      expect(m.traits).not.toContain('veteran');
+      for (const t of ['veteran', 'drunkard', 'greedy']) expect(m.traits).not.toContain(t);
       expect(m.traits).toContain('lower_born');
     }
     expect(cond('volunteer', s)).toBe(false);

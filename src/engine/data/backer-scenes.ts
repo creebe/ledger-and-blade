@@ -184,7 +184,7 @@ const VETERANS: EventDef[] = [
           alive(s, 'mayne') && {
           label: 'Send them to Captain Mayne',
           detail: 'Mayne +10. The Ninth gain a soldier (Renown +1 for the Ninth).',
-          effects: { npc: { id: 'mayne', attitude: 10 }, rival: 'ninth', rivalRenown: 1 },
+          effects: { npc: { id: 'mayne', attitude: 10 }, rival: 'ninth', rivalRenown: 1, flag: 'vets_comrade_ninth' },
           resultText: '"Mayne takes anyone who fought at the Ford," Tobin says.',
         },
         {
@@ -218,7 +218,9 @@ const VETERANS: EventDef[] = [
           ? 'Tobin asks after the comrade you took on.'
           : s.flags.vets_debt_paid
             ? 'Tobin says the Kettle has let his comrade keep the room.'
-            : s.flags.vets_turned_away && (hobbsOpen(s) ? 'Tobin says his comrade is working for Hobb & Daughters now.' : 'Tobin says his comrade is working on the docks now.'),
+            : s.flags.vets_comrade_ninth
+              ? alive(s, 'mayne') ? "Tobin says his comrade is with Captain Mayne's Ninth now." : 'Tobin says his comrade went back to the docks when the Ninth broke up.'
+              : s.flags.vets_turned_away && (hobbsOpen(s) ? 'Tobin says his comrade is working for Hobb & Daughters now.' : 'Tobin says his comrade is working on the docks now.'),
         s.flags.vets_share
           ? '"You promised us a share," Gil says. "We\'ve come for the 100 silver."'
           : s.flags.vets_shut
@@ -347,7 +349,7 @@ const MERCHANT: EventDef[] = [
         check: { approach: 'guile', difficulty: 13 },
         effects: { crowns: 15, standing: { weighhouse: 2, lowertown: 2 }, flag: 'orme_dyer_plan' },
         failEffects: { standing: { weighhouse: -3 }, flag: 'orme_job_refused' },
-        resultText: 'Varley agrees to pay Orme 10 silver a month. Orme accepts the plan.',
+        resultText: 'Varley pays 45 silver now, and Orme gives you a third of it. She agrees to pay him 10 silver a month after that. Orme accepts the plan.',
         failText: `Varley offers 2 silver a month. Orme says that is no use to him and gives the job to ${hobbsOpen(s) ? 'Hobb & Daughters' : 'another firm'}.`,
       },
       {
@@ -376,8 +378,8 @@ const MERCHANT: EventDef[] = [
         s.flags.orme_refused || s.flags.orme_job_refused
           ? (s.flags.orme_job_refused ? '"You didn\'t collect Varley\'s debt for me," Orme says. ' : '"You told me the license bought me nothing," Orme says. ') +
             '"The board wants your loan to cost more. I can ask them to leave it alone, for 60 silver."'
-          : (s.flags.orme_fair ? '"You charged me the posted rate, as you said you would," Orme says. ' : '"You\'ve been useful to me," Orme says. ') +
-              '"I can ask the board to take 60 off your loan. Or I can get you a seat at the wool merchants\' table, where the merchants hand out work every week."',
+          : (s.flags.orme_fair ? '"You kept to the terms you set," Orme says. ' : '"You\'ve been useful to me," Orme says. ') +
+              '"I can ask the board to take 60 off your loan. Or I can get you a seat at the wool merchants\' table, where the merchants decide who gets their business."',
       ),
     choices: ormeBoardChoices,
   },
@@ -574,7 +576,7 @@ const collegeProofChoices = (s: GameState): EventChoice[] => {
         label: 'Send her back to her tests',
         detail: `Renown +1.${back}`,
         effects: { crowns: bond, renown: 1 },
-        resultText: 'Mirela packs up her still and goes back to testing the college\'s reagents.',
+        resultText: 'Mirela packs up her still and starts testing the college\'s reagents.',
       },
     ];
   return [
@@ -678,8 +680,8 @@ const COLLEGE: EventDef[] = [
         s.flags.college_tests
           ? '"I have it," Mirela says. "The college bought cheap reagents from a dealer in the Saltfens. They burn far hotter than they should. The fire was the college\'s fault." She has the dealer\'s receipts and her test notes.'
           : s.flags.college_brew && s.flags.assay_licensed
-            ? "An Assay Office clerk inspects your cellar and finds Mirela's still. Your license covers it."
-            : "An Assay Office clerk inspects your cellar and finds Mirela brewing without a license. The fine is 50 silver.",
+            ? "An Assay Office clerk inspects your cellar and finds Mirela's still. Your license covers it. \"The clerk wants to know what I'm brewing next,\" Mirela says."
+            : "An Assay Office clerk inspects your cellar and finds Mirela brewing without a license. The fine is 50 silver. \"The clerk has my still,\" Mirela says. \"I need it back.\"",
         s.flags.college_bond
           ? 'Amos kept to the terms of his bond.'
           : s.flags.college_spoke

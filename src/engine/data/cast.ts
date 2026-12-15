@@ -106,7 +106,8 @@ function mayneChoices(s: GameState, m?: Member): EventChoice[] {
   const c: (EventChoice | false)[] = [
     !s.flags.mayne_q_ford && {
       label: 'Ask what happened to the Ninth after the war',
-      effects: { flag: 'mayne_q_ford' },
+      detail: '+1 Intel',
+      effects: { flag: 'mayne_q_ford', intel: 1 },
       next: 'ford',
       resultText: '',
     },
@@ -140,7 +141,7 @@ function isbetChoices(): EventChoice[] {
   return [
     {
       label: 'Agreed',
-      detail: 'Hobb & Daughters contest far fewer of your contracts. Marta must not find out.',
+      detail: 'Hobb & Daughters contest far fewer of your contracts.',
       effects: { flag: 'isbet_pact', rivalAggression: -0.1, npc: { id: 'isbet', attitude: 20 } },
       resultText: 'She writes the split on a beer mat, tears it in half and gives you one half.',
     },
@@ -333,7 +334,7 @@ export const CAST_STORY: EventDef[] = [
           label: 'Give her the wrong date',
           detail: 'Guile check. Failure: Vorn −10.',
           check: { approach: 'guile', difficulty: 13 },
-          effects: {},
+          effects: { flag: 'vorn_misled' },
           failEffects: { npc: { id: 'vorn', attitude: -10 } },
           resultText: 'You give her a date a week out. She writes it down and thanks you.',
           failText: 'She writes it down, then looks up. "That isn\'t true, is it?"',
@@ -371,10 +372,10 @@ export const CAST_STORY: EventDef[] = [
       (metDagny(s)
         ? '"I hate asking for help. I\'m asking."' + (s.flags.dagny_friend ? ' "You helped us with the bread. I\'m hoping you\'ll help again."' : '')
         : s.flags.riot_held
-          ? '"Your people held the line in the bread market and nobody got hurt. The porters noticed. That\'s why I\'m asking you."'
+          ? '"Your people held the line in the bread market without hurting anyone. The porters noticed. That\'s why I\'m asking you."'
           : s.flags.riot_broken
             ? '"Your people broke heads in the bread market for the Treasury. I haven\'t forgotten it. But the chain-house needs people who can break heads, and I know where to find yours."'
-            : '"You barred your doors when the Lower Town was rioting. Everyone on the river knows it. I\'m asking anyway, because nobody else will take the job."'),
+            : '"You barred your doors when the Lower Town was rioting. Everyone on the river knows it. I\'m asking anyway. The other guilds want more than I can pay."'),
     choices: (s) => {
       // how she starts with a guild she meets here: warmer after the held line, colder after the broken crowd or the barred doors
       const start = metDagny(s) ? 0 : s.flags.riot_held ? 10 : s.flags.riot_broken ? -15 : -10;
@@ -403,7 +404,7 @@ export const CAST_STORY: EventDef[] = [
         {
           label: "We can't.",
           detail: 'Dagny −25, Lower Town −3.' + (s.flags.dagny_contact ? ' She stops sending you dock gossip.' : ''),
-          effects: { unflag: 'dagny_contact', flags: met, standing: { lowertown: -3 }, npc: { id: 'dagny', attitude: start - 25 } },
+          effects: { unflag: 'dagny_contact', flags: [...met, 'ansel_lost'], standing: { lowertown: -3 }, npc: { id: 'dagny', attitude: start - 25 } },
           resultText: (cold ? '"I didn\'t expect anything else from you."' : '"I didn\'t think so."') + (s.flags.dagny_contact ? ' After that she stops sending you news from the docks.' : ''),
         },
       ].filter(Boolean) as EventChoice[];
@@ -442,11 +443,12 @@ export const CAST_STORY: EventDef[] = [
     speaker: 'Master Assayer Corwin Plaice',
     text: (s) =>
       (s.facilities.stillroom
-        ? 'A man from the Assay Office, which licenses magic in Varrow, is in your stillroom when you come down in the morning, opening your jars.\n\n"Corwin Plaice, Master Assayer. Your door was open, which under section four of the Reagents Act counts as an invitation. These jars are labeled below standard."'
+        ? 'A man from the Assay Office, which licenses magic in Varrow, is in your stillroom when you come down in the morning, opening your jars.\n\n"Corwin Plaice, Master Assayer. Your door was open, which under section four of the Reagents Act counts as an invitation. These jars are labeled below standard."' +
+          (s.start?.backer === 'college' ? ' "I knew your founders at the college. I wrote the report on the fire."' : '')
         : s.start?.backer === 'college'
           ? 'A man from the Assay Office, which licenses magic in Varrow, is waiting in your yard.\n\n"Corwin Plaice, Master Assayer. I knew your founders at the college. I wrote the report on the fire. I\'ve kept your guild on my list since the day you got your guild license."'
           : 'A man from the Assay Office, which licenses magic in Varrow, is waiting in your yard.\n\n"Corwin Plaice, Master Assayer. I\'m making a list of the guilds in Varrow that use licensed magic. Your guild will be on it soon."') +
-      '\n\n"Under clause eleven, any guild that keeps reagents or keyed foci must hold a license from the Assay Office. The license is sixty silver a year. The fine for not holding one is assessed at the time of inspection."',
+      '\n\n"Under clause eleven, any guild that keeps reagents or keyed foci must hold a license from the Assay Office. The license costs sixty silver. The fine for not holding one is assessed at the time of inspection."',
     choices: (s) =>
       [
         {
@@ -496,7 +498,9 @@ export const CAST_STORY: EventDef[] = [
         ? '"You did us a great service with the silver. I\'m sorry to ask for another."'
         : s.flags.silver_lost
           ? '"You\'ll know we missed the payment. The bank has frozen the Crown\'s accounts on Quay Street, so I can\'t pay my own clerks."'
-          : '"I gave the silver to Marta Hobb last time, and some of it went missing on the way. That was my mistake."') +
+          : s.flags.hobbs_skim_proved
+            ? '"I gave the silver to Hobb & Daughters last time. Thanks to you, they paid back what went missing on the way to the coast."'
+            : '"I gave the silver to Hobb & Daughters last time, and some of it went missing on the way. That was my mistake."') +
       '\n\n"There is one tapestry left in the Treasury. It\'s the Siege of Carrow, and it has hung in the great hall for two hundred years. A wool merchant in Harrowmere will pay four hundred silver for it, as long as nobody learns that the Crown is selling it. I need someone to take it there in secret."',
     choices: [
       {
@@ -506,7 +510,7 @@ export const CAST_STORY: EventDef[] = [
         resultText: '"Thank you. Please don\'t let them fold it. It\'s very old."',
       },
       {
-        label: 'Lend the Crown the money and keep the tapestry here',
+        label: 'Pay the Crown 150 and hang the tapestry here',
         detail: '−150 silver. It hangs in your hall. Treasury +6, Renown +2.',
         requires: { crowns: 150 },
         effects: { crowns: -150, flag: 'tapestry_bought', standing: { exchequer: 6 }, renown: 2, npc: { id: 'fenn', attitude: 15 } },
@@ -558,7 +562,8 @@ export const CAST_RANDOM: EventDef[] = [
     title: 'A Cake from Hobb & Daughters',
     weight: 2,
     cooldown: 999,
-    condition: (s) => fired(s, 'hobbs_arrive'),
+    // no cake while the Hobbs are at open war with the guild
+    condition: (s) => fired(s, 'hobbs_arrive') && (s.rivals.hobbs?.stage ?? 0) < 2,
     member: (_s, m) => m.level >= 3 && m.status !== 'mission',
     text: (s, m) => {
       const att = s.npcs.marta.attitude;
@@ -631,10 +636,10 @@ export const CAST_RANDOM: EventDef[] = [
         resultText: '"First call, then, in writing." You write it out and you both sign it.',
       },
       {
-        label: 'Tell him the bank offered a better rate',
+        label: 'Tell him the bank made a better offer',
         detail: 'Lender −3, Coster −15',
         effects: { standing: { weighhouse: -3 }, npc: { id: 'coster', attitude: -15 } },
-        resultText: '"Their rate is better this quarter. Next quarter, ask them what first call on your time is costing you."',
+        resultText: '"The bank\'s money is cheap this quarter. Next quarter, ask them what first call on your time is costing you."',
       },
     ],
   },
@@ -715,6 +720,11 @@ export const CAST_RANDOM: EventDef[] = [
     text: (s) =>
       'Sister Brune catches you outside the bread market with a letter in her hand.\n\n' +
       "\"Ostrander's has offered the almshouse five hundred silver. That's a year of firewood and a new roof.\" She hands you the letter. The last paragraph asks the Sisters to stop preaching about the Debt.\n\n" +
+      (s.flags.salts_failed
+        ? '"We buried four people waiting for those salts. I still want your advice." '
+        : s.flags.salts_delivered
+          ? '"The salts you brought broke the fever. I\'d like your advice again." '
+          : '') +
       (s.flags.brune_q_bank ? '"You asked me once how I paid for the firewood. Now you know what it costs." ' : '') +
       '"What would you do?"',
     choices: [
@@ -778,15 +788,15 @@ export const CAST_RANDOM: EventDef[] = [
     choices: [
       {
         label: 'Hang their names in the hall',
-        detail: '−15 silver. Everyone: morale +8',
+        detail: '−15 silver. Everyone: morale +8. Later deaths go on the board too.',
         requires: { crowns: 15 },
-        effects: { crowns: -15, morale: 8, npc: { id: 'jory', attitude: 10 } },
+        effects: { crowns: -15, morale: 8, flag: 'roll_names_hung', npc: { id: 'jory', attitude: 10 } },
         resultText: 'Jory paints the names on a board in the hall. People stop to read it on their way out to a job.',
       },
       {
         label: 'Strike them through',
         detail: 'Everyone: morale −3',
-        effects: { morale: -3, npc: { id: 'jory', attitude: -10 } },
+        effects: { morale: -3, flag: 'roll_struck', npc: { id: 'jory', attitude: -10 } },
         resultText: 'He strikes the page through with a ruler.',
       },
     ],
