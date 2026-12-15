@@ -2,6 +2,38 @@
 
 Newest first. Each entry says what changed for a player, why (quoting the owner's feedback where it came from playtesting), and what was and wasn't checked. The live site is https://creebe.github.io/ledger-and-blade/ and is only republished on the owner's word; each entry notes whether it is live.
 
+## v0.21.0 (2026-12-15): The Council engine
+The first piece of Act II (`docs/design/ARC.md`). It adds the systems Act II's scenes build on. Year one plays exactly as before.
+- **Council seats can change hands.** The nine seats are now part of the game state. The Fourteen and Saint Oda's can hold seats and vote, and so can the guild. Empty seats don't vote, and a tie fails a decree. The Council panel shows who holds the seats.
+- **The Crown's Answer.** The summer vote of year two (posted in week 67, voted at the end of week 72) is one question with four answers:
+  - *Sell what the Crown still owns*
+  - *Tax every household in Varrow*
+  - *Put less silver in the penny*
+  - *Stop paying the bank*
+
+  The guild backs one answer and lobbies the seat-holders with Influence only, one a week, at 3, 5 and 7 Influence per step. The Treasury takes three steps, and the lender two to vote to stop paying. Some holders won't vote for some answers, and the card says why. Hobb & Daughters lobby for the sale until week 70, and a tie goes to the Treasury. Left alone, the Council sells.
+- **Each answer changes the realm** at once and for the rest of the game, through the clocks' resting levels:
+  - a sale gives Ostrander's a Treasury seat and buys the Crown about a year;
+  - a tax raises supplies and Unrest;
+  - less silver lowers Coin Trust;
+  - stopping payment fixes Late payments at 100 and ends the Crown's payment days.
+- **Year two's new decrees:**
+  - *An Audit of the Bought Seats*: always on the spring agenda. Once it passes, Ostrander's seats don't vote on the Crown's debt.
+  - *Sale of the Crown Mills*.
+  - *The Act Against Strikes* and *The Chain Levy* wait for the scenes they act on.
+- **The Licensed Guilds Tax** raises the license dues by half from year two, instead of adding 10 silver a week on top of them.
+- **Save version 18.** Older saves get the starting seats. A save already past week 67 gets the Answer at its next agenda.
+- **Why:** the roadmap's Act II. The Council is the act's battleground, and balance-long noted that the Answer must move the clocks' resting levels or its effect fades within a season.
+- **Checked:**
+  - `npm run check` (178 tests, including ARC §7.1 rows 1–9 as engine tests) and the build.
+  - Year one is identical to v0.20.4: a state hash over 60 games, and the same survival for every bot (careful 68.1%).
+  - `sim`, `sim:long` and `sim:arc`, 1,000 games per bot, plus 600 per forced answer. Every ARC §8.3 clock target is inside its band before the vote and after each answer (table below).
+  - Reviewers: engine, systems, UI, balance, plain words, writing, and the story-path auditor. Their findings were fixed or listed in the hand-over.
+  - Screenshots at 360 and 390 px in both themes: `docs/previews/v0.21.0/`.
+- **Not checked:** a real phone. A bot that lobbies; the bots never lobby, so the sims always see the sale.
+- Main re-ran `npm run check` (178 tests), the build, the sim and `npm run sim:arc` (careful: year 1 69.3%, year 2 88.5%, year 3 96.7%, year 4 95.5%).
+- **Not live.**
+
 ## v0.20.4 (2026-12-15): Story-path audit fixes
 The first story-path audit (v0.19.1) left 55 findings open. This fixes them or records why not (`docs/reports/path-audit-after-fixes.md`).
 - **Vorn asks about the silver only while the convoy is still on the board.** Before, in 64% of her visits the wagons had already left, so her question and its costs were fake. She now usually comes the week after you accept.

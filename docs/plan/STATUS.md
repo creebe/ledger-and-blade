@@ -6,7 +6,8 @@
 | 1 | polish | merged 2026-12-15 as v0.20.3 | #32 | adds "Call them back" at door scenes |
 | 1 | dive-facts | merged 2026-12-15 as v0.20.2 | #29 | 58 story lines on trips; outcomes identical |
 | 1 | arc-design | merged 2026-12-15 | #31 | names: Roelofs, Sallis, Ferrers |
-| 2 | act2-1 council engine | started 2026-12-15 | | |
+| 2 | act2-1 council engine | merged 2026-12-15 as v0.21.0 | #35 | save 18; fixtures for weeks 26, 72, 73 and 96 |
+| 2 | act2-2 the Crown's numbers | started 2026-12-15 | | |
 | 1b | balance-long | merged 2026-12-15 | #33 | years 2–4 pressure: license dues, clocks relax, the Crown's payment day |
 | — | audit-fixes | merged 2026-12-15 as v0.20.4 | #34 | after: 0 critical, 0 major open, 10 minor open |
 
