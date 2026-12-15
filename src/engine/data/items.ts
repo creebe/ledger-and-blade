@@ -38,7 +38,7 @@ const list: ItemDef[] = [
   { id: 'frost_salts', name: 'Frost Salts', slot: 'consumable', price: 18, grantsElement: 'frost', description: "Frost-keys the carrier's weapon for one mission." },
   { id: 'storm_flask', name: 'Storm Flask', slot: 'consumable', price: 22, grantsElement: 'storm', description: "Storm-keys the carrier's weapon for one mission." },
   { id: 'radiant_chalk', name: 'Radiant Chalk', slot: 'consumable', price: 20, grantsElement: 'radiant', description: "Radiant sigils for the carrier's weapon, for one mission." },
-  { id: 'draught', name: 'Healing Draught', slot: 'consumable', price: 20, mending: 25, description: 'Reduces the next serious wound to the carrier. Can prevent a death.' },
+  { id: 'draught', name: 'Healing Draft', slot: 'consumable', price: 20, mending: 25, description: 'Reduces the next serious wound to the carrier. Can prevent a death.' },
   { id: 'smoke', name: 'Smoke Pellets', slot: 'consumable', price: 15, bonus: { stealth: 3 }, description: 'Stealth +3 for the carrier.' },
   { id: 'purse', name: 'Bribe Purse', slot: 'consumable', price: 30, bonus: { guile: 4 }, description: 'Guile +4 for the carrier.' },
   { id: 'lantern', name: 'Hooded Lantern', slot: 'consumable', price: 10, counters: ['dark', 'night'], description: 'Negates the Assault penalty of Dark and Night for the squad.' },

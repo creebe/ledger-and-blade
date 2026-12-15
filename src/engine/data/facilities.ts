@@ -48,10 +48,10 @@ export const FACILITIES: Record<FacilityId, FacilityDef> = {
     id: 'stillroom',
     name: 'Stillroom',
     icon: 'flask',
-    blurb: 'Turn reagents into oils, salts and draughts. At level 3, keyed foci.',
+    blurb: 'Turn reagents into oils, salts and drafts. At level 3, keyed foci.',
     start: 0,
     levels: [
-      { crowns: 120, materials: { timber: 5, reagents: 4 }, weeks: 2, upkeep: 3, effect: 'Brew fire oil, frost salts, draughts, remedies and smoke. 2 a week.' },
+      { crowns: 120, materials: { timber: 5, reagents: 4 }, weeks: 2, upkeep: 3, effect: 'Brew fire oil, frost salts, drafts, remedies and smoke. 2 a week.' },
       { crowns: 260, materials: { reagents: 10, timber: 6 }, weeks: 3, upkeep: 4, effect: 'Brew storm flasks and radiant chalk; make wardstones and assay lenses. 4 a week.' },
       { crowns: 500, materials: { reagents: 18, iron: 4 }, weeks: 5, upkeep: 6, effect: 'Key ember, rime and storm foci. 6 a week.' },
     ],

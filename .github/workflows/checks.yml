@@ -26,8 +26,7 @@ jobs:
         run: npx vitest run
       - name: Story checker
         run: npx vite-node scripts/run-story.ts
-      - name: Writing style (advisory)
+      - name: Writing style (banned terms fail; other flags are advisory)
         run: npx vite-node scripts/style-lint.ts
-        continue-on-error: true
       - name: Build
         run: npx vite build

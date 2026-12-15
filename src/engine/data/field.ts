@@ -61,7 +61,7 @@ export const FIELD_EVENTS: EventDef[] = [
     title: 'A Deserter at the Door',
     weight: 2,
     member: (s, m) => onRoad(s, m) && !!missionOf(s, m)?.contract.hidden.some((h) => !h.revealed),
-    text: (s, m) => `A man is waiting at the hall door as the squad gets ready for ${placeOf(s, m)}. He says he deserted from the people they're going to fight, and he'll tell them what he knows for a price.`,
+    text: (s, m) => `A man is waiting at the hall door as the squad gets ready for ${placeOf(s, m)}. He is a deserter who has just come back along that road, and he'll tell them what is waiting at the job for a price.`,
     choices: (s, m) => {
       const ms = missionOf(s, m);
       const p = squadCheck(s, ms, 'guile', 11);
@@ -69,7 +69,7 @@ export const FIELD_EVENTS: EventDef[] = [
         { label: 'Pay him', detail: '−20 silver. Reveals what the squad will face.', requires: { crowns: 20 }, effects: { crowns: -20, mission: { reveal: true }, log: 'Before they left, a deserter sold them the truth about what lay ahead.' }, resultText: 'He tells the squad what they will face, then leaves quickly.' },
         {
           label: 'Talk it out of him',
-          detail: `Guile check (${pct(p)}). Success reveals everything for free.`,
+          detail: `Guile check (${pct(p)}). Success reveals everything for free. Failure: Heat +2.`,
           check: { approach: 'guile', difficulty: 11 },
           effects: { mission: { reveal: true }, log: `Before they left, ${first(m)} talked a deserter into telling them what lay ahead.` },
           failEffects: { heat: 2 },
@@ -102,10 +102,10 @@ export const FIELD_EVENTS: EventDef[] = [
           failText: 'The riders were ready for an ambush, and someone in the squad is hurt.',
         },
         {
-          label: 'Lose them in the hills',
+          label: 'Lose them on the road',
           detail: `Stealth check (${pct(ps)}). Success: the fights there are a little easier. Failure: the enemy is warned (the fights there will be harder).`,
           check: { approach: 'stealth', difficulty: 9 + t },
-          effects: { mission: { chain: 0.9 }, log: 'They lost the riders who followed them out of town somewhere in the hills.' },
+          effects: { mission: { chain: 0.9 }, log: 'They lost the riders who followed them out of town.' },
           failEffects: { mission: { chain: 1.15 }, log: 'They tried to lose the riders who followed them out of town and failed. The enemy knew they were coming.' },
           resultText: 'By the second morning out, the riders are gone.',
           failText: 'The riders stay with them all the way.',

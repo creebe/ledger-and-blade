@@ -428,7 +428,7 @@ export function runExpedition(setup: DiveSetup, opts: { quiet?: boolean } = {}):
       if (a.draughts > 0) a.draughts -= 1;
       else pack.draughts -= 1;
       a.hp = Math.round(a.maxHp * 0.35);
-      put('heal', say('draught', { a: a.name }), { big: true, note: 'a draught' });
+      put('heal', say('draught', { a: a.name }), { big: true, note: 'a draft' });
       return;
     }
     a.state = 'down';

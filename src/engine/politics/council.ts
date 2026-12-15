@@ -90,7 +90,7 @@ function announce(s: GameState) {
   s.council.agenda = agenda;
   s.council.voteWeek = s.week + (VOTE_WEEK - ANNOUNCE_WEEK);
   addDispatch(s, 'politics', 'The Council posts its agenda', [
-    `The Council of Varrow will vote at the end of week ${VOTE_WEEK} of the season, in ${VOTE_WEEK - ANNOUNCE_WEEK + 1} weeks.`,
+    `The Council of Varrow, the city council that passes new laws called decrees, will vote at the end of week ${VOTE_WEEK} of the season, in ${VOTE_WEEK - ANNOUNCE_WEEK + 1} weeks.`,
     ...agenda.map((a) => `${DECREE_BY_ID[a.id].title}: ${DECREE_BY_ID[a.id].text}`),
     'Declare your position and work on the factions from the Realm screen.',
   ]);

@@ -93,7 +93,7 @@ const VETERANS: EventDef[] = [
     speaker: 'Gil Hendry',
     text: (s) =>
       lines(
-        'Gil Hendry comes to the hall. He is one of the four old soldiers who paid for your guild license, and he speaks for the other three. He was a quartermaster sergeant in the Ninth until the treaty disbanded it.',
+        'Gil Hendry comes to the hall. He is one of the four old soldiers who paid for your guild license, and he speaks for the other three. He was a quartermaster sergeant in the Ninth, a royal regiment, until the treaty disbanded it.',
         '"We put our back pay into this guild," he says. "I want to see where it went."',
         s.flags.start_arms ? 'He looks at the mail on the rack. "Good. You spent some of it on armor."' : s.crowns < 150 && 'He has heard that the guild is short of money.',
       ),
@@ -130,7 +130,7 @@ const VETERANS: EventDef[] = [
     text: (s) =>
       lines(
         s.flags.vets_shut ? 'Gil Hendry is back. "Tobin made me come," he says.' : 'Gil Hendry is back.',
-        '"The Treasury owes a pension to everyone who fought at Cassel Ford," he says. "It has missed the last three quarters. Now it has found 300 silver for the ones who live in the Lower Town. It needs a guild to carry the money to the Copper Kettle and pay it out."',
+        '"The Treasury owes a pension to everyone who fought at Cassel Ford, the battle that lost the war," he says. "It has missed the last three quarters. Now it has found 300 silver for the ones who live in the Lower Town. It needs a guild to carry the money to the Copper Kettle tavern and pay it out."',
         '"The Treasury\'s muster clerk served with me. He\'ll give you the job if I ask him."',
       ),
     choices: [
@@ -208,7 +208,7 @@ const VETERANS: EventDef[] = [
     speaker: 'Gil Hendry',
     text: (s) =>
       lines(
-        'Gil Hendry and Tobin Moss come to the hall together. It is half a year since the four of them paid for your guild license.',
+        'Gil Hendry and Tobin Moss come to the hall together. It is almost half a year since the four of them paid for your guild license.',
         s.flags.vets_pensions_paid
           ? "The pension money reached every soldier at the Kettle. The Treasury's muster clerk has told his office who carried it."
           : s.flags.vets_pensions_lost
@@ -291,7 +291,7 @@ const MERCHANT: EventDef[] = [
     speaker: 'Matthias Orme',
     text: (s) =>
       lines(
-        "Matthias Orme comes to the hall. He is the wool merchant who paid for your guild license, and he sits on the board of the lender, the merchants' bank that holds your loan.",
+        "Matthias Orme comes to the hall. He is the wool merchant who paid for your guild license, and he sits on the board of the lender, the group of merchants who lent you the money for the hall.",
         '"I paid for your license because I need a guild I can call on," he says. "My wool goes out on bad roads. When I need people, I want yours first."',
         s.flags.weights_exposed
           ? '"I hear you proved Hesketh\'s short weights for Alderman Coster. Good. Coster pays on time."'
@@ -332,7 +332,7 @@ const MERCHANT: EventDef[] = [
         'Orme sends for you. A dyer on Tallow Street, Elsie Varley, owes him 120 silver for wool she took on credit last winter.',
         '"Collect it for me," Orme says. "You keep a third of whatever you bring back."',
         s.flags.orme_first_call ? '"You did give me first call on your people."' : s.flags.orme_refused && '"I know you said the license bought me nothing. This job pays."',
-        s.flags.riot_fed ? 'Varley was in the bread line when your guild handed out bread.' : s.flags.riot_broken && 'Varley was in the crowd your people broke up at the bread market.',
+        s.flags.riot_fed ? 'Varley was in the crowd your guild fed at the bread riot.' : s.flags.riot_broken && 'Varley was in the crowd your people broke up at the bread market.',
       ),
     choices: (s) => [
       {
@@ -374,7 +374,8 @@ const MERCHANT: EventDef[] = [
           ? 'Elsie Varley has told everyone on Tallow Street who took her dye vats.'
           : s.flags.orme_dyer_plan && 'Varley has paid two months on the plan you agreed.',
         s.flags.orme_refused || s.flags.orme_job_refused
-          ? '"You turned me down," Orme says. "The board wants your loan to cost more. I can ask them to leave it alone, for 60 silver."'
+          ? (s.flags.orme_job_refused ? '"You didn\'t collect Varley\'s debt for me," Orme says. ' : '"You told me the license bought me nothing," Orme says. ') +
+            '"The board wants your loan to cost more. I can ask them to leave it alone, for 60 silver."'
           : (s.flags.orme_fair ? '"You charged me the posted rate, as you said you would," Orme says. ' : '"You\'ve been useful to me," Orme says. ') +
               '"I can ask the board to take 60 off your loan. Or I can get you a seat at the wool merchants\' table, where the merchants hand out work every week."',
       ),
@@ -449,7 +450,7 @@ const COOP: EventDef[] = [
       lines(
         "Nan Tolley comes up from the Lower Town. She makes rope on the river steps and keeps the money box for the Lower Town co-op. The co-op's porters and small traders paid for your guild license, each with a week's wages.",
         '"Our people keep asking me what their money bought," she says. "What do I tell them?"',
-        s.flags.riot_fed ? '"The bread you handed out helped."' : s.flags.riot_broken && '"Some of them were in the crowd you broke up at the bread market."',
+        s.flags.riot_fed ? '"Feeding people at the bread riot helped."' : s.flags.riot_broken && '"Some of them were in the crowd you broke up at the bread market."',
       ),
     choices: [
       {
@@ -528,7 +529,11 @@ const COOP: EventDef[] = [
           : (s.flags.coop_stayed_out ? '"The porters lost their carts while you watched," Nan says. ' : '') +
               (s.flags.coop_snub
                 ? '"Some of them want their week\'s wages back. That\'s 80 silver."'
-                : `"They want to know what their money bought. Some of them want the rest of it back. That's ${s.flags.coop_repaid ? 50 : 80} silver."`),
+                : `"They want to know what their money bought. Some of them want ${s.flags.coop_repaid ? 'the rest of it back. That\'s 50' : 'it back. That\'s 80'} silver."`),
+        s.flags.coop_hire &&
+          (s.flags.coop_stood || s.flags.coop_paid
+            ? !hallFull(s) && '"You promised our families first place when you hire. One of our porters is ready to join."'
+            : '"You promised our families first place when you hire. After the river steps, none of them want to join."'),
       ),
     choices: coopMeetingChoices,
   },
@@ -600,7 +605,7 @@ const COLLEGE: EventDef[] = [
     speaker: 'Mirela Dask',
     text: lines(
       'Mirela Dask comes to the hall. She and Amos Kettering are the two Arcanists who paid for your guild license after the college expelled them over a fire in its stillroom.',
-      '"The college says Amos left a still burning," she says. "I think the college\'s own reagents were bad. I can prove it with six weeks of tests if the guild pays for the reagents."',
+      '"The college says Amos left a still burning," she says. "I think the college\'s own reagents were bad. I can prove it with a few months of tests if the guild pays for the reagents."',
     ),
     choices: [
       {
@@ -608,7 +613,7 @@ const COLLEGE: EventDef[] = [
         detail: '−40 silver. Mirela will report what she finds.',
         requires: { crowns: 40 },
         effects: { crowns: -40, flag: 'college_tests' },
-        resultText: '"I\'ll have results in six weeks," she says.',
+        resultText: '"I\'ll have results in a few months," she says.',
       },
       {
         label: 'Ask her to brew for the guild instead',
