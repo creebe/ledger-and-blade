@@ -871,7 +871,7 @@ Seats: T = Treasury (3), L = the lender (2), O = Ostrander's (2), LT = the Lower
 | default, `chain_broken`, the guild rich and buying | 4 / 0 / 1 / 1 / 1 | guild's choice: **House**, **Free Realm** (allowed: chain broken), Settlement or Bought Crown |
 | tax, `chain_broken`, `notes_promised`, `aske_pledged` | 2 (promised) / 1 / 1 + 1 (Aske) / 2 / 0 | Crown bloc 4 → **Free Realm** |
 | debase, `chain_held`, `notes_promised` | 2 (promised) / 2 / 0 + 1 / 2 / 0 | nobody 4 → **The Settlement** |
-| any, `merchant_bloc` | 2 / 1 / 1 / 2 + 2 / 0 | merchants 4 → **The Settlement** (the lender's terms) |
+| any, `merchant_bloc` | 2 / 1 / 1 / 2 + 2 / 1 | merchants 4 → **The Settlement** (the lender's terms) |
 | guild 4+, `chain_held` | 4 / 2 / 0 / 1 / 0 | House, Settlement or Bought Crown (burning is blocked, with the reason) |
 | Unrest at 100 for 6 weeks in Act III or IV (tax, the fever failed, the porters unpaid) | — | **Ruin (the realm)** |
 | the guild bankrupt or disbanded | — | **Ruin (the guild)** |
