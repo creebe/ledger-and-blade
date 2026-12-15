@@ -44,13 +44,13 @@ Act II reads these Act I and backer outcomes. The right-hand column says where e
 |---|---|---|
 | Fenn's trust | `fenn_stakes`, `fenn_ally`, `silver_delivered`, `silver_lost`, `silver_abandoned`, `silver_declined`, tapestry facts, `vets_pensions_paid` | Fenn's trust score (§1.3): whether the Treasury's three seats follow the guild's advice on the Crown's Answer. |
 | What Vorn let slip | `vorn_slip`, `vorn_honest`, `ostranders_open` | *The Next Treaty* (32): sell her silence, or expose the bank's aim at the Council. The braid's "read Vorn's words" option. |
-| Vorn's attitude | NPC attitude | *Vorn After Hours* (59) in Act III; her end in Act IV. |
+| Vorn's attitude | NPC attitude | *Vorn Warns the Guild* (59) in Act III; her end in Act IV. |
 | Lower Town standing and Dagny | `dagny_friend`, `dagny_contact`, `ansel_freed`, `ansel_lost`, riot facts, standing | Whether Dagny asks the guild onto the strike (41); the porters in the braid; the porters at the chain. |
 | The silver convoy | `silver_delivered` / `silver_lost` / `silver_declined` / `silver_abandoned` | Fenn's opening and his own lean on the Answer; how far behind the Crown is (late payments) when Act II starts. |
 | Aske's plate | `aske_plate_saved` / `aske_plate_lost` / `aske_betrayed` | Whether the Fourteen can afford to buy the bank's two Council seats (38); who speaks for the Fourteen. |
 | Coster | `coster_exposed`, `coster_ledger`, `coster_terms`, `weights_exposed` | Whether Coster can sell the lender's votes (40), and what the guild holds over him. |
 | Isbet and Marta | `isbet_pact`, `isbet_betrayed`, `hobbs_share`, deaths | Marta's question (33); the Hobbs' succession (53); Isbet's side in Acts III–IV. |
-| Saint Oda's | `met_oda`, `salts_delivered`, `salts_failed` | Brune at the braid; the Almoner's Seat (47); the fever in Act III. |
+| Saint Oda's | `met_oda`, `salts_delivered`, `salts_failed` | Brune at the braid; *A Council Seat for Saint Oda's* (47); the fever in Act III. |
 | Pask | `met_mudlarks`, `pask_deal`, `pask_reported` | *The Next Treaty* lead (40); Pask's ships (55); the buried channel (60). |
 | Mayne | `ninth_active`, `mayne_q_ford`, attitude (raised by returning the Ninth's colors) | *Mayne Is Offered the Bank's Money* (54). |
 | Plaice | `assay_active`, `assay_licensed`, death | *Plaice Tests the New Penny* (49) or *The Bank Wants Bars* (66). |
@@ -165,7 +165,7 @@ Act I decides who comes to the guild and whether Aske can afford it. After `aske
 - **Window** 32–42 · **after** `act1_slice_end` · **condition** `vorn_slip` or `ostranders_open` · **NPCs** Vorn.
 - **Purpose:** pays off `vorn_slip` (CAST-PROPOSAL, Vorn scene 3). The guild either sells its silence or uses what it knows at the Council. Without the slip, Vorn asks for the guild's voice instead, and the guild can commit itself.
 - **Version A (`vorn_slip`).** "You know the bank wants to write the next treaty. I'll pay you to keep that from the Council." She offers silver for silence.
-  1. *"Agreed. Keep your secret."* → +200 silver, Vorn +15, Ostrander's +5. Sets `vorn_silence`, `vorn_first_look`.
+  1. *"Agreed. We'll keep it quiet."* → +200 silver, Vorn +15, Ostrander's +5. Sets `vorn_silence`, `vorn_first_look`.
   2. *"The Council should hear it."* → Ostrander's −15, Vorn −20, Lower Town +4. Sets `treaty_exposed`: the lender's seats start undecided on the Answer.
   3. *"Keep your silver. We'll decide later what to say."* → Vorn −5. Sets `vorn_refused`. (The braid can still read her words into the record.)
 - **Version B (no `vorn_slip`).** She asks the guild to argue for the sale at the Council.
@@ -175,7 +175,7 @@ Act I decides who comes to the guild and whether Aske can afford it. After `aske
 #### 33 `marta_succession` Marta Asks a Question
 - **Window** 36–46 · **after** `hobbs_arrive` · **condition** Hobb & Daughters active · **NPCs** Marta (Isbet is not in `npcs`; the scene branches on her status).
 - **Purpose:** CAST-PROPOSAL Marta scene 3, *Succession*. Introduces Wren Hobb. The answer decides who runs the Hobbs in Acts III–IV and whether the firm keeps the bank's retainer.
-- **Text gist:** Marta has been ill and will step down next year. She asks the guild, which has seen both daughters work, who should run the firm: Isbet, or Wren, her younger daughter, who does the firm's kindnesses (the cakes were Wren's idea). Reads `isbet_pact` ("I hear Isbet already does business with you."), `isbet_betrayed`, `hobbs_share` ("You own a quarter of our pay, so you have a say.").
+- **Text gist:** Marta has been ill and will step down next year. She asks the guild, which has seen both daughters work, who should run the firm: Isbet, or Wren, her younger daughter, who does the firm's kindnesses. Reads `isbet_pact` ("I hear Isbet already does business with you."), `isbet_betrayed`, `hobbs_share` ("You own a quarter of our pay, so you have a say.").
 - **Choices**
   1. *"Isbet."* → Isbet +15, Marta +5. Sets `heir_isbet`. The detail line says: "Isbet keeps the bank's retainer."
   2. *"Wren."* → Marta +10, Isbet −20, Wren +15. Sets `heir_wren`. The detail line says: "Wren drops the bank's retainer. Isbet goes to work for the bank."
@@ -204,25 +204,25 @@ Each fires only in its backer's campaign, in a week no main beat wants (§5e rul
 **37 `college_penny` Mirela Weighs a Penny** (Mirela Dask)
 - **Purpose:** gives the Arcanist start a hand in the debase answer and a way to earn Fenn's trust.
 - **Gist:** Mirela has weighed pennies from the Treasury's mint: the blanks are already lighter. She can prove it.
-- **Choices:** *"Keep the proof."* → sets `penny_proof` (used in 49 and 66). · *"Sell it to Fenn to keep quiet."* → +80 silver, Fenn +10, Treasury +4. Sets `penny_sold_fenn` (trust +1). After `college_tests` she has the method already, so neither costs anything; after `college_brew` the proof costs 30 silver in reagents.
+- **Choices:** *"Keep the proof."* → sets `penny_proof` (used in 49 and 66). · *"Sell the proof to Fenn so it stays quiet."* → +80 silver, Fenn +10, Treasury +4. Sets `penny_sold_fenn` (trust +1). After `college_tests` she has the method already, so neither costs anything; after `college_brew` the proof costs 30 silver in reagents.
 
 ### 1.7 Scenes, Act II part B: the Council (weeks 49–72)
 
 #### 38 `fourteen_split` The Fourteen Split
 - **Window** 50–58 · **after** `aske_plate` · **condition** `met_fourteen` · **NPCs** Aske (version A) or Ferrers (version B, after `aske_betrayed`).
 - **Purpose:** CAST-PROPOSAL Aske scene 2. The Fourteen's seats are the cleanest way to change the Council before the vote, and Act I's plate decides whether they can afford it.
-- **Version A (Aske).** She wants the guild's support at the families' meeting and its people to carry the money.
+- **Version A (Aske).** The text introduces Ferrers with Appendix B's line before choice 2 names him. She wants the guild's support at the families' meeting and its people to carry the money.
   1. *"We'll back you and carry the silver."* → story contract `seat_silver` (Drover's Road, threat 4, medium: bring the Aske silver from the barn to Quay Street). After `aske_plate_saved` it costs nothing; otherwise the choice also costs 300 silver (requires 300). Success `seats_bought`: Ostrander's 2 seats pass to the Fourteen, Fourteen +12, Aske +15, Ostrander's −10. Failure or expiry `seat_silver_lost`: Fourteen −6, Aske −10; the seats stay with the bank.
   2. *"Lord Ferrers has the better plan."* → Fourteen +4, Aske −25, Ferrers +20. Sets `fourteen_ferrers`: the families pay the bank for time; the seats stay with the bank; Ferrers' castles are safe in the sell answer.
   3. *"The guild stays out of the families' business."* → Fourteen −3. Sets `fourteen_out`. After `aske_plate_saved`, Aske buys the seats on her own: `seats_bought` is set with no standing gain for the guild.
-- **Version B (Ferrers, after `aske_betrayed`).** "Lady Aske won't speak to you. I will." He asks the guild to vouch for the families' payment plan at the bank.
+- **Version B (Ferrers, after `aske_betrayed`).** The narrator introduces him with Appendix B's line. "Lady Aske won't speak to you. I will." He asks the guild to vouch for the families' payment plan at the bank.
   1. *"We'll vouch for you."* → Fourteen +6, Ostrander's +4, Ferrers +20. Sets `fourteen_ferrers`.
   2. *"No."* → Ferrers −10. Sets `fourteen_out`.
 
 #### 39 The spring vote (system, week 60)
 Not a scene. While Ostrander's holds seats, the agenda posted in week 55 always includes `seat_audit` (§1.4). The existing Date *The Council Votes* can fall on it. Passing it sets `seat_audit_passed`.
 
-#### 40 `coster_votes` Coster's Scales
+#### 40 `coster_votes` Coster Sells the Lender's Votes
 - **Window** 56–62 · **condition** Coster alive and not `coster_exposed` · **NPCs** Coster.
 - **Purpose:** CAST-PROPOSAL Coster scene 3 (caught selling the lender's votes to the bank). It reads how the guild got the evidence.
 - **Text gist:** Coster has promised the lender's two votes to the sale, and in return the bank forgives his own debts. Who brings it: Orme (merchant start); else Pask (after `pask_deal`, she found the bank's receipt in the river); else a lender's clerk who comes to Jory.
@@ -276,7 +276,7 @@ Two scenes per answer, then three for everyone.
 - **Window** 74–80 · **condition** `answer_sell` · **NPCs** Vorn.
 - **Purpose:** shows what the sale bought the bank; sets up the guild's side at the chain.
 - **Gist:** the sale includes the chain house and its tolls. The bank's own guards arrive next spring; until then Vorn needs people on the chain.
-- **Choices:** *"We'll take the post."* → +25 silver a week until the chain closes, Ostrander's +10, Lower Town −8, Mudlarks −10. Sets `chain_guard`. · *"Ask the Hobbs."* → Hobb & Daughters renown +3, Isbet +10. Sets `chain_hobbs` (the Hobbs are on the bank's side at the chain). · *"No."* → sets `chain_declined`.
+- **Choices:** *"We'll guard the chain."* → +25 silver a week until the chain closes, Ostrander's +10, Lower Town −8, Mudlarks −10. Sets `chain_guard`. · *"Ask the Hobbs."* → Hobb & Daughters renown +3, Isbet +10. Sets `chain_hobbs` (the Hobbs are on the bank's side at the chain). · *"No."* → sets `chain_declined`.
 
 #### 46 `aske_foreclosure` The Assessors Come for Aske
 - **Window** 80–90 · **condition** `answer_sell`, `met_fourteen`, not `seats_bought` · **NPCs** Aske.
@@ -287,7 +287,7 @@ Two scenes per answer, then three for everyone.
 
 **If the Council taxed (`answer_tax`)**
 
-#### 47 `almoner_seat` The Almoner's Seat
+#### 47 `almoner_seat` A Council Seat for Saint Oda's
 - **Window** 74–80 · **condition** `answer_tax`, `met_oda` · **NPCs** Brune.
 - **Purpose:** the one way Saint Oda's gains a seat (§4). Brune's want (keep the almshouse open) against her preaching.
 - **Gist:** Fenn has offered the church one of the Treasury's seats if Saint Oda's tells the Lower Town from the pulpit to pay the household tax. Brune asks the guild what it would do.
@@ -311,7 +311,7 @@ Two scenes per answer, then three for everyone.
 - **Window** 82–92 · **condition** `answer_debase` · **NPCs** Coster if alive and not ruined; else Orme (merchant start) or Alderman Joan Pruitt (minor, Appendix B).
 - **Purpose:** the debased coin in the market; the lender against the Lower Town.
 - **Gist:** the lender's moneychangers weigh every penny and refuse light ones. Stalls close.
-- **Choices:** *"Guard the scales."* → +100 silver, the lender +10, Lower Town −8. Sets `scales_guarded`. · *"Our stores take pennies by count."* → Lower Town +8, the lender −6; the guild's supplies cost 10% more until week 96. Sets `pennies_by_count`. · *"Stay out."* → Unrest +3. Sets `scales_out`.
+- **Choices:** *"Guard the scales."* → +100 silver, the lender +10, Lower Town −8. Sets `scales_guarded`. · *"Our stores will take pennies at face value."* → Lower Town +8, the lender −6; the guild's supplies cost 10% more until week 96. Sets `pennies_by_count`. · *"Stay out."* → Unrest +3. Sets `scales_out`.
 
 **If the Crown stopped paying (`answer_default`)**
 
@@ -329,7 +329,7 @@ Two scenes per answer, then three for everyone.
 
 **For every answer**
 
-#### 53 `hobbs_sisters` Two Sisters
+#### 53 `hobbs_sisters` Marta Steps Down
 - **Window** 76–90 · **after** `marta_succession` · **condition** Hobbs active, Marta alive · **NPCs** Marta.
 - **Purpose:** CAST-PROPOSAL Isbet scene 2. Marta steps down (status gone, "retired to the coast", which is her deliberate end). The firm goes to the heir.
 - **Isbet runs it** (`heir_isbet` or `heir_none`, Isbet alive; sets `hobbs_isbet`; if Isbet died after the question, Wren runs it instead). The firm keeps the bank's retainer. *"Propose a truce for next year."* (Influence 2) → 16-week truce from week 97. · *"Congratulate her."* → Isbet +5. After `isbet_pact`, both choices also renew the pact through Act III.
@@ -339,7 +339,7 @@ Two scenes per answer, then three for everyone.
 - **Window** 84–94 · **condition** `ninth_active`, the Ninth not at open war · **NPCs** Mayne.
 - **Purpose:** CAST-PROPOSAL Mayne scene 3 ("the bank hires the Ninth against you, unless you got to Mayne first").
 - **Gist:** the bank is hiring companies for next year and has offered the Ninth a year's pay. Mayne wants to be on the winning side for once. Reads Mayne's attitude (returning the colors raised it by 20), `mayne_q_ford`, `vets_ready` ("Gil Hendry says your lot will turn out.").
-- **Choices:** *"We'll match it."* → −250 silver, Mayne +15. Sets `ninth_ours` (an ally at the chain; a pact against the company). · *"Sit it out."* (Guile 15, or 11 with Mayne at 20+) → sets `ninth_neutral`; on failure `ninth_bank`. · *"Take the bank's money."* → Mayne +5. Sets `ninth_bank` (the Ninth's aggression +0.2; they march with the company).
+- **Choices:** *"We'll match it."* → −250 silver, Mayne +15. Sets `ninth_ours` (an ally at the chain; a pact against the company). · *"Ask him to sit it out."* (Guile 15, or 11 with Mayne at 20+) → sets `ninth_neutral`; on failure `ninth_bank`. · *"Take the bank's money."* → Mayne +5. Sets `ninth_bank` (the Ninth's aggression +0.2; they march with the company).
 
 #### 55 `pask_ships` Pask Counts the Bank's Ships (minor)
 - **Window** 86–94 · **condition** `met_mudlarks`, not `pask_reported` · **NPCs** Pask.
@@ -391,13 +391,13 @@ A partner from the bank's head office, **Augustin Roelofs** (new, Appendix B), t
 - **`side_bank`:** *"Split the work with us."* → the company and the guild never contest each other's jobs. Sets `sallis_split`. · *"Keep to your own work."* → sets `sallis_apart`.
 - **`side_city` or `side_none`:** she offers to buy out the contract of the guild's most senior fighter (as Mayne did in Act I). *"Match it."* (wage +3) · *"Let them decide."* (they go if loyalty < 50) · *"Refuse."* (company feud +10). No facts; the effects are on the member and the feud.
 
-#### 59 `vorn_aside` Vorn After Hours
+#### 59 `vorn_aside` Vorn Warns the Guild
 - **Window** 104–114 · **after** `chain_closes` · **condition** Vorn's attitude ≥ 15 or `vorn_honest` · **NPCs** Vorn.
 - **Purpose:** Vorn's Act III turn. Roelofs has her office; she still works for the bank and is honest about it. Her want (a quiet collection, no riot) now runs against her own employer.
 - **Gist:** she tells the guild when the company plans to move on the Lower Town. "I'm paid to collect a debt. A war in the Lower Town costs the bank more than it collects."
-- **Choices:** *"Thank you."* → the company's plan is shown free for four weeks. Sets `vorn_informs`. · *"Tell Roelofs she came here."* → Ostrander's +10, Vorn −40. Roelofs moves her to a clerk's desk in the Quay Street office (she stays in Varrow: STORY §5d's postings name her). Sets `vorn_reported`. · *"Ask why she's telling us."* (question node) → "Because the bank will still be here when the company leaves." Intel +2. Returns.
+- **Choices:** *"Thank you."* → the company's plan is shown free for four weeks. Sets `vorn_informs`. · *"Tell Roelofs she came here."* → Ostrander's +10, Vorn −40. Roelofs moves her to a clerk's desk in the Quay Street office (she stays in Varrow: STORY §5d's postings name her). Sets `vorn_reported`. · *"Why are you telling us?"* (question node) → "Because the bank will still be here when the company leaves." Intel +2. Returns.
 
-#### 60 `pask_channel` The Other Way Through
+#### 60 `pask_channel` The Buried Channel
 - **Window** 102–112 · **after** `chain_closes` · **condition** `met_mudlarks`, not `pask_reported` · **NPCs** Pask.
 - **Purpose:** STORY §5d's Act III hook: Old Pellam's buried river channel is the oldest way round the chain. Pays off the Kiln Engine.
 - **Gist:** the channel runs under the Lower Town from above the chain to below it. It's silted, but a boat can be dragged through. Pask wants it cleared and guarded. If the Kiln Engine is still running, the channel passes through the College Sink and its room, so the Kiln must be stopped.
@@ -424,7 +424,7 @@ A partner from the bank's head office, **Augustin Roelofs** (new, Appendix B), t
 #### 63 `brune_fever` Fever in the Lower Town
 - **Window** 108–120 · **condition** `met_oda` · **NPCs** Brune.
 - **Purpose:** the blockade's cost to the almshouse. The salts the guild fetched in Act I come back as a harder job.
-- **Gist:** the Sink fever is in the Lower Town again, and the almshouse has run out of the salts to treat it. The salts come from the Saltfens. She needs salts from the Saltfens, below the chain. After `salts_delivered`: "You did this for us once." After `oda_seat`: "The church has a seat now. I'll use it for you." (the guild may name Saint Oda's vote on one decree this year).
+- **Gist:** the Sink fever is in the Lower Town again, and the almshouse has run out of the salts to treat it. She needs more from the Saltfens, below the chain. After `salts_delivered`: "You did this for us once." After `oda_seat`: "The church has a seat now. I'll use it for you." (the guild may name Saint Oda's vote on one decree this year).
 - **Choices:** *"We'll fetch them."* → story contract `salts_past_chain` (the Saltfens, threat 5; with the `blockade` danger unless `channel_open`). Success `fever_salts_run`: Saint Oda's +15, Lower Town +8, Unrest −8. Failure or expiry `fever_salts_failed`: Unrest +10, Lower Town −4, Saint Oda's −6. · *"Buy apothecary salts for her."* → −100 silver, Saint Oda's +6, Unrest −3. Sets `fever_bought`. · *"We can't."* → Saint Oda's −4.
 
 #### 64 `aske_siege` The Company at Aske
@@ -434,11 +434,11 @@ A partner from the bank's head office, **Augustin Roelofs** (new, Appendix B), t
 - **Otherwise, and not `aske_betrayed`:** Aske asks for help. (After `aske_betrayed`, the company takes the castle and a dispatch says so: `aske_castle_lost`.) *"We'll hold it with you."* → story contract `aske_castle_siege` (Drover's Road, threat 7, long). Success `aske_castle_held`: Fourteen +15, company feud +15. Failure or expiry `aske_castle_lost`. · *"Send supplies."* → −30 supplies, Fourteen +6; the castle holds if the Fourteen hold Council seats (`seats_bought` sets `aske_castle_held`), else it falls (`aske_castle_lost`); the detail line says which. · *"Stay out."* → sets `aske_castle_lost`.
 - If `aske_castle_held` came from the sell answer's contract (46), the company comes back for it here.
 
-#### 65 `isbet_numbers` Isbet's Numbers
+#### 65 `isbet_numbers` Isbet Makes an Offer
 - **Window** 112–124 · **NPCs** Isbet.
 - **Purpose:** Isbet's Act III, by whichever road the succession took. She speaks mostly in figures.
-- **Version A (`hobbs_isbet`).** The company is taking the Hobbs' work as well as the guild's. *"A pact against the company."* → pact for 16 weeks; Isbet +10. Sets `hobbs_vs_company`. · *"Sell us the bank's collection list."* → −100 silver, Intel +6. Sets `isbet_list`. · *"No."*
-- **Version B (`hobbs_wren`).** Isbet collects for Roelofs. *"Sell us the list."* (as above, sets `isbet_list`) · *"Keep a place for her after the war."* → Isbet +15. Sets `isbet_owed` (Act IV: she brings the guild a note seller). · *"Tell Roelofs she's selling."* → Ostrander's +10; Isbet leaves Varrow (status gone).
+- **Version A (`hobbs_isbet`).** The company is taking the Hobbs' work as well as the guild's. *"Make a pact with us against the company."* → pact for 16 weeks; Isbet +10. Sets `hobbs_vs_company`. · *"Sell us the bank's collection list."* → −100 silver, Intel +6. Sets `isbet_list`. · *"No."*
+- **Version B (`hobbs_wren`).** Isbet collects for Roelofs. *"Sell us the list."* (as above, sets `isbet_list`) · *"We'll keep a place for you after the war."* → Isbet +15. Sets `isbet_owed` (Act IV: she brings the guild a note seller). · *"Tell Roelofs she's selling."* → Ostrander's +10; Isbet leaves Varrow (status gone).
 
 #### 66 `plaice_bars` The Bank Wants Bars
 - **Window** 112–126 · **condition** `assay_active`, not `answer_debase` · **NPCs** none (the speaker is Plaice while he is alive, else "the Master Assayer").
@@ -451,7 +451,7 @@ A partner from the bank's head office, **Augustin Roelofs** (new, Appendix B), t
 - **Window** 118–126 · **after** `chain_closes` · **NPCs** Fenn (versions A, C) or Roelofs (version B).
 - **Purpose:** sets the guild's part in the braid.
 - **All versions:** the detail lines say plainly that if the bank keeps the chain, the realm can't be freed of its debt (the Free Realm needs `chain_broken`, §2.5).
-- **A (`side_city`).** The Crown will take the chain house back. Fenn asks the guild to lead. *"We'll lead it."* → sets `chain_lead`. · *"We'll send people, others lead."* → sets `chain_support` (smaller reward, smaller risk: a shorter route). · *"No."* → Treasury −15, Fenn −20. Sets `chain_refused`.
+- **A (`side_city`).** The Crown will take the chain house back. Fenn asks the guild to lead. *"We'll lead it."* → sets `chain_lead`. · *"We'll send people, but someone else leads."* → sets `chain_support` (smaller reward, smaller risk: a shorter route). · *"No."* → Treasury −15, Fenn −20. Sets `chain_refused`.
 - **B (`side_bank`).** The Crown is coming. Roelofs asks the guild to hold the chain house. *"We'll hold it."* → sets `chain_hold`. · *"No."* → Ostrander's −20. Sets `chain_refused`.
 - **C (`side_none`).** Fenn asks, as in A, and offers pay (+300 on success). Same choices and facts as A.
 
@@ -472,10 +472,10 @@ A partner from the bank's head office, **Augustin Roelofs** (new, Appendix B), t
 | `war_levy` in force | 1 | | |
 | Unrest ≥ 60 (the crowd) | 1 | | |
 
-- **The guild fights** (`chain_lead`, `chain_support` or `chain_hold`): the scene offers the way in, which sets a story contract at the chain house, a new story site (M7): the river stairs, the toll house, the windlass room. The difference between the sides scales the foes (each point 8%, between 0.75 and 1.4).
-  - *"Up the river stairs."* (assault)
-  - *"Through the buried channel."* (`channel_open`; stealth, the stairs zone is skipped)
-  - *"Burn the windlass from a boat."* (Mudlarks ≥ 20 or Pask alive and `pask_deal`; arcana, fire; the river note is worth 20% less in Act IV because the chain must be rebuilt)
+- **The guild fights** (`chain_lead`, `chain_support` or `chain_hold`): the scene offers the way in, which sets a story contract at the chain house, a new story site (M7): the river stairs, the toll house, the winch room. The difference between the sides scales the foes (each point 8%, between 0.75 and 1.4).
+  - *"Attack up the river stairs."* (assault)
+  - *"Go in through the buried channel."* (`channel_open`; stealth, the stairs zone is skipped)
+  - *"Burn the winch that raises the chain from a boat."* (Mudlarks ≥ 20 or Pask alive and `pask_deal`; arcana, fire; the river note is worth 20% less in Act IV because the chain must be rebuilt)
   - `side_city` success, and `side_bank` failure: `chain_broken`. `side_bank` success, and `side_city` failure: `chain_held`. `chain_support` uses the medium route and earns half the standing.
   - On `chain_broken` with `side_city`: Ostrander's −30, Treasury +15, Lower Town +15, Renown +8, story-contract fame for every member in the squad. The river opens (M5). On `chain_held` with `side_bank`: Ostrander's +25, +500 silver, Lower Town −20, Treasury −20.
 - **The guild sits out** (`side_none` without a lead, or `chain_refused`): the scene is a report, with one choice, *Continue*. The city wins if its strength ≥ the bank's (`chain_broken`), else `chain_held`. Both sides think less of a guild that stayed home: the winner −10 standing, the loser −5.
@@ -487,12 +487,12 @@ A partner from the bank's head office, **Augustin Roelofs** (new, Appendix B), t
 
 ### 2.3 Act IV in brief: the notes
 
-Ostrander's is overextended in other realms. Its head office orders everything it holds in Varrow sold as **seven notes**: the treaty debt itself, and the claims and property the bank has taken for it over twenty-two years (the river tolls, its rights to the Kell silver and the royal forests are already the bank's, STORY §2 and `contracts-sites.ts`; the college note is the one §5d names). Whoever holds a note is owed what it covers and controls it. The plain explanation for the player: "Everything the bank owns or is owed in Varrow, split into seven notes." **Whoever holds four notes can set the terms for all seven.** Notes come up one every four weeks from week 152 (M8).
+Ostrander's is overextended in other realms. Its head office orders everything it holds in Varrow sold as **seven notes**: the treaty debt itself, and the claims and property the bank has taken for it over twenty-two years (the river tolls, its rights to the Kell mines silver and the royal forests are already the bank's, STORY §2 and `contracts-sites.ts`; the college note is the one §5d names). Whoever holds a note is owed what it covers and controls it. The plain explanation for the player: "The bank is selling everything it owns or is owed in Varrow, split into seven notes. Whoever holds a note collects what it covers." **Whoever holds four notes can set the terms for all seven.** Notes come up one every four weeks from week 152 (M8).
 
 | Note | Secured on | Reserve (silver, before the answer's multiplier) | While held |
 |---|---|---|---|
 | `note_river` | The river tolls the bank bought from the Crown (and the chain house, after the sell answer) | 1,800 | The holder takes the tolls: +30 a week. |
-| `note_kell` | The bank's rights to the Kell silver (bought from the Crown) | 1,500 | Kell postings pay the holder 20% more. |
+| `note_kell` | The bank's rights to the silver from the Kell mines (bought from the Crown) | 1,500 | Kell postings pay the holder 20% more. |
 | `note_college` | The bank's loan to the college, secured on its buildings and stills | 900 | The holder decides the college's future (scene 77). |
 | `note_aske` | The Fourteen's castles, pledged to the bank | 1,200 | The holder decides whether the families keep them. |
 | `note_forests` | The royal forests the bank bought | 1,000 | Timber costs the holder 25% less. |
@@ -562,18 +562,18 @@ Seven sales, one every four weeks, in an order fixed by the path (the notes the 
 - **Window** 160–172 · **NPCs** Fenn.
 - **Purpose:** Fenn's end and the Free Realm's door.
 - **Gist:** if the Crown's friends hold four notes and burn them, the debt is gone. The realm would be free and poor. After `chain_held`: "While the bank holds the chain, it can collect even if the notes are burned." (plain: Free Realm needs the chain broken).
-- **Choices:** *"The guild will put its notes on the fire."* → sets `notes_promised` (blocked after `merchant_bloc`, with the reason). · *"Our notes are our own."* → sets `notes_kept`. · *"What does the Crown offer?"* (question) → "A seat on the Council for the guild, and the Crown's thanks." After the question, *"Then we promise."* also sets `guild_seat_offered`.
+- **Choices:** *"The guild will put its notes on the fire."* → sets `notes_promised` (blocked after `merchant_bloc`, with the reason). · *"We'll keep our notes."* → sets `notes_kept`. · *"What does the Crown offer?"* (question) → "The Crown will give the guild a seat on the Council." After the question, *"Then we promise."* also sets `guild_seat_offered`.
 
 #### 76 `pask_river` Pask Wants the River Note
 - **Window** 152–176 · **condition** Pask alive, `met_mudlarks` · **NPCs** Pask.
 - **Purpose:** Pask's end. Her want is a city where the chain doesn't matter.
-- **If the guild holds `note_river`:** *"No more tolls."* → the note pays nothing; Mudlarks +20, the lender −10. Sets `tolls_ended`. · *"The tolls stay."* → Pask −20.
+- **If the guild holds `note_river`:** *"End the tolls."* → the note pays nothing; Mudlarks +20, the lender −10. Sets `tolls_ended`. · *"The tolls stay."* → Pask −20.
 - **Otherwise:** she offers what she knows about the note's other bidders (Intel +4 for 40 silver).
 
 #### 77 `college_note_sale` The College Note
 - **Window** 156–172 · **condition** `note_college` has been sold · **NPCs** none (Plaice while he is alive, else the Master Assayer; Mirela also speaks in the Arcanist start).
 - **Purpose:** Plaice's end; pays off the Arcanists and the Kiln.
-- **Gist:** the Assay Office wants the college under its license. The college wants its note cancelled. After `college_tests`, the college owes the guild (the stillroom report).
+- **Gist:** the Assay Office wants the college under its license. The college wants its note canceled. After `college_tests`, the college owes the guild (the stillroom report).
 - **If the guild holds it:** *"Give the college to the Assay Office."* → the Assay Office goes dormant as a rival for good (it has what it wanted), Plaice +20. Sets `college_to_assay`. · *"Cancel the college's note."* → Arcanist recruits arrive one level higher. Sets `college_freed`. · *"Keep collecting."* → +20 a week.
 - **Otherwise:** the holder decides; the scene is Plaice's report with *Continue*.
 
@@ -638,15 +638,15 @@ Every Act I character has an arc through Acts II–IV or a deliberate end. A cha
 
 | Character | Want (CAST-PROPOSAL) | Act II | Act III | Act IV and end | If dead or gone early |
 |---|---|---|---|---|---|
-| **Vorn** | A quiet, profitable collection | 32 *The Next Treaty*; 45 (sell) or 51 (default) | Roelofs takes her office. 57 (stands behind him); 59 *Vorn After Hours* | 70 *The Bank Is Selling*. **End:** after `vorn_leaving` she works for the largest holder (the guild's factor in the House ending, Roelofs' clerk in the Bought Crown). After `vorn_reported` she was moved to a clerk's desk in Act III and speaks only in her epilogue line. | Can't die (§5d). |
+| **Vorn** | A quiet, profitable collection | 32 *The Next Treaty*; 45 (sell) or 51 (default) | Roelofs takes her office. 57 (stands behind him); 59 *Vorn Warns the Guild* | 70 *The Bank Is Selling*. **End:** after `vorn_leaving` she works for the largest holder (the guild's factor in the House ending, Roelofs' clerk in the Bought Crown). After `vorn_reported` she was moved to a clerk's desk in Act III and speaks only in her epilogue line. | Can't die (§5d). |
 | **Fenn** | Keep paying long enough for something to change, and stay decent | 31, 42, 52 (default) | 67 *Fenn Asks for the Chain* | 75 *Fenn's Proposal*. **End:** stays Lord Treasurer in the Free Realm and the Settlement; resigns in the Bought Crown or if the guild breaks `notes_promised`. | Not a war target. |
-| **Marta** | Keep the firm on top after she's gone | 33 *Marta Asks a Question*; 53 *Two Sisters* | — | **End:** retires to the coast in 53 (status gone). One epilogue line. | Killed in a war: Isbet runs the firm (existing); 33 and 53 don't fire. |
-| **Isbet** | Run the firm her own, colder way | 33, 53 | 65 *Isbet's Numbers* (heads the Hobbs, or collects for the bank) | 72 *Isbet Proposes a Partnership*. **End:** in the guild's bloc (`isbet_partner`), in the bank's, or gone (reported to Roelofs in 65, version B). | Killed: Marta hands the firm to Wren (33's short version). |
+| **Marta** | Keep the firm on top after she's gone | 33 *Marta Asks a Question*; 53 *Marta Steps Down* | — | **End:** retires to the coast in 53 (status gone). One epilogue line. | Killed in a war: Isbet runs the firm (existing); 33 and 53 don't fire. |
+| **Isbet** | Run the firm her own, colder way | 33, 53 | 65 *Isbet Makes an Offer* (heads the Hobbs, or collects for the bank) | 72 *Isbet Proposes a Partnership*. **End:** in the guild's bloc (`isbet_partner`), in the bank's, or gone (reported to Roelofs in 65, version B). | Killed: Marta hands the firm to Wren (33's short version). |
 | **Wren Hobb** (new tracked id, named in CAST-PROPOSAL) | Run the firm her mother's way | 33 (named), 53 (runs the firm after `heir_wren`) | Her pact against the company (`wren_pact`) | An independent bidder in the note sales; sells to the guild at fair prices while her attitude is 10 or more. | A war target only while she runs the firm. |
 | **Dagny** | Fair wages and bread for the docks | 41 *The Porters Stop Work*; 48 (tax) | 61 *The Porters Have No Work*; 62 *Dagny's Warning*; the porters at the chain | **End:** in the Free Realm and the Settlement she takes one of the Lower Town's Council seats (epilogue). After `strike_broken` she never speaks to the guild again (said in 56): no later scene, braid option or warning uses her. | Can't be a war target. |
-| **Coster** | Honest weights and to come out richer | 40 *Coster's Scales*; 50 (debase) | — | 74 *The Lender's Offer* if he is still in office. **End:** ruined (`coster_ruined`), owned, or the lender's bidder. | Gone after `coster_exposed` (Act I): Orme or Pruitt speak for the lender. |
+| **Coster** | Honest weights and to come out richer | 40 *Coster Sells the Lender's Votes*; 50 (debase) | — | 74 *The Lender's Offer* if he is still in office. **End:** ruined (`coster_ruined`), owned, or the lender's bidder. | Gone after `coster_exposed` (Act I): Orme or Pruitt speak for the lender. |
 | **Brune** | Keep the almshouse open | 47 (tax); the braid's speaker | 63 *Fever in the Lower Town* | 79 *Saint Oda's Accounts*. **End:** the almshouse open or closed by ending and `oda_on_table`. | Can't die. |
-| **Pask** | A city where the chain doesn't matter | 40 (brings the receipt); 55 *Pask Counts the Bank's Ships* | 60 *The Other Way Through* | 76 *Pask Wants the River Note*. **End:** after `tolls_ended` or `chain_broken`, the low-tide market is made lawful (epilogue). After `channel_sold` she left in Act III. | Can't die. After `pask_reported` none of her later scenes fire; the epilogue says the Mudlarks went upriver. |
+| **Pask** | A city where the chain doesn't matter | 40 (brings the receipt); 55 *Pask Counts the Bank's Ships* | 60 *The Buried Channel* | 76 *Pask Wants the River Note*. **End:** after `tolls_ended` or `chain_broken`, the low-tide market is made lawful (epilogue). After `channel_sold` she left in Act III. | Can't die. After `pask_reported` none of her later scenes fire; the epilogue says the Mudlarks went upriver. |
 | **Mayne** | Pay for his men, and the winning side for once | 54 *Mayne Is Offered the Bank's Money* | At the chain with the company or the city | 78 *The Ninth's Last Muster*. **End:** a Crown regiment again (`ninth_petition` in a Free Realm), the bank's garrison, or a free company still. | Killed: the Ninth broke up (existing). |
 | **Plaice** | No magic in Varrow he hasn't licensed | 49 (debase) | 66 *The Bank Wants Bars* (other answers) | 77 *The College Note*. **End:** the Office takes the college (`college_to_assay`), or keeps licensing. | Killed: the new Master Assayer speaks in 49, 66 and 77. |
 | **Aske** | Keep her family's name and something to pass on | 38 *The Fourteen Split*; 46 (sell) | 64 *The Company at Aske* | 73 *The Families' Last Silver*. **End:** castle kept, lost, or bought back with the note. | Can't die. After `aske_betrayed` Ferrers speaks for the Fourteen; Aske appears only in 46's dispatch and 73's text. |
@@ -791,9 +791,9 @@ Each piece is small, deterministic and testable on its own. Every one that chang
 - **Interactions:** rivals and wars (the war targets in §8.4 apply); the Council (it doesn't lobby: it's foreign); economy (it contests fighting work, so the board thins in year 3); Legends (a Renowned member is a likely poaching target, as with the Ninth); expeditions (it waits on the road home like the others).
 
 ### M7. A bespoke story site: the chain house
-- Three zones (the river stairs, the toll house, the windlass room) built like the other sites (`expeditions/data/content.ts`), with its own lines under `key:chain`. No boss for the bank side's defence (the goal is to hold the windlass room); for the city side, the boss is Captain Sallis's guard at the windlass if she is alive (a person; can't be talked down), else the bank's tidewaiters.
+- Three zones (the river stairs, the toll house, the winch room) built like the other sites (`expeditions/data/content.ts`), with its own lines under `key:chain`. No boss for the bank side's defense (the goal is to hold the winch room); for the city side, the boss is Captain Sallis's guard at the winch that raises the chain if she is alive (a person; can't be talked down), else the bank's tidewaiters.
 - The braid's ally score becomes `foeScale` (§2.2, 68).
-- **Tests:** the dive runs at each foe scale; the channel route skips the stairs zone; the "burn the windlass" route uses fire.
+- **Tests:** the dive runs at each foe scale; the channel route skips the stairs zone; the "burn the winch that raises the chain" route uses fire.
 
 ### M8. The notes
 - **Shape:** `notes: Record<NoteId, { holder: NoteHolder; paid: number }>`, `noteSales: { schedule: NoteId[]; next: number; bids: Partial<Record<NoteId, number>> }`. `NoteHolder = 'ostranders' | 'guild' | 'crown' | 'weighhouse' | 'fourteen' | 'hobbs' | 'isbet' | 'bank_proxy'`.
@@ -802,7 +802,7 @@ Each piece is small, deterministic and testable on its own. Every one that chang
 - **Trading:** after each sale, the guild may make one offer for a note an AI holder owns: the asking price is what they paid × max(1.1, 1.3 − their standing / 250), using the faction's standing, or the rival's attitude for the Hobbs and Isbet. The Crown never sells; the Fourteen never sell `note_aske`. 2 Intel shows a holder's asking price.
 - **Interest and perks:** §2.3's table, on each payment day.
 - **Tests:** a full sale schedule for each answer and chain outcome; bids and ties; the bloc count (`noteBlocs`) for every row of §2.5; trading prices; the bank keeps back the right notes.
-- **Interactions:** economy (the big sink of year 4, and an income); factions (prices depend on standing; scenes 72–83 move notes); the Council (none: notes and seats stay separate, except `term_seat`); rivals (the Hobbs bid with their own silver, so a war that drains them helps the guild); Legends (none); expeditions (the Kell and forests notes change pay and prices).
+- **Interactions:** economy (the big sink of year 4, and an income); factions (prices depend on standing; scenes 72–83 move notes); the Council (none: notes and seats stay separate, except `term_seat`); rivals (the Hobbs bid with their own silver, so a war that drains them helps the guild); Legends (none); expeditions (the Kell mines and forests notes change pay and prices).
 
 ### M9. Endings and the epilogue
 - **Shape:** `ending?: { id: EndingId; week: number; term?: string }`. `checkGameOver` writes Ruin (the guild); a new weekly check writes Ruin (the realm) (§2.5, row 2).
@@ -1109,7 +1109,7 @@ DECISIONS.md: avoid AI-cliché fantasy names and adjective-noun compounds, no "W
 
 **Minor characters, named directly** (DECISIONS allows this; listed for the PR): **Wren Hobb** and **Lotte Hobb** (Marta's younger daughters, named in CAST-PROPOSAL), **Alderman Joan Pruitt** (speaks for the lender when Coster is gone and the start has no Orme). All join `STORY_NAMES`.
 
-**How each is introduced** (STORY §2's rule: the first time a player meets a name, say what it is): Roelofs, "a partner from Ostrander's head office"; Sallis, "the captain of the company the bank has hired"; Ferrers, "Lord Simon Ferrers, who leads the families who would rather pay the bank than lose their land"; Wren, "Marta's younger daughter"; the notes, "Everything the bank owns or is owed in Varrow, split into seven notes.".
+**How each is introduced** (STORY §2's rule: the first time a player meets a name, say what it is): Roelofs, "a partner from Ostrander's head office"; Sallis, "the captain of the foreign soldiers the bank has hired"; Ferrers, "Lord Simon Ferrers, who leads the families who would rather pay the bank than lose their land"; Wren, "Marta's younger daughter"; Pruitt, "Alderman Joan Pruitt, who speaks for the lender"; the chain house, "the chain house, where the river chain is raised and the tolls are paid"; the notes, "The bank is selling everything it owns or is owed in Varrow, split into seven notes. Whoever holds a note collects what it covers.".
 
 ---
 
@@ -1135,7 +1135,7 @@ Settled here by extrapolation and listed for main, in case the owner wants a say
 Both reviewers ran on the first draft (commit `dc4fd88`). Neither edited files; every finding below was fixed in this document.
 
 **Story reviewer** (14 findings):
-- **Canon errors in the notes.** The notes and the sell answer used things the Crown had already sold: the forests, the river tolls and the Kell silver rights. The notes are now the bank's own holdings and claims, and the sell answer sells the chain house, the Crown mills, the Treasury's buildings and a seat.
+- **Canon errors in the notes.** The notes and the sell answer used things the Crown had already sold: the forests, the river tolls and the Kell mines silver rights. The notes are now the bank's own holdings and claims, and the sell answer sells the chain house, the Crown mills, the Treasury's buildings and a seat.
 - **Vorn left Varrow.** `vorn_reported` sent her away, but §5d says she can't leave. She now stays in Varrow, moved to a clerk's desk.
 - **The Hobbs' succession against §3b.** It now keeps canon when Isbet dies, branches on Isbet's status instead of listing her in `npcs`, sets `hobbs_isbet` in `afterLeaderDies`, and makes the war's leader list follow whoever runs the firm.
 - **Successor speakers.** The Master Assayer can now speak in 49, 66 and 77.
