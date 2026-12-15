@@ -135,7 +135,8 @@ function doneOn(min: number, max: number): string {
 }
 
 const TIER_ORDER: OutcomeTier[] = ['Triumph', 'Success', 'Costly Success', 'Failure', 'Disaster'];
-const TIER_TONE: Record<string, string> = { Triumph: 'good', Success: 'good', 'Costly Success': 'warn', Failure: 'warn', Disaster: 'bad' };
+/** Each verdict's fill in the bar and the key: its own shade and texture, so no two read alike, with or without color. */
+const TIER_FILL: Record<string, string> = { Triumph: 'x-tier-triumph', Success: 'x-tier-success', 'Costly Success': 'x-tier-costly', Failure: 'x-tier-failure', Disaster: 'x-tier-disaster' };
 
 /** The breakdown under "Why?": how the walks went, and who was most at risk. */
 export function OddsWhy({ odds, names }: { odds: ExpOdds; names: Record<string, string> }) {
@@ -162,13 +163,13 @@ export function OddsWhy({ odds, names }: { odds: ExpOdds; names: Record<string, 
       )}
       <div className="x-odds-tiers" role="img" aria-label={TIER_ORDER.map((t) => `${t} ${pc(odds.tiers[t])}`).join(', ')}>
         {TIER_ORDER.filter((t) => odds.tiers[t] > 0).map((t) => (
-          <span key={t} className={`x-odds-tier ${TIER_TONE[t]}`} style={{ flexGrow: odds.tiers[t] }} />
+          <span key={t} className={`x-odds-tier ${TIER_FILL[t]}`} style={{ flexGrow: odds.tiers[t] }} />
         ))}
       </div>
       <ul className="x-odds-tier-key">
         {TIER_ORDER.filter((t) => odds.tiers[t] >= 0.005).map((t) => (
           <li key={t} className="tiny">
-            <i className={`x-odds-dot ${TIER_TONE[t]}`} aria-hidden /> {t} {pc(odds.tiers[t])}
+            <i className={`x-odds-dot ${TIER_FILL[t]}`} aria-hidden /> {t} {pc(odds.tiers[t])}
           </li>
         ))}
       </ul>

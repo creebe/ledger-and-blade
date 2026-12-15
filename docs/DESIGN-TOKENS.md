@@ -56,6 +56,18 @@ Contrast is against `--bg` / `--paper`. Every text color is at least 4.5:1 on bo
 
 **Gold against orange.** Gold (yellow) means Story. Orange (`--mid`) means a warning. Red means bad. The three are kept apart in hue so a Story card never looks like a risky one. In the light theme, gold moved from #a07a1f to #7e6018, and green from #3d7a3a to #397136, so both pass 4.5:1 as text.
 
+**The verdict bar in "The odds"** uses only the meaning colors, in order from good to bad, and gives each verdict its own texture so neighbours stay apart without color:
+
+| Verdict | Fill |
+|---|---|
+| Triumph | `--good`, solid |
+| Success | `--good` with a lighter `--good` stripe (/) |
+| Costly Success | `--mid` with a lighter `--mid` stripe (\|) |
+| Failure | `--bad` with a lighter `--bad` stripe (\\) |
+| Disaster | `--bad` crosshatched with `--paper` |
+
+The lighter stripe is the color mixed 40% into `--paper`. The key under the bar shows each verdict's name beside a swatch of the same fill.
+
 **`--info`** is nearly retired: alerts and tags now use neutral colors. Don't use it for new things.
 
 ## 4. Color families with a fixed use
