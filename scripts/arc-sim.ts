@@ -3,8 +3,7 @@
 //   bots: a comma list of careful, cautious, bold, provoking (default: all four)
 // Targets are in docs/design/ARC.md §8 and .claude/agents/balance-reviewer.md.
 // Silver and clocks are medians over the guilds still alive at that week.
-import { advanceWeek, fameTier, feudStage, newGame, weeklyWages, type GameState, type RivalId } from '../src/engine';
-import { upkeep } from '../src/engine/economy/buildings';
+import { advanceWeek, fameTier, feudStage, newGame, upkeep, weeklyWages, type GameState, type RivalId } from '../src/engine';
 import { botTurn, type BotOpts } from './sim';
 
 const BOTS: Record<string, BotOpts> = {
