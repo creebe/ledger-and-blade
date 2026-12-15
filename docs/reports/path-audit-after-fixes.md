@@ -2,7 +2,40 @@
 
 Branch `claude/audit-fixes`. The first `story-path-auditor` run on v0.19.1 (`path-audit-silver-vorn-coster-aske.md`, `path-audit-hobbs-dagny-pask-brune-mayne-plaice.md`, `path-audit-backers.md`, `path-audit-hall-world-road.md`) reported 55 findings it did not fix. This report says what happened to each one, then gives the results of the re-run on the fixed branch.
 
-FINAL_AUDIT_PLACEHOLDER
+## Before and after, by severity
+
+**Before:** the first audit, four auditors on v0.19.1. **After:** the final re-run on this branch, two auditors over all 14 threads (`path-audit-final-1.md`: threads 1–7; `path-audit-final-2.md`: threads 8–14), after main was merged in (v0.20.3). Two intermediate audits checked the fixes as they landed (`path-audit-fixes-group1.md`, `path-audit-fixes-group2.md`); their findings are fixed or listed below.
+
+| Severity | First audit: found | First audit: reported, left open | Final audit: found | Fixed on this branch since | Still open |
+|---|---|---|---|---|---|
+| Critical | 2 | 1 | **0** | — | 0 |
+| Major | 9 | 5 | **3** distinct (one found by both auditors) | 3 | **0** |
+| Minor | 55 | 30 | **20** | 10 | **10** |
+| Note | 20 | 19 | **13** | — | 13 (no defect) |
+
+The 55 the first audit left open: **38 fixed** (the critical, all 5 majors, 28 of 30 minors and 4 notes), **3 fixed in part** (minor 10, notes N2 and 20 of the hall), and **14 not fixed** (one minor, Aske's question, and 13 notes), each with its reason in the tables below.
+
+**The three majors of the final audit, all fixed:**
+1. Unresolved merge-conflict markers in `docs/STORY.md` §5b from merging main. Resolved, and a test now fails on any conflict marker in `docs`, `src`, `scripts` or `tests`.
+2. Isbet kept the river pact after the guild killed Marta while the dispatch said she was more aggressive. The dispatch now says she keeps her pact on the river work and goes after the guild's other contracts; Half a Year's pact line is hidden during open war.
+3. Plaice was still named after his death in the Assay Office's inspection intel and the faction blurb. Both now name the Master Assayer.
+
+**The ten minors still open** (details and proposed text in `path-audit-final-1.md` and `-2.md`):
+- "First call" (Vorn, Coster, Orme) is promised and never called on. This is the owner's call: give `bank_paid_loan` an Act II payoff, or drop the words.
+- Door checks still apply their world effects in the yard (Heat, a wound on the roster), so an attentive player can read the outcome there. The text and effect lines no longer give it away, and the held-back lines go into the trip log. Holding the effects themselves until the trip settles is an engine change (option (b) in the engine review).
+- *Fresh Tracks* reveals the job's dangers in the yard.
+- Mayne's "Let them decide" is always right when loyalty is 50 or more, and its detail line leaves out the attitude changes.
+- Tobin's unemployed veteran lodges at the Kettle where Mayne recruits; nothing says why they haven't joined.
+- The backers' pension job can still be on the board when Tobin's and Gil's later beats fire, and they don't mention it.
+- Gil praises "honest books" right after the guild lost the pension chest.
+- "Tobin made me come" comes before the player meets Tobin.
+- Mirela's "doesn't know yet" never pays off.
+- The bible says Gil knows Mayne; no scene shows it.
+
+**Tool results on the final branch:**
+- `npm run paths`: 14 threads, 63 scenes, 883 routes, 307 outcomes, 436 combinations (297 unseen in 400 games; nearly all are one backer's thread paired with another backer's facts, which can't happen in play); 0 routes end without closing; **0 unchecked character names; 0 choices on a job that had left**.
+- `npm run story`: 0 violations, 0 unreached, nothing read but never set, nothing set but never used.
+
 
 ## What happened to the 55 reported findings
 
@@ -95,7 +128,7 @@ The cold openings close differently ("Get him out and we're square", "I didn't e
 
 ## Door scenes
 
-STORY.md §5b already said door scenes are news brought to the yard. The text now matches: a choice's result says what the squad was ordered to do, and a check that plays out on the road shows its odds with "The trip log will say how it went" instead of Success or Failure. The outcome is a line in the trip log. A check settled in the yard (talking the deserter round) reads as before. §5b has a new "Tense" paragraph.
+STORY.md §5b already said door scenes are news brought to the yard. The text now matches: a choice's result says what the squad was ordered to do, and a check that plays out on the road shows its odds with "The trip log will say how it went" instead of Success or Failure. The outcome is a line in the trip log, and the effect lines that would give it away ("X was hurt", a Heat change) go there too. A check settled in the yard (talking the deserter round) reads as before. §5b has a new "Tense" paragraph.
 
 ## Path tool
 
