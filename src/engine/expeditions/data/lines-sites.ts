@@ -377,7 +377,7 @@ export const SITE_LINES: Record<string, string[]> = {
   ],
   sight_rioter: [
     "A crowd comes round the corner with stones in their hands. {m} is at the front, shouting about the price of bread.",
-    "{m} prises a cobblestone out of the road. There are more rioters behind them.",
+    "{m} pries a cobblestone out of the road. There are more rioters behind them.",
   ],
 
   // ---- people: anyone armed without lines of their own ----

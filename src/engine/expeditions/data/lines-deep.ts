@@ -33,7 +33,7 @@ export const DEEP_LINES: Record<string, string[]> = {
   find_quays: [
     "{a} finds {g} hidden behind a stack of crates.",
     "In a lighter tied up at the steps, under a tarpaulin, {a} finds {g}.",
-    "{a} prises the lid off a crate and finds {g}.",
+    "{a} pries the lid off a crate and finds {g}.",
   ],
   goalroom_quays: [
     "They reach the bonded warehouse the job named. Hired guards stand at the door.",
@@ -722,7 +722,7 @@ export const DEEP_LINES: Record<string, string[]> = {
   ],
   wreck_tools: [
     "There is a wreck half buried in the sand. {a} gets the crowbar into the hold and opens it up.",
-    "{a} prises the planks off a wreck's hold with the tools and climbs in. They come out with something worth having.",
+    "{a} pries the planks off a wreck's hold with the tools and climbs in. They come out with something worth having.",
   ],
   wreck_reach: [
     "{a} reaches into the broken hold of a wreck as far as their arm will go, and comes out with a purse.",
