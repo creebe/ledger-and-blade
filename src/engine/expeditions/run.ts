@@ -19,6 +19,7 @@ import { addDispatch, clamp, living } from '../core/util';
 import { applyContractEffect, applyStanding, earn, factionName, spend, track } from '../core/effects';
 import { CHANGES, GOODS, MONSTERS, SITES, SUPPLY_IDS, ZONES, ZONE_ORDER } from './data/content';
 import { runExpedition } from './dive';
+import { chooseStoryLines } from './story';
 import { bossBeaten, markBossBeaten } from './bosses';
 import { delverOf } from './gear';
 import { FIT_HEALTH } from '../people/health';
@@ -47,9 +48,10 @@ export function buildSetup(s: GameState, ms: Mission): DiveSetup {
   const c = ms.contract;
   const road = roadWeeks(s, c);
   const extraDelay = Math.max(0, ms.plannedWeeks - plannedWeeks(s, c));
+  // the seed belongs to the job, so calling a squad off and sending it again doesn't reroll the trip
+  const seed = ms.setup?.seed ?? mix(s.seed, hashId(c.id));
   return {
-    // the seed belongs to the job, so calling a squad off and sending it again doesn't reroll the trip
-    seed: ms.setup?.seed ?? mix(s.seed, hashId(c.id)),
+    seed,
     site: c.expedition.site,
     length: c.expedition.length,
     goal: c.expedition.goal,
@@ -61,6 +63,9 @@ export function buildSetup(s: GameState, ms: Mission): DiveSetup {
     bossBeaten: bossBeaten(s, c.expedition.site) || undefined,
     foeScale: ms.foeScale ?? 1,
     fieldLog: [...(ms.fieldLog ?? [])],
+    // the story as it shows on the trip: extra lines only, chosen without the dive's random draws
+    // an operation against a rival (a raid, a killing) carries none: the lines speak of ordinary work
+    storyLines: c.op ? undefined : chooseStoryLines(s, c.expedition.site, seed),
     plan: JSON.parse(JSON.stringify(ms.plan)) as ExpPlan,
     squad: ms.plan.squad.map((id) => s.members.find((m) => m.id === id)).filter((m): m is Member => !!m && m.status !== 'dead' && m.status !== 'left').map((m) => delverOf(s, m)),
   };

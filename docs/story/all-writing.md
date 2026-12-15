@@ -506,7 +506,7 @@ _Speaker: Lord Treasurer Aubrey Fenn_
 - `fenn_stakes` → _nothing reads it_
 - `silver_accepted` → [Vorn Asks About the Silver](#vorn-asks-about-the-silver) (`vorn_board`)
 - `silver_bonus` → rules in `src/engine/story/scenes.ts`
-- `silver_declined` → [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`)
+- `silver_declined` → [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`), expedition line "expedition line silver_declined_road" (`silver_declined_road`)
 
 #### Story contract: The Crown's Last Silver
 
@@ -530,7 +530,7 @@ _Speaker: Lord Treasurer Aubrey Fenn_
 
   > You accepted the commission but sent no squad. The Treasury's own guard took the wagons as far as Wenmouth ford and waited for you there until the ships had sailed. The Crown has missed its payment.
 
-- _Sets:_ `silver_delivered` → [Vorn Asks About the Silver](#vorn-asks-about-the-silver) (`vorn_board`), [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`), [The Last Tapestry](#the-last-tapestry) (`fenn_tapestry`), [Half a Year](#half-a-year) (`act1_slice_end`), street talk "paid_talk" (`paid_talk`), Date "The Lord Treasurer Visits" (`treasurer_visit`); `silver_lost` → [Vorn Asks About the Silver](#vorn-asks-about-the-silver) (`vorn_board`), [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`), [The Last Tapestry](#the-last-tapestry) (`fenn_tapestry`), [The Family Silver](#the-family-silver) (`aske_plate`), [Half a Year](#half-a-year) (`act1_slice_end`), codex "The Treaty of Cassel" (`the_treaty`), street talk "default_talk" (`default_talk`), rules in `src/engine/core/turn.ts`; `silver_abandoned` → [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`), [Half a Year](#half-a-year) (`act1_slice_end`), [The Crown's Wagons](#the-crowns-wagons) (`field_crown_wagons`)
+- _Sets:_ `silver_delivered` → [Vorn Asks About the Silver](#vorn-asks-about-the-silver) (`vorn_board`), [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`), [The Last Tapestry](#the-last-tapestry) (`fenn_tapestry`), [Half a Year](#half-a-year) (`act1_slice_end`), street talk "paid_talk" (`paid_talk`), Date "The Lord Treasurer Visits" (`treasurer_visit`), expedition line "expedition line silver_delivered_road" (`silver_delivered_road`); `silver_lost` → [Vorn Asks About the Silver](#vorn-asks-about-the-silver) (`vorn_board`), [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`), [The Last Tapestry](#the-last-tapestry) (`fenn_tapestry`), [The Family Silver](#the-family-silver) (`aske_plate`), [Half a Year](#half-a-year) (`act1_slice_end`), codex "The Treaty of Cassel" (`the_treaty`), street talk "default_talk" (`default_talk`), expedition line "expedition line silver_lost_road" (`silver_lost_road`), rules in `src/engine/core/turn.ts`; `silver_abandoned` → [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`), [Half a Year](#half-a-year) (`act1_slice_end`), [The Crown's Wagons](#the-crowns-wagons) (`field_crown_wagons`), expedition line "expedition line silver_lost_road" (`silver_lost_road`), expedition line "expedition line silver_abandoned_home" (`silver_abandoned_home`)
 
 ### The Crown's Payment Day
 
@@ -577,8 +577,8 @@ _Speaker: Lord Treasurer Aubrey Fenn_
 
 **Leads to:**
 
-- `fenn_ally` → [Half a Year](#half-a-year) (`act1_slice_end`), [A Treasury Writ](#a-treasury-writ) (`field_writ`)
-- `ostranders_open` → [The Collectors on the River Steps](#the-collectors-on-the-river-steps) (`coop_cart`), [Coster's Page](#costers-page) (`coster_page`), [The Bank's Gift](#the-banks-gift) (`brune_donation`), contract [How Deep It Goes](#contract-how-deep-it-goes) (`pellam_deep`), contract [A Matter of Late Payments](#contract-a-matter-of-late-payments) (`debt_collection`), contract [Deliver the Bank's Terms](#contract-deliver-the-banks-terms) (`deliver_terms`), contract [The Bank's Warrants](#contract-the-banks-warrants) (`kell_sump`), contract [The Insurers' Survey](#contract-the-insurers-survey) (`anselm_burrows`), Date "Ostrander's Reads the Books" (`vorn_books`), rules in `src/engine/actions.ts`
+- `fenn_ally` → [Half a Year](#half-a-year) (`act1_slice_end`), [A Treasury Writ](#a-treasury-writ) (`field_writ`), expedition line "expedition line fenn_ally_seals" (`fenn_ally_seals`), expedition line "expedition line kiln_broken_treasury" (`kiln_broken_treasury`)
+- `ostranders_open` → [The Collectors on the River Steps](#the-collectors-on-the-river-steps) (`coop_cart`), [Coster's Page](#costers-page) (`coster_page`), [The Bank's Gift](#the-banks-gift) (`brune_donation`), contract [How Deep It Goes](#contract-how-deep-it-goes) (`pellam_deep`), contract [A Matter of Late Payments](#contract-a-matter-of-late-payments) (`debt_collection`), contract [Deliver the Bank's Terms](#contract-deliver-the-banks-terms) (`deliver_terms`), contract [The Bank's Warrants](#contract-the-banks-warrants) (`kell_sump`), contract [The Insurers' Survey](#contract-the-insurers-survey) (`anselm_burrows`), Date "Ostrander's Reads the Books" (`vorn_books`), expedition line "expedition line kiln_broken_vorn" (`kiln_broken_vorn`), expedition line "expedition line bank_tidewaiters" (`bank_tidewaiters`), rules in `src/engine/actions.ts`
 
 ### The Last Tapestry
 
@@ -607,7 +607,7 @@ _Speaker: Lord Treasurer Fenn_
 
 **Leads to:**
 
-- `tapestry_bought` → [Half a Year](#half-a-year) (`act1_slice_end`), Jory "j_tapestry" (`j_tapestry`)
+- `tapestry_bought` → [Half a Year](#half-a-year) (`act1_slice_end`), Jory "j_tapestry" (`j_tapestry`), expedition line "expedition line tapestry_bought_hall" (`tapestry_bought_hall`)
 
 #### Story contract: The Treasury's Last Tapestry
 
@@ -627,7 +627,7 @@ _Speaker: Lord Treasurer Fenn_
 
   > You sent no one with the cart. Fenn sold the tapestry in Varrow for a third of its worth. By the end of the week the whole city knew.
 
-- _Sets:_ `tapestry_sold` → [Half a Year](#half-a-year) (`act1_slice_end`); `tapestry_lost` → [Half a Year](#half-a-year) (`act1_slice_end`)
+- _Sets:_ `tapestry_sold` → [Half a Year](#half-a-year) (`act1_slice_end`), expedition line "expedition line tapestry_sold_mere" (`tapestry_sold_mere`); `tapestry_lost` → [Half a Year](#half-a-year) (`act1_slice_end`), expedition line "expedition line tapestry_lost_mere" (`tapestry_lost_mere`)
 
 ### Half a Year
 
@@ -781,7 +781,7 @@ _Same choices as node `pitch` (one shared menu)._
 
 **Leads to:**
 
-- `ostranders_open` → [The Collectors on the River Steps](#the-collectors-on-the-river-steps) (`coop_cart`), [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`), [Coster's Page](#costers-page) (`coster_page`), [The Bank's Gift](#the-banks-gift) (`brune_donation`), contract [How Deep It Goes](#contract-how-deep-it-goes) (`pellam_deep`), contract [A Matter of Late Payments](#contract-a-matter-of-late-payments) (`debt_collection`), contract [Deliver the Bank's Terms](#contract-deliver-the-banks-terms) (`deliver_terms`), contract [The Bank's Warrants](#contract-the-banks-warrants) (`kell_sump`), contract [The Insurers' Survey](#contract-the-insurers-survey) (`anselm_burrows`), Date "Ostrander's Reads the Books" (`vorn_books`), rules in `src/engine/actions.ts`
+- `ostranders_open` → [The Collectors on the River Steps](#the-collectors-on-the-river-steps) (`coop_cart`), [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`), [Coster's Page](#costers-page) (`coster_page`), [The Bank's Gift](#the-banks-gift) (`brune_donation`), contract [How Deep It Goes](#contract-how-deep-it-goes) (`pellam_deep`), contract [A Matter of Late Payments](#contract-a-matter-of-late-payments) (`debt_collection`), contract [Deliver the Bank's Terms](#contract-deliver-the-banks-terms) (`deliver_terms`), contract [The Bank's Warrants](#contract-the-banks-warrants) (`kell_sump`), contract [The Insurers' Survey](#contract-the-insurers-survey) (`anselm_burrows`), Date "Ostrander's Reads the Books" (`vorn_books`), expedition line "expedition line kiln_broken_vorn" (`kiln_broken_vorn`), expedition line "expedition line bank_tidewaiters" (`bank_tidewaiters`), rules in `src/engine/actions.ts`
 - `vorn_q_hobbs` → _nothing reads it_
 - `vorn_q_people` → codex "The Treaty of Cassel" (`the_treaty`)
 - `vorn_q_want` → [Vorn Asks About the Silver](#vorn-asks-about-the-silver) (`vorn_board`)
@@ -920,7 +920,7 @@ _Speaker: Alderman Piet Coster_
 
   > Coster's job stayed on the board until Hesketh heard that someone was asking about his measures and replaced them. Coster has noted that you let it lapse.
 
-- _Sets:_ `weights_exposed` → [The Wool Merchant Calls](#the-wool-merchant-calls) (`orme_visit`), [Half a Year](#half-a-year) (`act1_slice_end`); `weights_failed` → [The Wool Merchant Calls](#the-wool-merchant-calls) (`orme_visit`), [Half a Year](#half-a-year) (`act1_slice_end`)
+- _Sets:_ `weights_exposed` → [The Wool Merchant Calls](#the-wool-merchant-calls) (`orme_visit`), [Half a Year](#half-a-year) (`act1_slice_end`), expedition line "expedition line weights_exposed_street" (`weights_exposed_street`); `weights_failed` → [The Wool Merchant Calls](#the-wool-merchant-calls) (`orme_visit`), [Half a Year](#half-a-year) (`act1_slice_end`), expedition line "expedition line weights_failed_street" (`weights_failed_street`)
 
 ### Coster Takes It Personally
 
@@ -1006,7 +1006,7 @@ _Speaker: Marta Hobb_
 
 **Leads to:**
 
-- `hobbs_share` → [The Copper Kettle](#the-copper-kettle) (`isbet_kettle`), [Isbet Checks the Books](#isbet-checks-the-books) (`hobbs_audit`), rules in `src/engine/rivals/war.ts`
+- `hobbs_share` → [The Copper Kettle](#the-copper-kettle) (`isbet_kettle`), [Isbet Checks the Books](#isbet-checks-the-books) (`hobbs_audit`), expedition line "expedition line hobbs_share_home" (`hobbs_share_home`), expedition line "expedition line hobbs_war_share" (`hobbs_war_share`), rules in `src/engine/rivals/war.ts`
 
 ### The Copper Kettle
 
@@ -1052,8 +1052,8 @@ _Speaker: Isbet Hobb_
 
 **Leads to:**
 
-- `isbet_betrayed` → [Half a Year](#half-a-year) (`act1_slice_end`), [Hobb's People Are Packing](#hobbs-people-are-packing) (`field_rivals`)
-- `isbet_pact` → [Half a Year](#half-a-year) (`act1_slice_end`), rules in `src/engine/economy/board.ts`
+- `isbet_betrayed` → [Half a Year](#half-a-year) (`act1_slice_end`), [Hobb's People Are Packing](#hobbs-people-are-packing) (`field_rivals`), expedition line "expedition line hobbs_war_isbet" (`hobbs_war_isbet`), expedition line "expedition line hobbs_isbet_runs_cold" (`hobbs_isbet_runs_cold`)
+- `isbet_pact` → [Half a Year](#half-a-year) (`act1_slice_end`), expedition line "expedition line hobbs_isbet_runs" (`hobbs_isbet_runs`), rules in `src/engine/economy/board.ts`
 
 ### A Cake from Hobb & Daughters
 
@@ -1150,11 +1150,11 @@ Dagny Fell, Porters' Fraternity. The bread riot, the dock tips and Dagny's broth
 
 **Leads to:**
 
-- `dagny_contact` → [Dagny Asks](#dagny-asks) (`dagny_brother`), [Word from the Docks](#word-from-the-docks) (`dagny_tip`), codex "Dagny Fell" (`dagny`), Date "The Porters' Feast" (`porters_feast`)
-- `dagny_friend` → [Dagny Asks](#dagny-asks) (`dagny_brother`), codex "Dagny Fell" (`dagny`), Date "The Porters' Feast" (`porters_feast`)
-- `riot_broken` → [The Co-op's Money](#the-co-ops-money) (`coop_box`), [Under the Chain](#under-the-chain) (`pask_chain`), [A Debt on Tallow Street](#a-debt-on-tallow-street) (`orme_debt`), [A Letter from Fenn](#a-letter-from-fenn) (`fenn_letter`)
-- `riot_fed` → [The Co-op's Money](#the-co-ops-money) (`coop_box`), [Under the Chain](#under-the-chain) (`pask_chain`), [A Debt on Tallow Street](#a-debt-on-tallow-street) (`orme_debt`), [A Letter from Fenn](#a-letter-from-fenn) (`fenn_letter`)
-- `riot_held` → [A Letter from Fenn](#a-letter-from-fenn) (`fenn_letter`)
+- `dagny_contact` → [Dagny Asks](#dagny-asks) (`dagny_brother`), [Word from the Docks](#word-from-the-docks) (`dagny_tip`), codex "Dagny Fell" (`dagny`), Date "The Porters' Feast" (`porters_feast`), expedition line "expedition line dagny_tips" (`dagny_tips`)
+- `dagny_friend` → [Dagny Asks](#dagny-asks) (`dagny_brother`), codex "Dagny Fell" (`dagny`), Date "The Porters' Feast" (`porters_feast`), expedition line "expedition line dagny_friend_home" (`dagny_friend_home`)
+- `riot_broken` → [The Co-op's Money](#the-co-ops-money) (`coop_box`), [Under the Chain](#under-the-chain) (`pask_chain`), [A Debt on Tallow Street](#a-debt-on-tallow-street) (`orme_debt`), [A Letter from Fenn](#a-letter-from-fenn) (`fenn_letter`), expedition line "expedition line riot_broken_street" (`riot_broken_street`), expedition line "expedition line riot_broken_rioters" (`riot_broken_rioters`), expedition line "expedition line unrest_broken" (`unrest_broken`)
+- `riot_fed` → [The Co-op's Money](#the-co-ops-money) (`coop_box`), [Under the Chain](#under-the-chain) (`pask_chain`), [A Debt on Tallow Street](#a-debt-on-tallow-street) (`orme_debt`), [A Letter from Fenn](#a-letter-from-fenn) (`fenn_letter`), expedition line "expedition line riot_fed_street" (`riot_fed_street`), expedition line "expedition line riot_fed_rioters" (`riot_fed_rioters`), expedition line "expedition line unrest_fed" (`unrest_fed`)
+- `riot_held` → [A Letter from Fenn](#a-letter-from-fenn) (`fenn_letter`), expedition line "expedition line riot_held_street" (`riot_held_street`), expedition line "expedition line unrest_held" (`unrest_held`)
 
 ### Dagny Asks
 
@@ -1188,7 +1188,7 @@ _Speaker: Dagny Fell_
 
 **Leads to:**
 
-- `ansel_freed` → [Half a Year](#half-a-year) (`act1_slice_end`)
+- `ansel_freed` → [Half a Year](#half-a-year) (`act1_slice_end`), expedition line "expedition line ansel_freed_quays" (`ansel_freed_quays`)
 
 #### Story contract: Ansel Fell at the Chain
 
@@ -1207,7 +1207,7 @@ _Speaker: Dagny Fell_
 
   > You sent no one for Ansel. The toll-men put him on a cart for Anselm with six others. Dagny walked beside it as far as the city gate.
 
-- _Sets:_ `ansel_freed` → [Half a Year](#half-a-year) (`act1_slice_end`); `ansel_lost` → [Half a Year](#half-a-year) (`act1_slice_end`)
+- _Sets:_ `ansel_freed` → [Half a Year](#half-a-year) (`act1_slice_end`), expedition line "expedition line ansel_freed_quays" (`ansel_freed_quays`); `ansel_lost` → [Half a Year](#half-a-year) (`act1_slice_end`), expedition line "expedition line dagny_friend_home" (`dagny_friend_home`), expedition line "expedition line ansel_lost_galleys" (`ansel_lost_galleys`)
 
 ### Word from the Docks
 
@@ -1281,8 +1281,8 @@ _Same choices as node `why` (one shared menu)._
 **Leads to:**
 
 - `met_mudlarks` → [What Came Up in the Strongbox](#what-came-up-in-the-strongbox) (`pask_strongbox`), codex "Wenna Pask" (`pask`)
-- `pask_deal` → [Dagny Asks](#dagny-asks) (`dagny_brother`)
-- `pask_reported` → [What Came Up in the Strongbox](#what-came-up-in-the-strongbox) (`pask_strongbox`)
+- `pask_deal` → [Dagny Asks](#dagny-asks) (`dagny_brother`), expedition line "expedition line pask_channel" (`pask_channel`), expedition line "expedition line pask_lightermen" (`pask_lightermen`), expedition line "expedition line pask_mere" (`pask_mere`), expedition line "expedition line pask_smugglers" (`pask_smugglers`)
+- `pask_reported` → [What Came Up in the Strongbox](#what-came-up-in-the-strongbox) (`pask_strongbox`), expedition line "expedition line pask_reported_lightermen" (`pask_reported_lightermen`), expedition line "expedition line pask_reported_mere" (`pask_reported_mere`), expedition line "expedition line pask_reported_pellam" (`pask_reported_pellam`)
 
 ### A Mudlark Informant
 
@@ -1372,7 +1372,7 @@ _Same choices as the opening (one shared menu)._
 **Leads to:**
 
 - `brune_q_bank` → [The Bank's Gift](#the-banks-gift) (`brune_donation`)
-- `met_oda` → [A Cake from Hobb & Daughters](#a-cake-from-hobb-daughters) (`marta_cake`), [The Bank's Gift](#the-banks-gift) (`brune_donation`), codex "Sister Agathe Brune" (`brune`), Date "Saint Oda's Fair" (`oda_fair`)
+- `met_oda` → [A Cake from Hobb & Daughters](#a-cake-from-hobb-daughters) (`marta_cake`), [The Bank's Gift](#the-banks-gift) (`brune_donation`), codex "Sister Agathe Brune" (`brune`), Date "Saint Oda's Fair" (`oda_fair`), expedition line "expedition line oda_salts_pellam" (`oda_salts_pellam`)
 - `salts_accepted` → [Half a Year](#half-a-year) (`act1_slice_end`)
 
 #### Story contract: Salts for Saint Oda's
@@ -1393,7 +1393,7 @@ _Same choices as the opening (one shared menu)._
 
   > You sent no one to the Saltfens. Sister Brune bought what she could from the apothecaries on credit. Four people died at the almshouse that week.
 
-- _Sets:_ `salts_delivered` → [Half a Year](#half-a-year) (`act1_slice_end`); `salts_failed` → [Half a Year](#half-a-year) (`act1_slice_end`)
+- _Sets:_ `salts_delivered` → [Half a Year](#half-a-year) (`act1_slice_end`), expedition line "expedition line salts_delivered_fens" (`salts_delivered_fens`), expedition line "expedition line salts_delivered_home" (`salts_delivered_home`); `salts_failed` → [Half a Year](#half-a-year) (`act1_slice_end`), expedition line "expedition line salts_failed_fens" (`salts_failed_fens`)
 
 ### Saint Oda's Feast
 
@@ -1477,8 +1477,8 @@ _Same choices as the opening (one shared menu)._
 
 **Leads to:**
 
-- `mayne_q_ford` → _nothing reads it_
-- `ninth_active` → [A Soldier Who Needs Work](#a-soldier-who-needs-work) (`vets_comrade`), codex "Captain Rufus Mayne" (`mayne`), Jory "j_mayne" (`j_mayne`), rules in `src/engine/story/scenes.ts`
+- `mayne_q_ford` → expedition line "expedition line mayne_ford" (`mayne_ford`)
+- `ninth_active` → [A Soldier Who Needs Work](#a-soldier-who-needs-work) (`vets_comrade`), codex "Captain Rufus Mayne" (`mayne`), Jory "j_mayne" (`j_mayne`), expedition line "expedition line ninth_deserters" (`ninth_deserters`), expedition line "expedition line ninth_crewe_beaten" (`ninth_crewe_beaten`), rules in `src/engine/story/scenes.ts`
 
 ## Thread: The Assay Office
 
@@ -1519,8 +1519,8 @@ _Speaker: Master Assayer Corwin Plaice_
 
 **Leads to:**
 
-- `assay_active` → codex "Master Assayer Corwin Plaice" (`plaice`), rules in `src/engine/story/scenes.ts`
-- `assay_licensed` → [Amos Is Summoned](#amos-is-summoned) (`college_surety`), [The Stillroom Report](#the-stillroom-report) (`college_proof`), rules in `src/engine/rivals/rival.ts`
+- `assay_active` → codex "Master Assayer Corwin Plaice" (`plaice`), expedition line "expedition line kiln_broken_assay" (`kiln_broken_assay`), rules in `src/engine/story/scenes.ts`
+- `assay_licensed` → [Amos Is Summoned](#amos-is-summoned) (`college_surety`), [The Stillroom Report](#the-stillroom-report) (`college_proof`), expedition line "expedition line assay_engines" (`assay_engines`), rules in `src/engine/rivals/rival.ts`
 
 ### An Assay-Peddler
 
@@ -1585,7 +1585,7 @@ _Speaker: Lady Honora Aske_
 
 **Leads to:**
 
-- `aske_betrayed` → [Half a Year](#half-a-year) (`act1_slice_end`)
+- `aske_betrayed` → [Half a Year](#half-a-year) (`act1_slice_end`), expedition line "expedition line aske_betrayed_road" (`aske_betrayed_road`)
 - `met_fourteen` → codex "Lady Honora Aske" (`aske`)
 
 #### Story contract: The Aske Silver
@@ -1605,7 +1605,7 @@ _Speaker: Lady Honora Aske_
 
   > You sent no one for the silver. The bank's assessors listed all of it, and Lady Aske signed the inventory herself.
 
-- _Sets:_ `aske_plate_saved` → [Half a Year](#half-a-year) (`act1_slice_end`); `aske_plate_lost` → [Half a Year](#half-a-year) (`act1_slice_end`)
+- _Sets:_ `aske_plate_saved` → [Half a Year](#half-a-year) (`act1_slice_end`), expedition line "expedition line aske_saved_road" (`aske_saved_road`); `aske_plate_lost` → [Half a Year](#half-a-year) (`act1_slice_end`), expedition line "expedition line aske_lost_agents" (`aske_lost_agents`)
 
 ## Thread: The backers
 
@@ -1691,7 +1691,7 @@ _Speaker: Gil Hendry_
 
   > The pension job lapsed. The Treasury's own guard carried the chest to the Copper Kettle. Gil Hendry knows the guild let the job go.
 
-- _Sets:_ `vets_pensions_paid` → [A Soldier Who Needs Work](#a-soldier-who-needs-work) (`vets_comrade`), [The Old Soldiers' Half Year](#the-old-soldiers-half-year) (`vets_year`); `vets_pensions_lost` → [A Soldier Who Needs Work](#a-soldier-who-needs-work) (`vets_comrade`), [The Old Soldiers' Half Year](#the-old-soldiers-half-year) (`vets_year`); `vets_pensions_skipped` → [The Old Soldiers' Half Year](#the-old-soldiers-half-year) (`vets_year`)
+- _Sets:_ `vets_pensions_paid` → [A Soldier Who Needs Work](#a-soldier-who-needs-work) (`vets_comrade`), [The Old Soldiers' Half Year](#the-old-soldiers-half-year) (`vets_year`), expedition line "expedition line vets_pensions_paid" (`vets_pensions_paid`); `vets_pensions_lost` → [A Soldier Who Needs Work](#a-soldier-who-needs-work) (`vets_comrade`), [The Old Soldiers' Half Year](#the-old-soldiers-half-year) (`vets_year`), expedition line "expedition line vets_pensions_lost" (`vets_pensions_lost`); `vets_pensions_skipped` → [The Old Soldiers' Half Year](#the-old-soldiers-half-year) (`vets_year`)
 
 ### A Soldier Who Needs Work
 
@@ -1832,8 +1832,8 @@ _Speaker: Matthias Orme_
 
 **Leads to:**
 
-- `orme_dyer_plan` → [The Lender's Board Meets](#the-lenders-board-meets) (`orme_board`)
-- `orme_dyer_squeezed` → [The Lender's Board Meets](#the-lenders-board-meets) (`orme_board`)
+- `orme_dyer_plan` → [The Lender's Board Meets](#the-lenders-board-meets) (`orme_board`), expedition line "expedition line orme_dyer_plan" (`orme_dyer_plan`)
+- `orme_dyer_squeezed` → [The Lender's Board Meets](#the-lenders-board-meets) (`orme_board`), expedition line "expedition line orme_dyer_squeezed" (`orme_dyer_squeezed`)
 - `orme_job_refused` → [The Lender's Board Meets](#the-lenders-board-meets) (`orme_board`)
 
 ### The Lender's Board Meets
@@ -1932,8 +1932,8 @@ _Speaker: Nan Tolley_
 **Leads to:**
 
 - `coop_paid` → [The Co-op's Meeting](#the-co-ops-meeting) (`coop_meeting`)
-- `coop_stayed_out` → [The Co-op's Meeting](#the-co-ops-meeting) (`coop_meeting`)
-- `coop_stood` → [The Co-op's Meeting](#the-co-ops-meeting) (`coop_meeting`)
+- `coop_stayed_out` → [The Co-op's Meeting](#the-co-ops-meeting) (`coop_meeting`), expedition line "expedition line coop_stayed_out_steps" (`coop_stayed_out_steps`)
+- `coop_stood` → [The Co-op's Meeting](#the-co-ops-meeting) (`coop_meeting`), expedition line "expedition line coop_stood_steps" (`coop_stood_steps`)
 
 ### The Co-op's Meeting
 
@@ -1995,7 +1995,7 @@ _Speaker: Mirela Dask_
 **Leads to:**
 
 - `college_brew` → [The Stillroom Report](#the-stillroom-report) (`college_proof`)
-- `college_tests` → [The Stillroom Report](#the-stillroom-report) (`college_proof`)
+- `college_tests` → [The Stillroom Report](#the-stillroom-report) (`college_proof`), expedition line "expedition line college_tests_fens" (`college_tests_fens`), expedition line "expedition line college_proof_fens" (`college_proof_fens`)
 
 ### Amos Is Summoned
 
@@ -2027,7 +2027,7 @@ _Speaker: Amos Kettering_
 
 **Leads to:**
 
-- `college_amos_fined` → [The Stillroom Report](#the-stillroom-report) (`college_proof`)
+- `college_amos_fined` → [The Stillroom Report](#the-stillroom-report) (`college_proof`), expedition line "expedition line amos_anselm" (`amos_anselm`)
 - `college_bond` → [The Stillroom Report](#the-stillroom-report) (`college_proof`)
 - `college_spoke` → [The Stillroom Report](#the-stillroom-report) (`college_proof`)
 
@@ -2832,7 +2832,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
   > Coster's job stayed on the board until Hesketh heard that someone was asking about his measures and replaced them. Coster has noted that you let it lapse.
 
-- _Sets:_ `weights_exposed` → [The Wool Merchant Calls](#the-wool-merchant-calls) (`orme_visit`), [Half a Year](#half-a-year) (`act1_slice_end`); `weights_failed` → [The Wool Merchant Calls](#the-wool-merchant-calls) (`orme_visit`), [Half a Year](#half-a-year) (`act1_slice_end`)
+- _Sets:_ `weights_exposed` → [The Wool Merchant Calls](#the-wool-merchant-calls) (`orme_visit`), [Half a Year](#half-a-year) (`act1_slice_end`), expedition line "expedition line weights_exposed_street" (`weights_exposed_street`); `weights_failed` → [The Wool Merchant Calls](#the-wool-merchant-calls) (`orme_visit`), [Half a Year](#half-a-year) (`act1_slice_end`), expedition line "expedition line weights_failed_street" (`weights_failed_street`)
 
 ### Contract: Salts for Saint Oda's
 
@@ -2852,7 +2852,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
   > You sent no one to the Saltfens. Sister Brune bought what she could from the apothecaries on credit. Four people died at the almshouse that week.
 
-- _Sets:_ `salts_delivered` → [Half a Year](#half-a-year) (`act1_slice_end`); `salts_failed` → [Half a Year](#half-a-year) (`act1_slice_end`)
+- _Sets:_ `salts_delivered` → [Half a Year](#half-a-year) (`act1_slice_end`), expedition line "expedition line salts_delivered_fens" (`salts_delivered_fens`), expedition line "expedition line salts_delivered_home" (`salts_delivered_home`); `salts_failed` → [Half a Year](#half-a-year) (`act1_slice_end`), expedition line "expedition line salts_failed_fens" (`salts_failed_fens`)
 
 ### Contract: Ansel Fell at the Chain
 
@@ -2871,7 +2871,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
   > You sent no one for Ansel. The toll-men put him on a cart for Anselm with six others. Dagny walked beside it as far as the city gate.
 
-- _Sets:_ `ansel_freed` → [Half a Year](#half-a-year) (`act1_slice_end`); `ansel_lost` → [Half a Year](#half-a-year) (`act1_slice_end`)
+- _Sets:_ `ansel_freed` → [Half a Year](#half-a-year) (`act1_slice_end`), expedition line "expedition line ansel_freed_quays" (`ansel_freed_quays`); `ansel_lost` → [Half a Year](#half-a-year) (`act1_slice_end`), expedition line "expedition line dagny_friend_home" (`dagny_friend_home`), expedition line "expedition line ansel_lost_galleys" (`ansel_lost_galleys`)
 
 ### Contract: The Treasury's Last Tapestry
 
@@ -2891,7 +2891,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
   > You sent no one with the cart. Fenn sold the tapestry in Varrow for a third of its worth. By the end of the week the whole city knew.
 
-- _Sets:_ `tapestry_sold` → [Half a Year](#half-a-year) (`act1_slice_end`); `tapestry_lost` → [Half a Year](#half-a-year) (`act1_slice_end`)
+- _Sets:_ `tapestry_sold` → [Half a Year](#half-a-year) (`act1_slice_end`), expedition line "expedition line tapestry_sold_mere" (`tapestry_sold_mere`); `tapestry_lost` → [Half a Year](#half-a-year) (`act1_slice_end`), expedition line "expedition line tapestry_lost_mere" (`tapestry_lost_mere`)
 
 ### Contract: The Aske Silver
 
@@ -2910,7 +2910,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
   > You sent no one for the silver. The bank's assessors listed all of it, and Lady Aske signed the inventory herself.
 
-- _Sets:_ `aske_plate_saved` → [Half a Year](#half-a-year) (`act1_slice_end`); `aske_plate_lost` → [Half a Year](#half-a-year) (`act1_slice_end`)
+- _Sets:_ `aske_plate_saved` → [Half a Year](#half-a-year) (`act1_slice_end`), expedition line "expedition line aske_saved_road" (`aske_saved_road`); `aske_plate_lost` → [Half a Year](#half-a-year) (`act1_slice_end`), expedition line "expedition line aske_lost_agents" (`aske_lost_agents`)
 
 ### Contract: Beat them to a job
 
@@ -2962,7 +2962,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
   > You accepted the commission but sent no squad. The Treasury's own guard took the wagons as far as Wenmouth ford and waited for you there until the ships had sailed. The Crown has missed its payment.
 
-- _Sets:_ `silver_delivered` → [Vorn Asks About the Silver](#vorn-asks-about-the-silver) (`vorn_board`), [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`), [The Last Tapestry](#the-last-tapestry) (`fenn_tapestry`), [Half a Year](#half-a-year) (`act1_slice_end`), street talk "paid_talk" (`paid_talk`), Date "The Lord Treasurer Visits" (`treasurer_visit`); `silver_lost` → [Vorn Asks About the Silver](#vorn-asks-about-the-silver) (`vorn_board`), [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`), [The Last Tapestry](#the-last-tapestry) (`fenn_tapestry`), [The Family Silver](#the-family-silver) (`aske_plate`), [Half a Year](#half-a-year) (`act1_slice_end`), codex "The Treaty of Cassel" (`the_treaty`), street talk "default_talk" (`default_talk`), rules in `src/engine/core/turn.ts`; `silver_abandoned` → [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`), [Half a Year](#half-a-year) (`act1_slice_end`), [The Crown's Wagons](#the-crowns-wagons) (`field_crown_wagons`)
+- _Sets:_ `silver_delivered` → [Vorn Asks About the Silver](#vorn-asks-about-the-silver) (`vorn_board`), [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`), [The Last Tapestry](#the-last-tapestry) (`fenn_tapestry`), [Half a Year](#half-a-year) (`act1_slice_end`), street talk "paid_talk" (`paid_talk`), Date "The Lord Treasurer Visits" (`treasurer_visit`), expedition line "expedition line silver_delivered_road" (`silver_delivered_road`); `silver_lost` → [Vorn Asks About the Silver](#vorn-asks-about-the-silver) (`vorn_board`), [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`), [The Last Tapestry](#the-last-tapestry) (`fenn_tapestry`), [The Family Silver](#the-family-silver) (`aske_plate`), [Half a Year](#half-a-year) (`act1_slice_end`), codex "The Treaty of Cassel" (`the_treaty`), street talk "default_talk" (`default_talk`), expedition line "expedition line silver_lost_road" (`silver_lost_road`), rules in `src/engine/core/turn.ts`; `silver_abandoned` → [The Crown's Payment Day](#the-crowns-payment-day) (`quarter_day`), [Half a Year](#half-a-year) (`act1_slice_end`), [The Crown's Wagons](#the-crowns-wagons) (`field_crown_wagons`), expedition line "expedition line silver_lost_road" (`silver_lost_road`), expedition line "expedition line silver_abandoned_home" (`silver_abandoned_home`)
 
 ### Contract: Duty Unpaid
 
@@ -3273,7 +3273,7 @@ Job templates on the board. A contract takes one of its titles at random. Story 
 
   > The pension job lapsed. The Treasury's own guard carried the chest to the Copper Kettle. Gil Hendry knows the guild let the job go.
 
-- _Sets:_ `vets_pensions_paid` → [A Soldier Who Needs Work](#a-soldier-who-needs-work) (`vets_comrade`), [The Old Soldiers' Half Year](#the-old-soldiers-half-year) (`vets_year`); `vets_pensions_lost` → [A Soldier Who Needs Work](#a-soldier-who-needs-work) (`vets_comrade`), [The Old Soldiers' Half Year](#the-old-soldiers-half-year) (`vets_year`); `vets_pensions_skipped` → [The Old Soldiers' Half Year](#the-old-soldiers-half-year) (`vets_year`)
+- _Sets:_ `vets_pensions_paid` → [A Soldier Who Needs Work](#a-soldier-who-needs-work) (`vets_comrade`), [The Old Soldiers' Half Year](#the-old-soldiers-half-year) (`vets_year`), expedition line "expedition line vets_pensions_paid" (`vets_pensions_paid`); `vets_pensions_lost` → [A Soldier Who Needs Work](#a-soldier-who-needs-work) (`vets_comrade`), [The Old Soldiers' Half Year](#the-old-soldiers-half-year) (`vets_year`), expedition line "expedition line vets_pensions_lost" (`vets_pensions_lost`); `vets_pensions_skipped` → [The Old Soldiers' Half Year](#the-old-soldiers-half-year) (`vets_year`)
 
 ## The Codex
 
@@ -7289,6 +7289,90 @@ _Source: expeditions/data/lines-deep.ts:737._
 | `line:road_home_beaten.3` | {a} walks the squad back into Varrow, all of them, carrying only the packs they left with. |
 
 _Source: expeditions/data/lines-deep.ts:756._
+
+## Expedition log: story lines
+
+Extra lines that show the story on a trip. Each one is tied to facts, and some also to the world: a beaten boss, a feud, the Lower Town's unrest, who is alive. They are chosen when the squad leaves, from the facts as they are then, and written into the log at four points: setting out, at the site, after the first sight of the first group a line names (once a trip), and just before the last line home (only on a trip that saw its route through). A line that fits is offered on about half of trips (encounter lines on every trip), and a trip carries at most one line at each point; when several are offered, the trip's seed picks one. They use none of the dive's random draws, so a trip plays out the same with or without them. `{a}` is the squad's lead and `{p}` the site's name.
+
+### Setting out
+
+| ID | When | Line |
+|---|---|---|
+| `story:unrest_broken` | `riot_broken`; at Old Pellam, Varrow; unrest 50+ | The Lower Town is close to rioting again. People there remember that the guild broke up the bread riot. |
+| `story:unrest_fed` | `riot_fed`; at Old Pellam, Varrow; unrest 50+ | The Lower Town is close to rioting again. People on Tallow Street still say the guild fed them during the bread riot. |
+| `story:dagny_tips` | `dagny_contact`; at Varrow | Dagny Fell meets the squad at the bottom of Tallow Street. She tells {a} which quays the watch is walking tonight. |
+| `story:tapestry_bought_hall` | `tapestry_bought` | The squad leaves under the Siege of Carrow, which hangs in the hall. The guild lent the Crown 150 silver against it. |
+| `story:hobbs_war_share` | `hobbs_share`; at open war with Hobb & Daughters; while Marta Hobb is alive | The guild is at open war with Hobb & Daughters, and Marta still takes a quarter of its pay. Hobb's people watch the squad leave Tallow Street. |
+| `story:hobbs_war_isbet` | `isbet_betrayed`; in a feud or war with Hobb & Daughters; while Isbet Hobb is alive | Isbet Hobb knows the guild told her mother about her private split of the river work. The guild is in a feud with Hobb & Daughters. |
+| `story:vets_pensions_paid` | `vets_pensions_paid`; at Old Pellam, Varrow | The squad passes the Copper Kettle, where the guild paid out the Cassel Ford pensions to Gil Hendry's old comrades. |
+| `story:orme_dyer_squeezed` | `orme_dyer_squeezed`; at Old Pellam, Varrow | They pass Elsie Varley's dye shop on Tallow Street. It has stood empty since the guild collected her whole debt for Orme. |
+| `story:orme_dyer_plan` | `orme_dyer_plan`; at Old Pellam, Varrow | They pass Elsie Varley's dye shop on Tallow Street. She is still open and pays Orme a little each month under the guild's plan. |
+| `story:coop_stood_steps` | `coop_stood`; at Varrow | Nan Tolley's porters on the river steps remember that the guild stood between them and the bank's collectors. |
+| `story:coop_stayed_out_steps` | `coop_stayed_out`; at Varrow | The co-op's porters on the river steps turn their backs as the squad passes. The guild stayed out when the bank took their carts. |
+| `story:unrest_held` | `riot_held`; at Old Pellam, Varrow; unrest 50+ | The Lower Town is close to rioting again. The porters remember that the guild held the bread market without drawing blood. |
+
+### At the site
+
+| ID | When | Line |
+|---|---|---|
+| `story:silver_delivered_road` | `silver_delivered`; at Port Anselm | This is the road the guild took the Crown's silver down. That silver reached Ostrander's ships, so the Crown made its payment on time. |
+| `story:silver_lost_road` | `silver_lost`; not `silver_abandoned`; at Port Anselm | The guild lost the Crown's silver on its way to Port Anselm. Ostrander's ships sailed without it, and the Crown missed its first payment in twenty-two years. |
+| `story:silver_declined_road` | `silver_declined`; at Port Anselm; after the scene `quarter_day` | Hobb & Daughters carried the Crown's silver down this road after the guild turned the job down. Some of the silver went missing on the way to the ships. |
+| `story:fenn_ally_seals` | `fenn_ally`; at Old Pellam | The guild has a seat at the Treasury's table now. The Assay Office, which licenses magic in Varrow, lost its brass seals down here, and the Treasury wants them found before the Office can claim it still has them. |
+| `story:riot_fed_street` | `riot_fed`; at Varrow | People in the Lower Town remember that the guild fed them during the bread riot. They answer when {a} asks the way. |
+| `story:riot_held_street` | `riot_held`; at Varrow | The porters on the corner remember the guild held the bread market without drawing blood. They let the squad through their carts. |
+| `story:riot_broken_street` | `riot_broken`; at Varrow | The guild broke up the bread riot for the Treasury. People in the Lower Town close their shutters when the squad comes down the street. |
+| `story:weights_exposed_street` | `weights_exposed`; at Varrow | Hesketh's grain store has sold by honest weight since the guild proved its short weights. The Lower Town buys its flour there again. |
+| `story:weights_failed_street` | `weights_failed`; at Varrow | Hesketh's grain store still sells short weight. The guild's case against it came to nothing, so the Lower Town pays full price for short sacks. |
+| `story:ansel_freed_quays` | `ansel_freed`; at Varrow | Ansel Fell, Dagny's brother, is back at work on the quays because the guild got him out of the bank's chain-house. Dagny's family owes the guild for it. |
+| `story:ansel_lost_galleys` | `ansel_lost`; at Port Anselm | Ansel Fell, Dagny's brother, rows on the galleys out of Port Anselm. The guild's job to get him out of the bank's chain-house came to nothing. |
+| `story:kiln_broken_vorn` | `ostranders_open`; at Old Pellam; once the Kiln Engine is beaten | The Kiln Engine is broken. Ostrander's has lent the college money, so Factor Vorn of Ostrander's wants the guild to report what is left in the Sink. |
+| `story:oda_salts_pellam` | `met_oda`; at Old Pellam | Saint Oda's buys reagent salts from the Sink for its fever beds. Sister Brune would rather buy them from the guild than from the apothecaries. |
+| `story:pask_channel` | `pask_deal`; at Old Pellam | Wenna Pask's Mudlarks use Pellam's buried river channel to get past the river chain without paying the bank's toll. Their chalk marks on the culvert walls show which ways are open. |
+| `story:pask_mere` | `pask_deal`; at Harrowmere | Harrowmere's fishermen sell their catch through the Mudlarks. They know the guild trades with Wenna Pask, so they point the squad along the shore. |
+| `story:pask_reported_mere` | `pask_reported`; at Harrowmere | Harrowmere's fishermen sell through the Mudlarks and have heard the guild reported Wenna Pask. They keep their boats away from the squad. |
+| `story:salts_delivered_fens` | `salts_delivered`; at The Saltfens | The guild brought Saint Oda's its fever salts from these fens. The fever in the almshouse broke once they arrived. |
+| `story:salts_failed_fens` | `salts_failed`; at The Saltfens | Saint Oda's buys its fever salts from apothecaries now. The guild's job to bring them from these fens came to nothing. |
+| `story:college_tests_fens` | `college_tests`; at The Saltfens; before the scene `college_proof` | The college buys its reagents from dealers in these fens. Mirela Dask, whose tests the guild paid for, thinks bad reagents caused the fire in the college's stillroom. |
+| `story:tapestry_sold_mere` | `tapestry_sold`; at Harrowmere | The Siege of Carrow, the Treasury's last tapestry, hangs in a wool merchant's house by the lake. The guild sold it here for the Treasury. |
+| `story:tapestry_lost_mere` | `tapestry_lost`; at Harrowmere | The Treasury meant to sell the Siege of Carrow to a wool merchant here. The guild's job to bring it came to nothing, and the Crown got little or nothing for the tapestry. |
+| `story:aske_saved_road` | `aske_plate_saved`; at Drover's Road | The guild carried the Aske family silver out by the back roads here, ahead of the bank's assessors. Lady Aske still has it. |
+| `story:aske_lost_agents` | `aske_plate_lost`; at Drover's Road | Lady Aske has lost her family silver. The guild's job to carry it out by the back roads came to nothing. |
+| `story:aske_betrayed_road` | `aske_betrayed`; at Drover's Road | The bank's assessors took the Aske family silver after the guild told them about it. Lady Aske's castle is still pledged to Ostrander's. |
+| `story:ninth_crewe_beaten` | `ninth_active`; at Drover's Road; once Sergeant Crewe is beaten | Sergeant Crewe is beaten. Some of the deserters who walked out of the Ninth with him are back at the toll house at Skell Gap. |
+| `story:hobbs_isbet_runs` | `isbet_pact`; at Varrow; while Isbet Hobb is alive; once Marta Hobb is dead | Isbet Hobb has run Hobb & Daughters since her mother, Marta, died in the war with the guild. Her crews still leave most of the guild's river work alone, as she agreed at the Copper Kettle. |
+| `story:amos_anselm` | `college_amos_fined`; at Port Anselm | Amos Kettering has worked on the docks at Port Anselm since the Assay Office fined him. |
+| `story:kiln_broken_treasury` | `fenn_ally`; at Old Pellam; once the Kiln Engine is beaten | The Kiln Engine is broken, as the Crown asked on the college's behalf. The guild now has a seat at the Treasury's table, where that job was handed out. |
+| `story:pask_reported_pellam` | `pask_reported`; at Old Pellam | Wenna Pask's Mudlarks use Pellam's buried river channel. Their chalk marks in the culverts are scrubbed out where the guild comes in, because the guild reported her to the toll-men. |
+| `story:hobbs_isbet_runs_cold` | `isbet_betrayed`; at Varrow; while Isbet Hobb is alive; once Marta Hobb is dead | Isbet Hobb has run Hobb & Daughters since Marta died in the war with the guild. She knows the guild told her mother about her private split of the river work. |
+| `story:college_proof_fens` | `college_tests`; at The Saltfens; after the scene `college_proof` | The college bought cheap reagents from a dealer in these fens. Mirela Dask's tests proved they started the fire in the college's stillroom. |
+
+### The first group met
+
+| ID | When | Line |
+|---|---|---|
+| `story:riot_fed_rioters` | `riot_fed`; meeting rioters | Some of these rioters ate the guild's bread during the bread riot. Hurting them costs the guild Renown. |
+| `story:riot_broken_rioters` | `riot_broken`; meeting rioters | Some of these rioters were in the bread market when the guild broke up the riot. Hurting them costs the guild Renown. |
+| `story:kiln_broken_assay` | `assay_active`; meeting Assay engines; once the Kiln Engine is beaten | With the Kiln Engine broken, the Assay Office's testing engines are the last machines still working in the Sink. The Office buys back their seals. |
+| `story:assay_engines` | `assay_licensed`; meeting Assay engines | These testing engines belong to the Assay Office, which sold the guild its magic license. The Office pays for their brass seals. |
+| `story:pask_lightermen` | `pask_deal`; meeting lightermen | These lightermen sell through Wenna Pask's low-tide market. The quay is still theirs at night, and they want the squad off it. |
+| `story:pask_reported_lightermen` | `pask_reported`; meeting lightermen, smugglers, night boatmen | Word on the water is that the guild reported Wenna Pask to the toll-men. The Mudlarks' friends want the guild gone. |
+| `story:ninth_deserters` | `ninth_active`; at Drover's Road, Port Anselm; meeting deserters; while Captain Rufus Mayne is alive | These deserters walked out of the Ninth with their mail and spears. Captain Mayne's Ninth takes paid work in Varrow, while these men rob travelers on the road. |
+| `story:mayne_ford` | `mayne_q_ford`; meeting deserters | These deserters fought at Cassel Ford. Mayne's Ninth were paid off in the same silver pennies, and these men left the Ninth to rob the road instead. |
+| `story:bank_tidewaiters` | `ostranders_open`; meeting tidewaiters | These tidewaiters are customs men on Ostrander's books, and the guild works for the bank too. Killing them costs the guild standing with Ostrander's. |
+| `story:vets_pensions_lost` | `vets_pensions_lost`; meeting footpads, thugs | Men like these took the Cassel Ford pension chest from the guild. The veterans at the Copper Kettle are still owed. |
+| `story:pask_smugglers` | `pask_deal`; meeting smugglers, night boatmen | These boatmen sell through Wenna Pask's low-tide market, where the guild buys too. They guard their cargo all the same. |
+
+### Coming home
+
+| ID | When | Line |
+|---|---|---|
+| `story:silver_abandoned_home` | `silver_abandoned`; at Port Anselm | On the way back they cross Wenmouth ford, where the Crown's wagons waited for the guild's escort until Ostrander's ships had sailed. The Crown missed its payment because of it. |
+| `story:dagny_friend_home` | `dagny_friend`; not `ansel_lost`; at Old Pellam, Varrow | Dagny Fell and the other porters carry the haul up Tallow Street free of charge, because the guild fed the Lower Town during the bread riot. |
+| `story:salts_delivered_home` | `salts_delivered`; at Old Pellam | The salts the guild brought from the fens broke the Sink fever in Saint Oda's almshouse. It is the same fever the squad risks down here. |
+| `story:hobbs_share_home` | `hobbs_share` | Hobb & Daughters takes a quarter of whatever this job pays. The guild sold Marta Hobb that share. |
+
+_Source: expeditions/data/lines-story.ts:1._
 
 ## Down below and expedition reports
 
