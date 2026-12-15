@@ -1,5 +1,7 @@
 // Rules behind the fixes from the first story-path audit (docs/reports/path-audit-*.md).
 import { describe, expect, it } from 'vitest';
+import { execSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { advanceWeek, dispatchExpedition, living, newGame, resolveEvent, suggestPlan, type GameState } from '../src/engine';
 import { EVENT_DEFS } from '../src/engine/data/registry';
 import { applyEventEffect } from '../src/engine/story/scenes';
@@ -113,5 +115,11 @@ describe('story-path audit fixes', () => {
       return;
     }
     throw new Error('no overland job found');
+  });
+
+  it('no merge-conflict markers are left in the docs or the source', () => {
+    const files = execSync('git ls-files docs src scripts tests CLAUDE.md', { encoding: 'utf8' }).split('\n').filter((f) => /\.(md|ts|tsx|css)$/.test(f));
+    const hits = files.filter((f) => /^(<{7} |>{7} |={7}$)/m.test(readFileSync(f, 'utf8')));
+    expect(hits).toEqual([]);
   });
 });

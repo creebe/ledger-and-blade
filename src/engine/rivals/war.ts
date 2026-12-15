@@ -388,6 +388,8 @@ export function afterLeaderDies(state: GameState, id: RivalId, who: NpcId) {
       r.renown = Math.max(0, r.renown - 5);
       addDispatch(state, 'rival', 'Isbet Hobb runs the firm now', [
         'Marta Hobb was buried at Saint Oda\'s. Isbet runs the firm now, and she is more aggressive than her mother was.',
+        // her river pact is her own, so it outlives her mother (the trip line hobbs_isbet_runs reads it)
+        ...(state.flags.isbet_pact ? ['She keeps to her pact with your guild on the river work. Everywhere else her crews go after your contracts.'] : []),
       ]);
     } else if (heir === 'marta') {
       r.aggression = 1;

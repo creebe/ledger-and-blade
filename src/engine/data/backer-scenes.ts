@@ -335,7 +335,7 @@ const MERCHANT: EventDef[] = [
         'Orme sends for you. A dyer on Tallow Street, Elsie Varley, owes him 120 silver for wool she took on credit last winter.',
         '"Collect it for me," Orme says. "You keep a third of whatever you bring back."',
         s.flags.orme_first_call ? '"You did give me first call on your people."' : s.flags.orme_refused && '"I know you said the license bought me nothing. This job pays."',
-        s.flags.riot_fed ? 'Varley was in the crowd your guild fed at the bread riot.' : s.flags.riot_broken && 'Varley was in the crowd your people broke up at the bread market.',
+        s.flags.riot_fed ? 'Varley was in the crowd your guild fed at the bread riot.' : s.flags.riot_broken && 'Varley was in the crowd your people cleared out of the bread market.',
       ),
     choices: (s) => [
       {
@@ -440,7 +440,7 @@ const coopMeetingChoices = (s: GameState): EventChoice[] => {
       label: 'Leave the meeting',
       detail: 'Lower Town −6.',
       effects: { standing: { lowertown: -6 } },
-      resultText: s.flags.ostranders_open ? 'Nan tells the room the guild has gone over to the bank.' : 'Nan tells the room the guild has forgotten who paid for it.',
+      resultText: s.flags.ostranders_open ? 'Nan tells the room the guild has gone over to the bank.' : 'Nan tells the room the guild has forgotten that the co-op paid for its license.',
     },
   ];
 };
@@ -458,7 +458,7 @@ const COOP: EventDef[] = [
       lines(
         "Nan Tolley comes up from the Lower Town. She makes rope on the river steps and keeps the money box for the Lower Town co-op. The co-op's porters and small traders paid for your guild license, each with a week's wages.",
         '"Our people keep asking me what their money bought," she says. "What do I tell them?"',
-        s.flags.riot_fed ? '"Feeding people at the bread riot helped."' : s.flags.riot_broken && '"Some of them were in the crowd you broke up at the bread market."',
+        s.flags.riot_fed ? '"Feeding people at the bread riot helped."' : s.flags.riot_broken && '"Some of them were in the crowd you cleared out of the bread market."',
       ),
     choices: [
       {

@@ -384,13 +384,13 @@ export const CAST_STORY: EventDef[] = [
       return [
         {
           label: "We'll get him out.",
-          detail: 'Adds the story contract "Ansel Fell at the Chain". Success: Lower Town +10, and Dagny sends you news from the docks.',
+          detail: 'Adds the story contract "Ansel Fell at the Chain". Success: Lower Town +10, Ostrander\'s −4, and Dagny sends you news from the docks. Failure: Lower Town −4.',
           effects: { unlockContract: 'ansel_chain', flags: ['met_dagny'], npc: { id: 'dagny', attitude: start + 10 } },
           resultText: cold ? '"Right. Get him out and we\'re square."' : '"Right. I owe you."',
         },
         !!s.flags.pask_deal && {
           label: 'Get him out, and ask Wenna Pask about the chain-house',
-          detail: 'Adds the contract and reveals one of its dangers. Mudlarks +3. Success: Lower Town +10, and Dagny sends you news from the docks.',
+          detail: 'Adds the contract and reveals one of its dangers. Mudlarks +3. Success: Lower Town +10, Ostrander\'s −4, and Dagny sends you news from the docks. Failure: Lower Town −4.',
           effects: { unlockContract: 'ansel_chain', revealContract: 'ansel_chain', standing: { mudlarks: 3 }, flags: ['met_dagny'], npc: { id: 'dagny', attitude: start + 10 } },
           resultText: 'Two of Pask\'s cousins have been held in the chain-house. She draws you a plan of it.',
         },
@@ -505,7 +505,7 @@ export const CAST_STORY: EventDef[] = [
     choices: [
       {
         label: "We'll take it.",
-        detail: 'Adds the story contract "The Treasury\'s Last Tapestry". Success: Treasury +8, Late payments −3.',
+        detail: 'Adds the story contract "The Treasury\'s Last Tapestry". Success: Treasury +8, Late payments −3. Failure: Treasury −6.',
         effects: { unlockContract: 'last_tapestry', npc: { id: 'fenn', attitude: 10 } },
         resultText: '"Thank you. Please don\'t let them fold it. It\'s very old."',
       },
@@ -514,7 +514,7 @@ export const CAST_STORY: EventDef[] = [
         detail: '−150 silver. It hangs in your hall. Treasury +6, Renown +2.',
         requires: { crowns: 150 },
         effects: { crowns: -150, flag: 'tapestry_bought', standing: { exchequer: 6 }, renown: 2, npc: { id: 'fenn', attitude: 15 } },
-        resultText: 'It takes four of your people to hang it in the hall. Fenn comes to see it the next week.',
+        resultText: '"It\'s a third of what the merchant offered," Fenn says, "but it stays in Varrow, and nobody has to carry it." It takes four of your people to hang it in the hall.',
       },
       {
         label: "We can't help this time.",
@@ -538,7 +538,7 @@ export const CAST_STORY: EventDef[] = [
       '"Honora Aske. Lady Aske, if you like.' +
       (s.flags.silver_lost
         ? ' Since the Crown missed its payment, the bank has started listing what it\'s owed. They could reach my castle at Aske any day."'
-        : ' The bank is listing what it will take if the Crown ever misses a payment. They reach my castle at Aske next month."') +
+        : ' The bank is listing what it will take if the Crown ever misses a payment. They could reach my castle at Aske any day."') +
       '\n\n"I would like my family\'s silver to be somewhere else when they arrive. There are two hundred years of it, most of it engraved with our name. I\'m told hiding it is illegal. I\'m also told you\'re short of money."',
     choices: () => [{ label: 'Why not sell it and pay the bank?', effects: {}, next: 'why', resultText: '' }, ...askeChoices()],
     nodes: {
@@ -692,9 +692,12 @@ export const CAST_RANDOM: EventDef[] = [
       [
         {
           label: 'Lean on him',
-          detail: 'Loan −150. Lender −3, Heat +3. Coster will never forgive you.',
-          effects: { flag: 'coster_squeezed', loan: -150, standing: { weighhouse: -3 }, heat: 3, npc: { id: 'coster', attitude: -30 } },
-          resultText: 'You show him the page at his own counting table. He takes out a pen and reduces your note by a hundred and fifty silver.',
+          detail: `${(s.loans[0]?.principal ?? 0) > 0 ? 'Loan −150' : '+150 silver'}. Lender −3, Heat +3. Coster turns against you for good.`,
+          effects: { flag: 'coster_squeezed', ...((s.loans[0]?.principal ?? 0) > 0 ? { loan: -150 } : { crowns: 150 }), standing: { weighhouse: -3 }, heat: 3, npc: { id: 'coster', attitude: -30 } },
+          resultText:
+            (s.loans[0]?.principal ?? 0) > 0
+              ? 'You show him the page at his own counting table. He takes out a pen and reduces your note by a hundred and fifty silver.'
+              : 'You show him the page at his own counting table. He counts a hundred and fifty silver out of his own strongbox.',
         },
         {
           label: 'Hand it to the lender\'s masters',

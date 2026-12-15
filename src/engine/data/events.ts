@@ -378,12 +378,12 @@ const CORE_STORY: EventDef[] = [
         choices: [
           {
             label: 'Hold the line without drawing blood',
-            detail: 'Endurance check. Success: Unrest −2, Treasury +3. Failure: someone is hurt, Unrest +2.',
+            detail: 'Endurance check. Success: Unrest −2, Treasury +3. Failure: someone is hurt, porters are hurt clearing the square, Unrest +2.',
             check: { approach: 'endurance', difficulty: 9 },
             effects: { clocks: { unrest: -2 }, standing: { exchequer: 3 }, flag: 'riot_held' },
             failEffects: { wounds: 20, clocks: { unrest: 2 }, flag: 'riot_broken' },
             resultText: 'Your people lock shields and take the shoving until the crowd goes home. No one is hurt. The porters respect you for it.',
-            failText: 'The line gives way. One of your people is trampled before you get the crowd under control.',
+            failText: 'The line gives way. One of your people is trampled, and the rest clear the square with cudgels. Porters are hurt.',
           },
           {
             label: 'Break them up',
@@ -516,7 +516,7 @@ const CORE_STORY: EventDef[] = [
         s.flags.aske_plate_saved && "Two hundred years of Aske silver is sitting under straw in a barn on the Drover's Road.",
         s.flags.aske_betrayed && 'Lady Aske tells the other families of the Fourteen that your guild told the bank\'s assessors about her silver.',
         s.flags.tapestry_bought && 'The Siege of Carrow hangs in your hall, and visitors stop to look at it.',
-        s.flags.isbet_pact && s.npcs.isbet?.status === 'alive' && 'Isbet Hobb is keeping to your pact.',
+        s.flags.isbet_pact && s.npcs.isbet?.status === 'alive' && (s.rivals.hobbs?.stage ?? 0) < 2 && 'Isbet Hobb is keeping to your pact.',
         s.flags.coster_exposed && 'Alderman Coster has left Varrow.',
         s.flags.coster_job && s.flags.weights_exposed && "Hesketh's bushels are full measure again, and the bakers know who to thank.",
         s.flags.coster_squeezed && !s.flags.coster_exposed && 'Alderman Coster has avoided your people since you used the page from his ledger against him.',
@@ -570,8 +570,8 @@ function summonsChoices(s: GameState): EventChoice[] {
     {
       label: 'Accept the commission',
       detail: s.flags.fenn_route
-        ? "Treasury +3. Adds \"The Crown's Last Silver\". Fenn's tip reveals one of its dangers."
-        : "Treasury +3. Adds the story contract \"The Crown's Last Silver\".",
+        ? "Treasury +3. Adds \"The Crown's Last Silver\". Fenn's tip reveals one of its dangers. Failure: the Crown misses its payment (Treasury −15, Late payments +12)."
+        : "Treasury +3. Adds the story contract \"The Crown's Last Silver\". Failure: the Crown misses its payment (Treasury −15, Late payments +12).",
       effects: { unlockContract: 'silver_convoy', standing: { exchequer: 3 }, flag: 'silver_accepted', ...(s.flags.fenn_route ? { revealContract: 'silver_convoy' } : {}) },
       resultText: '"Thank you. Pick your people carefully. Somebody out there knows the route."',
     },
@@ -775,7 +775,7 @@ const WORLD_EVENTS: EventDef[] = [
     title: 'An Offer from the Bank',
     weight: 1.5,
     cooldown: 12,
-    condition: (s) => s.factions.ostranders.standing >= 15 && (s.loans[0]?.principal ?? 0) >= 200,
+    condition: (s) => s.factions.ostranders.standing >= 15 && (s.loans[0]?.principal ?? 0) >= 200 && !s.flags.bank_paid_loan,
     speaker: 'Factor Vorn',
     text: 'Vorn offers to pay 200 silver of your loan to the lender. In return, she says, the bank would expect "first call" on your time: its jobs would come before anyone else\'s.',
     choices: [

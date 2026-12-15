@@ -298,7 +298,7 @@ export const FIELD_EVENTS: EventDef[] = [
         resultText: 'The clerk hands the writ to the squad.',
       },
       {
-        label: 'Thank Fenn and walk',
+        label: 'Thank Fenn, and send the squad without it',
         effects: {},
         resultText: 'The clerk takes the writ back. He says Fenn will understand.',
       },

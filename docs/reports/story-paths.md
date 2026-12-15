@@ -41,7 +41,7 @@ Lord Treasurer Fenn, the Treasury. Scenes in order: `charter` → `silver_summon
 
 ### 1.1 A Guild License and a Debt (`charter`)
 
-Story beat · src/engine/data/events.ts:90 · **When:** Week 1.
+Story beat · src/engine/data/events.ts:95 · **When:** Week 1.
 
 **Reads:** who backed the guild.
 
@@ -626,7 +626,7 @@ Other routes to the same outcome:
 
 ### 1.2 Summoned to the Treasury (`silver_summons`)
 
-Story beat · src/engine/data/events.ts:393 · **When:** Weeks 7–9; after A Visitor from Ostrander's (`ostrander_agent`); needs alive: Lord Treasurer Aubrey Fenn; 50% a week inside the window.
+Story beat · src/engine/data/events.ts:398 · **When:** Weeks 7–9; after A Visitor from Ostrander's (`ostrander_agent`); needs alive: Lord Treasurer Aubrey Fenn; 50% a week inside the window.
 
 **Reads:** `fenn_haggled`, `fenn_pay`, `fenn_route`, `fenn_stakes`, `silver_bonus`, `vorn_slip`.
 
@@ -674,7 +674,7 @@ Story beat · src/engine/data/events.ts:393 · **When:** Weeks 7–9; after A Vi
 
 > "All right, two hundred and eighty. Please don't mention it to the guard captain."
 
-- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers._ · `silver_summons/pay_ok/c5`
+- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers. Failure: the Crown misses its payment (Treasury −15, Late payments +12)._ · `silver_summons/pay_ok/c5`
   - **Result:** "Thank you. Pick your people carefully. Somebody out there knows the route."
   - **Effects:** sets `silver_accepted`; adds contract The Crown's Last Silver (`silver_convoy`)
 
@@ -710,7 +710,7 @@ Story beat · src/engine/data/events.ts:393 · **When:** Weeks 7–9; after A Vi
 
 > "All right, two hundred and eighty. Please don't mention it to the guard captain."
 
-- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers._ · `silver_summons/pay_ok/c5`
+- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers. Failure: the Crown misses its payment (Treasury −15, Late payments +12)._ · `silver_summons/pay_ok/c5`
   - **Result:** "Thank you. Pick your people carefully. Somebody out there knows the route."
   - **Effects:** sets `silver_accepted`; adds contract The Crown's Last Silver (`silver_convoy`)
 
@@ -746,7 +746,7 @@ Story beat · src/engine/data/events.ts:393 · **When:** Weeks 7–9; after A Vi
 >
 > "That explains a few things," Fenn says. "Thank you. I won't forget that."
 
-- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers._ · `silver_summons/stakes/c5`
+- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers. Failure: the Crown misses its payment (Treasury −15, Late payments +12)._ · `silver_summons/stakes/c5`
   - **Result:** "Thank you. Pick your people carefully. Somebody out there knows the route."
   - **Effects:** sets `silver_accepted`; adds contract The Crown's Last Silver (`silver_convoy`)
 
@@ -773,7 +773,7 @@ Story beat · src/engine/data/events.ts:393 · **When:** Weeks 7–9; after A Vi
 
 > "All right, two hundred and eighty. Please don't mention it to the guard captain."
 
-- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers._ · `silver_summons/pay_ok/c5`
+- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers. Failure: the Crown misses its payment (Treasury −15, Late payments +12)._ · `silver_summons/pay_ok/c5`
   - **Result:** "Thank you. Pick your people carefully. Somebody out there knows the route."
   - **Effects:** sets `silver_accepted`; adds contract The Crown's Last Silver (`silver_convoy`)
 
@@ -975,7 +975,7 @@ Also set on some of these routes, read by nothing later: `fenn_pay`, `fenn_route
 
 > "Everyone is being squeezed this year, including me. Two hundred and twenty."
 
-- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers._ · `silver_summons/pay_fail/c5`
+- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers. Failure: the Crown misses its payment (Treasury −15, Late payments +12)._ · `silver_summons/pay_fail/c5`
   - **Result:** "Thank you. Pick your people carefully. Somebody out there knows the route."
   - **Effects:** sets `silver_accepted`; adds contract The Crown's Last Silver (`silver_convoy`)
 
@@ -1004,7 +1004,7 @@ Also set on some of these routes, read by nothing later: `fenn_pay`, `fenn_route
 
 > "Two hundred and twenty silver. It comes out of what's left after the payment, and there isn't much left."
 
-- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers._ · `silver_summons/pay/c5`
+- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers. Failure: the Crown misses its payment (Treasury −15, Late payments +12)._ · `silver_summons/pay/c5`
   - **Result:** "Thank you. Pick your people carefully. Somebody out there knows the route."
   - **Effects:** sets `silver_accepted`; adds contract The Crown's Last Silver (`silver_convoy`)
 
@@ -1026,7 +1026,7 @@ Also set on some of these routes, read by nothing later: `fenn_pay`, `fenn_route
 >
 > "That explains a few things," Fenn says. "Thank you. I won't forget that."
 
-- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers._ · `silver_summons/stakes/c5`
+- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers. Failure: the Crown misses its payment (Treasury −15, Late payments +12)._ · `silver_summons/stakes/c5`
   - **Result:** "Thank you. Pick your people carefully. Somebody out there knows the route."
   - **Effects:** sets `silver_accepted`; adds contract The Crown's Last Silver (`silver_convoy`)
 
@@ -1062,7 +1062,7 @@ Also set on some of these routes, read by nothing later: `fenn_pay`, `fenn_route
 
 > "Everyone is being squeezed this year, including me. Two hundred and twenty."
 
-- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers._ · `silver_summons/pay_fail/c5`
+- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers. Failure: the Crown misses its payment (Treasury −15, Late payments +12)._ · `silver_summons/pay_fail/c5`
   - **Result:** "Thank you. Pick your people carefully. Somebody out there knows the route."
   - **Effects:** sets `silver_accepted`; adds contract The Crown's Last Silver (`silver_convoy`)
 
@@ -1253,7 +1253,7 @@ Also set on some of these routes, read by nothing later: `fenn_haggled`, `fenn_p
 
 > "All right, two hundred and eighty. Please don't mention it to the guard captain."
 
-- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers._ · `silver_summons/pay_ok/c5`
+- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers. Failure: the Crown misses its payment (Treasury −15, Late payments +12)._ · `silver_summons/pay_ok/c5`
   - **Result:** "Thank you. Pick your people carefully. Somebody out there knows the route."
   - **Effects:** sets `silver_accepted`; adds contract The Crown's Last Silver (`silver_convoy`)
 
@@ -1280,7 +1280,7 @@ Also set on some of these routes, read by nothing later: `fenn_haggled`, `fenn_p
 
 > "All right, two hundred and eighty. Please don't mention it to the guard captain."
 
-- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers._ · `silver_summons/pay_ok/c5`
+- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers. Failure: the Crown misses its payment (Treasury −15, Late payments +12)._ · `silver_summons/pay_ok/c5`
   - **Result:** "Thank you. Pick your people carefully. Somebody out there knows the route."
   - **Effects:** sets `silver_accepted`; adds contract The Crown's Last Silver (`silver_convoy`)
 
@@ -1307,7 +1307,7 @@ Also set on some of these routes, read by nothing later: `fenn_haggled`, `fenn_p
 
 > "My clerks know the route. So does the guard captain, and so does Vorn, because the bank insists on knowing everything. If someone wanted to rob it, they'd try the ford at Wenmouth. You can't see that stretch of road from either bank."
 
-- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers._ · `silver_summons/route/c5`
+- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers. Failure: the Crown misses its payment (Treasury −15, Late payments +12)._ · `silver_summons/route/c5`
   - **Result:** "Thank you. Pick your people carefully. Somebody out there knows the route."
   - **Effects:** sets `silver_accepted`; adds contract The Crown's Last Silver (`silver_convoy`)
 
@@ -1327,7 +1327,7 @@ Also set on some of these routes, read by nothing later: `fenn_haggled`, `fenn_p
 
 > "All right, two hundred and eighty. Please don't mention it to the guard captain."
 
-- **You choose:** Accept the commission · _Treasury +3. Adds the story contract "The Crown's Last Silver"._ · `silver_summons/pay_ok/c5`
+- **You choose:** Accept the commission · _Treasury +3. Adds the story contract "The Crown's Last Silver". Failure: the Crown misses its payment (Treasury −15, Late payments +12)._ · `silver_summons/pay_ok/c5`
   - **Result:** "Thank you. Pick your people carefully. Somebody out there knows the route."
   - **Effects:** sets `silver_accepted`; adds contract The Crown's Last Silver (`silver_convoy`)
 
@@ -1464,7 +1464,7 @@ Also set on some of these routes, read by nothing later: `fenn_pay`, `fenn_route
 
 > "Everyone is being squeezed this year, including me. Two hundred and twenty."
 
-- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers._ · `silver_summons/pay_fail/c5`
+- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers. Failure: the Crown misses its payment (Treasury −15, Late payments +12)._ · `silver_summons/pay_fail/c5`
   - **Result:** "Thank you. Pick your people carefully. Somebody out there knows the route."
   - **Effects:** sets `silver_accepted`; adds contract The Crown's Last Silver (`silver_convoy`)
 
@@ -1484,7 +1484,7 @@ Also set on some of these routes, read by nothing later: `fenn_pay`, `fenn_route
 
 > "Two hundred and twenty silver. It comes out of what's left after the payment, and there isn't much left."
 
-- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers._ · `silver_summons/pay/c5`
+- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers. Failure: the Crown misses its payment (Treasury −15, Late payments +12)._ · `silver_summons/pay/c5`
   - **Result:** "Thank you. Pick your people carefully. Somebody out there knows the route."
   - **Effects:** sets `silver_accepted`; adds contract The Crown's Last Silver (`silver_convoy`)
 
@@ -1497,7 +1497,7 @@ Also set on some of these routes, read by nothing later: `fenn_pay`, `fenn_route
 
 > "My clerks know the route. So does the guard captain, and so does Vorn, because the bank insists on knowing everything. If someone wanted to rob it, they'd try the ford at Wenmouth. You can't see that stretch of road from either bank."
 
-- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers._ · `silver_summons/route/c5`
+- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers. Failure: the Crown misses its payment (Treasury −15, Late payments +12)._ · `silver_summons/route/c5`
   - **Result:** "Thank you. Pick your people carefully. Somebody out there knows the route."
   - **Effects:** sets `silver_accepted`; adds contract The Crown's Last Silver (`silver_convoy`)
 
@@ -1524,7 +1524,7 @@ Also set on some of these routes, read by nothing later: `fenn_pay`, `fenn_route
 
 > "Everyone is being squeezed this year, including me. Two hundred and twenty."
 
-- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers._ · `silver_summons/pay_fail/c5`
+- **You choose:** Accept the commission · _Treasury +3. Adds "The Crown's Last Silver". Fenn's tip reveals one of its dangers. Failure: the Crown misses its payment (Treasury −15, Late payments +12)._ · `silver_summons/pay_fail/c5`
   - **Result:** "Thank you. Pick your people carefully. Somebody out there knows the route."
   - **Effects:** sets `silver_accepted`; adds contract The Crown's Last Silver (`silver_convoy`)
 
@@ -1688,7 +1688,7 @@ Also set on some of these routes, read by nothing later: `fenn_haggled`, `fenn_p
   - scene The Last Tapestry (`fenn_tapestry`)
     - text at `root`: [IF silver_delivered]  "You did us a great service with the silver. I'm sorry to ask for another."  [IF silver_lost]  "You'll know we missed the payment. The bank has frozen the Crown's accounts on Quay Street, so I can't pay my own clerks."  [IF hobbs_skim_proved]  "I gave the silver to Hobb & Daughters last time. Thanks to you, they paid back what went …
   - scene The Family Silver (`aske_plate`) (thread: The Fourteen)
-    - text at `root`: [IF silver_lost]  Since the Crown missed its payment, the bank has started listing what it's owed. They could reach my castle at Aske any day."  [ELSE]  The bank is listing what it will take if the Crown ever misses a payment. They reach my castle at Aske next month."  [END]
+    - text at `root`: [IF silver_lost]  Since the Crown missed its payment, the bank has started listing what it's owed. They could reach my castle at Aske any day."  [ELSE]  The bank is listing what it will take if the Crown ever misses a payment. They could reach my castle at Aske any day."  [END]
   - scene Half a Year (`act1_slice_end`)
     - text at `root`: [IF silver_delivered]  The Crown's silver reached Port Anselm, and the realm has a few more months of grace. In the Treasury, people know your guild's name now.  [IF silver_lost]  The Crown's silver never reached the coast. The realm has defaulted for the first time, and Ostrander's factors are walking the city with lists.  [ELSE]  The Crown's silver went…
   - codex "The Treaty of Cassel" (`the_treaty`)
@@ -1701,7 +1701,7 @@ Also set on some of these routes, read by nothing later: `fenn_haggled`, `fenn_p
 
 ### 1.3 The Crown's Payment Day (`quarter_day`)
 
-Story beat · src/engine/data/events.ts:437 · **When:** Weeks 9–18; after Summoned to the Treasury (`silver_summons`); when (silver_delivered or silver_lost or silver_declined); 70% a week inside the window.
+Story beat · src/engine/data/events.ts:442 · **When:** Weeks 9–18; after Summoned to the Treasury (`silver_summons`); when (silver_delivered or silver_lost or silver_declined); 70% a week inside the window.
 
 **Reads:** `ostranders_open`, `silver_abandoned`, `silver_declined`, `silver_delivered`, `silver_lost`, `vorn_honest`, `vorn_misled`, `vorn_told`.
 
@@ -1854,7 +1854,7 @@ Story beat · src/engine/data/events.ts:437 · **When:** Weeks 9–18; after Sum
   - scene The Collectors on the River Steps (`coop_cart`) (thread: The backers)
     - text at `root`: [IF ostranders_open]  "I know you take the bank's work too," she says.  [END]
   - scene The Co-op's Meeting (`coop_meeting`) (thread: The backers)
-    - choice "Leave the meeting": [IF ostranders_open]  Nan tells the room the guild has gone over to the bank.  [ELSE]  Nan tells the room the guild has forgotten who paid for it.  [END]
+    - choice "Leave the meeting": [IF ostranders_open]  Nan tells the room the guild has gone over to the bank.  [ELSE]  Nan tells the room the guild has forgotten that the co-op paid for its license.  [END]
   - scene Coster's Page (`coster_page`) (thread: The lender)
     - choice "Sell it to Vorn" at `root` shown only if ostranders_open
   - scene The Bank's Gift (`brune_donation`) (thread: Saint Oda's)
@@ -1899,7 +1899,7 @@ Story beat · src/engine/data/cast.ts:486 · **When:** Weeks 15–20; after The 
 
 **Path 1.4A.1** · sets no fact; adds `last_tapestry` · 1 route
 
-- **You choose:** We'll take it. · _Adds the story contract "The Treasury's Last Tapestry". Success: Treasury +8, Late payments −3._ · `fenn_tapestry/root/c1`
+- **You choose:** We'll take it. · _Adds the story contract "The Treasury's Last Tapestry". Success: Treasury +8, Late payments −3. Failure: Treasury −6._ · `fenn_tapestry/root/c1`
   - **Result:** "Thank you. Please don't let them fold it. It's very old."
   - **Effects:** adds contract The Treasury's Last Tapestry (`last_tapestry`)
 
@@ -1911,7 +1911,7 @@ Story beat · src/engine/data/cast.ts:486 · **When:** Weeks 15–20; after The 
 **Path 1.4A.2** · sets `tapestry_bought` · 1 route
 
 - **You choose:** Pay the Crown 150 and hang the tapestry here · _−150 silver. It hangs in your hall. Treasury +6, Renown +2._ · `fenn_tapestry/root/c2`
-  - **Result:** It takes four of your people to hang it in the hall. Fenn comes to see it the next week.
+  - **Result:** "It's a third of what the merchant offered," Fenn says, "but it stays in Varrow, and nobody has to carry it." It takes four of your people to hang it in the hall.
   - **Effects:** sets `tapestry_bought`
 
 **Path 1.4A.3** · sets no fact · 1 route
@@ -1933,7 +1933,7 @@ Story beat · src/engine/data/cast.ts:486 · **When:** Weeks 15–20; after The 
 
 **Path 1.4B.1** · sets no fact; adds `last_tapestry` · 1 route
 
-- **You choose:** We'll take it. · _Adds the story contract "The Treasury's Last Tapestry". Success: Treasury +8, Late payments −3._ · `fenn_tapestry/root/c1`
+- **You choose:** We'll take it. · _Adds the story contract "The Treasury's Last Tapestry". Success: Treasury +8, Late payments −3. Failure: Treasury −6._ · `fenn_tapestry/root/c1`
   - **Result:** "Thank you. Please don't let them fold it. It's very old."
   - **Effects:** adds contract The Treasury's Last Tapestry (`last_tapestry`)
 
@@ -1945,7 +1945,7 @@ Story beat · src/engine/data/cast.ts:486 · **When:** Weeks 15–20; after The 
 **Path 1.4B.2** · sets `tapestry_bought` · 1 route
 
 - **You choose:** Pay the Crown 150 and hang the tapestry here · _−150 silver. It hangs in your hall. Treasury +6, Renown +2._ · `fenn_tapestry/root/c2`
-  - **Result:** It takes four of your people to hang it in the hall. Fenn comes to see it the next week.
+  - **Result:** "It's a third of what the merchant offered," Fenn says, "but it stays in Varrow, and nobody has to carry it." It takes four of your people to hang it in the hall.
   - **Effects:** sets `tapestry_bought`
 
 **Path 1.4B.3** · sets no fact · 1 route
@@ -1967,7 +1967,7 @@ Story beat · src/engine/data/cast.ts:486 · **When:** Weeks 15–20; after The 
 
 **Path 1.4C.1** · sets no fact; adds `last_tapestry` · 1 route
 
-- **You choose:** We'll take it. · _Adds the story contract "The Treasury's Last Tapestry". Success: Treasury +8, Late payments −3._ · `fenn_tapestry/root/c1`
+- **You choose:** We'll take it. · _Adds the story contract "The Treasury's Last Tapestry". Success: Treasury +8, Late payments −3. Failure: Treasury −6._ · `fenn_tapestry/root/c1`
   - **Result:** "Thank you. Please don't let them fold it. It's very old."
   - **Effects:** adds contract The Treasury's Last Tapestry (`last_tapestry`)
 
@@ -1979,7 +1979,7 @@ Story beat · src/engine/data/cast.ts:486 · **When:** Weeks 15–20; after The 
 **Path 1.4C.2** · sets `tapestry_bought` · 1 route
 
 - **You choose:** Pay the Crown 150 and hang the tapestry here · _−150 silver. It hangs in your hall. Treasury +6, Renown +2._ · `fenn_tapestry/root/c2`
-  - **Result:** It takes four of your people to hang it in the hall. Fenn comes to see it the next week.
+  - **Result:** "It's a third of what the merchant offered," Fenn says, "but it stays in Varrow, and nobody has to carry it." It takes four of your people to hang it in the hall.
   - **Effects:** sets `tapestry_bought`
 
 **Path 1.4C.3** · sets no fact · 1 route
@@ -2001,7 +2001,7 @@ Story beat · src/engine/data/cast.ts:486 · **When:** Weeks 15–20; after The 
 
 **Path 1.4D.1** · sets no fact; adds `last_tapestry` · 1 route
 
-- **You choose:** We'll take it. · _Adds the story contract "The Treasury's Last Tapestry". Success: Treasury +8, Late payments −3._ · `fenn_tapestry/root/c1`
+- **You choose:** We'll take it. · _Adds the story contract "The Treasury's Last Tapestry". Success: Treasury +8, Late payments −3. Failure: Treasury −6._ · `fenn_tapestry/root/c1`
   - **Result:** "Thank you. Please don't let them fold it. It's very old."
   - **Effects:** adds contract The Treasury's Last Tapestry (`last_tapestry`)
 
@@ -2013,7 +2013,7 @@ Story beat · src/engine/data/cast.ts:486 · **When:** Weeks 15–20; after The 
 **Path 1.4D.2** · sets `tapestry_bought` · 1 route
 
 - **You choose:** Pay the Crown 150 and hang the tapestry here · _−150 silver. It hangs in your hall. Treasury +6, Renown +2._ · `fenn_tapestry/root/c2`
-  - **Result:** It takes four of your people to hang it in the hall. Fenn comes to see it the next week.
+  - **Result:** "It's a third of what the merchant offered," Fenn says, "but it stays in Varrow, and nobody has to carry it." It takes four of your people to hang it in the hall.
   - **Effects:** sets `tapestry_bought`
 
 **Path 1.4D.3** · sets no fact · 1 route
@@ -2029,7 +2029,7 @@ Story beat · src/engine/data/cast.ts:486 · **When:** Weeks 15–20; after The 
   - Jory "j_tapestry" (`j_tapestry`)
     - when: tapestry_bought
   - expedition line "expedition line tapestry_bought_hall" (`tapestry_bought_hall`)
-    - trip line at setout: "The squad leaves under the Siege of Carrow, which hangs in the hall. The guild lent the Crown 150 silver against it."
+    - trip line at setout: "The squad leaves under the Siege of Carrow, which hangs in the hall. The guild bought it from the Crown for 150 silver."
 - `tapestry_lost` changes:
   - scene Half a Year (`act1_slice_end`)
     - reads it in code the export cannot show as text (see the scene source)
@@ -2043,7 +2043,7 @@ Story beat · src/engine/data/cast.ts:486 · **When:** Weeks 15–20; after The 
 
 ### 1.5 Half a Year (`act1_slice_end`)
 
-Story beat · src/engine/data/events.ts:490 · **When:** Weeks 22–26; after The Crown's Payment Day (`quarter_day`), The Last Tapestry (`fenn_tapestry`), The Family Silver (`aske_plate`); when not HALF_YEAR_JOBS.some((t) => board.some((c) => c.templateId is t) or missions.some((m) => m.contract.templateId is t and not m.report)); 60% a week inside the window.
+Story beat · src/engine/data/events.ts:495 · **When:** Weeks 22–26; after The Crown's Payment Day (`quarter_day`), The Last Tapestry (`fenn_tapestry`), The Family Silver (`aske_plate`); when week >= 32 or not openHalfYearJobs(s).length; 60% a week inside the window.
 
 **Reads:** `silver_delivered`, `silver_lost`.
 
@@ -2102,7 +2102,7 @@ Story beat · src/engine/data/events.ts:490 · **When:** Weeks 22–26; after Th
 
 ### 1.6 The Treasury Audits (`audit`)
 
-Follow-up (random draw) · src/engine/data/events.ts:709 · **When:** when heat >= 30; random draw, weight 4; not again for 6 weeks.
+Follow-up (random draw) · src/engine/data/events.ts:716 · **When:** when heat >= 30; random draw, weight 4; not again for 6 weeks.
 
 #### 1.6 any earlier choices
 
@@ -2134,7 +2134,7 @@ Follow-up (random draw) · src/engine/data/events.ts:709 · **When:** when heat 
 
 ### 1.7 A Letter from Fenn (`fenn_letter`)
 
-Follow-up (random draw) · src/engine/data/cast.ts:753 · **When:** when scene bread_riot has happened and scene silver_summons has happened; needs alive: Lord Treasurer Aubrey Fenn; random draw, weight 2; fires once.
+Follow-up (random draw) · src/engine/data/cast.ts:756 · **When:** when scene bread_riot has happened and scene silver_summons has happened; needs alive: Lord Treasurer Aubrey Fenn; random draw, weight 2; fires once.
 
 **Reads:** `riot_broken`, `riot_fed`, `riot_held`.
 
@@ -2299,7 +2299,7 @@ Factor Maelis Vorn. Scenes in order: `ostrander_agent` → `vorn_board` → `ban
 
 ### 2.1 A Visitor from Ostrander's (`ostrander_agent`)
 
-Story beat · src/engine/data/events.ts:178 · **When:** Weeks 2–3; needs alive: Factor Maelis Vorn, Marta Hobb; 60% a week inside the window.
+Story beat · src/engine/data/events.ts:183 · **When:** Weeks 2–3; needs alive: Factor Maelis Vorn, Marta Hobb; 60% a week inside the window.
 
 **Reads:** `vorn_q_hobbs`, `vorn_q_people`, `vorn_q_want`, `vorn_slip`.
 
@@ -3981,7 +3981,7 @@ Also set on some of these routes, read by nothing later: `vorn_q_hobbs`.
   - scene The Crown's Payment Day (`quarter_day`) (thread: The Crown's silver)
     - choice "Offer the bank your services": [IF ostranders_open]  Ostrander's +8, Lower Town −6  [ELSE]  Ostrander's +8, Lower Town −6. Unlocks bank contracts.  [END]
   - scene The Co-op's Meeting (`coop_meeting`) (thread: The backers)
-    - choice "Leave the meeting": [IF ostranders_open]  Nan tells the room the guild has gone over to the bank.  [ELSE]  Nan tells the room the guild has forgotten who paid for it.  [END]
+    - choice "Leave the meeting": [IF ostranders_open]  Nan tells the room the guild has gone over to the bank.  [ELSE]  Nan tells the room the guild has forgotten that the co-op paid for its license.  [END]
   - scene Coster's Page (`coster_page`) (thread: The lender)
     - choice "Sell it to Vorn" at `root` shown only if ostranders_open
   - scene The Bank's Gift (`brune_donation`) (thread: Saint Oda's)
@@ -4115,7 +4115,9 @@ Story beat · src/engine/data/cast.ts:311 · **When:** Weeks 8–14; after A Vis
 
 ### 2.3 An Offer from the Bank (`bank_offer`)
 
-Follow-up (random draw) · src/engine/data/events.ts:765 · **When:** when ostranders standing >= 15 and (loans[0].principal ?? 0) >= 200; needs alive: Factor Maelis Vorn; random draw, weight 1.5; not again for 12 weeks.
+Follow-up (random draw) · src/engine/data/events.ts:772 · **When:** when ostranders standing >= 15 and (loans[0].principal ?? 0) >= 200 and not bank_paid_loan; needs alive: Factor Maelis Vorn; random draw, weight 1.5; not again for 12 weeks.
+
+**Reads:** `bank_paid_loan`.
 
 **Story jobs open when it fired** (of 20 firings in 400 explorer games): `aske_plate` on the board 0, on the road 2; `silver_convoy` on the board 0, on the road 1. A scene whose text or choices assume a job is waiting on the board, or already done, should check where it is.
 
@@ -4123,7 +4125,7 @@ Follow-up (random draw) · src/engine/data/events.ts:765 · **When:** when ostra
 
 *Opening, Factor Vorn:*
 
-> Vorn offers to buy part of your loan. The bank would pay off 200 silver of it. In return, she says, the bank would expect "first call" on your time: its jobs would come before anyone else's.
+> Vorn offers to pay 200 silver of your loan to the lender. In return, she says, the bank would expect "first call" on your time: its jobs would come before anyone else's.
 
 2 routes, 2 outcomes.
 
@@ -4504,8 +4506,8 @@ Follow-up (random draw) · src/engine/data/cast.ts:683 · **When:** when coster_
 
 **Path 3.3A.1** · sets `coster_squeezed` · 2 routes
 
-- **You choose:** Lean on him · _Loan −150. Lender −3, Heat +3. Coster will never forgive you._ · `coster_page/root/c1`
-  - **Result:** You show him the page at his own counting table. He takes out a pen and reduces your note by a hundred and fifty silver.
+- **You choose:** Lean on him · _[IF (loans[0].principal ?? 0) > 0] Loan −150 [ELSE] +150 silver [END]. Lender −3, Heat +3. Coster turns against you for good._ · `coster_page/root/c1`
+  - **Result:** [IF (loans[0].principal ?? 0) > 0] You show him the page at his own counting table. He takes out a pen and reduces your note by a hundred and fifty silver. [ELSE] You show him the page at his own counting table. He counts a hundred and fifty silver out of his own strongbox. [END]
   - **Effects:** sets `coster_squeezed`
 
 *Route 2:*
@@ -4530,8 +4532,8 @@ Follow-up (random draw) · src/engine/data/cast.ts:683 · **When:** when coster_
 
 **Path 3.3B.1** · sets `coster_squeezed` · 1 route
 
-- **You choose:** Lean on him · _Loan −150. Lender −3, Heat +3. Coster will never forgive you._ · `coster_page/root/c1`
-  - **Result:** You show him the page at his own counting table. He takes out a pen and reduces your note by a hundred and fifty silver.
+- **You choose:** Lean on him · _[IF (loans[0].principal ?? 0) > 0] Loan −150 [ELSE] +150 silver [END]. Lender −3, Heat +3. Coster turns against you for good._ · `coster_page/root/c1`
+  - **Result:** [IF (loans[0].principal ?? 0) > 0] You show him the page at his own counting table. He takes out a pen and reduces your note by a hundred and fifty silver. [ELSE] You show him the page at his own counting table. He counts a hundred and fifty silver out of his own strongbox. [END]
   - **Effects:** sets `coster_squeezed`
 
 **Path 3.3B.2** · sets `coster_exposed` · 1 route
@@ -4592,7 +4594,7 @@ Marta and Isbet Hobb. Scenes in order: `hobbs_arrive` → `isbet_kettle` → `ma
 
 ### 4.1 Hobb & Daughters (`hobbs_arrive`)
 
-Story beat · src/engine/data/events.ts:258 · **When:** Weeks 4–6; after A Visitor from Ostrander's (`ostrander_agent`); needs alive: Marta Hobb, Isbet Hobb; 50% a week inside the window.
+Story beat · src/engine/data/events.ts:263 · **When:** Weeks 4–6; after A Visitor from Ostrander's (`ostrander_agent`); needs alive: Marta Hobb, Isbet Hobb; 50% a week inside the window.
 
 **Story jobs open when it fired** (of 400 firings in 400 explorer games): `false_weights` on the board 74, on the road 0. A scene whose text or choices assume a job is waiting on the board, or already done, should check where it is.
 
@@ -4840,6 +4842,7 @@ Story beat · src/engine/data/cast.ts:413 · **When:** Weeks 12–16; after Hobb
   - expedition line "expedition line hobbs_isbet_runs" (`hobbs_isbet_runs`)
     - trip line at arrive (varrow): "Isbet Hobb has run Hobb & Daughters since her mother, Marta, died in the war with the guild. Her crews still leave most of the guild's river work alone, as she agreed at the Copper Kettle."
   - rules in `src/engine/economy/board.ts`
+  - rules in `src/engine/rivals/war.ts`
 
 ### 4.3 A Cake from Hobb & Daughters (`marta_cake`)
 
@@ -4959,7 +4962,7 @@ Dagny Fell, Porters' Fraternity. Scenes in order: `bread_riot` → `dagny_brothe
 
 ### 5.1 Bread and Stones (`bread_riot`)
 
-Story beat · src/engine/data/events.ts:309 · **When:** Weeks 5–7; when unrest clock >= 31 or week >= 7; needs alive: Dagny Fell; 45% a week inside the window.
+Story beat · src/engine/data/events.ts:314 · **When:** Weeks 5–7; when unrest clock >= 31 or week >= 7; needs alive: Dagny Fell; 45% a week inside the window.
 
 **Story jobs open when it fired** (of 400 firings in 400 explorer games): `false_weights` on the board 47, on the road 0. A scene whose text or choices assume a job is waiting on the board, or already done, should check where it is.
 
@@ -5044,7 +5047,7 @@ Story beat · src/engine/data/events.ts:309 · **When:** Weeks 5–7; when unres
 
 > The bread market is packed. Someone throws a stone at your people. The crowd pushes forward.
 
-- **You choose:** Hold the line without drawing blood · _Endurance check. Success: Unrest −2, Treasury +3. Failure: someone is hurt, Unrest +2._ (endurance check, difficulty 9, passed) · `bread_riot/square/c1`
+- **You choose:** Hold the line without drawing blood · _Endurance check. Success: Unrest −2, Treasury +3. Failure: someone is hurt, porters are hurt clearing the square, Unrest +2._ (endurance check, difficulty 9, passed) · `bread_riot/square/c1`
   - **Result:** Your people lock shields and take the shoving until the crowd goes home. No one is hurt. The porters respect you for it.
   - **Effects:** sets `riot_held`
 
@@ -5057,8 +5060,8 @@ Story beat · src/engine/data/events.ts:309 · **When:** Weeks 5–7; when unres
 
 > The bread market is packed. Someone throws a stone at your people. The crowd pushes forward.
 
-- **You choose:** Hold the line without drawing blood · _Endurance check. Success: Unrest −2, Treasury +3. Failure: someone is hurt, Unrest +2._ (endurance check, difficulty 9, failed) · `bread_riot/square/c1`
-  - **Result:** The line gives way. One of your people is trampled before you get the crowd under control.
+- **You choose:** Hold the line without drawing blood · _Endurance check. Success: Unrest −2, Treasury +3. Failure: someone is hurt, porters are hurt clearing the square, Unrest +2._ (endurance check, difficulty 9, failed) · `bread_riot/square/c1`
+  - **Result:** The line gives way. One of your people is trampled, and the rest clear the square with cudgels. Porters are hurt.
   - **Effects:** sets `riot_broken`
 
 *Route 2:*
@@ -5117,13 +5120,13 @@ Story beat · src/engine/data/events.ts:309 · **When:** Weeks 5–7; when unres
     - text at `root`: [IF metDagny(s)]  "I hate asking for help. I'm asking."[IF dagny_friend] "You helped us with the bread. I'm hoping you'll help again." [END]  [IF riot_held]  "Your people held the line in the bread market without hurting anyone. The porters noticed. That's why I'm asking you."  [IF riot_broken]  "Porters got hurt when your people cleared the bread market …
 - `riot_broken` changes:
   - scene The Co-op's Money (`coop_box`) (thread: The backers)
-    - text at `root`: [IF riot_broken]  "Some of them were in the crowd you broke up at the bread market."  [END]
+    - text at `root`: [IF riot_broken]  "Some of them were in the crowd you cleared out of the bread market."  [END]
   - scene Under the Chain (`pask_chain`) (thread: The Mudlarks)
     - text at `why`: [IF riot_fed]  "Who fed the Lower Town when the levy came in? People down here remember that."  [IF riot_broken]  "Who cleared the bread market for the Treasury? A guild like that can stomach a little smuggling."  [ELSE]  "Who else is new in town and short of money?"  [END]
   - scene Dagny Asks (`dagny_brother`)
     - text at `root`: [IF metDagny(s)]  "I hate asking for help. I'm asking."[IF dagny_friend] "You helped us with the bread. I'm hoping you'll help again." [END]  [IF riot_held]  "Your people held the line in the bread market without hurting anyone. The porters noticed. That's why I'm asking you."  [IF riot_broken]  "Porters got hurt when your people cleared the bread market …
   - scene A Debt on Tallow Street (`orme_debt`) (thread: The backers)
-    - text at `root`: [IF riot_broken]  Varley was in the crowd your people broke up at the bread market.  [END]
+    - text at `root`: [IF riot_broken]  Varley was in the crowd your people cleared out of the bread market.  [END]
   - scene A Letter from Fenn (`fenn_letter`) (thread: The Crown's silver)
     - text at `root`: [IF riot_broken]  "My clerk tells me you cleared the bread market for us. I'm grateful, and I'm sorry it had to be your people. The Lower Town will remember it. So will I."  [IF riot_held]  "My clerk tells me you held the bread market without bloodshed. I have spent six years telling the city council that was possible. Thank you."  [IF riot_fed]  "I hear …
   - expedition line "expedition line riot_broken_street" (`riot_broken_street`)
@@ -5134,11 +5137,11 @@ Story beat · src/engine/data/events.ts:309 · **When:** Weeks 5–7; when unres
     - trip line at setout (pellam, varrow): "The Lower Town is close to rioting again. People there remember that the guild broke up the bread riot."
 - `riot_fed` changes:
   - scene The Co-op's Money (`coop_box`) (thread: The backers)
-    - text at `root`: [IF riot_fed]  "Feeding people at the bread riot helped."  [ELSE]  [IF riot_broken] "Some of them were in the crowd you broke up at the bread market." [END]  [END]
+    - text at `root`: [IF riot_fed]  "Feeding people at the bread riot helped."  [ELSE]  [IF riot_broken] "Some of them were in the crowd you cleared out of the bread market." [END]  [END]
   - scene Under the Chain (`pask_chain`) (thread: The Mudlarks)
     - text at `why`: [IF riot_fed]  "Who fed the Lower Town when the levy came in? People down here remember that."  [IF riot_broken]  "Who cleared the bread market for the Treasury? A guild like that can stomach a little smuggling."  [ELSE]  "Who else is new in town and short of money?"  [END]
   - scene A Debt on Tallow Street (`orme_debt`) (thread: The backers)
-    - text at `root`: [IF riot_fed]  Varley was in the crowd your guild fed at the bread riot.  [ELSE]  [IF riot_broken] Varley was in the crowd your people broke up at the bread market. [END]  [END]
+    - text at `root`: [IF riot_fed]  Varley was in the crowd your guild fed at the bread riot.  [ELSE]  [IF riot_broken] Varley was in the crowd your people cleared out of the bread market. [END]  [END]
   - scene A Letter from Fenn (`fenn_letter`) (thread: The Crown's silver)
     - text at `root`: [IF riot_broken]  "My clerk tells me you cleared the bread market for us. I'm grateful, and I'm sorry it had to be your people. The Lower Town will remember it. So will I."  [IF riot_held]  "My clerk tells me you held the bread market without bloodshed. I have spent six years telling the city council that was possible. Thank you."  [IF riot_fed]  "I hear …
   - expedition line "expedition line riot_fed_street" (`riot_fed_street`)
@@ -5183,13 +5186,13 @@ Story beat · src/engine/data/cast.ts:355 · **When:** Weeks 11–15; after Brea
 
 **Path 5.2A.1** · sets `met_dagny`; adds `ansel_chain` · 2 routes
 
-- **You choose:** We'll get him out. · _Adds the story contract "Ansel Fell at the Chain". Success: Lower Town +10, and Dagny sends you news from the docks._ · `dagny_brother/root/c1`
+- **You choose:** We'll get him out. · _Adds the story contract "Ansel Fell at the Chain". Success: Lower Town +10, Ostrander's −4, and Dagny sends you news from the docks. Failure: Lower Town −4._ · `dagny_brother/root/c1`
   - **Result:** [IF (not metDagny(s) and not riot_held)] "Right. Get him out and we're square." [ELSE] "Right. I owe you." [END]
   - **Effects:** sets `met_dagny`; adds contract Ansel Fell at the Chain (`ansel_chain`)
 
 *Route 2:*
 
-- **You choose:** Get him out, and ask Wenna Pask about the chain-house · _Adds the contract and reveals one of its dangers. Mudlarks +3. Success: Lower Town +10, and Dagny sends you news from the docks._ (shown only if pask_deal) · `dagny_brother/root/c2`
+- **You choose:** Get him out, and ask Wenna Pask about the chain-house · _Adds the contract and reveals one of its dangers. Mudlarks +3. Success: Lower Town +10, Ostrander's −4, and Dagny sends you news from the docks. Failure: Lower Town −4._ (shown only if pask_deal) · `dagny_brother/root/c2`
   - **Result:** Two of Pask's cousins have been held in the chain-house. She draws you a plan of it.
   - **Effects:** sets `met_dagny`; adds contract Ansel Fell at the Chain (`ansel_chain`)
 
@@ -5226,13 +5229,13 @@ Story beat · src/engine/data/cast.ts:355 · **When:** Weeks 11–15; after Brea
 
 **Path 5.2B.1** · sets `met_dagny`; adds `ansel_chain` · 2 routes
 
-- **You choose:** We'll get him out. · _Adds the story contract "Ansel Fell at the Chain". Success: Lower Town +10, and Dagny sends you news from the docks._ · `dagny_brother/root/c1`
+- **You choose:** We'll get him out. · _Adds the story contract "Ansel Fell at the Chain". Success: Lower Town +10, Ostrander's −4, and Dagny sends you news from the docks. Failure: Lower Town −4._ · `dagny_brother/root/c1`
   - **Result:** [IF (not metDagny(s) and not riot_held)] "Right. Get him out and we're square." [ELSE] "Right. I owe you." [END]
   - **Effects:** sets `met_dagny`; adds contract Ansel Fell at the Chain (`ansel_chain`)
 
 *Route 2:*
 
-- **You choose:** Get him out, and ask Wenna Pask about the chain-house · _Adds the contract and reveals one of its dangers. Mudlarks +3. Success: Lower Town +10, and Dagny sends you news from the docks._ (shown only if pask_deal) · `dagny_brother/root/c2`
+- **You choose:** Get him out, and ask Wenna Pask about the chain-house · _Adds the contract and reveals one of its dangers. Mudlarks +3. Success: Lower Town +10, Ostrander's −4, and Dagny sends you news from the docks. Failure: Lower Town −4._ (shown only if pask_deal) · `dagny_brother/root/c2`
   - **Result:** Two of Pask's cousins have been held in the chain-house. She draws you a plan of it.
   - **Effects:** sets `met_dagny`; adds contract Ansel Fell at the Chain (`ansel_chain`)
 
@@ -5269,13 +5272,13 @@ Story beat · src/engine/data/cast.ts:355 · **When:** Weeks 11–15; after Brea
 
 **Path 5.2C.1** · sets `met_dagny`; adds `ansel_chain` · 2 routes
 
-- **You choose:** We'll get him out. · _Adds the story contract "Ansel Fell at the Chain". Success: Lower Town +10, and Dagny sends you news from the docks._ · `dagny_brother/root/c1`
+- **You choose:** We'll get him out. · _Adds the story contract "Ansel Fell at the Chain". Success: Lower Town +10, Ostrander's −4, and Dagny sends you news from the docks. Failure: Lower Town −4._ · `dagny_brother/root/c1`
   - **Result:** "Right. I owe you."
   - **Effects:** sets `met_dagny`; adds contract Ansel Fell at the Chain (`ansel_chain`)
 
 *Route 2:*
 
-- **You choose:** Get him out, and ask Wenna Pask about the chain-house · _Adds the contract and reveals one of its dangers. Mudlarks +3. Success: Lower Town +10, and Dagny sends you news from the docks._ (shown only if pask_deal) · `dagny_brother/root/c2`
+- **You choose:** Get him out, and ask Wenna Pask about the chain-house · _Adds the contract and reveals one of its dangers. Mudlarks +3. Success: Lower Town +10, Ostrander's −4, and Dagny sends you news from the docks. Failure: Lower Town −4._ (shown only if pask_deal) · `dagny_brother/root/c2`
   - **Result:** Two of Pask's cousins have been held in the chain-house. She draws you a plan of it.
   - **Effects:** sets `met_dagny`; adds contract Ansel Fell at the Chain (`ansel_chain`)
 
@@ -5312,13 +5315,13 @@ Story beat · src/engine/data/cast.ts:355 · **When:** Weeks 11–15; after Brea
 
 **Path 5.2D.1** · sets `met_dagny`; adds `ansel_chain` · 2 routes
 
-- **You choose:** We'll get him out. · _Adds the story contract "Ansel Fell at the Chain". Success: Lower Town +10, and Dagny sends you news from the docks._ · `dagny_brother/root/c1`
+- **You choose:** We'll get him out. · _Adds the story contract "Ansel Fell at the Chain". Success: Lower Town +10, Ostrander's −4, and Dagny sends you news from the docks. Failure: Lower Town −4._ · `dagny_brother/root/c1`
   - **Result:** [IF (not metDagny(s) and not riot_held)] "Right. Get him out and we're square." [ELSE] "Right. I owe you." [END]
   - **Effects:** sets `met_dagny`; adds contract Ansel Fell at the Chain (`ansel_chain`)
 
 *Route 2:*
 
-- **You choose:** Get him out, and ask Wenna Pask about the chain-house · _Adds the contract and reveals one of its dangers. Mudlarks +3. Success: Lower Town +10, and Dagny sends you news from the docks._ (shown only if pask_deal) · `dagny_brother/root/c2`
+- **You choose:** Get him out, and ask Wenna Pask about the chain-house · _Adds the contract and reveals one of its dangers. Mudlarks +3. Success: Lower Town +10, Ostrander's −4, and Dagny sends you news from the docks. Failure: Lower Town −4._ (shown only if pask_deal) · `dagny_brother/root/c2`
   - **Result:** Two of Pask's cousins have been held in the chain-house. She draws you a plan of it.
   - **Effects:** sets `met_dagny`; adds contract Ansel Fell at the Chain (`ansel_chain`)
 
@@ -5378,7 +5381,7 @@ Story beat · src/engine/data/cast.ts:355 · **When:** Weeks 11–15; after Brea
 
 ### 5.3 Word from the Docks (`dagny_tip`)
 
-Follow-up (random draw) · src/engine/data/events.ts:675 · **When:** when (dagny_contact or ansel_freed); needs alive: Dagny Fell; random draw, weight 2; not again for 6 weeks.
+Follow-up (random draw) · src/engine/data/events.ts:682 · **When:** when (dagny_contact or ansel_freed); needs alive: Dagny Fell; random draw, weight 2; not again for 6 weeks.
 
 **Reads:** `ansel_freed`, `dagny_contact`.
 
@@ -5865,7 +5868,7 @@ Story beat · src/engine/data/cast.ts:222 · **When:** Weeks 6–10; needs alive
 
 ### 6.2 A Mudlark Informant (`informant`)
 
-Follow-up (random draw) · src/engine/data/events.ts:687 · **When:** random draw, weight 2; not again for 4 weeks.
+Follow-up (random draw) · src/engine/data/events.ts:694 · **When:** random draw, weight 2; not again for 4 weeks.
 
 **Names a character who can leave play, without listing them in `npcs`:**
 - checked: Marta Hobb in root/Send her off result ("She goes to sell it to someone else, perhaps Marta Hobb.")
@@ -6085,7 +6088,7 @@ Story beat · src/engine/data/cast.ts:262 · **When:** Weeks 8–11; needs alive
 
 ### 7.2 Saint Oda's Feast (`festival`)
 
-Follow-up (random draw) · src/engine/data/events.ts:753 · **When:** when seasonOf(week) is 'Summer'; random draw, weight 3; not again for 40 weeks.
+Follow-up (random draw) · src/engine/data/events.ts:760 · **When:** when seasonOf(week) is 'Summer'; random draw, weight 3; not again for 40 weeks.
 
 **Story jobs open when it fired** (of 50 firings in 400 explorer games): `silver_convoy` on the board 2, on the road 6; `aske_plate` on the board 3, on the road 4; `last_tapestry` on the board 2, on the road 2; `fever_salts` on the board 1, on the road 2; `ansel_chain` on the board 2, on the road 0. A scene whose text or choices assume a job is waiting on the board, or already done, should check where it is.
 
@@ -6109,7 +6112,7 @@ Follow-up (random draw) · src/engine/data/events.ts:753 · **When:** when seaso
 
 ### 7.3 The Bank's Gift (`brune_donation`)
 
-Follow-up (random draw) · src/engine/data/cast.ts:713 · **When:** when met_oda and ostranders_open and week >= 16; needs alive: Sister Agathe Brune; random draw, weight 2; fires once.
+Follow-up (random draw) · src/engine/data/cast.ts:716 · **When:** when met_oda and ostranders_open and week >= 16; needs alive: Sister Agathe Brune; random draw, weight 2; fires once.
 
 **Reads:** `brune_q_bank`, `met_oda`, `ostranders_open`, `salts_delivered`, `salts_failed`.
 
@@ -6602,7 +6605,7 @@ Story beat · src/engine/data/cast.ts:436 · **When:** Weeks 12–18; needs aliv
 
 ### 9.2 An Assay-Peddler (`peddler`)
 
-Follow-up (random draw) · src/engine/data/events.ts:730 · **When:** random draw, weight 1.5; not again for 8 weeks.
+Follow-up (random draw) · src/engine/data/events.ts:737 · **When:** random draw, weight 1.5; not again for 8 weeks.
 
 **Story jobs open when it fired** (of 112 firings in 400 explorer games): `last_tapestry` on the board 2, on the road 4; `aske_plate` on the board 1, on the road 4; `silver_convoy` on the board 1, on the road 4; `false_weights` on the board 4, on the road 0; `pension_chest` on the board 3, on the road 0; `fever_salts` on the board 1, on the road 1. A scene whose text or choices assume a job is waiting on the board, or already done, should check where it is.
 
@@ -6726,7 +6729,7 @@ Story beat · src/engine/data/cast.ts:527 · **When:** Weeks 17–22; after The 
 
 > An old carriage stops outside the hall. A noblewoman in a mended coat climbs down. Her family is one of the Fourteen, the noble families who founded Varrow.
 >
-> "Honora Aske. Lady Aske, if you like. The bank is listing what it will take if the Crown ever misses a payment. They reach my castle at Aske next month." 
+> "Honora Aske. Lady Aske, if you like. The bank is listing what it will take if the Crown ever misses a payment. They could reach my castle at Aske any day." 
 >
 > "I would like my family's silver to be somewhere else when they arrive. There are two hundred years of it, most of it engraved with our name. I'm told hiding it is illegal. I'm also told you're short of money."
 
@@ -8390,7 +8393,7 @@ The scene does not fire: its trigger ((backedBy('merchant'))) is false here. Tha
 >
 >  "You did give me first call on your people." 
 >
->  [IF riot_broken] Varley was in the crowd your people broke up at the bread market. [END]
+>  [IF riot_broken] Varley was in the crowd your people cleared out of the bread market. [END]
 
 4 routes, 3 outcomes.
 
@@ -8466,7 +8469,7 @@ The scene does not fire: its trigger ((backedBy('merchant'))) is false here. Tha
 >
 >
 >
->  [IF riot_broken] Varley was in the crowd your people broke up at the bread market. [END]
+>  [IF riot_broken] Varley was in the crowd your people cleared out of the bread market. [END]
 
 4 routes, 3 outcomes.
 
@@ -8542,7 +8545,7 @@ The scene does not fire: its trigger ((backedBy('merchant'))) is false here. Tha
 >
 >  "I know you said the license bought me nothing. This job pays." 
 >
->  [IF riot_broken] Varley was in the crowd your people broke up at the bread market. [END]
+>  [IF riot_broken] Varley was in the crowd your people cleared out of the bread market. [END]
 
 4 routes, 3 outcomes.
 
@@ -8841,7 +8844,7 @@ The scene does not fire: its trigger ((opensFor('coop'))) is false here. That is
 >
 > "Our people keep asking me what their money bought," she says. "What do I tell them?"
 >
->  "Some of them were in the crowd you broke up at the bread market."
+>  "Some of them were in the crowd you cleared out of the bread market."
 
 3 routes, 3 outcomes.
 
@@ -9143,7 +9146,7 @@ The scene does not fire: its trigger ((backedBy('coop'))) is false here. That is
 *Route 4:*
 
 - **You choose:** Leave the meeting · _Lower Town −6._ · `coop_meeting/root/c6`
-  - **Result:** Nan tells the room the guild has forgotten who paid for it.
+  - **Result:** Nan tells the room the guild has forgotten that the co-op paid for its license.
 
 #### 11.10E Variant E: backed by Lower Town porters (`coop`), `coop_hire`, not `coop_repaid`, not `coop_snub`, not `coop_stayed_out`, and one of: not `coop_paid`, `coop_stood`, `ostranders_open` / `coop_paid`, not `coop_stood`, `ostranders_open` / not `coop_paid`, `coop_stood`, not `ostranders_open` / `coop_paid`, not `coop_stood`, not `ostranders_open`
 
@@ -9258,7 +9261,7 @@ The scene does not fire: its trigger ((backedBy('coop'))) is false here. That is
 *Route 4:*
 
 - **You choose:** Leave the meeting · _Lower Town −6._ · `coop_meeting/root/c6`
-  - **Result:** Nan tells the room the guild has forgotten who paid for it.
+  - **Result:** Nan tells the room the guild has forgotten that the co-op paid for its license.
 
 #### 11.10H Variant H: backed by Lower Town porters (`coop`), not `coop_hire`, not `coop_repaid`, `coop_snub`, not `coop_stayed_out`, and one of: not `coop_paid`, `coop_stood`, `ostranders_open` / `coop_paid`, not `coop_stood`, `ostranders_open` / not `coop_paid`, `coop_stood`, not `ostranders_open` / `coop_paid`, not `coop_stood`, not `ostranders_open`
 
@@ -9350,7 +9353,7 @@ The scene does not fire: its trigger ((backedBy('coop'))) is false here. That is
 *Route 4:*
 
 - **You choose:** Leave the meeting · _Lower Town −6._ · `coop_meeting/root/c6`
-  - **Result:** Nan tells the room the guild has forgotten who paid for it.
+  - **Result:** Nan tells the room the guild has forgotten that the co-op paid for its license.
 
 ### 11.11 What Started the Fire (`college_note`)
 
@@ -9787,7 +9790,7 @@ Jory Abbot and the members. Scenes in order: `brawl` → `raise` → `homesick` 
 
 ### 12.1 A Tavern Brawl (`brawl`)
 
-Follow-up (random draw) · src/engine/data/events.ts:586 · **When:** picks a member where m.status is 'idle'; random draw, weight 2; not again for 6 weeks.
+Follow-up (random draw) · src/engine/data/events.ts:593 · **When:** picks a member where m.status is 'idle'; random draw, weight 2; not again for 6 weeks.
 
 **Story jobs open when it fired** (of 102 firings in 400 explorer games): `aske_plate` on the board 2, on the road 4; `false_weights` on the board 5, on the road 0; `last_tapestry` on the board 1, on the road 2; `silver_convoy` on the board 1, on the road 1; `ansel_chain` on the board 2, on the road 0; `fever_salts` on the board 0, on the road 1. A scene whose text or choices assume a job is waiting on the board, or already done, should check where it is.
 
@@ -9816,7 +9819,7 @@ Follow-up (random draw) · src/engine/data/events.ts:586 · **When:** picks a me
 
 ### 12.2 A Matter of Wages (`raise`)
 
-Follow-up (random draw) · src/engine/data/events.ts:600 · **When:** picks a member where m.status is 'idle' and (m.traits.includes('greedy') or m.level >= 3); random draw, weight 1.5; not again for 10 weeks.
+Follow-up (random draw) · src/engine/data/events.ts:607 · **When:** picks a member where m.status is 'idle' and (m.traits.includes('greedy') or m.level >= 3); random draw, weight 1.5; not again for 10 weeks.
 
 **Story jobs open when it fired** (of 55 firings in 400 explorer games): `aske_plate` on the board 4, on the road 1; `last_tapestry` on the board 2, on the road 2; `false_weights` on the board 1, on the road 0. A scene whose text or choices assume a job is waiting on the board, or already done, should check where it is.
 
@@ -9850,7 +9853,7 @@ Follow-up (random draw) · src/engine/data/events.ts:600 · **When:** picks a me
 
 ### 12.3 A Letter from Home (`homesick`)
 
-Follow-up (random draw) · src/engine/data/events.ts:626 · **When:** picks a member where m.status is 'idle'; random draw, weight 1.2; not again for 12 weeks.
+Follow-up (random draw) · src/engine/data/events.ts:633 · **When:** picks a member where m.status is 'idle'; random draw, weight 1.2; not again for 12 weeks.
 
 **Story jobs open when it fired** (of 48 firings in 400 explorer games): `aske_plate` on the board 2, on the road 1; `silver_convoy` on the board 0, on the road 2; `ansel_chain` on the board 1, on the road 0; `last_tapestry` on the board 0, on the road 1. A scene whose text or choices assume a job is waiting on the board, or already done, should check where it is.
 
@@ -9879,7 +9882,7 @@ Follow-up (random draw) · src/engine/data/events.ts:626 · **When:** picks a me
 
 ### 12.4 Bad Nights (`nightmares`)
 
-Follow-up (random draw) · src/engine/data/events.ts:639 · **When:** when members.some((m) => m.status is 'dead' and (m.diedWeek ?? -99) >= week - 6); picks a member where m.status is 'idle' and m.missions > 0 and members.some((d) => d.status is 'dead' and (d.diedWeek ?? -99) >= week - 6 and m.joinedWeek <= (d.diedWeek ?? 0)); random draw, weight 3; not again for 8 weeks.
+Follow-up (random draw) · src/engine/data/events.ts:646 · **When:** when members.some((m) => m.status is 'dead' and (m.diedWeek ?? -99) >= week - 6); picks a member where m.status is 'idle' and m.missions > 0 and members.some((d) => d.status is 'dead' and (d.diedWeek ?? -99) >= week - 6 and m.joinedWeek <= (d.diedWeek ?? 0)); random draw, weight 3; not again for 8 weeks.
 
 **Story jobs open when it fired** (of 25 firings in 400 explorer games): `aske_plate` on the board 1, on the road 2; `fever_salts` on the board 1, on the road 0; `silver_convoy` on the board 0, on the road 1; `ansel_chain` on the board 1, on the road 0. A scene whose text or choices assume a job is waiting on the board, or already done, should check where it is.
 
@@ -9908,7 +9911,7 @@ Follow-up (random draw) · src/engine/data/events.ts:639 · **When:** when membe
 
 ### 12.5 A Volunteer (`volunteer`)
 
-Follow-up (random draw) · src/engine/data/events.ts:741 · **When:** when lowertown standing >= 10 and living(s).length < rosterCap(s); random draw, weight 1.2; not again for 10 weeks.
+Follow-up (random draw) · src/engine/data/events.ts:748 · **When:** when lowertown standing >= 10 and living(s).length < rosterCap(s); random draw, weight 1.2; not again for 10 weeks.
 
 **Story jobs open when it fired** (of 17 firings in 400 explorer games): `false_weights` on the board 1, on the road 0; `last_tapestry` on the board 0, on the road 1; `aske_plate` on the board 0, on the road 1. A scene whose text or choices assume a job is waiting on the board, or already done, should check where it is.
 
@@ -9932,7 +9935,7 @@ Follow-up (random draw) · src/engine/data/events.ts:741 · **When:** when lower
 
 ### 12.6 A Page in the Roll (`jory_page`)
 
-Follow-up (random draw) · src/engine/data/cast.ts:774 · **When:** when members.some((m) => m.status is 'dead'); needs alive: Jory Abbot; random draw, weight 2; fires once.
+Follow-up (random draw) · src/engine/data/cast.ts:777 · **When:** when members.some((m) => m.status is 'dead'); needs alive: Jory Abbot; random draw, weight 2; fires once.
 
 **Story jobs open when it fired** (of 48 firings in 400 explorer games): `silver_convoy` on the board 0, on the road 3; `aske_plate` on the board 0, on the road 3; `fever_salts` on the board 2, on the road 0; `false_weights` on the board 1, on the road 0; `last_tapestry` on the board 0, on the road 1. A scene whose text or choices assume a job is waiting on the board, or already done, should check where it is.
 
@@ -9971,7 +9974,7 @@ Follow-up (random draw) · src/engine/data/cast.ts:774 · **When:** when members
 
 ### 12.7 A Name in the Streets (`legend_named`)
 
-Queued scene · src/engine/data/cast.ts:842 · **When:** see source.
+Queued scene · src/engine/data/cast.ts:845 · **When:** see source.
 
 **Queued by the rules, not drawn:** its real gate is in code (`story/scenes.ts:71`); this report treats it as possible.
 
@@ -10013,7 +10016,7 @@ No fixed character. Scenes in order: `lead` → `petition` → `ninth_colours`.
 
 ### 13.1 A Whisper in the Taverns (`lead`)
 
-World event · src/engine/data/events.ts:659 · **When:** when board.some((c) => c.hidden.some((h) => not h.revealed)); picks a member where m.status is 'idle' and ['envoy', 'infiltrator', 'scout'].includes(m.profession); random draw, weight 2; not again for 5 weeks.
+World event · src/engine/data/events.ts:666 · **When:** when board.some((c) => c.hidden.some((h) => not h.revealed)); picks a member where m.status is 'idle' and ['envoy', 'infiltrator', 'scout'].includes(m.profession); random draw, weight 2; not again for 5 weeks.
 
 **Story jobs open when it fired** (of 84 firings in 400 explorer games): `aske_plate` on the board 3, on the road 2; `silver_convoy` on the board 1, on the road 3; `false_weights` on the board 4, on the road 0; `last_tapestry` on the board 1, on the road 2; `fever_salts` on the board 0, on the road 2; `ansel_chain` on the board 1, on the road 0. A scene whose text or choices assume a job is waiting on the board, or already done, should check where it is.
 
@@ -10037,7 +10040,7 @@ World event · src/engine/data/events.ts:659 · **When:** when board.some((c) =>
 
 ### 13.2 A Petition at the Gate (`petition`)
 
-World event · src/engine/data/events.ts:698 · **When:** random draw, weight 2; not again for 5 weeks.
+World event · src/engine/data/events.ts:705 · **When:** random draw, weight 2; not again for 5 weeks.
 
 **Story jobs open when it fired** (of 149 firings in 400 explorer games): `last_tapestry` on the board 6, on the road 3; `aske_plate` on the board 4, on the road 4; `silver_convoy` on the board 0, on the road 8; `fever_salts` on the board 0, on the road 3; `false_weights` on the board 1, on the road 0. A scene whose text or choices assume a job is waiting on the board, or already done, should check where it is.
 
@@ -10061,7 +10064,7 @@ World event · src/engine/data/events.ts:698 · **When:** random draw, weight 2;
 
 ### 13.3 The Ninth's Colors (`ninth_colours`)
 
-Queued scene · src/engine/data/cast.ts:812 · **When:** needs alive: Captain Rufus Mayne.
+Queued scene · src/engine/data/cast.ts:815 · **When:** needs alive: Captain Rufus Mayne.
 
 **Queued by the rules, not drawn:** its real gate is in code (`expeditions/run.ts:335`, `story/scenes.ts:75`); this report treats it as possible.
 
@@ -10481,7 +10484,7 @@ Road decision · src/engine/data/field.ts:282 · **When:** picks a member where 
 
 *Route 2:*
 
-- **You choose:** Thank Fenn and walk · `field_writ/root/c2`
+- **You choose:** Thank Fenn, and send the squad without it · `field_writ/root/c2`
   - **Result:** The clerk takes the writ back. He says Fenn will understand.
 
 *Route 3:*
