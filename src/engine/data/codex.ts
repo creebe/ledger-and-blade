@@ -349,6 +349,9 @@ export const CRIER: CrierLine[] = [
   { id: 'count_failed', text: "Ostrander's clerks on the Quays say the Treasury can't count its own stores. Fenn will take figures from before the war to the Council.", when: (s) => !!s.flags.count_failed, weight: 3, once: true },
   { id: 'first_call', text: "Ostrander's clerks on Quay Street say your guild took 200 silver off its loan from the bank, then refused the bank's call.", when: (s) => !!s.flags.first_call_refused, weight: 3, once: true },
   { id: 'vorn_asks', text: 'Factor Vorn has been to two other guild halls this month, asking them to argue for selling what the Crown still owns.', when: (s) => !!s.flags.vorn_declined, weight: 2, once: true },
+  { id: 'vets_drill', text: 'Old soldiers from Cassel Ford drill on the green on Sundays. They say they will turn out for your guild if it comes to fighting.', when: (s) => !!s.flags.vets_ready, weight: 2, once: true },
+  { id: 'vets_stay', text: 'The old soldiers at the Copper Kettle say your guild told them to stay out of any fighting next year.', when: (s) => !!s.flags.vets_home, weight: 2, once: true },
+  { id: 'coop_no_fund', text: 'Nan Tolley tells the river steps that your guild asked the co-op to call off its strike fund. The porters are collecting anyway.', when: (s) => !!s.flags.coop_fund_refused, weight: 2, once: true },
   { id: 'paid_talk', text: "People are still talking about the silver reaching the coast. Someone has written a popular song about it.", when: (s) => !!s.flags.silver_delivered, weight: 3, once: true },
 ];
 
@@ -391,6 +394,9 @@ export const JORY: HallLine[] = [
   { id: 'j_vorn_sale', text: 'Jory reminds you that the guild promised Vorn to back the sale when the Crown\'s Answer is posted.', when: (s) => !!s.flags.vorn_carry && !s.flags.vorn_promise_broken && s.week <= 72 },
   { id: 'j_vorn_words', text: "Jory has written down what Vorn said about the next treaty. The guild can read it to the Council on the day of the vote.", when: (s) => !!s.flags.vorn_refused && s.week <= 72 },
   { id: 'j_first_look', text: "Jory keeps Vorn's letter in the strongbox. It promises the guild a first look at anything the bank sells.", when: (s) => !!s.flags.vorn_first_look },
+  { id: 'j_orme_votes', text: "Jory notes that the lender's two seats will vote their own way on the Crown's Answer. The guild turned down Orme's offer.", when: (s) => !!s.flags.orme_votes_refused && s.week <= 72 },
+  { id: 'j_coop_hall', text: 'The co-op meets in the hall on Thursday nights. Jory says a man from the watch counts the people going in.', when: (s) => !!s.flags.coop_hall && s.week <= 72 },
+  { id: 'j_penny_proof', text: "Mirela's figures on the light pennies are locked in the strongbox. Jory says they would matter if the Council votes to thin the penny.", when: (s) => !!s.flags.penny_proof },
   { id: 'j_lines', text: 'Jory has brought the ledger up to date. He says the books balance.' },
   { id: 'j_stove', text: 'Jory says this is the coldest the hall has been in years. Supplies cost more in winter.', when: (s) => (s.week - 1) % 48 >= 36 },
   { id: 'j_hobbs', text: "Jory says one of the Hobb girls has watched the hall from the Copper Kettle all week. Hobb & Daughters, a rival guild, are after your contracts.", when: (s) => s.rivals.hobbs.active && s.rivals.hobbs.aggression >= 0.6 },

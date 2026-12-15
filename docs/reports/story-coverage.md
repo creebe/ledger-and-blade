@@ -44,6 +44,10 @@ None found.
 | fenn_numbers | 30–36 | 100% | 30 / 31 / 36 | 0 |
 | vorn_treaty | 32–42 | 46% | 32 / 33 / 37 | 0 |
 | marta_succession | 36–46 | 100% | 36 / 37 / 42 | 0 |
+| vets_muster | 40–56 | 29% | 40 / 41 / 46 | 0 |
+| orme_votes | 40–56 | 26% | 40 / 41 / 47 | 0 |
+| coop_fund | 40–56 | 28% | 40 / 41 / 49 | 0 |
+| college_penny | 40–56 | 29% | 40 / 40 / 47 | 0 |
 
 ## The Crown's silver: how it resolved
 
@@ -117,7 +121,11 @@ Every conversation node in every story beat was reached.
 - **silver_summons/stakes**: Decline (6) · "Who knows the route?" (2) · Accept the commission (3) · "What does it pay?" (2) · Haggle (1)
 - **silver_summons/pay_fail**: Accept the commission (13) · Decline (12) · "Who knows the route?" (4) · Tell him what Vorn let slip about the next treaty (1)
 - **vorn_treaty/root**: Agreed. We'll keep it quiet. (6) · We'll argue for the sale. (32) · The guild will decide for itself. (28) · The Council should hear it. (5) · Keep your silver. We'll decide later what to say. (3)
-- **marta_succession/root**: Wren. (63) · That's for your family to decide. (53) · Isbet. (53)
+- **marta_succession/root**: Wren. (64) · That's for your family to decide. (54) · Isbet. (51)
+- **coop_fund/root**: Ask them to call it off (18) · Lend them the hall for meetings (9) · Put in 60 silver (12)
+- **college_penny/root**: Keep the proof (24) · Sell the proof to Fenn so it stays quiet (17)
+- **orme_votes/root**: Done. (19) · No. (19)
+- **vets_muster/root**: Tell them to stay home (18) · Ask them to be ready (23)
 
 ## Facts
 
@@ -213,8 +221,8 @@ Every conversation node in every story beat was reached.
 | roll_names_hung | 5% | Hung the names of the dead on a board in the hall (A Page in the Roll). |
 | roll_struck | 5% | Had Jory strike the pages of the dead through (A Page in the Roll). |
 | count_done | 24% | Did the Treasury's count of the Crown's stores. |
-| penny_sold_fenn | 0% | Sold Mirela Dask's proof about the penny to Fenn. |
-| coop_fund_paid | 0% | Put 60 silver into the co-op's strike fund. |
+| penny_sold_fenn | 6% | Sold Mirela Dask's proof about the penny to Fenn. |
+| coop_fund_paid | 4% | Put 60 silver into the co-op's strike fund. |
 | fenn_heard | 0% | Fenn heard the guild out without trusting it: the Treasury needs one lobby step fewer on the Answer. |
 | advice_sell | 0% | Advised Fenn to sell what the Crown still owns: the Treasury's seats vote for it. |
 | advice_tax | 0% | Advised Fenn to tax every household: the Treasury's seats vote for it. |
@@ -227,7 +235,7 @@ Every conversation node in every story beat was reached.
 | coster_ruined | 0% | Took Coster's vote-selling to the lender's board: the lender is undecided on the Answer. |
 | coster_owned | 0% | Told Coster the lender votes the guild's way now. |
 | coster_left | 0% | Left Coster's vote-selling alone: the lender votes to sell. |
-| orme_votes_bought | 0% | Orme delivers the lender's votes on the Answer to the guild's side (except the penny). |
+| orme_votes_bought | 6% | Orme delivers the lender's votes on the Answer to the guild's side (except the penny). |
 | strike_joined | 0% | Stood with the porters' strike: the Lower Town votes the guild's way (except a household tax). |
 | strike_broken | 0% | Opened the quays for the lender: the Lower Town won't hear the guild, and the lender leans to a tax. |
 | vorn_carry | 11% | Promised Vorn to argue for the sale at the Council. |
@@ -244,12 +252,19 @@ Every conversation node in every story beat was reached.
 | vorn_first_look | 13% | Vorn promised to show the guild anything the bank sells before anyone else sees it. |
 | vorn_refused | 1% | Refused Vorn's offer and kept what she said about the treaty to use later. |
 | vorn_declined | 9% | Told Vorn the guild decides for itself which answer it backs. |
-| heir_isbet | 18% | Told Marta that Isbet should run Hobb & Daughters after her. |
+| heir_isbet | 17% | Told Marta that Isbet should run Hobb & Daughters after her. |
 | heir_wren | 21% | Told Marta that Wren should run Hobb & Daughters after her (or Isbet is dead, so Wren will). |
 | heir_none | 18% | Told Marta her heir is for her family to decide: she will choose Isbet. |
+| vets_owed | 7% | Refused the old soldiers their money at the half year (the promised share, or the 80 silver back). |
+| vets_ready | 8% | Asked the Cassel Ford men in the Lower Town to be ready to turn out for the guild. |
+| vets_home | 6% | Told the old soldiers to stay home if it comes to fighting. |
+| orme_votes_refused | 6% | Turned down Orme's offer of the lender's votes on the Crown's Answer. |
+| coop_hall | 3% | Lent the hall to the co-op for its strike-fund meetings. |
+| coop_fund_refused | 6% | Asked the co-op to call off its strike fund. |
+| penny_proof | 8% | Kept Mirela Dask's proof that the Treasury's new pennies are already light. |
 | first_call_refused | 3% | Refused the bank's first call on the guild's time after the bank paid 200 silver of the loan for it. |
 
-**Pending** (read by the Council engine; set by later act PRs or after week 30): penny_sold_fenn, coop_fund_paid, fenn_heard, advice_sell, advice_tax, advice_debase, advice_default, advice_none, seats_bought, seat_audit_passed, coster_ruined, coster_owned, coster_left, orme_votes_bought, strike_joined, strike_broken, vorn_promise_broken, answer_sell, answer_tax, answer_debase, answer_default, answer_guild_won, answer_guild_lost
+**Pending** (read by the Council engine; set by later act PRs or after week 30): fenn_heard, advice_sell, advice_tax, advice_debase, advice_default, advice_none, seats_bought, seat_audit_passed, coster_ruined, coster_owned, coster_left, strike_joined, strike_broken, vorn_promise_broken, answer_sell, answer_tax, answer_debase, answer_default, answer_guild_won, answer_guild_lost
 
 ## Codex
 
@@ -281,7 +296,7 @@ Every conversation node in every story beat was reached.
 | Lady Honora Aske (People) | 77% |
 | Hill trolls (Foes) | 49% |
 | Fireborn (Foes) | 19% |
-| Hedge-wards (Foes) | 38% |
+| Hedge-wards (Foes) | 39% |
 | Swarms (Foes) | 50% |
 | Sell-swords (Foes) | 74% |
 | The Assay Office (Powers & trades) | 100% |

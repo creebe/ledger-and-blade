@@ -7,7 +7,9 @@
 import type { EventChoice, GameState, PhaseDef } from '../core/types';
 import type { ContractTemplate } from './contracts';
 import type { EventDef } from './events';
+import type { BackerId } from './starts';
 
+const backedBy = (id: BackerId) => (s: GameState) => s.start?.backer === id;
 const lines = (...xs: (string | false | undefined)[]) => xs.filter(Boolean).join('\n\n');
 
 // ---------------------------------------------------------------------------
@@ -258,7 +260,188 @@ const MARTA_SUCCESSION: EventDef = {
         ],
 };
 
-export const ACT2_STORY: EventDef[] = [FENN_NUMBERS, VORN_TREATY, MARTA_SUCCESSION];
+// ---------------------------------------------------------------------------
+// 34–37 The backers' second beats (minor, weeks 40–56; docs/STORY.md §5e's rule: a minor beat
+// only takes a week no main beat wants). Each comes after its thread's payoff and after Fenn has
+// put the Crown's question to the guild (31), since each one is about next summer's vote.
+// ---------------------------------------------------------------------------
+
+const VETS_MUSTER: EventDef = {
+  id: 'vets_muster',
+  story: true,
+  minor: true,
+  window: [40, 56],
+  after: ['vets_year', 'fenn_numbers'],
+  condition: backedBy('veterans'),
+  title: 'The Old Soldiers Count Heads',
+  // no fixed speaker: after vets_shut Gil stopped speaking for the guild, so Tobin comes alone
+  text: (s) =>
+    lines(
+      s.flags.vets_shut
+        ? 'Tobin Moss comes to the hall alone. Gil Hendry stopped speaking for the guild when you told him it was yours to run.'
+        : 'Gil Hendry comes to the hall with Tobin Moss.',
+      `"If the Crown stops paying the bank next summer, the bank will collect by force," ${s.flags.vets_shut ? 'Tobin' : 'Gil'} says. "About twenty of us from Cassel Ford live in the Lower Town. We would turn out with your guild if it comes to fighting. We need kit, and we want to know you'll call us."`,
+      s.flags.vets_pensions_paid && '"The men at the Kettle remember who carried their pensions."',
+      s.flags.vets_owed && '"The guild still owes the four of us. If you want the men ready, you pay for their kit and something toward that debt."',
+    ),
+  choices: (s) => [
+    s.flags.vets_owed
+      ? {
+          label: 'Ask them to be ready',
+          detail: '−60 silver: 30 for their kit and 30 toward what the guild owes. Treasury +2. About twenty old soldiers will turn out for the guild if it comes to fighting next year.',
+          requires: { crowns: 60 },
+          effects: { crowns: -60, standing: { exchequer: 2 }, flag: 'vets_ready' },
+          resultText: '"That\'ll do," Tobin says. "I\'ll tell the Kettle."',
+        }
+      : {
+          label: 'Ask them to be ready',
+          detail: '−30 silver for their kit. Treasury +2. About twenty old soldiers will turn out for the guild if it comes to fighting next year.',
+          requires: { crowns: 30 },
+          effects: { crowns: -30, standing: { exchequer: 2 }, flag: 'vets_ready' },
+          resultText: `"We'll drill on the green on Sundays," ${s.flags.vets_shut ? 'Tobin' : 'Gil'} says.`,
+        },
+    {
+      label: 'Tell them to stay home',
+      detail: 'Morale +3: your people would rather fight without old soldiers to look after.',
+      effects: { morale: 3, flag: 'vets_home' },
+      resultText: `"Then we'll stay home," ${s.flags.vets_shut ? 'Tobin' : 'Gil'} says.`,
+    },
+  ],
+};
+
+const ORME_VOTES: EventDef = {
+  id: 'orme_votes',
+  story: true,
+  minor: true,
+  window: [40, 56],
+  after: ['orme_board', 'fenn_numbers'],
+  condition: backedBy('merchant'),
+  title: "The Lender's Votes",
+  speaker: 'Matthias Orme',
+  text: (s) =>
+    lines(
+      'Matthias Orme comes to the hall.',
+      '"Next summer the Council votes on how the Crown answers the bank," he says. "The lender has two seats on the Council. I can bring both of them to whatever answer your guild backs, except putting less silver in the penny. The lender won\'t vote to thin its own coin."',
+      s.flags.treaty_exposed
+        ? '"Since you told the Council about the bank\'s treaty, the lender\'s aldermen don\'t know which way to vote. They\'ll follow me."'
+        : s.flags.vorn_carry && '"I hear you promised Vorn the sale. The lender votes to sell already, so my votes are only worth something to you if you back another answer."',
+      s.flags.orme_refused || s.flags.orme_job_refused
+        ? '"You haven\'t done me any favors, so this costs 150 silver."'
+        : '"In return, your guild carries the wool merchants\' convoy to Harrowmere in the spring after next."',
+    ),
+  choices: (s) => [
+    s.flags.orme_refused || s.flags.orme_job_refused
+      ? {
+          label: 'Done.',
+          detail: "−150 silver. The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny.",
+          requires: { crowns: 150 },
+          effects: { crowns: -150, flag: 'orme_votes_bought' },
+          resultText: 'Orme puts the silver in his purse. "The aldermen will vote your way."',
+        }
+      : {
+          label: 'Done.',
+          detail: "The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny. In the spring after next, the guild carries the wool merchants' convoy to Harrowmere.",
+          effects: { flag: 'orme_votes_bought' },
+          resultText: '"Good," Orme says. "Now you owe me a convoy."',
+        },
+    {
+      label: 'No.',
+      detail: "No cost. The lender's seats vote their own way.",
+      effects: { flag: 'orme_votes_refused' },
+      resultText: '"As you like," Orme says.',
+    },
+  ],
+};
+
+const COOP_FUND: EventDef = {
+  id: 'coop_fund',
+  story: true,
+  minor: true,
+  window: [40, 56],
+  after: ['coop_meeting', 'fenn_numbers'],
+  condition: backedBy('coop'),
+  title: 'The Strike Fund',
+  speaker: 'Nan Tolley',
+  text: (s) =>
+    lines(
+      'Nan Tolley comes up from the river steps.',
+      '"The co-op is collecting a strike fund," she says. "If the Council talks about taxing the households next summer, the porters will stop work to tell them no. We need money to feed people while they\'re out."',
+      s.flags.coop_stood || s.flags.coop_paid
+        ? '"You stood by us at the river steps. We\'re asking you first."'
+        : s.flags.coop_snub && '"You told me our money was a gift to the guild. Here\'s a chance to give some back."',
+    ),
+  choices: [
+    {
+      label: 'Put in 60 silver',
+      detail: '−60 silver. Lower Town +4. If Fenn leans toward taxing the households, he leans toward thinner pennies instead.',
+      requires: { crowns: 60 },
+      effects: { crowns: -60, standing: { lowertown: 4 }, flag: 'coop_fund_paid' },
+      resultText: '"Sixty silver feeds a lot of porters," Nan says.',
+    },
+    {
+      label: 'Lend them the hall for meetings',
+      detail: 'Lower Town +6, Heat +4. The co-op meets in your hall, and the watch notices.',
+      effects: { standing: { lowertown: 6 }, heat: 4, flag: 'coop_hall' },
+      resultText: 'The co-op holds its first meeting in your hall that Thursday.',
+    },
+    {
+      label: 'Ask them to call it off',
+      detail: 'Lower Town −4.',
+      effects: { standing: { lowertown: -4 }, flag: 'coop_fund_refused' },
+      resultText: '"I\'ll tell them you said so," Nan says.',
+    },
+  ],
+};
+
+const COLLEGE_PENNY: EventDef = {
+  id: 'college_penny',
+  story: true,
+  minor: true,
+  window: [40, 56],
+  after: ['college_proof', 'fenn_numbers'],
+  condition: backedBy('college'),
+  title: 'Mirela Weighs a Penny',
+  speaker: 'Mirela Dask',
+  text: (s) =>
+    lines(
+      'Mirela Dask comes to the hall with a set of scales.',
+      '"I weighed twenty new pennies from the Treasury\'s mint," she says. "They are lighter than the old ones. The Treasury is already putting less silver in the penny, before any vote. I can prove it."',
+      s.flags.college_tests
+        ? '"I used the same method as the stillroom tests. It costs nothing more."'
+        : '"I need 30 silver of reagents to test the metal properly."',
+    ),
+  choices: (s) => [
+    s.flags.college_tests
+      ? {
+          label: 'Keep the proof',
+          detail: "The guild holds proof that the Treasury's new pennies are already light.",
+          effects: { flag: 'penny_proof' },
+          resultText: 'Mirela writes up her figures. Jory locks them in the strongbox.',
+        }
+      : {
+          label: 'Keep the proof',
+          detail: "−30 silver for reagents. The guild holds proof that the Treasury's new pennies are already light.",
+          requires: { crowns: 30 },
+          effects: { crowns: -30, flag: 'penny_proof' },
+          resultText: 'Mirela writes up her figures. Jory locks them in the strongbox.',
+        },
+    s.flags.college_tests
+      ? {
+          label: 'Sell the proof to Fenn so it stays quiet',
+          detail: '+80 silver. Fenn +10, Treasury +4, and Fenn trusts the guild more.',
+          effects: { crowns: 80, standing: { exchequer: 4 }, flag: 'penny_sold_fenn', npc: { id: 'fenn', attitude: 10 } },
+          resultText: 'Fenn pays for the figures and takes them back to the Treasury himself.',
+        }
+      : {
+          label: 'Sell the proof to Fenn so it stays quiet',
+          detail: '+50 silver: Fenn pays 80, less 30 for reagents. Fenn +10, Treasury +4, and Fenn trusts the guild more.',
+          effects: { crowns: 50, standing: { exchequer: 4 }, flag: 'penny_sold_fenn', npc: { id: 'fenn', attitude: 10 } },
+          resultText: 'Fenn pays for the figures and takes them back to the Treasury himself.',
+        },
+  ],
+};
+
+export const ACT2_STORY: EventDef[] = [FENN_NUMBERS, VORN_TREATY, MARTA_SUCCESSION, VETS_MUSTER, ORME_VOTES, COOP_FUND, COLLEGE_PENNY];
 
 // ---------------------------------------------------------------------------
 // Act II story contracts

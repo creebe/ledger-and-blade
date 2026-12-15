@@ -38,7 +38,7 @@ const vetsYearChoices = (s: GameState): EventChoice[] => {
       {
         label: 'Tell them the guild has no silver to spare',
         detail: 'Renown −2, Treasury −4, morale −5. The old soldiers say the guild broke its word.',
-        effects: { renown: -2, standing: { exchequer: -4 }, morale: -5 },
+        effects: { renown: -2, standing: { exchequer: -4 }, morale: -5, flag: 'vets_owed' },
         resultText: '"Then the Kettle will hear that you broke your word," Gil says.',
       },
     ];
@@ -54,7 +54,7 @@ const vetsYearChoices = (s: GameState): EventChoice[] => {
       {
         label: 'Refuse',
         detail: 'Renown −2, Treasury −2. The old soldiers in Varrow turn against the guild.',
-        effects: { renown: -2, standing: { exchequer: -2 } },
+        effects: { renown: -2, standing: { exchequer: -2 }, flag: 'vets_owed' },
         resultText: '"Then we\'ll tell every old soldier in Varrow what you did," Gil says.',
       },
     ];

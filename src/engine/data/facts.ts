@@ -137,6 +137,13 @@ export const FACTS = {
   heir_isbet: 'Told Marta that Isbet should run Hobb & Daughters after her.',
   heir_wren: 'Told Marta that Wren should run Hobb & Daughters after her (or Isbet is dead, so Wren will).',
   heir_none: 'Told Marta her heir is for her family to decide: she will choose Isbet.',
+  vets_owed: 'Refused the old soldiers their money at the half year (the promised share, or the 80 silver back).',
+  vets_ready: 'Asked the Cassel Ford men in the Lower Town to be ready to turn out for the guild.',
+  vets_home: 'Told the old soldiers to stay home if it comes to fighting.',
+  orme_votes_refused: "Turned down Orme's offer of the lender's votes on the Crown's Answer.",
+  coop_hall: "Lent the hall to the co-op for its strike-fund meetings.",
+  coop_fund_refused: "Asked the co-op to call off its strike fund.",
+  penny_proof: "Kept Mirela Dask's proof that the Treasury's new pennies are already light.",
   first_call_refused: "Refused the bank's first call on the guild's time after the bank paid 200 silver of the loan for it.",
 } as const;
 
@@ -147,9 +154,9 @@ export const FACTS = {
  * scene setting one removes it from here (tests/story.test.ts holds the list honest).
  */
 export const PENDING_FACTS = [
-  'penny_sold_fenn', 'coop_fund_paid', 'fenn_heard',
+  'fenn_heard',
   'advice_sell', 'advice_tax', 'advice_debase', 'advice_default', 'advice_none',
-  'seats_bought', 'seat_audit_passed', 'coster_ruined', 'coster_owned', 'coster_left', 'orme_votes_bought',
+  'seats_bought', 'seat_audit_passed', 'coster_ruined', 'coster_owned', 'coster_left',
   'strike_joined', 'strike_broken', 'vorn_promise_broken',
   'answer_sell', 'answer_tax', 'answer_debase', 'answer_default', 'answer_guild_won', 'answer_guild_lost',
 ] as const satisfies readonly (keyof typeof FACTS)[];
@@ -203,6 +210,10 @@ export const EXCLUSIVE_FACTS: FactId[][] = [
   ['count_done', 'count_failed'],
   ['vorn_silence', 'treaty_exposed', 'vorn_refused', 'vorn_carry', 'vorn_declined'],
   ['heir_isbet', 'heir_wren', 'heir_none'],
+  ['vets_ready', 'vets_home'],
+  ['orme_votes_bought', 'orme_votes_refused'],
+  ['coop_fund_paid', 'coop_hall', 'coop_fund_refused'],
+  ['penny_proof', 'penny_sold_fenn'],
   ['vorn_silence', 'first_call_refused'],
   ['vorn_carry', 'first_call_refused'],
 ];
