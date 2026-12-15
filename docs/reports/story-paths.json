@@ -33505,7 +33505,7 @@
      "id": "field_bridge",
      "title": "The Bridge Is Out",
      "kind": "road",
-     "file": "src/engine/data/field.ts:47",
+     "file": "src/engine/data/field.ts:49",
      "trigger": [
       "picks a member where onRoad",
       "random draw, weight 2"
@@ -33536,7 +33536,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 57
+             "line": 59
             }
            ]
           },
@@ -33552,7 +33552,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 58
+             "line": 60
             }
            ]
           },
@@ -33569,7 +33569,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 59
+             "line": 61
             }
            ]
           },
@@ -33586,7 +33586,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 59
+             "line": 61
             }
            ]
           },
@@ -33602,7 +33602,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 39
+             "line": 41
             }
            ]
           }
@@ -33616,7 +33616,7 @@
      "id": "field_deserter",
      "title": "A Deserter at the Door",
      "kind": "road",
-     "file": "src/engine/data/field.ts:72",
+     "file": "src/engine/data/field.ts:74",
      "trigger": [
       "picks a member where onRoad(s, m) and missionOf(s, m).contract.hidden.some((h) => not h.revealed)",
       "random draw, weight 2"
@@ -33647,7 +33647,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 82
+             "line": 84
             }
            ]
           },
@@ -33664,7 +33664,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 83
+             "line": 85
             }
            ]
           },
@@ -33681,7 +33681,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 83
+             "line": 85
             }
            ]
           },
@@ -33697,7 +33697,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 92
+             "line": 94
             }
            ]
           },
@@ -33713,7 +33713,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 93
+             "line": 95
             }
            ]
           }
@@ -33727,7 +33727,7 @@
      "id": "field_shadowed",
      "title": "Watched",
      "kind": "road",
-     "file": "src/engine/data/field.ts:102",
+     "file": "src/engine/data/field.ts:104",
      "trigger": [
       "picks a member where onRoad",
       "random draw, weight 2"
@@ -33759,7 +33759,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 114
+             "line": 116
             }
            ]
           },
@@ -33776,7 +33776,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 114
+             "line": 116
             }
            ]
           },
@@ -33793,7 +33793,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 123
+             "line": 125
             }
            ]
           },
@@ -33810,7 +33810,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 123
+             "line": 125
             }
            ]
           },
@@ -33826,7 +33826,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 132
+             "line": 134
             }
            ]
           },
@@ -33842,7 +33842,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 39
+             "line": 41
             }
            ]
           }
@@ -33856,7 +33856,7 @@
      "id": "field_guide",
      "title": "A Local Guide",
      "kind": "road",
-     "file": "src/engine/data/field.ts:137",
+     "file": "src/engine/data/field.ts:139",
      "trigger": [
       "picks a member where onRoad",
       "random draw, weight 1.5"
@@ -33887,7 +33887,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 144
+             "line": 146
             }
            ]
           },
@@ -33903,7 +33903,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 145
+             "line": 147
             }
            ]
           },
@@ -33919,7 +33919,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 39
+             "line": 41
             }
            ]
           }
@@ -33933,7 +33933,7 @@
      "id": "field_traveler",
      "title": "A Wounded Carter",
      "kind": "road",
-     "file": "src/engine/data/field.ts:149",
+     "file": "src/engine/data/field.ts:151",
      "trigger": [
       "picks a member where onRoad",
       "random draw, weight 1.5"
@@ -33964,7 +33964,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 156
+             "line": 158
             }
            ]
           },
@@ -33980,7 +33980,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 157
+             "line": 159
             }
            ]
           },
@@ -33996,7 +33996,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 158
+             "line": 160
             }
            ]
           }
@@ -34010,7 +34010,7 @@
      "id": "field_rivals",
      "title": "Hobb's People Are Packing",
      "kind": "road",
-     "file": "src/engine/data/field.ts:166",
+     "file": "src/engine/data/field.ts:168",
      "trigger": [
       "picks a member where onRoad(s, m) and missionOf(s, m).contract.contestedBy is 'hobbs' and isbet status is 'alive'",
       "random draw, weight 3"
@@ -34046,7 +34046,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 183
+             "line": 185
             }
            ]
           },
@@ -34063,7 +34063,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 183
+             "line": 185
             }
            ]
           },
@@ -34080,7 +34080,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 192
+             "line": 194
             }
            ]
           },
@@ -34097,7 +34097,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 192
+             "line": 194
             }
            ]
           },
@@ -34113,7 +34113,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 201
+             "line": 203
             }
            ]
           },
@@ -34129,7 +34129,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 207
+             "line": 209
             }
            ]
           }
@@ -34163,7 +34163,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 183
+             "line": 185
             }
            ]
           },
@@ -34180,7 +34180,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 183
+             "line": 185
             }
            ]
           },
@@ -34197,7 +34197,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 192
+             "line": 194
             }
            ]
           },
@@ -34214,7 +34214,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 192
+             "line": 194
             }
            ]
           },
@@ -34230,7 +34230,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 201
+             "line": 203
             }
            ]
           },
@@ -34246,7 +34246,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 207
+             "line": 209
             }
            ]
           }
@@ -34260,7 +34260,7 @@
      "id": "field_weather",
      "title": "The Weather Turns",
      "kind": "road",
-     "file": "src/engine/data/field.ts:218",
+     "file": "src/engine/data/field.ts:220",
      "trigger": [
       "picks a member where onRoad(s, m) and ['Autumn', 'Winter'].includes(seasonOf(week))",
       "random draw, weight 2"
@@ -34291,7 +34291,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 225
+             "line": 227
             }
            ]
           },
@@ -34307,7 +34307,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 226
+             "line": 228
             }
            ]
           },
@@ -34323,7 +34323,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 39
+             "line": 41
             }
            ]
           }
@@ -34337,7 +34337,7 @@
      "id": "field_tracks",
      "title": "Fresh Tracks",
      "kind": "road",
-     "file": "src/engine/data/field.ts:230",
+     "file": "src/engine/data/field.ts:232",
      "trigger": [
       "picks a member where onRoad(s, m) and squadOf(s, missionOf(s, m)).some((x) => x.profession is 'scout' or x.profession is 'skirmisher') and missionOf(s, m).contract.hidden.some((h) => not h.revealed)",
       "random draw, weight 2.5"
@@ -34368,7 +34368,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 240
+             "line": 242
             }
            ]
           },
@@ -34384,7 +34384,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 241
+             "line": 243
             }
            ]
           },
@@ -34400,7 +34400,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 39
+             "line": 41
             }
            ]
           }
@@ -34414,7 +34414,7 @@
      "id": "field_crown_wagons",
      "title": "The Crown's Wagons",
      "kind": "road",
-     "file": "src/engine/data/field.ts:245",
+     "file": "src/engine/data/field.ts:247",
      "trigger": [
       "picks a member where onRoad(s, m) and silver_abandoned and missionOf(s, m).contract.expedition.site is 'anselm'",
       "needs alive: Lord Treasurer Aubrey Fenn",
@@ -34451,7 +34451,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 255
+             "line": 259
             }
            ]
           },
@@ -34467,7 +34467,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 261
+             "line": 265
             }
            ]
           },
@@ -34483,7 +34483,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 266
+             "line": 270
             }
            ]
           }
@@ -34505,7 +34505,7 @@
      "id": "field_writ",
      "title": "A Treasury Writ",
      "kind": "road",
-     "file": "src/engine/data/field.ts:274",
+     "file": "src/engine/data/field.ts:278",
      "trigger": [
       "picks a member where onRoad(s, m) and fenn_ally",
       "needs alive: Lord Treasurer Aubrey Fenn",
@@ -34542,7 +34542,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 284
+             "line": 290
             }
            ]
           },
@@ -34558,7 +34558,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 290
+             "line": 296
             }
            ]
           },
@@ -34574,7 +34574,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 295
+             "line": 301
             }
            ]
           }

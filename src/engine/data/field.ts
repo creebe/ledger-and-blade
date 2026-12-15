@@ -12,6 +12,8 @@ export function missionOf(s: GameState, m?: Member): Mission | undefined {
 export function squadOf(s: GameState, ms?: Mission): Member[] {
   return ms ? ms.memberIds.map((id) => s.members.find((x) => x.id === id)!).filter((x) => x && x.status === 'mission') : [];
 }
+/** A once-a-game door scene the guild called its squad back from, now come up again (story/scenes.ts). */
+const seenBefore = (s: GameState, id: string) => s.eventWeeks[`recalled:${id}`] !== undefined;
 const first = (m?: Member) => (m ? m.name.split(' ')[0] : 'The squad');
 const pct = (p: number) => `${Math.round(p * 100)}%`;
 /** where the squad is bound, ready to sit inside a sentence ("the Saltfens", "Drover's Road") */
@@ -249,8 +251,10 @@ export const FIELD_EVENTS: EventDef[] = [
     cooldown: 999,
     npcs: ['fenn'],
     member: (s, m) => onRoad(s, m) && !!s.flags.silver_abandoned && missionOf(s, m)?.contract.expedition?.site === 'anselm',
-    text: (_s, m) =>
-      `A carter in from the coast road tells ${first(m)} that the Crown's wagons are still at Wenmouth ford. The Treasury's guard took them that far to meet the escort the Crown had hired, and the escort never came. When the ships had sailed, the guard took the silver back to the vault. The empty wagons are still there, with a Treasury clerk living in one of them. Nobody has ordered him home.`,
+    text: (s, m) =>
+      seenBefore(s, 'field_crown_wagons')
+        ? `The carter from the coast road is back with the same news for ${first(m)}: the Crown's empty wagons are still at Wenmouth ford, and the Treasury clerk is still living in one of them.`
+        : `A carter in from the coast road tells ${first(m)} that the Crown's wagons are still at Wenmouth ford. The Treasury's guard took them that far to meet the escort the Crown had hired, and the escort never came. When the ships had sailed, the guard took the silver back to the vault. The empty wagons are still there, with a Treasury clerk living in one of them. Nobody has ordered him home.`,
     choices: [
       {
         label: 'Bring the clerk home',
@@ -279,7 +283,9 @@ export const FIELD_EVENTS: EventDef[] = [
     npcs: ['fenn'],
     member: (s, m) => onRoad(s, m) && !!s.flags.fenn_ally,
     text: (s, m) =>
-      `A clerk from the Treasury is in the yard with a writ under the Lord Treasurer's seal. Fenn heard at the table that your people are going to ${placeOf(s, m)}, and the writ lets them change horses at the Crown's post-houses on the way. The post-riders wear the Crown's colors, so the Lower Town will see ${first(m)}'s squad riding with them.`,
+      seenBefore(s, 'field_writ')
+        ? `The Treasury clerk is back with the same request. Fenn's writ still lets your people change horses at the Crown's post-houses on the way to ${placeOf(s, m)}, and the Lower Town will see ${first(m)}'s squad riding with the Crown's post-riders.`
+        : `A clerk from the Treasury is in the yard with a writ under the Lord Treasurer's seal. Fenn heard at the table that your people are going to ${placeOf(s, m)}, and the writ lets them change horses at the Crown's post-houses on the way. The post-riders wear the Crown's colors, so the Lower Town will see ${first(m)}'s squad riding with them.`,
     choices: [
       {
         label: 'Take the writ',

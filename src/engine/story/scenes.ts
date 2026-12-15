@@ -334,7 +334,11 @@ function applyMissionEffect(state: GameState, ms: GameState['missions'][number],
   if (x.callBack) {
     callBackAtDoor(state, ms, !!x.rivalTakes);
     // a once-a-game door scene that was called back from hasn't been used: it can come up on a later trip
-    if ((FIELD_EVENTS.find((d) => d.id === ev.defId)?.cooldown ?? 0) >= 999) delete state.eventWeeks[ev.defId];
+    if ((FIELD_EVENTS.find((d) => d.id === ev.defId)?.cooldown ?? 0) >= 999) {
+      delete state.eventWeeks[ev.defId];
+      // when it comes up again, its opening says it's the same news (data/field.ts, seenBefore)
+      state.eventWeeks[`recalled:${ev.defId}`] = state.week;
+    }
     return;
   }
   const squad = squadOf(state, ms);

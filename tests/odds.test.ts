@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { advanceWeek, canChoose, planBlocked, changesTrip, dispatchExpedition, doorOdds, resolveEvent, buildSetup, expeditionOdds, generateContract, newGame, oddsRunner, openingPlan, runExpedition, SITE_IDS, suggestPlan, type Contract, type GameState, type Mission } from '../src/engine';
 import { CONTRACT_TEMPLATES, TEMPLATE_BY_ID } from '../src/engine/data/contracts';
+import { FIELD_EVENTS } from '../src/engine/data/field';
 
 function post(s: GameState, templateId: string): Contract {
   const c = generateContract(s, TEMPLATE_BY_ID[templateId]);
@@ -231,6 +232,11 @@ describe('odds at the door', () => {
     const i = d.ev.choices.findIndex((c) => c.label === 'Call them back');
     expect(resolveEvent(d.s, d.ev.uid, i)).toBeUndefined();
     expect(d.s.eventWeeks.field_writ).toBeUndefined();
+    // when it comes up again, its opening says it's the same request
+    const writ = FIELD_EVENTS.find((x) => x.id === 'field_writ')!;
+    const m = d.s.members[0];
+    const again = typeof writ.text === 'function' ? writ.text(d.s, m) : writ.text;
+    expect(again).toMatch(/^The Treasury clerk is back with the same request\./);
     // an ordinary door scene stays on its cooldown
     const e = atTheDoor('field_guide')!;
     expect(resolveEvent(e.s, e.ev.uid, e.ev.choices.findIndex((c) => c.label === 'Call them back'))).toBeUndefined();

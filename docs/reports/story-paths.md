@@ -9346,7 +9346,7 @@ The squad in the yard. Scenes in order: `field_bridge` → `field_deserter` → 
 
 ### 14.1 The Bridge Is Out (`field_bridge`)
 
-Road decision · src/engine/data/field.ts:47 · **When:** picks a member where onRoad; random draw, weight 2.
+Road decision · src/engine/data/field.ts:49 · **When:** picks a member where onRoad; random draw, weight 2.
 
 #### 14.1 any earlier choices
 
@@ -9381,7 +9381,7 @@ Other routes to the same outcome:
 
 ### 14.2 A Deserter at the Door (`field_deserter`)
 
-Road decision · src/engine/data/field.ts:72 · **When:** picks a member where onRoad(s, m) and missionOf(s, m).contract.hidden.some((h) => not h.revealed); random draw, weight 2.
+Road decision · src/engine/data/field.ts:74 · **When:** picks a member where onRoad(s, m) and missionOf(s, m).contract.hidden.some((h) => not h.revealed); random draw, weight 2.
 
 #### 14.2 any earlier choices
 
@@ -9416,7 +9416,7 @@ Other routes to the same outcome:
 
 ### 14.3 Watched (`field_shadowed`)
 
-Road decision · src/engine/data/field.ts:102 · **When:** picks a member where onRoad; random draw, weight 2.
+Road decision · src/engine/data/field.ts:104 · **When:** picks a member where onRoad; random draw, weight 2.
 
 #### 14.3 any earlier choices
 
@@ -9452,7 +9452,7 @@ Other routes to the same outcome:
 
 ### 14.4 A Local Guide (`field_guide`)
 
-Road decision · src/engine/data/field.ts:137 · **When:** picks a member where onRoad; random draw, weight 1.5.
+Road decision · src/engine/data/field.ts:139 · **When:** picks a member where onRoad; random draw, weight 1.5.
 
 #### 14.4 any earlier choices
 
@@ -9479,7 +9479,7 @@ Road decision · src/engine/data/field.ts:137 · **When:** picks a member where 
 
 ### 14.5 A Wounded Carter (`field_traveler`)
 
-Road decision · src/engine/data/field.ts:149 · **When:** picks a member where onRoad; random draw, weight 1.5.
+Road decision · src/engine/data/field.ts:151 · **When:** picks a member where onRoad; random draw, weight 1.5.
 
 #### 14.5 any earlier choices
 
@@ -9506,7 +9506,7 @@ Road decision · src/engine/data/field.ts:149 · **When:** picks a member where 
 
 ### 14.6 Hobb's People Are Packing (`field_rivals`)
 
-Road decision · src/engine/data/field.ts:166 · **When:** picks a member where onRoad(s, m) and missionOf(s, m).contract.contestedBy is 'hobbs' and isbet status is 'alive'; random draw, weight 3.
+Road decision · src/engine/data/field.ts:168 · **When:** picks a member where onRoad(s, m) and missionOf(s, m).contract.contestedBy is 'hobbs' and isbet status is 'alive'; random draw, weight 3.
 
 **Reads:** `isbet_betrayed`.
 
@@ -9578,7 +9578,7 @@ Other routes to the same outcome:
 
 ### 14.7 The Weather Turns (`field_weather`)
 
-Road decision · src/engine/data/field.ts:218 · **When:** picks a member where onRoad(s, m) and ['Autumn', 'Winter'].includes(seasonOf(week)); random draw, weight 2.
+Road decision · src/engine/data/field.ts:220 · **When:** picks a member where onRoad(s, m) and ['Autumn', 'Winter'].includes(seasonOf(week)); random draw, weight 2.
 
 #### 14.7 any earlier choices
 
@@ -9605,7 +9605,7 @@ Road decision · src/engine/data/field.ts:218 · **When:** picks a member where 
 
 ### 14.8 Fresh Tracks (`field_tracks`)
 
-Road decision · src/engine/data/field.ts:230 · **When:** picks a member where onRoad(s, m) and squadOf(s, missionOf(s, m)).some((x) => x.profession is 'scout' or x.profession is 'skirmisher') and missionOf(s, m).contract.hidden.some((h) => not h.revealed); random draw, weight 2.5.
+Road decision · src/engine/data/field.ts:232 · **When:** picks a member where onRoad(s, m) and squadOf(s, missionOf(s, m)).some((x) => x.profession is 'scout' or x.profession is 'skirmisher') and missionOf(s, m).contract.hidden.some((h) => not h.revealed); random draw, weight 2.5.
 
 #### 14.8 any earlier choices
 
@@ -9632,7 +9632,7 @@ Road decision · src/engine/data/field.ts:230 · **When:** picks a member where 
 
 ### 14.9 The Crown's Wagons (`field_crown_wagons`)
 
-Road decision · src/engine/data/field.ts:245 · **When:** picks a member where onRoad(s, m) and silver_abandoned and missionOf(s, m).contract.expedition.site is 'anselm'; needs alive: Lord Treasurer Aubrey Fenn; random draw, weight 4; fires once.
+Road decision · src/engine/data/field.ts:247 · **When:** picks a member where onRoad(s, m) and silver_abandoned and missionOf(s, m).contract.expedition.site is 'anselm'; needs alive: Lord Treasurer Aubrey Fenn; random draw, weight 4; fires once.
 
 **Reads:** `silver_abandoned`.
 
@@ -9640,7 +9640,7 @@ Road decision · src/engine/data/field.ts:245 · **When:** picks a member where 
 
 *Opening:*
 
-> A carter in from the coast road tells {member} that the Crown's wagons are still at Wenmouth ford. The Treasury's guard took them that far to meet the escort the Crown had hired, and the escort never came. When the ships had sailed, the guard took the silver back to the vault. The empty wagons are still there, with a Treasury clerk living in one of them. Nobody has ordered him home.
+> [IF seenBefore(s, 'field_crown_wagons')] The carter from the coast road is back with the same news for {member}: the Crown's empty wagons are still at Wenmouth ford, and the Treasury clerk is still living in one of them. [ELSE] A carter in from the coast road tells {member} that the Crown's wagons are still at Wenmouth ford. The Treasury's guard took them that far to meet the escort the Crown had hired, and the escort never came. When the ships had sailed, the guard took the silver back to the vault. The empty wagons are still there, with a Treasury clerk living in one of them. Nobody has ordered him home. [END]
 
 3 routes, 1 outcome.
 
@@ -9665,7 +9665,7 @@ The scene does not fire: its trigger ((onRoad(s, m) and silver_abandoned and mis
 
 ### 14.10 A Treasury Writ (`field_writ`)
 
-Road decision · src/engine/data/field.ts:274 · **When:** picks a member where onRoad(s, m) and fenn_ally; needs alive: Lord Treasurer Aubrey Fenn; random draw, weight 4; fires once.
+Road decision · src/engine/data/field.ts:278 · **When:** picks a member where onRoad(s, m) and fenn_ally; needs alive: Lord Treasurer Aubrey Fenn; random draw, weight 4; fires once.
 
 **Reads:** `fenn_ally`.
 
@@ -9673,7 +9673,7 @@ Road decision · src/engine/data/field.ts:274 · **When:** picks a member where 
 
 *Opening:*
 
-> A clerk from the Treasury is in the yard with a writ under the Lord Treasurer's seal. Fenn heard at the table that your people are going to {placeOf(s, m)}, and the writ lets them change horses at the Crown's post-houses on the way. The post-riders wear the Crown's colors, so the Lower Town will see {member}'s squad riding with them.
+> [IF seenBefore(s, 'field_writ')] The Treasury clerk is back with the same request. Fenn's writ still lets your people change horses at the Crown's post-houses on the way to {placeOf(s, m)}, and the Lower Town will see {member}'s squad riding with the Crown's post-riders. [ELSE] A clerk from the Treasury is in the yard with a writ under the Lord Treasurer's seal. Fenn heard at the table that your people are going to {placeOf(s, m)}, and the writ lets them change horses at the Crown's post-houses on the way. The post-riders wear the Crown's colors, so the Lower Town will see {member}'s squad riding with them. [END]
 
 3 routes, 1 outcome.
 
