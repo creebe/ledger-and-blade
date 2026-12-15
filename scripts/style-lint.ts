@@ -1,10 +1,22 @@
 // Style check for player-facing writing, against docs/STORY.md §7 ("Plain
-// writing"). Flags habits the owner rejected: flavor asides, negation
-// descriptions, tacked-on ", and ..." tails, narrated subtext and pauses.
-// Advisory: run `npm run style` and read the report. ALL=1 lists every flag;
-// RULE=<id> limits the report to one rule; FILE=<substring> to some files.
+// writing"). Two parts:
+//
+// 1. Banned terms (BANNED below): the plain terms the owner decided
+//    (docs/plan/DECISIONS.md) and American spelling. A banned term in a
+//    player-facing string FAILS the check (exit code 1), so `npm run check`
+//    and CI fail. Ids, fact names and other code are not prose and are never
+//    read. A line that must keep a banned word (a quoted historical name, say)
+//    carries a `// plain-words: allow <reason>` comment on the same line.
+//    Docs (CHANGELOG history, docs/playtest) are never scanned.
+// 2. Style flags (RULES below): habits the owner rejected, such as flavor
+//    asides, negation descriptions, tacked-on ", and ..." tails, narrated
+//    subtext and pauses. Advisory: they never fail the check.
+//
+// `npm run style`. ALL=1 lists every flag; RULE=<id> limits the report to one
+// rule; FILE=<substring> to some files.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { BANNED } from './plain-words';
 
 function walk(dir: string, ext: RegExp): string[] {
   const out: string[] = [];
@@ -32,7 +44,12 @@ const FILES = [
   'src/App.tsx',
 ].filter((f) => !/registry\.ts$|\/types\.ts$/.test(f));
 
+// Every file with player-facing text, for the banned-term check: all of src/
+// except tests, types and the fact registry (whose meanings are for writers).
+const BANNED_FILES = [...walk('src', /\.tsx?$/)].filter((f) => !/core\/types\.ts$|data\/facts\.ts$|data\/registry\.ts$|ui\/kit\/icons\.tsx$/.test(f));
+
 type Test = { test: (s: string) => boolean };
+
 const sentences = (s: string) => s.replace(/^['"`]|['"`]$/g, '').split(/(?<=[.!?]["']?)\s+/);
 
 const RULES: { id: string; why: string; re: RegExp | Test }[] = [
@@ -122,9 +139,35 @@ for (const f of FILES) {
     }
   });
 }
+// --- banned terms: these fail the check ---
+const bannedHits: string[] = [];
+for (const f of BANNED_FILES) {
+  if (fileFilter && !f.includes(fileFilter)) continue;
+  readFileSync(f, 'utf8')
+    .split('\n')
+    .forEach((line, i) => {
+      if (/^\s*(\/\/|\*|\/\*)/.test(line) || /^\s*import\b/.test(line)) return;
+      if (/\/\/\s*plain-words: allow\b/.test(line)) return;
+      const code = line.replace(/\/\/.*$/, (c) => (/['"`]/.test(c) ? c : '')); // drop a trailing comment
+      const strings = (code.match(/(['"`])(?:\\.|(?!\1).)*?\1/g) ?? []).filter((x) => /[A-Za-z]+\s+[A-Za-z]{2,}|[A-Za-z]{2,}\s+[A-Za-z]/.test(x) || /^['"`][A-Z][a-z]+s?['"`]$/.test(x)); // prose, or a capitalized display name ("Draughts"); lowercase single words are ids
+      if (f.endsWith('.tsx')) for (const m of code.matchAll(/>([^<>{}]*[A-Za-z][^<>{}]*)</g)) strings.push(`>${m[1]}<`);
+      for (const raw of strings) {
+        const str = raw.replace(/\$\{[^}]*\}/g, '{…}'); // template code is not prose
+        for (const b of BANNED) {
+          const m = b.re.exec(str);
+          if (m) bannedHits.push(`${f}:${i + 1}  [${b.id}] "${m[0]}" → ${b.use}  ·  ${str.slice(1, 90)}`);
+        }
+      }
+    });
+}
+
 console.log(`Style flags: ${total} (${Object.entries(byArea).map(([a, n]) => `${a} ${n}`).join(', ')})\n`);
 for (const r of RULES) {
   if (!byRule[r.id]) continue;
   console.log(`${r.id} ×${byRule[r.id]}: ${r.why}`);
   for (const s of samples[r.id]) console.log(`   ${s}`);
 }
+
+console.log(`\nBanned terms in player text: ${bannedHits.length}${bannedHits.length ? ' (these fail the check; see docs/plan/DECISIONS.md)' : ''}`);
+for (const h of bannedHits) console.log(`   ${h}`);
+if (bannedHits.length) process.exitCode = 1;

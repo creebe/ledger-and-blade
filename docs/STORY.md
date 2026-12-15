@@ -22,6 +22,8 @@ Every story change goes through these checks. None of them are optional.
 5. **The coverage report** (`npm run story` → `docs/reports/story-coverage.md`) shows when each beat really fires, how often each branch is taken, and how story arcs resolve.
 6. **Sample playthroughs** (`npm run playthroughs` → `docs/playthroughs/`) are full games written out as a player would read them. They're the final check on whether the story reads well.
 7. **The story document** (`npm run story-export` → `docs/story/all-writing.md`) lists all the game's writing by thread, with each scene's triggers and the facts that link it to later scenes. The owner's editable copy, and how their comments come back into the code, are described in `docs/story/README.md`.
+8. **Every path** (`npm run paths` → `docs/reports/story-paths.md` and `.json`) walks every choice, check result and story-contract ending in every scene, follows the facts each sets across the thread, and groups the combinations by the facts later content reads. The `story-path-auditor` agent reads it and judges each path; its findings go to `docs/reports/path-audit-<scope>.md`.
+9. **Plain words** (`npm run style`): a banned term from the decided list (`scripts/plain-words.ts`, §2 "Plain names") in player text fails `npm run check`. The `plain-words-reviewer` agent checks the rest of §7 by hand, and that every proper noun is introduced plainly where a player first meets it.
 
 **Structure rule: braided, not tree-shaped.** Choices split the story, but each act rejoins at a small number of key beats. Those beats read the state of the world (facts, the Debt clocks, faction standing, character attitudes) and change their text and options to match. This keeps the number of branches manageable while choices still clearly matter.
 
@@ -447,3 +449,4 @@ The owner's first playtest with notes (v0.17.0) rejected the old "dry wit" style
 6. Run `npm run playthroughs` and read at least one transcript end to end.
 7. Update this file.
 8. A Date that names a character lists them in `npcs`. Its met and missed lines must not contradict a beat that can fire in the same weeks.
+9. Run the `plain-words-reviewer` and `story-path-auditor` agents on the change, and fix what they find before the pull request.
