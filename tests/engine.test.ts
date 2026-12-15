@@ -602,6 +602,14 @@ describe('engine', () => {
     expect(s.council.agenda[0].player).toBe(1);
   });
 
+  it('a version 16 save is upgraded to 17: trips already out carry no story lines', () => {
+    const s = JSON.parse(JSON.stringify(newGame(25))) as Record<string, unknown>;
+    s.version = 16;
+    const g = migrateSave(s as never)!;
+    expect(g.version).toBe(SAVE_VERSION);
+    expect(g.missions.every((m) => m.setup?.storyLines === undefined)).toBe(true);
+  });
+
   it('old saves are upgraded', () => {
     const s = newGame(24) as unknown as Record<string, unknown>;
     delete s.facilities;

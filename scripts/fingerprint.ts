@@ -11,7 +11,7 @@ import { createHash } from 'node:crypto';
 import { advanceWeek, newGame } from '../src/engine';
 import { botTurn } from './sim';
 const blank = !!process.env.BLANK;
-const replacer = blank ? (k: string, v: unknown) => (k === 'storyLines' || k === 'version' ? undefined : v) : undefined;
+const replacer = blank ? (k: string, v: unknown) => (k === 'storyLines' ? undefined : v) : undefined;
 const h = createHash('sha256');
 for (let g = 0; g < 40; g++) {
   const s = newGame(123 + g * 7919);
@@ -19,6 +19,6 @@ for (let g = 0; g < 40; g++) {
     botTurn(s, { minChance: 0.55 });
     advanceWeek(s);
   }
-  h.update(JSON.stringify(s, replacer));
+  h.update(JSON.stringify(blank ? { ...s, version: 0 } : s, replacer));
 }
 console.log(h.digest('hex'));

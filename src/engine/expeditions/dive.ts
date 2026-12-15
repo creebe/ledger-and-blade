@@ -269,6 +269,8 @@ export function runExpedition(setup: DiveSetup, opts: { quiet?: boolean } = {}):
   // ---- narration ----
   const usedLines: Record<string, number> = {};
   const order: Record<string, number[]> = {};
+  /** a placeholder can start a sentence: give it a capital */
+  const capFirst = (t: string) => t.replace(/(^|[.!?]["”]?\s+)([a-z])/g, (_, p: string, c: string) => p + c.toUpperCase());
   const fill = (t: string, v: Record<string, string | number | undefined>) => quiet ? '' : t.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
   /** pick a line for this situation, cycling through its variants before repeating any */
   /** a site's own lines first, then its kind of place (underground, town, overland), then everyone's */
@@ -290,9 +292,7 @@ export function runExpedition(setup: DiveSetup, opts: { quiet?: boolean } = {}):
     }
     usedLines[key] = n + 1;
     const out = fill(opts[order[key][n % opts.length]], v);
-    if (quiet) return out;
-    // a placeholder can start a sentence: give it a capital
-    return out.replace(/(^|[.!?]["”]?\s+)([a-z])/g, (_, p: string, c: string) => p + c.toUpperCase());
+    return quiet ? out : capFirst(out);
   };
   /**
    * Write one of the trip's story lines (data/lines-story.ts). These are chosen
@@ -305,7 +305,7 @@ export function runExpedition(setup: DiveSetup, opts: { quiet?: boolean } = {}):
     if (quiet || !l) return;
     const lead = standing()[0] ?? A.find((a) => a.state !== 'dead');
     const out = fill(l.text, { a: lead?.name, p: site.name });
-    put(kind, out.replace(/(^|[.!?]["”]?\s+)([a-z])/g, (_, p: string, c: string) => p + c.toUpperCase()));
+    put(kind, capFirst(out));
   };
   let encounterTold = false;
   const snapSquad = (): SquadSnap => ({
@@ -776,7 +776,13 @@ export function runExpedition(setup: DiveSetup, opts: { quiet?: boolean } = {}):
     // the first group the squad meets may carry a story line about who they are
     if (!encounterTold) {
       encounterTold = true;
-      tell(setup.storyLines?.encounter?.find((id) => !STORY_LINE_BY_ID[id]?.meets || STORY_LINE_BY_ID[id].meets!.includes(lead.id)), 'room');
+      tell(
+        setup.storyLines?.encounter?.find((id) => {
+          const d = STORY_LINE_BY_ID[id];
+          return !!d && (!d.meets || d.meets.includes(lead.id));
+        }),
+        'room',
+      );
     }
     // an Envoy can talk people out of a fight, or buy them off with what the squad found
     const envoy = standing().find((a) => a.prof === 'envoy');
@@ -1347,7 +1353,8 @@ export function runExpedition(setup: DiveSetup, opts: { quiet?: boolean } = {}):
       outcome = 'lost';
       put('end', say(A.some((a) => a.state === 'dead') ? 'lost_home' : 'lost_home_beaten', { p: site.name }), { big: true });
     } else if (!setup.roadBack) {
-      tell(setup.storyLines?.home, 'road');
+      // home lines speak of a finished job: only on a trip that saw it through
+      if (outcome === 'complete') tell(setup.storyLines?.home, 'road');
       put('end', say(outcome === 'complete' ? `home_${setup.length}` : 'home_retreat', { p: site.name }), { big: true });
     }
   }
@@ -1356,7 +1363,7 @@ export function runExpedition(setup: DiveSetup, opts: { quiet?: boolean } = {}):
     for (let w = 1; w <= setup.roadBack; w++) {
       week += 1;
       const last = w === setup.roadBack;
-      if (last && outcome !== 'lost') tell(setup.storyLines?.home, 'road');
+      if (last && outcome === 'complete') tell(setup.storyLines?.home, 'road');
       put(last ? 'end' : 'road', say(last ? (outcome === 'complete' ? 'road_home' : outcome === 'lost' ? (A.some((a) => a.state === 'dead') ? 'road_home_lost' : 'road_home_beaten') : 'home_retreat') : 'road_back', { a: pick(r, A.filter((x) => x.state !== 'dead')).name, p: site.name }), { big: last });
     }
   }

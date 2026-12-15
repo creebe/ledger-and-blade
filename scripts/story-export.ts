@@ -1371,7 +1371,7 @@ function expSections(): Section[] {
     const L = [
       '## Expedition log: story lines',
       '',
-      "Extra lines that show the story on a trip. Each one is tied to facts, and some also to the world: a beaten boss, a feud, the Lower Town's unrest, who is alive. They are chosen when the squad leaves, from the facts as they are then, and written into the log at four points: setting out, at the site, after the first sight of the first group met (only if the line names that group), and just before the last line home (not on a trip that is lost). A line that fits is offered on about half of trips (encounter lines on every trip), and a trip carries at most one line at each point; when several are offered, the trip's seed picks one. They use none of the dive's random draws, so a trip plays out the same with or without them. `{a}` is the squad's lead and `{p}` the site's name.",
+      "Extra lines that show the story on a trip. Each one is tied to facts, and some also to the world: a beaten boss, a feud, the Lower Town's unrest, who is alive. They are chosen when the squad leaves, from the facts as they are then, and written into the log at four points: setting out, at the site, after the first sight of the first group met (only if the line names that group), and just before the last line home (only on a trip that saw its route through). A line that fits is offered on about half of trips (encounter lines on every trip), and a trip carries at most one line at each point; when several are offered, the trip's seed picks one. They use none of the dive's random draws, so a trip plays out the same with or without them. `{a}` is the squad's lead and `{p}` the site's name.",
       '',
     ];
     for (const at of Object.keys(POINT)) {

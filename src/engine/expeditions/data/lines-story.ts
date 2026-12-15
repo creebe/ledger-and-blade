@@ -10,7 +10,7 @@
 // - arrive: as the squad starts work at the site;
 // - encounter: after the first sight of the first group the squad meets, if
 //   the line's `meets` names that group's lead (or the line names nobody);
-// - home: just before the last line of a trip that comes home.
+// - home: just before the last line of a trip that saw its route through.
 //
 // They never use the dive's random draws and never change what happens: a
 // trip with story lines plays out exactly as it would without them.

@@ -10,16 +10,16 @@ A trip's log now carries up to four extra lines that show the story: one as the 
 
 | Line | Triggered by |
 |---|---|
-| The Lower Town is close to rioting again, and it remembers who broke up the bread riot. The squad goes down the hill in a close group. | `riot_broken` (Broke up the bread riot for the Treasury); at Old Pellam, Varrow; unrest 50 or more |
+| The Lower Town is close to rioting again. People there remember that the guild broke up the bread riot. | `riot_broken` (Broke up the bread riot for the Treasury); at Old Pellam, Varrow; unrest 50 or more |
 | The Lower Town is close to rioting again. People on Tallow Street still call the guild the ones who paid for bread. | `riot_fed` (Fed the bread riot (supplies or bakers)); at Old Pellam, Varrow; unrest 50 or more |
 | Dagny Fell meets the squad at the bottom of Tallow Street. She tells {a} which quays the watch is walking tonight. | `dagny_contact` (Dagny Fell feeds the guild dock gossip); at Varrow |
 | The squad leaves under the Siege of Carrow, which hangs in the hall. The guild lent the Crown 150 silver against it. | `tapestry_bought` (Bought the Treasury's last tapestry yourself) |
 | The guild is at open war with Hobb & Daughters, and Marta still takes a quarter of its pay. Hobb's people watch the squad leave Tallow Street. | `hobbs_share` (Sold Marta Hobb a quarter share of contract income); at open war with Hobb & Daughters; while Marta Hobb alive |
-| Isbet Hobb blames the guild for telling her mother about the split. In this feud her people follow the guild's squads out of the Lower Town. | `isbet_betrayed` (Told Marta about Isbet's offer); in a feud or war with Hobb & Daughters; while Isbet Hobb alive |
-| The squad passes the Copper Kettle, where the guild paid out the Cassel Ford pensions. The veterans who drink there served with Gil Hendry. | `vets_pensions_paid` (Carried the Cassel Ford pensions to the Copper Kettle and paid them out); at Old Pellam, Varrow |
+| Isbet Hobb is feuding with the guild because it told her mother, Marta, about Isbet's private split of the river work. Her people follow the guild's squads out of the Lower Town. | `isbet_betrayed` (Told Marta about Isbet's offer); in a feud or war with Hobb & Daughters; while Isbet Hobb alive |
+| The squad passes the Copper Kettle, where the guild paid out the Cassel Ford pensions to Gil Hendry's old comrades. | `vets_pensions_paid` (Carried the Cassel Ford pensions to the Copper Kettle and paid them out); at Old Pellam, Varrow |
 | They pass Elsie Varley's dye shop on Tallow Street. It has stood empty since the guild collected her whole debt for Orme. | `orme_dyer_squeezed` (Collected all of Elsie Varley's debt for Orme; she lost her shop); at Old Pellam, Varrow |
 | They pass Elsie Varley's dye shop on Tallow Street. She is still open and pays Orme a little each month under the guild's plan. | `orme_dyer_plan` (Agreed a payment plan with Elsie Varley for Orme); at Old Pellam, Varrow |
-| Nan Tolley's porters on the river steps watch the squad go. They remember the guild stood between them and the bank's collectors. | `coop_stood` (Stood in the bank's collectors' way on the river steps); at Old Pellam, Varrow |
+| Nan Tolley's porters on the river steps remember that the guild stood between them and the bank's collectors. | `coop_stood` (Stood in the bank's collectors' way on the river steps); at Old Pellam, Varrow |
 | The co-op's porters on the river steps turn their backs as the squad passes. The guild stayed out when the bank took their carts. | `coop_stayed_out` (Stayed out while the bank took the co-op porters' carts); at Old Pellam, Varrow |
 
 ### At the site
@@ -28,19 +28,19 @@ A trip's log now carries up to four extra lines that show the story: one as the 
 |---|---|
 | This is the road the guild took the Crown's silver down. That silver reached Ostrander's ships, so the Crown made its payment on time. | `silver_delivered` (The guild delivered the Crown's silver: the payment was made); at Port Anselm |
 | The guild lost the Crown's silver on this road. Ostrander's ships sailed without it, and the Crown missed its first payment in twenty-two years. | `silver_lost` (The Crown's silver was lost or never sent: the Crown defaulted); not `silver_abandoned`; at Port Anselm |
-| Hobb & Daughters carried the Crown's silver down this road after the guild turned the job down. It reached the ships lighter than it left Varrow. | `silver_declined` (Declined the commission; Hobb & Daughters carried the silver); at Port Anselm |
+| Hobb & Daughters carried the Crown's silver down this road after the guild turned the job down. Some of the silver went missing on the way to the ships. | `silver_declined` (Declined the commission; Hobb & Daughters carried the silver); at Port Anselm |
 | The guild sits at the Treasury's table now. The Treasury wants the Assay seals down here found before the Assay Office claims them back. | `fenn_ally` (Took a seat at the Treasury table after the payment); at Old Pellam |
 | People in the Lower Town remember that the guild paid for bread during the riot. They answer when {a} asks the way. | `riot_fed` (Fed the bread riot (supplies or bakers)); at Varrow |
 | The porters on the corner remember the guild held the bread market without drawing blood. They let the squad through their carts. | `riot_held` (Held the line in the bread market without drawing blood); at Varrow |
 | The guild broke up the bread riot for the Treasury. People in the Lower Town close their shutters when the squad comes down the street. | `riot_broken` (Broke up the bread riot for the Treasury); at Varrow |
-| Hesketh's grain store sells by honest weight since the guild proved its short weights. The Lower Town buys its flour there again. | `weights_exposed` (Proved Hesketh's grain store was using short weights); at Varrow |
-| Hesketh's grain store still sells short weight. The guild failed to prove it, so the Lower Town still pays full price for short sacks. | `weights_failed` (Failed to prove the short weights at Hesketh's); at Varrow |
-| Ansel Fell works the quays again since the guild got him off the chain. He tells {a} which warehouses the watch checks. | `ansel_freed` (Freed Dagny's brother Ansel from the river chain); at Varrow |
-| Ansel Fell rows on the galleys out of Port Anselm. The guild failed to get Dagny's brother off the chain in Varrow. | `ansel_lost` (Ansel Fell was sent to the galleys at Anselm); at Port Anselm |
-| The Kiln Engine is broken. Ostrander's holds a note on the college, so Vorn wants the guild's account of what is left in the Sink. | `ostranders_open` (The bank sends work: Ostrander's contracts can appear); at Old Pellam; once the Kiln Engine is beaten |
+| Hesketh's grain store has sold by honest weight since the guild proved its short weights. The Lower Town buys its flour there again. | `weights_exposed` (Proved Hesketh's grain store was using short weights); at Varrow |
+| Hesketh's grain store still sells short weight, because the guild failed to prove it. The Lower Town pays full price for short sacks. | `weights_failed` (Failed to prove the short weights at Hesketh's); at Varrow |
+| Ansel Fell, Dagny's brother, works the quays again since the guild freed him from the river chain. He tells {a} which warehouses the watch checks. | `ansel_freed` (Freed Dagny's brother Ansel from the river chain); at Varrow |
+| Ansel Fell, Dagny's brother, rows on the galleys out of Port Anselm. The guild failed to free him from the river chain in Varrow. | `ansel_lost` (Ansel Fell was sent to the galleys at Anselm); at Port Anselm |
+| The Kiln Engine is broken. Ostrander's holds a note on the college, so Factor Vorn of Ostrander's wants the guild to report what is left in the Sink. | `ostranders_open` (The bank sends work: Ostrander's contracts can appear); at Old Pellam; once the Kiln Engine is beaten |
 | Saint Oda's buys reagent salts from the Sink for its fever beds. Sister Brune would rather buy them from the guild than from the apothecaries. | `met_oda` (Met Sister Agathe Brune: Saint Oda's is known to the guild); at Old Pellam |
-| Wenna Pask's Mudlarks use Pellam's buried river channel to get round the bank's toll chain. Their chalk marks on the culvert walls show which ways are open. | `pask_deal` (Buys through Wenna Pask's low-tide market); at Old Pellam |
-| Harrowmere's fishermen sell their catch through the Mudlarks. They know the guild trades with Wenna Pask and point the squad along the shore. | `pask_deal` (Buys through Wenna Pask's low-tide market); at Harrowmere |
+| Wenna Pask's Mudlarks use Pellam's buried river channel to get around the bank's toll chain. Their chalk marks on the culvert walls show which ways are open. | `pask_deal` (Buys through Wenna Pask's low-tide market); at Old Pellam |
+| Harrowmere's fishermen sell their catch through the Mudlarks. They know the guild trades with Wenna Pask, so they point the squad along the shore. | `pask_deal` (Buys through Wenna Pask's low-tide market); at Harrowmere |
 | Harrowmere's fishermen sell through the Mudlarks and have heard the guild reported Wenna Pask. They keep their boats away from the squad. | `pask_reported` (Reported Wenna Pask to the toll-men); at Harrowmere |
 | The guild brought Saint Oda's its fever salts from these fens. The almshouse fever beds still run on them. | `salts_delivered` (Brought the fever salts back to Saint Oda's); at The Saltfens |
 | The guild failed to bring Saint Oda's its fever salts from here. The almshouse buys them from apothecaries now. | `salts_failed` (Failed to bring back the fever salts); at The Saltfens |
@@ -49,8 +49,8 @@ A trip's log now carries up to four extra lines that show the story: one as the 
 | The guild lost the Treasury's last tapestry on the road here. The Crown got little or nothing for the Siege of Carrow. | `tapestry_lost` (Lost the Treasury's last tapestry on the road); at Harrowmere |
 | The guild carried the Aske family silver up this road ahead of the bank's assessors. Lady Aske still has it. | `aske_plate_saved` (Got the Aske family silver out before the assessors came); at Drover's Road |
 | The bank's assessors took the Aske family silver after the guild told them about it. The Aske castle up the valley is pledged to Ostrander's. | `aske_betrayed` (Told the bank's assessors about the Aske family silver); at Drover's Road |
-| Sergeant Crewe is beaten, so the Crown collects its own toll at Skell Gap again. The deserters left on the hill road walked out of the Ninth with him. | `ninth_active` (Captain Mayne has come to Varrow: the Ninth compete for work); at Drover's Road; once Sergeant Crewe is beaten |
-| Isbet Hobb runs the firm since her mother died in the war with the guild. She still keeps to the split of the river work. | `isbet_pact` (Agreed to Isbet's private split of the river work); at Varrow; while Isbet Hobb alive; once Marta Hobb dead |
+| The guild beat Sergeant Crewe, so the Crown collects its own toll at Skell Gap again. The deserters left on the hill road walked out of the Ninth with him. | `ninth_active` (Captain Mayne has come to Varrow: the Ninth compete for work); at Drover's Road; once Sergeant Crewe is beaten |
+| Isbet Hobb has run Hobb & Daughters since her mother, Marta, died in the war with the guild. She still keeps to the private split of the river work she agreed with the guild. | `isbet_pact` (Agreed to Isbet's private split of the river work); at Varrow; while Isbet Hobb alive; once Marta Hobb dead |
 | The Hobbs' office on this street is shut. Hobb & Daughters closed after the war with the guild. | `isbet_betrayed` (Told Marta about Isbet's offer); at Varrow; once Marta Hobb and Isbet Hobb dead |
 | Ostrander's bought the Crown's warrants on the Kell mines. The lender's merchants lease these workings from the bank. | `ostranders_open` (The bank sends work: Ostrander's contracts can appear); at Kell Mines |
 | Amos Kettering came to Port Anselm after the Assay Office fined him. He sells reagents to the ships' surgeons here. | `college_amos_fined` (Amos Kettering was fined by the Assay Office and left for Port Anselm); at Port Anselm |
@@ -59,15 +59,15 @@ A trip's log now carries up to four extra lines that show the story: one as the 
 
 | Line | Triggered by |
 |---|---|
-| Some of these rioters ate the guild's bread during the bread riot. Hurting them costs the guild renown in the Lower Town. | `riot_fed` (Fed the bread riot (supplies or bakers)); meeting rioters |
+| Some of these rioters ate the guild's bread during the bread riot. Hurting them costs the guild Renown. | `riot_fed` (Fed the bread riot (supplies or bakers)); meeting rioters |
 | These rioters were in the bread market when the guild broke up the riot. They know the guild's colors from that day. | `riot_broken` (Broke up the bread riot for the Treasury); meeting rioters |
 | With the Kiln Engine broken, the Assay Office's testing engines are the last machines still working in the Sink. The Office buys back their seals. | `assay_active` (Master Assayer Plaice has taken notice: the Assay Office watches the guild); meeting Assay engines; once the Kiln Engine is beaten |
-| The Assay engines belong to the Office that licensed the guild. The Office pays for their brass seals. | `assay_licensed` (Paid for an Assay Office license: the stillroom and foci are no longer fined); meeting Assay engines |
+| These testing engines belong to the Assay Office, which licensed the guild. The Office pays for their brass seals. | `assay_licensed` (Paid for an Assay Office license: the stillroom and foci are no longer fined); meeting Assay engines |
 | These lightermen sell through Wenna Pask's low-tide market. They know the guild trades with her. | `pask_deal` (Buys through Wenna Pask's low-tide market); meeting lightermen |
 | Word on the river is that the guild reported Wenna Pask to the toll-men. The Mudlarks' friends on the water want the guild gone. | `pask_reported` (Reported Wenna Pask to the toll-men); meeting lightermen, smugglers, night boatmen |
 | One of them wears an Aske spoon on a cord. The guild lost Lady Aske's silver on this road. | `aske_plate_lost` (Lost the Aske family silver on the way out); at Drover's Road; meeting road agents, reivers, deserters |
-| These deserters walked out of the Ninth with their mail and spears. Captain Mayne's Ninth takes hire in Varrow, and these men chose the road instead. | `ninth_active` (Captain Mayne has come to Varrow: the Ninth compete for work); meeting deserters; while Captain Rufus Mayne alive |
-| These deserters fought at Cassel Ford with the Ninth. Mayne told the guild what the treaty did to them afterward. | `mayne_q_ford` (Asked Mayne what happened to the Ninth after Cassel Ford); meeting deserters |
+| These deserters walked out of the Ninth with their mail and spears. Captain Mayne's Ninth takes paid work in Varrow, while these men rob travelers on the road. | `ninth_active` (Captain Mayne has come to Varrow: the Ninth compete for work); meeting deserters; while Captain Rufus Mayne alive |
+| These deserters fought at Cassel Ford with the Ninth. Under the treaty the Crown disbanded the Ninth and paid them off in silver pennies that lost half their worth within a year. | `mayne_q_ford` (Asked Mayne what happened to the Ninth after Cassel Ford); meeting deserters |
 | These tidewaiters are on Ostrander's books, and the guild works for the bank too. Killing them costs the guild standing with Ostrander's. | `ostranders_open` (The bank sends work: Ostrander's contracts can appear); meeting tidewaiters |
 | Men like these took the Cassel Ford pension chest from the guild. The veterans at the Copper Kettle are still owed. | `vets_pensions_lost` (Lost the Cassel Ford pension chest on the way to the Copper Kettle); meeting footpads, thugs |
 
@@ -76,7 +76,7 @@ A trip's log now carries up to four extra lines that show the story: one as the 
 | Line | Triggered by |
 |---|---|
 | On the way back they cross Wenmouth ford, where the Crown's wagons waited for the guild's escort. The silver went back to the vault, so the Crown missed its payment. | `silver_abandoned` (Accepted the commission but never sent the convoy); at Port Anselm |
-| Dagny Fell's porters help carry the haul up Tallow Street for nothing. The guild fed the Lower Town at the riot. | `dagny_friend` (Dagny Fell respects the guild for feeding the Lower Town for nothing); at Old Pellam, Varrow |
+| Dagny Fell's porters carry the haul up Tallow Street free of charge, because the guild fed the Lower Town during the bread riot. | `dagny_friend` (Dagny Fell respects the guild for feeding the Lower Town for nothing); at Old Pellam, Varrow |
 | Saint Oda's is on the way home. Its fever beds treat the Sink fever with the salts the guild brought from the fens. | `salts_delivered` (Brought the fever salts back to Saint Oda's); at Old Pellam |
 | Marta Hobb takes a quarter of whatever this job pays. The guild sold her that share. | `hobbs_share` (Sold Marta Hobb a quarter share of contract income); while Marta Hobb alive |
 | The guild keeps all of this job's pay. Marta Hobb's quarter share ended when Hobb & Daughters closed after the war. | `hobbs_share` (Sold Marta Hobb a quarter share of contract income); once Marta Hobb and Isbet Hobb dead |
@@ -454,7 +454,7 @@ Old Pellam, medium route, "Silver by Weight". Squad: Garrick Dray, Orla Kemp, Wa
 
 **Week 1**
 
-- ◆ Nan Tolley's porters on the river steps watch the squad go. They remember the guild stood between them and the bank's collectors.
+- ◆ Nan Tolley's porters on the river steps remember that the guild stood between them and the bank's collectors.
 - They lower the packs on a rope and climb down after them. Wynn checks the knots.
 - ◆ Saint Oda's buys reagent salts from the Sink for its fever beds. Sister Brune would rather buy them from the guild than from the apothecaries.
 - The Culverts start under the chandler's cellar. This is the first and easiest part of the way down.
