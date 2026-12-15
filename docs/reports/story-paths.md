@@ -1686,6 +1686,7 @@ Also set on some of these routes, read by nothing later: `fenn_haggled`, `fenn_p
   - street talk "default_talk" (`default_talk`)
     - when: silver_lost
   - rules in `src/engine/core/turn.ts`
+  - rules in `src/engine/politics/answer.ts`
 
 ### 1.3 The Crown's Payment Day (`quarter_day`)
 
@@ -1850,6 +1851,7 @@ Story beat · src/engine/data/events.ts:433 · **When:** Weeks 9–18; after Sum
     - reads it in code the export cannot show as text (see the scene source)
   - scene A Treasury Writ (`field_writ`) (thread: On the road)
     - fires picks a member where onRoad(s, m) and fenn_ally
+  - rules in `src/engine/politics/answer.ts`
 - `ostranders_open` changes:
   - scene The Collectors on the River Steps (`coop_cart`) (thread: The backers)
     - text at `root`: [IF ostranders_open]  "I know you take the bank's work too," she says.  [END]
@@ -9216,7 +9218,7 @@ Follow-up (random draw) · src/engine/data/cast.ts:743 · **When:** when members
 
 Queued scene · src/engine/data/cast.ts:811 · **When:** see source.
 
-**Queued by the rules, not drawn:** its real gate is in code (`story/scenes.ts:66`); this report treats it as possible.
+**Queued by the rules, not drawn:** its real gate is in code (`story/scenes.ts:68`); this report treats it as possible.
 
 #### 12.7 any earlier choices
 
@@ -9300,7 +9302,7 @@ World event · src/engine/data/events.ts:685 · **When:** random draw, weight 2;
 
 Queued scene · src/engine/data/cast.ts:781 · **When:** needs alive: Captain Rufus Mayne.
 
-**Queued by the rules, not drawn:** its real gate is in code (`expeditions/run.ts:305`, `story/scenes.ts:70`); this report treats it as possible.
+**Queued by the rules, not drawn:** its real gate is in code (`expeditions/run.ts:305`, `story/scenes.ts:72`); this report treats it as possible.
 
 #### 13.3 any earlier choices
 

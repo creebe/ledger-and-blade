@@ -51,7 +51,7 @@ export function AnswerCard({ g }: { g: GameState }) {
           `The guild promised Vorn it would argue for selling what the Crown owns. Backing "${ANSWERS[a].label}" breaks that promise.`,
           ...(lostSteps ? [`Lobbying steps toward "${ANSWERS[q.player!].label}" are lost.`] : []),
         ],
-        cost: "Ostrander's standing −20, and Vorn thinks much less of the guild",
+        cost: "Ostrander's standing −20 · Vorn trusts the guild less",
         confirmLabel: 'Back it anyway',
         danger: true,
         onConfirm: done,
@@ -116,7 +116,7 @@ export function AnswerCard({ g }: { g: GameState }) {
         {t.tied ? " (a tie, decided by the Treasury's choice)" : ''}
       </p>
       {voteWeek && <p className="tiny muted">The vote is at the end of this week. The guild's answer is locked.</p>}
-      {!q.player && <p className="tiny muted">Choose the answer the guild backs. Then you can lobby. Factions on your side gain standing with you, more if you win.</p>}
+      {!q.player && <p className="tiny muted">Choose the answer the guild backs before you lobby. Factions on your side gain standing with you, more if you win.</p>}
       <div className="council-factions">
         {seatHolders(g).map((h) => {
           const v = answerVote(g, h);

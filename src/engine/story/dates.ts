@@ -265,7 +265,7 @@ export function dateTargets(s: GameState, a: ActiveDate = s.dates.current!, fina
       case 'council': {
         if (s.council.question) {
           const backedAnswer = !!s.council.question.player;
-          return { label: "Back the answer that wins the vote on the Crown's Answer", now: backedAnswer ? (met ? 'Your answer is winning' : 'Your answer is losing') : 'No answer declared yet', met, frac: met ? 1 : backedAnswer ? 0.4 : 0 };
+          return { label: "Back the winning side in the vote on the Crown's Answer", now: backedAnswer ? (met ? 'Your answer is winning' : 'Your answer is losing') : 'No answer declared yet', met, frac: met ? 1 : backedAnswer ? 0.4 : 0 };
         }
         const backed = s.council.agenda.filter((i) => i.player !== 0).length;
         return {

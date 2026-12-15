@@ -169,7 +169,7 @@ export function answerLobbyCost(s: GameState, h: FactionId) {
 const LOCK_REASON: Partial<Record<FactionId, (s: GameState, a: AnswerId) => string>> = {
   weighhouse: (s, a) => (s.flags.coster_left && a !== 'debase' ? "Coster has promised the lender's votes to the bank" : "The lender won't vote to put less silver in its own coin"),
   ostranders: () => "Ostrander's votes only to sell",
-  lowertown: (s, a) => (s.flags.strike_broken && a !== 'tax' ? "The Lower Town won't hear the guild since it broke the strike" : "The Lower Town won't vote to tax itself"),
+  lowertown: (s, a) => (s.flags.strike_broken && a !== 'tax' ? "The Lower Town won't hear the guild since the guild broke the strike" : "The Lower Town won't vote to tax itself"),
 };
 
 /** Why the guild can't lobby this holder on the Answer, or nothing if it can. */
@@ -255,7 +255,7 @@ export function resolveAnswer(s: GameState) {
   s.flags[ANSWER_FACT[a]] = true;
   s.council.answerResult = { week: s.week, answer: a, counts: t.counts, player: q.player };
   const lines = [
-    `The Council chose: ${def.label}. Seats for each answer: ${ANSWER_IDS.map((x) => `${ANSWERS[x].label} ${t.counts[x]}`).join(', ')}.`,
+    `The Council chose: ${def.label}. Seats for each answer: ${ANSWER_IDS.map((x) => `${ANSWERS[x].label}, ${t.counts[x]}`).join('; ')}.`,
   ];
   if (t.tied) lines.push("The vote was tied. The Treasury's choice decided it.");
   for (const [c, v] of Object.entries(def.once)) applyClock(s, c as never, v!);
