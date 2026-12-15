@@ -169,12 +169,16 @@ export function resolveEvent(state: GameState, eventUid: string, choiceIndex: nu
   if (choice.check) {
     const p = eventCheckChance(state, choice, ev) ?? 0;
     const ok = nextFloat(state) < p;
+    // A door scene is the squad's last order in the yard (STORY.md §5b). A check that plays out on the road
+    // (a door choice with no failText of its own) is only known from the trip log, so the result repeats
+    // the order and the note gives the odds, not the outcome. A check settled in the yard reads as usual.
+    const door = !!ev.missionId && !choice.failText;
     if (!ok) {
       effects = choice.failEffects ?? {};
-      text = choice.failText ?? '';
+      text = door ? (choice.resultText ?? '') : (choice.failText ?? '');
       next = choice.failNext ?? choice.next;
     }
-    checkNote = `${ok ? 'Success' : 'Failure'} at ${Math.round(p * 100)}%`;
+    checkNote = door ? `${Math.round(p * 100)}% chance. The trip log will say how it went` : `${ok ? 'Success' : 'Failure'} at ${Math.round(p * 100)}%`;
   }
   const lines: string[] = [];
   applyEventEffect(state, effects, ev, lines);

@@ -26,6 +26,13 @@ export function squadCheck(s: GameState, ms: Mission | undefined, approach: Appr
   return chanceFrom(best, difficulty);
 }
 
+/** The job has people at the end of it (thugs, soldiers, guards, hedge-wizards or a crowd), counting dangers not yet known. */
+const PEOPLE_TAGS = ['thugs', 'soldiers', 'guards', 'warded', 'crowd'];
+const peopleAtJob = (s: GameState, m: Member) => {
+  const c = missionOf(s, m)?.contract;
+  return !!c && [...c.tags, ...c.hidden.map((h) => h.trueTag)].some((t) => PEOPLE_TAGS.includes(t));
+};
+
 const onRoad = (s: GameState, m: Member) => {
   const ms = missionOf(s, m);
   return !!ms && !ms.report && ms.contract.travelWeeks > 0;
@@ -49,9 +56,8 @@ export const FIELD_EVENTS: EventDef[] = [
           detail: `Endurance check (${pct(p)}). Failure: someone is swept off their feet and everyone arrives exhausted.`,
           check: { approach: 'endurance', difficulty: 8 + (ms?.contract.threat ?? 3) },
           effects: { log: 'They forded the flooded river, roped together, as ordered.' },
-          failEffects: { mission: { wounds: 14, fatigue: 15 }, log: 'Fording the river nearly drowned one of them.' },
-          resultText: 'At the river they rope themselves together and get across, soaked to the chest.',
-          failText: 'At the river the current knocks someone off their feet. The others drag them out half-drowned.',
+          failEffects: { mission: { wounds: 14, fatigue: 15 }, log: 'Fording the river, as ordered, the current knocked one of them off their feet. The others dragged them out half-drowned.' },
+          resultText: 'The squad sets out to ford the river, roped together.',
         },
       ];
     },
@@ -84,7 +90,7 @@ export const FIELD_EVENTS: EventDef[] = [
     id: 'field_shadowed',
     title: 'Watched',
     weight: 2,
-    member: onRoad,
+    member: (s, m) => onRoad(s, m) && peopleAtJob(s, m),
     text: (_s, m) => `The stable boy says a pair of riders have been watching the yard for two days from the corner of Tallow Street. Their horses are saddled. ${first(m)} thinks they mean to follow the squad and warn whoever is waiting at the job.`,
     choices: (s, m) => {
       const ms = missionOf(s, m);
@@ -97,18 +103,16 @@ export const FIELD_EVENTS: EventDef[] = [
           detail: `Assault check (${pct(pa)}). Success makes the fights there easier. Failure: someone is hurt.`,
           check: { approach: 'assault', difficulty: 14 + t * 1.5 },
           effects: { mission: { chain: 0.85 }, log: 'They ambushed the riders who followed them out of town, so the enemy got no warning.' },
-          failEffects: { mission: { wounds: 16 }, log: 'They tried to ambush the riders who followed them out of town and came off worse.' },
-          resultText: 'The squad catches the riders on the road. The enemy will get no warning.',
-          failText: 'The riders were ready for an ambush, and someone in the squad is hurt.',
+          failEffects: { mission: { wounds: 16 }, log: 'They tried to ambush the riders who followed them out of town. The riders were ready, and one of the squad was hurt.' },
+          resultText: 'The squad rides out with orders to catch the riders on the road.',
         },
         {
           label: 'Lose them on the road',
           detail: `Stealth check (${pct(ps)}). Success: the fights there are a little easier. Failure: the enemy is warned (the fights there will be harder).`,
           check: { approach: 'stealth', difficulty: 9 + t },
-          effects: { mission: { chain: 0.9 }, log: 'They lost the riders who followed them out of town.' },
+          effects: { mission: { chain: 0.9 }, log: 'By the second morning out, they had lost the riders who followed them out of town.' },
           failEffects: { mission: { chain: 1.15 }, log: 'They tried to lose the riders who followed them out of town and failed. The enemy knew they were coming.' },
-          resultText: 'By the second morning out, the riders are gone.',
-          failText: 'The riders stay with them all the way.',
+          resultText: 'The squad rides out with orders to lose the riders on the road.',
         },
         { label: 'Let them follow', detail: 'The enemy will be expecting them (the fights there will be harder).', effects: { mission: { chain: 1.1 }, log: 'Riders followed them from the yard all the way there. The enemy was expecting them.' }, resultText: 'The squad rides out with the two riders behind them.' },
       ];
@@ -132,7 +136,7 @@ export const FIELD_EVENTS: EventDef[] = [
     member: onRoad,
     text: (_s, m) => `A carter limps into the yard on a broken leg while ${first(m)} is loading up. He says bandits overturned his wagon two days ago, a mile out on the road the squad is about to take.`,
     choices: [
-      { label: 'Help him', detail: '−3 supplies. Renown +1. Squad fatigue +5.', requires: { supplies: 3 }, effects: { supplies: -3, renown: 1, mission: { fatigue: 5 }, log: 'Before they set out, they splinted a carter\'s leg, and they righted his wagon on the way past.' }, resultText: 'The squad splints his leg and rights his wagon. He promises to tell everyone at the market.' },
+      { label: 'Help him', detail: '−3 supplies. Renown +1. Squad fatigue +5.', requires: { supplies: 3 }, effects: { supplies: -3, renown: 1, mission: { fatigue: 5 }, log: 'Before they set out, they splinted a carter\'s leg, and they righted his wagon on the way past.' }, resultText: 'The squad splints his leg and says they will right his wagon on the way past. He promises to tell everyone at the market.' },
       { label: 'Leave him', effects: {}, resultText: 'The squad leaves without him.' },
     ],
   },
@@ -145,7 +149,9 @@ export const FIELD_EVENTS: EventDef[] = [
       `The pot boy from the Copper Kettle runs in to say that Hobb & Daughters are loading packs in their yard for the same job you've given ${first(m)}: "${missionOf(s, m)?.contract.title}". Isbet Hobb is leading them, and they mean to leave today.` +
       (s.flags.isbet_betrayed && s.npcs.marta?.status === 'alive'
         ? `\n\nHe has a message from Isbet. She sends her mother's regards.`
-        : ''),
+        : s.flags.isbet_pact
+          ? `\n\nHe has a message from Isbet. She says this job is outside your arrangement on the river.`
+          : ''),
     choices: (s, m) => {
       const ms = missionOf(s, m);
       const t = ms?.contract.threat ?? 3;
@@ -157,19 +163,17 @@ export const FIELD_EVENTS: EventDef[] = [
           label: 'Race them there',
           detail: `Endurance check (${pct(pe)}). Success: the patron pays a bonus (+${bonus}). Failure: the squad arrives exhausted.`,
           check: { approach: 'endurance', difficulty: 8 + t },
-          effects: { mission: { reward: bonus }, log: 'They were ordered to race Hobb & Daughters to the job, and they won.' },
+          effects: { mission: { reward: bonus }, log: 'They were ordered to race Hobb & Daughters to the job. They got there first, and the patron will pay a bonus.' },
           failEffects: { mission: { fatigue: 20 }, log: 'They were ordered to race Hobb & Daughters, and they wore themselves out doing it.' },
-          resultText: 'Your people get there first. The patron pays a bonus.',
-          failText: 'They lose the race and arrive exhausted.',
+          resultText: 'The squad leaves at once to get there ahead of the Hobbs.',
         },
         {
           label: 'Raid their camp on the road',
-          detail: `Stealth check (${pct(ps)}). Success: Hobb & Daughters lose face (rival renown −3), Heat +2. Failure: Heat +5 and a fight.`,
+          detail: `Stealth check (${pct(ps)}). Success: Hobb & Daughters lose face (rival renown −3), Heat +2, Isbet −10. Failure: Heat +5, Isbet −15 and a fight.`,
           check: { approach: 'stealth', difficulty: 10 + t },
-          effects: { heat: 2, rivalRenown: -3, npc: { id: 'isbet', attitude: -10 }, log: "On the first night out, they cut the girths on Hobb & Daughters' saddles." },
-          failEffects: { heat: 5, mission: { wounds: 14 }, npc: { id: 'isbet', attitude: -15 }, log: "On the first night out, they were caught creeping into the Hobbs' camp." },
-          resultText: "On the first night, your people cut the girths on the Hobbs' saddles and scatter their horses.",
-          failText: 'Isbet was waiting for them. There is a fight.',
+          effects: { heat: 2, rivalRenown: -3, npc: { id: 'isbet', attitude: -10 }, log: "On the first night out, they cut the girths on Hobb & Daughters' saddles and scattered their horses." },
+          failEffects: { heat: 5, mission: { wounds: 14 }, npc: { id: 'isbet', attitude: -15 }, log: "On the first night out, Isbet was waiting for them in the Hobbs' camp. There was a fight." },
+          resultText: "The squad leaves with orders to raid the Hobbs' camp on the first night out.",
         },
         {
           label: 'Let them go first',
@@ -219,12 +223,12 @@ export const FIELD_EVENTS: EventDef[] = [
         label: 'Bring the clerk home',
         detail: 'Treasury +3, Fenn +10. The squad stops at the ford for him (fatigue +8).',
         effects: { standing: { exchequer: 3 }, npc: { id: 'fenn', attitude: 10 }, mission: { fatigue: 8 }, log: 'At Wenmouth ford they found the Treasury clerk, who had been living in an empty Crown wagon since the silver, and sent him home with a carter.' },
-        resultText: 'Fenn writes to thank you.',
+        resultText: 'The squad will stop at Wenmouth ford for the clerk. Fenn will hear who brought him home.',
       },
       {
         label: 'Leave him there',
         effects: {},
-        resultText: 'The clerk stays at the ford.',
+        resultText: 'The squad will pass the clerk at the ford.',
       },
     ],
   },
