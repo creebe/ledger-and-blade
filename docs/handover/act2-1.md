@@ -49,7 +49,7 @@ Workstream session for ROADMAP phase 2, first piece, on branch `claude/act2-1`. 
 
 ## What was checked
 
-- `npm run check`: 179 tests (council 37, later-years 13, fixtures 4, the 17→18 migration), story checker clean, 0 banned terms.
+- `npm run check`: 178 tests (council 37, later-years 13, fixtures 4, the 17→18 migration), story checker clean, 0 banned terms.
 - **Year one identical to main.** A state hash over 60 games × 47 weeks matches `origin/main` once the new fields are set aside (`council.seats`, `crownPayments`, `version`, and the Fourteen and Saint Oda's keys on agenda positions).
 - **Reviewers:**
   - engine: no bugs, flagged the save collision with main;
@@ -58,7 +58,7 @@ Workstream session for ROADMAP phase 2, first piece, on branch `claude/act2-1`. 
   - plain words: 11 string fixes, plus 4 of its suggestions applied;
   - writing: 5 string fixes;
   - story-path auditor: no Act I path changed, 3 major findings in the lever logic, 2 fixed and 1 left for act2-3 (`docs/reports/path-audit-act2-1.md`);
-  - balance: see below.
+  - balance: no blockers and no tuning changes. Its watch items are under "Open".
 
 ### Numbers (1,000 games per bot; per-answer rows are 600 careful games with the answer forced at week 72)
 
@@ -113,3 +113,9 @@ Leverage at week 120 under tax and debase (55) is above the low end of 50; under
   - in the vote week the options look active (a tap explains why they are locked);
   - in the dark theme the selected ring and a losing verdict are both reddish.
 - **Year 3 survival** stays at about 97% until Act III's blockade and company exist.
+- **Balance watch items** (from the balance reviewer, all inside their bands now):
+  - **Default:** Coin Trust sits at 26, one point above the floor of 25. If Act III pushes it under, change `ANSWERS.default.rest.cointrust` from −8 to −5.
+  - **Tax:** Unrest at week 144 is 69, against a ceiling of 70.
+  - **Sell:** silver at week 96 is 4,088, at the top of its band. If act2-4 adds no cost for sell, cut the sale's Ostrander's pay from ×1.15 to ×1.10.
+  - **Lost guild licenses** doubled: 37 against 16 in 1,000 careful games. Every one came from Treasury standing at −60, in weeks 160–192. Higher Leverage after a sale passes *Collectors' Licenses* more often. Act III or IV should recheck it.
+  - **The payment cliff is by design.** After a sale, Late payments settles at about 62, right on the payment line, so the Crown starts missing again after about a year. After tax or debase it settles at about 57, so the Crown keeps paying. If the owner wants the debt to come back after those answers too, set their `rest.arrears` to −2.
