@@ -133,7 +133,7 @@ export function endWeekWarnings(s: GameState): string[] {
   if (s.supplies < home) w.push(`Supplies will run short: ${s.supplies} for ${home} mouths.`);
   const due = s.loans.find((l) => l.dueWeek === s.week);
   if (due && loanStillDue(due) > 0 && s.crowns - weeklyCosts(s) < loanStillDue(due)) w.push(`You can't cover this week's loan payment of ${loanStillDue(due)} silver.`);
-  if (s.crowns - weeklyCosts(s) < 0) w.push(licenseDues(s) ? 'Wages, upkeep and dues will put you in the red.' : 'Wages and upkeep will put you in the red.');
+  if (s.crowns - weeklyCosts(s) < 0) w.push(licenseDues(s) ? 'Wages, upkeep and license dues will put you in the red.' : 'Wages and upkeep will put you in the red.');
   const expiring = s.board.filter((c) => c.expiresWeek === s.week);
   const dw = dateWarning(s);
   if (dw) w.push(dw);
@@ -419,11 +419,11 @@ function crownPaymentDay(s: GameState) {
   if (s.clocks.arrears < CROWN_PAYS_BELOW) {
     applyClock(s, 'arrears', CROWN_PAID.arrears);
     applyClock(s, 'cointrust', CROWN_PAID.cointrust);
-    addDispatch(s, 'politics', "The Crown made its payment", [`It was the Crown's payment day, and the Treasury paid the bank in full. Late payments ${CROWN_PAID.arrears}, Coin Trust +${CROWN_PAID.cointrust}.`]);
+    addDispatch(s, 'politics', "The Crown made its payment", [`On the Crown's payment day, the Treasury paid the bank in full. Late payments ${CROWN_PAID.arrears}, Coin Trust +${CROWN_PAID.cointrust}.`]);
   } else {
     applyClock(s, 'leverage', CROWN_MISSED.leverage);
     applyClock(s, 'unrest', CROWN_MISSED.unrest);
-    addDispatch(s, 'politics', 'The Crown missed its payment', [`It was the Crown's payment day, and the Treasury couldn't pay the bank. Ostrander's gains more hold over the city. Leverage +${CROWN_MISSED.leverage}, Unrest +${CROWN_MISSED.unrest}.`, `The Crown pays when Late payments is below ${CROWN_PAYS_BELOW}.`]);
+    addDispatch(s, 'politics', 'The Crown missed its payment', [`On the Crown's payment day, the Treasury couldn't pay the bank. Ostrander's gains more power over the city. Leverage +${CROWN_MISSED.leverage}, Unrest +${CROWN_MISSED.unrest}.`, `The Crown pays when Late payments is below ${CROWN_PAYS_BELOW}.`]);
   }
 }
 
