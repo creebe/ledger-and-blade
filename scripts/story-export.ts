@@ -1384,6 +1384,8 @@ function expSections(): Section[] {
           l.meets && `meeting ${l.meets.map((m) => MONSTERS[m].plural ?? MONSTERS[m].name).join(', ')}`,
           l.bossBeaten && `once ${monsterName(SITES[l.bossBeaten].boss!.monster)} is beaten`,
           l.feud && `${l.feud.stage === 2 ? 'at open war' : 'in a feud or war'} with ${l.feud.rival === 'hobbs' ? 'Hobb & Daughters' : l.feud.rival}`,
+          l.after && `after the scene \`${l.after}\``,
+          l.before && `before the scene \`${l.before}\``,
           l.unrest !== undefined && `unrest ${l.unrest}+`,
           l.alive?.length && `while ${l.alive.map((n) => NPCS[n].name).join(' and ')} ${l.alive.length > 1 ? 'are' : 'is'} alive`,
           l.dead?.length && `once ${l.dead.map((n) => NPCS[n].name).join(' and ')} ${l.dead.length > 1 ? 'are' : 'is'} dead`,

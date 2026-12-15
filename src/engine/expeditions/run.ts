@@ -64,7 +64,8 @@ export function buildSetup(s: GameState, ms: Mission): DiveSetup {
     foeScale: ms.foeScale ?? 1,
     fieldLog: [...(ms.fieldLog ?? [])],
     // the story as it shows on the trip: extra lines only, chosen without the dive's random draws
-    storyLines: chooseStoryLines(s, c.expedition.site, seed),
+    // an operation against a rival (a raid, a killing) carries none: the lines speak of ordinary work
+    storyLines: c.op ? undefined : chooseStoryLines(s, c.expedition.site, seed),
     plan: JSON.parse(JSON.stringify(ms.plan)) as ExpPlan,
     squad: ms.plan.squad.map((id) => s.members.find((m) => m.id === id)).filter((m): m is Member => !!m && m.status !== 'dead' && m.status !== 'left').map((m) => delverOf(s, m)),
   };

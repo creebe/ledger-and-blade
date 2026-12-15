@@ -39,6 +39,8 @@ export function storyLineFits(s: GameState, site: SiteId, l: StoryLineDef): bool
   if (l.bossBeaten && !(s.delve?.bossesBeaten ?? []).includes(l.bossBeaten)) return false;
   if (l.feud && (!s.rivals[l.feud.rival]?.active || feudStage(s, l.feud.rival) < l.feud.stage)) return false;
   if (l.unrest !== undefined && (s.clocks.unrest ?? 0) < l.unrest) return false;
+  if (l.after && s.eventWeeks[l.after] === undefined) return false;
+  if (l.before && s.eventWeeks[l.before] !== undefined) return false;
   if (l.alive?.some((n) => s.npcs[n]?.status !== 'alive')) return false;
   if (l.dead?.some((n) => s.npcs[n]?.status !== 'dead')) return false;
   return true;

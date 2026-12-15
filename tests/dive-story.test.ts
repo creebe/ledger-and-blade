@@ -22,6 +22,8 @@ function worldFor(l: StoryLineDef, seed = 1): GameState {
   if (l.bossBeaten) s.delve.bossesBeaten.push(l.bossBeaten);
   if (l.feud) Object.assign(s.rivals[l.feud.rival], { active: true, feud: 100, stage: 2 });
   if (l.unrest !== undefined) s.clocks.unrest = 100;
+  if (l.after) s.eventWeeks[l.after] = 1;
+  if (l.before) delete s.eventWeeks[l.before];
   for (const n of l.alive ?? []) s.npcs[n].status = 'alive';
   for (const n of l.dead ?? []) s.npcs[n].status = 'dead';
   return s;
@@ -123,6 +125,25 @@ describe('story lines on expeditions', () => {
     const s = newGame(5);
     clearEvents(s);
     for (const site of SITE_IDS) expect(chooseStoryLines(s, site, 1)).toBeUndefined();
+  });
+
+  it('an operation against a rival carries no story lines', () => {
+    const s = busyWorld(41);
+    const tpl = CONTRACT_TEMPLATES.find((t) => (t.expedition?.site ?? t.regions[0]) === 'varrow' && !t.story)!;
+    const c = { ...generateContract(s, tpl), op: { rival: 'hobbs' as const, kind: 'kill' as const, target: 'marta' as const } };
+    const ms = { contract: c, plan: suggestPlan(s, c), plannedWeeks: 2, setup: { seed: 77 } } as unknown as Mission;
+    expect(buildSetup(s, ms).storyLines).toBeUndefined();
+    expect(buildSetup(s, { ...ms, contract: { ...c, op: undefined } } as unknown as Mission).storyLines).toBeDefined();
+  });
+
+  it('a line waits for the scene it names, and stops once a scene it must come before has fired', () => {
+    for (const l of STORY_LINES.filter((x) => x.after || x.before)) {
+      const site = l.sites?.[0] ?? 'pellam';
+      const s = worldFor(l);
+      if (l.after) delete s.eventWeeks[l.after];
+      else s.eventWeeks[l.before!] = 1;
+      expect(storyLineFits(s, site, l), l.id).toBe(false);
+    }
   });
 
   it('a version 16 save migrates, and a trip already out keeps reading as it did, with no story lines', () => {

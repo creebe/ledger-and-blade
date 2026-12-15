@@ -43,6 +43,10 @@ export interface StoryLineDef {
   feud?: { rival: RivalId; stage: 1 | 2 };
   /** the Lower Town's unrest clock is at least this */
   unrest?: number;
+  /** this scene (an event id) has fired: the player has seen it */
+  after?: string;
+  /** this scene has not fired yet */
+  before?: string;
   /** these characters are alive */
   alive?: NpcId[];
   /** these characters are dead */
@@ -79,6 +83,7 @@ export const STORY_LINES: StoryLineDef[] = [
     at: 'arrive',
     facts: ['silver_declined'],
     sites: ['anselm'],
+    after: 'quarter_day',
     text: "Hobb & Daughters carried the Crown's silver down this road after the guild turned the job down. Some of the silver went missing on the way to the ships.",
   },
   {
@@ -95,7 +100,7 @@ export const STORY_LINES: StoryLineDef[] = [
     at: 'arrive',
     facts: ['riot_fed'],
     sites: ['varrow'],
-    text: "People in the Lower Town remember that the guild handed out bread during the riot. They answer when {a} asks the way.",
+    text: "People in the Lower Town remember that the guild fed them during the bread riot. They answer when {a} asks the way.",
   },
   {
     id: 'riot_held_street',
@@ -139,7 +144,7 @@ export const STORY_LINES: StoryLineDef[] = [
     facts: ['riot_fed'],
     unrest: 50,
     sites: ['pellam', 'varrow'],
-    text: "The Lower Town is close to rioting again. People on Tallow Street still call the guild the ones who handed out bread.",
+    text: "The Lower Town is close to rioting again. People on Tallow Street still say the guild fed them during the bread riot.",
   },
   {
     id: 'dagny_tips',
@@ -153,6 +158,7 @@ export const STORY_LINES: StoryLineDef[] = [
     at: 'home',
     facts: ['dagny_friend'],
     sites: ['pellam', 'varrow'],
+    not: ['ansel_lost'],
     text: "Dagny Fell and the other porters carry the haul up Tallow Street free of charge, because the guild fed the Lower Town during the bread riot.",
   },
   {
@@ -236,7 +242,7 @@ export const STORY_LINES: StoryLineDef[] = [
     at: 'encounter',
     facts: ['pask_reported'],
     meets: ['lighterman', 'smuggler', 'night_boatman'],
-    text: 'Word on the river is that the guild reported Wenna Pask to the toll-men. The Mudlarks\' friends on the water want the guild gone.',
+    text: "Word on the water is that the guild reported Wenna Pask to the toll-men. The Mudlarks' friends want the guild gone.",
   },
   {
     id: 'pask_mere',
@@ -259,7 +265,7 @@ export const STORY_LINES: StoryLineDef[] = [
     at: 'arrive',
     facts: ['salts_delivered'],
     sites: ['saltfens'],
-    text: "The guild brought Saint Oda's its fever salts from these fens. Its fever beds still run on them.",
+    text: "The guild brought Saint Oda's its fever salts from these fens. The fever in the almshouse broke once they arrived.",
   },
   {
     id: 'salts_failed_fens',
@@ -273,13 +279,14 @@ export const STORY_LINES: StoryLineDef[] = [
     at: 'home',
     facts: ['salts_delivered'],
     sites: ['pellam'],
-    text: "People burned in the Sink are treated in Saint Oda's fever beds, which run on the salts the guild brought from the fens.",
+    text: "The salts the guild brought from the fens broke the Sink fever in Saint Oda's almshouse. It is the same fever the squad risks down here.",
   },
   {
     id: 'college_tests_fens',
     at: 'arrive',
     facts: ['college_tests'],
     sites: ['saltfens'],
+    before: 'college_proof',
     text: "The college buys its reagents from dealers in these fens. Mirela Dask, whose tests the guild paid for, thinks bad reagents caused the fire in the college's stillroom.",
   },
 
@@ -296,7 +303,7 @@ export const STORY_LINES: StoryLineDef[] = [
     at: 'arrive',
     facts: ['tapestry_lost'],
     sites: ['harrowmere'],
-    text: "The Treasury meant to sell the Siege of Carrow to a buyer here. The guild lost the job, and the Crown got little or nothing for the tapestry.",
+    text: "The Treasury meant to sell the Siege of Carrow to a wool merchant here. The guild's job to bring it came to nothing, and the Crown got little or nothing for the tapestry.",
   },
   {
     id: 'tapestry_bought_hall',
@@ -316,7 +323,7 @@ export const STORY_LINES: StoryLineDef[] = [
     at: 'arrive',
     facts: ['aske_plate_lost'],
     sites: ['drovers'],
-    text: "Lady Aske has lost her family silver to the bank's assessors.",
+    text: "Lady Aske has lost her family silver. The guild's job to carry it out by the back roads came to nothing.",
   },
   {
     id: 'aske_betrayed_road',
@@ -349,7 +356,7 @@ export const STORY_LINES: StoryLineDef[] = [
     at: 'encounter',
     facts: ['mayne_q_ford'],
     meets: ['deserter'],
-    text: "These deserters fought at Cassel Ford with the Ninth. Under the treaty the Crown disbanded the Ninth and paid them off in silver pennies that lost half their worth within a year.",
+    text: "These deserters fought at Cassel Ford. Mayne's Ninth were paid off in the same silver pennies, and these men left the Ninth to rob the road instead.",
   },
 
   // ---- Hobb & Daughters ----
@@ -357,8 +364,7 @@ export const STORY_LINES: StoryLineDef[] = [
     id: 'hobbs_share_home',
     at: 'home',
     facts: ['hobbs_share'],
-    alive: ['marta'],
-    text: 'Marta Hobb takes a quarter of whatever this job pays. The guild sold her that share.',
+    text: "Hobb & Daughters takes a quarter of whatever this job pays. The guild sold Marta Hobb that share.",
   },
   {
     id: 'hobbs_war_share',
@@ -374,7 +380,7 @@ export const STORY_LINES: StoryLineDef[] = [
     facts: ['isbet_betrayed'],
     feud: { rival: 'hobbs', stage: 1 },
     alive: ['isbet'],
-    text: "Isbet Hobb knows the guild told her mother about her private split of the river work. The guild is in a feud with her firm.",
+    text: "Isbet Hobb knows the guild told her mother about her private split of the river work. The guild is in a feud with Hobb & Daughters.",
   },
   {
     id: 'hobbs_isbet_runs',
@@ -383,7 +389,7 @@ export const STORY_LINES: StoryLineDef[] = [
     dead: ['marta'],
     alive: ['isbet'],
     sites: ['varrow'],
-    text: "Isbet Hobb has run Hobb & Daughters since her mother, Marta, died in the war with the guild. She still keeps to the private split of the river work she agreed with the guild.",
+    text: "Isbet Hobb has run Hobb & Daughters since her mother, Marta, died in the war with the guild. Her crews still leave most of the guild's river work alone, as she agreed at the Copper Kettle.",
   },
 
   // ---- the bank and the lender ----
@@ -483,6 +489,14 @@ export const STORY_LINES: StoryLineDef[] = [
     alive: ['isbet'],
     sites: ['varrow'],
     text: 'Isbet Hobb has run Hobb & Daughters since Marta died in the war with the guild. She knows the guild told her mother about her private split of the river work.',
+  },
+  {
+    id: 'college_proof_fens',
+    at: 'arrive',
+    facts: ['college_tests'],
+    after: 'college_proof',
+    sites: ['saltfens'],
+    text: "The college bought cheap reagents from a dealer in these fens. Mirela Dask's tests proved they started the fire in the college's stillroom.",
   },
 ];
 

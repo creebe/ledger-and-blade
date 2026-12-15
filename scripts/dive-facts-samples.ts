@@ -32,6 +32,8 @@ for (const at of Object.keys(POINT)) {
       l.meets && `meeting ${l.meets.map((m) => MONSTERS[m].plural).join(', ')}`,
       l.bossBeaten && `once ${MONSTERS[SITES[l.bossBeaten].boss!.monster].name} is beaten`,
       l.feud && `${l.feud.stage === 2 ? 'at open war' : 'in a feud or war'} with Hobb & Daughters`,
+      l.after && `after the scene \`${l.after}\``,
+      l.before && `before the scene \`${l.before}\``,
       l.unrest !== undefined && `unrest ${l.unrest} or more`,
       l.alive?.length && `while ${l.alive.map((n) => NPCS[n].name).join(' and ')} alive`,
       l.dead?.length && `once ${l.dead.map((n) => NPCS[n].name).join(' and ')} dead`,
