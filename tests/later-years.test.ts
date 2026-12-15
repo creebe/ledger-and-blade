@@ -17,6 +17,7 @@ import {
   DUES_RATE,
   LATER_YEARS_FROM,
   VETERAN_LEVEL,
+  VETERAN_TOP_LEVEL,
   VETERAN_WAGE_STEP,
   type GameState,
 } from '../src/engine';
@@ -68,18 +69,20 @@ describe('license dues', () => {
 });
 
 describe('veteran wages', () => {
-  it('rise by 1 a level, then by the veteran step from the veteran level', () => {
+  it('rise by 1 a level, by the veteran step from the veteran level to the top level, then by 1', () => {
     const s = newGame(7);
     const m = living(s)[0];
-    const wages: number[] = [m.wage];
-    while (m.level < VETERAN_LEVEL + 1) {
+    const steps: Record<number, number> = {};
+    while (m.level < VETERAN_TOP_LEVEL + 2) {
+      const before = m.wage;
       m.xp = xpToLevel(m.level);
       levelUp(s, m);
-      wages.push(m.wage);
+      steps[m.level] = m.wage - before;
     }
-    const steps = wages.slice(1).map((w, i) => w - wages[i]);
-    expect(steps.slice(0, VETERAN_LEVEL - 2)).toEqual(Array(VETERAN_LEVEL - 2).fill(1));
-    expect(steps.slice(VETERAN_LEVEL - 2)).toEqual([VETERAN_WAGE_STEP, VETERAN_WAGE_STEP]);
+    for (const [lv, step] of Object.entries(steps)) {
+      const n = Number(lv);
+      expect(step).toBe(n >= VETERAN_LEVEL && n <= VETERAN_TOP_LEVEL ? VETERAN_WAGE_STEP : 1);
+    }
   });
 });
 

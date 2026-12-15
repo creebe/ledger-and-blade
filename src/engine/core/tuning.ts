@@ -78,13 +78,18 @@ export const DUES_FLOOR = 1000;
 export const DUES_FRIENDLY_STANDING = 30;
 /** Player text calls this cut "a quarter": change the text if it changes. */
 export const DUES_FRIENDLY_CUT = 0.25;
-/** Each level up to VETERAN_LEVEL adds 1 to a member's wage; each level from it on adds VETERAN_WAGE_STEP. */
+/**
+ * Each level below VETERAN_LEVEL adds 1 to a member's wage; each level from it up to
+ * VETERAN_TOP_LEVEL adds VETERAN_WAGE_STEP; levels past that add 1 again, so wages stop racing ahead in years three and four.
+ */
 export const VETERAN_LEVEL = 5;
+export const VETERAN_TOP_LEVEL = 10;
 export const VETERAN_WAGE_STEP = 2;
 /**
  * From year two the Debt clocks relax: each week a clock above its resting level
- * (below it, for Coin Trust) moves CLOCK_RELAX of the way back, so a clock can
- * swing but doesn't sit at its limit.
+ * moves CLOCK_RELAX of the way back (Coin Trust relaxes from either side), so a
+ * clock can swing but doesn't sit at its limit. Act II's Answer should move the
+ * resting levels, not only the drift, or its effects fade within a season.
  */
 export const CLOCK_RELAX = 0.06;
 export const CLOCK_REST = { arrears: 50, leverage: 40, unrest: 45, cointrust: 40 } as const;
@@ -94,6 +99,6 @@ export const ARREARS_LATER_DRIFT = 1.4;
  * The Crown's payment day, the last week of each season from year two: it pays
  * if Late payments is below CROWN_PAYS_BELOW, else it misses.
  */
-export const CROWN_PAYS_BELOW = 75;
-export const CROWN_PAID = { arrears: -10, cointrust: 2 } as const;
+export const CROWN_PAYS_BELOW = 62;
+export const CROWN_PAID = { arrears: -8, cointrust: 2 } as const;
 export const CROWN_MISSED = { leverage: 6, unrest: 3 } as const;

@@ -409,11 +409,15 @@ function clocksPhase(s: GameState) {
   if (!later) return;
   // from year two the clocks relax toward their resting levels, so they swing instead of sitting at a limit
   for (const c of ['arrears', 'leverage', 'unrest'] as const) if (s.clocks[c] > CLOCK_REST[c]) applyClock(s, c, (CLOCK_REST[c] - s.clocks[c]) * CLOCK_RELAX);
-  if (s.clocks.cointrust < CLOCK_REST.cointrust) applyClock(s, 'cointrust', (CLOCK_REST.cointrust - s.clocks.cointrust) * CLOCK_RELAX);
+  applyClock(s, 'cointrust', (CLOCK_REST.cointrust - s.clocks.cointrust) * CLOCK_RELAX);
   crownPaymentDay(s);
 }
 
-/** The last week of each season from year two: the Crown pays the bank, or misses. */
+/**
+ * The last week of each season from year two: the Crown pays the bank, or misses.
+ * This is the core of docs/design/ARC.md M3. Act II adds the stored record of payments
+ * and stops payment days after the Crown defaults (`answer_default`).
+ */
 function crownPaymentDay(s: GameState) {
   if (s.week % 12 !== 0) return;
   if (s.clocks.arrears < CROWN_PAYS_BELOW) {

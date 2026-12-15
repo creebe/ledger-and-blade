@@ -3,7 +3,7 @@
 //   bots: a comma list of careful, cautious, bold, provoking (default: all four)
 // Targets are in docs/design/ARC.md §8 and .claude/agents/balance-reviewer.md.
 // Silver and clocks are medians over the guilds still alive at that week.
-import { advanceWeek, fameTier, feudStage, newGame, upkeep, weeklyWages, type GameState, type RivalId } from '../src/engine';
+import { advanceWeek, fameTier, feudStage, newGame, weeklyCosts, type GameState, type RivalId } from '../src/engine';
 import { botTurn, type BotOpts } from './sim';
 
 const BOTS: Record<string, BotOpts> = {
@@ -34,6 +34,7 @@ export function arcSim(games: number, bot: string) {
   const causes: Record<string, number> = {};
   let feudY1 = 0, warBy96 = 0, warBy144 = 0, warBy192 = 0, legends96 = 0, legends192 = 0;
   const loanPaid: number[] = [];
+  const paid = [0, 0, 0, 0], missed = [0, 0, 0, 0];
   for (let g = 0; g < games; g++) {
     const s = newGame(1000 + g * 7919);
     let maxY1 = 0, max96 = 0, max144 = 0, max192 = 0;
@@ -52,13 +53,18 @@ export function arcSim(games: number, bot: string) {
       max192 = Math.max(max192, stage);
       if (!paidOff && !s.loans.length) paidOff = s.week;
       const wk = s.week - 1; // the week just played
+      if (wk % 12 === 0) {
+        const y = Math.min(3, Math.floor((wk - 1) / 48));
+        for (const d of s.dispatches) if (d.week === wk && d.title === 'The Crown made its payment') paid[y]++;
+        for (const d of s.dispatches) if (d.week === wk && d.title === 'The Crown missed its payment') missed[y]++;
+      }
       if (MARKS.includes(wk)) {
         alive[wk] = (alive[wk] ?? 0) + 1;
         (silver[wk] ??= []).push(s.crowns);
         const last = s.ledger.slice(-12);
         (net[wk] ??= []).push(last.length ? (last[last.length - 1].balance - (s.ledger[s.ledger.length - 13]?.balance ?? last[0].balance)) / last.length : 0);
         (roster[wk] ??= []).push(s.members.filter((m) => m.status !== 'dead' && m.status !== 'left').length);
-        (costs[wk] ??= []).push(weeklyWages(s) + upkeep(s));
+        (costs[wk] ??= []).push(weeklyCosts(s));
         for (const c of CLOCKS) (clocks[c][wk] ??= []).push(s.clocks[c]);
         if (wk === 96) legends96 += s.members.filter((m) => fameTier(m) === 3).length;
         if (wk === 192) legends192 += s.members.filter((m) => fameTier(m) === 3).length;
@@ -95,7 +101,8 @@ export function arcSim(games: number, bot: string) {
     p90Silver: row(silver, 0.9),
     medianNetPerWeek: row(net),
     medianRoster: row(roster),
-    medianWagesAndUpkeep: row(costs),
+    medianWeeklyCosts: row(costs),
+    crownMissedShareByYear: missed.map((m, i) => pct(m, m + paid[i])),
     clocks: Object.fromEntries(CLOCKS.map((c) => [c, { median: row(clocks[c]), p90: row(clocks[c], 0.9) }])),
     feudInYear1: pct(feudY1, games),
     warBy96: pct(warBy96, games),
