@@ -15,6 +15,11 @@ Main's brief (2026-12-15) listed six small open items from the backlog and the o
 5. **Sim labels** (`90cd47c`). `CAUTION = { bold: 0.35, careful: 0.5, cautious: 0.65 }` in `scripts/sim.ts`, used by `npm run sim`, `sim:long` and `playthroughs`. "Careful" is 0.5, because that's the bot the changelog has reported against the 65–75% target since v0.13.0. The v0.13.0 entry lists "careful 71%, cautious 62%", and the latest pairs 0.5 with 68.75% and 0.65 with 62.3%. The balance reviewer's brief said 0.65, and now says 0.5. CLAUDE.md names the caution.
 6. **`styles.css` split** (`8fa58d5`). 18 files in `src/styles/`, cut at the old section headers and imported in order by `src/styles/index.css`. Order matters: the old file layered later rules over earlier ones.
 
+7. **"Call them back"** (`2f15f70`, `5423369`). This is main's decision after the PR opened.
+   - Every door scene ends with this choice. It follows Call off's rules: the pack returns and the job goes back on the board. Each member loses 3 morale, the existing cost for a squad withdrawn at the door.
+   - The job can't go out again that week. This stops a player using call-back to draw a different door scene; the engine reviewer drew 6–7 scenes in one week before the block. The week is stored in `eventWeeks`, so saves keep their shape.
+   - The bot skips the choice, so the sim and fingerprint are unchanged. The engine and story reviewers found nothing blocking, and STORY.md §5b and §5d are updated.
+
 ## What was checked
 
 - `npm run check` after every commit; at the end: 100 tests, story checker 0 violations, 0 unreached, no unused facts, style flags 188.
@@ -42,6 +47,12 @@ Main's brief (2026-12-15) listed six small open items from the backlog and the o
     - A waiting odds line holds its two lines, so the orders no longer jump when the figures arrive. Measured at 0 px; it was about 100 px.
 
 ## What's open
+
+- **"Call them back": loose ends for the owner** (from the story review).
+  - In *Hobb's People Are Packing*, calling back leaves the Hobbs' race without effect: the job just goes back on our board.
+  - *The Crown's Wagons* and *A Treasury Writ* fire once a game, so calling back from them uses them up.
+  - The carter, the deserter and the Treasury clerk are left in the yard without a line.
+  - Calling back has no confirmation, because −3 morale isn't a spend; the cost is in the choice's detail line.
 
 - **There is no withdrawing at the door.** The brief asked for odds "while the player can still withdraw", but no door scene offers that choice (the `withdraw` effect exists, unused), and Call off is blocked once the door scene fires (the owner's call in v0.13: the choice is the squad's last order). So the odds help choose the order, and help re-gear in the yard. Whether a door scene should offer "call them back" is a design question for main.
 - **Foe strength is steep for a marginal squad.** On a two-person risky trip, "Let them follow" (enemies 6% stronger) takes the job-done odds from about 50% to about 30%. The text says "the fights there will be harder". The numbers are the real rules (checked: the road line has no effect, and difficulty alone moves about 5 points per 3%). Worth a balance look at the door scenes' `chain` values, or plainer detail text now that the odds show it.
