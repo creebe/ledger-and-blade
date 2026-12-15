@@ -1,6 +1,6 @@
 // Rules behind the fixes from the first story-path audit (docs/reports/path-audit-*.md).
 import { describe, expect, it } from 'vitest';
-import { living, newGame, type GameState } from '../src/engine';
+import { advanceWeek, dispatchExpedition, living, newGame, suggestPlan, type GameState } from '../src/engine';
 import { EVENT_DEFS } from '../src/engine/data/registry';
 import { applyEventEffect } from '../src/engine/story/scenes';
 import { rosterCap } from '../src/engine/economy/buildings';
@@ -63,5 +63,29 @@ describe('story-path audit fixes', () => {
       for (const c of choices) expect(riot === 'riot_fed' || c.effects.flags?.includes('met_dagny')).toBe(true);
     }
     expect(texts.size).toBe(4);
+  });
+
+  it('Hobb & Daughters take no quarter share from an operation against them', () => {
+    const paidShare = (op: boolean) => {
+      for (let seed = 1; seed < 40; seed++) {
+        const s = newGame(seed);
+        s.pendingEvents = [];
+        s.flags.hobbs_share = true;
+        const c = s.board.find((x) => !x.story && x.travelWeeks === 0) ?? s.board[0];
+        dispatchExpedition(s, c.id, { ...suggestPlan(s, c), pack: { food: 2 } });
+        const ms = s.missions[0];
+        if (!ms) continue;
+        if (op) ms.contract.op = { rival: 'hobbs', kind: 'raid' };
+        for (let w = 0; w < 10 && !s.history.some((h) => h.id === ms.id); w++) {
+          s.pendingEvents = [];
+          advanceWeek(s);
+        }
+        const done = s.history.find((h) => h.id === ms.id);
+        if (done?.report && done.report.reward > 0) return done.report.summary.some((l) => l.includes('quarter share'));
+      }
+      throw new Error('no paid trip found');
+    };
+    expect(paidShare(false)).toBe(true);
+    expect(paidShare(true)).toBe(false);
   });
 });

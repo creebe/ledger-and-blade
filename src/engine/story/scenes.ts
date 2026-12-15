@@ -171,6 +171,7 @@ export function resolveEvent(state: GameState, eventUid: string, choiceIndex: nu
   let text = choice.resultText;
   let next = choice.next;
   let checkNote = '';
+  let hideLines = false;
   if (choice.check) {
     const p = eventCheckChance(state, choice, ev) ?? 0;
     const ok = nextFloat(state) < p;
@@ -184,9 +185,10 @@ export function resolveEvent(state: GameState, eventUid: string, choiceIndex: nu
       next = choice.failNext ?? choice.next;
     }
     checkNote = door ? `${Math.round(p * 100)}% chance. The trip log will say how it went` : `${ok ? 'Success' : 'Failure'} at ${Math.round(p * 100)}%`;
+    hideLines = door; // "X was hurt" or a Heat change would give the outcome away in the yard
   }
   const lines: string[] = [];
-  applyEventEffect(state, effects, ev, lines);
+  applyEventEffect(state, effects, ev, hideLines ? [] : lines);
   ev.transcript = [...(ev.transcript ?? []), { choice: choice.label, reply: [checkNote && `(${checkNote})`, text, ...lines].filter(Boolean).join(' ') }];
 
   if (next && EVENT_DEFS[ev.defId]?.nodes?.[next]) {

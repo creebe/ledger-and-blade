@@ -421,6 +421,9 @@ export function settleExpedition(s: GameState, ms: Mission) {
         spend(s, 'Paid to families', owed);
         summary.push(`The guild pays ${m.name.split(' ')[0]}'s family ${owed} silver.`);
       }
+      // the roll of the dead, as the guildmaster chose in A Page in the Roll
+      if (s.flags.roll_names_hung) summary.push(`Jory paints ${m.name}'s name on the board of the dead in the hall.`);
+      else if (s.flags.roll_struck) summary.push(`Jory strikes ${m.name}'s page in the guild roll through.`);
       // a lost squad leaves its dead and some of their gear behind
       for (const u of [m.loadout.weapon, m.loadout.armor, m.loadout.trinket]) if (u && res.outcome === 'lost' && chance(s, 0.5)) removeItem(s, u);
       for (const u of [...m.loadout.consumables]) removeItem(s, u);
@@ -530,7 +533,8 @@ export function settleExpedition(s: GameState, ms: Mission) {
         s.materials[k as MaterialId] += amt;
       }
     }
-    if (s.flags.hobbs_share && reward > 0) {
+    // no quarter share on an operation against the Hobbs themselves: they don't get paid for being raided
+    if (s.flags.hobbs_share && reward > 0 && c.op?.rival !== 'hobbs') {
       const cut = Math.round(reward * 0.25);
       reward -= cut;
       s.rivals.hobbs.crowns += cut;

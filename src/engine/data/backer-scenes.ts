@@ -219,7 +219,7 @@ const VETERANS: EventDef[] = [
           : s.flags.vets_debt_paid
             ? 'Tobin says the Kettle has let his comrade keep the room.'
             : s.flags.vets_comrade_ninth
-              ? alive(s, 'mayne') ? "Tobin says his comrade is with Captain Mayne's Ninth now." : 'Tobin says his comrade went back to the docks when the Ninth broke up.'
+              ? alive(s, 'mayne') ? "Tobin says his comrade is with Captain Mayne's Ninth now." : 'Tobin says his comrade went to work on the docks when the Ninth broke up.'
               : s.flags.vets_turned_away && (hobbsOpen(s) ? 'Tobin says his comrade is working for Hobb & Daughters now.' : 'Tobin says his comrade is working on the docks now.'),
         s.flags.vets_share
           ? '"You promised us a share," Gil says. "We\'ve come for the 100 silver."'
@@ -372,15 +372,20 @@ const MERCHANT: EventDef[] = [
     speaker: 'Matthias Orme',
     text: (s) =>
       lines(
-        "The lender's board meets every half year to look at its loans. Your guild's loan is on the list. Orme sits on the board.",
+        owesLoan(s)
+          ? "The lender's board meets every half year to look at its loans. Your guild's loan is on the list. Orme sits on the board."
+          : "The lender's board meets every half year to look at its loans. Your guild has paid its loan off, but the board still keeps its name on the list. Orme sits on the board.",
         s.flags.orme_dyer_squeezed
           ? 'Elsie Varley has told everyone on Tallow Street who took her dye vats.'
           : s.flags.orme_dyer_plan && 'Varley has paid two months on the plan you agreed.',
         s.flags.orme_refused || s.flags.orme_job_refused
           ? (s.flags.orme_job_refused ? '"You didn\'t collect Varley\'s debt for me," Orme says. ' : '"You told me the license bought me nothing," Orme says. ') +
-            '"The board wants your loan to cost more. I can ask them to leave it alone, for 60 silver."'
+            (owesLoan(s)
+              ? '"The board wants your loan to cost more. I can ask them to leave it alone, for 60 silver."'
+              : '"The board wants to mark your guild as a bad risk for future loans. I can ask them to leave it alone, for 60 silver."')
           : (s.flags.orme_fair ? '"You kept to the terms you set," Orme says. ' : '"You\'ve been useful to me," Orme says. ') +
-              '"I can ask the board to take 60 off your loan. Or I can get you a seat at the wool merchants\' table, where the merchants decide who gets their business."',
+              (owesLoan(s) ? '"I can ask the board to take 60 off your loan.' : '"I can get you 60 silver from the board\'s fund.') +
+              ' Or I can get you a seat at the wool merchants\' table, where the merchants decide who gets their business."',
       ),
     choices: ormeBoardChoices,
   },
@@ -435,7 +440,7 @@ const coopMeetingChoices = (s: GameState): EventChoice[] => {
       label: 'Leave the meeting',
       detail: 'Lower Town −6.',
       effects: { standing: { lowertown: -6 } },
-      resultText: 'Nan tells the room the guild has gone over to the bank.',
+      resultText: s.flags.ostranders_open ? 'Nan tells the room the guild has gone over to the bank.' : 'Nan tells the room the guild has forgotten who paid for it.',
     },
   ];
 };
@@ -681,8 +686,8 @@ const COLLEGE: EventDef[] = [
         s.flags.college_tests
           ? '"I have it," Mirela says. "The college bought cheap reagents from a dealer in the Saltfens. They burn far hotter than they should. The fire was the college\'s fault." She has the dealer\'s receipts and her test notes.'
           : s.flags.college_brew && s.flags.assay_licensed
-            ? "An Assay Office clerk inspects your cellar and finds Mirela's still. Your license covers it. \"Your license covers my still,\" Mirela says. \"The clerk has to let me work.\""
-            : "An Assay Office clerk inspects your cellar and finds Mirela brewing without a license. The fine is 50 silver. \"The Office wants its fine before I brew again,\" Mirela says.",
+            ? "An Assay Office clerk inspects your cellar and finds Mirela's still. Your license covers it. \"Then I can keep brewing for you,\" Mirela says."
+            : "An Assay Office clerk inspects your cellar and finds Mirela brewing without a license. The fine is 50 silver. \"If the guild won't pay, the clerk takes my still,\" Mirela says.",
         s.flags.college_bond
           ? 'Amos kept to the terms of his bond.'
           : s.flags.college_spoke

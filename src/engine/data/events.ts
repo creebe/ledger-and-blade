@@ -504,7 +504,7 @@ const CORE_STORY: EventDef[] = [
           : "The Crown's silver went to the coast without you.";
       const people = [
         s.flags.ansel_freed && 'Ansel Fell is back on the docks, and Dagny makes sure everyone knows who got him out.',
-        s.flags.ansel_lost && 'Ansel Fell is on a galley somewhere off Anselm.',
+        s.flags.ansel_lost && (s.flags.dagny_refused ? 'Ansel Fell went to the galleys after your guild turned Dagny down.' : 'Ansel Fell is on a galley somewhere off Anselm.'),
         s.flags.salts_delivered && "The fever in Saint Oda's almshouse has broken, and the Sisters pray for the guild by name.",
         s.flags.salts_failed && "Saint Oda's buried more people than usual this season.",
         s.flags.aske_plate_saved && "Two hundred years of Aske silver is sitting under straw in a barn on the Drover's Road.",

@@ -145,6 +145,7 @@ Every conversation node in every story beat was reached.
 | riot_held | 8% | Held the line in the bread market without drawing blood. |
 | riot_broken | 19% | Broke up the bread riot for the Treasury. |
 | riot_barred | 25% | Barred the hall doors during the bread riot. |
+| dagny_refused | 37% | Turned Dagny down when she asked for help with her brother; Ansel went to the galleys. |
 | met_dagny | 98% | Met Dagny Fell, at the bread riot or when she came to ask about her brother. |
 | coster_job | 32% | Took Coster's job checking the weights at Hesketh's grain store. |
 | coster_terms | 9% | Haggled better terms on the loan from Coster. |

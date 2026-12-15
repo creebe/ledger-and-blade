@@ -36,6 +36,7 @@ export const FACTS = {
   riot_held: 'Held the line in the bread market without drawing blood.',
   riot_broken: 'Broke up the bread riot for the Treasury.',
   riot_barred: 'Barred the hall doors during the bread riot.',
+  dagny_refused: 'Turned Dagny down when she asked for help with her brother; Ansel went to the galleys.',
   met_dagny: 'Met Dagny Fell, at the bread riot or when she came to ask about her brother.',
   coster_job: "Took Coster's job checking the weights at Hesketh's grain store.",
   coster_terms: 'Haggled better terms on the loan from Coster.',

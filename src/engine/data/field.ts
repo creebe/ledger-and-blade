@@ -207,7 +207,7 @@ export const FIELD_EVENTS: EventDef[] = [
         {
           label: 'Let them go first',
           detail: 'They will have stirred things up (the fights there will be harder).',
-          effects: { mission: { chain: 1.1 } },
+          effects: { mission: { chain: 1.1 }, log: 'Hobb & Daughters reached the job first, as ordered, and stirred things up before the squad arrived.' },
           resultText: s.flags.isbet_betrayed ? 'The Hobbs are out of town by noon. Isbet rides past the hall door without looking at it.' : 'The Hobbs are out of town by noon.',
         },
         {

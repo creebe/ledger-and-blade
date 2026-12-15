@@ -1,7 +1,6 @@
 // The wider cast of Act I: a face for every faction and rival, and follow-ups
 // that react to what the guild did earlier. See docs/STORY.md, sections 4 and 5.
 import type { EventChoice, GameState, Member } from '../core/types';
-import type { FactId } from './facts';
 
 /** Met Dagny already. A save from before v0.19.4 has dagny_contact or dagny_friend but no met_dagny. */
 const metDagny = (s: GameState) => !!(s.flags.met_dagny || s.flags.dagny_contact || s.flags.dagny_friend);
@@ -245,7 +244,7 @@ export const CAST_STORY: EventDef[] = [
           (s.flags.riot_fed
             ? '"Who fed the Lower Town when the levy came in? People down here remember that."'
             : s.flags.riot_broken
-              ? '"Who broke heads in the bread market for the Treasury? A guild like that can stomach a little smuggling."'
+              ? '"Who cleared the bread market for the Treasury? A guild like that can stomach a little smuggling."'
               : '"Who else is new in town and short of money?"') +
           '\n\n"The bank takes a toll on everything that comes under the chain, your supplies included." She points at a gap in the river wall where the water runs shallow. "Some things come in another way."\n\n' +
           '"Buy through me and you\'ll pay what things are worth instead of what Ostrander\'s charges. It breaks the treaty, but what has the treaty done for you?"',
@@ -374,37 +373,38 @@ export const CAST_STORY: EventDef[] = [
         : s.flags.riot_held
           ? '"Your people held the line in the bread market without hurting anyone. The porters noticed. That\'s why I\'m asking you."'
           : s.flags.riot_broken
-            ? '"Your people broke heads in the bread market for the Treasury. I haven\'t forgotten it. But getting Ansel out of the chain-house will take a fight, and your people can fight."'
-            : '"You barred your doors when the Lower Town was rioting. Everyone on the river knows it. I\'m asking anyway. The other guilds want more than I can pay."'),
+            ? '"Your people cleared the bread market for the Treasury, and porters got hurt. I haven\'t forgotten it. But the toll-men won\'t let Ansel go for asking, and your people don\'t scare."'
+            : s.flags.riot_barred
+              ? '"You barred your doors when the Lower Town was rioting. Everyone on the river knows it. I\'m asking anyway. The other guilds want more than I can pay."'
+              : '"I hate asking for help. I\'m asking."'),
     choices: (s) => {
       // how she starts with a guild she meets here: warmer after the held line, colder after the broken crowd or the barred doors
       const start = metDagny(s) ? 0 : s.flags.riot_held ? 10 : s.flags.riot_broken ? -15 : -10;
-      const met: FactId[] = metDagny(s) ? [] : ['met_dagny'];
       const cold = !metDagny(s) && !s.flags.riot_held;
       return [
         {
           label: "We'll get him out.",
           detail: 'Adds the story contract "Ansel Fell at the Chain". Success: Lower Town +10, and Dagny sends you news from the docks.',
-          effects: { unlockContract: 'ansel_chain', flags: met, npc: { id: 'dagny', attitude: start + 10 } },
+          effects: { unlockContract: 'ansel_chain', flags: ['met_dagny'], npc: { id: 'dagny', attitude: start + 10 } },
           resultText: cold ? '"Right. Get him out and we\'re square."' : '"Right. I owe you."',
         },
         !!s.flags.pask_deal && {
           label: 'Get him out, and ask Wenna Pask about the chain-house',
-          detail: 'Adds the contract and reveals one of its dangers. Mudlarks +3.',
-          effects: { unlockContract: 'ansel_chain', revealContract: 'ansel_chain', standing: { mudlarks: 3 }, flags: met, npc: { id: 'dagny', attitude: start + 10 } },
+          detail: 'Adds the contract and reveals one of its dangers. Mudlarks +3. Success: Lower Town +10, and Dagny sends you news from the docks.',
+          effects: { unlockContract: 'ansel_chain', revealContract: 'ansel_chain', standing: { mudlarks: 3 }, flags: ['met_dagny'], npc: { id: 'dagny', attitude: start + 10 } },
           resultText: 'Two of Pask\'s cousins have been held in the chain-house. She draws you a plan of it.',
         },
         {
           label: 'Pay his fine',
           detail: '−90 silver. Ansel is freed. Lower Town +6, and Dagny sends you news from the docks.',
           requires: { crowns: 90 },
-          effects: { crowns: -90, flag: 'ansel_freed', flags: met, standing: { lowertown: 6 }, npc: { id: 'dagny', attitude: start + 15 } },
+          effects: { crowns: -90, flag: 'ansel_freed', flags: ['met_dagny'], standing: { lowertown: 6 }, npc: { id: 'dagny', attitude: start + 15 } },
           resultText: "The toll-captain takes the fine and lets Ansel out. Dagny takes him home.",
         },
         {
           label: "We can't.",
           detail: `Dagny −${25 - start}, Lower Town −3. Ansel goes to the galleys.` + (s.flags.dagny_contact ? ' She stops sending you dock gossip.' : ''),
-          effects: { unflag: 'dagny_contact', flags: [...met, 'ansel_lost'], standing: { lowertown: -3 }, npc: { id: 'dagny', attitude: start - 25 } },
+          effects: { unflag: 'dagny_contact', flags: ['met_dagny', 'ansel_lost', 'dagny_refused'], standing: { lowertown: -3 }, npc: { id: 'dagny', attitude: start - 25 } },
           resultText: (cold ? '"I didn\'t expect anything else from you."' : '"I didn\'t think so."') + ' Ansel goes to the galleys at Port Anselm.' + (s.flags.dagny_contact ? ' After that she stops sending you news from the docks.' : ''),
         },
       ].filter(Boolean) as EventChoice[];
@@ -724,7 +724,7 @@ export const CAST_RANDOM: EventDef[] = [
       (s.flags.salts_failed
         ? '"We buried four people waiting for those salts. I still want your advice." '
         : s.flags.salts_delivered
-          ? '"The salts you brought broke the fever. I\'d like your advice again." '
+          ? '"The salts you brought broke the fever. Now I need your advice." '
           : '') +
       (s.flags.brune_q_bank ? '"You asked me once how I paid for the firewood. Now you know what it costs." ' : '') +
       '"What would you do?"',
