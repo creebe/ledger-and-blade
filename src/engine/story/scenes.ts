@@ -2,7 +2,8 @@ import { EVENT_DEFS, STORY_IDS } from '../data/registry';
 import { RANDOM_EVENTS, STORY_EVENTS, type EventDef } from '../data/events';
 import { feudStage, raiseFeud } from '../rivals/war';
 import { FIELD_EVENTS, squadOf } from '../data/field';
-import { sealExpedition, withdrawAtDoor } from '../expeditions/run';
+import { callBackAtDoor, sealExpedition, withdrawAtDoor } from '../expeditions/run';
+import { doorFoeScale } from '../expeditions/odds';
 import { TRAITS } from '../data/traits';
 import { chanceFrom, counteredTags, squadScore } from '../missions/odds';
 import { chance, nextFloat, pick, uid, weighted } from '../core/rng';
@@ -58,6 +59,10 @@ export function triggerDoorScene(state: GameState, ms: GameState['missions'][num
   state.eventWeeks[def.id] = state.week;
   const ev = instantiate(state, def, who, ms.id);
   ev.title = `At the door: ${def.title}`;
+  // in the job's last week, calling back means it expires before it can go out again: say so before the choice
+  if (ms.contract.expiresWeek <= state.week)
+    // a copy: the choice may be the scene's own shared data
+    ev.choices = ev.choices.map((c) => (c.effects.mission?.callBack ? { ...c, detail: `${c.detail ?? ''} This is the job's last week, so it will expire.`.trim() } : c));
   state.pendingEvents.push(ev);
 }
 
@@ -168,18 +173,30 @@ export function resolveEvent(state: GameState, eventUid: string, choiceIndex: nu
   let text = choice.resultText;
   let next = choice.next;
   let checkNote = '';
+  let hideLines = false;
   if (choice.check) {
     const p = eventCheckChance(state, choice, ev) ?? 0;
     const ok = nextFloat(state) < p;
+    // A door scene is the squad's last order in the yard (STORY.md §5b). A check that plays out on the road
+    // (a door choice with no failText of its own) is only known from the trip log, so the result repeats
+    // the order and the note gives the odds, not the outcome. A check settled in the yard reads as usual.
+    const door = !!ev.missionId && !choice.failText;
     if (!ok) {
       effects = choice.failEffects ?? {};
-      text = choice.failText ?? '';
+      text = door ? (choice.resultText ?? '') : (choice.failText ?? '');
       next = choice.failNext ?? choice.next;
     }
-    checkNote = `${ok ? 'Success' : 'Failure'} at ${Math.round(p * 100)}%`;
+    checkNote = door ? `${Math.round(p * 100)}% chance. The trip log will say how it went` : `${ok ? 'Success' : 'Failure'} at ${Math.round(p * 100)}%`;
+    hideLines = door; // "X was hurt" or a Heat change would give the outcome away in the yard
   }
   const lines: string[] = [];
-  applyEventEffect(state, effects, ev, lines);
+  const held: string[] = [];
+  applyEventEffect(state, effects, ev, hideLines ? held : lines);
+  // the lines held back at the door go into the trip log, where the outcome is revealed
+  if (held.length) {
+    const ms = state.missions.find((m) => m.id === ev.missionId);
+    if (ms) ms.fieldLog = [...(ms.fieldLog ?? []), ...held];
+  }
   ev.transcript = [...(ev.transcript ?? []), { choice: choice.label, reply: [checkNote && `(${checkNote})`, text, ...lines].filter(Boolean).join(' ') }];
 
   if (next && EVENT_DEFS[ev.defId]?.nodes?.[next]) {
@@ -262,6 +279,11 @@ export function applyEventEffect(state: GameState, e: EventEffect, ev: GameEvent
       m.wage = Math.max(4, m.wage - 3);
       m.loyalty = 75;
     }
+    for (const t of e.recruitNoTraits ?? []) {
+      if (!m.traits.includes(t)) continue;
+      m.traits = m.traits.filter((x) => x !== t);
+      m.wage = Math.max(4, m.wage - (TRAITS[t]?.wage ?? 0));
+    }
     if (e.recruitTrait && !m.traits.includes(e.recruitTrait)) m.traits.push(e.recruitTrait);
     state.members.push(m);
     lines.push(`${m.name} joins the guild.`);
@@ -302,7 +324,7 @@ export function applyEventEffect(state: GameState, e: EventEffect, ev: GameEvent
   }
   if (e.mission || e.log) {
     const ms = ev.missionId ? state.missions.find((m) => m.id === ev.missionId) : undefined;
-    if (ms) applyMissionEffect(state, ms, e, lines);
+    if (ms) applyMissionEffect(state, ms, e, lines, ev);
   }
   for (const x of [e.npc, ...(e.npcs ?? [])]) {
     if (!x) continue;
@@ -327,8 +349,18 @@ export function applyEventEffect(state: GameState, e: EventEffect, ev: GameEvent
   }
 }
 
-function applyMissionEffect(state: GameState, ms: GameState['missions'][number], e: EventEffect, lines: string[]) {
+function applyMissionEffect(state: GameState, ms: GameState['missions'][number], e: EventEffect, lines: string[], ev: GameEvent) {
   const x = e.mission ?? {};
+  if (x.callBack) {
+    callBackAtDoor(state, ms, !!x.rivalTakes);
+    // a once-a-game door scene that was called back from hasn't been used: it can come up on a later trip
+    if ((FIELD_EVENTS.find((d) => d.id === ev.defId)?.cooldown ?? 0) >= 999) {
+      delete state.eventWeeks[ev.defId];
+      // when it comes up again, its opening says it's the same news (data/field.ts, seenBefore)
+      state.eventWeeks[`recalled:${ev.defId}`] = state.week;
+    }
+    return;
+  }
   const squad = squadOf(state, ms);
   if (e.log) ms.fieldLog = [...(ms.fieldLog ?? []), e.log];
   if (x.reveal) {
@@ -340,9 +372,8 @@ function applyMissionEffect(state: GameState, ms: GameState['missions'][number],
     ms.extraTags = [...(ms.extraTags ?? []), x.tag];
     lines.push(`The squad will also face: ${x.tag}.`);
   }
-  // a better or worse start makes the whole trip's fights easier or harder
-  if (x.chain) ms.foeScale = (ms.foeScale ?? 1) * (1 + (x.chain - 1) * 0.6);
-  if (x.difficulty) ms.foeScale = (ms.foeScale ?? 1) * x.difficulty;
+  // a better or worse start makes the whole trip's fights easier or harder (the odds use the same sum)
+  if (x.chain || x.difficulty) ms.foeScale = doorFoeScale(ms.foeScale, x);
   if (x.reward) ms.bonusReward = (ms.bonusReward ?? 0) + x.reward;
   if (x.delay) {
     ms.plannedWeeks += x.delay;

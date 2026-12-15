@@ -1,0 +1,276 @@
+/* ---------- tags ---------- */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 6px 0;
+}
+.tag {
+  position: relative;
+  font-size: var(--fs-s);
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  cursor: pointer;
+}
+.tag.enemy {
+  border-color: color-mix(in srgb, var(--bad) 50%, var(--line));
+}
+.tag.env {
+  border-color: color-mix(in srgb, var(--info) 50%, var(--line));
+}
+.tag.hidden {
+  border-style: dashed;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: var(--fs-s);
+}
+.tag.countered {
+  text-decoration: line-through;
+  opacity: 0.75;
+}
+.tag.contested {
+  color: var(--bad);
+}
+.tag.story {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+.tag-tip {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  top: 110%;
+  width: 220px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: var(--fs-s);
+  box-shadow: var(--shadow);
+}
+.faction-badge {
+  font-size: var(--fs-s);
+  padding: 1px 7px;
+  border-radius: 6px;
+  color: #fff;
+  background: var(--fc);
+}
+
+/* ---------- cards ---------- */
+.contract-card,
+.mission-card,
+.member-row {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--fc, var(--line));
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+/* the contract card is a div with role="button" (its "?" tags are buttons of
+   their own): keep a long press from selecting its text, as a button did */
+.contract-card {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.contract-card.story {
+  border-color: var(--gold);
+  border-left-width: 4px;
+  background: linear-gradient(var(--paper), color-mix(in srgb, var(--gold) 10%, var(--paper)));
+}
+.reward {
+  font-weight: var(--fw-bold);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.dispatch {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
+.dispatch h4 {
+  font-size: var(--fs-lead);
+}
+.dispatch p {
+  font-size: var(--fs-m);
+}
+.dispatch.k-warning {
+  border-left: 4px solid var(--bad);
+}
+.dispatch.k-mission {
+  border-left: 4px solid var(--line);
+}
+.dispatch.k-story {
+  border-left: 4px solid var(--gold);
+}
+.dispatch.k-rival {
+  border-left: 4px solid #5b3b5e;
+}
+.alerts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.alerts li {
+  padding: 7px 10px;
+  border-radius: 8px;
+  margin-bottom: 5px;
+  font-size: var(--fs-m);
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.alerts li.warn {
+  border-left: 4px solid var(--mid);
+  color: var(--ink);
+}
+.alerts li.bad {
+  border-left: 4px solid var(--bad);
+  color: var(--ink);
+}
+.alerts li.info {
+  border-left: 4px solid var(--muted);
+}
+
+.ledger-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.ledger-grid > div {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 6px 8px;
+}
+.ledger-grid b {
+  font-size: var(--fs-lead);
+}
+.proj {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: var(--fs-m);
+  font-variant-numeric: tabular-nums;
+}
+.proj th,
+.proj td {
+  text-align: right;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--line);
+}
+.proj th:first-child,
+.proj td:first-child {
+  text-align: left;
+}
+.parts {
+  list-style: none;
+  margin: 4px 0;
+  padding: 0;
+  font-size: var(--fs-s);
+}
+.parts li {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  border-bottom: 1px dotted var(--line);
+  padding: 1px 0;
+}
+details summary {
+  cursor: pointer;
+}
+
+/* ---------- strip map ---------- */
+.strip {
+  display: flex;
+  align-items: flex-start;
+  margin: 10px 0 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.node {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  min-width: 34px;
+}
+.node::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: -50%;
+  right: 50%;
+  border-top: 2px dashed var(--line);
+}
+.node:first-child::before {
+  display: none;
+}
+.node.done::before {
+  border-top-style: solid;
+  border-color: var(--ink-2);
+}
+.node .dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--ink-2);
+  background: var(--paper);
+  position: relative;
+  z-index: 1;
+}
+.node.road .dot {
+  width: 8px;
+  height: 8px;
+  margin-top: 3px;
+}
+.node.site .dot {
+  border-radius: 3px;
+  transform: rotate(45deg);
+}
+.node.done .dot {
+  background: var(--ink-2);
+}
+.node.current .dot {
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ink) 25%, transparent);
+  animation: pulse 1.6s infinite;
+}
+.node.r-strong .dot,
+.node.r-success .dot {
+  background: var(--good);
+  border-color: var(--good);
+}
+.node.r-fail .dot {
+  background: var(--mid);
+  border-color: var(--mid);
+}
+.node.r-severe .dot {
+  background: var(--bad);
+  border-color: var(--bad);
+}
+.node-l {
+  font-size: var(--fs-xs);
+  text-align: center;
+  margin-top: 4px;
+  color: var(--ink-2);
+  line-height: 1.1;
+}
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+}
+

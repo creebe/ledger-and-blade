@@ -150,8 +150,8 @@ export const CODEX: CodexEntry[] = [
     title: 'Dagny Fell',
     category: 'People',
     text: "A carrier in the Porters' Fraternity. She is blunt and dislikes charity. She hears dock news before anyone else.",
-    source: () => 'You met her during the bread riot.',
-    unlock: (s) => !!(s.flags.dagny_contact || s.flags.dagny_friend),
+    source: (s) => (s.flags.dagny_contact || s.flags.dagny_friend ? 'You met her during the bread riot.' : 'She came to the hall to ask for help with her brother.'),
+    unlock: (s) => !!(s.flags.met_dagny || s.flags.dagny_contact || s.flags.dagny_friend),
   },
   {
     id: 'fenn',
@@ -213,7 +213,7 @@ export const CODEX: CodexEntry[] = [
     id: 'aske',
     title: 'Lady Honora Aske',
     category: 'People',
-    text: "Head of one of the Fourteen, the old noble families. Her castle at Aske is pledged to the bank. She is charming and generous, but she usually forgets to say how much she's paying until afterwards.",
+    text: "Head of one of the Fourteen, the old noble families. Her castle at Aske is pledged to the bank. She is charming and generous, but she usually forgets to say how much she's paying until afterward.",
     source: () => 'She asked you to move her family silver.',
     unlock: (s) => !!s.flags.met_fourteen,
   },
@@ -349,12 +349,19 @@ export interface HallLine {
 const home = (s: GameState) => s.members.filter((m) => m.status !== 'dead' && m.status !== 'left' && m.status !== 'mission');
 const crew = (s: GameState) => s.members.filter((m) => m.status !== 'dead' && m.status !== 'left');
 
+/** Someone died in the last week, after the guildmaster chose how the roll keeps the dead. */
+const newDeathSinceRoll = (s: GameState) =>
+  s.eventWeeks.jory_page !== undefined && s.members.some((m) => m.status === 'dead' && (m.diedWeek ?? -99) >= s.week - 1 && (m.diedWeek ?? -99) > (s.eventWeeks.jory_page ?? 0));
+
 export const JORY: HallLine[] = [
   { id: 'j_candles', text: 'Jory says there is less than sixty silver in the strongbox.', when: (s) => s.crowns < 60, weight: 3 },
   { id: 'j_loan', text: 'Jory reminds you that the loan payment is due this week.', when: (s) => s.loans.some((l) => l.dueWeek - s.week <= 1 && loanStillDue(l) > 0), weight: 2 },
   { id: 'j_watch', text: "Jory says a man from the watch has walked past the hall four times today. The guild's Heat is drawing attention.", when: (s) => s.heat >= 40, weight: 3 },
   { id: 'j_renown', text: "Jory says more people in Varrow know the guild's name now. Its renown is growing.", when: (s) => s.renown >= 15 },
   { id: 'j_candle', text: 'Jory has left a candle burning in the hall for the dead.', when: (s) => s.members.some((m) => m.status === 'dead' && (m.diedWeek ?? -99) >= s.week - 1), weight: 4 },
+  // the roll of the dead, as the guildmaster chose in A Page in the Roll
+  { id: 'j_roll_board', text: 'Jory has painted the newest name on the board of the dead in the hall.', when: (s) => !!s.flags.roll_names_hung && newDeathSinceRoll(s), weight: 5 },
+  { id: 'j_roll_struck', text: 'Jory has struck through the newest page in the guild roll with his ruler.', when: (s) => !!s.flags.roll_struck && newDeathSinceRoll(s), weight: 5 },
   { id: 'j_pegs', text: 'Jory says the hall is crowded. More people means a bigger wage bill.', when: (s) => crew(s).length >= 8 },
   { id: 'j_stores', text: 'Jory says the stores are low. Soon there will be too few supplies to feed everyone at home.', when: (s) => s.supplies < home(s).length * 2, weight: 2 },
   { id: 'j_quiet', text: 'Jory says supper was very quiet tonight. Morale is low, and people who stay unhappy for long will desert.', when: (s) => crew(s).length > 0 && crew(s).reduce((a, m) => a + m.morale, 0) / crew(s).length < 35, weight: 2 },

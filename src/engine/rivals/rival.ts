@@ -6,7 +6,7 @@
 import { chance, pick } from '../core/rng';
 import { level } from '../economy/buildings';
 import { RIVALS } from '../data/factions';
-import type { GameState, Member, RivalId, RivalPlan } from '../core/types';
+import type { Contract, GameState, Member, RivalId, RivalPlan } from '../core/types';
 import { addDispatch, clamp, living } from '../core/util';
 import { applyStanding, spend } from '../core/effects';
 import { describeHostile, executeHostile, hostilePlan, inTruce } from './war';
@@ -91,7 +91,7 @@ export function describePlan(state: GameState, plan: RivalPlan | undefined, id: 
   }
   if (plan.kind === 'plant' || plan.kind === 'ambush' || plan.kind === 'theft' || plan.kind === 'bribe' || plan.kind === 'arson' || plan.kind === 'murder')
     return describeHostile(state, id, plan.kind, plan.target);
-  if (plan.kind === 'inspect') return `Plaice has your stillroom on his list for this week. The fine would be about ${inspectionFine(state)} silver.`;
+  if (plan.kind === 'inspect') return `${state.npcs.plaice?.status === 'alive' ? 'Plaice has' : 'The new Master Assayer has'} your stillroom on ${state.npcs.plaice?.status === 'alive' ? 'his' : 'her'} list for this week. The fine would be about ${inspectionFine(state)} silver.`;
   return 'They plan to tell the city your guild is a bad risk. That would cost you renown.';
 }
 
@@ -148,14 +148,18 @@ function executeOne(state: GameState, id: RivalId) {
   }
   // opportunistic: contested contracts about to expire are taken
   for (const c of [...state.board]) {
-    if (c.contestedBy === id && c.expiresWeek <= state.week && chance(state, id === 'hobbs' ? 0.5 : 0.25)) {
-      state.board = state.board.filter((x) => x.id !== c.id);
-      r.renown += 1;
-      r.contractsWon += 1;
-      addDispatch(state, 'rival', `${name} took "${c.title}"`, ['It was about to expire, so they took it.']);
-    }
+    if (c.contestedBy === id && c.expiresWeek <= state.week && chance(state, id === 'hobbs' ? 0.5 : 0.25)) rivalTakesContract(state, id, c, 'It was about to expire, so they took it.');
   }
   r.aggression = clamp(r.aggression + (state.renown > r.renown ? 0.02 : -0.01), 0.1, 1);
+}
+
+/** A rival takes a job off the board: it's gone, and the rival gains 1 renown and a job won. */
+export function rivalTakesContract(state: GameState, id: RivalId, c: Contract, why: string) {
+  const r = state.rivals[id];
+  state.board = state.board.filter((x) => x.id !== c.id);
+  r.renown += 1;
+  r.contractsWon += 1;
+  addDispatch(state, 'rival', `${RIVALS[id].name} took "${c.title}"`, [why]);
 }
 
 export function executeRival(state: GameState) {

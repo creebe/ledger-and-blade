@@ -1,0 +1,200 @@
+/* ---------- events ---------- */
+.event-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(20, 14, 8, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  padding-top: max(16px, var(--safe-top));
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+  animation: fade 0.2s;
+}
+.event-card {
+  max-width: 520px;
+  width: 100%;
+  max-height: min(92dvh, 100%);
+  overflow-y: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  animation: rise 0.25s ease-out;
+}
+.event-card h2 {
+  font-size: var(--fs-h2);
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.choices {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+.choice {
+  background: var(--paper-2);
+}
+.choice:disabled {
+  opacity: 0.5;
+}
+
+/* ---------- mission replay ---------- */
+.strip.vertical {
+  flex-direction: column;
+  gap: 10px;
+  overflow: visible;
+}
+.phase-card {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  width: 100%;
+  animation: rise 0.4s ease-out both;
+}
+.phase-card .chance {
+  margin: 6px 0;
+}
+.stamp {
+  position: absolute;
+  right: 12px;
+  top: 34px;
+  font-family: var(--display);
+  font-variant-numeric: lining-nums;
+  font-weight: var(--fw-display);
+  font-size: var(--fs-lead);
+  padding: 0 8px;
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  transform: rotate(-8deg);
+  animation: stamp 0.35s ease-out both;
+  background: var(--paper);
+}
+.r-strong .stamp,
+.r-success .stamp {
+  color: var(--good);
+}
+.r-fail .stamp {
+  color: var(--mid);
+}
+.r-severe .stamp {
+  color: var(--bad);
+}
+@keyframes stamp {
+  from {
+    transform: rotate(-8deg) scale(2.2);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(-8deg) scale(1);
+    opacity: 1;
+  }
+}
+.outcome {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: var(--radius);
+  border: 2px solid var(--line);
+  text-align: center;
+  animation: rise 0.4s ease-out both;
+}
+.outcome h3 {
+  font-size: var(--fs-h2);
+}
+.t-triumph,
+.t-success {
+  border-color: var(--good);
+}
+.t-triumph h3,
+.t-success h3 {
+  color: var(--good);
+}
+.t-costly-success {
+  border-color: var(--mid);
+}
+.t-costly-success h3 {
+  color: var(--mid);
+}
+.t-failure h3,
+.t-disaster h3 {
+  color: var(--bad);
+}
+.t-failure,
+.t-disaster {
+  border-color: var(--bad);
+}
+
+/* ---------- title ---------- */
+.title-screen {
+  max-width: 460px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  /* clear the notch and status bar: the page runs edge to edge (viewport-fit=cover) */
+  padding: calc(24px + var(--safe-top)) 16px calc(24px + env(safe-area-inset-bottom));
+  gap: 8px;
+}
+.title-art {
+  font-size: var(--fs-hero);
+  color: var(--accent);
+  letter-spacing: 0.1em;
+}
+.title-screen h1 {
+  font-size: var(--fs-hero);
+  color: var(--accent);
+}
+.tagline {
+  font-style: italic;
+  color: var(--ink-2);
+  max-width: 320px;
+}
+.title-actions {
+  width: 100%;
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+.help h4 {
+  font-size: var(--fs-lead);
+  margin-top: 12px;
+  color: var(--ink);
+}
+.help p {
+  font-size: var(--fs-m);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(96px + var(--safe-top));
+  width: max-content;
+  pointer-events: none;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 9px 14px;
+  border-radius: 10px;
+  z-index: 60; /* above sheets, below event cards and confirmations */
+  max-width: calc(100% - 32px);
+  font-size: var(--fs-m);
+  box-shadow: var(--shadow);
+  animation: rise 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+}
+

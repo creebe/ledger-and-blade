@@ -1,10 +1,19 @@
 // Guards the palette decisions recorded in docs/DESIGN-TOKENS.md: the two
 // copies of the dark theme stay identical, and every text pairing we rely on
 // keeps at least 4.5:1 contrast in both themes.
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-const css = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8');
+// every style file, in the order src/styles/index.css imports them: the same text the old single styles.css held
+const dir = new URL('../src/styles/', import.meta.url);
+const css = [...readFileSync(new URL('index.css', dir), 'utf8').matchAll(/@import '\.\/([\w-]+\.css)'/g)].map((m) => readFileSync(new URL(m[1], dir), 'utf8')).join('');
+
+it('the style files are all imported, in order', () => {
+  const files = [...readFileSync(new URL('index.css', dir), 'utf8').matchAll(/@import '\.\/([\w-]+\.css)'/g)].map((m) => m[1]);
+  expect(files.length).toBeGreaterThan(10);
+  expect(files).toEqual([...files].sort());
+  expect(readdirSync(dir).filter((f) => f !== 'index.css').sort()).toEqual(files);
+});
 
 function tokens(selector: string): Record<string, string> {
   const start = css.indexOf(selector);

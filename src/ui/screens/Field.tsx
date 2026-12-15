@@ -7,6 +7,7 @@ import { Btn, Empty, Section } from '../kit/common';
 import { Icon } from '../kit/icons';
 import { goTo } from '../kit/navigate';
 import { shortDate } from '../kit/format';
+import { DoorOddsLine } from '../kit/odds';
 import { SquadBadge, SquadStrip, cellsFromMembers, cellsFromSnap } from '../expeditions/SquadStrip';
 
 /** The line most worth showing on a card: the last big moment seen, or else the last line. */
@@ -53,6 +54,7 @@ function YardPanel({ m, g }: { m: Mission; g: GameState }) {
   return (
     <div className="x-yard">
       <span className="small">Their gear can still change until End Week. Tap a name to see what they carry.</span>
+      <DoorOddsLine g={g} ms={m} lead={doorFired ? 'The odds after their orders at the door' : 'The odds'} />
       <span className="row wrap gap">
         {m.memberIds.map((id) => {
           const x = g.members.find((y) => y.id === id);

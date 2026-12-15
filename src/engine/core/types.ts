@@ -345,6 +345,7 @@ export interface EventEffect extends ContractEffect {
   grantItem?: string;
   freeRecruit?: boolean;
   recruitTrait?: string; // a trait the free recruit arrives with (e.g. a Cassel Ford veteran)
+  recruitNoTraits?: string[]; // traits the free recruit can't have (a sixteen-year-old can't be a veteran)
   wounds?: number; // wounds dealt to a random member
   revealContract?: string; // template id: reveal one hidden tag on that board contract
   member?: { morale?: number; loyalty?: number; health?: number; fatigue?: number; leaves?: boolean; wage?: number; xp?: number; trait?: string; removeTrait?: string; epithet?: string; signature?: string };
@@ -363,6 +364,8 @@ export interface MissionEffect {
   fatigue?: number; // to every squad member
   wounds?: number; // to one squad member
   withdraw?: boolean; // abandon the job and come home
+  callBack?: boolean; // keep the squad home: the pack returns and the job goes back on the board (Call off's rules)
+  rivalTakes?: boolean; // with callBack: the rival contesting the job takes it, as when one takes a job about to expire
   approaches?: 'best'; // re-plan with what is now known
   supplies?: number; // change to guild supplies (bought or found on the road)
 }

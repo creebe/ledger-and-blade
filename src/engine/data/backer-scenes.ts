@@ -12,7 +12,7 @@ import { rosterCap } from '../economy/buildings';
 const backedBy = (id: BackerId) => (s: GameState) => s.start?.backer === id;
 // a thread's first beat: only early in a campaign, so a save from before v0.19.0 doesn't get the whole thread late
 const opensFor = (id: BackerId) => (s: GameState) => backedBy(id)(s) && s.week <= 20;
-const alive = (s: GameState, id: 'mayne' | 'plaice') => s.npcs[id]?.status === 'alive';
+const alive = (s: GameState, id: 'mayne' | 'plaice' | 'coster') => s.npcs[id]?.status === 'alive';
 // Hobb & Daughters close for good if Marta and Isbet are both killed (rivals/war.ts)
 const hobbsOpen = (s: GameState) => !!s.rivals.hobbs?.active;
 const owesLoan = (s: GameState) => (s.loans[0]?.principal ?? 0) > 0;
@@ -184,7 +184,7 @@ const VETERANS: EventDef[] = [
           alive(s, 'mayne') && {
           label: 'Send them to Captain Mayne',
           detail: 'Mayne +10. The Ninth gain a soldier (Renown +1 for the Ninth).',
-          effects: { npc: { id: 'mayne', attitude: 10 }, rival: 'ninth', rivalRenown: 1 },
+          effects: { npc: { id: 'mayne', attitude: 10 }, rival: 'ninth', rivalRenown: 1, flag: 'vets_comrade_ninth' },
           resultText: '"Mayne takes anyone who fought at the Ford," Tobin says.',
         },
         {
@@ -218,7 +218,9 @@ const VETERANS: EventDef[] = [
           ? 'Tobin asks after the comrade you took on.'
           : s.flags.vets_debt_paid
             ? 'Tobin says the Kettle has let his comrade keep the room.'
-            : s.flags.vets_turned_away && (hobbsOpen(s) ? 'Tobin says his comrade is working for Hobb & Daughters now.' : 'Tobin says his comrade is working on the docks now.'),
+            : s.flags.vets_comrade_ninth
+              ? alive(s, 'mayne') ? "Tobin says his comrade is with Captain Mayne's Ninth now." : 'Tobin says his comrade went to work on the docks when the Ninth broke up.'
+              : s.flags.vets_turned_away && (hobbsOpen(s) ? 'Tobin says his comrade is working for Hobb & Daughters now.' : 'Tobin says his comrade is working on the docks now.'),
         s.flags.vets_share
           ? '"You promised us a share," Gil says. "We\'ve come for the 100 silver."'
           : s.flags.vets_shut
@@ -293,9 +295,10 @@ const MERCHANT: EventDef[] = [
       lines(
         "Matthias Orme comes to the hall. He is the wool merchant who paid for your guild license, and he sits on the board of the lender, the group of merchants who lent you the money for the hall.",
         '"I paid for your license because I need a guild I can call on," he says. "My wool goes out on bad roads. When I need people, I want yours first."',
-        s.flags.weights_exposed
+        alive(s, 'coster') &&
+          (s.flags.weights_exposed
           ? '"I hear you proved Hesketh\'s short weights for Alderman Coster. Good. Coster pays on time."'
-          : s.flags.coster_job && !s.flags.weights_failed && '"I hear Alderman Coster has you checking the weights at Hesketh\'s. Good. Coster pays on time."',
+          : s.flags.coster_job && !s.flags.weights_failed && '"I hear Alderman Coster has you checking the weights at Hesketh\'s. Good. Coster pays on time."'),
       ),
     choices: [
       {
@@ -332,7 +335,7 @@ const MERCHANT: EventDef[] = [
         'Orme sends for you. A dyer on Tallow Street, Elsie Varley, owes him 120 silver for wool she took on credit last winter.',
         '"Collect it for me," Orme says. "You keep a third of whatever you bring back."',
         s.flags.orme_first_call ? '"You did give me first call on your people."' : s.flags.orme_refused && '"I know you said the license bought me nothing. This job pays."',
-        s.flags.riot_fed ? 'Varley was in the crowd your guild fed at the bread riot.' : s.flags.riot_broken && 'Varley was in the crowd your people broke up at the bread market.',
+        s.flags.riot_fed ? 'Varley was in the crowd your guild fed at the bread riot.' : s.flags.riot_broken && 'Varley was in the crowd your people cleared out of the bread market.',
       ),
     choices: (s) => [
       {
@@ -347,7 +350,7 @@ const MERCHANT: EventDef[] = [
         check: { approach: 'guile', difficulty: 13 },
         effects: { crowns: 15, standing: { weighhouse: 2, lowertown: 2 }, flag: 'orme_dyer_plan' },
         failEffects: { standing: { weighhouse: -3 }, flag: 'orme_job_refused' },
-        resultText: 'Varley agrees to pay Orme 10 silver a month. Orme accepts the plan.',
+        resultText: 'Varley pays Orme 45 silver now and agrees to pay him 10 silver a month after that. Orme accepts the plan and gives you 15 silver, a third of the first payment.',
         failText: `Varley offers 2 silver a month. Orme says that is no use to him and gives the job to ${hobbsOpen(s) ? 'Hobb & Daughters' : 'another firm'}.`,
       },
       {
@@ -369,15 +372,20 @@ const MERCHANT: EventDef[] = [
     speaker: 'Matthias Orme',
     text: (s) =>
       lines(
-        "The lender's board meets every half year to look at its loans. Your guild's loan is on the list. Orme sits on the board.",
+        owesLoan(s)
+          ? "The lender's board meets every half year to look at its loans. Your guild's loan is on the list. Orme sits on the board."
+          : "The lender's board meets every half year to look at its loans. Your guild has paid its loan off, but the board still keeps its name on the list. Orme sits on the board.",
         s.flags.orme_dyer_squeezed
           ? 'Elsie Varley has told everyone on Tallow Street who took her dye vats.'
           : s.flags.orme_dyer_plan && 'Varley has paid two months on the plan you agreed.',
         s.flags.orme_refused || s.flags.orme_job_refused
           ? (s.flags.orme_job_refused ? '"You didn\'t collect Varley\'s debt for me," Orme says. ' : '"You told me the license bought me nothing," Orme says. ') +
-            '"The board wants your loan to cost more. I can ask them to leave it alone, for 60 silver."'
-          : (s.flags.orme_fair ? '"You charged me the posted rate, as you said you would," Orme says. ' : '"You\'ve been useful to me," Orme says. ') +
-              '"I can ask the board to take 60 off your loan. Or I can get you a seat at the wool merchants\' table, where the merchants hand out work every week."',
+            (owesLoan(s)
+              ? '"The board wants your loan to cost more. I can ask them to leave it alone, for 60 silver."'
+              : '"The board wants to mark your guild as a bad risk for future loans. I can ask them to leave it alone, for 60 silver."')
+          : (s.flags.orme_fair ? '"You kept to the terms you set," Orme says. ' : '"You\'ve been useful to me," Orme says. ') +
+              (owesLoan(s) ? '"I can ask the board to take 60 off your loan.' : '"I can get you 60 silver from the board\'s fund.') +
+              ' Or I can get you a seat at the wool merchants\' table, where the merchants decide who gets their business."',
       ),
     choices: ormeBoardChoices,
   },
@@ -432,7 +440,7 @@ const coopMeetingChoices = (s: GameState): EventChoice[] => {
       label: 'Leave the meeting',
       detail: 'Lower Town −6.',
       effects: { standing: { lowertown: -6 } },
-      resultText: 'Nan tells the room the guild has gone over to the bank.',
+      resultText: s.flags.ostranders_open ? 'Nan tells the room the guild has gone over to the bank.' : 'Nan tells the room the guild has forgotten that the co-op paid for its license.',
     },
   ];
 };
@@ -450,7 +458,7 @@ const COOP: EventDef[] = [
       lines(
         "Nan Tolley comes up from the Lower Town. She makes rope on the river steps and keeps the money box for the Lower Town co-op. The co-op's porters and small traders paid for your guild license, each with a week's wages.",
         '"Our people keep asking me what their money bought," she says. "What do I tell them?"',
-        s.flags.riot_fed ? '"Feeding people at the bread riot helped."' : s.flags.riot_broken && '"Some of them were in the crowd you broke up at the bread market."',
+        s.flags.riot_fed ? '"Feeding people at the bread riot helped."' : s.flags.riot_broken && '"Some of them were in the crowd you cleared out of the bread market."',
       ),
     choices: [
       {
@@ -574,7 +582,7 @@ const collegeProofChoices = (s: GameState): EventChoice[] => {
         label: 'Send her back to her tests',
         detail: `Renown +1.${back}`,
         effects: { crowns: bond, renown: 1 },
-        resultText: 'Mirela packs up her still and goes back to testing the college\'s reagents.',
+        resultText: 'Mirela packs up her still and starts testing the college\'s reagents.',
       },
     ];
   return [
@@ -678,8 +686,8 @@ const COLLEGE: EventDef[] = [
         s.flags.college_tests
           ? '"I have it," Mirela says. "The college bought cheap reagents from a dealer in the Saltfens. They burn far hotter than they should. The fire was the college\'s fault." She has the dealer\'s receipts and her test notes.'
           : s.flags.college_brew && s.flags.assay_licensed
-            ? "An Assay Office clerk inspects your cellar and finds Mirela's still. Your license covers it."
-            : "An Assay Office clerk inspects your cellar and finds Mirela brewing without a license. The fine is 50 silver.",
+            ? "An Assay Office clerk inspects your cellar and finds Mirela's still. Your license covers it. \"Then I can keep brewing for you,\" Mirela says."
+            : "An Assay Office clerk inspects your cellar and finds Mirela brewing without a license. The fine is 50 silver. \"If the guild won't pay, the clerk takes my still,\" Mirela says.",
         s.flags.college_bond
           ? 'Amos kept to the terms of his bond.'
           : s.flags.college_spoke

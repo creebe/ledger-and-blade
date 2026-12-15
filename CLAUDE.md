@@ -24,7 +24,7 @@ npm test               # Vitest (engine rules + story coherence)
 npm run story          # story checker; writes docs/reports/story-coverage.md
 npm run style          # banned terms (fail the check) and writing-style flags (advisory); ALL=1 lists every flag
 npm run paths          # every story path; writes docs/reports/story-paths.md and .json
-npm run sim            # balance bot; careful-bot first-year survival should stay ~65-75%
+npm run sim            # balance bot; careful-bot (caution 0.5) first-year survival should stay ~65-75%
 npm run sim:long       # two years: feud and war rates (passive and provoking bot), Legends per game
 npm run sim:arc        # four years: survival by year, median silver, the Debt clocks, wars (targets: docs/design/ARC.md §8)
 npm run playthroughs   # readable sample games in docs/playthroughs/
@@ -75,7 +75,7 @@ The reviewers live in `.claude/agents/`. Call them with the Agent tool on your d
 | `writing-reviewer` | any player-facing text |
 | `plain-words-reviewer` | **required on any story or text change**: plain writing (STORY.md §7), the decided terms, American spelling, and every proper noun introduced where a player first meets it |
 | `story-path-auditor` | **required on any story or text change**: runs `npm run paths` and judges every path through the threads you name for logic, consistency, interest and payoff |
-| `ui-reviewer` | anything in `src/ui/`, `App.tsx` or `styles.css` |
+| `ui-reviewer` | anything in `src/ui/`, `App.tsx` or `src/styles/` |
 | `balance-reviewer` | numbers: pay, costs, odds, tuning, rivals, wars, fame |
 | `systems-reviewer` | a new or changed system, for how it interacts with the factions, rivals, economy and story |
 

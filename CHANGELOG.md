@@ -2,6 +2,52 @@
 
 Newest first. Each entry says what changed for a player, why (quoting the owner's feedback where it came from playtesting), and what was and wasn't checked. The live site is https://creebe.github.io/ledger-and-blade/ and is only republished on the owner's word; each entry notes whether it is live.
 
+## v0.20.4 (2026-12-15): Story-path audit fixes
+The first story-path audit (v0.19.1) left 55 findings open. This fixes them or records why not (`docs/reports/path-audit-after-fixes.md`).
+- **Vorn asks about the silver only while the convoy is still on the board.** Before, in 64% of her visits the wagons had already left, so her question and its costs were fake. She now usually comes the week after you accept.
+- **Dagny comes to the hall after every bread-riot outcome.** Before, three of the four ended her thread, and 210 of 400 games never met her. A guild that held the line, broke the crowd or barred its doors meets her when she asks about her brother. She starts warmer or colder depending on what you did. Freeing Ansel gets you her dock news; refusing her sends him to the galleys, and Half a Year says so.
+- **Door scenes are news in the yard.** A choice's result gives the squad's last order. A check that plays out on the road shows its odds and "The trip log will say how it went"; the outcome is in the trip log (STORY.md §5b).
+- **Half a Year waits** for any open Act I story job (up to week 32), so the Aske silver and the tapestry always get their ending.
+- **Smaller fixes:**
+  - Coster no longer asks "what did I do wrong" after you blackmailed him.
+  - The bank's offer says plainly that Vorn pays 200 silver of your loan to the lender, and no bank debt is implied.
+  - A Volunteer needs room in the hall, and a sixteen-year-old can't be a veteran of the war.
+  - The roll of the dead is remembered.
+  - Story jobs' detail lines show their failure costs.
+  - About thirty smaller text and logic fixes.
+- **Rules:** Hobb & Daughters take no quarter share from an operation against them.
+- **Path tool:** `npm run paths` lists any scene that names Marta, Isbet, Mayne, Plaice or Coster without checking they are alive, and shows where each story job was when each scene fired. `npm run check` fails if a choice acts on a story job that has left the board.
+- **Checked:**
+  - `npm run check`: 133 tests, the story checker clean, 0 banned terms.
+  - `npm run paths`: 0 unchecked names, 0 choices on a job that had left.
+  - Final re-audit of all 14 threads: 0 critical, 3 majors (all fixed), 20 minors (10 fixed, 10 listed as open), 13 notes. The first audit had 2 critical, 9 major, 55 minor and 20 notes.
+  - Plain-words, story, writing, engine and balance reviewers.
+  - Balance is neutral. At caution 0.5 over 6,000 games each, survival was 68.4% on main and 67.2% on the branch, which is noise. `npm run sim` (100 games): 49/70/61/0 against main's 57/74/62/1.
+  - The fingerprint (text blanked) changes because scene gates and timing changed; each change is listed in the hand-over.
+- **Not checked:** a phone, the playthroughs, and the door-scene card in a browser.
+- Main re-ran `npm run check` (133 tests), the build and the sim on the PR head.
+- **Not live.**
+
+## v0.20.3 (2026-12-15): Odds at the door, "Call them back", a clearer verdict bar, and clean-up
+Built as v0.19.3 and merged after v0.20.2.
+- **Odds at the door.** When a scene at the door asks for the squad's last order, the card shows the odds as they stand and what each order does to them ("After this order: job done 28%, chance of a death 65%"). The scene's ending and the squad's card in the Field show the odds after the order.
+- **"Call them back."** Every door scene can now call the squad back. The pack goes back to the stores, the job goes back on the board, and each member loses 3 morale. In a job's last week the choice warns that the job will expire. Calling back from *Hobb's People Are Packing* hands Hobb & Daughters the job. A once-a-game scene that you call back from can come up again, with an opening that says it's the same request. Each person left in the yard gets a line saying what they do.
+- **Every verdict looks different.** In "The odds", each verdict has its own shade and texture, and Failure is red.
+- **American spelling** fixes the style check found (pries, afterward). A few lines are plainer.
+- **For the team:** the style checker skips initials, numbers in words and lines marked as a character's voice; the sim names its bots (careful is caution 0.5); styles.css is split into 18 files by area.
+- **Why:** follow-ups from v0.16.0 (the odds left out door scenes; neighbouring tiers shared colors), and main's decision that new odds should lead to a real choice.
+- **Checked:** `npm run check` (125 tests with main merged; story checker clean, 0 banned terms) and the build. Sim unchanged (careful 74%). The fingerprint changes only through text. The split styles build byte-identical CSS. Engine, UI, writing and plain-words reviewers, and the story-path auditor (`docs/reports/path-audit-field.md`: 1 major fixed).
+- **Not live.**
+
+## v0.20.2 (2026-12-15): The story shows up on expeditions
+Expedition logs used to read the same whatever happened in the story. Reacting to story facts was an owner item deferred earlier and now on the roadmap.
+- **58 story lines on trips,** at four points: setting out, starting work at the site, the first group the squad meets, and the walk home. Each line is tied to a story fact and sometimes to the world as well: a beaten boss, a feud, Lower Town unrest, who is alive. Examples: the squad passes the Copper Kettle, where the guild paid out the Cassel Ford pensions; Elsie Varley's dye shop is still open, or empty, depending on how you collected her debt for Orme.
+- **Same outcomes.** The lines are chosen when the squad leaves and use none of the trip's random draws. With text blanked, the fingerprint and the sim are identical.
+- **Saves:** version 17. Trips already out get no story lines.
+- **Checked:** `npm run check` (112 tests with main merged; story checker clean, 0 banned terms) and the build; sim careful 74%. Engine, story, writing and plain-words reviewers, and the story-path auditor (`docs/reports/path-audit-dive-facts.md`). The auditor moved some lines behind scene conditions, so that Marta's share is no longer announced on the trip sent to kill her. Samples: `docs/playtest/dive-facts-samples.md`.
+- **Found, for later:** a rules bug where a raid on the Hobbs' own shipment still pays them their quarter share. It's a separate fix, because it changes outcomes.
+- **Not live.**
+
 ## v0.20.1 (2026-12-15): Pressure in years two to four
 A four-year sim (`npm run sim:arc`) showed that a guild that survives year one grows rich with nothing to spend on (median 7,870 silver at week 96, 12,527 at week 144), almost never dies afterwards, and the Debt clocks sit at 100 from week 72. Main asked for a balance pass before Act II.
 - **License dues.** From the second year the Treasury charges a weekly due of 3.5% of what the guild holds above 1,000 silver, counting unsold loot. Treasury standing of 30 or more takes a quarter off. Shown in weekly costs, the ledger projection, the End Week sheet, Help and the Treasury's perks.

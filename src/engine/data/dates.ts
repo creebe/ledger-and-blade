@@ -200,7 +200,7 @@ export const DATES: DateDef[] = [
     cooldown: 30,
     lead: [4, 6],
     text: (s) =>
-      `The porters hold a feast a few times a year and invite only people they trust. Raise your standing with the Lower Town to be asked. ${alive(s, 'dagny') && (s.flags.dagny_friend || s.flags.dagny_contact) ? 'Dagny says the guild might be asked.' : ''}`.trim(),
+      `The porters hold a feast a few times a year and invite only people they trust. Raise your standing with the Lower Town to be asked. ${alive(s, 'dagny') && (s.flags.met_dagny || s.flags.dagny_contact || s.flags.dagny_friend) && ((s.npcs.dagny?.attitude ?? 0) >= 0 || s.flags.ansel_freed) ? 'Dagny says the guild might be asked.' : ''}`.trim(),
     available: (s) => s.week >= 8 && s.clocks.unrest < 80,
     targets: (s) => [{ kind: 'standing', faction: 'lowertown', at: Math.min(45, s.factions.lowertown.standing + 6) }],
     reward: { standing: { lowertown: 3 }, intel: 2, morale: 3 },

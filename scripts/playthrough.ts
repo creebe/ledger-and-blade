@@ -5,7 +5,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { FACTS } from '../src/engine/data/facts';
 import { NPCS } from '../src/engine/data/facts';
 import { advanceWeek, canChoose, CLOCKS, dateLabel, expeditionLog, FACTIONS, goalText, living, newGame, PROFESSIONS, SITES, SUPPLIES, weekSummary, tripWeekOf, type GameState, type SupplyId } from '../src/engine';
-import { botTurn } from './sim';
+import { CAUTION, botTurn } from './sim';
 
 const weeks = Number(process.argv[2] ?? 26);
 const SEEDS = [
@@ -40,7 +40,7 @@ for (const { seed, style } of SEEDS) {
     // decisions made this week
     const evBefore = s.dispatches.length;
     const outBefore = new Set(s.missions.map((m) => m.id));
-    botTurn(s, { minChance: 0.5, chooser });
+    botTurn(s, { minChance: CAUTION.careful, chooser });
     for (const d of s.dispatches.slice(evBefore).filter((d) => d.kind === 'story' || d.kind === 'info')) {
       L.push(`**Decision: ${d.title}**`, '');
       for (const b of d.body) L.push(`> ${b}`);

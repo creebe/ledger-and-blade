@@ -3,6 +3,7 @@ import type { EventChoice, GameState, Member, NpcId } from '../core/types';
 import { PROFESSIONS } from './professions';
 import { CAST_RANDOM, CAST_STORY } from './cast';
 import { BACKER_STORY } from './backer-scenes';
+import { rosterCap } from '../economy/buildings';
 
 type Txt = string | ((s: GameState, m?: Member) => string);
 type Choices = EventChoice[] | ((s: GameState, m?: Member) => EventChoice[]);
@@ -46,6 +47,13 @@ const BACKER_LINE: Record<string, string> = {
   college: 'Two Arcanists paid for the license. The college of magic had expelled them after a fire.',
 };
 
+/** Act I story jobs Half a Year reports on: it waits until none is on the board or on the road. */
+const HALF_YEAR_JOBS = ['false_weights', 'fever_salts', 'ansel_chain', 'last_tapestry', 'aske_plate'];
+/** The titles of Act I story jobs still on the board or on the road. */
+const openHalfYearJobs = (s: GameState) => [
+  ...s.board.filter((c) => HALF_YEAR_JOBS.includes(c.templateId)).map((c) => c.title),
+  ...s.missions.filter((m) => HALF_YEAR_JOBS.includes(m.contract.templateId) && !m.report).map((m) => m.contract.title),
+];
 const living = (s: GameState) => s.members.filter((m) => m.status !== 'dead' && m.status !== 'left');
 const first = (m?: Member) => (m ? m.name.split(' ')[0] : 'They');
 
@@ -175,7 +183,8 @@ const CORE_STORY: EventDef[] = [
   {
     id: 'ostrander_agent',
     story: true,
-    npcs: ['vorn'],
+    // Vorn talks about Marta; she is always alive in weeks 2-3, and listing her keeps the path tool's check honest
+    npcs: ['vorn', 'marta'],
     window: [2, 3],
     chance: 0.6,
     title: "A Visitor from Ostrander's",
@@ -274,7 +283,7 @@ const CORE_STORY: EventDef[] = [
       details: {
         speaker: 'Marta Hobb',
         text:
-          '"Peace and quiet, dear. My girls stop bidding against you. And I play cards with two of the aldermen who run the lender. They think poorly of you at the moment. I could fix that."\n\n' +
+          '"Peace and quiet, dear. My girls stop bidding against you. And I play cards with two of the aldermen who run the lender. They think poorly of you at the moment. I could fix that. I\'ll pay you a hundred and fifty silver today for that quarter share."\n\n' +
           'Her eldest daughter, Isbet, is at your weapon rack, checking the edge on one of your swords.',
         choices: [
           {
@@ -339,7 +348,7 @@ const CORE_STORY: EventDef[] = [
       {
         label: 'Bar the doors',
         detail: 'Unrest +4.',
-        effects: { clocks: { unrest: 4 } },
+        effects: { clocks: { unrest: 4 }, flag: 'riot_barred' },
         resultText: 'You lock up and wait. The riot is over by nightfall, and the city is angrier than before.',
       },
     ],
@@ -353,13 +362,13 @@ const CORE_STORY: EventDef[] = [
           {
             label: '"Your ears on the docks."',
             detail: '+2 Intel now. Dagny becomes a contact.',
-            effects: { intel: 2, flag: 'dagny_contact', npc: { id: 'dagny', attitude: 10 } },
+            effects: { intel: 2, flags: ['dagny_contact', 'met_dagny'], npc: { id: 'dagny', attitude: 10 } },
             resultText: '"All right. If something comes off a boat, I\'ll know about it, and then you will too."',
           },
           {
             label: '"Nothing. Eat."',
             detail: 'Lower Town +4',
-            effects: { standing: { lowertown: 4 }, flag: 'dagny_friend', npc: { id: 'dagny', attitude: 25 } },
+            effects: { standing: { lowertown: 4 }, flags: ['dagny_friend', 'met_dagny'], npc: { id: 'dagny', attitude: 25 } },
             resultText: 'She laughs. "You\'re mad. All right." By the end of the week she has told the story in every tavern on the river.',
           },
         ],
@@ -369,12 +378,12 @@ const CORE_STORY: EventDef[] = [
         choices: [
           {
             label: 'Hold the line without drawing blood',
-            detail: 'Endurance check. Success: Unrest −2, Treasury +3. Failure: someone is hurt, Unrest +2.',
+            detail: 'Endurance check. Success: Unrest −2, Treasury +3. Failure: someone is hurt, porters are hurt clearing the square, Unrest +2.',
             check: { approach: 'endurance', difficulty: 9 },
             effects: { clocks: { unrest: -2 }, standing: { exchequer: 3 }, flag: 'riot_held' },
             failEffects: { wounds: 20, clocks: { unrest: 2 }, flag: 'riot_broken' },
             resultText: 'Your people lock shields and take the shoving until the crowd goes home. No one is hurt. The porters respect you for it.',
-            failText: 'The line gives way. One of your people is trampled before you get the crowd under control.',
+            failText: 'The line gives way. One of your people is trampled, and the rest clear the square with cudgels. Porters are hurt.',
           },
           {
             label: 'Break them up',
@@ -397,7 +406,7 @@ const CORE_STORY: EventDef[] = [
     speaker: 'Lord Treasurer Aubrey Fenn',
     text:
       'Lord Treasurer Aubrey Fenn sees you in a cold and bare office.\n\n' +
-      '"The quarter payment is due, and for once we have it: three wagons of silver, most of what\'s left of the Crown plate. I\'m sorry to ask, but I need someone to see it safely to Port Anselm and the bank\'s ships."',
+      '"The Crown\'s payment day is coming, and for once we have it: three wagons of silver, most of what\'s left of the Crown plate. I\'m sorry to ask, but I need someone to see it safely to Port Anselm and the bank\'s ships."',
     choices: (s) => summonsChoices(s),
     nodes: {
       route: {
@@ -441,12 +450,14 @@ const CORE_STORY: EventDef[] = [
     title: "The Crown's Payment Day",
     text: (s) =>
       s.flags.silver_delivered
-        ? 'At noon the cathedral bells ring to say the payment has reached Port Anselm. The Crown has paid for one more quarter.\n\nA courier brings you a letter from Fenn. He thanks you and offers you a reward.'
+        ? 'At noon the cathedral bells ring to say the payment has reached Port Anselm. The Crown has paid for one more quarter.' +
+          (s.flags.vorn_misled ? ' The bank\'s factor at Port Anselm went by the date you gave Vorn and was a week too late for the wagons.' : '') +
+          '\n\nA courier brings you a letter from Fenn. He thanks you and offers you a reward.'
         : s.flags.silver_lost
           ? 'At noon there are no bells. For the first time in twenty-two years, the Crown has missed a payment to Ostrander\'s.\n\nBy evening the bank\'s clerks are going door to door with lists. A note from Vorn asks to see you.' +
             (s.flags.vorn_honest ? ' At the bottom she has written, "I did tell you which stretch of road to watch."' : '') +
             (s.flags.vorn_told && !s.flags.silver_abandoned ? ' You gave her the date the wagons would leave. She may have passed it on.' : '')
-          : 'At noon the bells ring. Hobb & Daughters carried the payment to Port Anselm, and the criers are praising Marta.\n\nThat night someone slips a note under your door: the wagons reached the coast with less silver than they left with.',
+          : `At noon the bells ring. Hobb & Daughters carried the payment to Port Anselm, and the criers are praising ${s.npcs.marta?.status === 'alive' ? 'Marta' : 'the firm'}.\n\nThat night someone slips a note under your door: the wagons reached the coast with less silver than they left with.`,
     choices: (s) =>
       s.flags.silver_delivered
         ? [
@@ -460,7 +471,7 @@ const CORE_STORY: EventDef[] = [
                 label: 'Offer the bank your services',
                 detail: s.flags.ostranders_open ? "Ostrander's +8, Lower Town −6" : "Ostrander's +8, Lower Town −6. Unlocks bank contracts.",
                 effects: { standing: { ostranders: 8, lowertown: -6 }, flag: 'ostranders_open' },
-                resultText: 'Vorn expected you. "Good. We\'re about to be very busy."',
+                resultText: 'Vorn expected you. "Good. We\'re about to be very busy."', // style: voice
               },
               {
                 label: 'Swear to the Lower Town',
@@ -475,8 +486,8 @@ const CORE_STORY: EventDef[] = [
                 label: 'Prove that Hobb skimmed the silver',
                 detail: 'Spend 3 Intel. Treasury +10, Hobb & Daughters lose renown.',
                 requires: { intel: 3 },
-                effects: { intel: -3, standing: { exchequer: 10 }, rivalRenown: -6 },
-                resultText: 'Your evidence goes to Fenn, and Marta Hobb pays back every coin with interest.',
+                effects: { intel: -3, standing: { exchequer: 10 }, rivalRenown: -6, flag: 'hobbs_skim_proved' },
+                resultText: `Your evidence goes to Fenn, and ${s.npcs.marta?.status === 'alive' ? 'Marta Hobb pays' : 'Hobb & Daughters pay'} back every coin with interest.`,
               },
               { label: 'Let it go', effects: {}, resultText: 'You let it go.' },
             ],
@@ -487,6 +498,9 @@ const CORE_STORY: EventDef[] = [
     after: ['quarter_day', 'fenn_tapestry', 'aske_plate'],
     window: [22, 26],
     chance: 0.6,
+    // wait until every Act I story job the guild took has come home or run out, so each one has its line here
+    // (by week 32 it stops waiting, so Act II can start; any job still open gets its own line)
+    condition: (s) => s.week >= 32 || !openHalfYearJobs(s).length,
     title: 'Half a Year',
     text: (s) => {
       const silver = s.flags.silver_delivered
@@ -496,17 +510,17 @@ const CORE_STORY: EventDef[] = [
           : "The Crown's silver went to the coast without you.";
       const people = [
         s.flags.ansel_freed && 'Ansel Fell is back on the docks, and Dagny makes sure everyone knows who got him out.',
-        s.flags.ansel_lost && 'Ansel Fell is on a galley somewhere off Anselm.',
+        s.flags.ansel_lost && (s.flags.dagny_refused ? 'Ansel Fell went to the galleys after your guild turned Dagny down.' : 'Ansel Fell is on a galley somewhere off Anselm.'),
         s.flags.salts_delivered && "The fever in Saint Oda's almshouse has broken, and the Sisters pray for the guild by name.",
         s.flags.salts_failed && "Saint Oda's buried more people than usual this season.",
-        s.flags.salts_accepted && !s.flags.salts_delivered && !s.flags.salts_failed && 'The Sisters of Saint Oda\'s are still waiting for their salts.',
         s.flags.aske_plate_saved && "Two hundred years of Aske silver is sitting under straw in a barn on the Drover's Road.",
-        s.flags.aske_betrayed && 'The Fourteen have stopped inviting your guild to anything.',
+        s.flags.aske_betrayed && 'Lady Aske tells the other families of the Fourteen that your guild told the bank\'s assessors about her silver.',
         s.flags.tapestry_bought && 'The Siege of Carrow hangs in your hall, and visitors stop to look at it.',
-        s.flags.isbet_pact && s.npcs.isbet?.status === 'alive' && 'Isbet Hobb is keeping to your pact.',
+        s.flags.isbet_pact && s.npcs.isbet?.status === 'alive' && (s.rivals.hobbs?.stage ?? 0) < 2 && 'Isbet Hobb is keeping to your pact.',
         s.flags.coster_exposed && 'Alderman Coster has left Varrow.',
         s.flags.coster_job && s.flags.weights_exposed && "Hesketh's bushels are full measure again, and the bakers know who to thank.",
-        s.flags.coster_terms && !s.flags.coster_exposed && 'Coster still mentions the twenty silver he took off your note, usually when he wants something.',
+        s.flags.coster_squeezed && !s.flags.coster_exposed && 'Alderman Coster has avoided your people since you used the page from his ledger against him.',
+        s.flags.coster_terms && !s.flags.coster_exposed && !s.flags.coster_squeezed && 'Coster mentions the twenty silver he took off your note whenever he wants something from you.',
         s.flags.silver_abandoned && "The Crown's wagons waited at Wenmouth ford for an escort that never came.",
         s.flags.fenn_ally && "You sit at the Treasury's table on Thursdays. As Fenn said, it's mostly arguing about money.",
         s.flags.weights_failed && "Hesketh's bushels are still short, and the bakers have given up on you.",
@@ -514,6 +528,7 @@ const CORE_STORY: EventDef[] = [
         s.flags.tapestry_sold && 'The Siege of Carrow hangs in a wool merchant\'s house in Harrowmere, and the Treasury has a little more to pay the bank with.',
         s.flags.tapestry_lost && 'The Siege of Carrow is gone, and the Crown got little or nothing for it.',
         s.flags.aske_plate_lost && "Lady Aske has lost her family silver. She tells everyone the assessors took it.",
+        openHalfYearJobs(s).length > 0 && `These jobs are still open: ${openHalfYearJobs(s).join(', ')}.`,
       ].filter(Boolean);
       return (
         `Half a year has passed since the Treasury issued your guild license. ${silver}` +
@@ -555,8 +570,8 @@ function summonsChoices(s: GameState): EventChoice[] {
     {
       label: 'Accept the commission',
       detail: s.flags.fenn_route
-        ? "Treasury +3. Adds \"The Crown's Last Silver\". Fenn's tip reveals one of its dangers."
-        : "Treasury +3. Adds the story contract \"The Crown's Last Silver\".",
+        ? "Treasury +3. Adds \"The Crown's Last Silver\". Fenn's tip reveals one of its dangers. Failure: the Crown misses its payment (Treasury −15, Late payments +12)."
+        : "Treasury +3. Adds the story contract \"The Crown's Last Silver\". Failure: the Crown misses its payment (Treasury −15, Late payments +12).",
       effects: { unlockContract: 'silver_convoy', standing: { exchequer: 3 }, flag: 'silver_accepted', ...(s.flags.fenn_route ? { revealContract: 'silver_convoy' } : {}) },
       resultText: '"Thank you. Pick your people carefully. Somebody out there knows the route."',
     },
@@ -596,8 +611,11 @@ const WORLD_EVENTS: EventDef[] = [
     cooldown: 10,
     member: (_s, m) => m.status === 'idle' && (m.traits.includes('greedy') || m.level >= 3),
     speaker: 'Your member',
-    text: (_s, m) =>
-      `${m?.name} catches you in the counting-room. "I've bled for this guild${m && m.missions > 0 ? ` on ${m.missions} contract${m.missions > 1 ? 's' : ''}` : ''}, and I hear Hobb's people get two silver a week more than I do."`,
+    text: (s, m) =>
+      `${m?.name} catches you in the counting-room. "` +
+      (m && m.missions > 0 ? `I've bled for this guild on ${m.missions} contract${m.missions > 1 ? 's' : ''}. I hear` : 'I hear') +
+      // a rival that still hires, or the docks once both rival firms are gone
+      ` ${s.rivals.hobbs?.active ? "Hobb's people" : s.rivals.ninth?.active ? "the Ninth's people" : 'porters on the docks'} get two silver a week more than I do."`,
     choices: (_s, m) => [
       { label: 'Grant the raise', detail: `${first(m)}: wage +2/week, loyalty +15`, effects: { member: { wage: 2, loyalty: 15 } }, resultText: 'They go back to work pleased.' },
       {
@@ -618,10 +636,10 @@ const WORLD_EVENTS: EventDef[] = [
     weight: 1.2,
     cooldown: 12,
     member: (_s, m) => m.status === 'idle',
-    text: (_s, m) => `A letter comes for ${m?.name}. Their mother is ill in the lake town of Harrowmere, and the physician wants paying before he'll come out.`,
+    text: (_s, m) => `A letter comes for ${m?.name}. Their mother is ill, and the physician wants paying before he'll come out.`,
     choices: (_s, m) => [
       { label: 'Pay the physician', detail: `−20 silver. ${first(m)}: loyalty +20, morale +10`, requires: { crowns: 20 }, effects: { crowns: -20, member: { loyalty: 20, morale: 10 } }, resultText: `${first(m)} thanks you and sends the money home.` },
-      { label: 'Give them time off', detail: `${first(m)}: fatigue cleared, health −20, morale +5`, effects: { member: { fatigue: -100, health: -20, morale: 5 } }, resultText: 'They ride to Harrowmere to see their mother. The journey wears them down, but they come back grateful.' },
+      { label: 'Give them time off', detail: `${first(m)}: fatigue cleared, health −20, morale +5`, effects: { member: { fatigue: -100, health: -20, morale: 5 } }, resultText: 'They go home to see their mother. The journey wears them down, but they come back grateful.' },
       { label: 'The guild needs them here', detail: `${first(m)}: loyalty −8, morale −12`, effects: { member: { loyalty: -8, morale: -12 } }, resultText: 'They stay, but they resent it and keep worrying about their mother.' },
     ],
   },
@@ -631,13 +649,14 @@ const WORLD_EVENTS: EventDef[] = [
     weight: 3,
     cooldown: 8,
     condition: (s) => s.members.some((m) => m.status === 'dead' && (m.diedWeek ?? -99) >= s.week - 6),
-    member: (s, m) => m.status === 'idle' && m.missions > 0 && s.members.some((d) => d.status === 'dead' && (d.diedWeek ?? -99) >= s.week - 6),
+    // someone who was in the guild when the dead member died
+    member: (s, m) => m.status === 'idle' && m.missions > 0 && s.members.some((d) => d.status === 'dead' && (d.diedWeek ?? -99) >= s.week - 6 && m.joinedWeek <= (d.diedWeek ?? 0)),
     text: (s, m) => {
-      const dead = s.members.filter((d) => d.status === 'dead').sort((a, b) => (b.diedWeek ?? 0) - (a.diedWeek ?? 0))[0];
+      const dead = s.members.filter((d) => d.status === 'dead' && (m?.joinedWeek ?? 0) <= (d.diedWeek ?? 0)).sort((a, b) => (b.diedWeek ?? 0) - (a.diedWeek ?? 0))[0];
       return `${m?.name} has slept badly since ${dead?.name ?? 'the funeral'} died, and sits up in the hall most nights.`;
     },
     choices: (s, m) => [
-      ...(living(s).some((x) => x.profession === 'chaplain' && x.id !== m?.id)
+      ...(living(s).some((x) => x.profession === 'chaplain' && x.status !== 'mission' && x.id !== m?.id)
         ? [{ label: 'Send the Chaplain to talk with them', detail: `${first(m)}: morale +18`, effects: { member: { morale: 18 } }, resultText: `They talk until dawn. ${first(m)} feels better for it.` }]
         : []),
       { label: 'Drink with them', detail: `${first(m)}: morale +10. Might pick up a habit.`, effects: { member: { morale: 10, trait: 'drunkard' } }, resultText: 'You drink to the dead together until late. It helps for now.' },
@@ -666,7 +685,8 @@ const WORLD_EVENTS: EventDef[] = [
     title: 'Word from the Docks',
     weight: 2,
     cooldown: 6,
-    condition: (s) => !!s.flags.dagny_contact,
+    // a contact sends news; so does Dagny once the guild has got her brother out ("I owe you")
+    condition: (s) => !!(s.flags.dagny_contact || s.flags.ansel_freed),
     speaker: 'Dagny Fell',
     text: 'A porter\'s boy brings you a note from Dagny.',
     choices: [{ label: 'Read it', detail: '+2 Intel', effects: { intel: 2 }, resultText: 'It\'s mostly dock gossip, but some of it is useful.' }],
@@ -677,9 +697,9 @@ const WORLD_EVENTS: EventDef[] = [
     weight: 2,
     cooldown: 4,
     text: 'A girl of about ten offers to tell you what she\'s heard on the docks if you pay her. She is one of the mudlarks, the scavengers and smugglers who work the river flats.',
-    choices: [
+    choices: (s) => [
       { label: 'Pay her', detail: '−15 silver, +3 Intel', requires: { crowns: 15 }, effects: { crowns: -15, intel: 3 }, resultText: 'She knows more than you expected.' },
-      { label: 'Send her off', effects: {}, resultText: 'She goes to sell it to someone else, perhaps Marta Hobb.' },
+      { label: 'Send her off', effects: {}, resultText: s.npcs.marta?.status === 'alive' ? 'She goes to sell it to someone else, perhaps Marta Hobb.' : 'She goes to sell it to someone else.' },
     ],
   },
   {
@@ -730,10 +750,10 @@ const WORLD_EVENTS: EventDef[] = [
     title: 'A Volunteer',
     weight: 1.2,
     cooldown: 10,
-    condition: (s) => s.factions.lowertown.standing >= 10,
+    condition: (s) => s.factions.lowertown.standing >= 10 && living(s).length < rosterCap(s),
     text: "A kid from the Lower Town, sixteen at most, has heard about your guild and wants in. They'll work for a bed and a small wage.",
     choices: (s) => [
-      { label: 'Take them in', detail: 'A free recruit joins. Lower Town +2', effects: { freeRecruit: true, standing: { lowertown: 2 } }, resultText: "They're green, but they turn up early every day." },
+      { label: 'Take them in', detail: 'A recruit joins at a low wage, Lower Town Born. Lower Town +2', effects: { freeRecruit: true, recruitTrait: 'lower_born', recruitNoTraits: ['veteran', 'drunkard', 'greedy'], standing: { lowertown: 2 } }, resultText: "They're green, but they turn up early every day." },
       { label: 'Send them home', effects: {}, resultText: s.rivals.hobbs?.active ? 'They leave to try Hobb & Daughters instead.' : 'They leave to look for work on the docks instead.' },
     ],
   },
@@ -755,11 +775,11 @@ const WORLD_EVENTS: EventDef[] = [
     title: 'An Offer from the Bank',
     weight: 1.5,
     cooldown: 12,
-    condition: (s) => s.factions.ostranders.standing >= 15 && s.loans.length > 0,
+    condition: (s) => s.factions.ostranders.standing >= 15 && (s.loans[0]?.principal ?? 0) >= 200 && !s.flags.bank_paid_loan,
     speaker: 'Factor Vorn',
-    text: 'Vorn offers to buy part of your loan. The bank would pay off 200 silver of it. In return, she says, the bank would expect "first refusal" on your time.',
+    text: 'Vorn offers to pay 200 silver of your loan to the lender. In return, she says, the bank would expect "first call" on your time: its jobs would come before anyone else\'s.',
     choices: [
-      { label: 'Accept', detail: "Loan −200, Ostrander's +5, Lender −8, Lower Town −4", effects: { flag: 'bank_paid_loan', standing: { ostranders: 5, weighhouse: -8, lowertown: -4 } }, resultText: 'Your debt is lighter, and you now owe some of it to the bank.' },
+      { label: 'Accept', detail: "Loan −200, Ostrander's +5, Lender −8, Lower Town −4", effects: { flag: 'bank_paid_loan', standing: { ostranders: 5, weighhouse: -8, lowertown: -4 } }, resultText: 'Vorn pays 200 silver of your loan to the lender. The bank will expect first call on your time.' },
       { label: 'Decline', detail: "Ostrander's −2", effects: { standing: { ostranders: -2 } }, resultText: '"Fine," says Vorn. She writes it down in her small book.' },
     ],
   },

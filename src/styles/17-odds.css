@@ -1,0 +1,103 @@
+/* expedition odds: the prep sheet's footer row, its breakdown, and the board's pill */
+.x-odds-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+/* on a narrow phone the deaths line wraps inside its own space, so Why? never drops to a row of its own */
+.x-odds-foot-death {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.x-odds-foot-why {
+  margin-left: auto;
+  flex: none;
+}
+.x-odds-pill-wrap {
+  display: inline-flex;
+  transition: opacity 0.15s;
+}
+.x-odds-updating {
+  opacity: 0.5;
+}
+.odds-pill.x-odds-wait {
+  color: var(--muted);
+}
+.x-odds-why {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.x-odds-why p {
+  margin: 0;
+}
+.x-odds-cases {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.x-odds-cases li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.x-odds-tiers {
+  display: flex;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  gap: 2px;
+  background: var(--paper-2);
+}
+.x-odds-tier {
+  flex-basis: 0;
+  min-width: 3px;
+}
+/* each verdict has its own fill: good, warning or bad, and its own texture so
+   neighbours stay apart without color (solid, /, |, \, crosshatch) */
+.x-tier-triumph {
+  background: var(--good);
+}
+.x-tier-success {
+  background: repeating-linear-gradient(45deg, var(--good) 0 2px, color-mix(in srgb, var(--good) 40%, var(--paper)) 2px 4px);
+}
+.x-tier-costly {
+  background: repeating-linear-gradient(90deg, var(--mid) 0 2px, color-mix(in srgb, var(--mid) 40%, var(--paper)) 2px 4px);
+}
+.x-tier-failure {
+  background: repeating-linear-gradient(-45deg, var(--bad) 0 2px, color-mix(in srgb, var(--bad) 40%, var(--paper)) 2px 4px);
+}
+.x-tier-disaster {
+  background:
+    repeating-linear-gradient(45deg, var(--paper) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(-45deg, var(--paper) 0 1px, transparent 1px 4px),
+    var(--bad);
+}
+.x-odds-tier-key {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  color: var(--ink-2);
+}
+.x-odds-dot {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  border-radius: 3px;
+  vertical-align: baseline;
+}
+.x-board-odds {
+  margin-top: 6px;
+}
+.x-odds-foot-pct {
+  white-space: nowrap;
+}
+
