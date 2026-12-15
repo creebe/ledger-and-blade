@@ -71,7 +71,7 @@ function bruneChoices(s: GameState): EventChoice[] {
     {
       label: "We'll fetch the salts.",
       detail: 'Adds the story contract "Salts for Saint Oda\'s". It pays little. Success: Saint Oda\'s +12, Lower Town +4.',
-      effects: { unlockContract: 'fever_salts', flags: ['met_oda', 'salts_accepted'], npc: { id: 'brune', attitude: 10 } },
+      effects: { unlockContract: 'fever_salts', flag: 'met_oda', npc: { id: 'brune', attitude: 10 } },
       resultText: '"Thank you. Bring dry sacks, because wet salt is useless."',
     },
     !s.flags.brune_q_bank && {
@@ -309,9 +309,10 @@ export const CAST_STORY: EventDef[] = [
     story: true,
     npcs: ['vorn'],
     after: ['ostrander_agent', 'silver_summons'],
-    window: [10, 14],
-    chance: 0.5,
-    condition: (s) => !!s.flags.silver_accepted && !s.flags.silver_delivered && !s.flags.silver_lost,
+    window: [8, 14],
+    chance: 0.9,
+    // only while the convoy is still on the board: once a squad has left with it, the date can't matter
+    condition: (s) => !!s.flags.silver_accepted && s.board.some((c) => c.templateId === 'silver_convoy'),
     title: 'Vorn Asks About the Silver',
     speaker: 'Factor Vorn',
     text: () =>
@@ -597,7 +598,8 @@ export const CAST_RANDOM: EventDef[] = [
     speaker: 'Alderman Coster',
     weight: 2,
     cooldown: 999,
-    condition: (s) => !!s.flags.bank_paid_loan,
+    // after the guild has used his page against him, he has no grievance left to bring
+    condition: (s) => !!s.flags.bank_paid_loan && !s.flags.coster_squeezed,
     text: (s) =>
       "Alderman Coster comes to the hall.\n\n" +
       '"I hear the bank holds part of your note now," he says. "I lent you that money when nobody else at the lender would.' +
@@ -614,7 +616,7 @@ export const CAST_RANDOM: EventDef[] = [
         label: 'Tell him the bank offered a better rate',
         detail: 'Lender −3, Coster −15',
         effects: { standing: { weighhouse: -3 }, npc: { id: 'coster', attitude: -15 } },
-        resultText: '"Their rate is better this quarter. Ask them what it is next quarter, once you owe them two hundred silver."',
+        resultText: '"Their rate is better this quarter. Ask them what their favors cost you next quarter."',
       },
     ],
   },
@@ -667,7 +669,7 @@ export const CAST_RANDOM: EventDef[] = [
         {
           label: 'Lean on him',
           detail: 'Loan −150. Lender −3, Heat +3. Coster will never forgive you.',
-          effects: { loan: -150, standing: { weighhouse: -3 }, heat: 3, npc: { id: 'coster', attitude: -30 } },
+          effects: { flag: 'coster_squeezed', loan: -150, standing: { weighhouse: -3 }, heat: 3, npc: { id: 'coster', attitude: -30 } },
           resultText: 'You show him the page at his own counting table. He takes out a pen and reduces your note by a hundred and fifty silver.',
         },
         {
@@ -679,7 +681,7 @@ export const CAST_RANDOM: EventDef[] = [
         !!s.flags.ostranders_open && {
           label: 'Sell it to Vorn',
           detail: "+80 silver, Ostrander's +6. The bank gains a hold over the lender (Leverage +3).",
-          effects: { crowns: 80, standing: { ostranders: 6 }, clocks: { leverage: 3 }, npc: { id: 'coster', attitude: -20 } },
+          effects: { flag: 'coster_squeezed', crowns: 80, standing: { ostranders: 6 }, clocks: { leverage: 3 }, npc: { id: 'coster', attitude: -20 } },
           resultText: 'Vorn reads it and pays you eighty silver. "That\'s what it\'s worth to the bank."',
         },
       ].filter(Boolean) as EventChoice[],

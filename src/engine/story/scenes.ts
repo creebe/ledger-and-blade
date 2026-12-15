@@ -259,6 +259,11 @@ export function applyEventEffect(state: GameState, e: EventEffect, ev: GameEvent
       m.wage = Math.max(4, m.wage - 3);
       m.loyalty = 75;
     }
+    for (const t of e.recruitNoTraits ?? []) {
+      if (!m.traits.includes(t)) continue;
+      m.traits = m.traits.filter((x) => x !== t);
+      m.wage = Math.max(4, m.wage - (TRAITS[t]?.wage ?? 0));
+    }
     if (e.recruitTrait && !m.traits.includes(e.recruitTrait)) m.traits.push(e.recruitTrait);
     state.members.push(m);
     lines.push(`${m.name} joins the guild.`);

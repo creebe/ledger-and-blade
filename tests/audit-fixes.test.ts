@@ -1,0 +1,52 @@
+// Rules behind the fixes from the first story-path audit (docs/reports/path-audit-*.md).
+import { describe, expect, it } from 'vitest';
+import { living, newGame, type GameState } from '../src/engine';
+import { EVENT_DEFS } from '../src/engine/data/registry';
+import { applyEventEffect } from '../src/engine/story/scenes';
+import { rosterCap } from '../src/engine/economy/buildings';
+
+const cond = (id: string, s: GameState) => EVENT_DEFS[id].condition?.(s) ?? true;
+const fakeEvent = (defId: string) => ({ uid: 'x', defId, title: '', text: '', choices: [] }) as unknown as GameState['pendingEvents'][number];
+
+describe('story-path audit fixes', () => {
+  it('Vorn asks about the silver only while the convoy is still on the board', () => {
+    const s = newGame(7);
+    s.flags.silver_accepted = true;
+    expect(cond('vorn_board', s)).toBe(false);
+    s.board.push({ ...s.board[0], id: 'c-silver', templateId: 'silver_convoy' });
+    expect(cond('vorn_board', s)).toBe(true);
+  });
+
+  it('Half a Year waits for an open Aske or tapestry job', () => {
+    const s = newGame(7);
+    expect(cond('act1_slice_end', s)).toBe(true);
+    s.board.push({ ...s.board[0], id: 'c-aske', templateId: 'aske_plate' });
+    expect(cond('act1_slice_end', s)).toBe(false);
+    s.board.pop();
+    s.missions.push({ id: 'ms', contract: { ...s.board[0], templateId: 'last_tapestry' } } as unknown as GameState['missions'][number]);
+    expect(cond('act1_slice_end', s)).toBe(false);
+  });
+
+  it('Coster does not take the bank personally after the guild has used his page against him', () => {
+    const s = newGame(7);
+    s.flags.bank_paid_loan = true;
+    expect(cond('coster_bank', s)).toBe(true);
+    s.flags.coster_squeezed = true;
+    expect(cond('coster_bank', s)).toBe(false);
+  });
+
+  it('A Volunteer needs room in the hall, and the kid is never a veteran of the war', () => {
+    const s = newGame(7);
+    s.factions.lowertown.standing = 20;
+    expect(cond('volunteer', s)).toBe(living(s).length < rosterCap(s));
+    const take = (EVENT_DEFS.volunteer.choices as (s: GameState) => { effects: object }[])(s)[0].effects;
+    for (let i = 0; i < 60; i++) {
+      const before = s.members.length;
+      applyEventEffect(s, take, fakeEvent('volunteer'), []);
+      const m = s.members[before];
+      expect(m.traits).not.toContain('veteran');
+      expect(m.traits).toContain('lower_born');
+    }
+    expect(cond('volunteer', s)).toBe(false);
+  });
+});

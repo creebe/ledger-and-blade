@@ -147,14 +147,14 @@ Weeks are windows. A beat fires on a random week inside its window, or at the en
 | 7 | `pask_chain` Under the Chain | 6–10 | — | — | Pask |
 | 8 | `brune_salts` Fever Salts | 8–11 | — | — | Brune |
 | 9 | `mayne_offer` An Offer for Your Best | 10–14 | — | An idle fighter or senior member | Mayne |
-| 10 | `vorn_board` Vorn Asks About the Silver | 10–14 | 2, 6 | Silver accepted and not yet resolved | Vorn |
+| 10 | `vorn_board` Vorn Asks About the Silver | 8–14 | 2, 6 | Silver accepted and the convoy still on the board (no squad has left with it) | Vorn |
 | 11 | `dagny_brother` Dagny Asks | 11–15 | 5 | Met Dagny | Dagny |
 | 12 | `isbet_kettle` The Copper Kettle | 12–16 | 4 | — | Isbet (Marta must be alive: the scene is about going behind her back) |
 | 13 | `quarter_day` The Crown's Payment Day | 9–18 | 6 | The silver's fate is known | (varies) |
 | 14 | `plaice_inspection` Clause Eleven | 12–18 | — | — | Plaice |
 | 15 | `fenn_tapestry` The Last Tapestry | 15–20 | 13 | — | Fenn |
 | 16 | `aske_plate` The Family Silver | 17–22 | 13 | — | Aske |
-| 17 | `act1_slice_end` Half a Year | 22–26 | 13, 15, 16 | — | — |
+| 17 | `act1_slice_end` Half a Year | 22–26 | 13, 15, 16 | No Act I story job (Hesketh's weights, the salts, Ansel, the tapestry, the Aske silver) on the board or on the road; it may slip a few weeks | — |
 
 Only one beat fires a week. Beats whose window closes first are checked first (`STORY_EVENTS` is sorted by window end).
 
@@ -175,17 +175,17 @@ Only one beat fires a week. Beats whose window closes first are checked first (`
 
 - **3. Coster.** Ask about Hesketh's buyers (+1 Intel). Take the job (`coster_job`, story contract *Short Weight at Hesketh's*: success `weights_exposed`, Lender +6, Lower Town +4, loan −40; failure or expiry `weights_failed`), haggle (Guile: `coster_terms`, loan −20 now), or decline.
 - **7. Pask.** Buy through her (`met_mudlarks`, `pask_deal`: Mudlarks +22, Heat +4), buy one cartload, report her (`pask_reported`: Mudlarks −30, which brings thefts), or say no. Her opening line changes with how you handled the riot (`riot_fed`, `riot_broken`).
-- **8. Brune.** Fetch the salts (`met_oda`, `salts_accepted`, story contract *Salts for Saint Oda's*: `salts_delivered` / `salts_failed`), give 40 silver, or refuse. You can ask about the bank's donations (`brune_q_bank`).
+- **8. Brune.** Fetch the salts (`met_oda`, story contract *Salts for Saint Oda's*: `salts_delivered` / `salts_failed`), give 40 silver, or refuse. You can ask about the bank's donations (`brune_q_bank`).
 - **9. Mayne.** Picks your most senior idle fighter. Ask about the Ninth (`mayne_q_ford`). Match his offer (wage +2), let the member decide (they leave if loyalty < 50), or hold them to contract. Any choice sets `ninth_active`.
-- **10. Vorn asks about the silver.** Tell her the convoy's timing (`vorn_told`: the convoy gains a Soldiers danger), lie (Guile), ask whether the bank wants it to fail (needs `vorn_slip` or `vorn_q_want`; sets `vorn_honest`, reveals a convoy danger), or refuse.
+- **10. Vorn asks about the silver.** She comes only while the convoy is still on the board (from v0.19.4: the first audit found her asking when the wagons leave after they had left in 64% of firings), usually the week after the guild accepts it. Tell her the convoy's timing (`vorn_told`: the convoy gains a Soldiers danger), lie (Guile), ask whether the bank wants it to fail (needs `vorn_slip` or `vorn_q_want`; sets `vorn_honest`, reveals a convoy danger), or refuse.
 - **11. Dagny.** Take the story contract *Ansel Fell at the Chain* (`ansel_freed` / `ansel_lost`), ask Pask for the chain-house plan (needs `pask_deal`), pay his fine (−90 silver, `ansel_freed`), or refuse (her dock tips stop: clears `dagny_contact`).
 - **12. Isbet.** Agree to the split (`isbet_pact`: the Hobbs contest far less river work) or tell Marta (`isbet_betrayed`).
 - **14. Plaice.** Buy the license (`assay_licensed`), bribe him (Guile), have the Treasury stay it (Influence), or take your chances. Any choice sets `assay_active`.
 - **15. Fenn's tapestry.** Opening changes with the silver's fate. Carry it to Harrowmere (story contract: `tapestry_sold` / `tapestry_lost`), lend the Crown 150 and hang it in your hall (`tapestry_bought`), or refuse.
 - **16. Aske.** Move the silver (`met_fourteen`, illegal story contract: `aske_plate_saved` / `aske_plate_lost`), tell the assessors (`aske_betrayed`), or stay out.
-- **17. Half a Year.** Summarizes the silver and the other threads that resolved. Every Act I outcome has a line here, including the ones nothing else reacts to: `silver_abandoned` (the Crown's wagons waited at Wenmouth ford for an escort that never came), `fenn_ally` (the guild sits at the Treasury's table on Thursdays), `weights_failed`, `isbet_betrayed` (Isbet avoids the Copper Kettle when your people are there; only while she is alive), `tapestry_sold`, `tapestry_lost` and `aske_plate_lost`.
+- **17. Half a Year.** Summarizes the silver and the other threads that resolved. Every Act I outcome has a line here, including the ones nothing else reacts to: `silver_abandoned` (the Crown's wagons waited at Wenmouth ford for an escort that never came), `fenn_ally` (the guild sits at the Treasury's table on Thursdays), `weights_failed`, `isbet_betrayed` (Isbet avoids the Copper Kettle when your people are there; only while she is alive), `tapestry_sold`, `tapestry_lost` and `aske_plate_lost`. It waits until every Act I story job the guild took has come home or run out (v0.19.4), so each has its result here. After `aske_betrayed`, Lady Aske tells the other families the guild sold her silver to the bank. After `coster_squeezed`, Coster crosses the street when he sees your people.
 
-**Follow-ups** (random events that fire once, when their conditions hold): `marta_cake` (a member reaches level 3; the card depends on Marta's attitude), `hobbs_audit` (`hobbs_share`: buy it back for 250; needs Marta and Isbet alive, since Isbet speaks for her mother), `coster_bank` (`bank_paid_loan`), `pask_strongbox` (met Pask, not reported: buy `coster_ledger`), `coster_page` (`coster_ledger`: lean on him for loan −150, expose him (`coster_exposed`), or sell the page to Vorn), `brune_donation` (met Brune and bank work open), `fenn_letter` (text depends on the riot flags), `jory_page` (after the first death).
+**Follow-ups** (random events that fire once, when their conditions hold): `marta_cake` (a member reaches level 3; the card depends on Marta's attitude), `hobbs_audit` (`hobbs_share`: buy it back for 250; needs Marta and Isbet alive, since Isbet speaks for her mother), `coster_bank` (`bank_paid_loan`, not `coster_squeezed`), `pask_strongbox` (met Pask, not reported: buy `coster_ledger`), `coster_page` (`coster_ledger`: lean on him for loan −150 or sell the page to Vorn (both `coster_squeezed`), or expose him (`coster_exposed`), `brune_donation` (met Brune and bank work open), `fenn_letter` (text depends on the riot flags), `jory_page` (after the first death).
 
 **Story contracts** carry their own outcome facts (`successFlag`, `failFlag`, `expireFlags` in `contracts.ts`), so a contract that is accepted and never sent still resolves the story.
 

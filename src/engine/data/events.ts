@@ -3,6 +3,7 @@ import type { EventChoice, GameState, Member, NpcId } from '../core/types';
 import { PROFESSIONS } from './professions';
 import { CAST_RANDOM, CAST_STORY } from './cast';
 import { BACKER_STORY } from './backer-scenes';
+import { rosterCap } from '../economy/buildings';
 
 type Txt = string | ((s: GameState, m?: Member) => string);
 type Choices = EventChoice[] | ((s: GameState, m?: Member) => EventChoice[]);
@@ -46,6 +47,8 @@ const BACKER_LINE: Record<string, string> = {
   college: 'Two Arcanists paid for the license. The college of magic had expelled them after a fire.',
 };
 
+/** Act I story jobs Half a Year reports on: it waits until none is on the board or on the road. */
+const HALF_YEAR_JOBS = ['false_weights', 'fever_salts', 'ansel_chain', 'last_tapestry', 'aske_plate'];
 const living = (s: GameState) => s.members.filter((m) => m.status !== 'dead' && m.status !== 'left');
 const first = (m?: Member) => (m ? m.name.split(' ')[0] : 'They');
 
@@ -487,6 +490,8 @@ const CORE_STORY: EventDef[] = [
     after: ['quarter_day', 'fenn_tapestry', 'aske_plate'],
     window: [22, 26],
     chance: 0.6,
+    // wait until every Act I story job the guild took has come home or run out, so each one has its line here
+    condition: (s) => !HALF_YEAR_JOBS.some((t) => s.board.some((c) => c.templateId === t) || s.missions.some((m) => m.contract.templateId === t && !m.report)),
     title: 'Half a Year',
     text: (s) => {
       const silver = s.flags.silver_delivered
@@ -499,14 +504,14 @@ const CORE_STORY: EventDef[] = [
         s.flags.ansel_lost && 'Ansel Fell is on a galley somewhere off Anselm.',
         s.flags.salts_delivered && "The fever in Saint Oda's almshouse has broken, and the Sisters pray for the guild by name.",
         s.flags.salts_failed && "Saint Oda's buried more people than usual this season.",
-        s.flags.salts_accepted && !s.flags.salts_delivered && !s.flags.salts_failed && 'The Sisters of Saint Oda\'s are still waiting for their salts.',
         s.flags.aske_plate_saved && "Two hundred years of Aske silver is sitting under straw in a barn on the Drover's Road.",
-        s.flags.aske_betrayed && 'The Fourteen have stopped inviting your guild to anything.',
+        s.flags.aske_betrayed && 'Lady Aske tells the other families of the Fourteen that your guild sold her silver to the bank.',
         s.flags.tapestry_bought && 'The Siege of Carrow hangs in your hall, and visitors stop to look at it.',
         s.flags.isbet_pact && s.npcs.isbet?.status === 'alive' && 'Isbet Hobb is keeping to your pact.',
         s.flags.coster_exposed && 'Alderman Coster has left Varrow.',
         s.flags.coster_job && s.flags.weights_exposed && "Hesketh's bushels are full measure again, and the bakers know who to thank.",
-        s.flags.coster_terms && !s.flags.coster_exposed && 'Coster still mentions the twenty silver he took off your note, usually when he wants something.',
+        s.flags.coster_squeezed && !s.flags.coster_exposed && 'Alderman Coster crosses the street when he sees your people.',
+        s.flags.coster_terms && !s.flags.coster_exposed && !s.flags.coster_squeezed && 'Coster still mentions the twenty silver he took off your note, usually when he wants something.',
         s.flags.silver_abandoned && "The Crown's wagons waited at Wenmouth ford for an escort that never came.",
         s.flags.fenn_ally && "You sit at the Treasury's table on Thursdays. As Fenn said, it's mostly arguing about money.",
         s.flags.weights_failed && "Hesketh's bushels are still short, and the bakers have given up on you.",
@@ -730,10 +735,10 @@ const WORLD_EVENTS: EventDef[] = [
     title: 'A Volunteer',
     weight: 1.2,
     cooldown: 10,
-    condition: (s) => s.factions.lowertown.standing >= 10,
+    condition: (s) => s.factions.lowertown.standing >= 10 && living(s).length < rosterCap(s),
     text: "A kid from the Lower Town, sixteen at most, has heard about your guild and wants in. They'll work for a bed and a small wage.",
     choices: (s) => [
-      { label: 'Take them in', detail: 'A free recruit joins. Lower Town +2', effects: { freeRecruit: true, standing: { lowertown: 2 } }, resultText: "They're green, but they turn up early every day." },
+      { label: 'Take them in', detail: 'A free recruit joins, Lower Town Born. Lower Town +2', effects: { freeRecruit: true, recruitTrait: 'lower_born', recruitNoTraits: ['veteran'], standing: { lowertown: 2 } }, resultText: "They're green, but they turn up early every day." },
       { label: 'Send them home', effects: {}, resultText: s.rivals.hobbs?.active ? 'They leave to try Hobb & Daughters instead.' : 'They leave to look for work on the docks instead.' },
     ],
   },
@@ -759,7 +764,7 @@ const WORLD_EVENTS: EventDef[] = [
     speaker: 'Factor Vorn',
     text: 'Vorn offers to buy part of your loan. The bank would pay off 200 silver of it. In return, she says, the bank would expect "first refusal" on your time.',
     choices: [
-      { label: 'Accept', detail: "Loan −200, Ostrander's +5, Lender −8, Lower Town −4", effects: { flag: 'bank_paid_loan', standing: { ostranders: 5, weighhouse: -8, lowertown: -4 } }, resultText: 'Your debt is lighter, and you now owe some of it to the bank.' },
+      { label: 'Accept', detail: "Loan −200, Ostrander's +5, Lender −8, Lower Town −4", effects: { flag: 'bank_paid_loan', standing: { ostranders: 5, weighhouse: -8, lowertown: -4 } }, resultText: 'Vorn pays 200 silver of your loan to the lender. The bank will expect first call on your time.' },
       { label: 'Decline', detail: "Ostrander's −2", effects: { standing: { ostranders: -2 } }, resultText: '"Fine," says Vorn. She writes it down in her small book.' },
     ],
   },

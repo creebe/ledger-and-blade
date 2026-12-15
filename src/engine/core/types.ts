@@ -340,6 +340,7 @@ export interface EventEffect extends ContractEffect {
   grantItem?: string;
   freeRecruit?: boolean;
   recruitTrait?: string; // a trait the free recruit arrives with (e.g. a Cassel Ford veteran)
+  recruitNoTraits?: string[]; // traits the free recruit can't have (a sixteen-year-old can't be a veteran)
   wounds?: number; // wounds dealt to a random member
   revealContract?: string; // template id: reveal one hidden tag on that board contract
   member?: { morale?: number; loyalty?: number; health?: number; fatigue?: number; leaves?: boolean; wage?: number; xp?: number; trait?: string; removeTrait?: string; epithet?: string; signature?: string };
