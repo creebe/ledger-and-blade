@@ -1,48 +1,63 @@
 import {
   canLobby,
+  ANSWERS,
+  decreeEffects,
+  passedAnswer,
   DECREE_BY_ID,
   FACTIONS,
+  holderName,
+  holderVote,
   lobby,
   lobbyCost,
   SEAT_NOTE,
-  SEATS,
+  seatHolders,
+  seatedFactions,
+  seatsOf,
   setPosition,
   tally,
   type AgendaItem,
-  type CouncilFaction,
+  type FactionId,
   type GameState,
   type LobbyMethod,
+  type SeatHolder,
   type Stance,
 } from '../../engine';
+import { AnswerCard } from './Answer';
 import { useStore } from '../../store';
 import { Btn, Section, Seg } from '../kit/common';
 import { Icon } from '../kit/icons';
 import { shortDate, weeks, wk } from '../kit/format';
 import { short } from '../kit/shortfall';
 
-const FIDS = Object.keys(SEATS) as CouncilFaction[];
-const STANCE: Record<string, string> = { '1': 'For', '0': 'Undecided', '-1': 'Against' };
+const STANCE: Record<string, string> = { '1': 'For', '0': 'Undecided', '-1': 'Against', abstain: 'Not voting' };
 
-function Seats({ item }: { item: AgendaItem }) {
-  const seats: { f: CouncilFaction; p: Stance }[] = [];
-  for (const p of [1, 0, -1] as Stance[]) for (const f of FIDS) if (item.positions[f] === p) for (let i = 0; i < SEATS[f]; i++) seats.push({ f, p });
+function Seats({ g, item }: { g: GameState; item: AgendaItem }) {
+  const seats: { h: SeatHolder; p: Stance | 'abstain' }[] = [];
+  for (const p of [1, 0, -1, 'abstain'] as const) for (const h of seatHolders(g)) if (holderVote(g, item, h) === p) for (let i = 0; i < seatsOf(g, h); i++) seats.push({ h, p });
   return (
     <span className="seats" aria-label="Council seats">
       {seats.map((s, i) => (
-        <i key={i} className={`seat s${s.p}`} title={`${FACTIONS[s.f].short}: ${STANCE[s.p]}`} />
+        <i key={i} className={`seat s${s.p === 'abstain' ? 'x' : s.p}`} title={`${holderName(s.h)}: ${STANCE[s.p]}`} />
       ))}
     </span>
   );
 }
 
+/** One line on who holds the nine seats. */
+export function seatLine(g: GameState) {
+  return seatHolders(g)
+    .map((h) => `${holderName(h)} ${seatsOf(g, h)} (${SEAT_NOTE[h].toLowerCase()})`)
+    .join(' · ');
+}
+
 function DecreeCard({ g, item }: { g: GameState; item: AgendaItem }) {
   const act = useStore((s) => s.act);
   const d = DECREE_BY_ID[item.id];
-  const t = tally(item);
+  const t = tally(g, item);
   const winning = item.player !== 0 && (item.player > 0) === t.passes;
   const verdict = t.passes ? 'Passes as things stand' : 'Fails as things stand';
 
-  const doLobby = (f: CouncilFaction, method: LobbyMethod) => {
+  const doLobby = (f: FactionId, method: LobbyMethod) => {
     const c = lobbyCost(g, f);
     const name = FACTIONS[f].name;
     const toward = item.player > 0 ? 'toward supporting it' : 'toward opposing it';
@@ -57,7 +72,7 @@ function DecreeCard({ g, item }: { g: GameState; item: AgendaItem }) {
       cost: spec.cost,
       confirmLabel: 'Do it',
       danger: method !== 'influence',
-      onConfirm: () => act((s) => lobby(s, item.id, f, method)) && useStore.getState().notify(`${FACTIONS[f].short} now leans ${STANCE[String(Math.max(-1, Math.min(1, item.positions[f] + item.player)))].toLowerCase()}.`),
+      onConfirm: () => act((s) => lobby(s, item.id, f, method)) && useStore.getState().notify(`${FACTIONS[f].short} now leans ${STANCE[String(Math.max(-1, Math.min(1, (item.positions[f] ?? 0) + item.player)))].toLowerCase()}.`),
     });
   };
 
@@ -71,14 +86,14 @@ function DecreeCard({ g, item }: { g: GameState; item: AgendaItem }) {
       </div>
       <p className="small muted">{d.text}</p>
       <ul className="effects">
-        {d.effects.map((e, i) => (
+        {decreeEffects(g, d).map((e, i) => (
           <li key={i} className="small">
             {e}
           </li>
         ))}
       </ul>
       <div className="row between" style={{ margin: '6px 0' }}>
-        <Seats item={item} />
+        <Seats g={g} item={item} />
         <span className={`small ${item.player ? (winning ? 'good' : 'bad') : 'muted'}`}>
           <b>{verdict}</b> ({t.votesFor}–{t.votesAgainst})
         </span>
@@ -94,9 +109,10 @@ function DecreeCard({ g, item }: { g: GameState; item: AgendaItem }) {
         ]}
       />
       <div className="council-factions">
-        {FIDS.map((f) => {
-          const p = item.positions[f];
-          const moved = p !== item.base[f];
+        {seatedFactions(g).map((f) => {
+          const v = holderVote(g, item, f);
+          const p = item.positions[f] ?? 0;
+          const moved = p !== (item.base[f] ?? 0);
           const blocked = canLobby(g, item, f);
           const c = lobbyCost(g, f);
           return (
@@ -106,14 +122,14 @@ function DecreeCard({ g, item }: { g: GameState; item: AgendaItem }) {
                 {FACTIONS[f].short}
                 <small className="muted">
                   {' '}
-                  · {SEATS[f]} seats
+                  · {seatsOf(g, f)} {seatsOf(g, f) === 1 ? 'seat' : 'seats'}
                 </small>
               </span>
-              <span className={`stance s${p}`}>
-                {STANCE[p]}
-                {moved && <small className="muted"> (was {STANCE[item.base[f]].toLowerCase()})</small>}
+              <span className={`stance s${v === 'abstain' ? 'x' : v}`}>
+                {STANCE[v]}
+                {v !== 'abstain' && moved && <small className="muted"> (was {STANCE[item.base[f] ?? 0].toLowerCase()})</small>}
               </span>
-              {item.player !== 0 && p !== item.player && (
+              {item.player !== 0 && v !== 'abstain' && p !== item.player && (
                 <span className="cf-actions">
                   <Btn className="btn ghost small" blocked={blocked ?? short(g, 'influence', c.influence, 'Lobbying')} title={blocked ?? `${c.influence} Influence`} onClick={() => doLobby(f, 'influence')}>
                     <Icon name="seal" size={14} /> {c.influence}
@@ -141,6 +157,7 @@ export function CouncilSection() {
   const seasonWeek = ((g.week - 1) % 12) + 1;
   const untilAgenda = seasonWeek < 7 ? 7 - seasonWeek : 12 - seasonWeek + 7;
   const active = c.active.filter((a) => a.untilWeek >= g.week);
+  const answer = passedAnswer(g);
   return (
     <Section
       guide="council"
@@ -148,14 +165,17 @@ export function CouncilSection() {
       right={
         <span className="meta">
           <Icon name="clock" size={14} />
-          {c.agenda.length ? `votes ${c.voteWeek === g.week ? 'this week' : `in ${weeks((c.voteWeek ?? g.week) - g.week + 1)}`}` : `next agenda in ${wk(untilAgenda)}`}
+          {c.agenda.length || c.question
+            ? `votes ${(c.question?.voteWeek ?? c.voteWeek) === g.week ? 'this week' : `in ${weeks((c.question?.voteWeek ?? c.voteWeek ?? g.week) - g.week + 1)}`}`
+            : `next agenda in ${wk(untilAgenda)}`}
         </span>
       }
     >
       <p className="tiny muted">
-        The city council votes on new laws, called decrees. It has nine seats: {FIDS.map((f) => `${FACTIONS[f].short} ${SEATS[f]} (${SEAT_NOTE[f].toLowerCase()})`).join(' · ')}. A decree needs more seats for than against.
+        The city council votes on new laws, called decrees. It has nine seats: {seatLine(g)}. A decree needs more seats for than against.
       </p>
-      {c.agenda.length === 0 && <p className="small muted">The Council is not sitting. It posts an agenda in the seventh week of each season and votes at the end of the season.</p>}
+      {c.question && <AnswerCard g={g} />}
+      {c.agenda.length === 0 && !c.question && <p className="small muted">The Council is not sitting. It posts an agenda in the seventh week of each season and votes at the end of the season.</p>}
       {c.agenda.map((item) => (
         <DecreeCard key={item.id} g={g} item={item} />
       ))}
@@ -165,9 +185,19 @@ export function CouncilSection() {
           {active.map((a) => (
             <div key={a.id} className="small">
               <b>{DECREE_BY_ID[a.id].title}</b> <span className="muted">· {wk(a.untilWeek - g.week + 1)} left</span>
-              <div className="tiny muted">{DECREE_BY_ID[a.id].effects.join(' ')}</div>
+              <div className="tiny muted">{decreeEffects(g, DECREE_BY_ID[a.id]).join(' ')}</div>
             </div>
           ))}
+        </>
+      )}
+      {answer && (
+        <>
+          <h4 className="week-head">The Crown's Answer</h4>
+          <div className="small">
+            <b>{ANSWERS[answer].label}</b>
+            {c.answerResult && <span className="muted"> · chosen {shortDate(c.answerResult.week, g.week)}{c.answerResult.player ? `, the guild backed ${c.answerResult.player === answer ? 'it' : `"${ANSWERS[c.answerResult.player].label.toLowerCase()}"`}` : ''}</span>}
+            <div className="tiny muted">{ANSWERS[answer].effects.join(' ')}</div>
+          </div>
         </>
       )}
       {c.history.length > 0 && (

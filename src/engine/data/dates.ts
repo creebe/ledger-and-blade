@@ -105,8 +105,9 @@ export const DATES: DateDef[] = [
     cooldown: 8,
     text: () =>
       "The city council, which votes on new laws called decrees, votes at the end of the season. Guilds that backed the winning side gain favor with the aldermen. Guilds that backed the losing side lose it.",
-    available: (s) => s.council.agenda.length > 0 && s.council.voteWeek !== undefined && s.council.voteWeek - s.week >= 2,
-    due: (s) => s.council.voteWeek,
+    available: (s) =>
+      (s.council.agenda.length > 0 && s.council.voteWeek !== undefined && s.council.voteWeek - s.week >= 2) || (!!s.council.question && s.council.question.voteWeek - s.week >= 2),
+    due: (s) => s.council.question?.voteWeek ?? s.council.voteWeek,
     targets: () => [{ kind: 'council' }],
     reward: { influence: 2, renown: 1 },
     cost: { renown: -2 },

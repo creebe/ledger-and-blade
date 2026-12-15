@@ -27,6 +27,10 @@ export type ProfessionId =
 export type CouncilFaction = 'exchequer' | 'weighhouse' | 'ostranders' | 'lowertown';
 /** Every faction, including those met during the story (no Council seats). */
 export type FactionId = CouncilFaction | 'oda' | 'fourteen' | 'mudlarks';
+/** Who can hold a Council seat: any faction, the guild itself (after the Settlement), or nobody. */
+export type SeatHolder = FactionId | 'guild' | 'vacant';
+/** The Crown's four possible answers to the bank (docs/design/ARC.md §1.1). */
+export type AnswerId = 'sell' | 'tax' | 'debase' | 'default';
 export type RivalId = 'hobbs' | 'ninth' | 'assay';
 export type MaterialId = 'iron' | 'leather' | 'timber' | 'reagents';
 
@@ -333,6 +337,7 @@ export interface EventEffect extends ContractEffect {
   rivalRenown?: number;
   rivalAggression?: number;
   rival?: RivalId; // which rival rivalRenown/rivalAggression/feud apply to (default Hobb & Daughters)
+  seat?: { from: SeatHolder; to: SeatHolder; n: number }; // Council seats change hands
   feud?: number;
   flags?: FactId[]; // further facts set by the same choice
   unflag?: FactId; // a fact that stops being true
@@ -447,6 +452,7 @@ export interface GameState {
   delve: DelveState;
   petitioned: string[]; // faction ids petitioned this week
   dates: DatesState; // the next dated checkpoint, the one after it, and how past ones went
+  crownPayments: { week: number; paid: boolean }[]; // every Crown's payment day so far (year two on)
   gameOver?: { reason: GameOverReason; week: number; text: string };
   nextId: number;
   difficulty: 'standard';
@@ -456,16 +462,45 @@ export type Stance = -1 | 0 | 1; // against, undecided, for
 
 export interface AgendaItem {
   id: string; // decree id
-  base: Record<CouncilFaction, Stance>; // where each faction started
-  positions: Record<CouncilFaction, Stance>; // where they stand now
+  base: Partial<Record<FactionId, Stance>>; // where each faction started (missing = undecided)
+  positions: Partial<Record<FactionId, Stance>>; // where they stand now
   player: Stance; // the guild's declared position
 }
 
+/** Where a seat-holder stands on the Crown's Answer: an answer, undecided, or abstaining. */
+export type AnswerPos = AnswerId | 'none' | 'abstain';
+
+/** The Crown's Answer: one agenda item with four options, voted at the end of week 72 (ARC M2). */
+export interface AnswerQuestion {
+  id: 'answer';
+  options: AnswerId[];
+  /** where each seat-holder stands when nothing follows the guild */
+  positions: Partial<Record<FactionId, AnswerPos>>;
+  /** where each started, for standing after the vote */
+  base: Partial<Record<FactionId, AnswerPos>>;
+  /** the guild's lobby steps on each holder toward its declared answer */
+  steps: Partial<Record<FactionId, number>>;
+  /** answers a holder will never vote for; a holder locked against every other answer can't be lobbied */
+  locks: Partial<Record<FactionId, AnswerId[]>>;
+  /** holders that vote for whatever the guild declares (unless locked against it) */
+  follows: FactionId[];
+  /** holders a scene set: the Hobbs can't move them */
+  fixed: FactionId[];
+  player?: AnswerId;
+  voteWeek: number;
+}
+
 export interface CouncilState {
+  /** who holds the nine seats (ARC M1); missing = none */
+  seats: Partial<Record<SeatHolder, number>>;
   agenda: AgendaItem[];
   voteWeek?: number;
+  /** the Crown's Answer, while it is on the agenda */
+  question?: AnswerQuestion;
+  /** how the Answer vote went, once it has */
+  answerResult?: { week: number; answer: AnswerId; counts: Record<AnswerId, number>; player?: AnswerId };
   active: { id: string; untilWeek: number }[];
-  lobbied: Partial<Record<CouncilFaction, number>>; // week each faction was last lobbied
+  lobbied: Partial<Record<FactionId, number>>; // week each faction was last lobbied
   history: { week: number; id: string; passed: boolean; votesFor: number; votesAgainst: number; player: Stance }[];
 }
 

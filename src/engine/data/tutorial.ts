@@ -167,7 +167,7 @@ export const OBJECTIVES: Objective[] = [
     tab: 'realm',
     guide: 'council',
     done: (s) => n(s, 'stance') > 0,
-    available: (s) => (s.council.agenda.length ? true : 'The Council posts its agenda in week 7 of each season'),
+    available: (s) => (s.council.agenda.length || s.council.question ? true : 'The Council posts its agenda in week 7 of each season'),
     reward: { influence: 2 },
   },
   // 5. Building the guild

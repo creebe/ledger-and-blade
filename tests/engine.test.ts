@@ -672,6 +672,17 @@ describe('engine', () => {
     expect(g.rivals.assay.stage).toBe(0);
   });
 
+  it('version 16 saves get the start table of Council seats and an empty record of payment days', () => {
+    const s = newGame(47) as unknown as { version: number; council: { seats?: unknown }; crownPayments?: unknown };
+    delete s.council.seats;
+    delete s.crownPayments;
+    s.version = 16;
+    const g = migrateSave(s as never)!;
+    expect(g.version).toBe(SAVE_VERSION);
+    expect(g.council.seats).toEqual({ exchequer: 3, weighhouse: 2, ostranders: 2, lowertown: 2 });
+    expect(g.crownPayments).toEqual([]);
+  });
+
   it('a member who earns enough fame becomes a Legend, is named by the street and gets a signature', () => {
     const s = newGame(41);
     s.pendingEvents = [];
@@ -775,8 +786,8 @@ describe('engine', () => {
     expect(lobby(s, item.id, 'lowertown', 'influence')).toMatch(/position/);
     setPosition(s, item.id, 1);
     s.influence = 50;
-    const target = (['exchequer', 'weighhouse', 'ostranders', 'lowertown'] as const).find((f) => item.positions[f] < 1)!;
-    const before = item.positions[target];
+    const target = (['exchequer', 'weighhouse', 'ostranders', 'lowertown'] as const).find((f) => (item.positions[f] ?? 0) < 1)!;
+    const before = item.positions[target] ?? 0;
     expect(lobby(s, item.id, target, 'influence')).toBeUndefined();
     expect(item.positions[target]).toBe(before + 1);
     expect(lobby(s, item.id, target, 'influence')).toMatch(/already/i);
@@ -797,7 +808,7 @@ describe('engine', () => {
     const base = supplyPrice(s);
     s.council.active.push({ id: 'grain_levy', untilWeek: s.week + 12 });
     expect(supplyPrice(s)).toBeGreaterThan(base);
-    expect(tally({ id: 'x', base: {} as never, positions: { exchequer: 1, weighhouse: -1, ostranders: -1, lowertown: 0 }, player: 0 }).passes).toBe(false); // 3 vs 4
+    expect(tally(s, { id: 'x', base: {} as never, positions: { exchequer: 1, weighhouse: -1, ostranders: -1, lowertown: 0 }, player: 0 }).passes).toBe(false); // 3 vs 4
   });
 
   it("Guildmaster's Notes complete from real actions and pay out once", () => {
