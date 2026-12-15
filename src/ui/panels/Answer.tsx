@@ -57,11 +57,11 @@ export function AnswerCard({ g }: { g: GameState }) {
     const steps = (q.steps[h] ?? 0) + 1;
     const need = stepsNeeded(g, h);
     const name = FACTIONS[h].name;
-    const label = ANSWERS[q.player!].label.toLowerCase();
+    const label = `"${ANSWERS[q.player!].label}"`;
     useStore.getState().confirm({
       title: `Lobby ${name}`,
       body: [
-        steps >= need ? `This step moves ${name} to vote to ${label}.` : `This is step ${steps} of ${need}. ${name} votes to ${label} after step ${need}.`,
+        steps >= need ? `This step moves ${name} to vote for ${label}.` : `This is step ${steps} of ${need}. ${name} votes for ${label} after step ${need}.`,
         'Each seat-holder can be lobbied once a week. Each further step on the same seat-holder costs more.',
       ],
       cost: `Costs ${cost} Influence · you have ${g.influence}`,
@@ -91,7 +91,7 @@ export function AnswerCard({ g }: { g: GameState }) {
         ))}
       </div>
       <p className={`small ${q.player ? (winning ? 'good' : 'bad') : 'muted'}`}>
-        <b>As things stand: {ANSWERS[t.winner].label.toLowerCase()}</b>
+        <b>As things stand: {ANSWERS[t.winner].label}</b>
         {t.tied ? " (a tie, decided by the Treasury's choice)" : ''}
       </p>
       {voteWeek && <p className="tiny muted">The vote is at the end of this week. The guild's answer is locked.</p>}
@@ -104,7 +104,8 @@ export function AnswerCard({ g }: { g: GameState }) {
           const steps = faction ? q.steps[faction] ?? 0 : 0;
           const blocked = faction ? canLobbyAnswer(g, faction) : undefined;
           const cost = faction ? answerLobbyCost(g, faction) : 0;
-          const showLobby = faction && q.player && v !== q.player && v !== 'abstain';
+          const locked = faction && q.player && q.locks[faction]?.includes(q.player) && v !== q.player;
+          const showLobby = faction && q.player && v !== q.player && v !== 'abstain' && !locked;
           return (
             <div key={h} className="cf-row">
               <span className="meta" style={{ color: 'var(--ink)' }}>
@@ -114,6 +115,7 @@ export function AnswerCard({ g }: { g: GameState }) {
               </span>
               <span className="stance">{ANSWER_SHORT[v]}</span>
               {faction && q.player && steps > 0 && <span className="tiny muted answer-steps">Steps toward your answer: {steps} of {stepsNeeded(g, faction)}</span>}
+              {locked && <span className="tiny muted answer-steps">{blocked}.</span>}
               {showLobby && (
                 <span className="cf-actions">
                   <Btn className="btn ghost small" blocked={blocked ?? short(g, 'influence', cost, 'Lobbying')} title={blocked ?? `${cost} Influence`} onClick={() => doLobby(faction)}>

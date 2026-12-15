@@ -195,7 +195,7 @@ export function CouncilSection() {
           <h4 className="week-head">The Crown's Answer</h4>
           <div className="small">
             <b>{ANSWERS[answer].label}</b>
-            {c.answerResult && <span className="muted"> · chosen {shortDate(c.answerResult.week, g.week)}{c.answerResult.player ? `, the guild backed ${c.answerResult.player === answer ? 'it' : `"${ANSWERS[c.answerResult.player].label.toLowerCase()}"`}` : ''}</span>}
+            {c.answerResult && <span className="muted"> · chosen {shortDate(c.answerResult.week, g.week)}{c.answerResult.player ? `, the guild backed ${c.answerResult.player === answer ? 'it' : `"${ANSWERS[c.answerResult.player].label}"`}` : ''}</span>}
             <div className="tiny muted">{ANSWERS[answer].effects.join(' ')}</div>
           </div>
         </>
