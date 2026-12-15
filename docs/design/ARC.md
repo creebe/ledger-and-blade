@@ -1,6 +1,6 @@
 # The arc: Acts II–IV, the endings and what comes after
 
-> **Status: Draft design (arc-design workstream, 2026-12-15).** Documentation only; nothing here is in the game yet. Later sessions build from it one act at a time (`docs/plan/ROADMAP.md`, phases 2–5). When a piece is built, its scenes move into `docs/STORY.md` as **Canon** and this file is updated to say so.
+> **Status: Draft design (arc-design workstream, 2026-12-15).** **Built so far:** act2-1, the Council engine (v0.21.0): M1, M2, M3, `fennTrust` and `fennLean` from M4, the new decrees and the fixed spring agenda. Where the build settled a detail this draft left open, the section says so under "Built in act2-1". Everything else is not in the game yet. Later sessions build from it one act at a time (`docs/plan/ROADMAP.md`, phases 2–5). When a piece is built, its scenes move into `docs/STORY.md` as **Canon** and this file is updated to say so.
 >
 > Read first: `CLAUDE.md`, `docs/STORY.md` (§3, §3b, §5, §5e, §6, §7), `docs/plan/DECISIONS.md`, `docs/CAST-PROPOSAL.md`.
 
@@ -74,6 +74,10 @@ The Crown owes four payments a year it can no longer make. Fenn lays out four an
 
 The display words follow DECISIONS.md: plain phrases a player understands on first read. The existing decree *Less Silver in the Penny* already uses the debase wording.
 
+**Built in act2-1.** The one-time effects and the lasting price, pay and drift effects above are in the game (`ANSWERS` in `data/decrees.ts`); the lasting ones run through week 144. Two details were settled while building:
+- **Each answer also moves the clocks' resting levels for good** (balance-long's note: with `CLOCK_RELAX` at 0.06 a one-time change fades within a season). Sell: Leverage +10. Tax: Late payments −5, Unrest +5. Debase: Late payments −5, Coin Trust −12. Default: Leverage +10, Coin Trust −8 (Late payments is fixed at 100). Tuned with `npm run sim:arc` per forced answer against §8.3.
+- **"Ostrander's −10 with every faction that sits on the Council"** (default) needs standing between factions, which the game doesn't model. It is left for act2-4, which builds the default answer's scenes.
+
 ### 1.2 How the player influences the answer
 
 There are four levers. Each one is a real cost, and each one has a cheaper route that Act I can open.
@@ -98,6 +102,13 @@ There are four levers. Each one is a real cost, and each one has a cheaper route
 **Counting.** Each option's votes are the seats of the holders on it; undecided and abstaining seats count for nothing. The option with the most votes wins. A tie goes to the Treasury's option: the Crown has the casting vote.
 
 **The Hobbs on the Answer.** While Hobb & Daughters are active (M2 adds the `active` check that `rivalLobbying` lacks today), they lobby for sell through week 71: one step a week on one holder that is neither locked nor fixed. A holder is fixed when a scene set it: the Treasury after `advice_*`, the lender after `coster_owned` or `orme_votes_bought`, the Lower Town after `strike_joined`. A Hobbs step takes one of the guild's steps away from that holder; a holder the Hobbs move to sell must be lobbied back from zero. Wren can't run the firm before week 76, so the Hobbs always lobby on the Answer.
+
+**Built in act2-1** (`politics/answer.ts`):
+- **The Hobbs' step** comes with the same weekly chance as their lobbying on decrees (0.25 + aggression × 0.35), at most once a week. A certain step every week would undo every Treasury route that needs three steps, which §7.1 row 1 counts as the cheapest.
+- **Ties** go to the Treasury's answer when it is one of the tied answers; otherwise to the first tied answer in the order sell, tax, debase, default.
+- **The lender's facts, when several are set:** following the guild (`coster_owned`, `orme_votes_bought`) comes first, then `coster_ruined` (undecided), then `coster_left` (locked on sell), then `treaty_exposed` (undecided), then `strike_broken` (leans tax).
+- **Changing the declared answer** starts every holder's steps again from zero.
+- **A holder that follows the guild** (the lender after `coster_owned`, the Lower Town after `strike_joined`) stays on its first answer when the guild declares one it is locked against.
 
 **Left alone, the Council sells.** Sell starts with 4 seats (lender 2 + Ostrander's 2). Fenn's lean puts the Treasury's 3 on sell, debase or tax; the Lower Town's 2 sit on default. A guild that takes none of the Act II levers gets *sell* whatever Fenn leans, so the default world drifts toward the Bought Crown. Two scene outcomes change the passive result even without lobbying, and the player chose both: the Fourteen buying the bank's seats (default, unless Fenn leans sell) and breaking the strike (Fenn's lean, §7.1 row 8). Every other answer takes work, and §7.1 shows the cheapest route to each.
 
@@ -137,6 +148,8 @@ The seasonal Council goes on as now: two decrees each season, lobbying, Hobbs lo
 | `crown_mills` | Sale of the Crown Mills | Ostrander's | 0 / +1 / +1 / −1, −1 | Leverage +6 at once; market prices −5% (the bank runs the mills well). Fenn's lean becomes sell. |
 | `war_levy` (Act III only) | The Chain Levy | the Treasury | +1 / −1 / −1 / 0, +1 | Every licensed guild pays 15 silver a week toward taking the chain back; the Crown's side at the chain gains 1 strength (§2.4). |
 
+   - **Built in act2-1, with positions for the Fourteen and Saint Oda's on all twelve decrees** (`data/decrees.ts`). *The Chain Levy* is defined but stays out of the pool until act3-2 opens it with the closed river.
+   - **The Licensed Guilds Tax and the license dues.** From year two the Treasury already charges license dues (balance-long). The tax no longer adds a flat 10 silver a week from week 49: it raises the dues by 50% instead, and its text says so. In year one it is unchanged.
 3. **The spring vote of year 2 (week 60) has a fixed agenda.** While Ostrander's holds seats, `seat_audit` is always one of the two decrees, so the player sees the fight over the bank's seats coming. If the Fourteen have already bought them, the agenda is drawn as normal.
 4. **The summer vote of year 2 (week 72) is the Crown's Answer** and nothing else (§6, M2).
 5. **Decrees that overlap an answer.** *Less Silver in the Penny*, *The Grain Levy* and *Toll Relief on the River* already exist. If one of them is in force when the Answer passes, it ends that week: the Answer replaces it. From week 73 *Less Silver in the Penny* and *The Grain Levy* leave the pool (the Answer settled those questions), and *Toll Relief* leaves it while the river is closed.
@@ -756,6 +769,7 @@ A small template system for After-play, so the world keeps producing short stori
 Each piece is small, deterministic and testable on its own. Every one that changes `GameState` bumps `SAVE_VERSION`, adds a `migrateSave()` step and a migration test (CLAUDE.md, "Saves").
 
 ### M1. Seats as state
+- **Built in act2-1.** `council.seats`; `moveSeats`, `seatHolders`, `holderName` in `politics/council.ts`; `EventEffect.seat`. Decree positions are by faction (missing = undecided). The `guild` holder votes the guild's declared stance; `vacant` seats abstain. Ostrander's seats abstain on a decree marked `debt` after `seat_audit_passed` (the Grain Levy, Less Silver in the Penny, the Licensed Guilds Tax, Sale of the Crown Mills, the Chain Levy) as well as on the Answer.
 - **Shape:** `council.seats: Partial<Record<SeatHolder, number>>` where `SeatHolder = FactionId | 'vacant' | 'guild'`. Replaces the `SEATS` constant; `tally`, `lobby`, `rivalLobbying` and the Council panel iterate the holders with seats. Decrees get positions for every faction (missing = 0).
 - **Effect:** `EventEffect.seat?: { from: SeatHolder; to: SeatHolder; n: number }`.
 - **Migration:** an old save gets the start table.
@@ -763,6 +777,7 @@ Each piece is small, deterministic and testable on its own. Every one that chang
 - **Interactions:** factions (new seat-holders gain and lose standing from votes like the old four); rivals (the Hobbs lobby any seat-holder); economy (none directly); Legends and expeditions (none).
 
 ### M2. The Crown's Answer: a story vote with four options
+- **Built in act2-1** (`politics/answer.ts`, the Council panel's *The Crown's Answer* card). The shape gained `base` (for standing after the vote), `follows` and `fixed`; the result is kept in `council.answerResult`. The *Council Votes* Date counts backing the winning answer.
 - **Shape:** `council.question?: { id: 'answer'; options: AnswerId[]; positions: Partial<Record<SeatHolder, AnswerId | 'none' | 'abstain'>>; steps: Partial<Record<SeatHolder, number>>; locks: Partial<Record<SeatHolder, AnswerId[]>>; player?: AnswerId; voteWeek: number }`.
 - **Rules:** posted in week 67 with the base table of §1.2; one lobby per seat-holder per week (the existing rule), Influence only, rising cost per step (§1.2); each lobby adds a step, and a holder moves to the guild's option when its steps reach its requirement (Treasury 3, 2 after `fenn_heard`, 1 with `fenn_ally`; others 1). Locks block a move with the reason shown (`Btn` `blocked`). Lobbying closes at the end of week 71. The Hobbs lobby for sell by §1.2's rule, only while active. Resolution at the end of week 72: plurality, the Treasury's option breaks ties. Sets the answer fact and the guild's won/lost fact; applies §1.1.
 - **Tests:** passive play always sells (property test over the §7.1 base combinations); each cheapest route in §7.1 wins; locks hold; ties go to the Treasury; a declared option with `vorn_carry` sets `vorn_promise_broken`.
@@ -770,13 +785,15 @@ Each piece is small, deterministic and testable on its own. Every one that chang
 
 ### M3. The Crown's payment days and the clocks after Act I
 - **Problem found:** in today's game (sim, 150 careful-bot games), Late payments has a median of 87 at week 48 and is pinned at 100 by week 72, Leverage reaches 100 by week 72, and Unrest by week 96. Nothing happens at 100. Act II needs clocks that still move.
-- **Rule:** from week 36, at the end of each season the Crown pays if Late payments < 75: Late payments −12, Coin Trust +2; otherwise it misses: Leverage +6, Unrest +3, a dispatch. Stored in `crownPayments: { week: number; paid: boolean }[]` (for the epilogue and the path auditor). After `answer_default`, payment days stop.
-- **Drift retune (from week 27):** the extra +1.2 a week after `silver_lost` ends at week 48 (the Answer resets the problem). The building session tunes the weekly rates against the targets in §8.3; this document fixes the targets, not the numbers.
-- **Tests:** a payment day lowers Late payments below 75 and misses at 75 or more; no payment days after default; the sim's clock medians land inside §8.3.
+- **Rule (as built; balance-long v0.20.1 and act2-1 v0.21.0):** from week 60, on the last week of each season, the Crown pays if Late payments is below 62: Late payments −8, Coin Trust +2; otherwise it misses: Leverage +4, Unrest +3. Each is a dispatch. Every payment day is stored in `crownPayments: { week: number; paid: boolean }[]` (for the epilogue and the path auditor). After `answer_default`, payment days stop and Late payments stays at 100. (The first draft had week 36, a threshold of 75, −12 and Leverage +6; balance-long measured and changed them.)
+- **Drift retune (as built):** from week 49, Late payments drifts +1.4 a week (the extra drift after `silver_lost` ends with year one), and every clock relaxes 6% of the way to its resting level each week (Late payments, Leverage and Unrest from above, Coin Trust from either side). Resting levels: Late payments 50, Leverage 40, Unrest 45, Coin Trust 40, moved for good by the Answer (§1.1). All in `core/tuning.ts`.
+- **Tests:** a payment day pays below 62 and misses at 62 or more; payment days are recorded; none after default; each answer's resting levels outlast a season; the sim's clock medians land inside §8.3 (`tests/later-years.test.ts`).
 - **Interactions:** factions (Leverage and Unrest already drive board weights and street talk); economy (Coin Trust drives prices); the Council (decree weights read the clocks); rivals, Legends, expeditions (none).
 
 ### M4. Act-aware helpers
 - `fennTrust(s)`, `fennLean(s)`, `chainStrength(s)`, `noteBlocs(s)`: pure functions of facts and state, exported for the scenes, the path auditor and tests. No state.
+- **Built in act2-1:** `fennTrust` and `fennLean` (`politics/answer.ts`), and `answerSetup`, which turns the facts into each seat-holder's starting place on the Answer. `fennLean` reads *Sale of the Crown Mills* from the Council's history, so it needs no fact. `chainStrength` needs Act III's facts and is built in act3-3; `noteBlocs` needs the notes (M8) and is built in act4-1, as §9 lists.
+- **Facts the engine reads before a scene sets them.** The Council reads levers (`advice_*`, `strike_*`, `coster_*` and others) whose scenes come in act2-2 to act2-5, and sets the `answer_*` facts in week 72, past the story checker's 30 weeks. They are registered now and listed in `PENDING_FACTS` (`data/facts.ts`), which the story checker doesn't count as unused. Each PR that adds a scene setting one removes it from the list; a test fails if a pending fact is set in the checker's games.
 
 ### M5. The river
 - **Shape:** `river: 'open' | 'closed'` (default open).
