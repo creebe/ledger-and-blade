@@ -22,3 +22,7 @@ Every workstream reads this before making a creative call on its own. Add any ne
 - Balance targets: careful first-year survival 65–75%. Feuds about a third of passive games in year one, war rare unless provoked, and 1–2 Legends per game by the end of year two.
 - The owner dropped a separate economy rework ("expeditions balance it").
 - Phone first. Everything readable without scrolling sideways. Press-and-hold for End Week.
+
+## Owner picks, 2026-12-15
+- Central names: **Augustin Roelofs** (the bank's partner), **Captain Hanne Sallis** (the bank's hired company), **Lord Simon Ferrers** (leader of the families who would rather pay the bank; chosen over Overy).
+- Merging: the owner approved merging each piece of the roadmap once it passes its checks and both special reviewers. The live site still waits for the recap.

@@ -2,6 +2,15 @@
 
 Newest first. Each entry says what changed for a player, why (quoting the owner's feedback where it came from playtesting), and what was and wasn't checked. The live site is https://creebe.github.io/ledger-and-blade/ and is only republished on the owner's word; each entry notes whether it is live.
 
+## v0.19.2 (2026-12-15): Two special reviewers, and the first full story audit
+The owner asked for "a special agent [to] review writing style to enforce plain terms and words we've already decided on" and another to "play through all combinations of our story choices and review if they are logical, consistent, interesting, worth a player's time and emotional investment".
+- **Plain-words reviewer** (`.claude/agents/plain-words-reviewer.md`), backed by a banned-terms check in `npm run check`. A decided-against term in player text (crowns, Weighhouse, Exchequer, charter, arrears, payday, British spellings) now fails the build.
+- **Story-path auditor** (`.claude/agents/story-path-auditor.md`) and `npm run paths`. Every route through every scene, following facts across threads, is written to `docs/reports/story-paths.md`.
+- **First audit of v0.19.1:** 14 threads, 63 scenes, 803 routes and 150 thread-end combinations. It found 86 problems (2 critical, 9 major, 55 minor, 20 notes); 31 are fixed here and 55 go to the audit-fixes workstream. Plain words made 38 fixes, mostly introducing a name the first time you meet it, and 9 British spellings were corrected ("Healing Draft", Coldharbor).
+- **Fixes in play:** two Hobb scenes can no longer fire after Marta is dead, and four backer payoff scenes now show all their choices in the story export.
+- **Checked:** `npm run check` (95 tests, 0 banned terms) and the build. With text blanked, the fingerprint matches v0.19.1. Main re-ran both checks and the sim (careful 74%).
+- **Not live.** The site stays at v0.19.1 until the owner has read the full recap.
+
 ## v0.19.1 (2026-12-04): Gil Hendry
 - **The old soldiers' spokesman is now Gil Hendry** (was Hamo Prentice), the owner's pick from four proposed names.
 - **Backer characters' names** (Gil, Tobin, Matthias, Nan, Mirela, Amos and their surnames) are now on the list random recruits can never draw, so a recruit can't share a name with one of them.
