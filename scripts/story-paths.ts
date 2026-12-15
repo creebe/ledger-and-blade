@@ -33,7 +33,7 @@ import { exploreAll } from './story-check';
 
 const MAX_PATHS_PER_SCENE = 4000;
 const MAX_SPLITS = 4; // unknown facts split per scene; more are left as conditions
-const MAX_COMBOS = 3000;
+const MAX_COMBOS = 12000;
 const EXPLORER_RUNS = Number(process.env.RUNS ?? 400);
 const EXPLORER_WEEKS = 30;
 

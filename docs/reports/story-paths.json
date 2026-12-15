@@ -35544,8 +35544,8 @@
     "treaty_exposed",
     "vorn_carry"
    ],
-   "rawCombos": 160078464,
-   "truncated": true,
+   "rawCombos": 178879104,
+   "truncated": false,
    "scenes": [
     {
      "id": "vets_books",
@@ -69594,7 +69594,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -69675,7 +69675,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -69756,7 +69756,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -69837,7 +69837,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -69918,7 +69918,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -69999,7 +69999,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -70080,7 +70080,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -70161,7 +70161,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -70242,7 +70242,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -70323,7 +70323,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -70404,7 +70404,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -70485,7 +70485,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -70566,7 +70566,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -70647,7 +70647,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -70728,7 +70728,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -70809,7 +70809,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -70890,7 +70890,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -70971,7 +70971,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -71052,7 +71052,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -71133,7 +71133,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -71214,7 +71214,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -71295,7 +71295,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -71376,7 +71376,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -71457,7 +71457,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -71538,7 +71538,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -71619,7 +71619,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -71700,7 +71700,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -71781,7 +71781,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -71862,7 +71862,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -71943,7 +71943,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -72024,7 +72024,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -72105,7 +72105,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -72186,7 +72186,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -72267,7 +72267,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -72348,7 +72348,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -72429,7 +72429,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -72510,7 +72510,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -72591,7 +72591,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -72672,7 +72672,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -72753,7 +72753,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -72834,7 +72834,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -72915,7 +72915,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -72996,7 +72996,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -73077,7 +73077,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -73158,7 +73158,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -73239,7 +73239,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -73320,7 +73320,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -73401,7 +73401,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -73482,7 +73482,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -73563,7 +73563,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -73644,7 +73644,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -73725,7 +73725,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -73806,7 +73806,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -73887,7 +73887,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -73968,7 +73968,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -74049,7 +74049,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -74130,7 +74130,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -74211,7 +74211,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -74292,7 +74292,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -74373,7 +74373,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -74454,7 +74454,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -74535,7 +74535,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -74616,7 +74616,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -74697,7 +74697,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -74778,7 +74778,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -74859,7 +74859,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -74940,7 +74940,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -75021,7 +75021,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -75102,7 +75102,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -75183,7 +75183,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -75264,7 +75264,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -75345,7 +75345,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -75426,7 +75426,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -75507,7 +75507,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -75588,7 +75588,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -75669,7 +75669,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -75750,7 +75750,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -75831,7 +75831,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -75912,7 +75912,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -75993,7 +75993,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -76074,7 +76074,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -76155,7 +76155,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -76236,7 +76236,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -76317,7 +76317,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -76398,7 +76398,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -76479,7 +76479,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -76560,7 +76560,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -76641,7 +76641,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 124416,
+     "routes": 186624,
      "seen": 0,
      "examples": [
       [
@@ -76722,7 +76722,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -76803,7 +76803,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -76884,7 +76884,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -76965,7 +76965,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -77046,7 +77046,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -77127,7 +77127,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -77208,7 +77208,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -77289,7 +77289,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -77370,7 +77370,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -77451,7 +77451,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -77532,7 +77532,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -77613,7 +77613,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -77694,7 +77694,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -77775,7 +77775,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -77856,7 +77856,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -77937,7 +77937,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -78018,7 +78018,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 497664,
+     "routes": 746496,
      "seen": 0,
      "examples": [
       [
@@ -78099,7 +78099,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 497664,
+     "routes": 746496,
      "seen": 0,
      "examples": [
       [
@@ -78180,7 +78180,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 497664,
+     "routes": 746496,
      "seen": 0,
      "examples": [
       [
@@ -78261,7 +78261,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 497664,
+     "routes": 746496,
      "seen": 0,
      "examples": [
       [
@@ -78342,7 +78342,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 497664,
+     "routes": 746496,
      "seen": 0,
      "examples": [
       [
@@ -78423,7 +78423,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 497664,
+     "routes": 746496,
      "seen": 0,
      "examples": [
       [
@@ -78504,7 +78504,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 497664,
+     "routes": 746496,
      "seen": 0,
      "examples": [
       [
@@ -78585,7 +78585,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 497664,
+     "routes": 746496,
      "seen": 0,
      "examples": [
       [
@@ -78666,7 +78666,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -78747,7 +78747,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -78828,7 +78828,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -78909,7 +78909,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -78990,7 +78990,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -79071,7 +79071,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -79152,7 +79152,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -79233,7 +79233,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -79314,7 +79314,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 497664,
+     "routes": 746496,
      "seen": 0,
      "examples": [
       [
@@ -79395,7 +79395,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 497664,
+     "routes": 746496,
      "seen": 0,
      "examples": [
       [
@@ -79476,7 +79476,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 497664,
+     "routes": 746496,
      "seen": 0,
      "examples": [
       [
@@ -79557,7 +79557,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 497664,
+     "routes": 746496,
      "seen": 0,
      "examples": [
       [
@@ -79638,7 +79638,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 497664,
+     "routes": 746496,
      "seen": 0,
      "examples": [
       [
@@ -79719,7 +79719,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 497664,
+     "routes": 746496,
      "seen": 0,
      "examples": [
       [
@@ -79800,7 +79800,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 497664,
+     "routes": 746496,
      "seen": 0,
      "examples": [
       [
@@ -79881,7 +79881,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 497664,
+     "routes": 746496,
      "seen": 0,
      "examples": [
       [
@@ -79962,7 +79962,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -80043,7 +80043,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -80124,7 +80124,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -80205,7 +80205,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -80286,7 +80286,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -80367,7 +80367,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -80448,7 +80448,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -80529,7 +80529,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 248832,
+     "routes": 373248,
      "seen": 0,
      "examples": [
       [
@@ -80610,7 +80610,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 387072,
+     "routes": 746496,
      "seen": 0,
      "examples": [
       [
@@ -80691,7 +80691,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 387072,
+     "routes": 746496,
      "seen": 43,
      "examples": [
       [
@@ -80772,7 +80772,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 387072,
+     "routes": 746496,
      "seen": 13,
      "examples": [
       [
@@ -80853,7 +80853,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 387072,
+     "routes": 746496,
      "seen": 34,
      "examples": [
       [
@@ -80934,7 +80934,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 387072,
+     "routes": 746496,
      "seen": 9,
      "examples": [
       [
@@ -81015,7 +81015,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 387072,
+     "routes": 746496,
      "seen": 38,
      "examples": [
       [
@@ -81096,7 +81096,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 387072,
+     "routes": 746496,
      "seen": 2,
      "examples": [
       [
@@ -81177,7 +81177,7 @@
       "coop_hall": false,
       "coop_fund_refused": false
      },
-     "routes": 387072,
+     "routes": 746496,
      "seen": 37,
      "examples": [
       [
