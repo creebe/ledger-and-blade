@@ -2,6 +2,32 @@
 
 Newest first. Each entry says what changed for a player, why (quoting the owner's feedback where it came from playtesting), and what was and wasn't checked. The live site is https://creebe.github.io/ledger-and-blade/ and is only republished on the owner's word; each entry notes whether it is live.
 
+## v0.20.4 (2026-12-15): Story-path audit fixes
+The first story-path audit (v0.19.1) left 55 findings open. This fixes them or records why not (`docs/reports/path-audit-after-fixes.md`).
+- **Vorn asks about the silver only while the convoy is still on the board.** Before, in 64% of her visits the wagons had already left, so her question and its costs were fake. She now usually comes the week after you accept.
+- **Dagny comes to the hall after every bread-riot outcome.** Before, three of the four ended her thread, and 210 of 400 games never met her. A guild that held the line, broke the crowd or barred its doors meets her when she asks about her brother. She starts warmer or colder depending on what you did. Freeing Ansel gets you her dock news; refusing her sends him to the galleys, and Half a Year says so.
+- **Door scenes are news in the yard.** A choice's result gives the squad's last order. A check that plays out on the road shows its odds and "The trip log will say how it went"; the outcome is in the trip log (STORY.md §5b).
+- **Half a Year waits** for any open Act I story job (up to week 32), so the Aske silver and the tapestry always get their ending.
+- **Smaller fixes:**
+  - Coster no longer asks "what did I do wrong" after you blackmailed him.
+  - The bank's offer says plainly that Vorn pays 200 silver of your loan to the lender, and no bank debt is implied.
+  - A Volunteer needs room in the hall, and a sixteen-year-old can't be a veteran of the war.
+  - The roll of the dead is remembered.
+  - Story jobs' detail lines show their failure costs.
+  - About thirty smaller text and logic fixes.
+- **Rules:** Hobb & Daughters take no quarter share from an operation against them.
+- **Path tool:** `npm run paths` lists any scene that names Marta, Isbet, Mayne, Plaice or Coster without checking they are alive, and shows where each story job was when each scene fired. `npm run check` fails if a choice acts on a story job that has left the board.
+- **Checked:**
+  - `npm run check`: 133 tests, the story checker clean, 0 banned terms.
+  - `npm run paths`: 0 unchecked names, 0 choices on a job that had left.
+  - Final re-audit of all 14 threads: 0 critical, 3 majors (all fixed), 20 minors (10 fixed, 10 listed as open), 13 notes. The first audit had 2 critical, 9 major, 55 minor and 20 notes.
+  - Plain-words, story, writing, engine and balance reviewers.
+  - Balance is neutral. At caution 0.5 over 6,000 games each, survival was 68.4% on main and 67.2% on the branch, which is noise. `npm run sim` (100 games): 49/70/61/0 against main's 57/74/62/1.
+  - The fingerprint (text blanked) changes because scene gates and timing changed; each change is listed in the hand-over.
+- **Not checked:** a phone, the playthroughs, and the door-scene card in a browser.
+- Main re-ran `npm run check` (133 tests), the build and the sim on the PR head.
+- **Not live.**
+
 ## v0.20.3 (2026-12-15): Odds at the door, "Call them back", a clearer verdict bar, and clean-up
 Built as v0.19.3 and merged after v0.20.2.
 - **Odds at the door.** When a scene at the door asks for the squad's last order, the card shows the odds as they stand and what each order does to them ("After this order: job done 28%, chance of a death 65%"). The scene's ending and the squad's card in the Field show the odds after the order.

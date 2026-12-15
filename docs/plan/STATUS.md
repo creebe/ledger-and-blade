@@ -8,7 +8,7 @@
 | 1 | arc-design | merged 2026-12-15 | #31 | names: Roelofs, Sallis, Ferrers |
 | 2 | act2-1 council engine | started 2026-12-15 | | |
 | 1b | balance-long | merged 2026-12-15 | #33 | years 2–4 pressure: license dues, clocks relax, the Crown's payment day |
-| — | audit-fixes | started 2026-12-15 | | the 55 reported findings, including 1 critical and 5 major |
+| — | audit-fixes | merged 2026-12-15 as v0.20.4 | #34 | after: 0 critical, 0 major open, 10 minor open |
 
 Merging approved by the owner on 2026-12-15.
 Notes for later acts: Legends are about 6 per survivor by week 192 (target 1–2 by the end of year 2). Rivals pay no dues, which matters for Act IV bids. The guild_tax decree overlaps with the dues.
