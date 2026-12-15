@@ -773,16 +773,16 @@ export function runExpedition(setup: DiveSetup, opts: { quiet?: boolean } = {}):
     // the first sight of each kind of monster
     const kinds = [...new Set(ids)];
     put('fight', say(o.boss ? 'boss_sight' : resolve(`sight_${lead.id}`) ? `sight_${lead.id}` : `sight_${lead.voice ?? 'beast'}`, { m: foes[0].label, n: foes.length, a: standing()[0]?.name }), { big: !!o.boss });
-    // the first group the squad meets may carry a story line about who they are
+    // the first group the trip's encounter lines name gets one of them, once a trip
     if (!encounterTold) {
-      encounterTold = true;
-      tell(
-        setup.storyLines?.encounter?.find((id) => {
-          const d = STORY_LINE_BY_ID[id];
-          return !!d && (!d.meets || d.meets.includes(lead.id));
-        }),
-        'room',
-      );
+      const id = setup.storyLines?.encounter?.find((x) => {
+        const d = STORY_LINE_BY_ID[x];
+        return !!d && (!d.meets || d.meets.includes(lead.id));
+      });
+      if (id) {
+        encounterTold = true;
+        tell(id, 'room');
+      }
     }
     // an Envoy can talk people out of a fight, or buy them off with what the squad found
     const envoy = standing().find((a) => a.prof === 'envoy');

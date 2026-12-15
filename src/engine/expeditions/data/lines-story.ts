@@ -8,8 +8,8 @@
 // - setout: as the squad leaves (the yard on Tallow Street, or the first week
 //   on the road);
 // - arrive: as the squad starts work at the site;
-// - encounter: after the first sight of the first group the squad meets, if
-//   the line's `meets` names that group's lead (or the line names nobody);
+// - encounter: after the first sight of the first group whose lead one of the
+//   trip's encounter lines names in `meets`; once a trip;
 // - home: just before the last line of a trip that saw its route through.
 //
 // They never use the dive's random draws and never change what happens: a
@@ -65,7 +65,7 @@ export const STORY_LINES: StoryLineDef[] = [
     facts: ['silver_lost'],
     not: ['silver_abandoned'],
     sites: ['anselm'],
-    text: "The guild lost the Crown's silver on this road. Ostrander's ships sailed without it, and the Crown missed its first payment in twenty-two years.",
+    text: "The guild lost the Crown's silver on its way to Port Anselm. Ostrander's ships sailed without it, and the Crown missed its first payment in twenty-two years.",
   },
   {
     id: 'silver_abandoned_home',
@@ -95,7 +95,7 @@ export const STORY_LINES: StoryLineDef[] = [
     at: 'arrive',
     facts: ['riot_fed'],
     sites: ['varrow'],
-    text: 'People in the Lower Town remember that the guild paid for bread during the riot. They answer when {a} asks the way.',
+    text: "People in the Lower Town remember that the guild handed out bread during the riot. They answer when {a} asks the way.",
   },
   {
     id: 'riot_held_street',
@@ -123,7 +123,7 @@ export const STORY_LINES: StoryLineDef[] = [
     at: 'encounter',
     facts: ['riot_broken'],
     meets: ['rioter'],
-    text: "These rioters were in the bread market when the guild broke up the riot. They know the guild's colors from that day.",
+    text: "Some of these rioters were in the bread market when the guild broke up the riot. Hurting them costs the guild Renown.",
   },
   {
     id: 'unrest_broken',
@@ -139,7 +139,7 @@ export const STORY_LINES: StoryLineDef[] = [
     facts: ['riot_fed'],
     unrest: 50,
     sites: ['pellam', 'varrow'],
-    text: 'The Lower Town is close to rioting again. People on Tallow Street still call the guild the ones who paid for bread.',
+    text: "The Lower Town is close to rioting again. People on Tallow Street still call the guild the ones who handed out bread.",
   },
   {
     id: 'dagny_tips',
@@ -167,21 +167,21 @@ export const STORY_LINES: StoryLineDef[] = [
     at: 'arrive',
     facts: ['weights_failed'],
     sites: ['varrow'],
-    text: "Hesketh's grain store still sells short weight, because the guild failed to prove it. The Lower Town pays full price for short sacks.",
+    text: "Hesketh's grain store still sells short weight. The guild's case against it came to nothing, so the Lower Town pays full price for short sacks.",
   },
   {
     id: 'ansel_freed_quays',
     at: 'arrive',
     facts: ['ansel_freed'],
     sites: ['varrow'],
-    text: "Ansel Fell, Dagny's brother, works the quays again since the guild freed him from the river chain. He tells {a} which warehouses the watch checks.",
+    text: "Ansel Fell, Dagny's brother, works the quays again since the guild freed him from the river chain. Dagny's family owes the guild for it.",
   },
   {
     id: 'ansel_lost_galleys',
     at: 'arrive',
     facts: ['ansel_lost'],
     sites: ['anselm'],
-    text: "Ansel Fell, Dagny's brother, rows on the galleys out of Port Anselm. The guild failed to free him from the river chain in Varrow.",
+    text: "Ansel Fell, Dagny's brother, rows on the galleys out of Port Anselm. The guild's job to free him from the river chain came to nothing.",
   },
 
   // ---- Old Pellam and the Kiln Engine ----
@@ -229,7 +229,7 @@ export const STORY_LINES: StoryLineDef[] = [
     at: 'encounter',
     facts: ['pask_deal'],
     meets: ['lighterman'],
-    text: 'These lightermen sell through Wenna Pask\'s low-tide market. They know the guild trades with her.',
+    text: "These lightermen sell through Wenna Pask's low-tide market. The quay is still theirs at night, and they want the squad off it.",
   },
   {
     id: 'pask_reported_lightermen',
@@ -266,21 +266,21 @@ export const STORY_LINES: StoryLineDef[] = [
     at: 'arrive',
     facts: ['salts_failed'],
     sites: ['saltfens'],
-    text: "The guild failed to bring Saint Oda's its fever salts from here. The almshouse buys them from apothecaries now.",
+    text: "Saint Oda's buys its fever salts from apothecaries now. The guild's job to bring them from these fens came to nothing.",
   },
   {
     id: 'salts_delivered_home',
     at: 'home',
     facts: ['salts_delivered'],
     sites: ['pellam'],
-    text: "Saint Oda's is on the way home. Its fever beds treat the Sink fever with the salts the guild brought from the fens.",
+    text: "Anyone the Sink burned can go to Saint Oda's fever beds, which run on the salts the guild brought from the fens.",
   },
   {
     id: 'college_tests_fens',
     at: 'arrive',
     facts: ['college_tests'],
     sites: ['saltfens'],
-    text: "The college buys its cheap reagents in these fens. Mirela Dask is testing reagents from here for her report on the stillroom fire.",
+    text: "The college buys reagents in these fens. Mirela Dask's report on the stillroom fire looks at them.",
   },
 
   // ---- the Treasury's tapestry and the Aske silver ----
@@ -296,7 +296,7 @@ export const STORY_LINES: StoryLineDef[] = [
     at: 'arrive',
     facts: ['tapestry_lost'],
     sites: ['harrowmere'],
-    text: "The guild lost the Treasury's last tapestry on the road here. The Crown got little or nothing for the Siege of Carrow.",
+    text: "The Treasury meant to sell the Siege of Carrow to a buyer here. The guild lost the job, and the Crown got little or nothing for the tapestry.",
   },
   {
     id: 'tapestry_bought_hall',
@@ -309,15 +309,14 @@ export const STORY_LINES: StoryLineDef[] = [
     at: 'arrive',
     facts: ['aske_plate_saved'],
     sites: ['drovers'],
-    text: "The guild carried the Aske family silver up this road ahead of the bank's assessors. Lady Aske still has it.",
+    text: "The guild carried the Aske family silver out by the back roads here, ahead of the bank's assessors. Lady Aske still has it.",
   },
   {
     id: 'aske_lost_agents',
-    at: 'encounter',
+    at: 'arrive',
     facts: ['aske_plate_lost'],
     sites: ['drovers'],
-    meets: ['road_agent', 'reiver', 'deserter'],
-    text: 'One of them wears an Aske spoon on a cord. The guild lost Lady Aske\'s silver on this road.',
+    text: "Lady Aske has lost her family silver. She tells everyone the assessors took it.",
   },
   {
     id: 'aske_betrayed_road',
@@ -334,6 +333,7 @@ export const STORY_LINES: StoryLineDef[] = [
     facts: ['ninth_active'],
     alive: ['mayne'],
     meets: ['deserter'],
+    sites: ['drovers', 'anselm'],
     text: "These deserters walked out of the Ninth with their mail and spears. Captain Mayne's Ninth takes paid work in Varrow, while these men rob travelers on the road.",
   },
   {
@@ -342,7 +342,7 @@ export const STORY_LINES: StoryLineDef[] = [
     facts: ['ninth_active'],
     bossBeaten: 'drovers',
     sites: ['drovers'],
-    text: "The guild beat Sergeant Crewe, so the Crown collects its own toll at Skell Gap again. The deserters left on the hill road walked out of the Ninth with him.",
+    text: "Sergeant Crewe is beaten. Some of the deserters who walked out of the Ninth with him are back at the toll house at Skell Gap.",
   },
   {
     id: 'mayne_ford',
@@ -374,7 +374,7 @@ export const STORY_LINES: StoryLineDef[] = [
     facts: ['isbet_betrayed'],
     feud: { rival: 'hobbs', stage: 1 },
     alive: ['isbet'],
-    text: "Isbet Hobb is feuding with the guild because it told her mother, Marta, about Isbet's private split of the river work. Her people follow the guild's squads out of the Lower Town.",
+    text: "Isbet Hobb knows the guild told her mother about her private split of the river work. The guild is in a feud with her firm.",
   },
   {
     id: 'hobbs_isbet_runs',
@@ -385,21 +385,6 @@ export const STORY_LINES: StoryLineDef[] = [
     sites: ['varrow'],
     text: "Isbet Hobb has run Hobb & Daughters since her mother, Marta, died in the war with the guild. She still keeps to the private split of the river work she agreed with the guild.",
   },
-  {
-    id: 'hobbs_closed_home',
-    at: 'home',
-    facts: ['hobbs_share'],
-    dead: ['marta', 'isbet'],
-    text: "The guild keeps all of this job's pay. Marta Hobb's quarter share ended when Hobb & Daughters closed after the war.",
-  },
-  {
-    id: 'hobbs_closed_street',
-    at: 'arrive',
-    facts: ['isbet_betrayed'],
-    dead: ['marta', 'isbet'],
-    sites: ['varrow'],
-    text: "The Hobbs' office on this street is shut. Hobb & Daughters closed after the war with the guild.",
-  },
 
   // ---- the bank and the lender ----
   {
@@ -408,19 +393,6 @@ export const STORY_LINES: StoryLineDef[] = [
     facts: ['ostranders_open'],
     meets: ['tidewaiter'],
     text: "These tidewaiters are on Ostrander's books, and the guild works for the bank too. Killing them costs the guild standing with Ostrander's.",
-  },
-  {
-    id: 'bank_kell',
-    at: 'arrive',
-    facts: ['ostranders_open'],
-    sites: ['kell'],
-    text: "Ostrander's bought the Crown's warrants on the Kell mines. The lender's merchants lease these workings from the bank.",
-  },
-  {
-    id: 'bank_loan_home',
-    at: 'home',
-    facts: ['bank_paid_loan'],
-    text: "Jory enters the haul against the loan. Ostrander's holds part of that loan now.",
   },
 
   // ---- the backers ----
@@ -456,22 +428,59 @@ export const STORY_LINES: StoryLineDef[] = [
     id: 'coop_stood_steps',
     at: 'setout',
     facts: ['coop_stood'],
-    sites: ['pellam', 'varrow'],
-    text: "Nan Tolley's porters on the river steps remember that the guild stood between them and the bank's collectors.",
+    text: "Nan Tolley's porters at the bottom of Tallow Street remember that the guild stood between them and the bank's collectors.",
   },
   {
     id: 'coop_stayed_out_steps',
     at: 'setout',
     facts: ['coop_stayed_out'],
-    sites: ['pellam', 'varrow'],
-    text: "The co-op's porters on the river steps turn their backs as the squad passes. The guild stayed out when the bank took their carts.",
+    text: "The co-op's porters at the bottom of Tallow Street turn their backs as the squad passes. The guild stayed out when the bank took their carts.",
   },
   {
     id: 'amos_anselm',
     at: 'arrive',
     facts: ['college_amos_fined'],
     sites: ['anselm'],
-    text: 'Amos Kettering came to Port Anselm after the Assay Office fined him. He sells reagents to the ships\' surgeons here.',
+    text: "Amos Kettering works on the docks at Port Anselm since the Assay Office fined him.",
+  },
+  {
+    id: 'kiln_broken_treasury',
+    at: 'arrive',
+    facts: ['fenn_ally'],
+    bossBeaten: 'pellam',
+    sites: ['pellam'],
+    text: "The Kiln Engine is broken. The college had asked the Crown to stop it, and the guild sits at the Treasury's table that passed the job on.",
+  },
+  {
+    id: 'unrest_held',
+    at: 'setout',
+    facts: ['riot_held'],
+    unrest: 50,
+    sites: ['pellam', 'varrow'],
+    text: 'The Lower Town is close to rioting again. The porters remember that the guild held the bread market without drawing blood.',
+  },
+  {
+    id: 'pask_smugglers',
+    at: 'encounter',
+    facts: ['pask_deal'],
+    meets: ['smuggler', 'night_boatman'],
+    text: "These boatmen sell through Wenna Pask's low-tide market, where the guild buys too. They guard their cargo all the same.",
+  },
+  {
+    id: 'pask_reported_pellam',
+    at: 'arrive',
+    facts: ['pask_reported'],
+    sites: ['pellam'],
+    text: "Wenna Pask's Mudlarks use Pellam's buried river channel. Their chalk marks in the culverts are scrubbed out where the guild comes in, because the guild reported her to the toll-men.",
+  },
+  {
+    id: 'hobbs_isbet_runs_cold',
+    at: 'arrive',
+    facts: ['isbet_betrayed'],
+    dead: ['marta'],
+    alive: ['isbet'],
+    sites: ['varrow'],
+    text: 'Isbet Hobb has run Hobb & Daughters since Marta died in the war with the guild. She knows the guild told her mother about her private split of the river work.',
   },
 ];
 
