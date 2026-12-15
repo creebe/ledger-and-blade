@@ -1,7 +1,7 @@
 // Expedition odds on screen: a hook that works the estimate out a slice at a
 // time (so a tap never stalls the phone), the pill, and the "Why?" breakdown.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { TAGS, oddsRunner, type Contract, type ExpOdds, type ExpPlan, type GameState, type OddsRunner, type OutcomeTier } from '../../engine';
+import { TAGS, doorOddsRunner, oddsRunner, type Contract, type ExpOdds, type ExpPlan, type GameState, type Mission, type MissionEffect, type OddsRunner, type OutcomeTier } from '../../engine';
 import { chanceText } from './format';
 import { OddsPill } from './visual';
 
@@ -11,16 +11,14 @@ const SLICE_MS = 10;
 const SETTLE_MS = 150;
 
 /**
- * The odds of a plan, worked out in the background. While a changed plan is
- * being worked out, `odds` holds the last plan's figures and `updating` is true.
+ * An estimate worked out in the background. While a changed estimate is being
+ * worked out, `odds` holds the last one's figures and `updating` is true.
+ * `fresh` should be memoized by the caller.
  */
-export function useExpOdds(g: GameState, c: Contract | undefined, plan: ExpPlan | undefined, delay = SETTLE_MS) {
+function useRunnerOdds(fresh: OddsRunner | undefined, delay: number) {
   const held = useRef<OddsRunner | undefined>(undefined);
-  const runner = useMemo(() => {
-    const r = c && plan && plan.squad.length ? oddsRunner(g, c, plan) : undefined;
-    // the same plan in a new state (an unrelated change elsewhere): carry on with the one already running
-    return r && held.current && held.current.key === r.key && !r.done ? held.current : r;
-  }, [g, c, plan]);
+  // the same plan in a new state (an unrelated change elsewhere): carry on with the one already running
+  const runner = fresh && held.current && held.current.key === fresh.key && !fresh.done ? held.current : fresh;
   held.current = runner;
   const [last, setLast] = useState<ExpOdds | undefined>(undefined);
   const key = runner?.key;
@@ -47,6 +45,51 @@ export function useExpOdds(g: GameState, c: Contract | undefined, plan: ExpPlan 
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
   const ready = runner?.done ? runner.result() : undefined;
   return { odds: runner ? (ready ?? last) : undefined, updating: !!runner && !runner.done };
+}
+
+/** The odds of a plan on the prep sheet, worked out in the background. */
+export function useExpOdds(g: GameState, c: Contract | undefined, plan: ExpPlan | undefined, delay = SETTLE_MS) {
+  const fresh = useMemo(() => (c && plan && plan.squad.length ? oddsRunner(g, c, plan) : undefined), [g, c, plan]);
+  return useRunnerOdds(fresh, delay);
+}
+
+/**
+ * The odds of a squad that has been sent but hasn't left: with what earlier
+ * door choices changed, and with `effect` on top when it is given.
+ */
+export function useDoorOdds(g: GameState, ms: Mission | undefined, effect?: MissionEffect, log?: string, delay = SETTLE_MS) {
+  const fresh = useMemo(() => (ms && ms.plan.squad.length ? doorOddsRunner(g, ms, effect, log) : undefined), [g, ms, effect, log]);
+  return useRunnerOdds(fresh, delay);
+}
+
+/** The goal and death figures as shown, so two estimates can be compared the way a player reads them. */
+const shownFigures = (o: ExpOdds) => `${chanceText(shown(o.goal.min), shown(o.goal.max))} ${deathPct(o.death.min, o.death.max)}`;
+
+/**
+ * One line of door odds: "<lead>: job done 85%, chance of a death 6%."
+ * With `effect`, the odds as they would be after that order; when those read
+ * the same as the odds now, the line says so instead of repeating them.
+ */
+export function DoorOddsLine({ g, ms, lead, effect, log, className = '' }: { g: GameState; ms: Mission; lead: string; effect?: MissionEffect; log?: string; className?: string }) {
+  const { odds, updating } = useDoorOdds(g, ms, effect, log);
+  // the odds with no new order: already worked out for the line at the top of the card, so this is a cache hit
+  const now = useDoorOdds(g, effect ? ms : undefined);
+  const same = !!effect && !!odds && !!now.odds && !updating && !now.updating && shownFigures(odds) === shownFigures(now.odds);
+  const tone = odds ? deathTone((odds.death.min + odds.death.max) / 2) : 'muted';
+  return (
+    <span className={`small x-door-odds ${updating ? 'x-odds-updating' : ''} ${className}`} aria-busy={updating}>
+      {lead}:{' '}
+      {!odds ? (
+        'working out the odds…'
+      ) : same ? (
+        'the odds stay the same.'
+      ) : (
+        <>
+          job done <b>{chanceText(shown(odds.goal.min), shown(odds.goal.max))}</b>, <span className={tone === 'muted' ? undefined : tone}>chance of a death <b>{deathPct(odds.death.min, odds.death.max)}</b></span>.
+        </>
+      )}
+    </span>
+  );
 }
 
 /** The chance of a death as a percentage: "12%", "8–15%" across unconfirmed dangers, "up to 3%", or "under 1%". */

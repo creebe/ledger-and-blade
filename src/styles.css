@@ -4657,6 +4657,14 @@ details summary {
 .x-field-line.x-big {
   color: var(--ink);
 }
+/* odds at the door: on the scene card, each order, and the yard panel */
+.x-door-odds {
+  display: block;
+  color: var(--ink-2);
+}
+.x-door-odds-now {
+  flex-basis: 100%;
+}
 .x-yard {
   display: grid;
   gap: 6px;

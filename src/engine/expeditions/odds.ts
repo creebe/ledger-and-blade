@@ -10,10 +10,10 @@
 // - It only uses the dangers the player knows. Each danger nobody has
 //   confirmed is tried as every one of its candidates, and the odds are given
 //   as a range across them, so a hidden danger can't leak through the numbers.
-import type { Contract, GameState, Member, OutcomeTier, TagId } from '../core/types';
+import type { Contract, GameState, Member, Mission, MissionEffect, OutcomeTier, TagId } from '../core/types';
 import { runExpedition } from './dive';
 import { delverOf } from './gear';
-import { roadWeeks } from './prep';
+import { plannedWeeks, roadWeeks } from './prep';
 import { bossBeaten } from './bosses';
 import { tierOf } from './run';
 import type { DiveSetup, ExpPlan } from './types';
@@ -52,9 +52,42 @@ export interface ExpOdds {
   runs: number;
 }
 
+/**
+ * What a scene at the door has changed about a trip, or would change. Every
+ * field is optional: an empty one is the trip as planned on the prep sheet.
+ */
+export interface TripChanges {
+  /** dangers added on the road (a marsh road, say) */
+  extraTags?: TagId[];
+  /** multiplier on enemy strength */
+  foeScale?: number;
+  /** weeks added to the road out */
+  delay?: number;
+  /** what the squad will be told on the road */
+  fieldLog?: string[];
+  /** fatigue added to every member of the squad */
+  fatigue?: number;
+  /** a wound to one member of the squad: each member takes it on an equal share of the walks */
+  wounds?: number;
+}
+
+/** The enemy strength after a door choice: the same sum the scene itself applies. */
+export function doorFoeScale(prev: number | undefined, x: Pick<MissionEffect, 'chain' | 'difficulty'>): number {
+  let f = prev ?? 1;
+  // a better or worse start makes the whole trip's fights easier or harder
+  if (x.chain) f = f * (1 + (x.chain - 1) * 0.6);
+  if (x.difficulty) f = f * x.difficulty;
+  return f;
+}
+
+/** True when a door choice's effect would change how the trip plays out, so its odds are worth showing. */
+export function changesTrip(x: MissionEffect | undefined): boolean {
+  return !!x && !!(x.tag || x.chain || x.difficulty || x.delay || x.fatigue || x.wounds);
+}
+
 /** Every way the unconfirmed dangers might turn out, as the tags the trip would face. */
-function knownCases(c: Contract): { tags: TagId[]; assumed: TagId[] }[] {
-  let combos: { tags: TagId[]; assumed: TagId[] }[] = [{ tags: [...c.tags], assumed: [] }];
+function knownCases(c: Contract, extra: TagId[] = []): { tags: TagId[]; assumed: TagId[] }[] {
+  let combos: { tags: TagId[]; assumed: TagId[] }[] = [{ tags: [...c.tags, ...extra], assumed: [] }];
   for (const h of c.hidden) {
     const next: typeof combos = [];
     for (const x of combos) {
@@ -74,25 +107,33 @@ const seedAt = (i: number) => {
 };
 
 /** The setup for one estimated trip: the world as the player sees it, the squad as it is now. */
-function oddsSetup(s: GameState, c: Contract, squad: Member[], plan: ExpPlan, tags: TagId[], seed: number): DiveSetup {
+function oddsSetup(s: GameState, c: Contract, squad: Member[], plan: ExpPlan, tags: TagId[], seed: number, ch: TripChanges = {}): DiveSetup {
   const road = roadWeeks(s, c);
-  return {
+  const setup: DiveSetup = {
     seed,
     site: c.expedition.site,
     length: c.expedition.length,
     goal: c.expedition.goal,
     tags,
     threat: c.threat,
-    roadOut: road.out,
+    roadOut: road.out + (ch.delay ?? 0),
     roadBack: road.back,
     // the board shows a rival wants the job, so the estimate may know it too
     rivalAhead: c.contestedBy && s.rivals[c.contestedBy]?.active ? c.contestedBy : undefined,
     bossBeaten: bossBeaten(s, c.expedition.site) || undefined,
-    foeScale: 1,
-    fieldLog: [],
+    foeScale: ch.foeScale ?? 1,
+    fieldLog: [...(ch.fieldLog ?? [])],
     plan,
     squad: squad.map((m) => delverOf(s, m)),
   };
+  if (ch.fatigue) for (const d of setup.squad) d.fatigue = Math.min(100, Math.max(0, d.fatigue + ch.fatigue));
+  return setup;
+}
+
+/** One setup per member who might take the wound (the same sum as the scene's), or the setup alone. */
+function woundVariants(base: DiveSetup, wounds: number | undefined): DiveSetup[] {
+  if (!wounds || !base.squad.length) return [base];
+  return base.squad.map((_, i) => ({ ...base, squad: base.squad.map((d, j) => (j === i ? { ...d, health: Math.max(10, d.health - wounds) } : d)) }));
 }
 
 /** A worked-out estimate, kept by what went into it: the same plan and squad never walk twice. */
@@ -118,14 +159,14 @@ export interface OddsRunner {
  * change the state. Door scenes and road ambushes aren't counted: nobody knows
  * about them until the squad is at the door.
  */
-export function oddsRunner(s: GameState, c: Contract, plan: ExpPlan, runs = ODDS_RUNS): OddsRunner {
+export function oddsRunner(s: GameState, c: Contract, plan: ExpPlan, runs = ODDS_RUNS, changes: TripChanges = {}): OddsRunner {
   const squad = plan.squad.map((id) => s.members.find((m) => m.id === id)).filter((m): m is Member => !!m && m.status !== 'dead' && m.status !== 'left');
-  const cases = knownCases(c);
+  const cases = knownCases(c, changes.extraTags);
   const per = Math.max(Math.min(runs, MIN_RUNS), Math.min(runs, Math.floor(ODDS_BUDGET / cases.length)));
   // the frozen squad doesn't depend on the seed: build each case's setup once,
   // on a copy of the plan so a caller changing theirs mid-estimate can't mix two plans
   const frozen = JSON.parse(JSON.stringify(plan)) as ExpPlan;
-  const bases = squad.length ? cases.map((k) => oddsSetup(s, c, squad, frozen, k.tags, 1)) : [];
+  const bases = squad.length ? cases.map((k) => woundVariants(oddsSetup(s, c, squad, frozen, k.tags, 1, changes), changes.wounds)) : [];
   // the assumed tags go in too: two contracts can face the same tags while labelling the cases differently
   const key = JSON.stringify([per, cases.map((k) => k.assumed), bases]);
   const cached = CACHE.get(key);
@@ -162,7 +203,9 @@ export function oddsRunner(s: GameState, c: Contract, plan: ExpPlan, runs = ODDS
       const stop = Math.min(total, next + Math.max(1, trips));
       for (; next < stop; next++) {
         const j = Math.floor(next / per);
-        const res = runExpedition({ ...bases[j], seed: seedAt(next % per) }, { quiet: true });
+        const i = next % per;
+        const vs = bases[j];
+        const res = runExpedition({ ...vs[i % vs.length], seed: seedAt(i) }, { quiet: true });
         if (res.goalMet) goals[j]++;
         else if (res.outcome === 'lost') failed.lost++;
         else if (res.outcome === 'retreated') failed.turnedBack++;
@@ -185,6 +228,38 @@ export function oddsRunner(s: GameState, c: Contract, plan: ExpPlan, runs = ODDS
 /** The whole estimate at once. See `oddsRunner`. */
 export function expeditionOdds(s: GameState, c: Contract, plan: ExpPlan, runs = ODDS_RUNS): ExpOdds | undefined {
   const r = oddsRunner(s, c, plan, runs);
+  while (!r.step(ODDS_BUDGET));
+  return r.result();
+}
+
+/**
+ * What a squad at the door faces now: the changes earlier door choices made,
+ * plus `effect` if given (a choice the player hasn't made yet). Reads the
+ * mission as it stands and never touches `state.rng`.
+ */
+export function doorChanges(s: GameState, ms: Mission, effect?: MissionEffect, log?: string): TripChanges {
+  const c = ms.contract;
+  const x = effect ?? {};
+  const extra = [...(ms.extraTags ?? [])];
+  if (x.tag && !c.tags.includes(x.tag) && !extra.includes(x.tag)) extra.push(x.tag);
+  return {
+    extraTags: extra,
+    foeScale: doorFoeScale(ms.foeScale, x),
+    delay: Math.max(0, ms.plannedWeeks - plannedWeeks(s, c)) + (x.delay ?? 0),
+    fieldLog: [...(ms.fieldLog ?? []), ...(log ? [log] : [])],
+    fatigue: x.fatigue,
+    wounds: x.wounds,
+  };
+}
+
+/** The odds of a squad that has been sent but hasn't left, with a door choice's effect if given. See `doorChanges`. */
+export function doorOddsRunner(s: GameState, ms: Mission, effect?: MissionEffect, log?: string, runs = ODDS_RUNS): OddsRunner {
+  return oddsRunner(s, ms.contract, ms.plan, runs, doorChanges(s, ms, effect, log));
+}
+
+/** The whole door estimate at once. See `doorOddsRunner`. */
+export function doorOdds(s: GameState, ms: Mission, effect?: MissionEffect, log?: string, runs = ODDS_RUNS): ExpOdds | undefined {
+  const r = doorOddsRunner(s, ms, effect, log, runs);
   while (!r.step(ODDS_BUDGET));
   return r.result();
 }

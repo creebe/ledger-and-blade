@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { current, isDraft } from 'immer';
-import { APPROACH_INFO, PROFESSIONS, canChoose, checkDetail, dateLabel, resolveEvent, type GameEvent } from '../../engine';
+import { APPROACH_INFO, PROFESSIONS, canChoose, changesTrip, checkDetail, dateLabel, resolveEvent, type GameEvent, type GameState, type Mission } from '../../engine';
 import { useStore } from '../../store';
 import { pct, weeks } from '../kit/format';
 import { Icon } from '../kit/icons';
+import { DoorOddsLine } from '../kit/odds';
 import { Portrait, ap } from '../kit/visual';
 
 type Exchange = NonNullable<GameEvent['transcript']>[number];
@@ -27,6 +28,23 @@ function costParts(e: Effects | undefined): string[] {
 
 /** "a", "a and b", "a, b and c" */
 const joinParts = (parts: string[]) => (parts.length < 3 ? parts.join(' and ') : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`);
+
+/**
+ * What an order at the door does to the odds, while the squad is still in the
+ * yard: one line, or two for an order that needs a check.
+ */
+function ChoiceOdds({ g, ms, c }: { g: GameState; ms: Mission; c: Choice }) {
+  const win = changesTrip(c.effects.mission);
+  const lose = !!c.check && changesTrip(c.failEffects?.mission);
+  if (!win && !lose) return null;
+  if (!c.check) return <DoorOddsLine g={g} ms={ms} lead="After this order" effect={c.effects.mission} log={c.effects.log} />;
+  return (
+    <>
+      <DoorOddsLine g={g} ms={ms} lead="If it works" effect={c.effects.mission} log={c.effects.log} />
+      <DoorOddsLine g={g} ms={ms} lead="If it fails" effect={c.failEffects?.mission} log={c.failEffects?.log} />
+    </>
+  );
+}
 
 function ExchangeLines({ t, last }: { t: Exchange; last?: boolean }) {
   return (
@@ -55,6 +73,8 @@ export function EventCard({ ev, done }: { ev: GameEvent; done?: boolean }) {
   const transcript = done ? all.slice(0, -1) : all;
   const ending = done ? all[all.length - 1] : undefined;
   const mission = ev.missionId ? g.missions.find((m) => m.id === ev.missionId) ?? g.history.find((m) => m.id === ev.missionId) : undefined;
+  // a squad still in the yard: its odds can be shown, and each order's effect on them
+  const door = mission && !mission.sealed && !mission.report ? mission : undefined;
   useEffect(() => {
     if (done) endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }, [done, ev.uid]);
@@ -109,6 +129,7 @@ export function EventCard({ ev, done }: { ev: GameEvent; done?: boolean }) {
               <Icon name="road" size={14} />
               Squad {mission.number} · setting out for {mission.contract.region} · {weeks(mission.plannedWeeks)} away
             </span>
+            {door && <DoorOddsLine g={g} ms={door} lead={done ? 'The odds now' : 'The odds as things stand'} className="x-door-odds-now" />}
           </div>
         )}
         {transcript.length > 0 && (
@@ -150,6 +171,7 @@ export function EventCard({ ev, done }: { ev: GameEvent; done?: boolean }) {
                       {chk.who ? ` (${chk.who.split(' ')[0]} tries)` : mission ? '' : ' (your people are all away)'}
                     </span>
                   )}
+                  {door && <ChoiceOdds g={g} ms={door} c={c} />}
                   {blocked && <span className="small bad">{blocked}</span>}
                 </button>
               );

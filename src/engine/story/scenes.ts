@@ -3,6 +3,7 @@ import { RANDOM_EVENTS, STORY_EVENTS, type EventDef } from '../data/events';
 import { feudStage, raiseFeud } from '../rivals/war';
 import { FIELD_EVENTS, squadOf } from '../data/field';
 import { sealExpedition, withdrawAtDoor } from '../expeditions/run';
+import { doorFoeScale } from '../expeditions/odds';
 import { TRAITS } from '../data/traits';
 import { chanceFrom, counteredTags, squadScore } from '../missions/odds';
 import { chance, nextFloat, pick, uid, weighted } from '../core/rng';
@@ -337,9 +338,8 @@ function applyMissionEffect(state: GameState, ms: GameState['missions'][number],
     ms.extraTags = [...(ms.extraTags ?? []), x.tag];
     lines.push(`The squad will also face: ${x.tag}.`);
   }
-  // a better or worse start makes the whole trip's fights easier or harder
-  if (x.chain) ms.foeScale = (ms.foeScale ?? 1) * (1 + (x.chain - 1) * 0.6);
-  if (x.difficulty) ms.foeScale = (ms.foeScale ?? 1) * x.difficulty;
+  // a better or worse start makes the whole trip's fights easier or harder (the odds use the same sum)
+  if (x.chain || x.difficulty) ms.foeScale = doorFoeScale(ms.foeScale, x);
   if (x.reward) ms.bonusReward = (ms.bonusReward ?? 0) + x.reward;
   if (x.delay) {
     ms.plannedWeeks += x.delay;

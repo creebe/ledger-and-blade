@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildSetup, expeditionOdds, generateContract, newGame, oddsRunner, openingPlan, runExpedition, SITE_IDS, suggestPlan, type Contract, type GameState, type Mission } from '../src/engine';
+import { advanceWeek, changesTrip, dispatchExpedition, doorOdds, resolveEvent, buildSetup, expeditionOdds, generateContract, newGame, oddsRunner, openingPlan, runExpedition, SITE_IDS, suggestPlan, type Contract, type GameState, type Mission } from '../src/engine';
 import { CONTRACT_TEMPLATES, TEMPLATE_BY_ID } from '../src/engine/data/contracts';
 
 function post(s: GameState, templateId: string): Contract {
@@ -107,5 +107,64 @@ describe('expedition odds', () => {
     const full = expeditionOdds(s, c, plan)!;
     const thin = expeditionOdds(s, c, { ...plan, squad: plan.squad.slice(0, 2) })!;
     expect(full.goal.max).toBeGreaterThanOrEqual(thin.goal.max);
+  });
+});
+
+describe('odds at the door', () => {
+  /** A game with a squad just sent and a door scene of the given kind waiting, or undefined. */
+  function atTheDoor(defId: string) {
+    for (let seed = 1; seed < 800; seed++) {
+      const s = newGame(seed);
+      s.pendingEvents = [];
+      for (let w = 0; w < 3; w++) {
+        advanceWeek(s);
+        s.pendingEvents = [];
+      }
+      const c = s.board.find((x) => x.travelWeeks > 0);
+      if (!c) continue;
+      const plan = openingPlan(s, c);
+      if (!plan.squad.length || dispatchExpedition(s, c.id, plan)) continue;
+      const ev = s.pendingEvents.find((e) => e.defId === defId);
+      if (ev) return { s, ev, ms: s.missions.find((m) => m.id === ev.missionId)! };
+    }
+    return undefined;
+  }
+
+  it('with nothing changed, the door odds are the prep-sheet odds', () => {
+    const d = atTheDoor('field_shadowed')!;
+    expect(d).toBeDefined();
+    const before = JSON.stringify(doorOdds(d.s, d.ms));
+    expect(before).toBe(JSON.stringify(expeditionOdds(d.s, d.ms.contract, d.ms.plan)));
+  });
+
+  for (const [defId, label] of [
+    ['field_shadowed', 'Let them follow'],
+    ['field_bridge', 'Send them by the marsh road'],
+    ['field_bridge', 'Tell them to wait for the ferry'],
+    ['field_guide', 'Hire the guide'],
+  ] as const) {
+    it(`a choice's odds before it is made match the odds after (${defId}: ${label})`, () => {
+      const d = atTheDoor(defId)!;
+      expect(d).toBeDefined();
+      const i = d.ev.choices.findIndex((c) => c.label === label);
+      expect(i).toBeGreaterThanOrEqual(0);
+      const ch = d.ev.choices[i];
+      if (ch.effects.crowns) d.s.crowns = Math.max(d.s.crowns, -ch.effects.crowns);
+      if (ch.effects.mission?.supplies) d.s.supplies = Math.max(d.s.supplies, -ch.effects.mission.supplies);
+      expect(changesTrip(ch.effects.mission)).toBe(true);
+      const rng = d.s.rng;
+      const asked = doorOdds(d.s, d.ms, ch.effects.mission, ch.effects.log);
+      expect(d.s.rng).toBe(rng);
+      expect(resolveEvent(d.s, d.ev.uid, i)).toBeUndefined();
+      const after = doorOdds(d.s, d.s.missions.find((m) => m.id === d.ms.id)!);
+      expect(JSON.stringify(after)).toBe(JSON.stringify(asked));
+    });
+  }
+
+  it('the enemy expecting the squad lowers the odds', () => {
+    const d = atTheDoor('field_shadowed')!;
+    const now = doorOdds(d.s, d.ms)!;
+    const worse = doorOdds(d.s, d.ms, { chain: 1.6, wounds: 40, fatigue: 40 })!;
+    expect(worse.goal.max).toBeLessThan(now.goal.max);
   });
 });
