@@ -37,19 +37,38 @@ export function AnswerCard({ g }: { g: GameState }) {
   const winning = q.player && t.winner === q.player;
 
   const declare = (a: AnswerId) => {
-    if (voteWeek || q.player === a) return;
-    if (g.flags.vorn_carry && a !== 'sell' && !g.flags.vorn_promise_broken) {
+    if (q.player === a) return;
+    // a blocked choice explains itself instead of doing nothing
+    if (voteWeek) return useStore.getState().notify("The vote is at the end of this week. The guild's answer is locked.");
+    const done = () => act((s) => declareAnswer(s, a)) && useStore.getState().notify(`The guild backs "${ANSWERS[a].label}".`);
+    const breaksPromise = g.flags.vorn_carry && a !== 'sell' && !g.flags.vorn_promise_broken;
+    // switching answers throws away Influence already spent on steps
+    const lostSteps = q.player ? Object.values(q.steps).reduce((n, v) => n + (v ?? 0), 0) : 0;
+    if (breaksPromise) {
       useStore.getState().confirm({
         title: 'Break your promise to Vorn?',
-        body: [`The guild promised Vorn it would argue for selling what the Crown owns. Backing "${ANSWERS[a].label}" breaks that promise.`],
+        body: [
+          `The guild promised Vorn it would argue for selling what the Crown owns. Backing "${ANSWERS[a].label}" breaks that promise.`,
+          ...(lostSteps ? [`Lobbying steps toward "${ANSWERS[q.player!].label}" are lost.`] : []),
+        ],
         cost: "Ostrander's standing −20, and Vorn thinks much less of the guild",
         confirmLabel: 'Back it anyway',
         danger: true,
-        onConfirm: () => act((s) => declareAnswer(s, a)),
+        onConfirm: done,
       });
       return;
     }
-    act((s) => declareAnswer(s, a));
+    if (lostSteps) {
+      useStore.getState().confirm({
+        title: `Back "${ANSWERS[a].label}" instead?`,
+        body: [`The guild has made ${lostSteps} lobbying ${lostSteps === 1 ? 'step' : 'steps'} toward "${ANSWERS[q.player!].label}". Changing the answer starts every seat-holder's steps from zero. The Influence spent on them is lost.`],
+        confirmLabel: 'Change answer',
+        danger: true,
+        onConfirm: done,
+      });
+      return;
+    }
+    done();
   };
 
   const doLobby = (h: FactionId) => {
@@ -57,11 +76,13 @@ export function AnswerCard({ g }: { g: GameState }) {
     const steps = (q.steps[h] ?? 0) + 1;
     const need = stepsNeeded(g, h);
     const name = FACTIONS[h].name;
+    // "the lender" mid-sentence, "The lender" at the start of one
+    const inName = name.replace(/^The /, 'the ');
     const label = `"${ANSWERS[q.player!].label}"`;
     useStore.getState().confirm({
-      title: `Lobby ${name}`,
+      title: `Lobby ${inName}`,
       body: [
-        steps >= need ? `This step moves ${name} to vote for ${label}.` : `This is step ${steps} of ${need}. ${name} votes for ${label} after step ${need}.`,
+        steps >= need ? `This step moves ${inName} to vote for ${label}.` : `This is step ${steps} of ${need}. ${name} votes for ${label} after step ${need}.`,
         'Each seat-holder can be lobbied once a week. Each further step on the same seat-holder costs more.',
       ],
       cost: `Costs ${cost} Influence · you have ${g.influence}`,
@@ -95,7 +116,7 @@ export function AnswerCard({ g }: { g: GameState }) {
         {t.tied ? " (a tie, decided by the Treasury's choice)" : ''}
       </p>
       {voteWeek && <p className="tiny muted">The vote is at the end of this week. The guild's answer is locked.</p>}
-      {!q.player && <p className="tiny muted">Choose the answer the guild backs to lobby. Factions on your side gain standing with you, more if you win.</p>}
+      {!q.player && <p className="tiny muted">Choose the answer the guild backs. Then you can lobby. Factions on your side gain standing with you, more if you win.</p>}
       <div className="council-factions">
         {seatHolders(g).map((h) => {
           const v = answerVote(g, h);

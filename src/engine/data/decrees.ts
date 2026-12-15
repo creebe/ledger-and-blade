@@ -14,11 +14,11 @@ export const SEAT_NOTE: Record<SeatHolder, string> = {
   weighhouse: 'Merchant aldermen',
   ostranders: 'Seats bought with debt',
   lowertown: 'Porters and trades',
-  fourteen: 'The old families',
-  oda: 'The church',
-  mudlarks: 'The river people',
+  fourteen: 'The noble families who founded the city',
+  oda: 'The hospital church by the river gate',
+  mudlarks: 'River scavengers and smugglers',
   guild: 'Your guild',
-  vacant: 'Nobody holds them',
+  vacant: 'They don\'t vote',
 };
 
 export interface DecreeMods {
@@ -247,7 +247,7 @@ export const ANSWERS: Record<AnswerId, AnswerDef> = {
   sell: {
     id: 'sell',
     label: 'Sell what the Crown still owns',
-    who: "What the Crown still owns: the chain house, the Crown mills, the Treasury's buildings on Quay Street and one of the Treasury's Council seats.",
+    who: "The Crown. It sells the chain house that works the river chain, the Crown mills, the Treasury's buildings on Quay Street and one of the Treasury's Council seats.",
     once: { arrears: -35, leverage: 15 },
     mods: { rewardPatron: { ostranders: 1.15 } },
     rest: { leverage: 10 },
@@ -256,7 +256,7 @@ export const ANSWERS: Record<AnswerId, AnswerDef> = {
   tax: {
     id: 'tax',
     label: 'Tax every household in Varrow',
-    who: 'The Lower Town.',
+    who: 'Mostly the Lower Town.',
     once: { arrears: -25, unrest: 15 },
     mods: { supplyPrice: 1.2, clocks: { unrest: 0.4 } },
     rest: { arrears: -5, unrest: 5 },

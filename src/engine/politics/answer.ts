@@ -120,7 +120,7 @@ export function postAnswer(s: GameState) {
   s.council.question = { id: 'answer', options: [...ANSWER_IDS], ...setup, base: { ...setup.positions }, steps: {}, voteWeek: ANSWER_VOTE_WEEK };
   addDispatch(s, 'politics', "The Council will vote on the Crown's Answer", [
     "The Crown can't make next year's payments to the bank. At the end of week 72 the Council votes on how it answers. There are four choices:",
-    ...ANSWER_IDS.map((a) => `${ANSWERS[a].label}. ${ANSWERS[a].who}`),
+    ...ANSWER_IDS.map((a) => `${ANSWERS[a].label}. Who pays: ${ANSWERS[a].who}`),
     'Declare which answer the guild backs on the Realm screen, then lobby the seat-holders with Influence. Lobbying closes at the end of week 71.',
   ]);
 }
@@ -255,7 +255,7 @@ export function resolveAnswer(s: GameState) {
   s.flags[ANSWER_FACT[a]] = true;
   s.council.answerResult = { week: s.week, answer: a, counts: t.counts, player: q.player };
   const lines = [
-    `The Council chose: ${def.label}. ${ANSWER_IDS.map((x) => `${ANSWERS[x].label}: ${t.counts[x]}`).join('. ')}.`,
+    `The Council chose: ${def.label}. Seats for each answer: ${ANSWER_IDS.map((x) => `${ANSWERS[x].label} ${t.counts[x]}`).join(', ')}.`,
   ];
   if (t.tied) lines.push("The vote was tied. The Treasury's choice decided it.");
   for (const [c, v] of Object.entries(def.once)) applyClock(s, c as never, v!);
@@ -279,8 +279,8 @@ export function resolveAnswer(s: GameState) {
     }
     lines.push(
       won
-        ? 'The answer the guild backed won. Influence +2, Renown +2. Factions that started on your side like you more, and the ones you beat like you less.'
-        : 'The answer the guild backed lost. Renown −1. Factions that started on your side like you a little more.',
+        ? 'The answer the guild backed won. Influence +2, Renown +2. Standing +2 with factions that started on your side, −3 with factions that started on another answer.'
+        : 'The answer the guild backed lost. Renown −1. Standing +1 with factions that started on your side.',
     );
   }
   s.council.question = undefined;

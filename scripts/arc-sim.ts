@@ -8,6 +8,7 @@
 // Silver and clocks are medians over the guilds still alive at that week.
 import { advanceWeek, fameTier, feudStage, newGame, passedAnswer, weeklyCosts, type AnswerId, type GameState, type RivalId } from '../src/engine';
 import { botTurn, type BotOpts } from './sim';
+import { forceAnswer } from './fixtures';
 
 const BOTS: Record<string, BotOpts> = {
   bold: { minChance: 0.35, prep: 'good' },
@@ -24,14 +25,6 @@ const q = (xs: number[], p: number) => {
   const a = [...xs].sort((x, y) => x - y);
   return a[Math.min(a.length - 1, Math.floor(p * a.length))];
 };
-
-/** In the week of the vote, put every voting seat-holder on the forced answer. */
-function forceAnswer(s: GameState, force?: AnswerId) {
-  const q = s.council.question;
-  if (!force || !q || s.week !== q.voteWeek) return;
-  for (const h of Object.keys(q.positions) as (keyof typeof q.positions)[]) if (q.positions[h] !== 'abstain') q.positions[h] = force;
-  q.follows = [];
-}
 
 export function arcSim(games: number, bot: string, force?: AnswerId) {
   const opts = BOTS[bot];

@@ -19,7 +19,8 @@ const BOT: BotOpts = { minChance: 0.5, prep: 'good' };
 /** Seeds tried in order; the first game that is still running at the week asked for is used. */
 const SEEDS = [1000, 8919, 16838, 24757, 32676, 40595, 48514, 56433, 64352, 72271, 80190, 88109];
 
-function forceAnswer(s: GameState, answer?: AnswerId) {
+/** In the week of the vote, put every voting seat-holder on `answer` (also used by scripts/arc-sim.ts). */
+export function forceAnswer(s: GameState, answer?: AnswerId) {
   const q = s.council.question;
   if (!answer || !q || s.week !== q.voteWeek) return;
   for (const h of Object.keys(q.positions) as (keyof typeof q.positions)[]) if (q.positions[h] !== 'abstain') q.positions[h] = answer;

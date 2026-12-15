@@ -60,11 +60,12 @@ function DecreeCard({ g, item }: { g: GameState; item: AgendaItem }) {
   const doLobby = (f: FactionId, method: LobbyMethod) => {
     const c = lobbyCost(g, f);
     const name = FACTIONS[f].name;
+    const inName = name.replace(/^The /, 'the ');
     const toward = item.player > 0 ? 'toward supporting it' : 'toward opposing it';
     const spec = {
-      influence: { title: `Lobby ${name}`, body: `Call in favors and make your case. ${name} moves one step ${toward}.`, cost: `Costs ${c.influence} Influence · you have ${g.influence}` },
-      intel: { title: `Blackmail ${name}`, body: `Use what your informants know. ${name} moves one step ${toward}, but standing with them falls by 4.`, cost: `Costs ${c.intel} Intel · you have ${g.intel}` },
-      crowns: { title: `Bribe ${name}`, body: `You pay the right aldermen. ${name} moves one step ${toward}. Heat +3.`, cost: `Costs ${c.crowns} silver · you have ${g.crowns}` },
+      influence: { title: `Lobby ${inName}`, body: `Call in favors and make your case. ${name} moves one step ${toward}.`, cost: `Costs ${c.influence} Influence · you have ${g.influence}` },
+      intel: { title: `Blackmail ${inName}`, body: `Use what your informants know. ${name} moves one step ${toward}, but standing with them falls by 4.`, cost: `Costs ${c.intel} Intel · you have ${g.intel}` },
+      crowns: { title: `Bribe ${inName}`, body: `You pay the right aldermen. ${name} moves one step ${toward}. Heat +3.`, cost: `Costs ${c.crowns} silver · you have ${g.crowns}` },
     }[method];
     useStore.getState().confirm({
       title: spec.title,
