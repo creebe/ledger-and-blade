@@ -24,7 +24,7 @@ npm test               # Vitest (engine rules + story coherence)
 npm run story          # story checker; writes docs/reports/story-coverage.md
 npm run style          # banned terms (fail the check) and writing-style flags (advisory); ALL=1 lists every flag
 npm run paths          # every story path; writes docs/reports/story-paths.md and .json
-npm run sim            # balance bot; careful-bot first-year survival should stay ~65-75%
+npm run sim            # balance bot; careful-bot (caution 0.5) first-year survival should stay ~65-75%
 npm run sim:long       # two years: feud and war rates (passive and provoking bot), Legends per game
 npm run playthroughs   # readable sample games in docs/playthroughs/
 npm run fingerprint    # behaviour hash: must not change in a pure refactor
