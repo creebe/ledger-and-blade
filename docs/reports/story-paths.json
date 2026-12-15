@@ -9,9 +9,9 @@
   "scenes": 63,
   "routes": 803,
   "outcomes": 291,
-  "combos": 205,
+  "combos": 150,
   "stuck": [],
-  "unseen": 39
+  "unseen": 51
  },
  "threads": [
   {
@@ -10028,7 +10028,8 @@
       "silver_lost": false,
       "silver_abandoned": false,
       "fenn_ally": false,
-      "tapestry_bought": false
+      "tapestry_bought": false,
+      "ostranders_open": false
      },
      "routes": 353280,
      "seen": 1,
@@ -10071,7 +10072,8 @@
       "silver_lost": false,
       "silver_abandoned": false,
       "fenn_ally": false,
-      "tapestry_bought": true
+      "tapestry_bought": true,
+      "ostranders_open": false
      },
      "routes": 88320,
      "seen": 0,
@@ -10114,7 +10116,8 @@
       "silver_lost": false,
       "silver_abandoned": false,
       "fenn_ally": true,
-      "tapestry_bought": false
+      "tapestry_bought": false,
+      "ostranders_open": false
      },
      "routes": 176640,
      "seen": 0,
@@ -10157,7 +10160,8 @@
       "silver_lost": false,
       "silver_abandoned": false,
       "fenn_ally": true,
-      "tapestry_bought": true
+      "tapestry_bought": true,
+      "ostranders_open": false
      },
      "routes": 44160,
      "seen": 0,
@@ -10288,7 +10292,8 @@
       "silver_lost": true,
       "silver_abandoned": false,
       "fenn_ally": false,
-      "tapestry_bought": false
+      "tapestry_bought": false,
+      "ostranders_open": false
      },
      "routes": 353280,
      "seen": 0,
@@ -10331,7 +10336,8 @@
       "silver_lost": true,
       "silver_abandoned": false,
       "fenn_ally": false,
-      "tapestry_bought": true
+      "tapestry_bought": true,
+      "ostranders_open": false
      },
      "routes": 88320,
      "seen": 0,
@@ -10462,10 +10468,11 @@
       "silver_lost": true,
       "silver_abandoned": true,
       "fenn_ally": false,
-      "tapestry_bought": false
+      "tapestry_bought": false,
+      "ostranders_open": false
      },
      "routes": 353280,
-     "seen": 1,
+     "seen": 0,
      "examples": [
       [
        "charter#1",
@@ -10505,7 +10512,8 @@
       "silver_lost": true,
       "silver_abandoned": true,
       "fenn_ally": false,
-      "tapestry_bought": true
+      "tapestry_bought": true,
+      "ostranders_open": false
      },
      "routes": 88320,
      "seen": 0,
@@ -10548,10 +10556,11 @@
       "silver_lost": false,
       "silver_abandoned": false,
       "fenn_ally": false,
-      "tapestry_bought": false
+      "tapestry_bought": false,
+      "ostranders_open": false
      },
      "routes": 353280,
-     "seen": 1,
+     "seen": 0,
      "examples": [
       [
        "charter#1",
@@ -10591,7 +10600,8 @@
       "silver_lost": false,
       "silver_abandoned": false,
       "fenn_ally": false,
-      "tapestry_bought": true
+      "tapestry_bought": true,
+      "ostranders_open": false
      },
      "routes": 88320,
      "seen": 0,
@@ -10634,10 +10644,11 @@
       "silver_lost": false,
       "silver_abandoned": false,
       "fenn_ally": false,
-      "tapestry_bought": false
+      "tapestry_bought": false,
+      "ostranders_open": false
      },
      "routes": 675840,
-     "seen": 10,
+     "seen": 5,
      "examples": [
       [
        "charter#1",
@@ -10677,7 +10688,8 @@
       "silver_lost": false,
       "silver_abandoned": false,
       "fenn_ally": false,
-      "tapestry_bought": true
+      "tapestry_bought": true,
+      "ostranders_open": false
      },
      "routes": 168960,
      "seen": 5,
@@ -10720,7 +10732,8 @@
       "silver_lost": false,
       "silver_abandoned": false,
       "fenn_ally": true,
-      "tapestry_bought": false
+      "tapestry_bought": false,
+      "ostranders_open": false
      },
      "routes": 337920,
      "seen": 2,
@@ -10763,7 +10776,8 @@
       "silver_lost": false,
       "silver_abandoned": false,
       "fenn_ally": true,
-      "tapestry_bought": true
+      "tapestry_bought": true,
+      "ostranders_open": false
      },
      "routes": 84480,
      "seen": 0,
@@ -10894,10 +10908,11 @@
       "silver_lost": true,
       "silver_abandoned": false,
       "fenn_ally": false,
-      "tapestry_bought": false
+      "tapestry_bought": false,
+      "ostranders_open": false
      },
      "routes": 675840,
-     "seen": 35,
+     "seen": 18,
      "examples": [
       [
        "charter#1",
@@ -10937,10 +10952,11 @@
       "silver_lost": true,
       "silver_abandoned": false,
       "fenn_ally": false,
-      "tapestry_bought": true
+      "tapestry_bought": true,
+      "ostranders_open": false
      },
      "routes": 168960,
-     "seen": 4,
+     "seen": 1,
      "examples": [
       [
        "charter#1",
@@ -11068,10 +11084,11 @@
       "silver_lost": true,
       "silver_abandoned": true,
       "fenn_ally": false,
-      "tapestry_bought": false
+      "tapestry_bought": false,
+      "ostranders_open": false
      },
      "routes": 675840,
-     "seen": 3,
+     "seen": 2,
      "examples": [
       [
        "charter#1",
@@ -11111,10 +11128,11 @@
       "silver_lost": true,
       "silver_abandoned": true,
       "fenn_ally": false,
-      "tapestry_bought": true
+      "tapestry_bought": true,
+      "ostranders_open": false
      },
      "routes": 168960,
-     "seen": 1,
+     "seen": 0,
      "examples": [
       [
        "charter#1",
@@ -11154,10 +11172,11 @@
       "silver_lost": false,
       "silver_abandoned": false,
       "fenn_ally": false,
-      "tapestry_bought": false
+      "tapestry_bought": false,
+      "ostranders_open": false
      },
      "routes": 675840,
-     "seen": 43,
+     "seen": 31,
      "examples": [
       [
        "charter#1",
@@ -11197,10 +11216,11 @@
       "silver_lost": false,
       "silver_abandoned": false,
       "fenn_ally": false,
-      "tapestry_bought": true
+      "tapestry_bought": true,
+      "ostranders_open": false
      },
      "routes": 168960,
-     "seen": 16,
+     "seen": 10,
      "examples": [
       [
        "charter#1",
@@ -11240,10 +11260,11 @@
       "silver_lost": false,
       "silver_abandoned": false,
       "fenn_ally": false,
-      "tapestry_bought": false
+      "tapestry_bought": false,
+      "ostranders_open": false
      },
      "routes": 706560,
-     "seen": 1,
+     "seen": 0,
      "examples": [
       [
        "charter#2",
@@ -11283,7 +11304,8 @@
       "silver_lost": false,
       "silver_abandoned": false,
       "fenn_ally": false,
-      "tapestry_bought": true
+      "tapestry_bought": true,
+      "ostranders_open": false
      },
      "routes": 176640,
      "seen": 0,
@@ -11326,7 +11348,8 @@
       "silver_lost": false,
       "silver_abandoned": false,
       "fenn_ally": true,
-      "tapestry_bought": false
+      "tapestry_bought": false,
+      "ostranders_open": false
      },
      "routes": 353280,
      "seen": 1,
@@ -11369,10 +11392,11 @@
       "silver_lost": false,
       "silver_abandoned": false,
       "fenn_ally": true,
-      "tapestry_bought": true
+      "tapestry_bought": true,
+      "ostranders_open": false
      },
      "routes": 88320,
-     "seen": 1,
+     "seen": 0,
      "examples": [
       [
        "charter#2",
@@ -11500,273 +11524,278 @@
       "silver_lost": true,
       "silver_abandoned": false,
       "fenn_ally": false,
+      "tapestry_bought": false,
+      "ostranders_open": false
+     },
+     "routes": 706560,
+     "seen": 2,
+     "examples": [
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy failed",
+       "quarter_day#2",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy failed",
+       "quarter_day#2",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy failed",
+       "quarter_day#2",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": false,
+      "silver_accepted": true,
+      "silver_bonus": true,
+      "silver_delivered": false,
+      "silver_lost": true,
+      "silver_abandoned": false,
+      "fenn_ally": false,
+      "tapestry_bought": true,
+      "ostranders_open": false
+     },
+     "routes": 176640,
+     "seen": 0,
+     "examples": [
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy failed",
+       "quarter_day#2",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy failed",
+       "quarter_day#2",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy failed",
+       "quarter_day#2",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": false,
+      "silver_accepted": true,
+      "silver_bonus": true,
+      "silver_delivered": false,
+      "silver_lost": true,
+      "silver_abandoned": true,
+      "ostranders_open": true,
+      "fenn_ally": false,
       "tapestry_bought": false
+     },
+     "routes": 353280,
+     "seen": 1,
+     "examples": [
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy never sent",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy never sent",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy never sent",
+       "quarter_day#1",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": false,
+      "silver_accepted": true,
+      "silver_bonus": true,
+      "silver_delivered": false,
+      "silver_lost": true,
+      "silver_abandoned": true,
+      "ostranders_open": true,
+      "fenn_ally": false,
+      "tapestry_bought": true
+     },
+     "routes": 88320,
+     "seen": 0,
+     "examples": [
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy never sent",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy never sent",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy never sent",
+       "quarter_day#1",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": false,
+      "silver_accepted": true,
+      "silver_bonus": true,
+      "silver_delivered": false,
+      "silver_lost": true,
+      "silver_abandoned": true,
+      "fenn_ally": false,
+      "tapestry_bought": false,
+      "ostranders_open": false
+     },
+     "routes": 706560,
+     "seen": 0,
+     "examples": [
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy never sent",
+       "quarter_day#2",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy never sent",
+       "quarter_day#2",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy never sent",
+       "quarter_day#2",
+       "fenn_tapestry#1 + last_tapestry done",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": false,
+      "silver_accepted": true,
+      "silver_bonus": true,
+      "silver_delivered": false,
+      "silver_lost": true,
+      "silver_abandoned": true,
+      "fenn_ally": false,
+      "tapestry_bought": true,
+      "ostranders_open": false
+     },
+     "routes": 176640,
+     "seen": 0,
+     "examples": [
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy never sent",
+       "quarter_day#2",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy never sent",
+       "quarter_day#2",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ],
+      [
+       "charter#2",
+       "silver_summons#1 + silver_convoy never sent",
+       "quarter_day#2",
+       "fenn_tapestry#2",
+       "act1_slice_end#1",
+       "audit: not drawn",
+       "fenn_letter: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "start_arms": false,
+      "silver_bonus": true,
+      "silver_accepted": false,
+      "silver_delivered": false,
+      "silver_lost": false,
+      "silver_abandoned": false,
+      "fenn_ally": false,
+      "tapestry_bought": false,
+      "ostranders_open": false
      },
      "routes": 706560,
      "seen": 5,
      "examples": [
       [
        "charter#2",
-       "silver_summons#1 + silver_convoy failed",
-       "quarter_day#2",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy failed",
-       "quarter_day#2",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy failed",
-       "quarter_day#2",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": false,
-      "silver_accepted": true,
-      "silver_bonus": true,
-      "silver_delivered": false,
-      "silver_lost": true,
-      "silver_abandoned": false,
-      "fenn_ally": false,
-      "tapestry_bought": true
-     },
-     "routes": 176640,
-     "seen": 0,
-     "examples": [
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy failed",
-       "quarter_day#2",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy failed",
-       "quarter_day#2",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy failed",
-       "quarter_day#2",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": false,
-      "silver_accepted": true,
-      "silver_bonus": true,
-      "silver_delivered": false,
-      "silver_lost": true,
-      "silver_abandoned": true,
-      "ostranders_open": true,
-      "fenn_ally": false,
-      "tapestry_bought": false
-     },
-     "routes": 353280,
-     "seen": 1,
-     "examples": [
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy never sent",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy never sent",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy never sent",
-       "quarter_day#1",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": false,
-      "silver_accepted": true,
-      "silver_bonus": true,
-      "silver_delivered": false,
-      "silver_lost": true,
-      "silver_abandoned": true,
-      "ostranders_open": true,
-      "fenn_ally": false,
-      "tapestry_bought": true
-     },
-     "routes": 88320,
-     "seen": 0,
-     "examples": [
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy never sent",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy never sent",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy never sent",
-       "quarter_day#1",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": false,
-      "silver_accepted": true,
-      "silver_bonus": true,
-      "silver_delivered": false,
-      "silver_lost": true,
-      "silver_abandoned": true,
-      "fenn_ally": false,
-      "tapestry_bought": false
-     },
-     "routes": 706560,
-     "seen": 1,
-     "examples": [
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy never sent",
-       "quarter_day#2",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy never sent",
-       "quarter_day#2",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy never sent",
-       "quarter_day#2",
-       "fenn_tapestry#1 + last_tapestry done",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": false,
-      "silver_accepted": true,
-      "silver_bonus": true,
-      "silver_delivered": false,
-      "silver_lost": true,
-      "silver_abandoned": true,
-      "fenn_ally": false,
-      "tapestry_bought": true
-     },
-     "routes": 176640,
-     "seen": 0,
-     "examples": [
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy never sent",
-       "quarter_day#2",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy never sent",
-       "quarter_day#2",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ],
-      [
-       "charter#2",
-       "silver_summons#1 + silver_convoy never sent",
-       "quarter_day#2",
-       "fenn_tapestry#2",
-       "act1_slice_end#1",
-       "audit: not drawn",
-       "fenn_letter: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "start_arms": false,
-      "silver_bonus": true,
-      "silver_accepted": false,
-      "silver_delivered": false,
-      "silver_lost": false,
-      "silver_abandoned": false,
-      "fenn_ally": false,
-      "tapestry_bought": false
-     },
-     "routes": 706560,
-     "seen": 6,
-     "examples": [
-      [
-       "charter#2",
        "silver_summons#2",
        "quarter_day#1",
        "fenn_tapestry#1 + last_tapestry done",
@@ -11803,7 +11832,8 @@
       "silver_lost": false,
       "silver_abandoned": false,
       "fenn_ally": false,
-      "tapestry_bought": true
+      "tapestry_bought": true,
+      "ostranders_open": false
      },
      "routes": 176640,
      "seen": 1,
@@ -11846,10 +11876,11 @@
       "silver_lost": false,
       "silver_abandoned": false,
       "fenn_ally": false,
-      "tapestry_bought": false
+      "tapestry_bought": false,
+      "ostranders_open": false
      },
      "routes": 1351680,
-     "seen": 17,
+     "seen": 12,
      "examples": [
       [
        "charter#2",
@@ -11889,10 +11920,11 @@
       "silver_lost": false,
       "silver_abandoned": false,
       "fenn_ally": false,
-      "tapestry_bought": true
+      "tapestry_bought": true,
+      "ostranders_open": false
      },
      "routes": 337920,
-     "seen": 8,
+     "seen": 3,
      "examples": [
       [
        "charter#2",
@@ -11932,10 +11964,11 @@
       "silver_lost": false,
       "silver_abandoned": false,
       "fenn_ally": true,
-      "tapestry_bought": false
+      "tapestry_bought": false,
+      "ostranders_open": false
      },
      "routes": 675840,
-     "seen": 10,
+     "seen": 9,
      "examples": [
       [
        "charter#2",
@@ -11975,10 +12008,11 @@
       "silver_lost": false,
       "silver_abandoned": false,
       "fenn_ally": true,
-      "tapestry_bought": true
+      "tapestry_bought": true,
+      "ostranders_open": false
      },
      "routes": 168960,
-     "seen": 7,
+     "seen": 3,
      "examples": [
       [
        "charter#2",
@@ -12106,10 +12140,11 @@
       "silver_lost": true,
       "silver_abandoned": false,
       "fenn_ally": false,
-      "tapestry_bought": false
+      "tapestry_bought": false,
+      "ostranders_open": false
      },
      "routes": 1351680,
-     "seen": 54,
+     "seen": 32,
      "examples": [
       [
        "charter#2",
@@ -12149,10 +12184,11 @@
       "silver_lost": true,
       "silver_abandoned": false,
       "fenn_ally": false,
-      "tapestry_bought": true
+      "tapestry_bought": true,
+      "ostranders_open": false
      },
      "routes": 337920,
-     "seen": 5,
+     "seen": 3,
      "examples": [
       [
        "charter#2",
@@ -12280,10 +12316,11 @@
       "silver_lost": true,
       "silver_abandoned": true,
       "fenn_ally": false,
-      "tapestry_bought": false
+      "tapestry_bought": false,
+      "ostranders_open": false
      },
      "routes": 1351680,
-     "seen": 16,
+     "seen": 8,
      "examples": [
       [
        "charter#2",
@@ -12323,10 +12360,11 @@
       "silver_lost": true,
       "silver_abandoned": true,
       "fenn_ally": false,
-      "tapestry_bought": true
+      "tapestry_bought": true,
+      "ostranders_open": false
      },
      "routes": 337920,
-     "seen": 1,
+     "seen": 0,
      "examples": [
       [
        "charter#2",
@@ -12366,10 +12404,11 @@
       "silver_lost": false,
       "silver_abandoned": false,
       "fenn_ally": false,
-      "tapestry_bought": false
+      "tapestry_bought": false,
+      "ostranders_open": false
      },
      "routes": 1351680,
-     "seen": 100,
+     "seen": 55,
      "examples": [
       [
        "charter#2",
@@ -12409,10 +12448,11 @@
       "silver_lost": false,
       "silver_abandoned": false,
       "fenn_ally": false,
-      "tapestry_bought": true
+      "tapestry_bought": true,
+      "ostranders_open": false
      },
      "routes": 337920,
-     "seen": 25,
+     "seen": 16,
      "examples": [
       [
        "charter#2",
@@ -12490,7 +12530,7 @@
          "routes": 16,
          "paths": [
           {
-           "orders": 2,
+           "orders": 1,
            "steps": [
             {
              "node": "root",
@@ -12516,7 +12556,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c2",
+             "choice": "ostrander_agent/people/c2",
              "label": "Why not hire Hobb & Daughters? They do this already.",
              "outcome": "chosen",
              "sets": [
@@ -12541,7 +12581,7 @@
             },
             {
              "node": "want",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -12565,7 +12605,7 @@
            ]
           },
           {
-           "orders": 2,
+           "orders": 1,
            "steps": [
             {
              "node": "root",
@@ -12591,7 +12631,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c2",
+             "choice": "ostrander_agent/people/c2",
              "label": "Why not hire Hobb & Daughters? They do this already.",
              "outcome": "chosen",
              "sets": [
@@ -12616,7 +12656,7 @@
             },
             {
              "node": "want",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -12640,7 +12680,7 @@
            ]
           },
           {
-           "orders": 2,
+           "orders": 1,
            "steps": [
             {
              "node": "root",
@@ -12666,7 +12706,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c3",
+             "choice": "ostrander_agent/people/c3",
              "label": "What does the bank really want from Varrow?",
              "outcome": "success",
              "check": "guile check, difficulty 14",
@@ -12679,7 +12719,7 @@
             },
             {
              "node": "want",
-             "choice": "ostrander_agent/pitch/c2",
+             "choice": "ostrander_agent/want/c2",
              "label": "Why not hire Hobb & Daughters? They do this already.",
              "outcome": "chosen",
              "sets": [
@@ -12715,7 +12755,7 @@
            ]
           },
           {
-           "orders": 2,
+           "orders": 1,
            "steps": [
             {
              "node": "root",
@@ -12741,7 +12781,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c3",
+             "choice": "ostrander_agent/people/c3",
              "label": "What does the bank really want from Varrow?",
              "outcome": "success",
              "check": "guile check, difficulty 14",
@@ -12754,7 +12794,7 @@
             },
             {
              "node": "want",
-             "choice": "ostrander_agent/pitch/c2",
+             "choice": "ostrander_agent/want/c2",
              "label": "Why not hire Hobb & Daughters? They do this already.",
              "outcome": "chosen",
              "sets": [
@@ -12790,7 +12830,7 @@
            ]
           },
           {
-           "orders": 2,
+           "orders": 1,
            "steps": [
             {
              "node": "root",
@@ -12816,7 +12856,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c3",
+             "choice": "ostrander_agent/people/c3",
              "label": "What does the bank really want from Varrow?",
              "outcome": "success",
              "check": "guile check, difficulty 14",
@@ -12829,7 +12869,7 @@
             },
             {
              "node": "want",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -12853,7 +12893,7 @@
            ]
           },
           {
-           "orders": 2,
+           "orders": 1,
            "steps": [
             {
              "node": "root",
@@ -12879,7 +12919,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c3",
+             "choice": "ostrander_agent/people/c3",
              "label": "What does the bank really want from Varrow?",
              "outcome": "success",
              "check": "guile check, difficulty 14",
@@ -12892,7 +12932,7 @@
             },
             {
              "node": "want",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -12916,7 +12956,7 @@
            ]
           },
           {
-           "orders": 2,
+           "orders": 1,
            "steps": [
             {
              "node": "root",
@@ -12954,7 +12994,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c3",
+             "choice": "ostrander_agent/people/c3",
              "label": "What does the bank really want from Varrow?",
              "outcome": "success",
              "check": "guile check, difficulty 14",
@@ -12967,7 +13007,7 @@
             },
             {
              "node": "want",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -12991,7 +13031,7 @@
            ]
           },
           {
-           "orders": 2,
+           "orders": 1,
            "steps": [
             {
              "node": "root",
@@ -13029,6 +13069,207 @@
             },
             {
              "node": "people",
+             "choice": "ostrander_agent/people/c3",
+             "label": "What does the bank really want from Varrow?",
+             "outcome": "success",
+             "check": "guile check, difficulty 14",
+             "sets": [
+              "vorn_slip"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 73
+            },
+            {
+             "node": "want",
+             "choice": "ostrander_agent/want/c4",
+             "label": "Let's talk terms.",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 83
+            },
+            {
+             "node": "terms",
+             "choice": "ostrander_agent/terms/c2",
+             "label": "We'll take your jobs case by case.",
+             "outcome": "chosen",
+             "result": "\"That's what most people say at first.\" She writes it down in a small book and leaves.",
+             "sets": [
+              "ostranders_open"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 238
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "ostrander_agent/root/c1",
+             "label": "Hear her out",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 186
+            },
+            {
+             "node": "pitch",
+             "choice": "ostrander_agent/pitch/c2",
+             "label": "Why not hire Hobb & Daughters? They do this already.",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_hobbs"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 65
+            },
+            {
+             "node": "hobbs",
+             "choice": "ostrander_agent/hobbs/c3",
+             "label": "What does the bank really want from Varrow?",
+             "outcome": "success",
+             "check": "guile check, difficulty 14",
+             "sets": [
+              "vorn_slip"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 73
+            },
+            {
+             "node": "want",
+             "choice": "ostrander_agent/want/c1",
+             "label": "What happens to the people you collect from?",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_people"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 58
+            },
+            {
+             "node": "people",
+             "choice": "ostrander_agent/people/c4",
+             "label": "Let's talk terms.",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 83
+            },
+            {
+             "node": "terms",
+             "choice": "ostrander_agent/terms/c1",
+             "label": "We'll work for the bank.",
+             "outcome": "chosen",
+             "result": "\"Good. You'll have your first job by the end of the week.\"",
+             "sets": [
+              "ostranders_open"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 232
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "ostrander_agent/root/c1",
+             "label": "Hear her out",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 186
+            },
+            {
+             "node": "pitch",
+             "choice": "ostrander_agent/pitch/c2",
+             "label": "Why not hire Hobb & Daughters? They do this already.",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_hobbs"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 65
+            },
+            {
+             "node": "hobbs",
+             "choice": "ostrander_agent/hobbs/c3",
+             "label": "What does the bank really want from Varrow?",
+             "outcome": "success",
+             "check": "guile check, difficulty 14",
+             "sets": [
+              "vorn_slip"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 73
+            },
+            {
+             "node": "want",
+             "choice": "ostrander_agent/want/c1",
+             "label": "What happens to the people you collect from?",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_people"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 58
+            },
+            {
+             "node": "people",
+             "choice": "ostrander_agent/people/c4",
+             "label": "Let's talk terms.",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 83
+            },
+            {
+             "node": "terms",
+             "choice": "ostrander_agent/terms/c2",
+             "label": "We'll take your jobs case by case.",
+             "outcome": "chosen",
+             "result": "\"That's what most people say at first.\" She writes it down in a small book and leaves.",
+             "sets": [
+              "ostranders_open"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 238
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "ostrander_agent/root/c1",
+             "label": "Hear her out",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 186
+            },
+            {
+             "node": "pitch",
              "choice": "ostrander_agent/pitch/c3",
              "label": "What does the bank really want from Varrow?",
              "outcome": "success",
@@ -13042,7 +13283,382 @@
             },
             {
              "node": "want",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want/c1",
+             "label": "What happens to the people you collect from?",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_people"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 58
+            },
+            {
+             "node": "people",
+             "choice": "ostrander_agent/people/c2",
+             "label": "Why not hire Hobb & Daughters? They do this already.",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_hobbs"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 65
+            },
+            {
+             "node": "hobbs",
+             "choice": "ostrander_agent/hobbs/c4",
+             "label": "Let's talk terms.",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 83
+            },
+            {
+             "node": "terms",
+             "choice": "ostrander_agent/terms/c1",
+             "label": "We'll work for the bank.",
+             "outcome": "chosen",
+             "result": "\"Good. You'll have your first job by the end of the week.\"",
+             "sets": [
+              "ostranders_open"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 232
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "ostrander_agent/root/c1",
+             "label": "Hear her out",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 186
+            },
+            {
+             "node": "pitch",
+             "choice": "ostrander_agent/pitch/c3",
+             "label": "What does the bank really want from Varrow?",
+             "outcome": "success",
+             "check": "guile check, difficulty 14",
+             "sets": [
+              "vorn_slip"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 73
+            },
+            {
+             "node": "want",
+             "choice": "ostrander_agent/want/c1",
+             "label": "What happens to the people you collect from?",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_people"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 58
+            },
+            {
+             "node": "people",
+             "choice": "ostrander_agent/people/c2",
+             "label": "Why not hire Hobb & Daughters? They do this already.",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_hobbs"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 65
+            },
+            {
+             "node": "hobbs",
+             "choice": "ostrander_agent/hobbs/c4",
+             "label": "Let's talk terms.",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 83
+            },
+            {
+             "node": "terms",
+             "choice": "ostrander_agent/terms/c2",
+             "label": "We'll take your jobs case by case.",
+             "outcome": "chosen",
+             "result": "\"That's what most people say at first.\" She writes it down in a small book and leaves.",
+             "sets": [
+              "ostranders_open"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 238
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "ostrander_agent/root/c1",
+             "label": "Hear her out",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 186
+            },
+            {
+             "node": "pitch",
+             "choice": "ostrander_agent/pitch/c3",
+             "label": "What does the bank really want from Varrow?",
+             "outcome": "success",
+             "check": "guile check, difficulty 14",
+             "sets": [
+              "vorn_slip"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 73
+            },
+            {
+             "node": "want",
+             "choice": "ostrander_agent/want/c1",
+             "label": "What happens to the people you collect from?",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_people"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 58
+            },
+            {
+             "node": "people",
+             "choice": "ostrander_agent/people/c4",
+             "label": "Let's talk terms.",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 83
+            },
+            {
+             "node": "terms",
+             "choice": "ostrander_agent/terms/c1",
+             "label": "We'll work for the bank.",
+             "outcome": "chosen",
+             "result": "\"Good. You'll have your first job by the end of the week.\"",
+             "sets": [
+              "ostranders_open"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 232
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "ostrander_agent/root/c1",
+             "label": "Hear her out",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 186
+            },
+            {
+             "node": "pitch",
+             "choice": "ostrander_agent/pitch/c3",
+             "label": "What does the bank really want from Varrow?",
+             "outcome": "success",
+             "check": "guile check, difficulty 14",
+             "sets": [
+              "vorn_slip"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 73
+            },
+            {
+             "node": "want",
+             "choice": "ostrander_agent/want/c1",
+             "label": "What happens to the people you collect from?",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_people"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 58
+            },
+            {
+             "node": "people",
+             "choice": "ostrander_agent/people/c4",
+             "label": "Let's talk terms.",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 83
+            },
+            {
+             "node": "terms",
+             "choice": "ostrander_agent/terms/c2",
+             "label": "We'll take your jobs case by case.",
+             "outcome": "chosen",
+             "result": "\"That's what most people say at first.\" She writes it down in a small book and leaves.",
+             "sets": [
+              "ostranders_open"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 238
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "ostrander_agent/root/c1",
+             "label": "Hear her out",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 186
+            },
+            {
+             "node": "pitch",
+             "choice": "ostrander_agent/pitch/c3",
+             "label": "What does the bank really want from Varrow?",
+             "outcome": "success",
+             "check": "guile check, difficulty 14",
+             "sets": [
+              "vorn_slip"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 73
+            },
+            {
+             "node": "want",
+             "choice": "ostrander_agent/want/c2",
+             "label": "Why not hire Hobb & Daughters? They do this already.",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_hobbs"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 65
+            },
+            {
+             "node": "hobbs",
+             "choice": "ostrander_agent/hobbs/c1",
+             "label": "What happens to the people you collect from?",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_people"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 58
+            },
+            {
+             "node": "people",
+             "choice": "ostrander_agent/people/c4",
+             "label": "Let's talk terms.",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 83
+            },
+            {
+             "node": "terms",
+             "choice": "ostrander_agent/terms/c1",
+             "label": "We'll work for the bank.",
+             "outcome": "chosen",
+             "result": "\"Good. You'll have your first job by the end of the week.\"",
+             "sets": [
+              "ostranders_open"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 232
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "ostrander_agent/root/c1",
+             "label": "Hear her out",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 186
+            },
+            {
+             "node": "pitch",
+             "choice": "ostrander_agent/pitch/c3",
+             "label": "What does the bank really want from Varrow?",
+             "outcome": "success",
+             "check": "guile check, difficulty 14",
+             "sets": [
+              "vorn_slip"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 73
+            },
+            {
+             "node": "want",
+             "choice": "ostrander_agent/want/c2",
+             "label": "Why not hire Hobb & Daughters? They do this already.",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_hobbs"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 65
+            },
+            {
+             "node": "hobbs",
+             "choice": "ostrander_agent/hobbs/c1",
+             "label": "What happens to the people you collect from?",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_people"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 58
+            },
+            {
+             "node": "people",
+             "choice": "ostrander_agent/people/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -13078,7 +13694,7 @@
          "routes": 8,
          "paths": [
           {
-           "orders": 2,
+           "orders": 1,
            "steps": [
             {
              "node": "root",
@@ -13104,7 +13720,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c2",
+             "choice": "ostrander_agent/people/c2",
              "label": "Why not hire Hobb & Daughters? They do this already.",
              "outcome": "chosen",
              "sets": [
@@ -13129,7 +13745,7 @@
             },
             {
              "node": "want",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -13151,7 +13767,7 @@
            ]
           },
           {
-           "orders": 2,
+           "orders": 1,
            "steps": [
             {
              "node": "root",
@@ -13177,7 +13793,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c3",
+             "choice": "ostrander_agent/people/c3",
              "label": "What does the bank really want from Varrow?",
              "outcome": "success",
              "check": "guile check, difficulty 14",
@@ -13190,7 +13806,7 @@
             },
             {
              "node": "want",
-             "choice": "ostrander_agent/pitch/c2",
+             "choice": "ostrander_agent/want/c2",
              "label": "Why not hire Hobb & Daughters? They do this already.",
              "outcome": "chosen",
              "sets": [
@@ -13224,7 +13840,7 @@
            ]
           },
           {
-           "orders": 2,
+           "orders": 1,
            "steps": [
             {
              "node": "root",
@@ -13250,7 +13866,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c3",
+             "choice": "ostrander_agent/people/c3",
              "label": "What does the bank really want from Varrow?",
              "outcome": "success",
              "check": "guile check, difficulty 14",
@@ -13263,7 +13879,7 @@
             },
             {
              "node": "want",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -13285,7 +13901,7 @@
            ]
           },
           {
-           "orders": 2,
+           "orders": 1,
            "steps": [
             {
              "node": "root",
@@ -13323,6 +13939,128 @@
             },
             {
              "node": "people",
+             "choice": "ostrander_agent/people/c3",
+             "label": "What does the bank really want from Varrow?",
+             "outcome": "success",
+             "check": "guile check, difficulty 14",
+             "sets": [
+              "vorn_slip"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 73
+            },
+            {
+             "node": "want",
+             "choice": "ostrander_agent/want/c4",
+             "label": "Let's talk terms.",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 83
+            },
+            {
+             "node": "terms",
+             "choice": "ostrander_agent/terms/c3",
+             "label": "Not today.",
+             "outcome": "chosen",
+             "result": "\"Suit yourself. You know where Quay Street is.\"",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 244
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "ostrander_agent/root/c1",
+             "label": "Hear her out",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 186
+            },
+            {
+             "node": "pitch",
+             "choice": "ostrander_agent/pitch/c2",
+             "label": "Why not hire Hobb & Daughters? They do this already.",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_hobbs"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 65
+            },
+            {
+             "node": "hobbs",
+             "choice": "ostrander_agent/hobbs/c3",
+             "label": "What does the bank really want from Varrow?",
+             "outcome": "success",
+             "check": "guile check, difficulty 14",
+             "sets": [
+              "vorn_slip"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 73
+            },
+            {
+             "node": "want",
+             "choice": "ostrander_agent/want/c1",
+             "label": "What happens to the people you collect from?",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_people"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 58
+            },
+            {
+             "node": "people",
+             "choice": "ostrander_agent/people/c4",
+             "label": "Let's talk terms.",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 83
+            },
+            {
+             "node": "terms",
+             "choice": "ostrander_agent/terms/c3",
+             "label": "Not today.",
+             "outcome": "chosen",
+             "result": "\"Suit yourself. You know where Quay Street is.\"",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 244
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "ostrander_agent/root/c1",
+             "label": "Hear her out",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 186
+            },
+            {
+             "node": "pitch",
              "choice": "ostrander_agent/pitch/c3",
              "label": "What does the bank really want from Varrow?",
              "outcome": "success",
@@ -13336,7 +14074,165 @@
             },
             {
              "node": "want",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want/c1",
+             "label": "What happens to the people you collect from?",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_people"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 58
+            },
+            {
+             "node": "people",
+             "choice": "ostrander_agent/people/c2",
+             "label": "Why not hire Hobb & Daughters? They do this already.",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_hobbs"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 65
+            },
+            {
+             "node": "hobbs",
+             "choice": "ostrander_agent/hobbs/c4",
+             "label": "Let's talk terms.",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 83
+            },
+            {
+             "node": "terms",
+             "choice": "ostrander_agent/terms/c3",
+             "label": "Not today.",
+             "outcome": "chosen",
+             "result": "\"Suit yourself. You know where Quay Street is.\"",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 244
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "ostrander_agent/root/c1",
+             "label": "Hear her out",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 186
+            },
+            {
+             "node": "pitch",
+             "choice": "ostrander_agent/pitch/c3",
+             "label": "What does the bank really want from Varrow?",
+             "outcome": "success",
+             "check": "guile check, difficulty 14",
+             "sets": [
+              "vorn_slip"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 73
+            },
+            {
+             "node": "want",
+             "choice": "ostrander_agent/want/c1",
+             "label": "What happens to the people you collect from?",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_people"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 58
+            },
+            {
+             "node": "people",
+             "choice": "ostrander_agent/people/c4",
+             "label": "Let's talk terms.",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 83
+            },
+            {
+             "node": "terms",
+             "choice": "ostrander_agent/terms/c3",
+             "label": "Not today.",
+             "outcome": "chosen",
+             "result": "\"Suit yourself. You know where Quay Street is.\"",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 244
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "ostrander_agent/root/c1",
+             "label": "Hear her out",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 186
+            },
+            {
+             "node": "pitch",
+             "choice": "ostrander_agent/pitch/c3",
+             "label": "What does the bank really want from Varrow?",
+             "outcome": "success",
+             "check": "guile check, difficulty 14",
+             "sets": [
+              "vorn_slip"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 73
+            },
+            {
+             "node": "want",
+             "choice": "ostrander_agent/want/c2",
+             "label": "Why not hire Hobb & Daughters? They do this already.",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_hobbs"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 65
+            },
+            {
+             "node": "hobbs",
+             "choice": "ostrander_agent/hobbs/c1",
+             "label": "What happens to the people you collect from?",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_people"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 58
+            },
+            {
+             "node": "people",
+             "choice": "ostrander_agent/people/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -13371,7 +14267,7 @@
          "routes": 16,
          "paths": [
           {
-           "orders": 2,
+           "orders": 1,
            "steps": [
             {
              "node": "root",
@@ -13397,7 +14293,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c2",
+             "choice": "ostrander_agent/people/c2",
              "label": "Why not hire Hobb & Daughters? They do this already.",
              "outcome": "chosen",
              "sets": [
@@ -13422,7 +14318,7 @@
             },
             {
              "node": "want_fail",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want_fail/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -13446,7 +14342,7 @@
            ]
           },
           {
-           "orders": 2,
+           "orders": 1,
            "steps": [
             {
              "node": "root",
@@ -13472,7 +14368,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c2",
+             "choice": "ostrander_agent/people/c2",
              "label": "Why not hire Hobb & Daughters? They do this already.",
              "outcome": "chosen",
              "sets": [
@@ -13497,7 +14393,7 @@
             },
             {
              "node": "want_fail",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want_fail/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -13521,7 +14417,7 @@
            ]
           },
           {
-           "orders": 2,
+           "orders": 1,
            "steps": [
             {
              "node": "root",
@@ -13547,7 +14443,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c3",
+             "choice": "ostrander_agent/people/c3",
              "label": "What does the bank really want from Varrow?",
              "outcome": "failure",
              "check": "guile check, difficulty 14",
@@ -13560,7 +14456,7 @@
             },
             {
              "node": "want_fail",
-             "choice": "ostrander_agent/pitch/c2",
+             "choice": "ostrander_agent/want_fail/c2",
              "label": "Why not hire Hobb & Daughters? They do this already.",
              "outcome": "chosen",
              "sets": [
@@ -13596,7 +14492,7 @@
            ]
           },
           {
-           "orders": 2,
+           "orders": 1,
            "steps": [
             {
              "node": "root",
@@ -13622,7 +14518,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c3",
+             "choice": "ostrander_agent/people/c3",
              "label": "What does the bank really want from Varrow?",
              "outcome": "failure",
              "check": "guile check, difficulty 14",
@@ -13635,7 +14531,7 @@
             },
             {
              "node": "want_fail",
-             "choice": "ostrander_agent/pitch/c2",
+             "choice": "ostrander_agent/want_fail/c2",
              "label": "Why not hire Hobb & Daughters? They do this already.",
              "outcome": "chosen",
              "sets": [
@@ -13671,7 +14567,7 @@
            ]
           },
           {
-           "orders": 2,
+           "orders": 1,
            "steps": [
             {
              "node": "root",
@@ -13697,7 +14593,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c3",
+             "choice": "ostrander_agent/people/c3",
              "label": "What does the bank really want from Varrow?",
              "outcome": "failure",
              "check": "guile check, difficulty 14",
@@ -13710,7 +14606,7 @@
             },
             {
              "node": "want_fail",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want_fail/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -13734,7 +14630,7 @@
            ]
           },
           {
-           "orders": 2,
+           "orders": 1,
            "steps": [
             {
              "node": "root",
@@ -13760,7 +14656,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c3",
+             "choice": "ostrander_agent/people/c3",
              "label": "What does the bank really want from Varrow?",
              "outcome": "failure",
              "check": "guile check, difficulty 14",
@@ -13773,7 +14669,7 @@
             },
             {
              "node": "want_fail",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want_fail/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -13797,7 +14693,7 @@
            ]
           },
           {
-           "orders": 2,
+           "orders": 1,
            "steps": [
             {
              "node": "root",
@@ -13835,7 +14731,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c3",
+             "choice": "ostrander_agent/people/c3",
              "label": "What does the bank really want from Varrow?",
              "outcome": "failure",
              "check": "guile check, difficulty 14",
@@ -13848,7 +14744,7 @@
             },
             {
              "node": "want_fail",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want_fail/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -13872,7 +14768,7 @@
            ]
           },
           {
-           "orders": 2,
+           "orders": 1,
            "steps": [
             {
              "node": "root",
@@ -13910,6 +14806,207 @@
             },
             {
              "node": "people",
+             "choice": "ostrander_agent/people/c3",
+             "label": "What does the bank really want from Varrow?",
+             "outcome": "failure",
+             "check": "guile check, difficulty 14",
+             "sets": [
+              "vorn_q_want"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 73
+            },
+            {
+             "node": "want_fail",
+             "choice": "ostrander_agent/want_fail/c4",
+             "label": "Let's talk terms.",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 83
+            },
+            {
+             "node": "terms",
+             "choice": "ostrander_agent/terms/c2",
+             "label": "We'll take your jobs case by case.",
+             "outcome": "chosen",
+             "result": "\"That's what most people say at first.\" She writes it down in a small book and leaves.",
+             "sets": [
+              "ostranders_open"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 238
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "ostrander_agent/root/c1",
+             "label": "Hear her out",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 186
+            },
+            {
+             "node": "pitch",
+             "choice": "ostrander_agent/pitch/c2",
+             "label": "Why not hire Hobb & Daughters? They do this already.",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_hobbs"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 65
+            },
+            {
+             "node": "hobbs",
+             "choice": "ostrander_agent/hobbs/c3",
+             "label": "What does the bank really want from Varrow?",
+             "outcome": "failure",
+             "check": "guile check, difficulty 14",
+             "sets": [
+              "vorn_q_want"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 73
+            },
+            {
+             "node": "want_fail",
+             "choice": "ostrander_agent/want_fail/c1",
+             "label": "What happens to the people you collect from?",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_people"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 58
+            },
+            {
+             "node": "people",
+             "choice": "ostrander_agent/people/c4",
+             "label": "Let's talk terms.",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 83
+            },
+            {
+             "node": "terms",
+             "choice": "ostrander_agent/terms/c1",
+             "label": "We'll work for the bank.",
+             "outcome": "chosen",
+             "result": "\"Good. You'll have your first job by the end of the week.\"",
+             "sets": [
+              "ostranders_open"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 232
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "ostrander_agent/root/c1",
+             "label": "Hear her out",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 186
+            },
+            {
+             "node": "pitch",
+             "choice": "ostrander_agent/pitch/c2",
+             "label": "Why not hire Hobb & Daughters? They do this already.",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_hobbs"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 65
+            },
+            {
+             "node": "hobbs",
+             "choice": "ostrander_agent/hobbs/c3",
+             "label": "What does the bank really want from Varrow?",
+             "outcome": "failure",
+             "check": "guile check, difficulty 14",
+             "sets": [
+              "vorn_q_want"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 73
+            },
+            {
+             "node": "want_fail",
+             "choice": "ostrander_agent/want_fail/c1",
+             "label": "What happens to the people you collect from?",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_people"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 58
+            },
+            {
+             "node": "people",
+             "choice": "ostrander_agent/people/c4",
+             "label": "Let's talk terms.",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 83
+            },
+            {
+             "node": "terms",
+             "choice": "ostrander_agent/terms/c2",
+             "label": "We'll take your jobs case by case.",
+             "outcome": "chosen",
+             "result": "\"That's what most people say at first.\" She writes it down in a small book and leaves.",
+             "sets": [
+              "ostranders_open"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 238
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "ostrander_agent/root/c1",
+             "label": "Hear her out",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 186
+            },
+            {
+             "node": "pitch",
              "choice": "ostrander_agent/pitch/c3",
              "label": "What does the bank really want from Varrow?",
              "outcome": "failure",
@@ -13923,7 +15020,382 @@
             },
             {
              "node": "want_fail",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want_fail/c1",
+             "label": "What happens to the people you collect from?",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_people"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 58
+            },
+            {
+             "node": "people",
+             "choice": "ostrander_agent/people/c2",
+             "label": "Why not hire Hobb & Daughters? They do this already.",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_hobbs"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 65
+            },
+            {
+             "node": "hobbs",
+             "choice": "ostrander_agent/hobbs/c4",
+             "label": "Let's talk terms.",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 83
+            },
+            {
+             "node": "terms",
+             "choice": "ostrander_agent/terms/c1",
+             "label": "We'll work for the bank.",
+             "outcome": "chosen",
+             "result": "\"Good. You'll have your first job by the end of the week.\"",
+             "sets": [
+              "ostranders_open"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 232
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "ostrander_agent/root/c1",
+             "label": "Hear her out",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 186
+            },
+            {
+             "node": "pitch",
+             "choice": "ostrander_agent/pitch/c3",
+             "label": "What does the bank really want from Varrow?",
+             "outcome": "failure",
+             "check": "guile check, difficulty 14",
+             "sets": [
+              "vorn_q_want"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 73
+            },
+            {
+             "node": "want_fail",
+             "choice": "ostrander_agent/want_fail/c1",
+             "label": "What happens to the people you collect from?",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_people"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 58
+            },
+            {
+             "node": "people",
+             "choice": "ostrander_agent/people/c2",
+             "label": "Why not hire Hobb & Daughters? They do this already.",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_hobbs"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 65
+            },
+            {
+             "node": "hobbs",
+             "choice": "ostrander_agent/hobbs/c4",
+             "label": "Let's talk terms.",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 83
+            },
+            {
+             "node": "terms",
+             "choice": "ostrander_agent/terms/c2",
+             "label": "We'll take your jobs case by case.",
+             "outcome": "chosen",
+             "result": "\"That's what most people say at first.\" She writes it down in a small book and leaves.",
+             "sets": [
+              "ostranders_open"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 238
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "ostrander_agent/root/c1",
+             "label": "Hear her out",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 186
+            },
+            {
+             "node": "pitch",
+             "choice": "ostrander_agent/pitch/c3",
+             "label": "What does the bank really want from Varrow?",
+             "outcome": "failure",
+             "check": "guile check, difficulty 14",
+             "sets": [
+              "vorn_q_want"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 73
+            },
+            {
+             "node": "want_fail",
+             "choice": "ostrander_agent/want_fail/c1",
+             "label": "What happens to the people you collect from?",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_people"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 58
+            },
+            {
+             "node": "people",
+             "choice": "ostrander_agent/people/c4",
+             "label": "Let's talk terms.",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 83
+            },
+            {
+             "node": "terms",
+             "choice": "ostrander_agent/terms/c1",
+             "label": "We'll work for the bank.",
+             "outcome": "chosen",
+             "result": "\"Good. You'll have your first job by the end of the week.\"",
+             "sets": [
+              "ostranders_open"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 232
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "ostrander_agent/root/c1",
+             "label": "Hear her out",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 186
+            },
+            {
+             "node": "pitch",
+             "choice": "ostrander_agent/pitch/c3",
+             "label": "What does the bank really want from Varrow?",
+             "outcome": "failure",
+             "check": "guile check, difficulty 14",
+             "sets": [
+              "vorn_q_want"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 73
+            },
+            {
+             "node": "want_fail",
+             "choice": "ostrander_agent/want_fail/c1",
+             "label": "What happens to the people you collect from?",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_people"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 58
+            },
+            {
+             "node": "people",
+             "choice": "ostrander_agent/people/c4",
+             "label": "Let's talk terms.",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 83
+            },
+            {
+             "node": "terms",
+             "choice": "ostrander_agent/terms/c2",
+             "label": "We'll take your jobs case by case.",
+             "outcome": "chosen",
+             "result": "\"That's what most people say at first.\" She writes it down in a small book and leaves.",
+             "sets": [
+              "ostranders_open"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 238
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "ostrander_agent/root/c1",
+             "label": "Hear her out",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 186
+            },
+            {
+             "node": "pitch",
+             "choice": "ostrander_agent/pitch/c3",
+             "label": "What does the bank really want from Varrow?",
+             "outcome": "failure",
+             "check": "guile check, difficulty 14",
+             "sets": [
+              "vorn_q_want"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 73
+            },
+            {
+             "node": "want_fail",
+             "choice": "ostrander_agent/want_fail/c2",
+             "label": "Why not hire Hobb & Daughters? They do this already.",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_hobbs"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 65
+            },
+            {
+             "node": "hobbs",
+             "choice": "ostrander_agent/hobbs/c1",
+             "label": "What happens to the people you collect from?",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_people"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 58
+            },
+            {
+             "node": "people",
+             "choice": "ostrander_agent/people/c4",
+             "label": "Let's talk terms.",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 83
+            },
+            {
+             "node": "terms",
+             "choice": "ostrander_agent/terms/c1",
+             "label": "We'll work for the bank.",
+             "outcome": "chosen",
+             "result": "\"Good. You'll have your first job by the end of the week.\"",
+             "sets": [
+              "ostranders_open"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 232
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "ostrander_agent/root/c1",
+             "label": "Hear her out",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 186
+            },
+            {
+             "node": "pitch",
+             "choice": "ostrander_agent/pitch/c3",
+             "label": "What does the bank really want from Varrow?",
+             "outcome": "failure",
+             "check": "guile check, difficulty 14",
+             "sets": [
+              "vorn_q_want"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 73
+            },
+            {
+             "node": "want_fail",
+             "choice": "ostrander_agent/want_fail/c2",
+             "label": "Why not hire Hobb & Daughters? They do this already.",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_hobbs"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 65
+            },
+            {
+             "node": "hobbs",
+             "choice": "ostrander_agent/hobbs/c1",
+             "label": "What happens to the people you collect from?",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_people"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 58
+            },
+            {
+             "node": "people",
+             "choice": "ostrander_agent/people/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -13959,7 +15431,7 @@
          "routes": 8,
          "paths": [
           {
-           "orders": 2,
+           "orders": 1,
            "steps": [
             {
              "node": "root",
@@ -13985,7 +15457,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c2",
+             "choice": "ostrander_agent/people/c2",
              "label": "Why not hire Hobb & Daughters? They do this already.",
              "outcome": "chosen",
              "sets": [
@@ -14010,7 +15482,7 @@
             },
             {
              "node": "want_fail",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want_fail/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -14032,7 +15504,7 @@
            ]
           },
           {
-           "orders": 2,
+           "orders": 1,
            "steps": [
             {
              "node": "root",
@@ -14058,7 +15530,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c3",
+             "choice": "ostrander_agent/people/c3",
              "label": "What does the bank really want from Varrow?",
              "outcome": "failure",
              "check": "guile check, difficulty 14",
@@ -14071,7 +15543,7 @@
             },
             {
              "node": "want_fail",
-             "choice": "ostrander_agent/pitch/c2",
+             "choice": "ostrander_agent/want_fail/c2",
              "label": "Why not hire Hobb & Daughters? They do this already.",
              "outcome": "chosen",
              "sets": [
@@ -14105,7 +15577,7 @@
            ]
           },
           {
-           "orders": 2,
+           "orders": 1,
            "steps": [
             {
              "node": "root",
@@ -14131,7 +15603,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c3",
+             "choice": "ostrander_agent/people/c3",
              "label": "What does the bank really want from Varrow?",
              "outcome": "failure",
              "check": "guile check, difficulty 14",
@@ -14144,7 +15616,7 @@
             },
             {
              "node": "want_fail",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want_fail/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -14166,7 +15638,7 @@
            ]
           },
           {
-           "orders": 2,
+           "orders": 1,
            "steps": [
             {
              "node": "root",
@@ -14204,6 +15676,128 @@
             },
             {
              "node": "people",
+             "choice": "ostrander_agent/people/c3",
+             "label": "What does the bank really want from Varrow?",
+             "outcome": "failure",
+             "check": "guile check, difficulty 14",
+             "sets": [
+              "vorn_q_want"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 73
+            },
+            {
+             "node": "want_fail",
+             "choice": "ostrander_agent/want_fail/c4",
+             "label": "Let's talk terms.",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 83
+            },
+            {
+             "node": "terms",
+             "choice": "ostrander_agent/terms/c3",
+             "label": "Not today.",
+             "outcome": "chosen",
+             "result": "\"Suit yourself. You know where Quay Street is.\"",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 244
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "ostrander_agent/root/c1",
+             "label": "Hear her out",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 186
+            },
+            {
+             "node": "pitch",
+             "choice": "ostrander_agent/pitch/c2",
+             "label": "Why not hire Hobb & Daughters? They do this already.",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_hobbs"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 65
+            },
+            {
+             "node": "hobbs",
+             "choice": "ostrander_agent/hobbs/c3",
+             "label": "What does the bank really want from Varrow?",
+             "outcome": "failure",
+             "check": "guile check, difficulty 14",
+             "sets": [
+              "vorn_q_want"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 73
+            },
+            {
+             "node": "want_fail",
+             "choice": "ostrander_agent/want_fail/c1",
+             "label": "What happens to the people you collect from?",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_people"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 58
+            },
+            {
+             "node": "people",
+             "choice": "ostrander_agent/people/c4",
+             "label": "Let's talk terms.",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 83
+            },
+            {
+             "node": "terms",
+             "choice": "ostrander_agent/terms/c3",
+             "label": "Not today.",
+             "outcome": "chosen",
+             "result": "\"Suit yourself. You know where Quay Street is.\"",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 244
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "ostrander_agent/root/c1",
+             "label": "Hear her out",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 186
+            },
+            {
+             "node": "pitch",
              "choice": "ostrander_agent/pitch/c3",
              "label": "What does the bank really want from Varrow?",
              "outcome": "failure",
@@ -14217,7 +15811,165 @@
             },
             {
              "node": "want_fail",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want_fail/c1",
+             "label": "What happens to the people you collect from?",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_people"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 58
+            },
+            {
+             "node": "people",
+             "choice": "ostrander_agent/people/c2",
+             "label": "Why not hire Hobb & Daughters? They do this already.",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_hobbs"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 65
+            },
+            {
+             "node": "hobbs",
+             "choice": "ostrander_agent/hobbs/c4",
+             "label": "Let's talk terms.",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 83
+            },
+            {
+             "node": "terms",
+             "choice": "ostrander_agent/terms/c3",
+             "label": "Not today.",
+             "outcome": "chosen",
+             "result": "\"Suit yourself. You know where Quay Street is.\"",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 244
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "ostrander_agent/root/c1",
+             "label": "Hear her out",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 186
+            },
+            {
+             "node": "pitch",
+             "choice": "ostrander_agent/pitch/c3",
+             "label": "What does the bank really want from Varrow?",
+             "outcome": "failure",
+             "check": "guile check, difficulty 14",
+             "sets": [
+              "vorn_q_want"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 73
+            },
+            {
+             "node": "want_fail",
+             "choice": "ostrander_agent/want_fail/c1",
+             "label": "What happens to the people you collect from?",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_people"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 58
+            },
+            {
+             "node": "people",
+             "choice": "ostrander_agent/people/c4",
+             "label": "Let's talk terms.",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 83
+            },
+            {
+             "node": "terms",
+             "choice": "ostrander_agent/terms/c3",
+             "label": "Not today.",
+             "outcome": "chosen",
+             "result": "\"Suit yourself. You know where Quay Street is.\"",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 244
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "ostrander_agent/root/c1",
+             "label": "Hear her out",
+             "outcome": "chosen",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 186
+            },
+            {
+             "node": "pitch",
+             "choice": "ostrander_agent/pitch/c3",
+             "label": "What does the bank really want from Varrow?",
+             "outcome": "failure",
+             "check": "guile check, difficulty 14",
+             "sets": [
+              "vorn_q_want"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 73
+            },
+            {
+             "node": "want_fail",
+             "choice": "ostrander_agent/want_fail/c2",
+             "label": "Why not hire Hobb & Daughters? They do this already.",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_hobbs"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 65
+            },
+            {
+             "node": "hobbs",
+             "choice": "ostrander_agent/hobbs/c1",
+             "label": "What happens to the people you collect from?",
+             "outcome": "chosen",
+             "sets": [
+              "vorn_q_people"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 58
+            },
+            {
+             "node": "people",
+             "choice": "ostrander_agent/people/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -14277,7 +16029,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c2",
+             "choice": "ostrander_agent/people/c2",
              "label": "Why not hire Hobb & Daughters? They do this already.",
              "outcome": "chosen",
              "sets": [
@@ -14339,7 +16091,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c2",
+             "choice": "ostrander_agent/people/c2",
              "label": "Why not hire Hobb & Daughters? They do this already.",
              "outcome": "chosen",
              "sets": [
@@ -14401,7 +16153,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/people/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -14451,7 +16203,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/people/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -14513,7 +16265,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/people/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -14575,7 +16327,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/people/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -14636,7 +16388,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c2",
+             "choice": "ostrander_agent/people/c2",
              "label": "Why not hire Hobb & Daughters? They do this already.",
              "outcome": "chosen",
              "sets": [
@@ -14696,7 +16448,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/people/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -14756,7 +16508,7 @@
             },
             {
              "node": "people",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/people/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -14829,7 +16581,7 @@
             },
             {
              "node": "want",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -14892,7 +16644,7 @@
             },
             {
              "node": "want",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -14943,7 +16695,7 @@
             },
             {
              "node": "want",
-             "choice": "ostrander_agent/pitch/c2",
+             "choice": "ostrander_agent/want/c2",
              "label": "Why not hire Hobb & Daughters? They do this already.",
              "outcome": "chosen",
              "sets": [
@@ -15006,7 +16758,7 @@
             },
             {
              "node": "want",
-             "choice": "ostrander_agent/pitch/c2",
+             "choice": "ostrander_agent/want/c2",
              "label": "Why not hire Hobb & Daughters? They do this already.",
              "outcome": "chosen",
              "sets": [
@@ -15069,7 +16821,7 @@
             },
             {
              "node": "want",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -15120,7 +16872,7 @@
             },
             {
              "node": "want",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -15194,7 +16946,7 @@
             },
             {
              "node": "want",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -15243,7 +16995,7 @@
             },
             {
              "node": "want",
-             "choice": "ostrander_agent/pitch/c2",
+             "choice": "ostrander_agent/want/c2",
              "label": "Why not hire Hobb & Daughters? They do this already.",
              "outcome": "chosen",
              "sets": [
@@ -15304,7 +17056,7 @@
             },
             {
              "node": "want",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -15377,7 +17129,7 @@
             },
             {
              "node": "want_fail",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want_fail/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -15440,7 +17192,7 @@
             },
             {
              "node": "want_fail",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want_fail/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -15491,7 +17243,7 @@
             },
             {
              "node": "want_fail",
-             "choice": "ostrander_agent/pitch/c2",
+             "choice": "ostrander_agent/want_fail/c2",
              "label": "Why not hire Hobb & Daughters? They do this already.",
              "outcome": "chosen",
              "sets": [
@@ -15554,7 +17306,7 @@
             },
             {
              "node": "want_fail",
-             "choice": "ostrander_agent/pitch/c2",
+             "choice": "ostrander_agent/want_fail/c2",
              "label": "Why not hire Hobb & Daughters? They do this already.",
              "outcome": "chosen",
              "sets": [
@@ -15617,7 +17369,7 @@
             },
             {
              "node": "want_fail",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want_fail/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -15668,7 +17420,7 @@
             },
             {
              "node": "want_fail",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want_fail/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -15742,7 +17494,7 @@
             },
             {
              "node": "want_fail",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want_fail/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -15791,7 +17543,7 @@
             },
             {
              "node": "want_fail",
-             "choice": "ostrander_agent/pitch/c2",
+             "choice": "ostrander_agent/want_fail/c2",
              "label": "Why not hire Hobb & Daughters? They do this already.",
              "outcome": "chosen",
              "sets": [
@@ -15852,7 +17604,7 @@
             },
             {
              "node": "want_fail",
-             "choice": "ostrander_agent/pitch/c4",
+             "choice": "ostrander_agent/want_fail/c4",
              "label": "Let's talk terms.",
              "outcome": "chosen",
              "sets": [],
@@ -16524,190 +18276,80 @@
      "state": {
       "ostranders_open": true,
       "vorn_q_people": true,
-      "vorn_slip": true
-     },
-     "routes": 80,
-     "seen": 19,
-     "examples": [
-      [
-       "ostrander_agent#1",
-       "vorn_board: does not fire",
-       "bank_offer: not drawn"
-      ],
-      [
-       "ostrander_agent#1",
-       "vorn_board: does not fire",
-       "bank_offer: not drawn"
-      ],
-      [
-       "ostrander_agent#1",
-       "vorn_board: does not fire",
-       "bank_offer: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_q_people": true,
       "vorn_slip": true,
-      "bank_paid_loan": true
-     },
-     "routes": 80,
-     "seen": 1,
-     "examples": [
-      [
-       "ostrander_agent#1",
-       "vorn_board: does not fire",
-       "bank_offer#1"
-      ],
-      [
-       "ostrander_agent#1",
-       "vorn_board: does not fire",
-       "bank_offer#1"
-      ],
-      [
-       "ostrander_agent#1",
-       "vorn_board: does not fire",
-       "bank_offer#1"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_q_people": true,
-      "vorn_slip": true,
-      "bank_paid_loan": false
-     },
-     "routes": 80,
-     "seen": 18,
-     "examples": [
-      [
-       "ostrander_agent#1",
-       "vorn_board: does not fire",
-       "bank_offer#2"
-      ],
-      [
-       "ostrander_agent#1",
-       "vorn_board: does not fire",
-       "bank_offer#2"
-      ],
-      [
-       "ostrander_agent#1",
-       "vorn_board: does not fire",
-       "bank_offer#2"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_q_people": true,
-      "vorn_slip": true,
-      "vorn_told": true,
-      "vorn_honest": false
-     },
-     "routes": 16,
-     "seen": 1,
-     "examples": [
-      [
-       "ostrander_agent#1",
-       "vorn_board#1",
-       "bank_offer: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_q_people": true,
-      "vorn_slip": true,
-      "vorn_told": true,
-      "vorn_honest": false,
-      "bank_paid_loan": true
-     },
-     "routes": 16,
-     "seen": 0,
-     "examples": [
-      [
-       "ostrander_agent#1",
-       "vorn_board#1",
-       "bank_offer#1"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_q_people": true,
-      "vorn_slip": true,
-      "vorn_told": true,
-      "vorn_honest": false,
-      "bank_paid_loan": false
-     },
-     "routes": 16,
-     "seen": 1,
-     "examples": [
-      [
-       "ostrander_agent#1",
-       "vorn_board#1",
-       "bank_offer#2"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_q_people": true,
-      "vorn_slip": true,
+      "bank_paid_loan": false,
       "vorn_told": false,
       "vorn_honest": false
      },
-     "routes": 48,
-     "seen": 16,
-     "examples": [
-      [
-       "ostrander_agent#1",
-       "vorn_board#2",
-       "bank_offer: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_q_people": true,
-      "vorn_slip": true,
-      "vorn_told": false,
-      "vorn_honest": false,
-      "bank_paid_loan": true
-     },
-     "routes": 48,
-     "seen": 1,
-     "examples": [
-      [
-       "ostrander_agent#1",
-       "vorn_board#2",
-       "bank_offer#1"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_q_people": true,
-      "vorn_slip": true,
-      "vorn_told": false,
-      "vorn_honest": false,
-      "bank_paid_loan": false
-     },
-     "routes": 48,
+     "routes": 256,
      "seen": 15,
      "examples": [
       [
        "ostrander_agent#1",
-       "vorn_board#2",
+       "vorn_board: does not fire",
+       "bank_offer: not drawn"
+      ],
+      [
+       "ostrander_agent#1",
+       "vorn_board: does not fire",
+       "bank_offer: not drawn"
+      ],
+      [
+       "ostrander_agent#1",
+       "vorn_board: does not fire",
+       "bank_offer: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "ostranders_open": true,
+      "vorn_q_people": true,
+      "vorn_slip": true,
+      "bank_paid_loan": true,
+      "vorn_told": false,
+      "vorn_honest": false
+     },
+     "routes": 128,
+     "seen": 1,
+     "examples": [
+      [
+       "ostrander_agent#1",
+       "vorn_board: does not fire",
+       "bank_offer#1"
+      ],
+      [
+       "ostrander_agent#1",
+       "vorn_board: does not fire",
+       "bank_offer#1"
+      ],
+      [
+       "ostrander_agent#1",
+       "vorn_board: does not fire",
+       "bank_offer#1"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "ostranders_open": true,
+      "vorn_q_people": true,
+      "vorn_slip": true,
+      "vorn_told": true,
+      "vorn_honest": false,
+      "bank_paid_loan": false
+     },
+     "routes": 32,
+     "seen": 1,
+     "examples": [
+      [
+       "ostrander_agent#1",
+       "vorn_board#1",
+       "bank_offer: not drawn"
+      ],
+      [
+       "ostrander_agent#1",
+       "vorn_board#1",
        "bank_offer#2"
       ]
      ]
@@ -16717,16 +18359,41 @@
       "ostranders_open": true,
       "vorn_q_people": true,
       "vorn_slip": true,
-      "vorn_honest": true,
-      "vorn_told": false
+      "vorn_told": true,
+      "vorn_honest": false,
+      "bank_paid_loan": true
      },
      "routes": 16,
+     "seen": 0,
+     "examples": [
+      [
+       "ostrander_agent#1",
+       "vorn_board#1",
+       "bank_offer#1"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "ostranders_open": true,
+      "vorn_q_people": true,
+      "vorn_slip": true,
+      "vorn_honest": true,
+      "vorn_told": false,
+      "bank_paid_loan": false
+     },
+     "routes": 32,
      "seen": 2,
      "examples": [
       [
        "ostrander_agent#1",
        "vorn_board#3",
        "bank_offer: not drawn"
+      ],
+      [
+       "ostrander_agent#1",
+       "vorn_board#3",
+       "bank_offer#2"
       ]
      ]
     },
@@ -16751,202 +18418,125 @@
     },
     {
      "state": {
-      "ostranders_open": true,
+      "vorn_q_people": true,
+      "vorn_slip": true,
+      "ostranders_open": false,
+      "bank_paid_loan": false,
+      "vorn_told": false,
+      "vorn_honest": false
+     },
+     "routes": 128,
+     "seen": 4,
+     "examples": [
+      [
+       "ostrander_agent#2",
+       "vorn_board: does not fire",
+       "bank_offer: not drawn"
+      ],
+      [
+       "ostrander_agent#2",
+       "vorn_board: does not fire",
+       "bank_offer: not drawn"
+      ],
+      [
+       "ostrander_agent#2",
+       "vorn_board: does not fire",
+       "bank_offer: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "vorn_q_people": true,
+      "vorn_slip": true,
+      "bank_paid_loan": true,
+      "ostranders_open": false,
+      "vorn_told": false,
+      "vorn_honest": false
+     },
+     "routes": 64,
+     "seen": 0,
+     "examples": [
+      [
+       "ostrander_agent#2",
+       "vorn_board: does not fire",
+       "bank_offer#1"
+      ],
+      [
+       "ostrander_agent#2",
+       "vorn_board: does not fire",
+       "bank_offer#1"
+      ],
+      [
+       "ostrander_agent#2",
+       "vorn_board: does not fire",
+       "bank_offer#1"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "vorn_q_people": true,
+      "vorn_slip": true,
+      "vorn_told": true,
+      "vorn_honest": false,
+      "ostranders_open": false,
+      "bank_paid_loan": false
+     },
+     "routes": 16,
+     "seen": 0,
+     "examples": [
+      [
+       "ostrander_agent#2",
+       "vorn_board#1",
+       "bank_offer: not drawn"
+      ],
+      [
+       "ostrander_agent#2",
+       "vorn_board#1",
+       "bank_offer#2"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "vorn_q_people": true,
+      "vorn_slip": true,
+      "vorn_told": true,
+      "vorn_honest": false,
+      "bank_paid_loan": true,
+      "ostranders_open": false
+     },
+     "routes": 8,
+     "seen": 0,
+     "examples": [
+      [
+       "ostrander_agent#2",
+       "vorn_board#1",
+       "bank_offer#1"
+      ]
+     ]
+    },
+    {
+     "state": {
       "vorn_q_people": true,
       "vorn_slip": true,
       "vorn_honest": true,
       "vorn_told": false,
+      "ostranders_open": false,
       "bank_paid_loan": false
      },
      "routes": 16,
      "seen": 2,
      "examples": [
       [
-       "ostrander_agent#1",
+       "ostrander_agent#2",
        "vorn_board#3",
-       "bank_offer#2"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_q_people": true,
-      "vorn_slip": true
-     },
-     "routes": 40,
-     "seen": 25,
-     "examples": [
-      [
-       "ostrander_agent#2",
-       "vorn_board: does not fire",
        "bank_offer: not drawn"
       ],
       [
        "ostrander_agent#2",
-       "vorn_board: does not fire",
-       "bank_offer: not drawn"
-      ],
-      [
-       "ostrander_agent#2",
-       "vorn_board: does not fire",
-       "bank_offer: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_q_people": true,
-      "vorn_slip": true,
-      "bank_paid_loan": true
-     },
-     "routes": 40,
-     "seen": 1,
-     "examples": [
-      [
-       "ostrander_agent#2",
-       "vorn_board: does not fire",
-       "bank_offer#1"
-      ],
-      [
-       "ostrander_agent#2",
-       "vorn_board: does not fire",
-       "bank_offer#1"
-      ],
-      [
-       "ostrander_agent#2",
-       "vorn_board: does not fire",
-       "bank_offer#1"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_q_people": true,
-      "vorn_slip": true,
-      "bank_paid_loan": false
-     },
-     "routes": 40,
-     "seen": 24,
-     "examples": [
-      [
-       "ostrander_agent#2",
-       "vorn_board: does not fire",
-       "bank_offer#2"
-      ],
-      [
-       "ostrander_agent#2",
-       "vorn_board: does not fire",
-       "bank_offer#2"
-      ],
-      [
-       "ostrander_agent#2",
-       "vorn_board: does not fire",
-       "bank_offer#2"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_q_people": true,
-      "vorn_slip": true,
-      "vorn_told": true,
-      "vorn_honest": false
-     },
-     "routes": 8,
-     "seen": 1,
-     "examples": [
-      [
-       "ostrander_agent#2",
-       "vorn_board#1",
-       "bank_offer: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_q_people": true,
-      "vorn_slip": true,
-      "vorn_told": true,
-      "vorn_honest": false,
-      "bank_paid_loan": true
-     },
-     "routes": 8,
-     "seen": 0,
-     "examples": [
-      [
-       "ostrander_agent#2",
-       "vorn_board#1",
-       "bank_offer#1"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_q_people": true,
-      "vorn_slip": true,
-      "vorn_told": true,
-      "vorn_honest": false,
-      "bank_paid_loan": false
-     },
-     "routes": 8,
-     "seen": 1,
-     "examples": [
-      [
-       "ostrander_agent#2",
-       "vorn_board#1",
-       "bank_offer#2"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_q_people": true,
-      "vorn_slip": true,
-      "vorn_told": false,
-      "vorn_honest": false
-     },
-     "routes": 24,
-     "seen": 20,
-     "examples": [
-      [
-       "ostrander_agent#2",
-       "vorn_board#2",
-       "bank_offer: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_q_people": true,
-      "vorn_slip": true,
-      "vorn_told": false,
-      "vorn_honest": false,
-      "bank_paid_loan": true
-     },
-     "routes": 24,
-     "seen": 1,
-     "examples": [
-      [
-       "ostrander_agent#2",
-       "vorn_board#2",
-       "bank_offer#1"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_q_people": true,
-      "vorn_slip": true,
-      "vorn_told": false,
-      "vorn_honest": false,
-      "bank_paid_loan": false
-     },
-     "routes": 24,
-     "seen": 19,
-     "examples": [
-      [
-       "ostrander_agent#2",
-       "vorn_board#2",
+       "vorn_board#3",
        "bank_offer#2"
       ]
      ]
@@ -16956,25 +18546,9 @@
       "vorn_q_people": true,
       "vorn_slip": true,
       "vorn_honest": true,
-      "vorn_told": false
-     },
-     "routes": 8,
-     "seen": 4,
-     "examples": [
-      [
-       "ostrander_agent#2",
-       "vorn_board#3",
-       "bank_offer: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_q_people": true,
-      "vorn_slip": true,
-      "vorn_honest": true,
       "vorn_told": false,
-      "bank_paid_loan": true
+      "bank_paid_loan": true,
+      "ostranders_open": false
      },
      "routes": 8,
      "seen": 0,
@@ -16988,240 +18562,87 @@
     },
     {
      "state": {
-      "vorn_q_people": true,
-      "vorn_slip": true,
-      "vorn_honest": true,
-      "vorn_told": false,
-      "bank_paid_loan": false
-     },
-     "routes": 8,
-     "seen": 4,
-     "examples": [
-      [
-       "ostrander_agent#2",
-       "vorn_board#3",
-       "bank_offer#2"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_q_people": true,
-      "vorn_slip": false
-     },
-     "routes": 110,
-     "seen": 58,
-     "examples": [
-      [
-       "ostrander_agent#3",
-       "vorn_board: does not fire",
-       "bank_offer: not drawn"
-      ],
-      [
-       "ostrander_agent#3",
-       "vorn_board: does not fire",
-       "bank_offer: not drawn"
-      ],
-      [
-       "ostrander_agent#3",
-       "vorn_board: does not fire",
-       "bank_offer: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
       "ostranders_open": true,
       "vorn_q_people": true,
       "vorn_slip": false,
-      "bank_paid_loan": true
-     },
-     "routes": 110,
-     "seen": 1,
-     "examples": [
-      [
-       "ostrander_agent#3",
-       "vorn_board: does not fire",
-       "bank_offer#1"
-      ],
-      [
-       "ostrander_agent#3",
-       "vorn_board: does not fire",
-       "bank_offer#1"
-      ],
-      [
-       "ostrander_agent#3",
-       "vorn_board: does not fire",
-       "bank_offer#1"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_q_people": true,
-      "vorn_slip": false,
-      "bank_paid_loan": false
-     },
-     "routes": 110,
-     "seen": 57,
-     "examples": [
-      [
-       "ostrander_agent#3",
-       "vorn_board: does not fire",
-       "bank_offer#2"
-      ],
-      [
-       "ostrander_agent#3",
-       "vorn_board: does not fire",
-       "bank_offer#2"
-      ],
-      [
-       "ostrander_agent#3",
-       "vorn_board: does not fire",
-       "bank_offer#2"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_q_people": true,
-      "vorn_slip": false,
-      "vorn_told": true,
-      "vorn_honest": false
-     },
-     "routes": 22,
-     "seen": 5,
-     "examples": [
-      [
-       "ostrander_agent#3",
-       "vorn_board#1",
-       "bank_offer: not drawn"
-      ],
-      [
-       "ostrander_agent#5",
-       "vorn_board#1",
-       "bank_offer: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_q_people": true,
-      "vorn_slip": false,
-      "vorn_told": true,
-      "vorn_honest": false,
-      "bank_paid_loan": true
-     },
-     "routes": 22,
-     "seen": 0,
-     "examples": [
-      [
-       "ostrander_agent#3",
-       "vorn_board#1",
-       "bank_offer#1"
-      ],
-      [
-       "ostrander_agent#5",
-       "vorn_board#1",
-       "bank_offer#1"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_q_people": true,
-      "vorn_slip": false,
-      "vorn_told": true,
-      "vorn_honest": false,
-      "bank_paid_loan": false
-     },
-     "routes": 22,
-     "seen": 5,
-     "examples": [
-      [
-       "ostrander_agent#3",
-       "vorn_board#1",
-       "bank_offer#2"
-      ],
-      [
-       "ostrander_agent#5",
-       "vorn_board#1",
-       "bank_offer#2"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_q_people": true,
-      "vorn_slip": false,
+      "bank_paid_loan": false,
       "vorn_told": false,
       "vorn_honest": false
      },
-     "routes": 66,
-     "seen": 51,
-     "examples": [
-      [
-       "ostrander_agent#3",
-       "vorn_board#2",
-       "bank_offer: not drawn"
-      ],
-      [
-       "ostrander_agent#5",
-       "vorn_board#2",
-       "bank_offer: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_q_people": true,
-      "vorn_slip": false,
-      "vorn_told": false,
-      "vorn_honest": false,
-      "bank_paid_loan": true
-     },
-     "routes": 66,
-     "seen": 1,
-     "examples": [
-      [
-       "ostrander_agent#3",
-       "vorn_board#2",
-       "bank_offer#1"
-      ],
-      [
-       "ostrander_agent#5",
-       "vorn_board#2",
-       "bank_offer#1"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_q_people": true,
-      "vorn_slip": false,
-      "vorn_told": false,
-      "vorn_honest": false,
-      "bank_paid_loan": false
-     },
-     "routes": 66,
+     "routes": 352,
      "seen": 50,
      "examples": [
       [
        "ostrander_agent#3",
-       "vorn_board#2",
-       "bank_offer#2"
+       "vorn_board: does not fire",
+       "bank_offer: not drawn"
+      ],
+      [
+       "ostrander_agent#3",
+       "vorn_board: does not fire",
+       "bank_offer: not drawn"
+      ],
+      [
+       "ostrander_agent#3",
+       "vorn_board: does not fire",
+       "bank_offer: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "ostranders_open": true,
+      "vorn_q_people": true,
+      "vorn_slip": false,
+      "bank_paid_loan": true,
+      "vorn_told": false,
+      "vorn_honest": false
+     },
+     "routes": 176,
+     "seen": 1,
+     "examples": [
+      [
+       "ostrander_agent#3",
+       "vorn_board: does not fire",
+       "bank_offer#1"
+      ],
+      [
+       "ostrander_agent#3",
+       "vorn_board: does not fire",
+       "bank_offer#1"
+      ],
+      [
+       "ostrander_agent#3",
+       "vorn_board: does not fire",
+       "bank_offer#1"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "ostranders_open": true,
+      "vorn_q_people": true,
+      "vorn_slip": false,
+      "vorn_told": true,
+      "vorn_honest": false,
+      "bank_paid_loan": false
+     },
+     "routes": 44,
+     "seen": 5,
+     "examples": [
+      [
+       "ostrander_agent#3",
+       "vorn_board#1",
+       "bank_offer: not drawn"
       ],
       [
        "ostrander_agent#5",
-       "vorn_board#2",
+       "vorn_board#1",
+       "bank_offer: not drawn"
+      ],
+      [
+       "ostrander_agent#3",
+       "vorn_board#1",
        "bank_offer#2"
       ]
      ]
@@ -17231,16 +18652,46 @@
       "ostranders_open": true,
       "vorn_q_people": true,
       "vorn_slip": false,
-      "vorn_honest": true,
-      "vorn_told": false
+      "vorn_told": true,
+      "vorn_honest": false,
+      "bank_paid_loan": true
      },
-     "routes": 16,
+     "routes": 22,
+     "seen": 0,
+     "examples": [
+      [
+       "ostrander_agent#3",
+       "vorn_board#1",
+       "bank_offer#1"
+      ],
+      [
+       "ostrander_agent#5",
+       "vorn_board#1",
+       "bank_offer#1"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "ostranders_open": true,
+      "vorn_q_people": true,
+      "vorn_slip": false,
+      "vorn_honest": true,
+      "vorn_told": false,
+      "bank_paid_loan": false
+     },
+     "routes": 32,
      "seen": 2,
      "examples": [
       [
        "ostrander_agent#3",
        "vorn_board#3",
        "bank_offer: not drawn"
+      ],
+      [
+       "ostrander_agent#3",
+       "vorn_board#3",
+       "bank_offer#2"
       ]
      ]
     },
@@ -17265,111 +18716,75 @@
     },
     {
      "state": {
-      "ostranders_open": true,
       "vorn_q_people": true,
       "vorn_slip": false,
-      "vorn_honest": true,
+      "ostranders_open": false,
+      "bank_paid_loan": false,
       "vorn_told": false,
+      "vorn_honest": false
+     },
+     "routes": 176,
+     "seen": 13,
+     "examples": [
+      [
+       "ostrander_agent#4",
+       "vorn_board: does not fire",
+       "bank_offer: not drawn"
+      ],
+      [
+       "ostrander_agent#4",
+       "vorn_board: does not fire",
+       "bank_offer: not drawn"
+      ],
+      [
+       "ostrander_agent#4",
+       "vorn_board: does not fire",
+       "bank_offer: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "vorn_q_people": true,
+      "vorn_slip": false,
+      "bank_paid_loan": true,
+      "ostranders_open": false,
+      "vorn_told": false,
+      "vorn_honest": false
+     },
+     "routes": 88,
+     "seen": 0,
+     "examples": [
+      [
+       "ostrander_agent#4",
+       "vorn_board: does not fire",
+       "bank_offer#1"
+      ],
+      [
+       "ostrander_agent#4",
+       "vorn_board: does not fire",
+       "bank_offer#1"
+      ],
+      [
+       "ostrander_agent#4",
+       "vorn_board: does not fire",
+       "bank_offer#1"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "vorn_q_people": true,
+      "vorn_slip": false,
+      "vorn_told": true,
+      "vorn_honest": false,
+      "ostranders_open": false,
       "bank_paid_loan": false
      },
-     "routes": 16,
+     "routes": 22,
      "seen": 2,
      "examples": [
       [
-       "ostrander_agent#3",
-       "vorn_board#3",
-       "bank_offer#2"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_q_people": true,
-      "vorn_slip": false
-     },
-     "routes": 55,
-     "seen": 76,
-     "examples": [
-      [
-       "ostrander_agent#4",
-       "vorn_board: does not fire",
-       "bank_offer: not drawn"
-      ],
-      [
-       "ostrander_agent#4",
-       "vorn_board: does not fire",
-       "bank_offer: not drawn"
-      ],
-      [
-       "ostrander_agent#4",
-       "vorn_board: does not fire",
-       "bank_offer: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_q_people": true,
-      "vorn_slip": false,
-      "bank_paid_loan": true
-     },
-     "routes": 55,
-     "seen": 1,
-     "examples": [
-      [
-       "ostrander_agent#4",
-       "vorn_board: does not fire",
-       "bank_offer#1"
-      ],
-      [
-       "ostrander_agent#4",
-       "vorn_board: does not fire",
-       "bank_offer#1"
-      ],
-      [
-       "ostrander_agent#4",
-       "vorn_board: does not fire",
-       "bank_offer#1"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_q_people": true,
-      "vorn_slip": false,
-      "bank_paid_loan": false
-     },
-     "routes": 55,
-     "seen": 75,
-     "examples": [
-      [
-       "ostrander_agent#4",
-       "vorn_board: does not fire",
-       "bank_offer#2"
-      ],
-      [
-       "ostrander_agent#4",
-       "vorn_board: does not fire",
-       "bank_offer#2"
-      ],
-      [
-       "ostrander_agent#4",
-       "vorn_board: does not fire",
-       "bank_offer#2"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_q_people": true,
-      "vorn_slip": false,
-      "vorn_told": true,
-      "vorn_honest": false
-     },
-     "routes": 11,
-     "seen": 7,
-     "examples": [
-      [
        "ostrander_agent#4",
        "vorn_board#1",
        "bank_offer: not drawn"
@@ -17378,6 +18793,11 @@
        "ostrander_agent#6",
        "vorn_board#1",
        "bank_offer: not drawn"
+      ],
+      [
+       "ostrander_agent#4",
+       "vorn_board#1",
+       "bank_offer#2"
       ]
      ]
     },
@@ -17387,7 +18807,8 @@
       "vorn_slip": false,
       "vorn_told": true,
       "vorn_honest": false,
-      "bank_paid_loan": true
+      "bank_paid_loan": true,
+      "ostranders_open": false
      },
      "routes": 11,
      "seen": 0,
@@ -17408,753 +18829,41 @@
      "state": {
       "vorn_q_people": true,
       "vorn_slip": false,
-      "vorn_told": true,
-      "vorn_honest": false,
-      "bank_paid_loan": false
-     },
-     "routes": 11,
-     "seen": 7,
-     "examples": [
-      [
-       "ostrander_agent#4",
-       "vorn_board#1",
-       "bank_offer#2"
-      ],
-      [
-       "ostrander_agent#6",
-       "vorn_board#1",
-       "bank_offer#2"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_q_people": true,
-      "vorn_slip": false,
-      "vorn_told": false,
-      "vorn_honest": false
-     },
-     "routes": 33,
-     "seen": 64,
-     "examples": [
-      [
-       "ostrander_agent#4",
-       "vorn_board#2",
-       "bank_offer: not drawn"
-      ],
-      [
-       "ostrander_agent#6",
-       "vorn_board#2",
-       "bank_offer: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_q_people": true,
-      "vorn_slip": false,
-      "vorn_told": false,
-      "vorn_honest": false,
-      "bank_paid_loan": true
-     },
-     "routes": 33,
-     "seen": 1,
-     "examples": [
-      [
-       "ostrander_agent#4",
-       "vorn_board#2",
-       "bank_offer#1"
-      ],
-      [
-       "ostrander_agent#6",
-       "vorn_board#2",
-       "bank_offer#1"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_q_people": true,
-      "vorn_slip": false,
-      "vorn_told": false,
-      "vorn_honest": false,
-      "bank_paid_loan": false
-     },
-     "routes": 33,
-     "seen": 63,
-     "examples": [
-      [
-       "ostrander_agent#4",
-       "vorn_board#2",
-       "bank_offer#2"
-      ],
-      [
-       "ostrander_agent#6",
-       "vorn_board#2",
-       "bank_offer#2"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_q_people": true,
-      "vorn_slip": false,
-      "vorn_honest": true,
-      "vorn_told": false
-     },
-     "routes": 8,
-     "seen": 5,
-     "examples": [
-      [
-       "ostrander_agent#4",
-       "vorn_board#3",
-       "bank_offer: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_q_people": true,
-      "vorn_slip": false,
       "vorn_honest": true,
       "vorn_told": false,
-      "bank_paid_loan": true
-     },
-     "routes": 8,
-     "seen": 0,
-     "examples": [
-      [
-       "ostrander_agent#4",
-       "vorn_board#3",
-       "bank_offer#1"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_q_people": true,
-      "vorn_slip": false,
-      "vorn_honest": true,
-      "vorn_told": false,
+      "ostranders_open": false,
       "bank_paid_loan": false
      },
-     "routes": 8,
-     "seen": 5,
-     "examples": [
-      [
-       "ostrander_agent#4",
-       "vorn_board#3",
-       "bank_offer#2"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_slip": true,
-      "vorn_q_people": false
-     },
-     "routes": 30,
-     "seen": 7,
-     "examples": [
-      [
-       "ostrander_agent#7",
-       "vorn_board: does not fire",
-       "bank_offer: not drawn"
-      ],
-      [
-       "ostrander_agent#7",
-       "vorn_board: does not fire",
-       "bank_offer: not drawn"
-      ],
-      [
-       "ostrander_agent#7",
-       "vorn_board: does not fire",
-       "bank_offer: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_slip": true,
-      "vorn_q_people": false,
-      "bank_paid_loan": true
-     },
-     "routes": 30,
-     "seen": 0,
-     "examples": [
-      [
-       "ostrander_agent#7",
-       "vorn_board: does not fire",
-       "bank_offer#1"
-      ],
-      [
-       "ostrander_agent#7",
-       "vorn_board: does not fire",
-       "bank_offer#1"
-      ],
-      [
-       "ostrander_agent#7",
-       "vorn_board: does not fire",
-       "bank_offer#1"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_slip": true,
-      "vorn_q_people": false,
-      "bank_paid_loan": false
-     },
-     "routes": 30,
-     "seen": 7,
-     "examples": [
-      [
-       "ostrander_agent#7",
-       "vorn_board: does not fire",
-       "bank_offer#2"
-      ],
-      [
-       "ostrander_agent#7",
-       "vorn_board: does not fire",
-       "bank_offer#2"
-      ],
-      [
-       "ostrander_agent#7",
-       "vorn_board: does not fire",
-       "bank_offer#2"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_slip": true,
-      "vorn_q_people": false,
-      "vorn_told": true,
-      "vorn_honest": false
-     },
-     "routes": 6,
-     "seen": 1,
-     "examples": [
-      [
-       "ostrander_agent#7",
-       "vorn_board#1",
-       "bank_offer: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_slip": true,
-      "vorn_q_people": false,
-      "vorn_told": true,
-      "vorn_honest": false,
-      "bank_paid_loan": true
-     },
-     "routes": 6,
-     "seen": 0,
-     "examples": [
-      [
-       "ostrander_agent#7",
-       "vorn_board#1",
-       "bank_offer#1"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_slip": true,
-      "vorn_q_people": false,
-      "vorn_told": true,
-      "vorn_honest": false,
-      "bank_paid_loan": false
-     },
-     "routes": 6,
-     "seen": 1,
-     "examples": [
-      [
-       "ostrander_agent#7",
-       "vorn_board#1",
-       "bank_offer#2"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_slip": true,
-      "vorn_q_people": false,
-      "vorn_told": false,
-      "vorn_honest": false
-     },
-     "routes": 18,
-     "seen": 5,
-     "examples": [
-      [
-       "ostrander_agent#7",
-       "vorn_board#2",
-       "bank_offer: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_slip": true,
-      "vorn_q_people": false,
-      "vorn_told": false,
-      "vorn_honest": false,
-      "bank_paid_loan": true
-     },
-     "routes": 18,
-     "seen": 0,
-     "examples": [
-      [
-       "ostrander_agent#7",
-       "vorn_board#2",
-       "bank_offer#1"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_slip": true,
-      "vorn_q_people": false,
-      "vorn_told": false,
-      "vorn_honest": false,
-      "bank_paid_loan": false
-     },
-     "routes": 18,
-     "seen": 5,
-     "examples": [
-      [
-       "ostrander_agent#7",
-       "vorn_board#2",
-       "bank_offer#2"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_slip": true,
-      "vorn_q_people": false,
-      "vorn_honest": true,
-      "vorn_told": false
-     },
-     "routes": 6,
-     "seen": 1,
-     "examples": [
-      [
-       "ostrander_agent#7",
-       "vorn_board#3",
-       "bank_offer: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_slip": true,
-      "vorn_q_people": false,
-      "vorn_honest": true,
-      "vorn_told": false,
-      "bank_paid_loan": true
-     },
-     "routes": 6,
-     "seen": 0,
-     "examples": [
-      [
-       "ostrander_agent#7",
-       "vorn_board#3",
-       "bank_offer#1"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_slip": true,
-      "vorn_q_people": false,
-      "vorn_honest": true,
-      "vorn_told": false,
-      "bank_paid_loan": false
-     },
-     "routes": 6,
-     "seen": 1,
-     "examples": [
-      [
-       "ostrander_agent#7",
-       "vorn_board#3",
-       "bank_offer#2"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_slip": true,
-      "vorn_q_people": false
-     },
-     "routes": 15,
-     "seen": 9,
-     "examples": [
-      [
-       "ostrander_agent#8",
-       "vorn_board: does not fire",
-       "bank_offer: not drawn"
-      ],
-      [
-       "ostrander_agent#8",
-       "vorn_board: does not fire",
-       "bank_offer: not drawn"
-      ],
-      [
-       "ostrander_agent#8",
-       "vorn_board: does not fire",
-       "bank_offer: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_slip": true,
-      "vorn_q_people": false,
-      "bank_paid_loan": true
-     },
-     "routes": 15,
-     "seen": 0,
-     "examples": [
-      [
-       "ostrander_agent#8",
-       "vorn_board: does not fire",
-       "bank_offer#1"
-      ],
-      [
-       "ostrander_agent#8",
-       "vorn_board: does not fire",
-       "bank_offer#1"
-      ],
-      [
-       "ostrander_agent#8",
-       "vorn_board: does not fire",
-       "bank_offer#1"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_slip": true,
-      "vorn_q_people": false,
-      "bank_paid_loan": false
-     },
-     "routes": 15,
-     "seen": 9,
-     "examples": [
-      [
-       "ostrander_agent#8",
-       "vorn_board: does not fire",
-       "bank_offer#2"
-      ],
-      [
-       "ostrander_agent#8",
-       "vorn_board: does not fire",
-       "bank_offer#2"
-      ],
-      [
-       "ostrander_agent#8",
-       "vorn_board: does not fire",
-       "bank_offer#2"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_slip": true,
-      "vorn_q_people": false,
-      "vorn_told": true,
-      "vorn_honest": false
-     },
-     "routes": 3,
-     "seen": 1,
-     "examples": [
-      [
-       "ostrander_agent#8",
-       "vorn_board#1",
-       "bank_offer: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_slip": true,
-      "vorn_q_people": false,
-      "vorn_told": true,
-      "vorn_honest": false,
-      "bank_paid_loan": true
-     },
-     "routes": 3,
-     "seen": 0,
-     "examples": [
-      [
-       "ostrander_agent#8",
-       "vorn_board#1",
-       "bank_offer#1"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_slip": true,
-      "vorn_q_people": false,
-      "vorn_told": true,
-      "vorn_honest": false,
-      "bank_paid_loan": false
-     },
-     "routes": 3,
-     "seen": 1,
-     "examples": [
-      [
-       "ostrander_agent#8",
-       "vorn_board#1",
-       "bank_offer#2"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_slip": true,
-      "vorn_q_people": false,
-      "vorn_told": false,
-      "vorn_honest": false
-     },
-     "routes": 9,
-     "seen": 7,
-     "examples": [
-      [
-       "ostrander_agent#8",
-       "vorn_board#2",
-       "bank_offer: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_slip": true,
-      "vorn_q_people": false,
-      "vorn_told": false,
-      "vorn_honest": false,
-      "bank_paid_loan": true
-     },
-     "routes": 9,
-     "seen": 0,
-     "examples": [
-      [
-       "ostrander_agent#8",
-       "vorn_board#2",
-       "bank_offer#1"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_slip": true,
-      "vorn_q_people": false,
-      "vorn_told": false,
-      "vorn_honest": false,
-      "bank_paid_loan": false
-     },
-     "routes": 9,
-     "seen": 7,
-     "examples": [
-      [
-       "ostrander_agent#8",
-       "vorn_board#2",
-       "bank_offer#2"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_slip": true,
-      "vorn_q_people": false,
-      "vorn_honest": true,
-      "vorn_told": false
-     },
-     "routes": 3,
-     "seen": 1,
-     "examples": [
-      [
-       "ostrander_agent#8",
-       "vorn_board#3",
-       "bank_offer: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_slip": true,
-      "vorn_q_people": false,
-      "vorn_honest": true,
-      "vorn_told": false,
-      "bank_paid_loan": true
-     },
-     "routes": 3,
-     "seen": 0,
-     "examples": [
-      [
-       "ostrander_agent#8",
-       "vorn_board#3",
-       "bank_offer#1"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_slip": true,
-      "vorn_q_people": false,
-      "vorn_honest": true,
-      "vorn_told": false,
-      "bank_paid_loan": false
-     },
-     "routes": 3,
-     "seen": 1,
-     "examples": [
-      [
-       "ostrander_agent#8",
-       "vorn_board#3",
-       "bank_offer#2"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_q_people": false,
-      "vorn_slip": false
-     },
-     "routes": 50,
-     "seen": 81,
-     "examples": [
-      [
-       "ostrander_agent#9",
-       "vorn_board: does not fire",
-       "bank_offer: not drawn"
-      ],
-      [
-       "ostrander_agent#9",
-       "vorn_board: does not fire",
-       "bank_offer: not drawn"
-      ],
-      [
-       "ostrander_agent#9",
-       "vorn_board: does not fire",
-       "bank_offer: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_q_people": false,
-      "vorn_slip": false,
-      "bank_paid_loan": true
-     },
-     "routes": 50,
+     "routes": 16,
      "seen": 3,
      "examples": [
       [
-       "ostrander_agent#9",
-       "vorn_board: does not fire",
-       "bank_offer#1"
-      ],
-      [
-       "ostrander_agent#9",
-       "vorn_board: does not fire",
-       "bank_offer#1"
-      ],
-      [
-       "ostrander_agent#9",
-       "vorn_board: does not fire",
-       "bank_offer#1"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_q_people": false,
-      "vorn_slip": false,
-      "bank_paid_loan": false
-     },
-     "routes": 50,
-     "seen": 78,
-     "examples": [
-      [
-       "ostrander_agent#9",
-       "vorn_board: does not fire",
-       "bank_offer#2"
-      ],
-      [
-       "ostrander_agent#9",
-       "vorn_board: does not fire",
-       "bank_offer#2"
-      ],
-      [
-       "ostrander_agent#9",
-       "vorn_board: does not fire",
-       "bank_offer#2"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_q_people": false,
-      "vorn_slip": false,
-      "vorn_told": true,
-      "vorn_honest": false
-     },
-     "routes": 10,
-     "seen": 9,
-     "examples": [
-      [
-       "ostrander_agent#9",
-       "vorn_board#1",
+       "ostrander_agent#4",
+       "vorn_board#3",
        "bank_offer: not drawn"
       ],
       [
-       "ostrander_agent#11",
-       "vorn_board#1",
-       "bank_offer: not drawn"
+       "ostrander_agent#4",
+       "vorn_board#3",
+       "bank_offer#2"
       ]
      ]
     },
     {
      "state": {
-      "ostranders_open": true,
-      "vorn_q_people": false,
+      "vorn_q_people": true,
       "vorn_slip": false,
-      "vorn_told": true,
-      "vorn_honest": false,
-      "bank_paid_loan": true
+      "vorn_honest": true,
+      "vorn_told": false,
+      "bank_paid_loan": true,
+      "ostranders_open": false
      },
-     "routes": 10,
+     "routes": 8,
      "seen": 0,
      "examples": [
       [
-       "ostrander_agent#9",
-       "vorn_board#1",
-       "bank_offer#1"
-      ],
-      [
-       "ostrander_agent#11",
-       "vorn_board#1",
+       "ostrander_agent#4",
+       "vorn_board#3",
        "bank_offer#1"
       ]
      ]
@@ -18162,22 +18871,80 @@
     {
      "state": {
       "ostranders_open": true,
+      "vorn_slip": true,
       "vorn_q_people": false,
-      "vorn_slip": false,
+      "bank_paid_loan": false,
+      "vorn_told": false,
+      "vorn_honest": false
+     },
+     "routes": 96,
+     "seen": 5,
+     "examples": [
+      [
+       "ostrander_agent#7",
+       "vorn_board: does not fire",
+       "bank_offer: not drawn"
+      ],
+      [
+       "ostrander_agent#7",
+       "vorn_board: does not fire",
+       "bank_offer: not drawn"
+      ],
+      [
+       "ostrander_agent#7",
+       "vorn_board: does not fire",
+       "bank_offer: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "ostranders_open": true,
+      "vorn_slip": true,
+      "vorn_q_people": false,
+      "bank_paid_loan": true,
+      "vorn_told": false,
+      "vorn_honest": false
+     },
+     "routes": 48,
+     "seen": 0,
+     "examples": [
+      [
+       "ostrander_agent#7",
+       "vorn_board: does not fire",
+       "bank_offer#1"
+      ],
+      [
+       "ostrander_agent#7",
+       "vorn_board: does not fire",
+       "bank_offer#1"
+      ],
+      [
+       "ostrander_agent#7",
+       "vorn_board: does not fire",
+       "bank_offer#1"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "ostranders_open": true,
+      "vorn_slip": true,
+      "vorn_q_people": false,
       "vorn_told": true,
       "vorn_honest": false,
       "bank_paid_loan": false
      },
-     "routes": 10,
-     "seen": 9,
+     "routes": 12,
+     "seen": 1,
      "examples": [
       [
-       "ostrander_agent#9",
+       "ostrander_agent#7",
        "vorn_board#1",
-       "bank_offer#2"
+       "bank_offer: not drawn"
       ],
       [
-       "ostrander_agent#11",
+       "ostrander_agent#7",
        "vorn_board#1",
        "bank_offer#2"
       ]
@@ -18186,46 +18953,205 @@
     {
      "state": {
       "ostranders_open": true,
+      "vorn_slip": true,
       "vorn_q_people": false,
-      "vorn_slip": false,
-      "vorn_told": false,
-      "vorn_honest": false
-     },
-     "routes": 30,
-     "seen": 71,
-     "examples": [
-      [
-       "ostrander_agent#9",
-       "vorn_board#2",
-       "bank_offer: not drawn"
-      ],
-      [
-       "ostrander_agent#11",
-       "vorn_board#2",
-       "bank_offer: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "ostranders_open": true,
-      "vorn_q_people": false,
-      "vorn_slip": false,
-      "vorn_told": false,
+      "vorn_told": true,
       "vorn_honest": false,
       "bank_paid_loan": true
      },
-     "routes": 30,
-     "seen": 3,
+     "routes": 6,
+     "seen": 0,
      "examples": [
       [
-       "ostrander_agent#9",
-       "vorn_board#2",
+       "ostrander_agent#7",
+       "vorn_board#1",
+       "bank_offer#1"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "ostranders_open": true,
+      "vorn_slip": true,
+      "vorn_q_people": false,
+      "vorn_honest": true,
+      "vorn_told": false,
+      "bank_paid_loan": false
+     },
+     "routes": 12,
+     "seen": 1,
+     "examples": [
+      [
+       "ostrander_agent#7",
+       "vorn_board#3",
+       "bank_offer: not drawn"
+      ],
+      [
+       "ostrander_agent#7",
+       "vorn_board#3",
+       "bank_offer#2"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "ostranders_open": true,
+      "vorn_slip": true,
+      "vorn_q_people": false,
+      "vorn_honest": true,
+      "vorn_told": false,
+      "bank_paid_loan": true
+     },
+     "routes": 6,
+     "seen": 0,
+     "examples": [
+      [
+       "ostrander_agent#7",
+       "vorn_board#3",
+       "bank_offer#1"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "vorn_slip": true,
+      "vorn_q_people": false,
+      "ostranders_open": false,
+      "bank_paid_loan": false,
+      "vorn_told": false,
+      "vorn_honest": false
+     },
+     "routes": 48,
+     "seen": 2,
+     "examples": [
+      [
+       "ostrander_agent#8",
+       "vorn_board: does not fire",
+       "bank_offer: not drawn"
+      ],
+      [
+       "ostrander_agent#8",
+       "vorn_board: does not fire",
+       "bank_offer: not drawn"
+      ],
+      [
+       "ostrander_agent#8",
+       "vorn_board: does not fire",
+       "bank_offer: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "vorn_slip": true,
+      "vorn_q_people": false,
+      "bank_paid_loan": true,
+      "ostranders_open": false,
+      "vorn_told": false,
+      "vorn_honest": false
+     },
+     "routes": 24,
+     "seen": 0,
+     "examples": [
+      [
+       "ostrander_agent#8",
+       "vorn_board: does not fire",
        "bank_offer#1"
       ],
       [
-       "ostrander_agent#11",
-       "vorn_board#2",
+       "ostrander_agent#8",
+       "vorn_board: does not fire",
+       "bank_offer#1"
+      ],
+      [
+       "ostrander_agent#8",
+       "vorn_board: does not fire",
+       "bank_offer#1"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "vorn_slip": true,
+      "vorn_q_people": false,
+      "vorn_told": true,
+      "vorn_honest": false,
+      "ostranders_open": false,
+      "bank_paid_loan": false
+     },
+     "routes": 6,
+     "seen": 0,
+     "examples": [
+      [
+       "ostrander_agent#8",
+       "vorn_board#1",
+       "bank_offer: not drawn"
+      ],
+      [
+       "ostrander_agent#8",
+       "vorn_board#1",
+       "bank_offer#2"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "vorn_slip": true,
+      "vorn_q_people": false,
+      "vorn_told": true,
+      "vorn_honest": false,
+      "bank_paid_loan": true,
+      "ostranders_open": false
+     },
+     "routes": 3,
+     "seen": 0,
+     "examples": [
+      [
+       "ostrander_agent#8",
+       "vorn_board#1",
+       "bank_offer#1"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "vorn_slip": true,
+      "vorn_q_people": false,
+      "vorn_honest": true,
+      "vorn_told": false,
+      "ostranders_open": false,
+      "bank_paid_loan": false
+     },
+     "routes": 6,
+     "seen": 0,
+     "examples": [
+      [
+       "ostrander_agent#8",
+       "vorn_board#3",
+       "bank_offer: not drawn"
+      ],
+      [
+       "ostrander_agent#8",
+       "vorn_board#3",
+       "bank_offer#2"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "vorn_slip": true,
+      "vorn_q_people": false,
+      "vorn_honest": true,
+      "vorn_told": false,
+      "bank_paid_loan": true,
+      "ostranders_open": false
+     },
+     "routes": 3,
+     "seen": 0,
+     "examples": [
+      [
+       "ostrander_agent#8",
+       "vorn_board#3",
        "bank_offer#1"
       ]
      ]
@@ -18235,21 +19161,84 @@
       "ostranders_open": true,
       "vorn_q_people": false,
       "vorn_slip": false,
+      "bank_paid_loan": false,
       "vorn_told": false,
-      "vorn_honest": false,
-      "bank_paid_loan": false
+      "vorn_honest": false
      },
-     "routes": 30,
+     "routes": 160,
      "seen": 68,
      "examples": [
       [
        "ostrander_agent#9",
-       "vorn_board#2",
-       "bank_offer#2"
+       "vorn_board: does not fire",
+       "bank_offer: not drawn"
+      ],
+      [
+       "ostrander_agent#9",
+       "vorn_board: does not fire",
+       "bank_offer: not drawn"
+      ],
+      [
+       "ostrander_agent#9",
+       "vorn_board: does not fire",
+       "bank_offer: not drawn"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "ostranders_open": true,
+      "vorn_q_people": false,
+      "vorn_slip": false,
+      "bank_paid_loan": true,
+      "vorn_told": false,
+      "vorn_honest": false
+     },
+     "routes": 80,
+     "seen": 3,
+     "examples": [
+      [
+       "ostrander_agent#9",
+       "vorn_board: does not fire",
+       "bank_offer#1"
+      ],
+      [
+       "ostrander_agent#9",
+       "vorn_board: does not fire",
+       "bank_offer#1"
+      ],
+      [
+       "ostrander_agent#9",
+       "vorn_board: does not fire",
+       "bank_offer#1"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "ostranders_open": true,
+      "vorn_q_people": false,
+      "vorn_slip": false,
+      "vorn_told": true,
+      "vorn_honest": false,
+      "bank_paid_loan": false
+     },
+     "routes": 20,
+     "seen": 9,
+     "examples": [
+      [
+       "ostrander_agent#9",
+       "vorn_board#1",
+       "bank_offer: not drawn"
       ],
       [
        "ostrander_agent#11",
-       "vorn_board#2",
+       "vorn_board#1",
+       "bank_offer: not drawn"
+      ],
+      [
+       "ostrander_agent#9",
+       "vorn_board#1",
        "bank_offer#2"
       ]
      ]
@@ -18259,16 +19248,46 @@
       "ostranders_open": true,
       "vorn_q_people": false,
       "vorn_slip": false,
-      "vorn_honest": true,
-      "vorn_told": false
+      "vorn_told": true,
+      "vorn_honest": false,
+      "bank_paid_loan": true
      },
-     "routes": 6,
+     "routes": 10,
+     "seen": 0,
+     "examples": [
+      [
+       "ostrander_agent#9",
+       "vorn_board#1",
+       "bank_offer#1"
+      ],
+      [
+       "ostrander_agent#11",
+       "vorn_board#1",
+       "bank_offer#1"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "ostranders_open": true,
+      "vorn_q_people": false,
+      "vorn_slip": false,
+      "vorn_honest": true,
+      "vorn_told": false,
+      "bank_paid_loan": false
+     },
+     "routes": 12,
      "seen": 1,
      "examples": [
       [
        "ostrander_agent#9",
        "vorn_board#3",
        "bank_offer: not drawn"
+      ],
+      [
+       "ostrander_agent#9",
+       "vorn_board#3",
+       "bank_offer#2"
       ]
      ]
     },
@@ -18293,186 +19312,29 @@
     },
     {
      "state": {
-      "ostranders_open": true,
       "vorn_q_people": false,
       "vorn_slip": false,
-      "vorn_honest": true,
-      "vorn_told": false,
-      "bank_paid_loan": false
-     },
-     "routes": 6,
-     "seen": 1,
-     "examples": [
-      [
-       "ostrander_agent#9",
-       "vorn_board#3",
-       "bank_offer#2"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_q_people": false,
-      "vorn_slip": false
-     },
-     "routes": 30,
-     "seen": 290,
-     "examples": [
-      [
-       "ostrander_agent#10",
-       "vorn_board: does not fire",
-       "bank_offer: not drawn"
-      ],
-      [
-       "ostrander_agent#10",
-       "vorn_board: does not fire",
-       "bank_offer: not drawn"
-      ],
-      [
-       "ostrander_agent#10",
-       "vorn_board: does not fire",
-       "bank_offer: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_q_people": false,
-      "vorn_slip": false,
-      "bank_paid_loan": true
-     },
-     "routes": 30,
-     "seen": 3,
-     "examples": [
-      [
-       "ostrander_agent#10",
-       "vorn_board: does not fire",
-       "bank_offer#1"
-      ],
-      [
-       "ostrander_agent#10",
-       "vorn_board: does not fire",
-       "bank_offer#1"
-      ],
-      [
-       "ostrander_agent#10",
-       "vorn_board: does not fire",
-       "bank_offer#1"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_q_people": false,
-      "vorn_slip": false,
-      "bank_paid_loan": false
-     },
-     "routes": 30,
-     "seen": 287,
-     "examples": [
-      [
-       "ostrander_agent#10",
-       "vorn_board: does not fire",
-       "bank_offer#2"
-      ],
-      [
-       "ostrander_agent#10",
-       "vorn_board: does not fire",
-       "bank_offer#2"
-      ],
-      [
-       "ostrander_agent#10",
-       "vorn_board: does not fire",
-       "bank_offer#2"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_q_people": false,
-      "vorn_slip": false,
-      "vorn_told": true,
-      "vorn_honest": false
-     },
-     "routes": 6,
-     "seen": 39,
-     "examples": [
-      [
-       "ostrander_agent#10",
-       "vorn_board#1",
-       "bank_offer: not drawn"
-      ],
-      [
-       "ostrander_agent#12",
-       "vorn_board#1",
-       "bank_offer: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_q_people": false,
-      "vorn_slip": false,
-      "vorn_told": true,
-      "vorn_honest": false,
-      "bank_paid_loan": true
-     },
-     "routes": 6,
-     "seen": 0,
-     "examples": [
-      [
-       "ostrander_agent#10",
-       "vorn_board#1",
-       "bank_offer#1"
-      ],
-      [
-       "ostrander_agent#12",
-       "vorn_board#1",
-       "bank_offer#1"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_q_people": false,
-      "vorn_slip": false,
-      "vorn_told": true,
-      "vorn_honest": false,
-      "bank_paid_loan": false
-     },
-     "routes": 6,
-     "seen": 39,
-     "examples": [
-      [
-       "ostrander_agent#10",
-       "vorn_board#1",
-       "bank_offer#2"
-      ],
-      [
-       "ostrander_agent#12",
-       "vorn_board#1",
-       "bank_offer#2"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_q_people": false,
-      "vorn_slip": false,
+      "ostranders_open": false,
+      "bank_paid_loan": false,
       "vorn_told": false,
       "vorn_honest": false
      },
-     "routes": 18,
-     "seen": 250,
+     "routes": 96,
+     "seen": 179,
      "examples": [
       [
        "ostrander_agent#10",
-       "vorn_board#2",
+       "vorn_board: does not fire",
        "bank_offer: not drawn"
       ],
       [
-       "ostrander_agent#12",
-       "vorn_board#2",
+       "ostrander_agent#10",
+       "vorn_board: does not fire",
+       "bank_offer: not drawn"
+      ],
+      [
+       "ostrander_agent#10",
+       "vorn_board: does not fire",
        "bank_offer: not drawn"
       ]
      ]
@@ -18481,21 +19343,27 @@
      "state": {
       "vorn_q_people": false,
       "vorn_slip": false,
+      "bank_paid_loan": true,
+      "ostranders_open": false,
       "vorn_told": false,
-      "vorn_honest": false,
-      "bank_paid_loan": true
+      "vorn_honest": false
      },
-     "routes": 18,
-     "seen": 3,
+     "routes": 48,
+     "seen": 0,
      "examples": [
       [
        "ostrander_agent#10",
-       "vorn_board#2",
+       "vorn_board: does not fire",
        "bank_offer#1"
       ],
       [
-       "ostrander_agent#12",
-       "vorn_board#2",
+       "ostrander_agent#10",
+       "vorn_board: does not fire",
+       "bank_offer#1"
+      ],
+      [
+       "ostrander_agent#10",
+       "vorn_board: does not fire",
        "bank_offer#1"
       ]
      ]
@@ -18504,22 +19372,52 @@
      "state": {
       "vorn_q_people": false,
       "vorn_slip": false,
-      "vorn_told": false,
+      "vorn_told": true,
       "vorn_honest": false,
+      "ostranders_open": false,
       "bank_paid_loan": false
      },
-     "routes": 18,
-     "seen": 247,
+     "routes": 12,
+     "seen": 30,
      "examples": [
       [
        "ostrander_agent#10",
-       "vorn_board#2",
-       "bank_offer#2"
+       "vorn_board#1",
+       "bank_offer: not drawn"
       ],
       [
        "ostrander_agent#12",
-       "vorn_board#2",
+       "vorn_board#1",
+       "bank_offer: not drawn"
+      ],
+      [
+       "ostrander_agent#10",
+       "vorn_board#1",
        "bank_offer#2"
+      ]
+     ]
+    },
+    {
+     "state": {
+      "vorn_q_people": false,
+      "vorn_slip": false,
+      "vorn_told": true,
+      "vorn_honest": false,
+      "bank_paid_loan": true,
+      "ostranders_open": false
+     },
+     "routes": 6,
+     "seen": 0,
+     "examples": [
+      [
+       "ostrander_agent#10",
+       "vorn_board#1",
+       "bank_offer#1"
+      ],
+      [
+       "ostrander_agent#12",
+       "vorn_board#1",
+       "bank_offer#1"
       ]
      ]
     },
@@ -18528,15 +19426,22 @@
       "vorn_q_people": false,
       "vorn_slip": false,
       "vorn_honest": true,
-      "vorn_told": false
+      "vorn_told": false,
+      "ostranders_open": false,
+      "bank_paid_loan": false
      },
-     "routes": 3,
-     "seen": 1,
+     "routes": 6,
+     "seen": 0,
      "examples": [
       [
        "ostrander_agent#10",
        "vorn_board#3",
        "bank_offer: not drawn"
+      ],
+      [
+       "ostrander_agent#10",
+       "vorn_board#3",
+       "bank_offer#2"
       ]
      ]
     },
@@ -18546,7 +19451,8 @@
       "vorn_slip": false,
       "vorn_honest": true,
       "vorn_told": false,
-      "bank_paid_loan": true
+      "bank_paid_loan": true,
+      "ostranders_open": false
      },
      "routes": 3,
      "seen": 0,
@@ -18555,24 +19461,6 @@
        "ostrander_agent#10",
        "vorn_board#3",
        "bank_offer#1"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "vorn_q_people": false,
-      "vorn_slip": false,
-      "vorn_honest": true,
-      "vorn_told": false,
-      "bank_paid_loan": false
-     },
-     "routes": 3,
-     "seen": 1,
-     "examples": [
-      [
-       "ostrander_agent#10",
-       "vorn_board#3",
-       "bank_offer#2"
       ]
      ]
     }
@@ -19357,53 +20245,26 @@
       "coster_job": true,
       "weights_exposed": true,
       "weights_failed": false,
-      "coster_terms": false
-     },
-     "routes": 64,
-     "seen": 66,
-     "examples": [
-      [
-       "coster_interest#1 + false_weights done",
-       "coster_bank: not drawn",
-       "coster_page: not drawn"
-      ],
-      [
-       "coster_interest#1 + false_weights done",
-       "coster_bank#1",
-       "coster_page: not drawn"
-      ],
-      [
-       "coster_interest#1 + false_weights done",
-       "coster_bank: does not fire",
-       "coster_page: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "coster_job": true,
-      "weights_exposed": true,
-      "weights_failed": false,
       "coster_terms": false,
       "coster_exposed": false
      },
-     "routes": 48,
+     "routes": 112,
      "seen": 65,
      "examples": [
       [
        "coster_interest#1 + false_weights done",
        "coster_bank: not drawn",
-       "coster_page#1"
+       "coster_page: not drawn"
       ],
       [
        "coster_interest#1 + false_weights done",
        "coster_bank#1",
-       "coster_page#1"
+       "coster_page: not drawn"
       ],
       [
        "coster_interest#1 + false_weights done",
        "coster_bank: does not fire",
-       "coster_page#1"
+       "coster_page: not drawn"
       ]
      ]
     },
@@ -19440,53 +20301,26 @@
       "coster_job": true,
       "weights_exposed": false,
       "weights_failed": true,
-      "coster_terms": false
-     },
-     "routes": 128,
-     "seen": 30,
-     "examples": [
-      [
-       "coster_interest#1 + false_weights failed",
-       "coster_bank: not drawn",
-       "coster_page: not drawn"
-      ],
-      [
-       "coster_interest#1 + false_weights never sent",
-       "coster_bank: not drawn",
-       "coster_page: not drawn"
-      ],
-      [
-       "coster_interest#1 + false_weights failed",
-       "coster_bank#1",
-       "coster_page: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "coster_job": true,
-      "weights_exposed": false,
-      "weights_failed": true,
       "coster_terms": false,
       "coster_exposed": false
      },
-     "routes": 96,
+     "routes": 224,
      "seen": 30,
      "examples": [
       [
        "coster_interest#1 + false_weights failed",
        "coster_bank: not drawn",
-       "coster_page#1"
+       "coster_page: not drawn"
       ],
       [
        "coster_interest#1 + false_weights never sent",
        "coster_bank: not drawn",
-       "coster_page#1"
+       "coster_page: not drawn"
       ],
       [
        "coster_interest#1 + false_weights failed",
        "coster_bank#1",
-       "coster_page#1"
+       "coster_page: not drawn"
       ]
      ]
     },
@@ -19523,53 +20357,26 @@
       "coster_job": true,
       "coster_terms": true,
       "weights_exposed": true,
-      "weights_failed": false
-     },
-     "routes": 32,
-     "seen": 23,
-     "examples": [
-      [
-       "coster_interest#2 + false_weights done",
-       "coster_bank: not drawn",
-       "coster_page: not drawn"
-      ],
-      [
-       "coster_interest#2 + false_weights done",
-       "coster_bank#1",
-       "coster_page: not drawn"
-      ],
-      [
-       "coster_interest#2 + false_weights done",
-       "coster_bank: does not fire",
-       "coster_page: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "coster_job": true,
-      "coster_terms": true,
-      "weights_exposed": true,
       "weights_failed": false,
       "coster_exposed": false
      },
-     "routes": 24,
+     "routes": 56,
      "seen": 23,
      "examples": [
       [
        "coster_interest#2 + false_weights done",
        "coster_bank: not drawn",
-       "coster_page#1"
+       "coster_page: not drawn"
       ],
       [
        "coster_interest#2 + false_weights done",
        "coster_bank#1",
-       "coster_page#1"
+       "coster_page: not drawn"
       ],
       [
        "coster_interest#2 + false_weights done",
        "coster_bank: does not fire",
-       "coster_page#1"
+       "coster_page: not drawn"
       ]
      ]
     },
@@ -19606,53 +20413,26 @@
       "coster_job": true,
       "coster_terms": true,
       "weights_exposed": false,
-      "weights_failed": true
-     },
-     "routes": 64,
-     "seen": 11,
-     "examples": [
-      [
-       "coster_interest#2 + false_weights failed",
-       "coster_bank: not drawn",
-       "coster_page: not drawn"
-      ],
-      [
-       "coster_interest#2 + false_weights never sent",
-       "coster_bank: not drawn",
-       "coster_page: not drawn"
-      ],
-      [
-       "coster_interest#2 + false_weights failed",
-       "coster_bank#1",
-       "coster_page: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "coster_job": true,
-      "coster_terms": true,
-      "weights_exposed": false,
       "weights_failed": true,
       "coster_exposed": false
      },
-     "routes": 48,
+     "routes": 112,
      "seen": 11,
      "examples": [
       [
        "coster_interest#2 + false_weights failed",
        "coster_bank: not drawn",
-       "coster_page#1"
+       "coster_page: not drawn"
       ],
       [
        "coster_interest#2 + false_weights never sent",
        "coster_bank: not drawn",
-       "coster_page#1"
+       "coster_page: not drawn"
       ],
       [
        "coster_interest#2 + false_weights failed",
        "coster_bank#1",
-       "coster_page#1"
+       "coster_page: not drawn"
       ]
      ]
     },
@@ -19689,53 +20469,26 @@
       "coster_job": false,
       "weights_exposed": false,
       "weights_failed": false,
-      "coster_terms": false
-     },
-     "routes": 48,
-     "seen": 270,
-     "examples": [
-      [
-       "coster_interest#3",
-       "coster_bank: not drawn",
-       "coster_page: not drawn"
-      ],
-      [
-       "coster_interest#3",
-       "coster_bank#1",
-       "coster_page: not drawn"
-      ],
-      [
-       "coster_interest#3",
-       "coster_bank: does not fire",
-       "coster_page: not drawn"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "coster_job": false,
-      "weights_exposed": false,
-      "weights_failed": false,
       "coster_terms": false,
       "coster_exposed": false
      },
-     "routes": 36,
+     "routes": 84,
      "seen": 268,
      "examples": [
       [
        "coster_interest#3",
        "coster_bank: not drawn",
-       "coster_page#1"
+       "coster_page: not drawn"
       ],
       [
        "coster_interest#3",
        "coster_bank#1",
-       "coster_page#1"
+       "coster_page: not drawn"
       ],
       [
        "coster_interest#3",
        "coster_bank: does not fire",
-       "coster_page#1"
+       "coster_page: not drawn"
       ]
      ]
     },
@@ -21820,7 +22573,9 @@
       "riot_fed": false,
       "dagny_contact": false,
       "dagny_friend": false,
-      "riot_broken": false
+      "riot_broken": false,
+      "ansel_freed": false,
+      "ansel_lost": false
      },
      "routes": 2,
      "seen": 22,
@@ -21843,7 +22598,9 @@
       "riot_fed": false,
       "dagny_contact": false,
       "dagny_friend": false,
-      "riot_held": false
+      "riot_held": false,
+      "ansel_freed": false,
+      "ansel_lost": false
      },
      "routes": 4,
      "seen": 84,
@@ -21866,7 +22623,9 @@
       "dagny_contact": false,
       "dagny_friend": false,
       "riot_held": false,
-      "riot_broken": false
+      "riot_broken": false,
+      "ansel_freed": false,
+      "ansel_lost": false
      },
      "routes": 2,
      "seen": 104,
@@ -21943,7 +22702,7 @@
             },
             {
              "node": "pitch",
-             "choice": "pask_chain/why/c1",
+             "choice": "pask_chain/pitch/c1",
              "label": "We'll buy through you.",
              "outcome": "chosen",
              "result": "\"Good.\" She spits in her palm and holds it out. You shake on it.",
@@ -22012,7 +22771,7 @@
             },
             {
              "node": "pitch",
-             "choice": "pask_chain/why/c2",
+             "choice": "pask_chain/pitch/c2",
              "label": "Just this once. Sell us a cartload.",
              "outcome": "chosen",
              "result": "Two boys bring the sacks up the river steps after dark.",
@@ -22040,7 +22799,7 @@
             },
             {
              "node": "pitch",
-             "choice": "pask_chain/why/c4",
+             "choice": "pask_chain/pitch/c4",
              "label": "Not for us",
              "outcome": "chosen",
              "result": "\"Suit yourself.\"",
@@ -22136,7 +22895,7 @@
             },
             {
              "node": "pitch",
-             "choice": "pask_chain/why/c3",
+             "choice": "pask_chain/pitch/c3",
              "label": "Report her to the toll-men",
              "outcome": "chosen",
              "result": "The toll-men raid the flats the next morning and find only a warm brazier. Pask's people start watching your back door.",
@@ -22215,7 +22974,7 @@
             },
             {
              "node": "pitch",
-             "choice": "pask_chain/why/c1",
+             "choice": "pask_chain/pitch/c1",
              "label": "We'll buy through you.",
              "outcome": "chosen",
              "result": "\"Good.\" She spits in her palm and holds it out. You shake on it.",
@@ -22284,7 +23043,7 @@
             },
             {
              "node": "pitch",
-             "choice": "pask_chain/why/c2",
+             "choice": "pask_chain/pitch/c2",
              "label": "Just this once. Sell us a cartload.",
              "outcome": "chosen",
              "result": "Two boys bring the sacks up the river steps after dark.",
@@ -22312,7 +23071,7 @@
             },
             {
              "node": "pitch",
-             "choice": "pask_chain/why/c4",
+             "choice": "pask_chain/pitch/c4",
              "label": "Not for us",
              "outcome": "chosen",
              "result": "\"Suit yourself.\"",
@@ -22408,7 +23167,7 @@
             },
             {
              "node": "pitch",
-             "choice": "pask_chain/why/c3",
+             "choice": "pask_chain/pitch/c3",
              "label": "Report her to the toll-men",
              "outcome": "chosen",
              "result": "The toll-men raid the flats the next morning and find only a warm brazier. Pask's people start watching your back door.",
@@ -22487,7 +23246,7 @@
             },
             {
              "node": "pitch",
-             "choice": "pask_chain/why/c1",
+             "choice": "pask_chain/pitch/c1",
              "label": "We'll buy through you.",
              "outcome": "chosen",
              "result": "\"Good.\" She spits in her palm and holds it out. You shake on it.",
@@ -22556,7 +23315,7 @@
             },
             {
              "node": "pitch",
-             "choice": "pask_chain/why/c2",
+             "choice": "pask_chain/pitch/c2",
              "label": "Just this once. Sell us a cartload.",
              "outcome": "chosen",
              "result": "Two boys bring the sacks up the river steps after dark.",
@@ -22584,7 +23343,7 @@
             },
             {
              "node": "pitch",
-             "choice": "pask_chain/why/c4",
+             "choice": "pask_chain/pitch/c4",
              "label": "Not for us",
              "outcome": "chosen",
              "result": "\"Suit yourself.\"",
@@ -22680,7 +23439,7 @@
             },
             {
              "node": "pitch",
-             "choice": "pask_chain/why/c3",
+             "choice": "pask_chain/pitch/c3",
              "label": "Report her to the toll-men",
              "outcome": "chosen",
              "result": "The toll-men raid the flats the next morning and find only a warm brazier. Pask's people start watching your back door.",
@@ -22904,10 +23663,11 @@
     {
      "state": {
       "met_mudlarks": true,
-      "pask_deal": true
+      "pask_deal": true,
+      "coster_ledger": false
      },
-     "routes": 18,
-     "seen": 98,
+     "routes": 36,
+     "seen": 85,
      "examples": [
       [
        "pask_chain#1",
@@ -22955,36 +23715,11 @@
     {
      "state": {
       "met_mudlarks": true,
-      "pask_deal": true,
+      "pask_deal": false,
       "coster_ledger": false
      },
-     "routes": 18,
-     "seen": 85,
-     "examples": [
-      [
-       "pask_chain#1",
-       "informant: not drawn",
-       "pask_strongbox#2"
-      ],
-      [
-       "pask_chain#1",
-       "informant: not drawn",
-       "pask_strongbox#2"
-      ],
-      [
-       "pask_chain#1",
-       "informant: not drawn",
-       "pask_strongbox#2"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "met_mudlarks": true,
-      "pask_deal": false
-     },
-     "routes": 54,
-     "seen": 300,
+     "routes": 90,
+     "seen": 276,
      "examples": [
       [
        "pask_chain#2",
@@ -23026,32 +23761,6 @@
        "pask_chain#2",
        "informant: not drawn",
        "pask_strongbox#1"
-      ]
-     ]
-    },
-    {
-     "state": {
-      "met_mudlarks": true,
-      "pask_deal": false,
-      "coster_ledger": false
-     },
-     "routes": 36,
-     "seen": 276,
-     "examples": [
-      [
-       "pask_chain#2",
-       "informant: not drawn",
-       "pask_strongbox#2"
-      ],
-      [
-       "pask_chain#2",
-       "informant: not drawn",
-       "pask_strongbox#2"
-      ],
-      [
-       "pask_chain#2",
-       "informant: not drawn",
-       "pask_strongbox#2"
       ]
      ]
     }
@@ -23202,7 +23911,7 @@
             },
             {
              "node": "bank",
-             "choice": "brune_salts/root/c1",
+             "choice": "brune_salts/bank/c1",
              "label": "We'll fetch the salts.",
              "outcome": "chosen",
              "result": "\"Thank you. Bring dry sacks, because wet salt is useless.\"",
@@ -23247,7 +23956,7 @@
             },
             {
              "node": "bank",
-             "choice": "brune_salts/root/c3",
+             "choice": "brune_salts/bank/c3",
              "label": "Give her the money instead",
              "outcome": "chosen",
              "result": "She counts it and thanks you.",
@@ -23277,7 +23986,7 @@
             },
             {
              "node": "bank",
-             "choice": "brune_salts/root/c4",
+             "choice": "brune_salts/bank/c4",
              "label": "We can't spare anyone.",
              "outcome": "chosen",
              "result": "\"I understand. It's a hard year for everyone.\"",
@@ -23709,7 +24418,7 @@
             },
             {
              "node": "ford",
-             "choice": "mayne_offer/root/c2",
+             "choice": "mayne_offer/ford/c2",
              "label": "Match his offer",
              "outcome": "chosen",
              "result": "Mayne laughs. \"Fair enough! I'd have done the same.\"",
@@ -23739,7 +24448,7 @@
             },
             {
              "node": "ford",
-             "choice": "mayne_offer/root/c3",
+             "choice": "mayne_offer/ford/c3",
              "label": "Let {member} decide",
              "outcome": "chosen",
              "result": "[IF ((m.loyalty ?? 0) >= 50)] {member} thanks Mayne for the drink and says no. Mayne takes it well. [ELSE] {member} says they'll go with Mayne. They collect their things the next morning. [END]",
@@ -23769,7 +24478,7 @@
             },
             {
              "node": "ford",
-             "choice": "mayne_offer/root/c4",
+             "choice": "mayne_offer/ford/c4",
              "label": "Remind them they are under contract",
              "outcome": "chosen",
              "result": "{member} finishes the drink and stays. Mayne lets it go, but he is annoyed with you.",

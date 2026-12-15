@@ -367,7 +367,7 @@ function walkScene(scene: Scene, st: State): { paths: ScenePath[]; truncated: bo
           text,
           label: resolveText(ch.label, c),
           detail: ch.detail && resolveText(ch.detail, c),
-          choiceId: ch.id,
+          choiceId: ch.id.replace(/\/[^/]+\/(c\d+)$/, `/${key}/$1`), // shared menus: name the node the player is at
           outcome: oc,
           check: ch.check,
           cond: known === undefined ? ch.shownIf : undefined,
@@ -744,6 +744,20 @@ function walkThread(threadId: string): ThreadReport {
     }
     reports.push({ scene, reads: [...reads].sort(), variants: mergeVariants(scene, [...variants.values()]), rawPaths });
   }
+  // a fact this thread sets that a combination never touched is false there, not unknown
+  const keys = new Set(combos.flatMap((c) => Object.keys(c.st)).filter((k) => FACT_IDS.has(k) && setInThread(k, threadSceneIds)));
+  const filled = new Map<string, Combo>();
+  for (const c of combos) {
+    const st: State = { ...c.st };
+    for (const k of keys) if (!(k in st)) st[k] = false;
+    const key = stateKey(st);
+    const m = filled.get(key);
+    if (m) {
+      m.count += c.count;
+      if (m.history.length < 3) m.history.push(...c.history.slice(0, 3 - m.history.length));
+    } else filled.set(key, { ...c, st });
+  }
+  combos = [...filled.values()];
   const rawCombos = combos.reduce((n, c) => n + c.count, 0);
   return { id: t.id, name: t.name, who: t.who, scenes: reports, combos, rawCombos, truncated, inputs };
 }
