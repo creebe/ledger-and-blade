@@ -1,4 +1,4 @@
-import { FAME_TIERS, fameTier, hireRecruit, ITEMS, living, PROFESSIONS, rosterCap, TRAITS, upkeep, weeklyWages } from '../../engine';
+import { FAME_TIERS, fameTier, hireRecruit, ITEMS, living, PROFESSIONS, rosterCap, TRAITS, weeklyCosts } from '../../engine';
 import { useStore } from '../../store';
 import { useState } from 'react';
 import { Btn, Empty, Section, Seg } from '../kit/common';
@@ -174,7 +174,7 @@ export function RosterScreen() {
                       title: `Hire ${m.name}?`,
                       body: [
                         `${PROFESSIONS[m.profession].name}. ${PROFESSIONS[m.profession].blurb}`,
-                        `Weekly costs rise from ${crowns(weeklyWages(g) + upkeep(g))} to ${crowns(weeklyWages(g) + upkeep(g) + m.wage)} (wage ${m.wage}).`,
+                        `Weekly costs rise from ${crowns(weeklyCosts(g))} to ${crowns(weeklyCosts(g) + m.wage)} (wage ${m.wage}).`,
                       ],
                       cost: `Sign-on fee ${crowns(r.signOn)} · your silver ${g.crowns}\u00a0→\u00a0${g.crowns - r.signOn}`,
                       confirmLabel: 'Hire',

@@ -46,7 +46,8 @@ export interface DateDef {
   gone?: string;
 }
 
-const weeklyCosts = (s: GameState) => living(s).reduce((n, m) => n + m.wage, 0) + upkeep(s);
+// wages and upkeep only: Date targets leave out the license dues, which shrink as silver falls
+const wagesAndUpkeep = (s: GameState) => living(s).reduce((n, m) => n + m.wage, 0) + upkeep(s);
 const alive = (s: GameState, id: NpcId) => s.npcs[id]?.status === 'alive';
 const seasonWeek = (week: number) => ((week - 1) % 12) + 1;
 const round10 = (n: number) => Math.round(n / 10) * 10;
@@ -69,7 +70,7 @@ export const DATES: DateDef[] = [
       "The lender sends a clerk for the first payment on the guild's loan.",
     available: (s) => s.week <= 2 && s.loans.length > 0 && s.loans[0].dueWeek - s.week >= 3,
     due: (s) => s.loans[0]?.dueWeek,
-    targets: (s) => [{ kind: 'loanPaid' }, { kind: 'crowns', at: round10(weeklyCosts(s)) }],
+    targets: (s) => [{ kind: 'loanPaid' }, { kind: 'crowns', at: round10(wagesAndUpkeep(s)) }],
     reward: { standing: { weighhouse: 4 }, influence: 1 },
     cost: { renown: -2 }, // a missed payment already costs Weighhouse standing
     met: 'The clerk counted the payment twice and signed the receipt. Coster sends word that the sum was correct to the penny.',
@@ -143,10 +144,10 @@ export const DATES: DateDef[] = [
     lead: [4, 6],
     weight: 2,
     text: (s) =>
-      `Vorn wants to see the guild's books before the bank sends more work. She wants low Heat and a balance of at least ${setAt(s, 'vorn_books', 'crowns', round10(Math.max(450, weeklyCosts(s) * 5)))} silver.`,
+      `Vorn wants to see the guild's books before the bank sends more work. She wants low Heat and a balance of at least ${setAt(s, 'vorn_books', 'crowns', round10(Math.max(450, wagesAndUpkeep(s) * 5)))} silver.`,
     available: (s) => !!s.flags.ostranders_open && s.week >= 8,
     targets: (s) => [
-      { kind: 'crowns', at: round10(Math.max(450, weeklyCosts(s) * 5)) },
+      { kind: 'crowns', at: round10(Math.max(450, wagesAndUpkeep(s) * 5)) },
       { kind: 'heatBelow', below: 40 },
     ],
     reward: { crowns: 80, standing: { ostranders: 5 } },

@@ -7,7 +7,9 @@ import { addDispatch, clamp, living } from '../core/util';
 import { addItem } from './items';
 import { earn, spend, track } from '../core/effects';
 import { MATERIAL_INFO, materialPrice } from './market';
-import { BASE_UPKEEP } from '../core/tuning';
+import { GOODS } from '../expeditions/data/content';
+import type { GoodId } from '../expeditions/types';
+import { BASE_UPKEEP, DUES_FLOOR, DUES_FRIENDLY_CUT, DUES_FRIENDLY_STANDING, DUES_RATE, LATER_YEARS_FROM } from '../core/tuning';
 
 export const level = (s: GameState, id: FacilityId) => s.facilities?.[id] ?? FACILITIES[id].start;
 
@@ -23,6 +25,19 @@ export function upkeep(s: GameState): number {
     for (let i = 0; i < lv; i++) total += FACILITIES[id].levels[i].upkeep;
   }
   return total;
+}
+
+/**
+ * Weekly license dues to the Treasury: none in year one, then a share of the silver
+ * and unsold loot held above a floor (`crowns` lets the ledger project a later week),
+ * less for a guild the Treasury favors.
+ */
+export function licenseDues(s: GameState, crowns = s.crowns, week = s.week): number {
+  if (week < LATER_YEARS_FROM) return 0;
+  const loot = (Object.keys(s.goods ?? {}) as GoodId[]).reduce((t, g) => t + (s.goods[g] ?? 0) * GOODS[g].value, 0);
+  const base = Math.max(0, crowns + loot - DUES_FLOOR) * DUES_RATE;
+  const cut = s.factions.exchequer.standing >= DUES_FRIENDLY_STANDING ? 1 - DUES_FRIENDLY_CUT : 1;
+  return Math.round(base * cut);
 }
 
 // ---- effects read by the rest of the engine ----

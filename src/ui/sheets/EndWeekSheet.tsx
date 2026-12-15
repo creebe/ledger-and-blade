@@ -1,4 +1,4 @@
-import { buildersSpeed, dateLabel, endWeekWarnings, living, loanStillDue, projectLedger, upkeep, weeklyWages } from '../../engine';
+import { buildersSpeed, dateLabel, endWeekWarnings, licenseDues, living, loanStillDue, projectLedger, weeklyCosts } from '../../engine';
 import { useStore } from '../../store';
 import { Sheet } from '../kit/common';
 import { crowns, plural, wk } from '../kit/format';
@@ -33,7 +33,7 @@ export function EndWeekSheet() {
   const home = living(g).filter((m) => m.status === 'idle');
   const orders = ASSIGNMENTS.map((a) => ({ a, n: home.filter((m) => m.assignment === a.id).length })).filter((x) => x.n > 0);
   const loanDue = g.loans.find((l) => l.dueWeek === g.week);
-  const bills = weeklyWages(g) + upkeep(g);
+  const bills = weeklyCosts(g);
   const after = projectLedger(g, 1)[0]?.balance;
   const voting = g.council.agenda.length > 0 && g.council.voteWeek === g.week;
   const name = (id: string) => g.members.find((m) => m.id === id)?.name.split(' ')[0] ?? '';
@@ -127,7 +127,7 @@ export function EndWeekSheet() {
         <li>
           <Icon name="coin" size={14} />
           <span>
-            Bills: {crowns(bills)} in wages and upkeep{loanDue ? (loanStillDue(loanDue) > 0 ? `, plus the loan payment of ${crowns(loanStillDue(loanDue))}` : '. The loan payment due this week was paid early') : ''}. You should end the week with about {crowns(after ?? g.crowns)}.
+            Bills: {crowns(bills)} in {licenseDues(g) > 0 ? 'wages, upkeep and license dues' : 'wages and upkeep'}{loanDue ? (loanStillDue(loanDue) > 0 ? `, plus the loan payment of ${crowns(loanStillDue(loanDue))}` : '. The loan payment due this week was paid early') : ''}. You should end the week with about {crowns(after ?? g.crowns)}.
           </span>
         </li>
       </ul>

@@ -20,7 +20,7 @@ export const FACTIONS: Record<FactionId, FactionDef> = {
     sigil: '♛',
     who: "The Crown office that runs the realm's money and issues guild licenses. In practice, it runs the government.",
     stance: 'It will squeeze anyone to keep paying the bank without losing the realm.',
-    perks: 'Holds your guild license. At −60 or below, the guild license is at risk. Heat falls faster when standing is high.',
+    perks: 'Holds your guild license. At −60 or below, the guild license is at risk. Heat falls faster when standing is high. From the second year, standing of 30 or more cuts your license dues by a quarter.',
   },
   weighhouse: {
     id: 'weighhouse',
