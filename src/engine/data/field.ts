@@ -124,7 +124,7 @@ export const FIELD_EVENTS: EventDef[] = [
           detail: `Assault check (${pct(pa)}). Success makes the fights there easier. Failure: someone is hurt.`,
           check: { approach: 'assault', difficulty: 14 + t * 1.5 },
           effects: { mission: { chain: 0.85 }, log: 'They ambushed the riders who followed them out of town, so the enemy got no warning.' },
-          failEffects: { mission: { wounds: 16 }, log: 'They tried to ambush the riders who followed them out of town. The riders were ready, and one of the squad was hurt.' },
+          failEffects: { mission: { wounds: 16 }, log: 'They tried to ambush the riders who followed them out of town. The riders were ready for them. One of the squad was hurt.' },
           resultText: 'The squad rides out with orders to catch the riders on the road.',
         },
         {
@@ -159,7 +159,7 @@ export const FIELD_EVENTS: EventDef[] = [
     member: onRoad,
     text: (_s, m) => `A carter limps into the yard on a broken leg while ${first(m)} is loading up. He says bandits overturned his wagon two days ago, a mile out on the road the squad is about to take.`,
     choices: [
-      { label: 'Help him', detail: '−3 supplies. Renown +1. Squad fatigue +5.', requires: { supplies: 3 }, effects: { supplies: -3, renown: 1, mission: { fatigue: 5 }, log: 'Before they set out, they splinted a carter\'s leg, and they righted his wagon on the way past.' }, resultText: 'The squad splints his leg and says they will right his wagon on the way past. He promises to tell everyone at the market.' },
+      { label: 'Help him', detail: '−3 supplies. Renown +1. Squad fatigue +5.', requires: { supplies: 3 }, effects: { supplies: -3, renown: 1, mission: { fatigue: 5 }, log: 'They splinted a carter\'s leg in the yard and righted his wagon on their way out of town.' }, resultText: 'The squad splints his leg and says they will right his wagon on the way past. He promises to tell everyone at the market.' },
       { label: 'Leave him', effects: {}, resultText: 'The squad leaves without him.' },
       {
         label: 'Call them back',

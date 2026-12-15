@@ -423,7 +423,7 @@ export function settleExpedition(s: GameState, ms: Mission) {
       }
       // the roll of the dead, as the guildmaster chose in A Page in the Roll
       if (s.flags.roll_names_hung) summary.push(`Jory paints ${m.name}'s name on the board of the dead in the hall.`);
-      else if (s.flags.roll_struck) summary.push(`Jory strikes ${m.name}'s page in the guild roll through.`);
+      else if (s.flags.roll_struck) summary.push(`Jory strikes through ${m.name}'s page in the guild roll.`);
       // a lost squad leaves its dead and some of their gear behind
       for (const u of [m.loadout.weapon, m.loadout.armor, m.loadout.trinket]) if (u && res.outcome === 'lost' && chance(s, 0.5)) removeItem(s, u);
       for (const u of [...m.loadout.consumables]) removeItem(s, u);

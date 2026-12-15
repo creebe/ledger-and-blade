@@ -530,7 +530,11 @@ export function executeHostile(state: GameState, id: RivalId, kind: HostileKind,
         m.diedWeek = state.week;
         m.causeOfDeath = `Murdered by agents of ${name}`;
         mournLegend(state, m);
-        addDispatch(state, 'rival', `${m.name} was murdered`, [`${m.name} was found dead in the alley behind the Copper Kettle. ${name} paid for it.`]);
+        addDispatch(state, 'rival', `${m.name} was murdered`, [
+          `${m.name} was found dead in the alley behind the Copper Kettle. ${name} paid for it.`,
+          // the roll of the dead, as the guildmaster chose in A Page in the Roll
+          ...(state.flags.roll_names_hung ? [`Jory paints ${m.name}'s name on the board of the dead in the hall.`] : state.flags.roll_struck ? [`Jory strikes through ${m.name}'s page in the guild roll.`] : []),
+        ]);
       } else {
         m.status = 'recovering';
         addDispatch(state, 'rival', `${m.name} was attacked`, [`${m.name} was stabbed on the way home and is badly hurt.`]);

@@ -350,7 +350,7 @@ const MERCHANT: EventDef[] = [
         check: { approach: 'guile', difficulty: 13 },
         effects: { crowns: 15, standing: { weighhouse: 2, lowertown: 2 }, flag: 'orme_dyer_plan' },
         failEffects: { standing: { weighhouse: -3 }, flag: 'orme_job_refused' },
-        resultText: 'Varley pays Orme 45 silver now and agrees to pay him 10 silver a month after that. Orme gives you a third of the 45, 15 silver, and accepts the plan.',
+        resultText: 'Varley pays Orme 45 silver now and agrees to pay him 10 silver a month after that. Orme accepts the plan and gives you 15 silver, a third of the first payment.',
         failText: `Varley offers 2 silver a month. Orme says that is no use to him and gives the job to ${hobbsOpen(s) ? 'Hobb & Daughters' : 'another firm'}.`,
       },
       {

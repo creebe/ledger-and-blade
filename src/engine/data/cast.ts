@@ -140,7 +140,7 @@ function isbetChoices(): EventChoice[] {
   return [
     {
       label: 'Agreed',
-      detail: 'Hobb & Daughters contest far fewer of your contracts.',
+      detail: 'Isbet +20. Hobb & Daughters contest fewer of your contracts.',
       effects: { flag: 'isbet_pact', rivalAggression: -0.1, npc: { id: 'isbet', attitude: 20 } },
       resultText: 'She writes the split on a beer mat, tears it in half and gives you one half.',
     },
@@ -373,7 +373,7 @@ export const CAST_STORY: EventDef[] = [
         : s.flags.riot_held
           ? '"Your people held the line in the bread market without hurting anyone. The porters noticed. That\'s why I\'m asking you."'
           : s.flags.riot_broken
-            ? '"Your people cleared the bread market for the Treasury, and porters got hurt. I haven\'t forgotten it. But the toll-men won\'t let Ansel go for asking, and your people don\'t scare."'
+            ? '"Porters got hurt when your people cleared the bread market for the Treasury. I haven\'t forgotten it. But the toll-men won\'t let Ansel go for asking. Your people don\'t scare."'
             : s.flags.riot_barred
               ? '"You barred your doors when the Lower Town was rioting. Everyone on the river knows it. I\'m asking anyway. The other guilds want more than I can pay."'
               : '"I hate asking for help. I\'m asking."'),
@@ -403,9 +403,9 @@ export const CAST_STORY: EventDef[] = [
         },
         {
           label: "We can't.",
-          detail: `Dagny −${25 - start}, Lower Town −3. Ansel goes to the galleys.` + (s.flags.dagny_contact ? ' She stops sending you dock gossip.' : ''),
+          detail: `Dagny −${25 - start}, Lower Town −3. Ansel goes to the galleys.` + (s.flags.dagny_contact ? ' Dagny stops sending you news from the docks.' : ''),
           effects: { unflag: 'dagny_contact', flags: ['met_dagny', 'ansel_lost', 'dagny_refused'], standing: { lowertown: -3 }, npc: { id: 'dagny', attitude: start - 25 } },
-          resultText: (cold ? '"I didn\'t expect anything else from you."' : '"I didn\'t think so."') + ' Ansel goes to the galleys at Port Anselm.' + (s.flags.dagny_contact ? ' After that she stops sending you news from the docks.' : ''),
+          resultText: (cold ? '"That\'s what I expected from you."' : '"I didn\'t think so."') + ' Ansel goes to the galleys at Port Anselm.' + (s.flags.dagny_contact ? ' After that she stops sending you news from the docks.' : ''),
         },
       ].filter(Boolean) as EventChoice[];
     },
@@ -443,7 +443,7 @@ export const CAST_STORY: EventDef[] = [
     speaker: 'Master Assayer Corwin Plaice',
     text: (s) =>
       (s.facilities.stillroom
-        ? 'A man from the Assay Office, which licenses magic in Varrow, is in your stillroom when you come down in the morning, opening your jars.\n\n"Corwin Plaice, Master Assayer. Your door was open, which under section four of the Reagents Act counts as an invitation. These jars are labeled below standard."' +
+        ? 'When you come down in the morning, a man from the Assay Office, which licenses magic in Varrow, is in your stillroom opening your jars.\n\n"Corwin Plaice, Master Assayer. Your door was open, which under section four of the Reagents Act counts as an invitation. These jars are labeled below standard."' +
           (s.start?.backer === 'college' ? ' "I knew your founders at the college. I wrote the report on the fire."' : '')
         : s.start?.backer === 'college'
           ? 'A man from the Assay Office, which licenses magic in Varrow, is waiting in your yard.\n\n"Corwin Plaice, Master Assayer. I knew your founders at the college. I wrote the report on the fire. I\'ve kept your guild on my list since the day you got your guild license."'
@@ -626,7 +626,7 @@ export const CAST_RANDOM: EventDef[] = [
     text: (s) =>
       "Alderman Coster comes to the hall.\n\n" +
       '"I hear the bank paid off part of your note," he says. "I lent you that money when nobody else at the lender would.' +
-      (s.flags.coster_terms ? ' I took twenty off it for you without being asked twice.' : s.flags.coster_job ? ' I gave you work.' : '') +
+      (s.flags.coster_terms ? ' I took twenty silver off the note for you.' : s.flags.coster_job ? ' I gave you work.' : '') +
       ' I\'d like to know what I did wrong."',
     choices: [
       {
@@ -639,7 +639,7 @@ export const CAST_RANDOM: EventDef[] = [
         label: 'Tell him the bank made a better offer',
         detail: 'Lender −3, Coster −15',
         effects: { standing: { weighhouse: -3 }, npc: { id: 'coster', attitude: -15 } },
-        resultText: '"The bank\'s offer looks good this quarter. Next quarter, ask them what first call on your time is costing you."',
+        resultText: '"Two hundred silver from the bank. I\'ll write that down. When the bank\'s first call costs you more than two hundred, come and see me."',
       },
     ],
   },

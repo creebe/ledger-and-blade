@@ -27,9 +27,8 @@ import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'n
 import { STORY_LINE_BY_ID } from '../src/engine/expeditions/data/lines-story';
 import { SCENES, THREADS, SETTERS, READERS, CONTRACT_BY_ID, ALL_ITEMS, threadScenes, contractTitle, type Scene, type Ref } from './story-export';
 import { CONTRACT_TEMPLATES } from '../src/engine/data/contracts';
-import { EXCLUSIVE_FACTS, FACTS } from '../src/engine/data/facts';
+import { EXCLUSIVE_FACTS, FACTS, NPCS } from '../src/engine/data/facts';
 import { BACKERS } from '../src/engine/data/starts';
-import { NPCS } from '../src/engine/data/facts';
 import { exploreStory } from './story-check';
 
 const MAX_PATHS_PER_SCENE = 4000;

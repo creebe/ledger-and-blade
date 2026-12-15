@@ -1,6 +1,6 @@
 // Rules behind the fixes from the first story-path audit (docs/reports/path-audit-*.md).
 import { describe, expect, it } from 'vitest';
-import { advanceWeek, dispatchExpedition, living, newGame, suggestPlan, type GameState } from '../src/engine';
+import { advanceWeek, dispatchExpedition, living, newGame, resolveEvent, suggestPlan, type GameState } from '../src/engine';
 import { EVENT_DEFS } from '../src/engine/data/registry';
 import { applyEventEffect } from '../src/engine/story/scenes';
 import { rosterCap } from '../src/engine/economy/buildings';
@@ -87,5 +87,31 @@ describe('story-path audit fixes', () => {
     };
     expect(paidShare(false)).toBe(true);
     expect(paidShare(true)).toBe(false);
+  });
+
+  it('A door check gives the order and the odds; the outcome and its effects go to the trip log', () => {
+    for (let seed = 1; seed < 60; seed++) {
+      const s = newGame(seed);
+      s.pendingEvents = [];
+      const c = s.board.find((x) => !x.story && x.travelWeeks > 0);
+      if (!c) continue;
+      dispatchExpedition(s, c.id, { ...suggestPlan(s, c), pack: { food: 2 } });
+      const ms = s.missions[0];
+      if (!ms || ms.sealed) continue;
+      s.pendingEvents = [];
+      const who = s.members.find((m) => m.id === ms.memberIds[0])!;
+      const def = EVENT_DEFS.field_shadowed;
+      const choices = (def.choices as (s: GameState, m: typeof who) => GameState['pendingEvents'][number]['choices'])(s, who);
+      const ev = { uid: 'door1', defId: def.id, title: 'At the door', text: '', choices, week: s.week, transcript: [], memberId: who.id, missionId: ms.id } as unknown as GameState['pendingEvents'][number];
+      s.pendingEvents.push(ev);
+      const before = (ms.fieldLog ?? []).length;
+      resolveEvent(s, 'door1', 0); // ambush the riders: a check that plays out on the road
+      const reply = ev.transcript![0].reply;
+      expect(reply).toContain('The trip log will say how it went');
+      expect(reply).not.toMatch(/Success|Failure|was hurt/);
+      expect((ms.fieldLog ?? []).length).toBeGreaterThan(before);
+      return;
+    }
+    throw new Error('no overland job found');
   });
 });

@@ -188,7 +188,13 @@ export function resolveEvent(state: GameState, eventUid: string, choiceIndex: nu
     hideLines = door; // "X was hurt" or a Heat change would give the outcome away in the yard
   }
   const lines: string[] = [];
-  applyEventEffect(state, effects, ev, hideLines ? [] : lines);
+  const held: string[] = [];
+  applyEventEffect(state, effects, ev, hideLines ? held : lines);
+  // the lines held back at the door go into the trip log, where the outcome is revealed
+  if (held.length) {
+    const ms = state.missions.find((m) => m.id === ev.missionId);
+    if (ms) ms.fieldLog = [...(ms.fieldLog ?? []), ...held];
+  }
   ev.transcript = [...(ev.transcript ?? []), { choice: choice.label, reply: [checkNote && `(${checkNote})`, text, ...lines].filter(Boolean).join(' ') }];
 
   if (next && EVENT_DEFS[ev.defId]?.nodes?.[next]) {

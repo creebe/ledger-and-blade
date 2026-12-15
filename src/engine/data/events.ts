@@ -514,7 +514,7 @@ const CORE_STORY: EventDef[] = [
         s.flags.coster_exposed && 'Alderman Coster has left Varrow.',
         s.flags.coster_job && s.flags.weights_exposed && "Hesketh's bushels are full measure again, and the bakers know who to thank.",
         s.flags.coster_squeezed && !s.flags.coster_exposed && 'Alderman Coster has avoided your people since you used the page from his ledger against him.',
-        s.flags.coster_terms && !s.flags.coster_exposed && !s.flags.coster_squeezed && 'Coster still mentions the twenty silver he took off your note, usually when he wants something.',
+        s.flags.coster_terms && !s.flags.coster_exposed && !s.flags.coster_squeezed && 'Coster mentions the twenty silver he took off your note whenever he wants something from you.',
         s.flags.silver_abandoned && "The Crown's wagons waited at Wenmouth ford for an escort that never came.",
         s.flags.fenn_ally && "You sit at the Treasury's table on Thursdays. As Fenn said, it's mostly arguing about money.",
         s.flags.weights_failed && "Hesketh's bushels are still short, and the bakers have given up on you.",
@@ -606,7 +606,7 @@ const WORLD_EVENTS: EventDef[] = [
     speaker: 'Your member',
     text: (s, m) =>
       `${m?.name} catches you in the counting-room. "` +
-      (m && m.missions > 0 ? `I've bled for this guild on ${m.missions} contract${m.missions > 1 ? 's' : ''}, and I hear` : 'I hear') +
+      (m && m.missions > 0 ? `I've bled for this guild on ${m.missions} contract${m.missions > 1 ? 's' : ''}. I hear` : 'I hear') +
       // a rival that still hires, or the docks once both rival firms are gone
       ` ${s.rivals.hobbs?.active ? "Hobb's people" : s.rivals.ninth?.active ? "the Ninth's people" : 'porters on the docks'} get two silver a week more than I do."`,
     choices: (_s, m) => [
