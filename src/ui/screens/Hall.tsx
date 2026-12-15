@@ -96,8 +96,9 @@ export function HallScreen() {
             <span className="muted small">Weekly costs</span>
             <b>{crowns(weeklyCosts(g))}</b>
             <span className="tiny muted">
-              wages {weeklyWages(g)} + upkeep {upkeep(g)}
-              {licenseDues(g) > 0 && ` + dues ${licenseDues(g)}`}
+              {/* each term stays whole on a narrow card, so a wrap breaks before a "+" */}
+              {`wages ${weeklyWages(g)} + upkeep ${upkeep(g)}`}
+              {licenseDues(g) > 0 && ` + dues ${licenseDues(g)}`}
             </span>
           </div>
           <div>
