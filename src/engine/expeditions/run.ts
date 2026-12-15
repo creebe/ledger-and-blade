@@ -291,7 +291,7 @@ export function callBackAtDoor(s: GameState, ms: Mission, rivalTakes = false) {
   standDown(s, ms);
   // the rival racing for the job goes without us (Hobb's People Are Packing)
   const rival = ms.contract.contestedBy;
-  if (rivalTakes && rival && s.board.some((c) => c.id === ms.contract.id)) rivalTakesContract(s, rival, ms.contract, `Your squad was called back at the door, so they took it.`);
+  if (rivalTakes && rival && s.board.some((c) => c.id === ms.contract.id)) rivalTakesContract(s, rival, ms.contract, `You called your squad back at the door, so they took it.`);
 }
 
 function returnPack(s: GameState, pack: Partial<Record<SupplyId, number>>) {

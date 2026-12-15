@@ -112,7 +112,7 @@ const ACTION: Record<Approach, { ok: string[]; bad: string[] }> = {
   },
 };
 
-const STRONG = [' It was about as clean as these things get.', ' The others talked about it for days afterward.', ' The client was very pleased.'];
+const STRONG = [' It was about as clean as these things get.', ' The others talked about it for days afterward.', ' It went as well as it could have.'];
 const SEVERE = [' After that, everything went wrong at once.', ' It turned into a disaster.', ' It went badly for everyone there.'];
 
 const ELEMENT_WORD: Record<Element, string> = { fire: 'fire', frost: 'frost', storm: 'lightning', radiant: 'radiance', shadow: 'shadow' };

@@ -4324,7 +4324,7 @@ Text the rules write into the week report, dispatches, mission journals and warn
 | `engine/missions/narrative.ts#ACTION.arcana.4` | Either the reagents were bad or the wards were better. The working failed. |
 | `engine/missions/narrative.ts#STRONG.1` |  It was about as clean as these things get. |
 | `engine/missions/narrative.ts#STRONG.2` |  The others talked about it for days afterward. |
-| `engine/missions/narrative.ts#STRONG.3` |  The client was very pleased. |
+| `engine/missions/narrative.ts#STRONG.3` |  It went as well as it could have. |
 | `engine/missions/narrative.ts#SEVERE.1` |  After that, everything went wrong at once. |
 | `engine/missions/narrative.ts#SEVERE.2` |  It turned into a disaster. |
 | `engine/missions/narrative.ts#SEVERE.3` |  It went badly for everyone there. |
@@ -7394,7 +7394,7 @@ Lines the expedition rules write: the Down below row in the week report, squad c
 | `engine/expeditions/run.ts#cancelExpedition.2` | They have already left. |
 | `engine/expeditions/run.ts#cancelExpedition.3` | They have had their last orders at the door. It is too late to call them back. |
 | `engine/expeditions/run.ts#callBackAtDoor.1` | Week {week} · "{ms.contract.title}": called back at the door. |
-| `engine/expeditions/run.ts#callBackAtDoor.2` | Your squad was called back at the door, so they took it. |
+| `engine/expeditions/run.ts#callBackAtDoor.2` | You called your squad back at the door, so they took it. |
 | `engine/expeditions/run.ts#buyStores.1` | Nothing to buy. |
 | `engine/expeditions/run.ts#buyStores.2` | That costs {cost} silver, and the guild has {crowns}. |
 | `engine/expeditions/run.ts#treatExposure.1` | No such member. |
