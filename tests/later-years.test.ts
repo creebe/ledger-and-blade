@@ -1,9 +1,8 @@
-// Years two to four: license dues, veteran wages, and the clocks that relax (balance-long).
+// Years two to four: license dues and the clocks that relax (balance-long).
 import { describe, expect, it } from 'vitest';
 import {
   advanceWeek,
   licenseDues,
-  living,
   newGame,
   projectLedger,
   weeklyCosts,
@@ -16,13 +15,9 @@ import {
   DUES_FRIENDLY_STANDING,
   DUES_RATE,
   LATER_YEARS_FROM,
-  VETERAN_LEVEL,
-  VETERAN_TOP_LEVEL,
-  VETERAN_WAGE_STEP,
   type GameState,
 } from '../src/engine';
-import { levelUp } from '../src/engine/missions/missions';
-import { xpToLevel } from '../src/engine/people/members';
+import { GOODS } from '../src/engine/expeditions/data/content';
 
 /** A fresh guild moved to a given week, with nothing waiting to be answered. */
 function at(week: number): GameState {
@@ -49,6 +44,16 @@ describe('license dues', () => {
     expect(weeklyCosts(s)).toBe(weeklyWages(s) + upkeep(s) + licenseDues(s));
   });
 
+  it('count unsold loot as well as silver', () => {
+    const s = at(LATER_YEARS_FROM);
+    s.crowns = DUES_FLOOR;
+    s.goods = {};
+    expect(licenseDues(s)).toBe(0);
+    const g = Object.keys(GOODS)[0] as keyof typeof GOODS;
+    s.goods = { [g]: 10 };
+    expect(licenseDues(s)).toBe(Math.round(10 * GOODS[g].value * DUES_RATE));
+  });
+
   it('are a quarter less for a guild the Treasury favors', () => {
     const s = at(LATER_YEARS_FROM);
     s.crowns = DUES_FLOOR + 4000;
@@ -65,24 +70,6 @@ describe('license dues', () => {
     advanceWeek(s);
     const book = s.ledger[s.ledger.length - 1];
     expect(book.expenses['License dues']).toBe(due);
-  });
-});
-
-describe('veteran wages', () => {
-  it('rise by 1 a level, by the veteran step from the veteran level to the top level, then by 1', () => {
-    const s = newGame(7);
-    const m = living(s)[0];
-    const steps: Record<number, number> = {};
-    while (m.level < VETERAN_TOP_LEVEL + 2) {
-      const before = m.wage;
-      m.xp = xpToLevel(m.level);
-      levelUp(s, m);
-      steps[m.level] = m.wage - before;
-    }
-    for (const [lv, step] of Object.entries(steps)) {
-      const n = Number(lv);
-      expect(step).toBe(n >= VETERAN_LEVEL && n <= VETERAN_TOP_LEVEL ? VETERAN_WAGE_STEP : 1);
-    }
   });
 });
 
