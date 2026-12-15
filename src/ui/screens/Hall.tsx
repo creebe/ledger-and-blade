@@ -145,7 +145,7 @@ export function HallScreen() {
         <p className="tiny muted">The projection counts known costs and the listed pay of squads already in the field. It assumes every job succeeds. Supplies are bought separately.</p>
         {proj.some((p) => p.dues > 0) && (
           <p className="tiny muted">
-            Costs include the Treasury's license dues: each week, {Math.round(DUES_RATE * 1000)} silver in every 1,000 the guild holds above {DUES_FLOOR}, counting unsold loot. The dues are a quarter less while Treasury standing is {DUES_FRIENDLY_STANDING} or more.
+            Costs include the Treasury's license dues: each week, {Math.round(DUES_RATE * 1000)} silver in every 1,000 the guild holds above {DUES_FLOOR.toLocaleString('en-US')}, counting unsold loot. The dues are a quarter less while Treasury standing is {DUES_FRIENDLY_STANDING} or more.
           </p>
         )}
         {proj.some((p) => p.loanStatus === 'waits') && <p className="tiny muted">"Waits": the coin will be short on the day, but a squad is still away, so the lender holds off until it's home, for up to three weeks.</p>}

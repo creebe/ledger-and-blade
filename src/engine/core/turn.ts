@@ -423,11 +423,11 @@ function crownPaymentDay(s: GameState) {
   if (s.clocks.arrears < CROWN_PAYS_BELOW) {
     applyClock(s, 'arrears', CROWN_PAID.arrears);
     applyClock(s, 'cointrust', CROWN_PAID.cointrust);
-    addDispatch(s, 'politics', "The Crown made its payment", [`On the Crown's payment day, the Treasury paid the bank in full. Late payments ${CROWN_PAID.arrears}, Coin Trust +${CROWN_PAID.cointrust}.`]);
+    addDispatch(s, 'politics', "The Crown made its payment", [`On the Crown's payment day, the Treasury paid the bank in full. Late payments −${Math.abs(CROWN_PAID.arrears)}, Coin Trust +${CROWN_PAID.cointrust}.`]);
   } else {
     applyClock(s, 'leverage', CROWN_MISSED.leverage);
     applyClock(s, 'unrest', CROWN_MISSED.unrest);
-    addDispatch(s, 'politics', 'The Crown missed its payment', [`On the Crown's payment day, the Treasury couldn't pay the bank. Ostrander's gains more power over the city. Leverage +${CROWN_MISSED.leverage}, Unrest +${CROWN_MISSED.unrest}.`, `The Crown pays when Late payments is below ${CROWN_PAYS_BELOW}.`]);
+    addDispatch(s, 'politics', 'The Crown missed its payment', [`On the Crown's payment day, the Treasury couldn't pay the bank. Ostrander's gains more control over the realm. Leverage +${CROWN_MISSED.leverage}, Unrest +${CROWN_MISSED.unrest}.`, `The Crown pays when Late payments is below ${CROWN_PAYS_BELOW}.`]);
   }
 }
 
@@ -476,7 +476,7 @@ function startNewWeek(s: GameState) {
   planRival(s);
   if (s.week === LATER_YEARS_FROM)
     addDispatch(s, 'economy', 'The Treasury charges license dues', [
-      `From this week, the Treasury charges every licensed guild dues toward the Crown's debt. Each week the guild pays ${Math.round(DUES_RATE * 1000)} silver in every 1,000 it holds above ${DUES_FLOOR}. Unsold loot counts at its market value.`,
+      `From this week, the Treasury charges every licensed guild dues toward the Crown's debt. Each week the guild pays ${Math.round(DUES_RATE * 1000)} silver in every 1,000 it holds above ${DUES_FLOOR.toLocaleString('en-US')}. Unsold loot counts at its market value.`,
       `With Treasury standing of ${DUES_FRIENDLY_STANDING} or more, the dues are a quarter less. Silver spent on the guild pays no dues.`,
     ]);
   triggerEvents(s);
