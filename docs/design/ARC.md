@@ -146,9 +146,9 @@ The seasonal Council goes on as now: two decrees each season, lobbying, Hobbs lo
 The bank holds two Council seats it took from a merchant alderman who owed it money (the Codex says so today). The bank will sell them for silver. The Fourteen divide over what to do with the families' last money:
 
 - **Lady Aske's side** wants to buy the two seats, so the families have a vote on the Crown's Answer. They lean toward tearing up the treaty (default).
-- **Lord Ralph Overy's side** (new character, Appendix B) wants to spend the same money buying the bank's patience on their castles. They would rather the Crown sold or taxed anything except land.
+- **Lord Simon Ferrers' side** (new character, Appendix B) wants to spend the same money buying the bank's patience on their castles. They would rather the Crown sold or taxed anything except land.
 
-Act I decides who comes to the guild and whether Aske can afford it. After `aske_plate_saved` the Aske silver, still under straw in a barn on Drover's Road, pays for the seats; the guild only has to carry it. Without it, the guild must put in 300 silver. After `aske_betrayed`, Aske won't ask the guild for anything; Overy comes instead, and the seats are never bought.
+Act I decides who comes to the guild and whether Aske can afford it. After `aske_plate_saved` the Aske silver, still under straw in a barn on Drover's Road, pays for the seats; the guild only has to carry it. Without it, the guild must put in 300 silver. After `aske_betrayed`, Aske won't ask the guild for anything; Ferrers comes instead, and the seats are never bought.
 
 ### 1.6 Scenes, Act II part A: the Crown's numbers (weeks 27–48)
 
@@ -209,15 +209,15 @@ Each fires only in its backer's campaign, in a week no main beat wants (§5e rul
 ### 1.7 Scenes, Act II part B: the Council (weeks 49–72)
 
 #### 38 `fourteen_split` The Fourteen Split
-- **Window** 50–58 · **after** `aske_plate` · **condition** `met_fourteen` · **NPCs** Aske (version A) or Overy (version B, after `aske_betrayed`).
+- **Window** 50–58 · **after** `aske_plate` · **condition** `met_fourteen` · **NPCs** Aske (version A) or Ferrers (version B, after `aske_betrayed`).
 - **Purpose:** CAST-PROPOSAL Aske scene 2. The Fourteen's seats are the cleanest way to change the Council before the vote, and Act I's plate decides whether they can afford it.
 - **Version A (Aske).** She wants the guild's support at the families' meeting and its people to carry the money.
   1. *"We'll back you and carry the silver."* → story contract `seat_silver` (Drover's Road, threat 4, medium: bring the Aske silver from the barn to Quay Street). After `aske_plate_saved` it costs nothing; otherwise the choice also costs 300 silver (requires 300). Success `seats_bought`: Ostrander's 2 seats pass to the Fourteen, Fourteen +12, Aske +15, Ostrander's −10. Failure or expiry `seat_silver_lost`: Fourteen −6, Aske −10; the seats stay with the bank.
-  2. *"Lord Overy has the better plan."* → Fourteen +4, Aske −25, Overy +20. Sets `fourteen_overy`: the families pay the bank for time; the seats stay with the bank; Overy's castles are safe in the sell answer.
+  2. *"Lord Ferrers has the better plan."* → Fourteen +4, Aske −25, Ferrers +20. Sets `fourteen_ferrers`: the families pay the bank for time; the seats stay with the bank; Ferrers' castles are safe in the sell answer.
   3. *"The guild stays out of the families' business."* → Fourteen −3. Sets `fourteen_out`. After `aske_plate_saved`, Aske buys the seats on her own: `seats_bought` is set with no standing gain for the guild.
-- **Version B (Overy, after `aske_betrayed`).** "Lady Aske won't speak to you. I will." He asks the guild to vouch for the families' payment plan at the bank.
-  1. *"We'll vouch for you."* → Fourteen +6, Ostrander's +4, Overy +20. Sets `fourteen_overy`.
-  2. *"No."* → Overy −10. Sets `fourteen_out`.
+- **Version B (Ferrers, after `aske_betrayed`).** "Lady Aske won't speak to you. I will." He asks the guild to vouch for the families' payment plan at the bank.
+  1. *"We'll vouch for you."* → Fourteen +6, Ostrander's +4, Ferrers +20. Sets `fourteen_ferrers`.
+  2. *"No."* → Ferrers −10. Sets `fourteen_out`.
 
 #### 39 The spring vote (system, week 60)
 Not a scene. While Ostrander's holds seats, the agenda posted in week 55 always includes `seat_audit` (§1.4). The existing Date *The Council Votes* can fall on it. Passing it sets `seat_audit_passed`.
@@ -281,7 +281,7 @@ Two scenes per answer, then three for everyone.
 #### 46 `aske_foreclosure` The Assessors Come for Aske
 - **Window** 80–90 · **condition** `answer_sell`, `met_fourteen`, not `seats_bought` · **NPCs** Aske.
 - **Purpose:** the cost of the sale falls on someone the player has met.
-- **Gist:** the sale pledged the Fourteen's castles again, and the bank is calling in Aske first. After `fourteen_overy`, Overy's castles are spared and Aske's are not.
+- **Gist:** the sale pledged the Fourteen's castles again, and the bank is calling in Aske first. After `fourteen_ferrers`, Ferrers' castles are spared and Aske's are not.
 - **Choices:** *"We'll help you hold it."* → story contract `hold_aske` (Drover's Road, threat 5, medium). Success `aske_castle_held`: Fourteen +10, Ostrander's −10. Failure or expiry `aske_castle_lost`. · *"We'll help you leave with what you can carry."* → Aske +10, Fourteen +4. Sets `aske_castle_lost`. · *"We'll help the assessors."* → +150 silver, Ostrander's +10, Aske −40, Fourteen −15. Sets `aske_castle_lost`, `aske_evicted`.
 - After `aske_betrayed`, Aske asks nobody: a dispatch says the castle is gone and sets `aske_castle_lost`.
 
@@ -516,7 +516,7 @@ Every held note also pays its holder 4% of its reserve on each Crown's payment d
 
 So the bank starts Act IV holding 0, 1 or 2 notes, and the Crown 0 or 1.
 
-**Bidders** (M8): the guild; the lender (Coster, Orme or Pruitt); the Fourteen (Aske or Overy); the Crown (only after `chain_broken`, from the tolls); Isbet, as her own holder (she counts for the bank or stays independent, see Blocs); Hobb & Daughters under Wren; and the bank's proxy (merchants in other realms buying for the bank). Each AI bidder has a budget set by the path and an appetite for particular notes. The guild makes one sealed bid per sale; 2 Intel shows a range the best rival bid falls in (±15%), never the bid itself. After the sales, notes can be bought from holders who will sell (M8).
+**Bidders** (M8): the guild; the lender (Coster, Orme or Pruitt); the Fourteen (Aske or Ferrers); the Crown (only after `chain_broken`, from the tolls); Isbet, as her own holder (she counts for the bank or stays independent, see Blocs); Hobb & Daughters under Wren; and the bank's proxy (merchants in other realms buying for the bank). Each AI bidder has a budget set by the path and an appetite for particular notes. The guild makes one sealed bid per sale; 2 Intel shows a range the best rival bid falls in (±15%), never the bid itself. After the sales, notes can be bought from holders who will sell (M8).
 
 **Blocs.** At the Settlement, notes count for blocs:
 
@@ -526,7 +526,7 @@ So the bank starts Act IV holding 0, 1 or 2 notes, and the Crown 0 or 1.
 | The bank | Ostrander's notes, plus the notes held by `isbet` while she works for the bank (`hobbs_wren`, or `hobbs_isbet` without `isbet_pact` or `isbet_partner`) | The Bought Crown |
 | The Crown | The Crown's notes, the Fourteen's under Aske (`aske_pledged`), and the guild's after `notes_promised` | Burn the notes: a Free Realm |
 | The merchants | The lender's notes, plus the guild's after `merchant_bloc` | A payment plan that suits the lender: The Settlement |
-| Independents | The Fourteen under Overy; the Hobbs under Wren; Isbet's notes after `isbet_pact` without `isbet_partner` (she sells to the guild first) | Sell to the highest bidder before the table |
+| Independents | The Fourteen under Ferrers; the Hobbs under Wren; Isbet's notes after `isbet_pact` without `isbet_partner` (she sells to the guild first) | Sell to the highest bidder before the table |
 
 Isbet bids as her own holder (`isbet`), whether she runs the Hobbs or collects for the bank; Wren's firm bids as `hobbs`. `noteBlocs` is a partition: every note is in exactly one bloc, and a test checks it for every combination of the facts above. When the guild bloc is below 4, promised notes count for the Crown (`notes_promised`) or the merchants (`merchant_bloc`).
 
@@ -547,10 +547,10 @@ Seven sales, one every four weeks, in an order fixed by the path (the notes the 
 - **Choices:** *"Partners."* → −200 silver, Isbet +10. Sets `isbet_partner`. · *"No."* → if Isbet works for the bank, her notes count for the bank. · *"Sell us what you hold now."* (Guile 15) → buy her notes at cost; on failure Isbet −10.
 
 #### 73 `aske_last` The Families' Last Silver
-- **Window** 152–164 · **condition** `met_fourteen`, Aske alive, Fourteen ≥ 0 · **NPCs** none (Overy speaks after `fourteen_overy` or `aske_betrayed`; otherwise Aske, who must be alive).
+- **Window** 152–164 · **condition** `met_fourteen`, Aske alive, Fourteen ≥ 0 · **NPCs** none (Ferrers speaks after `fourteen_ferrers` or `aske_betrayed`; otherwise Aske, who must be alive).
 - **Purpose:** Aske's end; the Fourteen's note.
 - **Aske:** the families will pool what's left to buy the note on their castles. She asks the guild either to step back from that sale or to buy it with them and pledge it to burning. *"We'll stay out of that sale."* → the Fourteen win `note_aske` unless outbid by more than 50%. Sets `aske_pledged`. · *"We'll buy it with you."* → the guild pays half; the note is the Fourteen's and counts for the Crown bloc. Sets `aske_pledged`. Fourteen +10. · *"We're bidding for ourselves."* → Aske −15.
-- **Overy** (after `fourteen_overy` or `aske_betrayed`): he asks the guild to buy the note and sell it to him after. *"Agreed."* → the guild buys it and sells it on at cost (Fourteen +10). Sets `overy_deal`. · *"No."*
+- **Ferrers** (after `fourteen_ferrers` or `aske_betrayed`): he asks the guild to buy the note and sell it to him after. *"Agreed."* → the guild buys it and sells it on at cost (Fourteen +10). Sets `ferrers_deal`. · *"No."*
 - If `aske_castle_lost`, Aske wants the note to get the castle back: the text says so; the choices are the same.
 
 #### 74 `lender_bloc` The Lender's Offer
@@ -649,7 +649,7 @@ Every Act I character has an arc through Acts II–IV or a deliberate end. A cha
 | **Pask** | A city where the chain doesn't matter | 40 (brings the receipt); 55 *Pask Counts the Bank's Ships* | 60 *The Other Way Through* | 76 *Pask Wants the River Note*. **End:** after `tolls_ended` or `chain_broken`, the low-tide market is made lawful (epilogue). After `channel_sold` she left in Act III. | Can't die. After `pask_reported` none of her later scenes fire; the epilogue says the Mudlarks went upriver. |
 | **Mayne** | Pay for his men, and the winning side for once | 54 *Mayne Is Offered the Bank's Money* | At the chain with the company or the city | 78 *The Ninth's Last Muster*. **End:** a Crown regiment again (`ninth_petition` in a Free Realm), the bank's garrison, or a free company still. | Killed: the Ninth broke up (existing). |
 | **Plaice** | No magic in Varrow he hasn't licensed | 49 (debase) | 66 *The Bank Wants Bars* (other answers) | 77 *The College Note*. **End:** the Office takes the college (`college_to_assay`), or keeps licensing. | Killed: the new Master Assayer speaks in 49, 66 and 77. |
-| **Aske** | Keep her family's name and something to pass on | 38 *The Fourteen Split*; 46 (sell) | 64 *The Company at Aske* | 73 *The Families' Last Silver*. **End:** castle kept, lost, or bought back with the note. | Can't die. After `aske_betrayed` Overy speaks for the Fourteen; Aske appears only in 46's dispatch and 73's text. |
+| **Aske** | Keep her family's name and something to pass on | 38 *The Fourteen Split*; 46 (sell) | 64 *The Company at Aske* | 73 *The Families' Last Silver*. **End:** castle kept, lost, or bought back with the note. | Can't die. After `aske_betrayed` Ferrers speaks for the Fourteen; Aske appears only in 46's dispatch and 73's text. |
 | **Jory** | (the hall's clerk) | Remarks, including on the vote and the strike | Remarks on the blockade's prices | **End:** the epilogue's last line is his remark. In the After he retires the first time the guild retires a member (§5.4) and hands the ledger to a clerk the player names. | Can't die. |
 | **Gil Hendry, Tobin Moss** | Their back pay well spent | 34 *The Old Soldiers Count Heads* | At the chain (`vets_ready`) | 80 *the old soldiers' savings*. **End:** epilogue line by ending. | — |
 | **Matthias Orme** | Favors owed and paid | 35 *The Lender's Votes*; speaks in 40 and 50 | Wool convoy contract (after `orme_votes_bought`) | 74 (merchant start), 81. **End:** epilogue line. | — |
@@ -663,7 +663,7 @@ Every Act I character has an arc through Acts II–IV or a deliberate end. A cha
 |---|---|---|---|---|
 | `roelofs` | **Augustin Roelofs**, Ostrander's | A partner sent from the bank's head office to run the collection | Courteous and unhurried; talks in dates, terms and percentages; states consequences instead of threatening | 57, 59 (mentioned), 64, 67, 70 (if Vorn is gone). End: recalled when the bank's head office fails (Settlement, Free Realm), or stays as the realm's real Treasurer (Bought Crown). Not a war target: he never leaves the bank's office without the company. |
 | `sallis` | **Captain Hanne Sallis**, Sallis's company | The captain of the foreign company the bank hires | Quiet and exact about contracts; judges the guild's people like a buyer | 58, the chain. A war target (M6): killing her breaks the company. End: leaves after `chain_broken`, garrisons after `chain_held`. |
-| `overy` | **Lord Ralph Overy**, the Fourteen | Head of the families who would rather pay the bank than lose their land | Formal and proud; talks about land and what a family owes its tenants | 38 (version B, or named in A), 46 (named), 73 (after `fourteen_overy`). End: keeps his castles in the Bought Crown and the Settlement. |
+| `ferrers` | **Lord Simon Ferrers**, the Fourteen | Head of the families who would rather pay the bank than lose their land | Formal and proud; talks about land and what a family owes its tenants | 38 (version B, or named in A), 46 (named), 73 (after `fourteen_ferrers`). End: keeps his castles in the Bought Crown and the Settlement. |
 
 ---
 
@@ -798,7 +798,7 @@ Each piece is small, deterministic and testable on its own. Every one that chang
 ### M8. The notes
 - **Shape:** `notes: Record<NoteId, { holder: NoteHolder; paid: number }>`, `noteSales: { schedule: NoteId[]; next: number; bids: Partial<Record<NoteId, number>> }`. `NoteHolder = 'ostranders' | 'guild' | 'crown' | 'weighhouse' | 'fourteen' | 'hobbs' | 'isbet' | 'bank_proxy'`.
 - **Sales:** one every 4 weeks from week 152 in the schedule's order. The guild places a sealed bid (confirmation, as every spend). AI bids: `min(budget left, reserve × multiplier × appetite × (1.0–1.4 from the rng))`. The highest bid wins; a tie goes to the guild if its Ostrander's standing is higher, and between two AI bidders to the earlier in the bidder list above. Unsold notes stay with the bank. Notes the bank keeps back count as `paid` = reserve × the answer's multiplier.
-- **AI budgets (starting values for the balance session):** the lender 3,000 (−1,000 after `coster_ruined`, +1,000 after `merchant_bloc`); the Fourteen 1,500 (+1,000 if `aske_pledged`; 500 after `fourteen_overy`, they paid the bank); the Crown 1,500 after `chain_broken` (+500 after `answer_tax`), else 0; Hobb & Daughters and Isbet their rival silver, capped at 2,000 (rival silver is never spent today, so it is about 8,000 by week 152); the bank's proxy 2,500 after `chain_held`, else 1,000.
+- **AI budgets (starting values for the balance session):** the lender 3,000 (−1,000 after `coster_ruined`, +1,000 after `merchant_bloc`); the Fourteen 1,500 (+1,000 if `aske_pledged`; 500 after `fourteen_ferrers`, they paid the bank); the Crown 1,500 after `chain_broken` (+500 after `answer_tax`), else 0; Hobb & Daughters and Isbet their rival silver, capped at 2,000 (rival silver is never spent today, so it is about 8,000 by week 152); the bank's proxy 2,500 after `chain_held`, else 1,000.
 - **Trading:** after each sale, the guild may make one offer for a note an AI holder owns: the asking price is what they paid × max(1.1, 1.3 − their standing / 250), using the faction's standing, or the rival's attitude for the Hobbs and Isbet. The Crown never sells; the Fourteen never sell `note_aske`. 2 Intel shows a holder's asking price.
 - **Interest and perks:** §2.3's table, on each payment day.
 - **Tests:** a full sale schedule for each answer and chain outcome; bids and ties; the bloc count (`noteBlocs`) for every row of §2.5; trading prices; the bank keeps back the right notes.
@@ -813,7 +813,7 @@ Each piece is small, deterministic and testable on its own. Every one that chang
 §5.2–5.4. `MemberStatus` gains `retired`; `ambition?`; `storylines`.
 
 ### M11. New tracked characters
-`NpcId` gains `wren`, `overy`, `roelofs`, `sallis`. Their names join `STORY_NAMES` (with Lotte, Joan and Pruitt) so recruits never draw them. War targets: the Hobbs' leaders become whoever runs the firm. Before scene 53: Marta, then Isbet (as today). After 53: the heir, then the other daughter if she is still at the firm. Isbet working for the bank is never a Hobbs target. Marta retired is never a target. `afterLeaderDies` follows the same list: the firm closes only when nobody at the firm is left, and its dispatch names who closed it. When Marta dies with Isbet alive, it also sets `hobbs_isbet`. Sallis is the company's one leader.
+`NpcId` gains `wren`, `ferrers`, `roelofs`, `sallis`. Their names join `STORY_NAMES` (with Lotte, Joan and Pruitt) so recruits never draw them. War targets: the Hobbs' leaders become whoever runs the firm. Before scene 53: Marta, then Isbet (as today). After 53: the heir, then the other daughter if she is still at the firm. Isbet working for the bank is never a Hobbs target. Marta retired is never a target. `afterLeaderDies` follows the same list: the firm closes only when nobody at the firm is left, and its dispatch names who closed it. When Marta dies with Isbet alive, it also sets `hobbs_isbet`. Sallis is the company's one leader.
 
 ### What this does to systems that already exist
 
@@ -985,7 +985,7 @@ PR-sized pieces of at most about eight scenes. Every piece: register its facts (
 |---|---|---|---|
 | **act2-1 The Council engine** | — | M1 seats, M2 the Answer vote, M3 payment days and the clock retune, M4 helpers, the new decrees and every decree's positions for the Fourteen and Saint Oda's, the fixed spring agenda, `npm run sim:arc`. Save bump. | M1–M3 tests; §7.1 rows 1–9 as engine tests on constructed states; sim: year-1 survival unchanged, clocks at week 72 inside §8.3. |
 | **act2-2 The Crown's numbers** | 31, 32, 33, 34, 35, 36, 37 (7) | Contract `treasury_count`; Wren (M11). | Story checker from the week-26 fixture reaches every node; `fennTrust` table; exclusives. |
-| **act2-3 The Council** | 38, 40, 41, 42, 44 (5) | Contract `seat_silver`; Overy (M11); the braid's moves. | Every §7.1 route reaches its answer through the scenes; the braid's moves; `vorn_promise_broken`. |
+| **act2-3 The Council** | 38, 40, 41, 42, 44 (5) | Contract `seat_silver`; Ferrers (M11); the braid's moves. | Every §7.1 route reaches its answer through the scenes; the braid's moves; `vorn_promise_broken`. |
 | **act2-4 The Answer** | 45, 46, 47, 48, 49, 50, 51, 52 (8) | Contract `hold_aske`; the answers' lasting effects. | Each answer's two scenes fire only on that answer; seat changes; `aske_castle_*` exclusive. |
 | **act2-5 Act II's close** | 53, 54, 55, 56 (4) | — | Story checker to week 96; sim to week 96 against §8.2–8.4; the Act II path audit. |
 | **act3-1 The blockade and the company** | 57, 58 (2) | M5 the river, M6 the company, Roelofs and Sallis (M11), the `blockade` danger. Save bump. | River prices and road weeks; the company's activation and pact; sides exclusive. |
@@ -1032,7 +1032,7 @@ Every fact below is new. "Read by" names the scenes or mechanics that read it, s
 | `penny_proof` / `penny_sold_fenn` | Mirela's proof kept, or sold to Fenn. | 37 | 49, 66 / `fennTrust` |
 | `seats_bought` | The Fourteen bought Ostrander's two Council seats. | 38 | M1, M2, 44, 46, 64, 68 |
 | `seat_silver_lost` | The seat money was lost on the road. | 38 (contract) | 56, 73 |
-| `fourteen_overy` / `fourteen_out` | Backed Overy's side, or stayed out. | 38 | 46, 73, M8 / 56, 73 |
+| `fourteen_ferrers` / `fourteen_out` | Backed Ferrers' side, or stayed out. | 38 | 46, 73, M8 / 56, 73 |
 | `seat_audit_passed` | The Council passed *An Audit of the Bought Seats*. | Council (39) | M2, 56 |
 | `coster_ruined` / `coster_owned` / `coster_left` | Coster's vote-selling exposed, used, or left. | 40 | M2, 50, 74, M8 / M2, 74 / 56 |
 | `strike_joined` / `strike_broken` / `strike_out` | The guild and the porters' strike. | 41 | M2, 44, 68 / M2, 61, 56 / 56, 61 |
@@ -1078,7 +1078,7 @@ Every fact below is new. "Read by" names the scenes or mechanics that read it, s
 | `vorn_leaving` | Vorn will work for the largest note holder. | 70 | 85 |
 | `isbet_partner` | Partners with Isbet in the note sales. | 72 | M8 (`noteBlocs`) |
 | `aske_pledged` | The Aske note is pledged to burning. | 73 | M8 |
-| `overy_deal` | Bought the Aske note to sell it on to Overy. | 73 | M8, 85 |
+| `ferrers_deal` | Bought the Aske note to sell it on to Ferrers. | 73 | M8, 85 |
 | `merchant_bloc` | The guild votes its notes with the lender's. | 74 | M8, 84 |
 | `notes_promised` / `notes_kept` | The guild's notes promised to the Crown's fire, or kept. | 75 | M8, 84 / 85 |
 | `guild_seat_offered` | The Crown offered the guild a Council seat for its notes. | 75 | 84 |
@@ -1093,7 +1093,7 @@ Every fact below is new. "Read by" names the scenes or mechanics that read it, s
 
 ### Exclusive sets (`EXCLUSIVE_FACTS`)
 
-`count_done`⟂`count_failed` · `wool_carried`⟂`wool_lost` · the five answers to Vorn in 32 (`vorn_silence`, `treaty_exposed`, `vorn_refused`, `vorn_carry`, `vorn_declined`) · the three `heir_*` · `vets_ready`⟂`vets_home` · `orme_votes_bought`⟂`orme_votes_refused` · the three `coop_*` of 36 · `penny_proof`⟂`penny_sold_fenn` · `seats_bought`⟂`seat_silver_lost` · `seats_bought`⟂`fourteen_overy` · `seat_silver_lost`⟂`fourteen_overy`⟂`fourteen_out` · the three `coster_*` of 40 · the three `strike_*` · the five `advice_*` · the four `answer_*` · `answer_guild_won`⟂`answer_guild_lost` · the three of 45 · `aske_castle_held`⟂`aske_castle_lost` · `oda_seat`⟂`oda_refused` · the three of 48 · the three of 49 · the three of 50 · the three `bank_*` · the three `seats_*` of 52 · `hobbs_isbet`⟂`hobbs_wren` · the three `ninth_*` · the three `side_*` · `sallis_split`⟂`sallis_apart` · `vorn_informs`⟂`vorn_reported` · the three `channel_*` · `porters_hired`⟂`porters_channel` · the three fever outcomes · `isbet_list`⟂`isbet_owed` · `assay_honest`⟂`assay_short` · the four `chain_*` parts · `chain_broken`⟂`chain_held` · `notes_promised`⟂`notes_kept` · `notes_promised`⟂`merchant_bloc` · `aske_pledged`⟂`overy_deal` · `college_to_assay`⟂`college_freed` · `oda_debt_paid`⟂`oda_on_table` · `orme_forests`⟂`orme_partner` · the five `ending_*` · the three `term_*`.
+`count_done`⟂`count_failed` · `wool_carried`⟂`wool_lost` · the five answers to Vorn in 32 (`vorn_silence`, `treaty_exposed`, `vorn_refused`, `vorn_carry`, `vorn_declined`) · the three `heir_*` · `vets_ready`⟂`vets_home` · `orme_votes_bought`⟂`orme_votes_refused` · the three `coop_*` of 36 · `penny_proof`⟂`penny_sold_fenn` · `seats_bought`⟂`seat_silver_lost` · `seats_bought`⟂`fourteen_ferrers` · `seat_silver_lost`⟂`fourteen_ferrers`⟂`fourteen_out` · the three `coster_*` of 40 · the three `strike_*` · the five `advice_*` · the four `answer_*` · `answer_guild_won`⟂`answer_guild_lost` · the three of 45 · `aske_castle_held`⟂`aske_castle_lost` · `oda_seat`⟂`oda_refused` · the three of 48 · the three of 49 · the three of 50 · the three `bank_*` · the three `seats_*` of 52 · `hobbs_isbet`⟂`hobbs_wren` · the three `ninth_*` · the three `side_*` · `sallis_split`⟂`sallis_apart` · `vorn_informs`⟂`vorn_reported` · the three `channel_*` · `porters_hired`⟂`porters_channel` · the three fever outcomes · `isbet_list`⟂`isbet_owed` · `assay_honest`⟂`assay_short` · the four `chain_*` parts · `chain_broken`⟂`chain_held` · `notes_promised`⟂`notes_kept` · `notes_promised`⟂`merchant_bloc` · `aske_pledged`⟂`ferrers_deal` · `college_to_assay`⟂`college_freed` · `oda_debt_paid`⟂`oda_on_table` · `orme_forests`⟂`orme_partner` · the five `ending_*` · the three `term_*`.
 
 ---
 
@@ -1105,17 +1105,17 @@ DECISIONS.md: avoid AI-cliché fantasy names and adjective-noun compounds, no "W
 |---|---|---|
 | Ostrander's partner from the head office (`roelofs`) | **Augustin Roelofs** | *Konrad Haas*: next to Hobb and Hendry on the same screens. *Ottilie Brandt*: Brandt sits too close to Brune. |
 | Captain of the bank's company (`sallis`) | **Captain Hanne Sallis** | *Ilse Marrick*: Marrick next to Mayne (both captains), and Ilse next to Isbet. *Joos Verhaar*: V next to Vorn, and hard to read aloud. |
-| Head of the Fourteen's other side (`overy`) | **Lord Ralph Overy** | *Lord Simon Ferrers*: Ferrers next to Fenn and Fell. *Lord Hamond Tey*: one syllable that reads like a typo in a list. |
+| Head of the Fourteen's other side (`ferrers`) | **Lord Simon Ferrers** (the owner's pick, 2026-12-15) | *Lord Ralph Overy*: this design's first pick, for being furthest from the existing names. *Lord Hamond Tey*: one syllable that reads like a typo in a list. Ferrers sits close to Fenn and Fell, so scenes should give his full title ("Lord Ferrers") the first time he appears in each. |
 
 **Minor characters, named directly** (DECISIONS allows this; listed for the PR): **Wren Hobb** and **Lotte Hobb** (Marta's younger daughters, named in CAST-PROPOSAL), **Alderman Joan Pruitt** (speaks for the lender when Coster is gone and the start has no Orme). All join `STORY_NAMES`.
 
-**How each is introduced** (STORY §2's rule: the first time a player meets a name, say what it is): Roelofs, "a partner from Ostrander's head office"; Sallis, "the captain of the company the bank has hired"; Overy, "Lord Ralph Overy, who leads the families who would rather pay the bank than lose their land"; Wren, "Marta's younger daughter"; the notes, "the Crown's debt, split into seven notes; whoever holds a note is owed that part of the debt".
+**How each is introduced** (STORY §2's rule: the first time a player meets a name, say what it is): Roelofs, "a partner from Ostrander's head office"; Sallis, "the captain of the company the bank has hired"; Ferrers, "Lord Simon Ferrers, who leads the families who would rather pay the bank than lose their land"; Wren, "Marta's younger daughter"; the notes, "Everything the bank owns or is owed in Varrow, split into seven notes.".
 
 ---
 
 ## Appendix C. Creative questions DECISIONS.md doesn't settle
 
-**Decided by main, 2026-12-15:** questions 2–7 stand as written here. Question 8: a separate balance PR comes before act2 and fixes the money surplus and the pinned Debt clocks. Question 1 is with the owner. All of this is recorded in `docs/plan/DECISIONS.md`.
+**Decided, 2026-12-15:** questions 2–7 stand as written here. Question 8: a separate balance PR comes before act2 and fixes the money surplus and the pinned Debt clocks. Question 1: the owner picked Augustin Roelofs, Captain Hanne Sallis and Lord Simon Ferrers. All of this is recorded in `docs/plan/DECISIONS.md`.
 
 Settled here by extrapolation and listed for main, in case the owner wants a say.
 
