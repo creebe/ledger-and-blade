@@ -48,7 +48,7 @@ Act II reads these Act I and backer outcomes. The right-hand column says where e
 | Lower Town standing and Dagny | `dagny_friend`, `dagny_contact`, `ansel_freed`, `ansel_lost`, riot facts, standing | Whether Dagny asks the guild onto the strike (41); the porters in the braid; the porters at the chain. |
 | The silver convoy | `silver_delivered` / `silver_lost` / `silver_declined` / `silver_abandoned` | Fenn's opening and his own lean on the Answer; how far behind the Crown is (late payments) when Act II starts. |
 | Aske's plate | `aske_plate_saved` / `aske_plate_lost` / `aske_betrayed` | Whether the Fourteen can afford to buy the bank's two Council seats (38); who speaks for the Fourteen. |
-| Coster | `coster_exposed`, `coster_ledger`, `coster_terms`, `weights_exposed` | Whether Coster can sell the lender's votes (40), and what the guild holds over him. |
+| Coster | `coster_exposed`, `coster_ledger`, `coster_squeezed`, `coster_terms`, `weights_exposed` | Whether Coster can sell the lender's votes (40), and what the guild holds over him. |
 | Isbet and Marta | `isbet_pact`, `isbet_betrayed`, `hobbs_share`, deaths | Marta's question (33); the Hobbs' succession (53); Isbet's side in Acts III–IV. |
 | Saint Oda's | `met_oda`, `salts_delivered`, `salts_failed` | Brune at the braid; *A Council Seat for Saint Oda's* (47); the fever in Act III. |
 | Pask | `met_mudlarks`, `pask_deal`, `pask_reported` | *The Next Treaty* lead (40); Pask's ships (55); the buried channel (60). |
@@ -228,7 +228,7 @@ Not a scene. While Ostrander's holds seats, the agenda posted in week 55 always 
 - **Text gist:** Coster has promised the lender's two votes to the sale, and in return the bank forgives his own debts. Who brings it: Orme (merchant start); else Pask (after `pask_deal`, she found the bank's receipt in the river); else a lender's clerk who comes to Jory.
 - **Choices**
   1. *"Take it to the lender's board."* → Treasury +4, the lender −4. Coster's status becomes gone. Sets `coster_ruined`: the lender starts undecided on the Answer.
-  2. *"Tell Coster the lender votes our way now."* → Coster −30, Heat +6 (none after `coster_ledger`: the guild already holds his page). Sets `coster_owned`: the lender follows the guild's option (except debase).
+  2. *"Tell Coster the lender votes our way now."* → Coster −30, Heat +6 (none after `coster_ledger`, unless the page was sold to Vorn: the guild already holds it; open for the owner: whether Coster offers the votes at all after `coster_squeezed`). Sets `coster_owned`: the lender follows the guild's option (except debase).
   3. *"Leave it."* → sets `coster_left`: the lender's seats are locked on sell.
 - After `orme_votes_bought`, choice 2 is replaced: "Orme has already counted those votes for you." Only 1 and 3 are offered.
 
@@ -241,7 +241,7 @@ Not a scene. While Ostrander's holds seats, the agenda posted in week 55 always 
   2. *"We'll open the quays for the lender."* → +120 silver, the lender +10, Lower Town −15, Dagny −40, Unrest +6. Sets `strike_broken`: the Lower Town is locked on default and can't be lobbied; the lender leans tax.
   3. *"The guild stays out."* → Lower Town −3. Sets `strike_out`.
 - Without `met_dagny`, the strike is a dispatch, and nobody asks the guild.
-- **`met_dagny`** is a new fact set in Act I's *Bread and Stones* whenever the guild meets her. `dagny_contact` alone can't be used, because refusing her in *Dagny Asks* clears it.
+- **`met_dagny`** is set in Act I's *Bread and Stones* or *Dagny Asks* (from v0.19.4 every riot outcome leads to her, so it is true in nearly every game; open for the owner: whether 41, 61 and 48's speaker rule also need `!dagny_refused` or Dagny's attitude ≥ 0). `dagny_contact` alone can't be used, because refusing her in *Dagny Asks* clears it.
 
 #### 42 `fenn_choice` Fenn Asks What You Would Do
 - **Window** 62–66 · **after** `fenn_numbers` · **NPCs** Fenn. (Forced weeks are 62, 64 and 66 for 40, 41 and 42, so the one-beat-a-week rule can't push 42 past the posting in week 67.)
@@ -1016,7 +1016,7 @@ Every fact below is new. "Read by" names the scenes or mechanics that read it, s
 | `count_failed` | Failed or dropped the Treasury's count. | 31 (contract) | 56 |
 | `fenn_q_lean` | Asked Fenn which answer he leans toward. | 31 | 42 (his opening) |
 | `fenn_heard` | Fenn heard the guild out without trusting it: the Treasury needs one lobby step fewer. | 42 | M2 |
-| `met_dagny` | The guild has met Dagny Fell (set in Act I's *Bread and Stones*; never cleared). | 5 (Act I) | 41, 48, 61, 62 |
+| `met_dagny` | The guild has met Dagny Fell (set in Act I's *Bread and Stones* or *Dagny Asks*; never cleared). | 5 (Act I) | 41, 48, 61, 62 |
 | `wool_carried` / `wool_lost` | Orme's year-3 wool convoy (`wool_convoy`). | 35 (contract) | 74, 85 |
 | `vorn_silence` | Took Vorn's silver to keep the bank's aim quiet. | 32 | 44 (blocks Vorn's words), 70 |
 | `vorn_first_look` | Vorn promised the guild a first look at the bank's sales. | 32 | M8, 70 |

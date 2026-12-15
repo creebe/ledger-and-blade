@@ -109,7 +109,7 @@ export const RIVALS: Record<RivalId, { name: string; short: string; who: string;
   assay: {
     name: 'The Assay Office',
     short: 'Assay wants it',
-    who: 'Licenses every reagent, focus and enchantment sold in Varrow, inspects workshops, and tests the silver in the silver penny. Master Assayer Corwin Plaice runs it.',
+    who: 'Licenses every reagent, focus and enchantment sold in Varrow, inspects workshops, and tests the silver in the silver penny. The Master Assayer runs it.',
     color: '#6b6a2e',
     sigil: '⚗',
   },

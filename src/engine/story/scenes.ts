@@ -171,18 +171,30 @@ export function resolveEvent(state: GameState, eventUid: string, choiceIndex: nu
   let text = choice.resultText;
   let next = choice.next;
   let checkNote = '';
+  let hideLines = false;
   if (choice.check) {
     const p = eventCheckChance(state, choice, ev) ?? 0;
     const ok = nextFloat(state) < p;
+    // A door scene is the squad's last order in the yard (STORY.md §5b). A check that plays out on the road
+    // (a door choice with no failText of its own) is only known from the trip log, so the result repeats
+    // the order and the note gives the odds, not the outcome. A check settled in the yard reads as usual.
+    const door = !!ev.missionId && !choice.failText;
     if (!ok) {
       effects = choice.failEffects ?? {};
-      text = choice.failText ?? '';
+      text = door ? (choice.resultText ?? '') : (choice.failText ?? '');
       next = choice.failNext ?? choice.next;
     }
-    checkNote = `${ok ? 'Success' : 'Failure'} at ${Math.round(p * 100)}%`;
+    checkNote = door ? `${Math.round(p * 100)}% chance. The trip log will say how it went` : `${ok ? 'Success' : 'Failure'} at ${Math.round(p * 100)}%`;
+    hideLines = door; // "X was hurt" or a Heat change would give the outcome away in the yard
   }
   const lines: string[] = [];
-  applyEventEffect(state, effects, ev, lines);
+  const held: string[] = [];
+  applyEventEffect(state, effects, ev, hideLines ? held : lines);
+  // the lines held back at the door go into the trip log, where the outcome is revealed
+  if (held.length) {
+    const ms = state.missions.find((m) => m.id === ev.missionId);
+    if (ms) ms.fieldLog = [...(ms.fieldLog ?? []), ...held];
+  }
   ev.transcript = [...(ev.transcript ?? []), { choice: choice.label, reply: [checkNote && `(${checkNote})`, text, ...lines].filter(Boolean).join(' ') }];
 
   if (next && EVENT_DEFS[ev.defId]?.nodes?.[next]) {
@@ -263,6 +275,11 @@ export function applyEventEffect(state: GameState, e: EventEffect, ev: GameEvent
     if (sourceId !== 'charter') {
       m.wage = Math.max(4, m.wage - 3);
       m.loyalty = 75;
+    }
+    for (const t of e.recruitNoTraits ?? []) {
+      if (!m.traits.includes(t)) continue;
+      m.traits = m.traits.filter((x) => x !== t);
+      m.wage = Math.max(4, m.wage - (TRAITS[t]?.wage ?? 0));
     }
     if (e.recruitTrait && !m.traits.includes(e.recruitTrait)) m.traits.push(e.recruitTrait);
     state.members.push(m);

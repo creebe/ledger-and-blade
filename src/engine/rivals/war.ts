@@ -388,6 +388,8 @@ export function afterLeaderDies(state: GameState, id: RivalId, who: NpcId) {
       r.renown = Math.max(0, r.renown - 5);
       addDispatch(state, 'rival', 'Isbet Hobb runs the firm now', [
         'Marta Hobb was buried at Saint Oda\'s. Isbet runs the firm now, and she is more aggressive than her mother was.',
+        // her river pact is her own, so it outlives her mother (the trip line hobbs_isbet_runs reads it)
+        ...(state.flags.isbet_pact ? ['She keeps to her pact with your guild on the river work. Everywhere else her crews go after your contracts.'] : []),
       ]);
     } else if (heir === 'marta') {
       r.aggression = 1;
@@ -530,7 +532,11 @@ export function executeHostile(state: GameState, id: RivalId, kind: HostileKind,
         m.diedWeek = state.week;
         m.causeOfDeath = `Murdered by agents of ${name}`;
         mournLegend(state, m);
-        addDispatch(state, 'rival', `${m.name} was murdered`, [`${m.name} was found dead in the alley behind the Copper Kettle. ${name} paid for it.`]);
+        addDispatch(state, 'rival', `${m.name} was murdered`, [
+          `${m.name} was found dead in the alley behind the Copper Kettle. ${name} paid for it.`,
+          // the roll of the dead, as the guildmaster chose in A Page in the Roll
+          ...(state.flags.roll_names_hung ? [`Jory paints ${m.name}'s name on the board of the dead in the hall.`] : state.flags.roll_struck ? [`Jory strikes through ${m.name}'s page in the guild roll.`] : []),
+        ]);
       } else {
         m.status = 'recovering';
         addDispatch(state, 'rival', `${m.name} was attacked`, [`${m.name} was stabbed on the way home and is badly hurt.`]);

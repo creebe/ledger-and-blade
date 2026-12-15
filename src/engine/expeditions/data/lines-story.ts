@@ -309,7 +309,7 @@ export const STORY_LINES: StoryLineDef[] = [
     id: 'tapestry_bought_hall',
     at: 'setout',
     facts: ['tapestry_bought'],
-    text: 'The squad leaves under the Siege of Carrow, which hangs in the hall. The guild lent the Crown 150 silver against it.',
+    text: 'The squad leaves under the Siege of Carrow, which hangs in the hall. The guild bought it from the Crown for 150 silver.',
   },
   {
     id: 'aske_saved_road',

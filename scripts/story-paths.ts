@@ -27,7 +27,7 @@ import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'n
 import { STORY_LINE_BY_ID } from '../src/engine/expeditions/data/lines-story';
 import { SCENES, THREADS, SETTERS, READERS, CONTRACT_BY_ID, ALL_ITEMS, threadScenes, contractTitle, type Scene, type Ref } from './story-export';
 import { CONTRACT_TEMPLATES } from '../src/engine/data/contracts';
-import { EXCLUSIVE_FACTS, FACTS } from '../src/engine/data/facts';
+import { EXCLUSIVE_FACTS, FACTS, NPCS } from '../src/engine/data/facts';
 import { BACKERS } from '../src/engine/data/starts';
 import { exploreStory } from './story-check';
 
@@ -227,6 +227,57 @@ function renderSegs(segs: Seg[], c: CondCtx): string {
     .replace(/ {2,}/g, ' ');
 }
 const resolveText = (text: string, c: CondCtx) => renderSegs(parseMarked(text), c).replace(/\n{3,}/g, '\n\n').trim();
+
+// ---------------------------------------------------------------------------
+// Characters named in a scene's text but missing from its `npcs`
+// ---------------------------------------------------------------------------
+
+/**
+ * Characters who can leave play: Marta, Isbet, Mayne and Plaice can die in a guild war (STORY.md §3b),
+ * and Coster leaves Varrow after `coster_exposed`. A scene that names one of them must either list them
+ * in `npcs` (so it can't fire once they are gone) or keep the name inside a branch that checks on them.
+ */
+const MORTAL = ['marta', 'isbet', 'mayne', 'plaice', 'coster'] as const;
+const NAME_TITLES = new Set(['Factor', 'Lord', 'Treasurer', 'Alderman', 'Sister', 'Lady', 'Captain', 'Master', 'Assayer', 'Hobb']);
+const nameWords = (id: string) => (NPCS as Record<string, { name: string }>)[id].name.split(' ').filter((w) => !NAME_TITLES.has(w));
+
+interface Named {
+  npc: string;
+  where: string;
+  text: string;
+  guarded: boolean;
+}
+
+/** Every place a scene names a character who can leave play without listing them in `npcs`. */
+function namedOutsideNpcs(scene: Scene): Named[] {
+  const listed = new Set(scene.def.npcs ?? []);
+  const out: Named[] = [];
+  const guardsFor = (id: string, conds: (string | undefined)[]) => conds.some((c) => !!c && (c.includes(`'${id}'`) || new RegExp(`\\b${id}\\b`).test(c)));
+  const triggerGuards = (id: string) => guardsFor(id, scene.trigger);
+  const scan = (segs: Seg[], conds: (string | undefined)[], where: string) => {
+    for (const s of segs) {
+      if (typeof s === 'string') {
+        for (const id of MORTAL) {
+          if (listed.has(id)) continue;
+          const w = nameWords(id).find((x) => new RegExp(`\\b${x}\\b`).test(s));
+          if (w) out.push({ npc: id, where, text: s.trim().slice(0, 90), guarded: guardsFor(id, conds) || triggerGuards(id) });
+        }
+      } else if (s.kind === 'if') {
+        // a later branch is also guarded by the earlier conditions it falls through
+        s.branches.forEach((b, k) => scan(b.body, [...conds, ...s.branches.slice(0, k + 1).map((x) => x.cond)], where));
+      } else for (const p of s.parts) scan(p, s.kind === 'depends' ? [...conds, s.on] : conds, where);
+    }
+  };
+  for (const n of scene.nodes) {
+    scan(parseMarked(`${n.speaker ?? ''} ${n.text}`), [], `${n.key} text`);
+    for (const c of n.choices) {
+      for (const [field, t] of [['label', c.label], ['detail', c.detail], ['result', c.result], ['failure', c.fail]] as const) {
+        if (t) scan(parseMarked(t), [c.shownIf], `${n.key}/${c.label.slice(0, 40)} ${field}`);
+      }
+    }
+  }
+  return out;
+}
 
 /** The conditions inside [IF …] markers of a text. */
 function textConds(text: string): string[] {
@@ -877,6 +928,24 @@ function queuedBy(id: string): string[] {
   return out.slice(0, 4);
 }
 
+const NAMES = Object.fromEntries(Object.entries(NPCS).map(([k, v]) => [k, v.name])) as Record<string, string>;
+
+/** Which story jobs were open, and where, when the explorer saw this scene fire. */
+function jobsLine(id: string): string | undefined {
+  const fired = explorer.fired[id] ?? 0;
+  const jobs = Object.entries(explorer.jobsAtFiring[id] ?? {});
+  if (!fired || !jobs.length) return undefined;
+  const byJob: Record<string, { board: number; road: number }> = {};
+  for (const [k, n] of jobs) {
+    const [t, where] = k.split(':');
+    (byJob[t] ??= { board: 0, road: 0 })[where as 'board' | 'road'] += n;
+  }
+  const parts = Object.entries(byJob)
+    .sort((a, b) => b[1].board + b[1].road - (a[1].board + a[1].road))
+    .map(([t, v]) => `\`${t}\` on the board ${v.board}, on the road ${v.road}`);
+  return `**Story jobs open when it fired** (of ${fired} firings in ${EXPLORER_RUNS} explorer games): ${parts.join('; ')}. A scene whose text or choices assume a job is waiting on the board, or already done, should check where it is.`;
+}
+
 function threadMd(r: ThreadReport, n: number): string[] {
   const L: string[] = [];
   const pathTotal = r.scenes.reduce((a, s) => a + s.rawPaths, 0);
@@ -892,6 +961,14 @@ function threadMd(r: ThreadReport, n: number): string[] {
     L.push(`${s.kind === 'story' ? 'Story beat' : s.kind === 'follow-up' ? 'Follow-up (random draw)' : s.kind === 'road' ? 'Road decision' : s.kind === 'queued' ? 'Queued scene' : 'World event'} · ${s.file}:${s.line} · **When:** ${s.trigger.join('; ') || 'see source'}.`, '');
     if (s.kind === 'queued') L.push(`**Queued by the rules, not drawn:** its real gate is in code (${queuedBy(s.id).join(', ') || 'not found'}); this report treats it as possible.`, '');
     if (sr.reads.length) L.push(`**Reads:** ${sr.reads.map((k) => (k === '@backer' ? 'who backed the guild' : `\`${k}\``)).join(', ')}.`, '');
+    const named = namedOutsideNpcs(s);
+    if (named.length) {
+      L.push(`**Names a character who can leave play, without listing them in \`npcs\`:**`);
+      for (const x of named) L.push(`- ${x.guarded ? 'checked' : '**not checked**'}: ${NAMES[x.npc]} in ${x.where} ("${x.text}")`);
+      L.push('');
+    }
+    const jobs = jobsLine(s.id);
+    if (jobs) L.push(jobs, '');
     sr.variants.forEach((v, vi) => {
       const tag = sr.variants.length > 1 ? `Variant ${String.fromCharCode(65 + vi)}: ` : '';
       const vk = new Set(v.varies ?? []);
@@ -956,6 +1033,8 @@ const totals = {
   combos: reports.reduce((n, r) => n + r.combos.length, 0),
   stuck: reports.flatMap((r) => r.scenes.flatMap((s) => s.variants.flatMap((v) => v.outcomes.filter((o) => o.end !== 'closes').map((o) => `${s.scene.id}: ${routeName(o.paths[0])} (${o.end})`)))),
   unseen: reports.reduce((n, r) => n + r.combos.filter((c) => seenIn(c.st) === 0).length, 0),
+  unchecked: reports.flatMap((r) => r.scenes.flatMap((s) => namedOutsideNpcs(s.scene).filter((x) => !x.guarded).map((x) => `${s.scene.id}: ${NAMES[x.npc]} (${x.where})`))),
+  jobGone: explorer.violations.filter((v) => v.kind === 'job-gone').map((v) => v.detail),
 };
 
 const md: string[] = [
@@ -967,9 +1046,17 @@ const md: string[] = [
   '',
   '**How to read it.** Each thread lists its scenes in order. A scene is shown once for each combination of the earlier facts it reads (a _variant_), with the text resolved as the player sees it under those facts. Text that still depends on something unknown keeps its `[IF …] … [END]` markers. Under each variant, routes that set the same facts are one _path_: one route is written out as a script, the others are listed by their choices. "What this path changes later" names every scene, contract, Date, Codex entry or rule that reads the facts it sets, and how. The table at the end of each thread groups every combination of routes by the facts later content reads, with how often random games reach it.',
   '',
-  '**Limits.** Conditions the export cannot read as facts (standing, silver, a member\'s level, whether a character is alive) are shown as "shown only if" and treated as possible. Follow-up scenes are random draws, so each may also not happen. A story contract\'s three endings (done, failed, never sent) are followed as branches. Order across threads is by beat, not by week, so two threads\' scenes can interleave differently in play. Facts from other threads are split true/false where first read, so a variant can pair facts that never meet in play: check the source, and the Seen column, before calling one a bug. Values computed in code (`{owed}`, a difficulty that depends on a fact) stay as placeholders. **Effects** lists facts and contracts only; silver, standing and other costs are in each choice\'s detail line. Queued scenes\' real gates are in the code named under them.',
+  '**Limits.** Conditions the export cannot read as facts (standing, silver, a member\'s level, whether a character is alive) are shown as "shown only if" and treated as possible. Follow-up scenes are random draws, so each may also not happen. A story contract\'s three endings (done, failed, never sent) are followed as branches. Order across threads is by beat, not by week, so two threads\' scenes can interleave differently in play. Facts from other threads are split true/false where first read, so a variant can pair facts that never meet in play: check the source, and the Seen column, before calling one a bug. Values computed in code (`{owed}`, a difficulty that depends on a fact) stay as placeholders. **Effects** lists facts and contracts only; silver, standing and other costs are in each choice\'s detail line. Queued scenes\' real gates are in the code named under them. Where a story job stands (on the board or on the road) is not followed as a branch; under each scene, "Story jobs open when it fired" gives it from the explorer games instead.',
   '',
   totals.stuck.length ? `**Routes that end without closing the scene: ${totals.stuck.length}.** ${totals.stuck.slice(0, 10).join('; ')}` : '**Every route closes its scene.**',
+  '',
+  totals.unchecked.length
+    ? `**Characters named without a check: ${totals.unchecked.length}.** A scene names someone who can die or leave (Marta, Isbet, Mayne, Plaice, Coster) without listing them in \`npcs\` or checking on them in that branch: ${totals.unchecked.join('; ')}.`
+    : '**Every character who can leave play is either in the scene\'s `npcs` or named only inside a branch that checks on them.**',
+  '',
+  totals.jobGone.length
+    ? `**Choices that act on a story job no longer on the board: ${totals.jobGone.length}** in explorer games. ${[...new Set(totals.jobGone)].slice(0, 6).join('; ')}.`
+    : '**No choice acted on a story job that had left the board** in the explorer games (a squad that has left is sealed, so a tag or reveal would do nothing). Under each scene, "Story jobs open when it fired" says where each open job was.',
   '',
   '## Contents',
   '',
@@ -1022,7 +1109,7 @@ mkdirSync('docs/reports', { recursive: true });
 writeFileSync('docs/reports/story-paths.md', md.join('\n') + '\n');
 writeFileSync('docs/reports/story-paths.json', JSON.stringify(json, null, 1) + '\n');
 console.log(
-  `story paths: ${totals.threads} threads, ${totals.scenes} scenes, ${totals.routes} routes, ${totals.outcomes} outcomes, ${totals.combos} combinations (${totals.unseen} unseen in ${EXPLORER_RUNS} games); ${totals.stuck.length} routes end without closing; ${Math.round(md.join('\n').length / 1024)} KB`,
+  `story paths: ${totals.threads} threads, ${totals.scenes} scenes, ${totals.routes} routes, ${totals.outcomes} outcomes, ${totals.combos} combinations (${totals.unseen} unseen in ${EXPLORER_RUNS} games); ${totals.stuck.length} routes end without closing; ${totals.unchecked.length} unchecked character names; ${totals.jobGone.length} choices on a job that had left; ${Math.round(md.join('\n').length / 1024)} KB`,
 );
 for (const r of reports) if (r.truncated) console.log(`  cut short: ${r.id}`);
 void CONTRACT_BY_ID;
