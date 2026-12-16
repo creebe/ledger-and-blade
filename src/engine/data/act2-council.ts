@@ -9,6 +9,7 @@ import type { FactionId } from '../core/types';
 import { ANSWER_SHORT, answerTally, answerVote, countWords, FENN_TRUSTS_AT, fennLean, fennTrust, previewAnswer, previewMove } from '../politics/answer';
 import { holderName, seatHolders, seatsOf } from '../politics/council';
 import { ANSWERS } from './decrees';
+import { FACTIONS } from './factions';
 import type { ContractTemplate } from './contracts';
 import type { EventDef } from './events';
 
@@ -466,7 +467,7 @@ export const ANSWER_VOTE: EventDef = {
     ].filter(Boolean) as string[];
     return lines(
       `The Council meets at the end of the week to vote on the Crown's Answer. Lobbying has closed.`,
-      `How the seats stand: ${seatHolders(s).map((h) => `${holderName(h)}, ${seatWord(seatsOf(s, h))}, ${voteWords(s, h)}`).join('; ')}.`,
+      `How the seats stand: ${seatHolders(s).map((h) => `${h === 'guild' || h === 'vacant' ? holderName(h) : FACTIONS[h].name}, ${seatWord(seatsOf(s, h))}, ${voteWords(s, h)}`).join('; ')}.`,
       `The count: ${countWords(t.counts) || 'no seats on any answer'}. As things stand, ${ANSWER_SHORT[t.winner]} wins${t.tied ? " on the Treasury's casting vote" : ''}.`,
       q.player ? `The guild backs ${ANSWER_SHORT[q.player]}: ${ANSWERS[q.player].label.toLowerCase()}.` : 'The guild has backed no answer, so it can only stop seats from voting.',
       gallery.join(' '),

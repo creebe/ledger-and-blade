@@ -148,6 +148,35 @@ export const isAnswerSeason = (s: GameState) => s.week >= ANSWER_POST_WEEK && !p
 /** The last week the guild can lobby on the Answer: the week before the vote. The Hobbs' last move comes a week earlier, so the guild has the last word. */
 export const answerLobbyCloses = (q: AnswerQuestion) => q.voteWeek - 1;
 
+const POS_WORDS = (p: AnswerPos | undefined) => (p === 'abstain' ? "won't vote" : !p || p === 'none' ? 'undecided' : `for ${ANSWER_SHORT[p]}`);
+
+/** Why a seat-holder starts where it does on the Answer, in a few words (the posting dispatch). */
+export function startReason(s: GameState, h: FactionId): string {
+  const f = s.flags;
+  switch (h) {
+    case 'exchequer':
+      return advised(s) ? 'the guild advised Fenn, and he took the advice' : "Fenn's own choice";
+    case 'weighhouse':
+      if (f.orme_votes_bought) return "Orme brings the lender's seats to whatever answer the guild backs, except thinner pennies";
+      if (f.coster_owned) return 'Coster gives the guild these votes, except for thinner pennies';
+      if (f.coster_ruined) return 'the aldermen are making up their own minds since Coster lost his office';
+      if (f.coster_left) return 'Coster promised these votes to the bank, and the guild left it alone';
+      if (f.treaty_exposed) return "the aldermen want to see the bank's terms for the next treaty first";
+      if (f.strike_broken) return 'the lender wants the households to pay, since the strike was broken';
+      return 'the aldermen hold the bank\'s paper and want the sale';
+    case 'ostranders':
+      return f.seat_audit_passed ? "the audit keeps the bank's seats out of votes on the Crown's debt" : 'the bank votes only to sell';
+    case 'lowertown':
+      if (f.strike_broken) return "the guild broke the porters' strike, so they won't hear the guild";
+      if (f.strike_joined) return 'they follow the guild, which stood on the picket, except for a household tax';
+      return "the porters won't vote to tax themselves and want to stop paying the bank";
+    case 'fourteen':
+      return "Lady Aske's families want the treaty torn up";
+    default:
+      return '';
+  }
+}
+
 /** Post the Crown's Answer as the summer agenda of year two (votes at the end of the season). */
 export function postAnswer(s: GameState) {
   const setup = answerSetup(s);
@@ -156,6 +185,8 @@ export function postAnswer(s: GameState) {
   addDispatch(s, 'politics', "The Council will vote on the Crown's Answer", [
     `The Crown can't make next year's payments to the bank. At the end of week ${voteWeek} the Council votes on how it answers. There are four choices:`,
     ...ANSWER_IDS.map((a) => `${ANSWERS[a].label}. Who pays: ${ANSWERS[a].who}`),
+    'Where the seat-holders start:',
+    ...seatedFactions(s).map((h) => `${FACTIONS[h].name}, ${seatsOf(s, h)} ${seatsOf(s, h) === 1 ? 'seat' : 'seats'}: ${setup.follows.includes(h) ? "with the guild's answer" : POS_WORDS(setup.positions[h])}. Why: ${startReason(s, h)}.`),
     `Declare which answer the guild backs on the Realm screen, then lobby the seat-holders with Influence. Lobbying closes at the end of week ${voteWeek - 1}.`,
     ...(s.rivals.hobbs.active ? ['Hobb & Daughters will lobby for selling what the Crown owns until the end of week ' + (voteWeek - 2) + '.'] : []),
   ]);
