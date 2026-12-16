@@ -29,19 +29,22 @@ Workstream session for ROADMAP phase 2, second piece, on branch `claude/act2-2`.
 - **Story review**: 3 fixes in the scenes (Gil's absence after `vets_shut` matches §5e; seasons), 3 in STORY.md; it confirmed §5f matches the code.
 - **Systems review**: the bank could be paid twice for the same favor (fixed: the offer only before Vorn's scene); Fenn's scene and the backer beats had no last week (fixed); a detail line promised a mechanic not built yet (reworded); Fenn's tax line contradicted the strike fund (reworded); the checker never saw Marta's letter or Vorn's paid-loan version A (seeded bases).
 
-### Numbers (1,000 games per bot)
+### Numbers (1,000 games per bot, final run after every fix)
 
-See the PR description for the final runs after the systems-review fixes. First run, before them:
-
-| | main v0.21.0 (act2-1 hand-over) | act2-2 | target |
+| | main v0.21.0 (act2-1 hand-over) | act2-2 | target (ARC §8) |
 |---|---|---|---|
-| Year 1, careful / cautious / bold | 68.1 / 59.7 / 52.6% | 68.9 / 61.9 / 55.5% | careful 65–75% |
-| Year 2 given year 1 (careful) | 90.3% | 90.9% | 88–94% |
-| Year 3 / year 4 given the year before | 96.6 / 94.3% | 96.8 / 94.7% | 80–88 (needs Act III) / 88–94% |
-| Reach week 192 (careful) | 56.0% | 57.4% | 45–60% |
-| Median silver, weeks 96 / 144 | 3,977 / 3,931 | 3,928 / 4,124 | 2,000–4,000 / 3,000–6,000 |
+| Year 1, careful / cautious / bold | 68.1 / 59.7 / 52.6% | 68.7 / 61.9 / 55.2% | careful 65–75% |
+| Year 2 given year 1 (careful) | 90.3% | 91.7% | 88–94% |
+| Year 3 / year 4 given the year before | 96.6 / 94.3% | 97.0 / 93.0% | 80–88 (needs Act III) / 88–94% |
+| Reach week 192 (careful) | 56.0% | 56.8% | 45–60% |
+| Median silver, weeks 96 / 144 | 3,977 / 3,931 | 3,967 / 3,869 | 2,000–4,000 / 3,000–6,000 |
 | Clocks at week 71: Late payments / Leverage / Unrest / Coin Trust | 71 / 61 / 58 / 38 | 70 / 62 / 58 / 37 | 55–75 / 40–65 / 40–65 / 35–55 |
-| War by week 144 (careful) | 25.1% | 24.0% | ≤20% (watch, as before) |
+| Late payments p90 at week 71 | 77 | 77 | below 95 |
+| Feud in year one / war by week 96 (careful) | — | 30.2 / 9.8% | about a third / rare |
+| War by week 144 (careful) | 25.1% | 28.0% | ≤20% (over on main too) |
+| Legends per survivor at week 96 | 0.98 (sim:long) | 1.51 (sim:arc) | 1–2 |
+
+The year-1 rise of under a point for the careful bot comes from Act II's extra silver in weeks 30–48 (Vorn's 100–200, Mirela's 80). War by week 144 was already over target on main; act2-2 adds no feud source, and the 3-point difference is within run-to-run noise at this rate. It stays a watch item for Act III.
 
 ## Open
 
