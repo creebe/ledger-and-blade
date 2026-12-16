@@ -128,9 +128,9 @@ Every conversation node in every story beat was reached.
 - **marta_succession/root**: Wren. (65) · That's for your family to decide. (48) · Isbet. (56) · Continue (11)
 - **coop_fund/root**: Ask them to call it off (12) · Lend them the hall for meetings (20) · Put in 60 silver (18)
 - **fourteen_split/root**: Lord Ferrers has the better plan. (31) · The guild stays out of the families' business. (34) · We'll put in 300 silver and carry the money. (31) · We'll vouch for you. (24) · No. (21) · We'll back you and carry the silver. (13)
-- **dagny_strike/root**: We'll open the quays for the lender. (44) · The guild stays out. (52) · We'll stand with you. (45)
-- **coster_votes/root**: Take it to the lender's board. (48) · Leave it. (46) · Tell Coster the lender votes our way now. (45)
-- **fenn_choice/root**: Hear us out first. (66) · Stop paying the bank. (7) · Understood. (43) · Tax every household. (8) · That's the Crown's decision. (3) · Put less silver in the penny. (6) · Sell what the Crown still owns. (7)
+- **dagny_strike/root**: We'll open the quays for the lender. (43) · The guild stays out. (52) · We'll stand with you. (46)
+- **coster_votes/root**: Take it to the lender's board. (50) · Leave it. (45) · Tell Coster the lender votes our way now. (44)
+- **fenn_choice/root**: Hear us out first. (66) · Stop paying the bank. (8) · Understood. (43) · Tax every household. (8) · That's the Crown's decision. (5) · Put less silver in the penny. (4) · Sell what the Crown still owns. (6)
 - **college_penny/root**: Keep the proof (23) · Sell the proof to Fenn so it stays quiet (19)
 - **orme_votes/root**: Done. (9) · No. (19)
 - **vets_muster/root**: Tell them to stay home (30) · Ask them to be ready (19)
@@ -234,26 +234,26 @@ Every conversation node in every story beat was reached.
 | fenn_heard | 22% | Fenn heard the guild out without trusting it: the Treasury needs one lobby step fewer on the Answer. |
 | advice_sell | 2% | Advised Fenn to sell what the Crown still owns: the Treasury's seats vote for it. |
 | advice_tax | 3% | Advised Fenn to tax every household: the Treasury's seats vote for it. |
-| advice_debase | 2% | Advised Fenn to put less silver in the penny: the Treasury's seats vote for it. |
-| advice_default | 2% | Advised Fenn to stop paying the bank: the Treasury's seats vote for it. |
-| advice_none | 15% | Left the Answer to Fenn: the Treasury votes his own way. |
+| advice_debase | 1% | Advised Fenn to put less silver in the penny: the Treasury's seats vote for it. |
+| advice_default | 3% | Advised Fenn to stop paying the bank: the Treasury's seats vote for it. |
+| advice_none | 16% | Left the Answer to Fenn: the Treasury votes his own way. |
 | seats_bought | 13% | The Fourteen bought Ostrander's two Council seats. |
 | seat_audit_passed | 1% | The Council passed An Audit of the Bought Seats: Ostrander's seats abstain on the Crown's debt. |
 | treaty_exposed | 1% | Told the Council the bank wants to write the next treaty: the lender is undecided on the Answer. |
-| coster_ruined | 16% | Took Coster's vote-selling to the lender's board: the lender is undecided on the Answer. |
+| coster_ruined | 17% | Took Coster's vote-selling to the lender's board: the lender is undecided on the Answer. |
 | coster_owned | 15% | Told Coster the lender votes the guild's way now. |
 | coster_left | 15% | Left Coster's vote-selling alone: the lender votes to sell. |
 | orme_votes_bought | 3% | Orme delivers the lender's votes on the Answer to the guild's side (except the penny). |
 | strike_joined | 15% | Stood with the porters' strike: the Lower Town votes the guild's way (except a household tax). |
-| strike_broken | 15% | Opened the quays for the lender: the Lower Town won't hear the guild, and the lender leans to a tax. |
+| strike_broken | 14% | Opened the quays for the lender: the Lower Town won't hear the guild, and the lender leans to a tax. |
 | vorn_carry | 11% | Promised Vorn to argue for the sale at the Council. |
 | vorn_promise_broken | 10% | Promised Vorn the sale, then backed another answer. |
-| answer_sell | 28% | The Council answered the bank: sell what the Crown still owns. |
+| answer_sell | 29% | The Council answered the bank: sell what the Crown still owns. |
 | answer_tax | 5% | The Council answered the bank: tax every household in Varrow. |
-| answer_debase | 7% | The Council answered the bank: put less silver in the penny. |
-| answer_default | 7% | The Council answered the bank: the Crown stops paying. |
+| answer_debase | 6% | The Council answered the bank: put less silver in the penny. |
+| answer_default | 6% | The Council answered the bank: the Crown stops paying. |
 | answer_guild_won | 27% | The answer the guild declared won the vote. |
-| answer_guild_lost | 20% | The answer the guild declared lost the vote. |
+| answer_guild_lost | 19% | The answer the guild declared lost the vote. |
 | count_failed | 1% | Failed or let lapse the Treasury's count of the Crown's stores. |
 | fenn_q_lean | 10% | Asked Fenn which answer to the bank he leans toward. |
 | vorn_silence | 4% | Took Vorn's silver (or settled the bank's first call) to keep the bank's aim for the next treaty from the Council. |
@@ -277,9 +277,9 @@ Every conversation node in every story beat was reached.
 | strike_out | 17% | Stayed out of the porters' strike when Dagny asked the guild onto the picket. |
 | gallery_porters | 0% | At the vote on the Crown's Answer, Dagny's porters filled the gallery: the Lower Town voted the guild's way. |
 | brune_spoke | 1% | At the vote on the Crown's Answer, Sister Brune spoke against selling the realm to a lender: the lender's seats didn't vote. |
-| aske_spoke | 2% | At the vote on the Crown's Answer, Lady Aske spoke for the families: the Fourteen voted the guild's way. |
+| aske_spoke | 1% | At the vote on the Crown's Answer, Lady Aske spoke for the families: the Fourteen voted the guild's way. |
 | vorn_words_read | 1% | At the vote on the Crown's Answer, the guild read what Vorn said about the next treaty into the record: Ostrander's seats didn't vote. |
-| aldermen_paid | 3% | At the vote on the Crown's Answer, the guild paid the lender's aldermen 300 silver to vote its way. |
+| aldermen_paid | 4% | At the vote on the Crown's Answer, the guild paid the lender's aldermen 300 silver to vote its way. |
 
 **Pending** (read by the Council engine; set by later act PRs or after week 30): 
 
@@ -315,7 +315,7 @@ Every conversation node in every story beat was reached.
 | Hill trolls (Foes) | 49% |
 | Fireborn (Foes) | 19% |
 | Hedge-wards (Foes) | 38% |
-| Swarms (Foes) | 52% |
+| Swarms (Foes) | 53% |
 | Sell-swords (Foes) | 74% |
 | The Assay Office (Powers & trades) | 100% |
 | Saint Oda's (Powers & trades) | 99% |

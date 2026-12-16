@@ -59,6 +59,13 @@ export const WAR_HOLD = 8;
 export const FEUD_THEIR_MOVE = 1;
 /** Feud from beating a rival to a contested job. */
 export const FEUD_CONTESTED = 9;
+/**
+ * The same from year two (act2-3). By then the guild out-earns every rival, so each sits at full
+ * aggression and its weekly resentment alone holds a feud near 17. At 9 a win, the four or so jobs a
+ * year the guild beats the Ninth to carried that feud into open war in a quarter of careful games by
+ * week 144 (ARC §8.4: at most 20%). Year one keeps 9, so its feud and war rates are unchanged.
+ */
+export const FEUD_CONTESTED_LATER = 8;
 /** Intel to search the hall for spies. */
 export const SWEEP_COST = 3;
 

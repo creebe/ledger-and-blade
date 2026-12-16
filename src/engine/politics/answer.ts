@@ -247,6 +247,13 @@ export function countWords(counts: Record<AnswerId, number>) {
 }
 /** Short names for the four answers, for counts and detail lines. */
 export const ANSWER_SHORT: Record<AnswerId, string> = { sell: 'selling', tax: 'the household tax', debase: 'thinner pennies', default: 'stopping payment' };
+/** Each answer as a verb phrase: "the lender will vote to …". */
+export const ANSWER_WORDS: Record<AnswerId, string> = {
+  sell: 'sell what the Crown still owns',
+  tax: 'tax every household in Varrow',
+  debase: 'put less silver in the penny',
+  default: 'stop paying the bank',
+};
 
 /** Lobby steps a holder needs to move to the guild's answer. */
 export function stepsNeeded(s: GameState, h: FactionId) {
@@ -373,7 +380,7 @@ export function braidMove(s: GameState, h: FactionId, to: 'guild' | 'abstain', l
   } else q.positions[h] = 'abstain';
   q.follows = q.follows.filter((x) => x !== h);
   if (!q.fixed.includes(h)) q.fixed.push(h);
-  lines.push(to === 'abstain' ? `${FACTIONS[h].name} won't vote on the Crown's Answer.` : `${FACTIONS[h].name} will vote to ${ANSWERS[q.player!].label.toLowerCase()}.`);
+  lines.push(to === 'abstain' ? `${FACTIONS[h].name} won't vote on the Crown's Answer.` : `${FACTIONS[h].name} will vote to ${ANSWER_WORDS[q.player!]}.`);
 }
 
 /** The count if one holder made the braid's move: for the scene's detail lines. Pure. */

@@ -13,7 +13,7 @@ import { triggerDoorScene } from '../story/scenes';
 import { applyStoryOutcome } from '../story/outcomes';
 import { addRecord } from '../missions/narrative';
 import { raiseFeud, resolveOperation } from '../rivals/war';
-import { FEUD_CONTESTED } from '../core/tuning';
+import { FEUD_CONTESTED, FEUD_CONTESTED_LATER, LATER_YEARS_FROM } from '../core/tuning';
 import { rivalTakesContract } from '../rivals/rival';
 import { chance, uid } from '../core/rng';
 import type { Approach, Contract, GameState, MaterialId, Member, Mission, MissionReport, OutcomeTier } from '../core/types';
@@ -566,7 +566,7 @@ export function settleExpedition(s: GameState, ms: Mission) {
   if (c.op) resolveOperation(s, c, rewardMult > 0, summary);
   else if (c.contestedBy && rewardMult > 0) {
     const before = s.rivals[c.contestedBy].feud ?? 0;
-    raiseFeud(s, c.contestedBy, FEUD_CONTESTED);
+    raiseFeud(s, c.contestedBy, s.week >= LATER_YEARS_FROM ? FEUD_CONTESTED_LATER : FEUD_CONTESTED);
     const rise = Math.round((s.rivals[c.contestedBy].feud ?? 0) - before);
     summary.push(`${RIVALS[c.contestedBy].name} wanted this job and lost it to you.${rise > 0 ? ` Feud +${rise}` : ''}`);
   }
