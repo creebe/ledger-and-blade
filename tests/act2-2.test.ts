@@ -370,7 +370,9 @@ describe('act2-2: reached from the week-26 fixture', () => {
     for (const l of lines) {
       const s = fresh();
       s.week = 50;
-      for (const f of Object.keys(FACTS)) if (l.when?.toString().includes(`flags.${f}`)) s.flags[f as FactId] = true;
+      const src = l.when?.toString() ?? '';
+      // a fact the line needs is read as `!!s.flags.x` or `s.flags.x`; one it excludes as `!s.flags.x` (act2-3's lines)
+      for (const f of Object.keys(FACTS)) if (src.includes(`flags.${f}`) && !(src.includes(`!s.flags.${f}`) && !src.includes(`!!s.flags.${f}`))) s.flags[f as FactId] = true;
       s.flags.vorn_promise_broken = false;
       expect(l.when ? l.when(s) : true, l.id).toBe(true);
     }

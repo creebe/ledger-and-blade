@@ -251,9 +251,21 @@ describe('act2-3: 40 Coster Sells the Lender\'s Votes', () => {
 
   it('leaving it says it closes the household tax while the bank votes, and stops saying so once it cannot', () => {
     const left = choicesOf('coster_votes', at(58)).find((c) => c.effects.flag === 'coster_left')!;
-    expect(left.detail).toMatch(/a household tax can only win if the bank's seats stop voting/);
+    expect(left.detail).toMatch(/After this, the household tax can only win if Ostrander's seats or the lender's seats stop voting on the Answer\./);
+    // after a broken strike, leaving Coster closes thinner pennies too
+    const both = choicesOf('coster_votes', at(58, ['strike_broken'])).find((c) => c.effects.flag === 'coster_left')!;
+    expect(both.detail).toMatch(/the household tax or thinner pennies can only win/);
     const audit = choicesOf('coster_votes', at(58, ['seat_audit_passed'])).find((c) => c.effects.flag === 'coster_left')!;
     expect(audit.detail).not.toMatch(/household tax/);
+  });
+
+  it('after staying out of the seat money, the guild cannot ask Aske to speak for it', () => {
+    const s = at(52, ['met_fourteen', 'aske_plate_saved']);
+    choose('fourteen_split', s, "The guild stays out of the families' business.");
+    post(s);
+    declareAnswer(s, 'tax');
+    s.week = 72;
+    expect(labels('answer_vote', s)).not.toContain('Ask Lady Aske to speak for the families.');
   });
 });
 
@@ -313,7 +325,7 @@ describe('act2-3: 42 Fenn Asks What You Would Do', () => {
 
   it('after asking his lean, he opens on it', () => {
     const s = at(63, ['fenn_q_lean']);
-    expect(textOf('fenn_choice', s)).toMatch(/You asked me last autumn which answer I leaned toward/);
+    expect(textOf('fenn_choice', s)).toMatch(/You asked me last year which answer I leaned toward/);
     expect(textOf('fenn_choice', s)).toMatch(/I would put less silver in the penny/); // Coin Trust 50
   });
 
@@ -412,7 +424,9 @@ describe('act2-3: ARC §7.1 — every route reaches its answer through the scene
     expect(winner(post(sell))).toBe('sell');
     // the braid: Lady Aske moves the Fourteen to the guild's answer
     const aske = at(52, ['met_fourteen', 'aske_plate_saved', 'silver_lost']);
-    choose('fourteen_split', aske, "The guild stays out of the families' business.");
+    choose('fourteen_split', aske, "We'll back you and carry the silver.");
+    aske.flags.seats_bought = true;
+    applyStoryOutcome(aske, TEMPLATE_BY_ID.seat_silver, true, []);
     post(aske);
     declareAnswer(aske, 'tax');
     lobby(aske, ['exchequer', 'exchequer', 'exchequer']);

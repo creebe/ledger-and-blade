@@ -293,7 +293,7 @@ const VETS_MUSTER: EventDef = {
       s.flags.vets_shut
         ? 'Tobin Moss comes to the hall alone. Gil Hendry stays away: he still holds it against the guild that you told him it was yours to run.'
         : 'Gil Hendry comes to the hall with Tobin Moss.',
-      `"If the Crown stops paying the bank next summer, the bank will collect by force," ${s.flags.vets_shut ? 'Tobin' : 'Gil'} says. "About twenty of us from Cassel Ford live in the Lower Town. We would turn out with your guild if it comes to fighting. We need kit, and we want to know you'll call us."`,
+      `"If the Crown stops paying the bank ${s.week <= 48 ? 'next' : 'this'} summer, the bank will collect by force," ${s.flags.vets_shut ? 'Tobin' : 'Gil'} says. "About twenty of us from Cassel Ford live in the Lower Town. We would turn out with your guild if it comes to fighting. We need kit, and we want to know you'll call us."`,
       s.flags.vets_pensions_paid && '"The men at the Kettle remember who carried their pensions."',
       s.flags.vets_owed && '"The guild still owes the four of us. If you want the men ready, you pay for their kit and something toward that debt."',
     ),
@@ -334,7 +334,7 @@ const ORME_VOTES: EventDef = {
   text: (s) =>
     lines(
       'Matthias Orme comes to the hall.',
-      '"Next summer the Council votes on how the Crown answers the bank," he says. "The lender has two seats on the Council. I can bring both of them to whatever answer your guild backs, except putting less silver in the penny. The lender won\'t vote to thin its own coin."',
+      `"${s.week <= 48 ? 'Next' : 'This'} summer the Council votes on how the Crown answers the bank," he says. "The lender has two seats on the Council. I can bring both of them to whatever answer your guild backs, except putting less silver in the penny. The lender won't vote to thin its own coin."`,
       s.flags.treaty_exposed
         ? '"Since you told the Council about the bank\'s treaty, the lender\'s aldermen don\'t know which way to vote. They\'ll follow me."'
         : s.flags.vorn_carry && '"I hear you promised Vorn the sale. The lender votes to sell already, so my votes are only worth something to you if you back another answer."',
@@ -378,7 +378,7 @@ const COOP_FUND: EventDef = {
   text: (s) =>
     lines(
       'Nan Tolley comes up from the river steps.',
-      '"The co-op is collecting a strike fund," she says. "If the Council talks about taxing the households next summer, the porters will stop work to tell them no. We need money to feed people while they\'re out."',
+      `"The co-op is collecting a strike fund," she says. "If the Council talks about taxing the households ${s.week <= 48 ? 'next' : 'this'} summer, the porters will stop work to tell them no. We need money to feed people while they're out."`,
       s.flags.coop_stood || s.flags.coop_paid
         ? '"You stood by us at the river steps. We\'re asking you first."'
         : s.flags.coop_snub && '"You told me our money was a gift to the guild. Here\'s a chance to give some back."',

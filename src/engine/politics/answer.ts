@@ -241,6 +241,26 @@ export function previewAnswer(s: GameState, extra: Partial<GameState['flags']>, 
   return answerTally(t, q);
 }
 
+/**
+ * Answers the guild can no longer win as things stand, however it lobbies or advises Fenn: every
+ * holder that can be moved to the answer is put on it, every holder that can't keeps its place. Used
+ * by scenes 40 and 41 to say what leaving Coster or breaking the strike closes (ARC §7.1). With
+ * `silence`, the same check with that holder not voting (what the braid's Brune or Vorn's words do).
+ */
+export function closedAnswers(s: GameState, extra: Partial<GameState['flags']>, silence?: FactionId): AnswerId[] {
+  const t: GameState = { ...s, flags: { ...s.flags, ...extra } };
+  const setup = answerSetup(t);
+  return ANSWER_IDS.filter((a) => {
+    const positions: AnswerQuestion['positions'] = {};
+    for (const h of Object.keys(setup.positions) as FactionId[]) {
+      const locked = setup.locks[h]?.includes(a) || (setup.fixed.includes(h) && h !== 'exchequer' && !setup.follows.includes(h));
+      positions[h] = h === silence ? 'abstain' : setup.positions[h] === 'abstain' ? 'abstain' : locked ? setup.positions[h] : a;
+    }
+    const q: AnswerQuestion = { id: 'answer', options: [...ANSWER_IDS], ...setup, positions, base: { ...positions }, steps: {}, voteWeek: ANSWER_VOTE_WEEK, player: a };
+    return answerTally(t, q).winner !== a;
+  });
+}
+
 /** The seats for each answer, in words: "selling 4, stopping payment 2". */
 export function countWords(counts: Record<AnswerId, number>) {
   return ANSWER_IDS.filter((a) => counts[a] > 0).map((a) => `${ANSWER_SHORT[a]} ${counts[a]}`).join(', ');
@@ -314,7 +334,7 @@ export function declareAnswer(s: GameState, a: AnswerId): string | undefined {
   // a promise to Vorn (scene 32) to argue for the sale
   if (s.flags.vorn_carry && a !== 'sell' && !s.flags.vorn_promise_broken) {
     breakVornPromise(s);
-    addDispatch(s, 'politics', 'Vorn hears what the guild backs', [`The guild promised Vorn it would argue for the sale and has backed another answer. Ostrander's standing ${VORN_PROMISE_COST}.`]);
+    addDispatch(s, 'politics', 'Vorn hears what the guild backs', [`The guild promised Vorn it would argue for the sale and has backed another answer. Ostrander's standing ${VORN_PROMISE_COST}, Vorn −30.`]);
   }
   return undefined;
 }
@@ -415,7 +435,7 @@ export function resolveAnswer(s: GameState) {
   // a promise to argue for the sale is also broken by backing nothing (act2-3)
   if (s.flags.vorn_carry && !s.flags.vorn_promise_broken && !q.player) {
     breakVornPromise(s);
-    lines.push(`The guild promised Vorn it would argue for the sale and backed no answer. Ostrander's standing ${VORN_PROMISE_COST}.`);
+    lines.push(`The guild promised Vorn it would argue for the sale and backed no answer. Ostrander's standing ${VORN_PROMISE_COST}, Vorn −30.`);
   }
   if (q.player) {
     const won = q.player === a;
