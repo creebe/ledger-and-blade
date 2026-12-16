@@ -146,6 +146,19 @@ export const CODEX: CodexEntry[] = [
     unlock: (s) => fired(s, 'hobbs_arrive'),
   },
   {
+    id: 'wren',
+    title: 'Wren Hobb',
+    category: 'People',
+    text: "Marta Hobb's younger daughter. She deals with the families Hobb & Daughters collect from. She gives them time to pay.",
+    source: (s) =>
+      s.flags.heir_wren
+        ? `Marta told you about her. Wren will run Hobb & Daughters when Marta steps down${s.week <= 48 ? ' next year' : ''}.`
+        : s.flags.heir_isbet || s.flags.heir_none
+          ? `Marta told you about her. Isbet will run Hobb & Daughters when Marta steps down${s.week <= 48 ? ' next year' : ''}.`
+          : 'Marta told you about her.',
+    unlock: (s) => fired(s, 'marta_succession'),
+  },
+  {
     id: 'dagny',
     title: 'Dagny Fell',
     category: 'People',
@@ -332,6 +345,13 @@ export const CRIER: CrierLine[] = [
   { id: 'ice', text: 'Ice has formed on the river chain. Supplies cost more in winter.', when: (s) => ((s.week - 1) % 48) >= 36 },
   { id: 'fair', text: "The summer wool fair at Harrowmere is smaller than last year, because the buyers from the coast stayed away.", when: (s) => ((s.week - 1) % 48) >= 12 && ((s.week - 1) % 48) < 24 },
   { id: 'default_talk', text: 'Since the missed payment, every tavern argument ends with the same question: what will the bank take first?', when: (s) => !!s.flags.silver_lost, weight: 3 },
+  // Act II: what the guild's choices set in motion, until the scene that pays them off
+  { id: 'count_failed', text: "Ostrander's clerks on the Quays say the Treasury can't count its own stores. Fenn will take figures from before the war to the Council.", when: (s) => !!s.flags.count_failed, weight: 3, once: true },
+  { id: 'first_call', text: "Ostrander's clerks on Quay Street say the bank paid 200 silver of your guild's loan, and your guild then refused the bank's call.", when: (s) => !!s.flags.first_call_refused, weight: 3, once: true },
+  { id: 'vorn_asks', text: 'Factor Vorn has been to two other guild halls this month, asking them to argue for selling what the Crown still owns.', when: (s) => !!s.flags.vorn_declined, weight: 2, once: true },
+  { id: 'vets_drill', text: 'Old soldiers from Cassel Ford drill on the green on Sundays. They say they will turn out for your guild if it comes to fighting.', when: (s) => !!s.flags.vets_ready, weight: 2, once: true },
+  { id: 'vets_stay', text: 'The old soldiers at the Copper Kettle say your guild told them to stay out of the fighting if the bank collects by force.', when: (s) => !!s.flags.vets_home, weight: 2, once: true },
+  { id: 'coop_no_fund', text: 'Nan Tolley tells the river steps that your guild asked the co-op to call off its strike fund. The porters are collecting anyway.', when: (s) => !!s.flags.coop_fund_refused, weight: 2, once: true },
   { id: 'paid_talk', text: "People are still talking about the silver reaching the coast. Someone has written a popular song about it.", when: (s) => !!s.flags.silver_delivered, weight: 3, once: true },
 ];
 
@@ -369,6 +389,18 @@ export const JORY: HallLine[] = [
   { id: 'j_letter', text: "Jory has pinned Fenn's letter to the wall above his desk.", when: (s) => s.eventWeeks.fenn_letter !== undefined },
   { id: 'j_tapestry', text: 'Jory dusts the tapestry every morning. Visitors to the hall stop to look at it.', when: (s) => !!s.flags.tapestry_bought },
   { id: 'j_back_door', text: 'Jory has put a second bolt on the stores door. Supplies keep going missing while the Mudlarks are against you.', when: (s) => (s.factions.mudlarks?.standing ?? 0) <= -25, weight: 2 },
+  // promises the guild made in Act II, until the vote they are about
+  { id: 'j_vorn_quiet', text: "Jory reminds you that the guild promised Vorn to keep the bank's plan for the next treaty from the Council.", when: (s) => !!s.flags.vorn_silence && s.week <= 72 },
+  { id: 'j_vorn_sale', text: 'Jory reminds you that the guild promised Vorn to back the sale when the Council votes on the Crown\'s Answer.', when: (s) => !!s.flags.vorn_carry && !s.flags.vorn_promise_broken && s.week <= 72 },
+  { id: 'j_vorn_words', text: "Jory has written down what Vorn said about the next treaty and keeps it with the Council papers.", when: (s) => !!s.flags.vorn_refused && s.week <= 72 },
+  { id: 'j_first_look', text: "Jory has written Vorn's promise in the ledger: the guild sees anything the bank sells before anyone else.", when: (s) => !!s.flags.vorn_first_look },
+  { id: 'j_count_done', text: "Jory has pinned Fenn's note of thanks for the count of the Crown's stores. Fenn trusts the guild more for it.", when: (s) => !!s.flags.count_done && s.week <= 72 },
+  { id: 'j_penny_fenn', text: "Jory has entered Fenn's 80 silver for Mirela's figures. Fenn trusts the guild to keep the Treasury's secrets.", when: (s) => !!s.flags.penny_sold_fenn && s.week <= 72 },
+  { id: 'j_orme_bought', text: "Jory reminds you that Orme will bring the lender's two seats to whatever answer the guild backs, except thinner pennies.", when: (s) => !!s.flags.orme_votes_bought && s.week <= 72 },
+  { id: 'j_coop_fund', text: "Jory says Nan Tolley has counted the guild's 60 silver into the co-op's strike fund.", when: (s) => !!s.flags.coop_fund_paid && s.week <= 72 },
+  { id: 'j_orme_votes', text: "Jory notes that the guild turned down Orme's offer, so the lender's two seats will vote their own way on the Crown's Answer.", when: (s) => !!s.flags.orme_votes_refused && s.week <= 72 },
+  { id: 'j_coop_hall', text: 'The co-op meets in the hall on Thursday nights. Jory says a man from the watch counts the people going in.', when: (s) => !!s.flags.coop_hall && s.week <= 72 },
+  { id: 'j_penny_proof', text: "Mirela's figures on the light pennies are locked in the strongbox.", when: (s) => !!s.flags.penny_proof },
   { id: 'j_lines', text: 'Jory has brought the ledger up to date. He says the books balance.' },
   { id: 'j_stove', text: 'Jory says this is the coldest the hall has been in years. Supplies cost more in winter.', when: (s) => (s.week - 1) % 48 >= 36 },
   { id: 'j_hobbs', text: "Jory says one of the Hobb girls has watched the hall from the Copper Kettle all week. Hobb & Daughters, a rival guild, are after your contracts.", when: (s) => s.rivals.hobbs.active && s.rivals.hobbs.aggression >= 0.6 },

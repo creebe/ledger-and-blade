@@ -3,6 +3,7 @@ import type { EventChoice, GameState, Member, NpcId } from '../core/types';
 import { PROFESSIONS } from './professions';
 import { CAST_RANDOM, CAST_STORY } from './cast';
 import { BACKER_STORY } from './backer-scenes';
+import { ACT2_STORY } from './act2-scenes';
 import { rosterCap } from '../economy/buildings';
 
 type Txt = string | ((s: GameState, m?: Member) => string);
@@ -533,15 +534,15 @@ const CORE_STORY: EventDef[] = [
       return (
         `Half a year has passed since the Treasury issued your guild license. ${silver}` +
         (people.length ? `\n\n${people.join(' ')}` : '') +
-        "\n\nThis is where the scripted story ends for now. Contracts, rivals, the city council and the Debt carry on. You can keep playing."
+        "\n\nNext year the Crown owes the bank more than it can pay. Lord Treasurer Fenn has asked to see you."
       );
     },
     choices: [{ label: 'Continue', effects: {}, resultText: 'Back to work.' }],
   },
 ];
 
-/** Every Act I beat. Beats whose window closes first are checked first, since only one fires a week. */
-export const STORY_EVENTS: EventDef[] = [...CORE_STORY, ...CAST_STORY, ...BACKER_STORY].sort((a, b) => (a.window?.[1] ?? 0) - (b.window?.[1] ?? 0));
+/** Every story beat (Act I, the backers, Act II). Beats whose window closes first are checked first, since only one fires a week. */
+export const STORY_EVENTS: EventDef[] = [...CORE_STORY, ...CAST_STORY, ...BACKER_STORY, ...ACT2_STORY].sort((a, b) => (a.window?.[1] ?? 0) - (b.window?.[1] ?? 0));
 
 function summonsChoices(s: GameState): EventChoice[] {
   const c: (EventChoice | false)[] = [
@@ -775,11 +776,12 @@ const WORLD_EVENTS: EventDef[] = [
     title: 'An Offer from the Bank',
     weight: 1.5,
     cooldown: 12,
-    condition: (s) => s.factions.ostranders.standing >= 15 && (s.loans[0]?.principal ?? 0) >= 200 && !s.flags.bank_paid_loan,
+    // only before Vorn's scene in year one (act2-2, scene 32), where the bank calls this favor in: never paid twice, never left uncollected
+    condition: (s) => s.week < 42 && s.eventWeeks.vorn_treaty === undefined && s.factions.ostranders.standing >= 15 && (s.loans[0]?.principal ?? 0) >= 200 && !s.flags.bank_paid_loan,
     speaker: 'Factor Vorn',
     text: 'Vorn offers to pay 200 silver of your loan to the lender. In return, she says, the bank would expect "first call" on your time: its jobs would come before anyone else\'s.',
     choices: [
-      { label: 'Accept', detail: "Loan −200, Ostrander's +5, Lender −8, Lower Town −4", effects: { flag: 'bank_paid_loan', standing: { ostranders: 5, weighhouse: -8, lowertown: -4 } }, resultText: 'Vorn pays 200 silver of your loan to the lender. The bank will expect first call on your time.' },
+      { label: 'Accept', detail: "Loan −200, Ostrander's +5, Lender −8, Lower Town −4. Vorn will call in the favor before the Council's vote next year.", effects: { flag: 'bank_paid_loan', standing: { ostranders: 5, weighhouse: -8, lowertown: -4 } }, resultText: 'Vorn pays 200 silver of your loan to the lender. The bank will expect first call on your time.' },
       { label: 'Decline', detail: "Ostrander's −2", effects: { standing: { ostranders: -2 } }, resultText: '"Fine," says Vorn. She writes it down in her small book.' },
     ],
   },

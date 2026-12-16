@@ -127,6 +127,24 @@ export const FACTS = {
   answer_default: 'The Council answered the bank: the Crown stops paying.',
   answer_guild_won: "The answer the guild declared won the vote.",
   answer_guild_lost: "The answer the guild declared lost the vote.",
+  // Act II, part A: the Crown's numbers (act2-2; docs/design/ARC.md §1.6)
+  count_failed: "Failed or let lapse the Treasury's count of the Crown's stores.",
+  fenn_q_lean: 'Asked Fenn which answer to the bank he leans toward.',
+  vorn_silence: "Took Vorn's silver (or settled the bank's first call) to keep the bank's aim for the next treaty from the Council.",
+  vorn_first_look: 'Vorn promised to show the guild anything the bank sells before anyone else sees it.',
+  vorn_refused: "Refused Vorn's offer and kept what she said about the treaty to use later.",
+  vorn_declined: 'Told Vorn the guild decides for itself which answer it backs.',
+  heir_isbet: 'Told Marta that Isbet should run Hobb & Daughters after her.',
+  heir_wren: 'Told Marta that Wren should run Hobb & Daughters after her (or Isbet is dead, so Wren will).',
+  heir_none: 'Told Marta her heir is for her family to decide: she will choose Isbet.',
+  vets_owed: 'Refused the old soldiers their money at the half year (the promised share, or the 80 silver back).',
+  vets_ready: 'Asked the Cassel Ford men in the Lower Town to be ready to turn out for the guild.',
+  vets_home: 'Told the old soldiers to stay home if it comes to fighting.',
+  orme_votes_refused: "Turned down Orme's offer of the lender's votes on the Crown's Answer.",
+  coop_hall: "Lent the hall to the co-op for its strike-fund meetings.",
+  coop_fund_refused: "Asked the co-op to call off its strike fund.",
+  penny_proof: "Kept Mirela Dask's proof that the Treasury's new pennies are already light.",
+  first_call_refused: "Refused the bank's first call on the guild's time after the bank paid 200 silver of the loan for it.",
 } as const;
 
 /**
@@ -136,10 +154,10 @@ export const FACTS = {
  * scene setting one removes it from here (tests/story.test.ts holds the list honest).
  */
 export const PENDING_FACTS = [
-  'count_done', 'penny_sold_fenn', 'coop_fund_paid', 'fenn_heard',
+  'fenn_heard',
   'advice_sell', 'advice_tax', 'advice_debase', 'advice_default', 'advice_none',
-  'seats_bought', 'seat_audit_passed', 'treaty_exposed', 'coster_ruined', 'coster_owned', 'coster_left', 'orme_votes_bought',
-  'strike_joined', 'strike_broken', 'vorn_carry', 'vorn_promise_broken',
+  'seats_bought', 'seat_audit_passed', 'coster_ruined', 'coster_owned', 'coster_left',
+  'strike_joined', 'strike_broken', 'vorn_promise_broken',
   'answer_sell', 'answer_tax', 'answer_debase', 'answer_default', 'answer_guild_won', 'answer_guild_lost',
 ] as const satisfies readonly (keyof typeof FACTS)[];
 
@@ -189,9 +207,18 @@ export const EXCLUSIVE_FACTS: FactId[][] = [
   ['strike_joined', 'strike_broken'],
   ['answer_sell', 'answer_tax', 'answer_debase', 'answer_default'],
   ['answer_guild_won', 'answer_guild_lost'],
+  ['count_done', 'count_failed'],
+  ['vorn_silence', 'treaty_exposed', 'vorn_refused', 'vorn_carry', 'vorn_declined'],
+  ['heir_isbet', 'heir_wren', 'heir_none'],
+  ['vets_ready', 'vets_home'],
+  ['orme_votes_bought', 'orme_votes_refused'],
+  ['coop_fund_paid', 'coop_hall', 'coop_fund_refused'],
+  ['penny_proof', 'penny_sold_fenn'],
+  ['vorn_silence', 'first_call_refused'],
+  ['vorn_carry', 'first_call_refused'],
 ];
 
-export type NpcId = 'vorn' | 'fenn' | 'marta' | 'isbet' | 'dagny' | 'coster' | 'brune' | 'aske' | 'pask' | 'mayne' | 'plaice' | 'jory';
+export type NpcId = 'vorn' | 'fenn' | 'marta' | 'isbet' | 'dagny' | 'coster' | 'brune' | 'aske' | 'pask' | 'mayne' | 'plaice' | 'jory' | 'wren';
 export type NpcStatus = 'alive' | 'dead' | 'gone';
 
 export const NPCS: Record<NpcId, { name: string; role: string; faction: string }> = {
@@ -206,6 +233,7 @@ export const NPCS: Record<NpcId, { name: string; role: string; faction: string }
   pask: { name: 'Wenna Pask', role: 'Runs the low-tide market on the river flats, where things that fell off barges are sold.', faction: 'mudlarks' },
   mayne: { name: 'Captain Rufus Mayne', role: 'Commands the Ninth. He was a sergeant at Cassel Ford. He is always recruiting.', faction: 'ninth' },
   plaice: { name: 'Master Assayer Corwin Plaice', role: 'Runs the Assay Office. He enforces the licensing rules clause by clause.', faction: 'assay' },
+  wren: { name: 'Wren Hobb', role: "Marta's younger daughter. She deals with the families Hobb & Daughters collect from. She gives them time to pay.", faction: 'hobbs' },
   jory: { name: 'Jory Abbot', role: 'The hall\'s clerk. He came with the building and has kept its books through three guildmasters.', faction: 'guild' },
 };
 
@@ -219,6 +247,8 @@ export const STORY_NAMES: string[] = [
   'Ansel', 'Hesketh', 'Harl', 'Moyle', 'Crewe', 'Abner', 'Rudd', 'Tull',
   // the backers' people (data/backer-scenes.ts)
   'Gil', 'Hendry', 'Tobin', 'Moss', 'Matthias', 'Orme', 'Nan', 'Tolley', 'Mirela', 'Dask', 'Amos', 'Kettering',
+  // Act II's minor people (docs/design/ARC.md Appendix B): Marta's youngest daughter, and the lender's alderman
+  'Lotte', 'Joan', 'Pruitt',
 ];
 
 /** Every named character alive, with no opinion of the guild yet. */

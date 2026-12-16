@@ -48,7 +48,7 @@ export function AnswerCard({ g }: { g: GameState }) {
       useStore.getState().confirm({
         title: 'Break your promise to Vorn?',
         body: [
-          `The guild promised Vorn it would argue for selling what the Crown owns. Backing "${ANSWERS[a].label}" breaks that promise.`,
+          `The guild promised Vorn it would argue for selling what the Crown owns. Backing "${ANSWERS[a].label}" breaks that promise, and it stays broken if you switch back.`,
           ...(lostSteps ? [`Lobbying steps toward "${ANSWERS[q.player!].label}" are lost.`] : []),
         ],
         cost: "Ostrander's standing −20 · Vorn trusts the guild less",

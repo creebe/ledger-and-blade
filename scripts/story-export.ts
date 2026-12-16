@@ -484,7 +484,7 @@ function sceneChoices(ctx: Ctx, n: ts.Node | undefined, prefix: string): Choice[
   });
 }
 
-const SCENE_FILES = ['src/engine/data/events.ts', 'src/engine/data/cast.ts', 'src/engine/data/field.ts', 'src/engine/data/backer-scenes.ts'];
+const SCENE_FILES = ['src/engine/data/events.ts', 'src/engine/data/cast.ts', 'src/engine/data/field.ts', 'src/engine/data/backer-scenes.ts', 'src/engine/data/act2-scenes.ts'];
 
 function buildScene(def: EventDef, kind: Scene['kind']): Scene {
   for (const f of SCENE_FILES) {
@@ -713,6 +713,7 @@ const THREADS: Thread[] = [
   { id: 'plaice', name: 'The Assay Office', who: 'Master Assayer Corwin Plaice', blurb: 'Licensing the guild\'s magic.' },
   { id: 'aske', name: 'The Fourteen', who: 'Lady Honora Aske', blurb: 'The family silver, before the bank\'s assessors arrive.' },
   { id: 'backers', name: 'The backers', who: 'Gil Hendry and Tobin Moss, Matthias Orme, Nan Tolley, Mirela Dask and Amos Kettering', blurb: 'Whoever paid for the guild license: three or four beats in the first half year, only for that start. See the story bible, section 5e.' },
+  { id: 'act2', name: "Act II: the Crown's numbers", who: 'Lord Treasurer Fenn, Factor Vorn, Marta Hobb', blurb: "Year one's second half: the Crown can't pay next year, the bank calls in what it is owed, and Marta asks who should run her firm. See the story bible, section 5f." },
   { id: 'hall', name: 'The hall', who: 'Jory Abbot and the members', blurb: 'The guild\'s own people: Jory, the dead, wages, Legends.' },
   { id: 'world', name: 'Varrow at large', who: 'No fixed character', blurb: 'Random world events that can fire any week.' },
   { id: 'road', name: 'On the road', who: 'The squad in the yard', blurb: 'Door scenes: news brought to the yard on Tallow Street as a squad sets out for a distant site. The choice is the last order the squad gets before it leaves.' },
@@ -732,6 +733,8 @@ const THREAD_OF: Record<string, string> = {
   orme_visit: 'backers', orme_debt: 'backers', orme_board: 'backers',
   coop_box: 'backers', coop_cart: 'backers', coop_meeting: 'backers',
   college_note: 'backers', college_surety: 'backers', college_proof: 'backers',
+  vets_muster: 'backers', orme_votes: 'backers', coop_fund: 'backers', college_penny: 'backers',
+  fenn_numbers: 'act2', vorn_treaty: 'act2', marta_succession: 'act2',
   jory_page: 'hall', legend_named: 'hall', brawl: 'hall', raise: 'hall', homesick: 'hall', nightmares: 'hall', volunteer: 'hall',
 };
 
@@ -761,7 +764,7 @@ function sceneRef(id: string) {
 }
 
 // generic content
-const CONTRACTS = [...collectItems('src/engine/data/contracts.ts', () => 'contracts'), ...collectItems('src/engine/data/contracts-sites.ts', () => 'contracts'), ...collectItems('src/engine/data/backer-scenes.ts', (_id, _o, top) => (top === 'BACKER_CONTRACTS' ? 'contracts' : undefined))];
+const CONTRACTS = [...collectItems('src/engine/data/contracts.ts', () => 'contracts'), ...collectItems('src/engine/data/contracts-sites.ts', () => 'contracts'), ...collectItems('src/engine/data/backer-scenes.ts', (_id, _o, top) => (top === 'BACKER_CONTRACTS' ? 'contracts' : undefined)), ...collectItems('src/engine/data/act2-scenes.ts', (_id, _o, top) => (top === 'ACT2_CONTRACTS' ? 'contracts' : undefined))];
 const CODEX = collectItems('src/engine/data/codex.ts', (_id, _o, top) => (top === 'CODEX' ? 'codex' : top === 'CRIER' ? 'crier' : top === 'JORY' ? 'jory' : undefined));
 const DATES = collectItems('src/engine/data/dates.ts', (_id, _o, top) => (top === 'DATES' ? 'dates' : undefined));
 const TUTORIAL = collectItems('src/engine/data/tutorial.ts', () => 'tutorial');
