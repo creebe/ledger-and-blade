@@ -571,3 +571,24 @@ describe('act2-3: the posting says why each seat-holder starts where it does', (
     expect(s.dispatches.at(-1)!.body.join(' ')).toMatch(/The lender, 2 seats: undecided\. Why: the aldermen are making up their own minds since Coster lost his office\./);
   });
 });
+
+describe('act2-3: a real game plays through the Council to the vote', () => {
+  it('from a week-48 fixture, every part B scene fires before week 67, the braid in week 72, and the Answer resolves', async () => {
+    const { fixtureAt } = await import('../scripts/fixtures');
+    const { botTurn } = await import('../scripts/sim');
+    const { advanceWeek } = await import('../src/engine');
+    const s = fixtureAt(48);
+    while (s.week <= 72 && !s.gameOver) {
+      botTurn(s, { minChance: 0.5, prep: 'good' });
+      advanceWeek(s);
+    }
+    expect(s.gameOver).toBeUndefined();
+    for (const id of ['fourteen_split', 'dagny_strike', 'fenn_choice']) {
+      expect(s.eventWeeks[id], id).toBeDefined();
+      expect(s.eventWeeks[id], id).toBeLessThan(67);
+    }
+    if (!s.flags.coster_exposed) expect(s.eventWeeks.coster_votes).toBeLessThan(67);
+    expect(s.eventWeeks.answer_vote).toBe(72);
+    expect(['answer_sell', 'answer_tax', 'answer_debase', 'answer_default'].filter((f) => s.flags[f as FactId]).length).toBe(1);
+  });
+});
