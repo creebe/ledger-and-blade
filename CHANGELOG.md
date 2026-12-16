@@ -2,6 +2,35 @@
 
 Newest first. Each entry says what changed for a player, why (quoting the owner's feedback where it came from playtesting), and what was and wasn't checked. The live site is https://creebe.github.io/ledger-and-blade/ and is only republished on the owner's word; each entry notes whether it is live.
 
+## v0.21.1 (2026-12-16): The Crown's numbers
+**v0.21.1: Act II begins: the Crown's numbers.** *Not live.*
+
+- **What changed for a player.** The story no longer ends at *Half a Year*. Seven new scenes run in weeks 30–56.
+  - **Lord Treasurer Fenn** comes to the hall. The Crown can't make next year's payments, and the Council will vote next summer on how it answers the bank. That vote is the Crown's Answer, with four options. He asks the guild to count the Crown's bonded stores at night (a new story job). Done well, the count makes Fenn trust the guild more.
+  - **Factor Vorn** wants the bank's plan for the next treaty kept from the Council, or the guild's voice for the sale. If the bank paid 200 silver of the loan earlier, she calls that favor in: saying yes earns nothing more, and saying no costs standing with Ostrander's.
+  - **Marta Hobb** is ill. She asks whether Isbet or her younger daughter, Wren, should run the firm when she steps down next year.
+  - **Each backer comes back once:**
+    - the old soldiers offer to turn out if the bank collects by force;
+    - Orme offers the lender's two votes on the Answer;
+    - the co-op collects a strike fund;
+    - Mirela proves the Treasury's new pennies are already light.
+  - **The Council reads these choices on the Answer.** They change Fenn's trust and lean, whether the lender is undecided, and whether the lender follows the guild.
+  - **Choices whose payoff comes in a later act** get a street-talk line or a Jory remark now.
+  - **The bank's offer to pay off part of the loan** now comes only before Vorn's scene, and says she will call the favor in.
+- **Why.**
+  - The roadmap's Act II, built from the approved arc design.
+  - The owner's brief to fill the empty half year after *Half a Year*.
+  - Main's request that the bank's first call should pay off.
+  - DECISIONS: "Story choices should matter later."
+- **What was checked.**
+  - 224 tests pass, including 44 new ones and a save migration to version 19.
+  - The story checker now also plays from week-26 starts (all four backers) to week 56, and reaches every new node: 0 violations, nothing unreached, no unused facts.
+  - The path audit (two passes), plain words, writing, story and systems reviewers all ran.
+  - The sims are below.
+- **What wasn't checked.**
+  - No UI screenshots. The only UI change is one sentence in the Answer card's confirmation.
+  - The payoffs that come in act2-3 and Act III aren't built yet, so these choices can't be played through to their end.
+
 ## v0.21.0 (2026-12-15): The Council engine
 The first piece of Act II (`docs/design/ARC.md`). It adds the systems Act II's scenes build on. Year one plays exactly as before.
 - **Council seats can change hands.** The nine seats are now part of the game state. The Fourteen and Saint Oda's can hold seats and vote, and so can the guild. Empty seats don't vote, and a tie fails a decree. The Council panel shows who holds the seats.
