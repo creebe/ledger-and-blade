@@ -70,7 +70,7 @@ const FENN_NUMBERS: EventDef = {
         lines(
           // Fenn's lean as fennLean (politics/answer.ts) reads it in weeks 30–36: the Crown mills can't be sold before week 49
           s.flags.silver_lost
-            ? '"The bank wants an answer soon, and a sale raises silver fastest. I would sell what the Crown still owns."'
+            ? '"The bank wants an answer soon. A sale is the fastest way to raise silver, so I would sell what the Crown still owns."'
             : s.clocks.cointrust >= 45
               ? '"People still trust the penny. I would put less silver in it and pay the bank in more pennies. Prices would rise a little for everyone."'
               : '"People already distrust the penny, so I can\'t thin it any further. I would tax every household. The Lower Town would pay most of it."',
@@ -226,7 +226,7 @@ const MARTA_SUCCESSION: EventDef = {
           '"Isbet would keep the firm collecting for the bank and run it her own way, which is colder than mine. Wren would stop the firm working for the bank. Isbet has told me that if I choose Wren, she\'ll go and work for the bank herself."',
           s.flags.isbet_pact
             ? '"I hear Isbet already does business with you."'
-            : s.flags.isbet_betrayed && '"You told me about Isbet\'s private offer in the spring, so I trust you to answer this straight."',
+            : s.flags.isbet_betrayed && '"You told me about Isbet\'s private offer, so I trust you to answer this straight."',
           s.flags.hobbs_share && '"You pay us a quarter of everything you earn, so you have a say in who runs the firm."',
           '"You\'ve had a year of dealing with my girls. Which of them should run Hobb & Daughters?"',
         )
@@ -286,7 +286,7 @@ const VETS_MUSTER: EventDef = {
   text: (s) =>
     lines(
       s.flags.vets_shut
-        ? 'Tobin Moss comes to the hall alone. Gil Hendry stopped speaking for the guild when you told him it was yours to run.'
+        ? 'Tobin Moss comes to the hall alone. Gil Hendry stays away: he still holds it against the guild that you told him it was yours to run.'
         : 'Gil Hendry comes to the hall with Tobin Moss.',
       `"If the Crown stops paying the bank next summer, the bank will collect by force," ${s.flags.vets_shut ? 'Tobin' : 'Gil'} says. "About twenty of us from Cassel Ford live in the Lower Town. We would turn out with your guild if it comes to fighting. We need kit, and we want to know you'll call us."`,
       s.flags.vets_pensions_paid && '"The men at the Kettle remember who carried their pensions."',
