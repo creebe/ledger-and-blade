@@ -125,3 +125,33 @@ Fix: two Jory lines in `codex.ts`:
 | **Total (excluding notes)** | **23** | **3** | **20** |
 
 Fixed by this audit (commit `e12b7d4`): M1 (`act2-scenes.ts:180`), m1 (`:23`), m2 (`:144`, `:159`). Player-facing wording was left to the parallel plain-words pass, as asked; every reported text finding gives the replacement line.
+
+## Re-audit (after commit 7831c91)
+
+Summary lines after the fixes:
+
+- `npm run paths`: story paths: 15 threads, 70 scenes, 1053 routes, 426 outcomes, 913 combinations (705 unseen in 400 games); 0 routes end without closing; **1 unchecked character names**; 0 choices on a job that had left; 783 KB
+- `npm run story`: violations: 0 (Act II games: 0); unreached: none; read-never-set: none; never-set: none; pending set: none
+- `npm run check`: 13 test files, 222 tests passed; banned terms 0.
+
+Read again: the act2 thread (3 scenes, every variant, including the new skim branch, Fenn's lean after `silver_lost`, Marta's letter after Isbet's death and the week-60 bound) and the backers' four second beats (Mirela's branch after the `debasement` decree, Orme's spring by week, the old soldiers' new wording, Gil/Tobin), plus the new Jory lines `j_count_done` and `j_penny_fenn` and the `first_call` and `wren` lines in `codex.ts`.
+
+Checked as fixed: C1, C2, M2, M3, M4, M5, M6, M7, and minors m3, m4, m5, m8, m11, m12, m13. M1, m1 and m2 (from the first pass) are still in place. m6, m9, m10 and m14 remain open as minors. m7 and scene 53's version without Marta's question (M2's second half, n2) are left for act2-5, as the handover says.
+
+### Remaining findings
+
+**Major R1. Fenn's new skim line names Marta without a check.** Reported. Thread `act2`, Path 12.1E/F (`silver_declined`, `hobbs_skim_proved`). `src/engine/data/act2-scenes.ts` (the `hobbs_skim_proved` branch of Fenn's opening).
+`npm run paths` now reports 1 unchecked character name: "fenn_numbers: Marta Hobb (root text)". If Marta was already dead at *The Crown's Payment Day*, that scene said "Hobb & Daughters pay back every coin" (`events.ts`, `quarter_day`). Fenn now says "Marta paid it back", which is wrong for that game, and the check fails.
+Fix (mirrors `quarter_day`): `` `"Hobb & Daughters carried the last payment," he says. "You proved they took some of it, and ${s.npcs.marta?.status === 'alive' ? 'Marta' : 'the firm'} paid it back."` ``. Or simply "and Hobb & Daughters paid it back."
+
+No critical findings remain. Small notes, none of them defects:
+- Marta's letter keeps `speaker: 'Marta Hobb'` and the title *Marta Asks a Question*, though she asks nothing in it. It reads fine.
+- At weeks 49–60, "by next summer" in Marta's scene and "next summer" in Wren's Codex entry mean this coming summer. That is acceptable.
+
+### Counts after the re-audit
+
+| Severity | Open | Fixed (all passes) |
+|---|---|---|
+| Critical | 0 | 2 |
+| Major | 1 (R1) | 7 |
+| Minor | 5 (m6, m7, m9, m10, m14; m7 deferred to act2-5) | 9 |

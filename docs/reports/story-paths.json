@@ -12,9 +12,7 @@
   "combos": 913,
   "stuck": [],
   "unseen": 705,
-  "unchecked": [
-   "fenn_numbers: Marta Hobb (root text)"
-  ],
+  "unchecked": [],
   "jobGone": []
  },
  "threads": [
@@ -84989,7 +84987,7 @@
              "choice": "vorn_treaty/root/c4",
              "label": "Agreed. We'll keep it quiet.",
              "outcome": "chosen",
-             "result": "Vorn counts out the silver on your table. \"The bank and the guild are square, then.\"",
+             "result": "Vorn counts out the silver on your table. \"Keep it from the Council.\"",
              "sets": [
               "vorn_silence",
               "vorn_first_look"
@@ -85091,7 +85089,7 @@
              "choice": "vorn_treaty/root/c4",
              "label": "Agreed. We'll keep it quiet.",
              "outcome": "chosen",
-             "result": "Vorn counts out the silver on your table. \"The bank and the guild are square, then.\"",
+             "result": "Vorn counts out the silver on your table. \"Keep it from the Council.\"",
              "sets": [
               "vorn_silence",
               "vorn_first_look"
@@ -85193,7 +85191,7 @@
              "choice": "vorn_treaty/root/c7",
              "label": "We'll argue for the sale.",
              "outcome": "chosen",
-             "result": "\"Good,\" Vorn says. \"The Council votes on the Answer in the summer. I'll expect your guild to back the sale then.\"",
+             "result": "\"Good,\" Vorn says. \"I'll expect your guild to back the sale at the vote.\"",
              "sets": [
               "vorn_carry",
               "vorn_first_look"
@@ -85268,7 +85266,7 @@
              "choice": "vorn_treaty/root/c9",
              "label": "We'll argue for the sale.",
              "outcome": "chosen",
-             "result": "\"Good,\" Vorn says. \"The Council votes on the Answer in the summer. I'll expect your guild to back the sale then.\"",
+             "result": "\"Good,\" Vorn says. \"I'll expect your guild to back the sale at the vote.\"",
              "sets": [
               "vorn_carry",
               "vorn_first_look"

@@ -55,7 +55,7 @@ const FENN_NUMBERS: EventDef = {
         : s.flags.silver_lost
           ? '"We have already missed one payment," he says. "The bank will want an answer from us sooner than I would like."'
           : s.flags.hobbs_skim_proved
-            ? '"Hobb & Daughters carried the last payment," he says. "You proved they took some of it, and Marta paid it back."'
+            ? '"Hobb & Daughters carried the last payment," he says. "You proved they took some of it, and Hobb & Daughters paid it back."'
             : '"Hobb & Daughters carried the last payment," he says. "Some of it went missing on the road, and the Treasury made up the difference."',
       s.flags.fenn_ally && '"You sit at the Treasury\'s table, so you have seen some of these figures."',
       '"Next year the Crown owes the bank four payments. Together they come to more than the Crown will take in all year. The Council will vote next summer on how the Crown answers the bank. That vote is called the Crown\'s Answer."',
@@ -70,7 +70,7 @@ const FENN_NUMBERS: EventDef = {
         lines(
           // Fenn's lean as fennLean (politics/answer.ts) reads it in weeks 30–36: the Crown mills can't be sold before week 49
           s.flags.silver_lost
-            ? '"We have already missed a payment, so we have no time for anything slow. I would sell what the Crown still owns."'
+            ? '"The bank wants an answer soon, and a sale raises silver fastest. I would sell what the Crown still owns."'
             : s.clocks.cointrust >= 45
               ? '"People still trust the penny. I would put less silver in it and pay the bank in more pennies. Prices would rise a little for everyone."'
               : '"People already distrust the penny, so I can\'t thin it any further. I would tax every household. The Lower Town would pay most of it."',
@@ -125,7 +125,7 @@ const vornTreatyChoices = (s: GameState): EventChoice[] => {
         label: "Agreed. We'll keep it quiet.",
         detail: `+200 silver. Vorn +15, Ostrander's +5. ${FIRST_LOOK}`,
         effects: { crowns: 200, standing: { ostranders: 5 }, flag: 'vorn_silence', flags: ['vorn_first_look'], npc: { id: 'vorn', attitude: 15 } },
-        resultText: 'Vorn counts out the silver on your table. "The bank and the guild are square, then."',
+        resultText: 'Vorn counts out the silver on your table. "Keep it from the Council."',
       },
       {
         label: 'The Council should hear it.',
@@ -147,7 +147,7 @@ const vornTreatyChoices = (s: GameState): EventChoice[] => {
         label: "We'll argue for the sale.",
         detail: `No silver: the bank already paid 200 off your loan for this. Ostrander's +10, Vorn +10. ${FIRST_LOOK} ${BROKEN}`,
         effects: { standing: { ostranders: 10 }, flag: 'vorn_carry', flags: ['vorn_first_look'], npc: { id: 'vorn', attitude: 10 } },
-        resultText: '"Good," Vorn says. "The Council votes on the Answer in the summer. I\'ll expect your guild to back the sale then."',
+        resultText: '"Good," Vorn says. "I\'ll expect your guild to back the sale at the vote."',
       },
       {
         label: 'The guild will decide for itself.',
@@ -162,7 +162,7 @@ const vornTreatyChoices = (s: GameState): EventChoice[] => {
       label: "We'll argue for the sale.",
       detail: `+100 silver. Ostrander's +10, Vorn +10. ${FIRST_LOOK} ${BROKEN}`,
       effects: { crowns: 100, standing: { ostranders: 10 }, flag: 'vorn_carry', flags: ['vorn_first_look'], npc: { id: 'vorn', attitude: 10 } },
-      resultText: '"Good," Vorn says. "The Council votes on the Answer in the summer. I\'ll expect your guild to back the sale then."',
+      resultText: '"Good," Vorn says. "I\'ll expect your guild to back the sale at the vote."',
     },
     {
       label: 'The guild will decide for itself.',
@@ -223,12 +223,12 @@ const MARTA_SUCCESSION: EventDef = {
       ? lines(
           'Marta Hobb comes to the hall. She has been ill since the winter and walks with a stick.',
           '"The physician says I should stop working by next summer, dear," she says. "So someone else will run the firm. I have two daughters in it. You know Isbet. Wren is my younger girl. She deals with the families we collect from, and she gives them time to pay."',
-          '"Isbet would keep the firm collecting for the bank and run it her own way, which is colder than mine. Wren would stop working for the bank. Isbet has told me that if I choose Wren, she\'ll go and work for the bank herself."',
+          '"Isbet would keep the firm collecting for the bank and run it her own way, which is colder than mine. Wren would stop the firm working for the bank. Isbet has told me that if I choose Wren, she\'ll go and work for the bank herself."',
           s.flags.isbet_pact
             ? '"I hear Isbet already does business with you."'
-            : s.flags.isbet_betrayed && '"You told me about Isbet\'s private offer in the spring. I remember that."',
+            : s.flags.isbet_betrayed && '"You told me about Isbet\'s private offer in the spring, so I trust you to answer this straight."',
           s.flags.hobbs_share && '"You pay us a quarter of everything you earn, so you have a say in who runs the firm."',
-          '"You\'ve worked against my girls for a year now. Which of them should run Hobb & Daughters?"',
+          '"You\'ve had a year of dealing with my girls. Which of them should run Hobb & Daughters?"',
         )
       : lines(
           // only the guild can kill Isbet (a guild war), so Marta writes instead of visiting

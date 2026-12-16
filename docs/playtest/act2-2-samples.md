@@ -77,7 +77,7 @@ Weeks 30–36.
 
 *Lord Treasurer Fenn*
 
-> "We have already missed a payment, so we have no time for anything slow. I would sell what the Crown still owns."
+> "The bank wants an answer soon, and a sale raises silver fastest. I would sell what the Crown still owns."
 >
 > "I'll make up my mind before the Council votes on the Answer next summer. If the guild has advice, I would like to hear it before I decide."
 
@@ -127,7 +127,7 @@ Weeks 32–42.
 > "Two hundred silver to keep it to yourselves."
 
 - **Agreed. We'll keep it quiet.** — +200 silver. Vorn +15, Ostrander's +5. Vorn will show the guild anything the bank sells before anyone else sees it.
-  - Vorn counts out the silver on your table. "The bank and the guild are square, then."
+  - Vorn counts out the silver on your table. "Keep it from the Council."
 - **The Council should hear it.** — Ostrander's −15, Vorn −20, Lower Town +4. The lender's two seats will start undecided on the Crown's Answer instead of voting to sell.
   - You tell the Council's aldermen what Vorn said. The lender's aldermen say they will want to see the bank's terms for the next treaty before they vote to sell it anything. Vorn writes it down in her small book.
 - **Keep your silver. We'll decide later what to say.** — Vorn −5. You can still read her words to the Council on the day of the vote.
@@ -146,7 +146,7 @@ Weeks 32–42.
 > "Two hundred silver to keep it to yourselves."
 
 - **Agreed. We'll keep it quiet.** — +200 silver. Vorn +15, Ostrander's +5. Vorn will show the guild anything the bank sells before anyone else sees it.
-  - Vorn counts out the silver on your table. "The bank and the guild are square, then."
+  - Vorn counts out the silver on your table. "Keep it from the Council."
 - **The Council should hear it.** — Ostrander's −15, Vorn −20, Lower Town +4. The lender's two seats will start undecided on the Crown's Answer instead of voting to sell.
   - You tell the Council's aldermen what Vorn said. The lender's aldermen say they will want to see the bank's terms for the next treaty before they vote to sell it anything. Vorn writes it down in her small book.
 - **Keep your silver. We'll decide later what to say.** — Vorn −5. You can still read her words to the Council on the day of the vote.
@@ -182,7 +182,7 @@ Weeks 32–42.
 > "A hundred silver now."
 
 - **We'll argue for the sale.** — +100 silver. Ostrander's +10, Vorn +10. Vorn will show the guild anything the bank sells before anyone else sees it. If you back any other answer at the Council, the promise breaks: Ostrander's −20, Vorn −30.
-  - "Good," Vorn says. "The Council votes on the Answer in the summer. I'll expect your guild to back the sale then."
+  - "Good," Vorn says. "I'll expect your guild to back the sale at the vote."
 - **The guild will decide for itself.** — Vorn −3.
   - "Fine," Vorn says. "I'll ask another guild."
 
@@ -199,7 +199,7 @@ Weeks 32–42.
 > "The bank has already paid for your time, so there is nothing more on the table."
 
 - **We'll argue for the sale.** — No silver: the bank already paid 200 off your loan for this. Ostrander's +10, Vorn +10. Vorn will show the guild anything the bank sells before anyone else sees it. If you back any other answer at the Council, the promise breaks: Ostrander's −20, Vorn −30.
-  - "Good," Vorn says. "The Council votes on the Answer in the summer. I'll expect your guild to back the sale then."
+  - "Good," Vorn says. "I'll expect your guild to back the sale at the vote."
 - **The guild will decide for itself.** — Ostrander's −10: you refuse the bank's first call. Vorn −3.
   - "Then the bank paid 200 silver for nothing," Vorn says. She writes it down in her small book.
 
@@ -215,9 +215,9 @@ Weeks 36–46.
 >
 > "The physician says I should stop working by next summer, dear," she says. "So someone else will run the firm. I have two daughters in it. You know Isbet. Wren is my younger girl. She deals with the families we collect from, and she gives them time to pay."
 >
-> "Isbet would keep the firm collecting for the bank and run it her own way, which is colder than mine. Wren would stop working for the bank. Isbet has told me that if I choose Wren, she'll go and work for the bank herself."
+> "Isbet would keep the firm collecting for the bank and run it her own way, which is colder than mine. Wren would stop the firm working for the bank. Isbet has told me that if I choose Wren, she'll go and work for the bank herself."
 >
-> "You've worked against my girls for a year now. Which of them should run Hobb & Daughters?"
+> "You've had a year of dealing with my girls. Which of them should run Hobb & Daughters?"
 
 - **Isbet.** — Isbet +15, Marta +5. When Marta steps down next year, Isbet runs the firm and keeps it collecting for the bank.
   - "I thought you'd say that," Marta says. "She's the better collector."
@@ -234,13 +234,13 @@ Weeks 36–46.
 >
 > "The physician says I should stop working by next summer, dear," she says. "So someone else will run the firm. I have two daughters in it. You know Isbet. Wren is my younger girl. She deals with the families we collect from, and she gives them time to pay."
 >
-> "Isbet would keep the firm collecting for the bank and run it her own way, which is colder than mine. Wren would stop working for the bank. Isbet has told me that if I choose Wren, she'll go and work for the bank herself."
+> "Isbet would keep the firm collecting for the bank and run it her own way, which is colder than mine. Wren would stop the firm working for the bank. Isbet has told me that if I choose Wren, she'll go and work for the bank herself."
 >
 > "I hear Isbet already does business with you."
 >
 > "You pay us a quarter of everything you earn, so you have a say in who runs the firm."
 >
-> "You've worked against my girls for a year now. Which of them should run Hobb & Daughters?"
+> "You've had a year of dealing with my girls. Which of them should run Hobb & Daughters?"
 
 - **Isbet.** — Isbet +15, Marta +5. When Marta steps down next year, Isbet runs the firm and keeps it collecting for the bank.
   - "I thought you'd say that," Marta says. "She's the better collector."
@@ -257,11 +257,11 @@ Weeks 36–46.
 >
 > "The physician says I should stop working by next summer, dear," she says. "So someone else will run the firm. I have two daughters in it. You know Isbet. Wren is my younger girl. She deals with the families we collect from, and she gives them time to pay."
 >
-> "Isbet would keep the firm collecting for the bank and run it her own way, which is colder than mine. Wren would stop working for the bank. Isbet has told me that if I choose Wren, she'll go and work for the bank herself."
+> "Isbet would keep the firm collecting for the bank and run it her own way, which is colder than mine. Wren would stop the firm working for the bank. Isbet has told me that if I choose Wren, she'll go and work for the bank herself."
 >
-> "You told me about Isbet's private offer in the spring. I remember that."
+> "You told me about Isbet's private offer in the spring, so I trust you to answer this straight."
 >
-> "You've worked against my girls for a year now. Which of them should run Hobb & Daughters?"
+> "You've had a year of dealing with my girls. Which of them should run Hobb & Daughters?"
 
 - **Isbet.** — Isbet +15, Marta +5. When Marta steps down next year, Isbet runs the firm and keeps it collecting for the bank.
   - "I thought you'd say that," Marta says. "She's the better collector."
