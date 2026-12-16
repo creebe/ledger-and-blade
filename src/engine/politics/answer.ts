@@ -157,21 +157,21 @@ export function startReason(s: GameState, h: FactionId): string {
     case 'exchequer':
       return advised(s) ? 'the guild advised Fenn, and he took the advice' : "Fenn's own choice";
     case 'weighhouse':
-      if (f.orme_votes_bought) return "Orme brings the lender's seats to whatever answer the guild backs, except thinner pennies";
-      if (f.coster_owned) return 'Coster gives the guild these votes, except for thinner pennies';
+      if (f.orme_votes_bought) return "Orme brings the lender's seats to whatever answer the guild backs, except thinner pennies; to stop paying the bank, the guild still has to lobby them once";
+      if (f.coster_owned) return 'Coster gives the guild these votes, except for thinner pennies; to stop paying the bank, the guild still has to lobby them once';
       if (f.coster_ruined) return 'the aldermen are making up their own minds since Coster lost his office';
-      if (f.coster_left) return 'Coster promised these votes to the bank, and the guild left it alone';
+      if (f.coster_left) return "Coster promised these votes to the bank, so lobbying can't move them";
       if (f.treaty_exposed) return "the aldermen want to see the bank's terms for the next treaty first";
       if (f.strike_broken) return 'the lender wants the households to pay, since the strike was broken';
-      return 'the aldermen hold the bank\'s paper and want the sale';
+      return 'the aldermen are owed part of the Crown\'s debt and want the sale';
     case 'ostranders':
       return f.seat_audit_passed ? "the audit keeps the bank's seats out of votes on the Crown's debt" : 'the bank votes only to sell';
     case 'lowertown':
-      if (f.strike_broken) return "the guild broke the porters' strike, so they won't hear the guild";
+      if (f.strike_broken) return "the guild broke the porters' strike, so lobbying can't move them";
       if (f.strike_joined) return 'they follow the guild, which stood on the picket, except for a household tax';
       return "the porters won't vote to tax themselves and want to stop paying the bank";
     case 'fourteen':
-      return "Lady Aske's families want the treaty torn up";
+      return "Lady Aske's families want to stop paying the bank";
     default:
       return '';
   }
@@ -273,7 +273,7 @@ export function answerLobbyCost(s: GameState, h: FactionId) {
 const LOCK_REASON: Partial<Record<FactionId, (s: GameState, a: AnswerId) => string>> = {
   weighhouse: (s, a) => (s.flags.coster_left && a !== 'debase' ? "Coster has promised the lender's votes to the bank" : "The lender won't vote to put less silver in its own coin"),
   ostranders: () => "Ostrander's votes only to sell",
-  lowertown: (s, a) => (s.flags.strike_broken && a !== 'tax' ? "The Lower Town won't hear the guild since the guild broke the strike" : "The Lower Town won't vote to tax itself"),
+  lowertown: (s, a) => (s.flags.strike_broken && a !== 'tax' ? "The Lower Town won't vote with the guild since the guild broke the strike" : "The Lower Town won't vote to tax itself"),
 };
 
 /** Why the guild can't lobby this holder on the Answer, or nothing if it can. */
@@ -314,7 +314,7 @@ export function declareAnswer(s: GameState, a: AnswerId): string | undefined {
   // a promise to Vorn (scene 32) to argue for the sale
   if (s.flags.vorn_carry && a !== 'sell' && !s.flags.vorn_promise_broken) {
     breakVornPromise(s);
-    addDispatch(s, 'politics', 'Vorn hears what the guild backs', [`The guild promised Vorn it would argue for the sale. Ostrander's standing ${VORN_PROMISE_COST}.`]);
+    addDispatch(s, 'politics', 'Vorn hears what the guild backs', [`The guild promised Vorn it would argue for the sale and has backed another answer. Ostrander's standing ${VORN_PROMISE_COST}.`]);
   }
   return undefined;
 }

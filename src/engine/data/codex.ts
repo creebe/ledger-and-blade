@@ -227,7 +227,7 @@ export const CODEX: CodexEntry[] = [
     title: 'Lord Simon Ferrers',
     category: 'People',
     text: "Leads the families of the Fourteen who would rather pay the bank than lose their land. He speaks about his land and what a family owes the tenants who farm it.",
-    source: (s) => (s.flags.aske_betrayed ? 'He came to the hall when Lady Aske would not.' : 'Lady Aske told you about him.'),
+    source: (s) => (s.flags.aske_betrayed ? 'He came to the hall in Lady Aske\'s place.' : 'Lady Aske told you about him.'),
     unlock: (s) => s.eventWeeks.fourteen_split !== undefined,
   },
   {
@@ -362,19 +362,19 @@ export const CRIER: CrierLine[] = [
   { id: 'coop_no_fund', text: 'Nan Tolley tells the river steps that your guild asked the co-op to call off its strike fund. The porters are collecting anyway.', when: (s) => !!s.flags.coop_fund_refused, weight: 2, once: true },
   // Act II, part B (act2-3): the Fourteen's seats, until the vote and the scenes after it
   { id: 'seats_bought', text: "Lady Aske has bought the bank's two Council seats for the Fourteen. The families will vote on the Crown's Answer, and Aske says they will vote to stop paying the bank.", when: (s) => !!s.flags.seats_bought, weight: 3, once: true },
-  { id: 'seat_money_lost', text: "The Fourteen's seat money was lost before it reached Quay Street. Ostrander's keeps its two Council seats, and Lady Aske's families have spent their last silver.", when: (s) => !!s.flags.seat_silver_lost, weight: 3, once: true },
-  { id: 'ferrers_terms', text: "Lord Ferrers' families have agreed to pay Ostrander's every year for time on their castles. The bank keeps its two Council seats.", when: (s) => !!s.flags.fourteen_ferrers, weight: 3, once: true },
+  { id: 'seat_money_lost', text: "The Fourteen's seat money never reached Quay Street. Ostrander's keeps its two Council seats, and Lady Aske's families have lost their last silver.", when: (s) => !!s.flags.seat_silver_lost, weight: 3, once: true },
+  { id: 'ferrers_terms', text: "Lord Ferrers' families have agreed to pay Ostrander's every year so the bank leaves their castles alone. The bank keeps its two Council seats.", when: (s) => !!s.flags.fourteen_ferrers, weight: 3, once: true },
   { id: 'fourteen_no_deal', text: "The Fourteen's meeting broke up without a decision. Ostrander's keeps its two Council seats.", when: (s) => !!s.flags.fourteen_out && !s.flags.seats_bought, weight: 2, once: true },
   { id: 'coster_ruined', text: "The lender's board has taken Alderman Coster's keys to the city scales. The aldermen say they will make up their own minds on the Crown's Answer.", when: (s) => !!s.flags.coster_ruined, weight: 3, once: true },
   { id: 'strike_joined', text: "The porters are back at work. They say your guild's people stood on the picket at the chain stairs with them.", when: (s) => !!s.flags.strike_joined, weight: 3, once: true },
-  { id: 'strike_broken', text: "The porters are back at work. They say your guild opened the quays for the lender, and Dagny Fell won't hear the guild's name.", when: (s) => !!s.flags.strike_broken, weight: 3, once: true },
+  { id: 'strike_broken', text: "The porters are back at work. They say your guild opened the quays for the lender, and Dagny Fell says she is done with your guild.", when: (s) => !!s.flags.strike_broken, weight: 3, once: true },
   { id: 'strike_out', text: 'The porters are back at work. Dagny Fell tells the docks your guild stayed out of the strike.', when: (s) => !!s.flags.strike_out, weight: 2, once: true },
   // the vote on the Crown's Answer (the braid): what the guild did on the day
   { id: 'vote_porters', text: "Porters filled the Council's gallery for the vote on the Crown's Answer. They say they came because your guild asked them to.", when: (s) => !!s.flags.gallery_porters, weight: 4, once: true },
   { id: 'vote_brune', text: "Sister Brune's speech at the Council is read out in the Lower Town's churches. The lender's aldermen walked out before the vote.", when: (s) => !!s.flags.brune_spoke, weight: 4, once: true },
   { id: 'vote_aske', text: 'Lady Aske spoke for the Fourteen at the vote on the Crown\'s Answer. The families say she spoke because your guild asked her to.', when: (s) => !!s.flags.aske_spoke, weight: 4, once: true },
   { id: 'vote_vorn', text: "The whole city now knows that Ostrander's wants to write the next treaty. Your guild read it into the Council's record.", when: (s) => !!s.flags.vorn_words_read, weight: 4, once: true },
-  { id: 'vote_paid', text: "The lender's aldermen are buying new coats. People on Quay Street say your guild paid for them.", when: (s) => !!s.flags.aldermen_paid, weight: 4, once: true },
+  { id: 'vote_paid', text: "People on Quay Street say your guild paid the lender's aldermen for their votes on the Crown's Answer.", when: (s) => !!s.flags.aldermen_paid, weight: 4, once: true },
   { id: 'paid_talk', text: "People are still talking about the silver reaching the coast. Someone has written a popular song about it.", when: (s) => !!s.flags.silver_delivered, weight: 3, once: true },
 ];
 

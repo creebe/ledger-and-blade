@@ -147,7 +147,7 @@ export const FACTS = {
   first_call_refused: "Refused the bank's first call on the guild's time after the bank paid 200 silver of the loan for it.",
   // Act II, part B: the Council (act2-3; docs/design/ARC.md §1.7)
   seat_silver_lost: "The Fourteen's seat money was lost on the road, or never sent: the bank keeps its two Council seats.",
-  fourteen_ferrers: "Backed Lord Ferrers: the Fourteen pay the bank for time on their castles instead of buying its seats.",
+  fourteen_ferrers: "Backed Lord Ferrers: the Fourteen pay the bank each year to keep their castles instead of buying its seats.",
   fourteen_out: "Stayed out of the Fourteen's quarrel over the bank's seats.",
   strike_out: "Stayed out of the porters' strike when Dagny asked the guild onto the picket.",
   gallery_porters: "At the vote on the Crown's Answer, Dagny's porters filled the gallery: the Lower Town voted the guild's way.",

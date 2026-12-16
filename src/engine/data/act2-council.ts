@@ -30,9 +30,9 @@ const fourteenChoices = (s: GameState): EventChoice[] => {
     return [
       {
         label: "We'll vouch for you.",
-        detail: "Fourteen +6, Ostrander's +4, Ferrers +20. The families pay the bank for more time on their castles. The bank keeps its two Council seats.",
+        detail: "Fourteen +6, Ostrander's +4, Ferrers +20. The families pay the bank each year, and the bank leaves their castles alone. The bank keeps its two Council seats.",
         effects: { standing: { fourteen: 6, ostranders: 4 }, flag: 'fourteen_ferrers', npc: { id: 'ferrers', attitude: 20 } },
-        resultText: '"Thank you," Lord Ferrers says. "I\'ll tell the bank\'s factor the guild has given its word for us."',
+        resultText: '"Thank you," Lord Ferrers says. "I\'ll tell Factor Vorn the guild has given its word for us."',
       },
       {
         label: 'No.',
@@ -59,7 +59,7 @@ const fourteenChoices = (s: GameState): EventChoice[] => {
         },
     {
       label: 'Lord Ferrers has the better plan.',
-      detail: "Fourteen +4, Aske −25, Ferrers +20. The families pay the bank for more time on their castles. The bank keeps its two Council seats.",
+      detail: "Fourteen +4, Aske −25, Ferrers +20. The families pay the bank each year, and the bank leaves their castles alone. The bank keeps its two Council seats.",
       effects: { standing: { fourteen: 4 }, flag: 'fourteen_ferrers', npc: { id: 'aske', attitude: -25 }, npcs: [{ id: 'ferrers', attitude: 20 }] },
       resultText: 'You say so at the families\' meeting. Lady Aske leaves before the vote. Lord Ferrers thanks the guild.',
     },
@@ -97,7 +97,7 @@ const FOURTEEN_SPLIT: EventDef = {
       : lines(
           'Lady Aske comes to the hall.',
           '"Ostrander\'s will sell back the two Council seats it took from an alderman who owed it money," she says. "If the Fourteen hold them, the families get two votes on the Crown\'s Answer this summer. I would vote to stop paying the bank."',
-          '"The families meet next week to decide what to do with the last of their money. Lord Simon Ferrers leads the families who would rather pay the bank than lose their land. He wants to spend the money buying the bank\'s patience on our castles. I want the seats. I would like the guild to speak for me at the meeting."',
+          '"The families meet next week to decide what to do with the last of their money. Lord Simon Ferrers leads the families who would rather pay the bank than lose their land. He wants to pay the bank each year to leave our castles alone. I want the seats. I would like the guild to speak for me at the meeting."',
           s.flags.aske_plate_saved
             ? '"Your people got my family\'s silver out before the assessors came. It is still under straw in a barn on Drover\'s Road, and it will pay for the seats. I need your people to carry it to Ostrander\'s office on Quay Street."'
             : s.flags.aske_plate_lost
@@ -166,10 +166,10 @@ const COSTER_VOTES: EventDef = {
   text: (s) =>
     lines(
       s.start?.backer === 'merchant'
-        ? 'Matthias Orme comes to the hall. "Alderman Coster has promised the lender\'s two Council seats to the bank," he says. "When the Council votes on the Crown\'s Answer, they vote to sell what the Crown owns. In return, Ostrander\'s forgives Coster\'s own debts. I sit on the lender\'s board, so I have seen the bank\'s letter. I would rather the board heard about it from someone else."'
+        ? 'Matthias Orme comes to the hall. "Alderman Coster has promised the lender\'s two Council seats to the bank," he says. "When the Council votes on the Crown\'s Answer, they vote to sell what the Crown owns. In return, Ostrander\'s forgives Coster\'s own debts. I sit on the lender\'s board, so I have seen the bank\'s letter. I would rather someone other than me took it to the board."'
         : s.flags.pask_deal
           ? 'Wenna Pask comes up from the river flats with a wet sheet of paper. "Who throws a bank\'s receipt in the river?" she says. "It\'s from Ostrander\'s to Alderman Coster: his debts to the bank, forgiven. And what has Coster been telling the aldermen all month? That the lender\'s two seats will vote to sell what the Crown owns. What do you think the bank paid for?"'
-          : 'A clerk from the lender\'s counting house comes to see Jory. She has copied a letter from Alderman Coster to Ostrander\'s. The bank forgives Coster\'s own debts, and Coster brings the lender\'s two Council seats to the sale when the Council votes on the Crown\'s Answer. The clerks won\'t sign their names to it, but the guild can use the copy.',
+          : 'A clerk from the lender\'s counting house comes to see Jory. She has copied a letter from Alderman Coster to Ostrander\'s. The bank forgives Coster\'s own debts, and Coster brings the lender\'s two Council seats to the sale when the Council votes on the Crown\'s Answer. She won\'t sign her name to it, but the guild can use the copy.',
       s.start?.backer === 'merchant' && s.flags.orme_votes_bought && '"Those are the votes I promised you. Coster sold them twice."',
       s.flags.coster_squeezed && 'Coster has avoided your people since the guild used his page from the river strongbox.',
       'What the guild does with this decides how the lender\'s two seats vote on the Crown\'s Answer.',
@@ -192,6 +192,9 @@ const brokenCloses = (s: GameState) =>
     ? " With the lender's seats also locked on selling, a household tax or thinner pennies can only win if the bank's seats stop voting on the Answer."
     : '';
 
+/** Whether breaking the strike puts the lender on a household tax: only when no other scene has already set it (answerSetup's order). */
+const lenderLeansTax = (s: GameState) => !(s.flags.orme_votes_bought || s.flags.coster_owned || s.flags.coster_ruined || s.flags.coster_left || s.flags.treaty_exposed);
+
 const strikeChoices = (s: GameState): EventChoice[] => {
   if (!s.flags.met_dagny)
     return [{ label: 'Continue', detail: "The Lower Town's two seats stay where they were on the Crown's Answer.", effects: {}, resultText: 'Jory pins the porters\' handbill next to the notice board.' }];
@@ -205,9 +208,9 @@ const strikeChoices = (s: GameState): EventChoice[] => {
     },
     {
       label: "We'll open the quays for the lender.",
-      detail: `+120 silver. The lender +10, Lower Town −15, Dagny −40, Unrest +6. Dagny won't deal with the guild again. On the Crown's Answer, the Lower Town's two seats vote to stop paying the bank and won't hear the guild, and the lender's seats lean toward a household tax.${brokenCloses(s)}`,
+      detail: `+120 silver. The lender +10, Lower Town −15, Dagny −40, Unrest +6. Dagny won't deal with the guild again. On the Crown's Answer, the Lower Town's two seats vote to stop paying the bank, and lobbying can't move them.${lenderLeansTax(s) ? " The lender's two seats start on a household tax." : ''}${brokenCloses(s)}`,
       effects: { crowns: 120, standing: { weighhouse: 10, lowertown: -15 }, clocks: { unrest: 6 }, flag: 'strike_broken', npc: { id: 'dagny', attitude: -40 } },
-      resultText: 'Your people clear the chain stairs for the lender\'s carters. Dagny watches from the picket line and walks away before it breaks up.',
+      resultText: 'Your people clear the chain stairs for the lender\'s carters. Dagny sees it from the picket line.',
     },
     {
       label: 'The guild stays out.',
@@ -229,11 +232,11 @@ const DAGNY_STRIKE: EventDef = {
   text: (s) =>
     s.flags.met_dagny
       ? lines(
-          'Dagny Fell comes in without knocking.',
+          'Dagny Fell comes to the hall.',
           '"The porters stop work on Monday," she says. "One week. Nothing moves on the quays until the Council hears there\'ll be no tax on the Lower Town. They vote on the Crown\'s Answer this summer, and a tax on every household is one of the answers."',
           s.flags.dagny_refused
-            ? '"You left Ansel to the galleys, so I\'m not asking as a friend. The picket needs numbers. I want your people at the chain stairs."'
-            : '"I want your people on the picket at the chain stairs."',
+            ? '"You left Ansel to the galleys, so I\'m not asking as a friend. The picket needs numbers. I want your people at the chain stairs, the steps up from the quays by the river chain."'
+            : '"I want your people on the picket at the chain stairs, the steps up from the quays by the river chain."',
           '"The lender\'s aldermen want the quays open, and they\'ll pay a guild to open them. I\'d rather that guild wasn\'t yours."',
           s.flags.ansel_freed && '"Ansel will be on the picket. He says he owes you."',
           s.flags.coop_fund_paid && '"The co-op\'s strike fund will feed the strikers. Your sixty silver is in it."',
@@ -269,7 +272,7 @@ function leanReason(s: GameState): string {
       ? 'The bank has wanted an answer since we missed the payment. A sale raises silver fastest.'
       : 'The Council has already sold the Crown mills to the bank, so a sale is the way the Council is going.';
   if (lean === 'debase')
-    return s.clocks.cointrust >= 45 ? 'People still trust the penny, so it can carry a little less silver.' : 'The porters would strike against a household tax, so I would rather put less silver in the penny.';
+    return s.clocks.cointrust >= 45 ? 'People still trust the penny, so it can carry a little less silver.' : 'The porters would strike against a household tax.';
   return 'People already distrust the penny, so the households will have to pay.';
 }
 
@@ -374,6 +377,8 @@ const FENN_CHOICE: EventDef = {
 // (politics/answer.ts, resolveAnswer) whether or not the scene is answered.
 // ---------------------------------------------------------------------------
 
+const holderLabel = (h: ReturnType<typeof seatHolders>[number]) => (h === 'guild' || h === 'vacant' ? holderName(h) : FACTIONS[h].name);
+const lowerThe = (x: string) => x.replace(/^The /, 'the ');
 const seatWord = (n: number) => `${n} ${n === 1 ? 'seat' : 'seats'}`;
 
 /** How a seat-holder votes, in words. */
@@ -459,10 +464,11 @@ export const ANSWER_VOTE: EventDef = {
     ].filter(Boolean) as string[];
     return lines(
       `The Council meets at the end of the week to vote on the Crown's Answer. Lobbying has closed.`,
-      `How the seats stand: ${seatHolders(s).map((h) => `${h === 'guild' || h === 'vacant' ? holderName(h) : FACTIONS[h].name}, ${seatWord(seatsOf(s, h))}, ${voteWords(s, h)}`).join('; ')}.`,
-      `The count: ${countWords(t.counts) || 'no seats on any answer'}. As things stand, ${ANSWER_SHORT[t.winner]} wins${t.tied ? " on the Treasury's casting vote" : ''}.`,
+      `How the seats stand: ${seatHolders(s).map((h, i) => `${i ? lowerThe(holderLabel(h)) : holderLabel(h)}, ${seatWord(seatsOf(s, h))}, ${voteWords(s, h)}`).join('; ')}.`,
+      `The count: ${countWords(t.counts) || 'no seats on any answer'}. As things stand, ${ANSWER_SHORT[t.winner]} wins${t.tied ? " because the Treasury breaks ties" : ''}.`,
       q.player ? `The guild backs ${ANSWER_SHORT[q.player]}: to ${ANSWER_WORDS[q.player]}.` : 'The guild has backed no answer, so it can only stop seats from voting.',
       gallery.join(' '),
+      s.flags.vorn_carry && !s.flags.vorn_promise_broken && !q.player && "The guild promised Vorn it would argue for the sale. Having backed no answer, it breaks that promise at the vote: Ostrander's −25, Vorn −30.",
       'The guild can make one last move before the vote.',
     );
   },
@@ -484,14 +490,14 @@ export const ACT2_COUNCIL_CONTRACTS: ContractTemplate[] = [
     titles: ["The Fourteen's Seat Money"],
     patrons: ['fourteen'],
     description:
-      "Lady Aske is buying Ostrander's two Council seats for the Fourteen. Carry the families' silver from Drover's Road to Ostrander's office on Quay Street. The families who back Lord Ferrers want that money spent on the bank's patience instead.",
+      "Lady Aske is buying Ostrander's two Council seats for the Fourteen. Carry the families' silver from Drover's Road to Ostrander's office on Quay Street. The families who back Lord Ferrers want that money paid to the bank to keep their castles instead.",
     regions: ['drovers'],
     threat: [4, 4],
     tags: ['open_road'],
     hidden: [['thugs', 'soldiers']],
     phases: [
-      P('Loading the Silver', ['stealth', 'endurance'], 0.9, 0.3, 'Load the silver without anyone on the farm talking about it.'),
-      P('The Road to Varrow', ['assault', 'endurance'], 1.1, 0.8, "Bring the carts down Drover's Road. Lord Ferrers' people know the date."),
+      P('Loading the Silver', ['stealth', 'endurance'], 0.9, 0.3, 'Load the silver without anyone on Drover\'s Road talking about it.'),
+      P('The Road to Varrow', ['assault', 'endurance'], 1.1, 0.8, "Bring the carts down Drover's Road. Lord Ferrers' people know the date and may try to stop them."),
       P('Quay Street', ['guile', 'stealth'], 0.9, 0.4, "Hand the silver over at Ostrander's office and get the seats written in the Council's book."),
     ],
     expedition: { length: 'medium' },

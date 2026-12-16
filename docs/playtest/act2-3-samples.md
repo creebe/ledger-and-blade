@@ -14,13 +14,13 @@ Weeks 50–58.
 >
 > "Ostrander's will sell back the two Council seats it took from an alderman who owed it money," she says. "If the Fourteen hold them, the families get two votes on the Crown's Answer this summer. I would vote to stop paying the bank."
 >
-> "The families meet next week to decide what to do with the last of their money. Lord Simon Ferrers leads the families who would rather pay the bank than lose their land. He wants to spend the money buying the bank's patience on our castles. I want the seats. I would like the guild to speak for me at the meeting."
+> "The families meet next week to decide what to do with the last of their money. Lord Simon Ferrers leads the families who would rather pay the bank than lose their land. He wants to pay the bank each year to leave our castles alone. I want the seats. I would like the guild to speak for me at the meeting."
 >
 > "Your people got my family's silver out before the assessors came. It is still under straw in a barn on Drover's Road, and it will pay for the seats. I need your people to carry it to Ostrander's office on Quay Street."
 
 - **We'll back you and carry the silver.** — No cost: the Aske silver pays for the seats. Adds the story contract "The Fourteen's Seat Money". Success: Ostrander's two Council seats pass to the Fourteen, Fourteen +12, Aske +15, Ostrander's −10. Failure, or letting it lapse: Fourteen −6, Aske −10, and the bank keeps its seats. On the Crown's Answer, the Fourteen's two seats start on stopping payment to the bank.
   - "Wonderful," Lady Aske says. "The farmer at the barn expects you."
-- **Lord Ferrers has the better plan.** — Fourteen +4, Aske −25, Ferrers +20. The families pay the bank for more time on their castles. The bank keeps its two Council seats.
+- **Lord Ferrers has the better plan.** — Fourteen +4, Aske −25, Ferrers +20. The families pay the bank each year, and the bank leaves their castles alone. The bank keeps its two Council seats.
   - You say so at the families' meeting. Lady Aske leaves before the vote. Lord Ferrers thanks the guild.
 - **The guild stays out of the families' business.** — Fourteen −3. Lady Aske sends her own people with her silver: the bank's two Council seats pass to the Fourteen, and the guild gets no credit for it. On the Crown's Answer, the Fourteen's two seats start on stopping payment to the bank.
   - "Then I'll send my own people," Lady Aske says.
@@ -31,13 +31,13 @@ Weeks 50–58.
 >
 > "Ostrander's will sell back the two Council seats it took from an alderman who owed it money," she says. "If the Fourteen hold them, the families get two votes on the Crown's Answer this summer. I would vote to stop paying the bank."
 >
-> "The families meet next week to decide what to do with the last of their money. Lord Simon Ferrers leads the families who would rather pay the bank than lose their land. He wants to spend the money buying the bank's patience on our castles. I want the seats. I would like the guild to speak for me at the meeting."
+> "The families meet next week to decide what to do with the last of their money. Lord Simon Ferrers leads the families who would rather pay the bank than lose their land. He wants to pay the bank each year to leave our castles alone. I want the seats. I would like the guild to speak for me at the meeting."
 >
 > "I lost my family's silver on the road last year, so the seats cost more than the families can find. I'm told 300 silver from the guild would make up the difference, if your people also carried the money to Quay Street."
 
 - **We'll put in 300 silver and carry the money.** — −300 silver. Adds the story contract "The Fourteen's Seat Money". Success: Ostrander's two Council seats pass to the Fourteen, Fourteen +12, Aske +15, Ostrander's −10. Failure, or letting it lapse: Fourteen −6, Aske −10, and the bank keeps its seats. If the money is lost, the guild's 300 silver is lost with it. On the Crown's Answer, the Fourteen's two seats start on stopping payment to the bank.
   - "Wonderful," Lady Aske says. "I'll have the families' purse ready at Aske."
-- **Lord Ferrers has the better plan.** — Fourteen +4, Aske −25, Ferrers +20. The families pay the bank for more time on their castles. The bank keeps its two Council seats.
+- **Lord Ferrers has the better plan.** — Fourteen +4, Aske −25, Ferrers +20. The families pay the bank each year, and the bank leaves their castles alone. The bank keeps its two Council seats.
   - You say so at the families' meeting. Lady Aske leaves before the vote. Lord Ferrers thanks the guild.
 - **The guild stays out of the families' business.** — Fourteen −3. Without the money, the families buy nothing, and the bank keeps its two Council seats.
   - "I see," Lady Aske says.
@@ -48,13 +48,13 @@ Weeks 50–58.
 >
 > "Ostrander's will sell back the two Council seats it took from an alderman who owed it money," she says. "If the Fourteen hold them, the families get two votes on the Crown's Answer this summer. I would vote to stop paying the bank."
 >
-> "The families meet next week to decide what to do with the last of their money. Lord Simon Ferrers leads the families who would rather pay the bank than lose their land. He wants to spend the money buying the bank's patience on our castles. I want the seats. I would like the guild to speak for me at the meeting."
+> "The families meet next week to decide what to do with the last of their money. Lord Simon Ferrers leads the families who would rather pay the bank than lose their land. He wants to pay the bank each year to leave our castles alone. I want the seats. I would like the guild to speak for me at the meeting."
 >
 > "The bank's assessors listed my family's silver last year, so I can't sell it. The seats cost more than the families can find. I'm told 300 silver from the guild would make up the difference, if your people also carried the money to Quay Street."
 
 - **We'll put in 300 silver and carry the money.** — −300 silver. Adds the story contract "The Fourteen's Seat Money". Success: Ostrander's two Council seats pass to the Fourteen, Fourteen +12, Aske +15, Ostrander's −10. Failure, or letting it lapse: Fourteen −6, Aske −10, and the bank keeps its seats. If the money is lost, the guild's 300 silver is lost with it. On the Crown's Answer, the Fourteen's two seats start on stopping payment to the bank.
   - "Wonderful," Lady Aske says. "I'll have the families' purse ready at Aske."
-- **Lord Ferrers has the better plan.** — Fourteen +4, Aske −25, Ferrers +20. The families pay the bank for more time on their castles. The bank keeps its two Council seats.
+- **Lord Ferrers has the better plan.** — Fourteen +4, Aske −25, Ferrers +20. The families pay the bank each year, and the bank leaves their castles alone. The bank keeps its two Council seats.
   - You say so at the families' meeting. Lady Aske leaves before the vote. Lord Ferrers thanks the guild.
 - **The guild stays out of the families' business.** — Fourteen −3. Without the money, the families buy nothing, and the bank keeps its two Council seats.
   - "I see," Lady Aske says.
@@ -67,8 +67,8 @@ Weeks 50–58.
 >
 > "My tenants have farmed that land for longer than my family has owned it. I won't lose it over a vote. The bank wants a licensed guild to vouch that the families will pay. You told the bank's assessors about Lady Aske's silver, so the bank will take your word."
 
-- **We'll vouch for you.** — Fourteen +6, Ostrander's +4, Ferrers +20. The families pay the bank for more time on their castles. The bank keeps its two Council seats.
-  - "Thank you," Lord Ferrers says. "I'll tell the bank's factor the guild has given its word for us."
+- **We'll vouch for you.** — Fourteen +6, Ostrander's +4, Ferrers +20. The families pay the bank each year, and the bank leaves their castles alone. The bank keeps its two Council seats.
+  - "Thank you," Lord Ferrers says. "I'll tell Factor Vorn the guild has given its word for us."
 - **No.** — Ferrers −10.
   - "Then I'll find someone else," Lord Ferrers says.
 
@@ -78,7 +78,7 @@ Weeks 56–62.
 
 ### Wool merchant's start: Orme brings the proof
 
-> Matthias Orme comes to the hall. "Alderman Coster has promised the lender's two Council seats to the bank," he says. "When the Council votes on the Crown's Answer, they vote to sell what the Crown owns. In return, Ostrander's forgives Coster's own debts. I sit on the lender's board, so I have seen the bank's letter. I would rather the board heard about it from someone else."
+> Matthias Orme comes to the hall. "Alderman Coster has promised the lender's two Council seats to the bank," he says. "When the Council votes on the Crown's Answer, they vote to sell what the Crown owns. In return, Ostrander's forgives Coster's own debts. I sit on the lender's board, so I have seen the bank's letter. I would rather someone other than me took it to the board."
 >
 > What the guild does with this decides how the lender's two seats vote on the Crown's Answer.
 
@@ -91,7 +91,7 @@ Weeks 56–62.
 
 ### Wool merchant's start, after Orme bought the lender's votes for the guild
 
-> Matthias Orme comes to the hall. "Alderman Coster has promised the lender's two Council seats to the bank," he says. "When the Council votes on the Crown's Answer, they vote to sell what the Crown owns. In return, Ostrander's forgives Coster's own debts. I sit on the lender's board, so I have seen the bank's letter. I would rather the board heard about it from someone else."
+> Matthias Orme comes to the hall. "Alderman Coster has promised the lender's two Council seats to the bank," he says. "When the Council votes on the Crown's Answer, they vote to sell what the Crown owns. In return, Ostrander's forgives Coster's own debts. I sit on the lender's board, so I have seen the bank's letter. I would rather someone other than me took it to the board."
 >
 > "Those are the votes I promised you. Coster sold them twice."
 >
@@ -117,7 +117,7 @@ Weeks 56–62.
 
 ### Another start, no deal with Pask: a clerk from the lender
 
-> A clerk from the lender's counting house comes to see Jory. She has copied a letter from Alderman Coster to Ostrander's. The bank forgives Coster's own debts, and Coster brings the lender's two Council seats to the sale when the Council votes on the Crown's Answer. The clerks won't sign their names to it, but the guild can use the copy.
+> A clerk from the lender's counting house comes to see Jory. She has copied a letter from Alderman Coster to Ostrander's. The bank forgives Coster's own debts, and Coster brings the lender's two Council seats to the sale when the Council votes on the Crown's Answer. She won't sign her name to it, but the guild can use the copy.
 >
 > What the guild does with this decides how the lender's two seats vote on the Crown's Answer.
 
@@ -130,7 +130,7 @@ Weeks 56–62.
 
 ### The clerk, after the guild used Coster's page from the river strongbox (and holds it)
 
-> A clerk from the lender's counting house comes to see Jory. She has copied a letter from Alderman Coster to Ostrander's. The bank forgives Coster's own debts, and Coster brings the lender's two Council seats to the sale when the Council votes on the Crown's Answer. The clerks won't sign their names to it, but the guild can use the copy.
+> A clerk from the lender's counting house comes to see Jory. She has copied a letter from Alderman Coster to Ostrander's. The bank forgives Coster's own debts, and Coster brings the lender's two Council seats to the sale when the Council votes on the Crown's Answer. She won't sign her name to it, but the guild can use the copy.
 >
 > Coster has avoided your people since the guild used his page from the river strongbox.
 >
@@ -145,7 +145,7 @@ Weeks 56–62.
 
 ### The clerk, after the audit passed in the spring (leaving Coster no longer closes the tax)
 
-> A clerk from the lender's counting house comes to see Jory. She has copied a letter from Alderman Coster to Ostrander's. The bank forgives Coster's own debts, and Coster brings the lender's two Council seats to the sale when the Council votes on the Crown's Answer. The clerks won't sign their names to it, but the guild can use the copy.
+> A clerk from the lender's counting house comes to see Jory. She has copied a letter from Alderman Coster to Ostrander's. The bank forgives Coster's own debts, and Coster brings the lender's two Council seats to the sale when the Council votes on the Crown's Answer. She won't sign her name to it, but the guild can use the copy.
 >
 > What the guild does with this decides how the lender's two seats vote on the Crown's Answer.
 
@@ -162,11 +162,11 @@ Weeks 58–64.
 
 ### Dagny is a friend (the guild fed the bread riot), Ansel freed
 
-> Dagny Fell comes in without knocking.
+> Dagny Fell comes to the hall.
 >
 > "The porters stop work on Monday," she says. "One week. Nothing moves on the quays until the Council hears there'll be no tax on the Lower Town. They vote on the Crown's Answer this summer, and a tax on every household is one of the answers."
 >
-> "I want your people on the picket at the chain stairs."
+> "I want your people on the picket at the chain stairs, the steps up from the quays by the river chain."
 >
 > "The lender's aldermen want the quays open, and they'll pay a guild to open them. I'd rather that guild wasn't yours."
 >
@@ -174,18 +174,18 @@ Weeks 58–64.
 
 - **We'll stand with you.** — Lower Town +10, the lender −8, Dagny +10, Heat +4. For the next two weeks no work in Varrow is posted, because your people are on the picket. On the Crown's Answer, the Lower Town's two seats vote for whatever answer the guild backs, except a household tax.
   - "Good," Dagny says. "Be at the chain stairs at dawn."
-- **We'll open the quays for the lender.** — +120 silver. The lender +10, Lower Town −15, Dagny −40, Unrest +6. Dagny won't deal with the guild again. On the Crown's Answer, the Lower Town's two seats vote to stop paying the bank and won't hear the guild, and the lender's seats lean toward a household tax.
-  - Your people clear the chain stairs for the lender's carters. Dagny watches from the picket line and walks away before it breaks up.
+- **We'll open the quays for the lender.** — +120 silver. The lender +10, Lower Town −15, Dagny −40, Unrest +6. Dagny won't deal with the guild again. On the Crown's Answer, the Lower Town's two seats vote to stop paying the bank, and lobbying can't move them. The lender's two seats start on a household tax.
+  - Your people clear the chain stairs for the lender's carters. Dagny sees it from the picket line.
 - **The guild stays out.** — Lower Town −3. The Lower Town's two seats stay where they were on the Crown's Answer.
   - "Suit yourselves," Dagny says.
 
 ### The co-op's start: the guild paid into the strike fund and lent the hall
 
-> Dagny Fell comes in without knocking.
+> Dagny Fell comes to the hall.
 >
 > "The porters stop work on Monday," she says. "One week. Nothing moves on the quays until the Council hears there'll be no tax on the Lower Town. They vote on the Crown's Answer this summer, and a tax on every household is one of the answers."
 >
-> "I want your people on the picket at the chain stairs."
+> "I want your people on the picket at the chain stairs, the steps up from the quays by the river chain."
 >
 > "The lender's aldermen want the quays open, and they'll pay a guild to open them. I'd rather that guild wasn't yours."
 >
@@ -195,35 +195,35 @@ Weeks 58–64.
 
 - **We'll stand with you.** — Lower Town +10, the lender −8, Dagny +10, Heat +4. For the next two weeks no work in Varrow is posted, because your people are on the picket. On the Crown's Answer, the Lower Town's two seats vote for whatever answer the guild backs, except a household tax.
   - "Good," Dagny says. "Be at the chain stairs at dawn."
-- **We'll open the quays for the lender.** — +120 silver. The lender +10, Lower Town −15, Dagny −40, Unrest +6. Dagny won't deal with the guild again. On the Crown's Answer, the Lower Town's two seats vote to stop paying the bank and won't hear the guild, and the lender's seats lean toward a household tax.
-  - Your people clear the chain stairs for the lender's carters. Dagny watches from the picket line and walks away before it breaks up.
+- **We'll open the quays for the lender.** — +120 silver. The lender +10, Lower Town −15, Dagny −40, Unrest +6. Dagny won't deal with the guild again. On the Crown's Answer, the Lower Town's two seats vote to stop paying the bank, and lobbying can't move them. The lender's two seats start on a household tax.
+  - Your people clear the chain stairs for the lender's carters. Dagny sees it from the picket line.
 - **The guild stays out.** — Lower Town −3. The Lower Town's two seats stay where they were on the Crown's Answer.
   - "Suit yourselves," Dagny says.
 
 ### After the guild refused to help with Ansel (cold)
 
-> Dagny Fell comes in without knocking.
+> Dagny Fell comes to the hall.
 >
 > "The porters stop work on Monday," she says. "One week. Nothing moves on the quays until the Council hears there'll be no tax on the Lower Town. They vote on the Crown's Answer this summer, and a tax on every household is one of the answers."
 >
-> "You left Ansel to the galleys, so I'm not asking as a friend. The picket needs numbers. I want your people at the chain stairs."
+> "You left Ansel to the galleys, so I'm not asking as a friend. The picket needs numbers. I want your people at the chain stairs, the steps up from the quays by the river chain."
 >
 > "The lender's aldermen want the quays open, and they'll pay a guild to open them. I'd rather that guild wasn't yours."
 
 - **We'll stand with you.** — Lower Town +10, the lender −8, Dagny +10, Heat +4. For the next two weeks no work in Varrow is posted, because your people are on the picket. On the Crown's Answer, the Lower Town's two seats vote for whatever answer the guild backs, except a household tax.
   - "Fine," Dagny says. "Be at the chain stairs at dawn."
-- **We'll open the quays for the lender.** — +120 silver. The lender +10, Lower Town −15, Dagny −40, Unrest +6. Dagny won't deal with the guild again. On the Crown's Answer, the Lower Town's two seats vote to stop paying the bank and won't hear the guild, and the lender's seats lean toward a household tax.
-  - Your people clear the chain stairs for the lender's carters. Dagny watches from the picket line and walks away before it breaks up.
+- **We'll open the quays for the lender.** — +120 silver. The lender +10, Lower Town −15, Dagny −40, Unrest +6. Dagny won't deal with the guild again. On the Crown's Answer, the Lower Town's two seats vote to stop paying the bank, and lobbying can't move them. The lender's two seats start on a household tax.
+  - Your people clear the chain stairs for the lender's carters. Dagny sees it from the picket line.
 - **The guild stays out.** — Lower Town −3. The Lower Town's two seats stay where they were on the Crown's Answer.
   - "I expected that," Dagny says.
 
 ### Under the Act Against Strikes, with Coster left selling the lender's votes
 
-> Dagny Fell comes in without knocking.
+> Dagny Fell comes to the hall.
 >
 > "The porters stop work on Monday," she says. "One week. Nothing moves on the quays until the Council hears there'll be no tax on the Lower Town. They vote on the Crown's Answer this summer, and a tax on every household is one of the answers."
 >
-> "I want your people on the picket at the chain stairs."
+> "I want your people on the picket at the chain stairs, the steps up from the quays by the river chain."
 >
 > "The lender's aldermen want the quays open, and they'll pay a guild to open them. I'd rather that guild wasn't yours."
 >
@@ -231,8 +231,8 @@ Weeks 58–64.
 
 - **We'll stand with you.** — Lower Town +10, the lender −8, Dagny +10, Heat +12: the Act Against Strikes makes the picket unlawful. For the next two weeks no work in Varrow is posted, because your people are on the picket. On the Crown's Answer, the Lower Town's two seats vote for whatever answer the guild backs, except a household tax.
   - "Good," Dagny says. "Be at the chain stairs at dawn."
-- **We'll open the quays for the lender.** — +120 silver. The lender +10, Lower Town −15, Dagny −40, Unrest +6. Dagny won't deal with the guild again. On the Crown's Answer, the Lower Town's two seats vote to stop paying the bank and won't hear the guild, and the lender's seats lean toward a household tax. With the lender's seats also locked on selling, a household tax or thinner pennies can only win if the bank's seats stop voting on the Answer.
-  - Your people clear the chain stairs for the lender's carters. Dagny watches from the picket line and walks away before it breaks up.
+- **We'll open the quays for the lender.** — +120 silver. The lender +10, Lower Town −15, Dagny −40, Unrest +6. Dagny won't deal with the guild again. On the Crown's Answer, the Lower Town's two seats vote to stop paying the bank, and lobbying can't move them. With the lender's seats also locked on selling, a household tax or thinner pennies can only win if the bank's seats stop voting on the Answer.
+  - Your people clear the chain stairs for the lender's carters. Dagny sees it from the picket line.
 - **The guild stays out.** — Lower Town −3. The Lower Town's two seats stay where they were on the Crown's Answer.
   - "Suit yourselves," Dagny says.
 
@@ -353,7 +353,7 @@ Weeks 62–66.
 >
 > "I'll tell you where I stand."
 >
-> "As things are, I would put less silver in the penny. The porters would strike against a household tax, so I would rather put less silver in the penny."
+> "As things are, I would put less silver in the penny. The porters would strike against a household tax."
 >
 > "That is how the Treasury will vote. If the guild wants it to vote another way, the Council is the place to argue."
 
@@ -389,7 +389,7 @@ Week 72, the week of the vote.
 
 > The Council meets at the end of the week to vote on the Crown's Answer. Lobbying has closed.
 >
-> How the seats stand: The Treasury, 3 seats, for the household tax; The lender, 2 seats, for selling; Ostrander's, 2 seats, for selling; The Lower Town, 2 seats, for stopping payment.
+> How the seats stand: The Treasury, 3 seats, for the household tax; the lender, 2 seats, for selling; Ostrander's, 2 seats, for selling; the Lower Town, 2 seats, for stopping payment.
 >
 > The count: selling 4, the household tax 3, stopping payment 2. As things stand, selling wins.
 >
@@ -410,7 +410,7 @@ Week 72, the week of the vote.
 
 > The Council meets at the end of the week to vote on the Crown's Answer. Lobbying has closed.
 >
-> How the seats stand: The Treasury, 3 seats, for the household tax; The lender, 2 seats, for selling; Ostrander's, 2 seats, for selling; The Lower Town, 2 seats, for stopping payment.
+> How the seats stand: The Treasury, 3 seats, for the household tax; the lender, 2 seats, for selling; Ostrander's, 2 seats, for selling; the Lower Town, 2 seats, for stopping payment.
 >
 > The count: selling 4, the household tax 3, stopping payment 2. As things stand, selling wins.
 >
@@ -431,7 +431,7 @@ Week 72, the week of the vote.
 
 > The Council meets at the end of the week to vote on the Crown's Answer. Lobbying has closed.
 >
-> How the seats stand: The Treasury, 3 seats, for selling; The lender, 2 seats, for selling; The Lower Town, 2 seats, for stopping payment; The Fourteen, 2 seats, for stopping payment.
+> How the seats stand: The Treasury, 3 seats, for selling; the lender, 2 seats, for selling; the Lower Town, 2 seats, for stopping payment; the Fourteen, 2 seats, for stopping payment.
 >
 > The count: selling 5, stopping payment 4. As things stand, selling wins.
 >
@@ -450,7 +450,7 @@ Week 72, the week of the vote.
 
 > The Council meets at the end of the week to vote on the Crown's Answer. Lobbying has closed.
 >
-> How the seats stand: The Treasury, 3 seats, for the household tax; The lender, 2 seats, for selling; Ostrander's, 2 seats, for selling; The Lower Town, 2 seats, for stopping payment.
+> How the seats stand: The Treasury, 3 seats, for the household tax; the lender, 2 seats, for selling; Ostrander's, 2 seats, for selling; the Lower Town, 2 seats, for stopping payment.
 >
 > The count: selling 4, the household tax 3, stopping payment 2. As things stand, selling wins.
 >
@@ -469,7 +469,7 @@ Week 72, the week of the vote.
 
 > The Council meets at the end of the week to vote on the Crown's Answer. Lobbying has closed.
 >
-> How the seats stand: The Treasury, 3 seats, for the household tax; The lender, 2 seats, for selling; Ostrander's, 2 seats, for selling; The Lower Town, 2 seats, for stopping payment.
+> How the seats stand: The Treasury, 3 seats, for the household tax; the lender, 2 seats, for selling; Ostrander's, 2 seats, for selling; the Lower Town, 2 seats, for stopping payment.
 >
 > The count: selling 4, the household tax 3, stopping payment 2. As things stand, selling wins.
 >
@@ -490,7 +490,7 @@ Week 72, the week of the vote.
 
 > The Council meets at the end of the week to vote on the Crown's Answer. Lobbying has closed.
 >
-> How the seats stand: The Treasury, 3 seats, for the household tax; The lender, 2 seats, for selling; Ostrander's, 2 seats, for selling; The Lower Town, 2 seats, for thinner pennies.
+> How the seats stand: The Treasury, 3 seats, for the household tax; the lender, 2 seats, for selling; Ostrander's, 2 seats, for selling; the Lower Town, 2 seats, for thinner pennies.
 >
 > The count: selling 4, the household tax 3, thinner pennies 2. As things stand, selling wins.
 >
@@ -507,9 +507,9 @@ Week 72, the week of the vote.
 
 ### The Fourteen's Seat Money (`seat_silver`)
 
-> Lady Aske is buying Ostrander's two Council seats for the Fourteen. Carry the families' silver from Drover's Road to Ostrander's office on Quay Street. The families who back Lord Ferrers want that money spent on the bank's patience instead.
+> Lady Aske is buying Ostrander's two Council seats for the Fourteen. Carry the families' silver from Drover's Road to Ostrander's office on Quay Street. The families who back Lord Ferrers want that money paid to the bank to keep their castles instead.
 
-Threat 4, drovers, pays 80 silver. Steps: *Loading the Silver* (Load the silver without anyone on the farm talking about it.); *The Road to Varrow* (Bring the carts down Drover's Road. Lord Ferrers' people know the date.); *Quay Street* (Hand the silver over at Ostrander's office and get the seats written in the Council's book.).
+Threat 4, drovers, pays 80 silver. Steps: *Loading the Silver* (Load the silver without anyone on Drover's Road talking about it.); *The Road to Varrow* (Bring the carts down Drover's Road. Lord Ferrers' people know the date and may try to stop them.); *Quay Street* (Hand the silver over at Ostrander's office and get the seats written in the Council's book.).
 
 - Done: `seats_bought`: Ostrander's two Council seats pass to the Fourteen, Fourteen +12, Ostrander's −10, Aske +15. Failed: `seat_silver_lost`: Fourteen −6, Aske −10. Never sent: `seat_silver_lost`, Fourteen −6, Aske −10, and the player reads **The seat money stayed on Drover's Road.** The families' silver stayed on Drover's Road. Ostrander's keeps its two Council seats.
 
@@ -531,7 +531,7 @@ The dispatch the guild reads when the Council posts the Crown's Answer. This sam
 >
 > The Treasury, 3 seats: for thinner pennies. Why: the guild advised Fenn, and he took the advice.
 >
-> The lender, 2 seats: for selling. Why: Coster promised these votes to the bank, and the guild left it alone.
+> The lender, 2 seats: for selling. Why: Coster promised these votes to the bank, so lobbying can't move them.
 >
 > Ostrander's, 2 seats: for selling. Why: the bank votes only to sell.
 >

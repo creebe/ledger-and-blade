@@ -178,7 +178,7 @@ describe('act2-3: 38 The Fourteen Split', () => {
     expect(labels('fourteen_split', s)).toEqual(["We'll vouch for you.", 'No.']);
     choose('fourteen_split', s, "We'll vouch for you.");
     expect(s.flags.fourteen_ferrers).toBe(true);
-    expect(CODEX_BY_ID.ferrers.source(s)).toMatch(/Lady Aske would not/);
+    expect(CODEX_BY_ID.ferrers.source(s)).toMatch(/in Lady Aske's place/);
   });
 
   it('the seat money moves the seats on success, and costs Aske on failure or expiry', () => {
@@ -502,7 +502,7 @@ describe('act2-3: 44 The Crown\'s Answer, the braid\'s moves', () => {
   it('shows the count and who is in the gallery', () => {
     const s = vote(['salts_delivered', 'dagny_friend'], 'debase');
     const text = textOf('answer_vote', s);
-    expect(text).toMatch(/How the seats stand: The Treasury, 3 seats, for thinner pennies; The lender, 2 seats, for selling/);
+    expect(text).toMatch(/How the seats stand: The Treasury, 3 seats, for thinner pennies; the lender, 2 seats, for selling/);
     expect(text).toMatch(/The count: selling 4, thinner pennies 3, stopping payment 2\. As things stand, selling wins\./);
     expect(text).toMatch(/Sister Brune of Saint Oda's is in the gallery/);
     expect(text).toMatch(/Dagny Fell is in the gallery/);

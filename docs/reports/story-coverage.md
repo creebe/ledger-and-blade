@@ -272,7 +272,7 @@ Every conversation node in every story beat was reached.
 | penny_proof | 8% | Kept Mirela Dask's proof that the Treasury's new pennies are already light. |
 | first_call_refused | 3% | Refused the bank's first call on the guild's time after the bank paid 200 silver of the loan for it. |
 | seat_silver_lost | 5% | The Fourteen's seat money was lost on the road, or never sent: the bank keeps its two Council seats. |
-| fourteen_ferrers | 18% | Backed Lord Ferrers: the Fourteen pay the bank for time on their castles instead of buying its seats. |
+| fourteen_ferrers | 18% | Backed Lord Ferrers: the Fourteen pay the bank each year to keep their castles instead of buying its seats. |
 | fourteen_out | 18% | Stayed out of the Fourteen's quarrel over the bank's seats. |
 | strike_out | 17% | Stayed out of the porters' strike when Dagny asked the guild onto the picket. |
 | gallery_porters | 0% | At the vote on the Crown's Answer, Dagny's porters filled the gallery: the Lower Town voted the guild's way. |
