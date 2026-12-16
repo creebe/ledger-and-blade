@@ -166,8 +166,8 @@ export const DECREES: DecreeDef[] = [
     text: 'Porters and tradesmen who stop work together can be fined or jailed.',
     effects: ['Strikes are unlawful while it is in force: a guild that joins one draws more Heat.', 'Unrest +4 at once.'],
     positions: { exchequer: 1, weighhouse: 1, ostranders: 1, lowertown: -1, fourteen: 0, oda: -1 },
-    // the strike it is about arrives in act2-3 (The Porters Stop Work); until then it stays off the agenda
-    available: () => false,
+    // it is about the porters' strike (The Porters Stop Work, weeks 58–64): on the agenda in year two until the strike has happened
+    available: (s) => s.week >= LATER_YEARS_FROM && s.week < ANSWER_SETTLED_FROM && s.eventWeeks?.dagny_strike === undefined,
     weight: (s) => 0.4 + s.clocks.unrest / 80,
     once: { unrest: 4 },
   },

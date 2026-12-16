@@ -16,6 +16,7 @@ import { addStoryContract } from '../economy/board';
 import { applyContractEffect, earn, spend } from '../core/effects';
 import { createMember } from '../people/members';
 import { moveSeats, seatsOf } from '../politics/council';
+import { braidMove, syncAnswerSeats } from '../politics/answer';
 import { FACTIONS } from '../data/factions';
 
 function memberOf(state: GameState, ev: { memberId?: string }): Member | undefined {
@@ -79,6 +80,12 @@ export function triggerEvents(state: GameState) {
   if (broughtHome && (state.goods?.colours ?? 0) > 0 && state.eventWeeks.ninth_colours === undefined && state.flags.ninth_active && feudStage(state, 'ninth') < 2 && npcsAvailable(state, colours)) {
     state.eventWeeks.ninth_colours = state.week;
     state.pendingEvents.push(instantiate(state, colours));
+  }
+  // the Crown's Answer (the act's braid): the week of the vote, outside the one-beat-a-week rule, so it can't slip past the vote
+  const q = state.council.question;
+  if (q && state.week === q.voteWeek && state.eventWeeks.answer_vote === undefined) {
+    state.eventWeeks.answer_vote = state.week;
+    state.pendingEvents.push(instantiate(state, EVENT_DEFS.answer_vote));
   }
   // story beats: each fires once, somewhere inside its window. At most one a week.
   // Main beats come first, in window order; minor beats (the backers' threads)
@@ -240,7 +247,11 @@ export function applyEventEffect(state: GameState, e: EventEffect, ev: GameEvent
   if (e.rivalAggression) rival.aggression = clamp(rival.aggression + e.rivalAggression, 0, 1);
   if (e.feud) raiseFeud(state, e.rival ?? 'hobbs', e.feud);
   if (e.unflag) delete state.flags[e.unflag];
-  if (e.seat && moveSeats(state, e.seat.from, e.seat.to, e.seat.n)) lines.push(`${e.seat.to === 'guild' ? 'The guild' : e.seat.to === 'vacant' ? 'Empty seats' : FACTIONS[e.seat.to].name} now ${e.seat.to === 'vacant' ? 'make up' : 'holds'} ${seatsOf(state, e.seat.to)} of the nine Council seats.`);
+  if (e.seat && moveSeats(state, e.seat.from, e.seat.to, e.seat.n)) {
+    syncAnswerSeats(state);
+    lines.push(`${e.seat.to === 'guild' ? 'The guild' : e.seat.to === 'vacant' ? 'Empty seats' : FACTIONS[e.seat.to].name} now ${e.seat.to === 'vacant' ? 'make up' : 'holds'} ${seatsOf(state, e.seat.to)} of the nine Council seats.`);
+  }
+  if (e.answerMove) braidMove(state, e.answerMove.holder, e.answerMove.to, lines);
   for (const f of e.flags ?? []) {
     state.flags[f] = true;
     if (f === 'ninth_active') state.rivals.ninth.active = true;

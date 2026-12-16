@@ -95,7 +95,7 @@ const FENN_NUMBERS: EventDef = {
 // ---------------------------------------------------------------------------
 
 const FIRST_LOOK = "Vorn will show the guild anything the bank sells before anyone else sees it.";
-const BROKEN = "If you back any other answer at the Council, the promise breaks: Ostrander's −20, Vorn −30.";
+const BROKEN = "If you back any other answer at the Council, or none, the promise breaks: Ostrander's −25, Vorn −30.";
 const EXPOSED = "The lender's two seats will start undecided on the Crown's Answer instead of voting to sell.";
 const EXPOSED_TEXT = "You tell the Council's aldermen what Vorn said. The lender's aldermen say they will want to see the bank's terms for the next treaty before they vote to sell it anything. Vorn writes it down in her small book.";
 
@@ -346,14 +346,14 @@ const ORME_VOTES: EventDef = {
     s.flags.orme_refused || s.flags.orme_job_refused
       ? {
           label: 'Done.',
-          detail: "−150 silver. The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny.",
+          detail: "−150 silver. The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny. Before they vote to stop paying the bank, the guild still has to lobby them once.",
           requires: { crowns: 150 },
           effects: { crowns: -150, flag: 'orme_votes_bought' },
           resultText: 'Orme puts the silver in his purse. "The aldermen will vote your way."',
         }
       : {
           label: 'Done.',
-          detail: "The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny. In the spring of the guild's third year, it carries the wool merchants' convoy to Harrowmere. Losing that convoy will cost standing with the lender.",
+          detail: "The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny. Before they vote to stop paying the bank, the guild still has to lobby them once. In the spring of the guild's third year, it carries the wool merchants' convoy to Harrowmere. Losing that convoy will cost standing with the lender.",
           effects: { flag: 'orme_votes_bought' },
           resultText: '"Good," Orme says. "Now you owe me a convoy."',
         },

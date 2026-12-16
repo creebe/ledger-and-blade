@@ -7,6 +7,7 @@ import { addDispatch, clamp } from '../core/util';
 import { REWARD_SCALE } from '../core/tuning';
 import { season } from '../core/calendar';
 import { applyContractEffect } from '../core/effects';
+import { applyStoryOutcome } from '../story/outcomes';
 import type { ContractExpedition, ExpLength, SiteId } from '../expeditions/types';
 import { MONSTERS, SITES } from '../expeditions/data/content';
 import { bossBeaten, bossBusy } from '../expeditions/bosses';
@@ -20,9 +21,18 @@ export function expeditionFor(t: ContractTemplate, regionId: string, threat: num
   return { site, length: t.expedition?.length ?? length, goal: t.expedition?.goal ?? { kind: 'complete' } };
 }
 
+/** The two weeks after the guild joins the porters' strike (The Porters Stop Work): its people are on the picket. */
+export function onPicket(s: GameState): boolean {
+  const w = s.eventWeeks?.dagny_strike;
+  return !!s.flags.strike_joined && w !== undefined && s.week > w && s.week <= w + 2;
+}
+/** Work in the city itself, which stops while the guild's people are on the picket. */
+const cityWork = (t: ContractTemplate) => t.regions.every((r) => r === 'varrow');
+
 function eligibleTemplates(state: GameState): ContractTemplate[] {
   return CONTRACT_TEMPLATES.filter((t) => {
     if (t.story || t.weight <= 0) return false;
+    if (onPicket(state) && cityWork(t)) return false;
     if (t.requiresFlag && !state.flags[t.requiresFlag]) return false;
     // a site's boss is beaten once
     if (t.expedition?.goal?.kind === 'kill' && t.expedition.site && MONSTERS[t.expedition.goal.monster].boss) {
@@ -146,10 +156,13 @@ export function refreshBoard(state: GameState) {
     applyContractEffect(state, c.onFailure, lines);
     const t = TEMPLATE_BY_ID[c.templateId];
     for (const f of t?.expireFlags ?? []) state.flags[f] = true;
+    applyStoryOutcome(state, t, false, lines);
     if (t?.expire) addDispatch(state, 'story', t.expire.title, [t.expire.text, ...lines]);
     else addDispatch(state, 'story', `"${c.title}" was left undone`, lines);
   }
   state.board = state.board.filter((c) => c.expiresWeek >= state.week);
+  // while the guild's people are on the picket, city work comes off the board
+  if (onPicket(state)) state.board = state.board.filter((c) => c.story || c.op || !TEMPLATE_BY_ID[c.templateId] || !cityWork(TEMPLATE_BY_ID[c.templateId]));
   const target = 4 + (state.renown >= 15 ? 1 : 0);
   let guard = 0;
   while (state.board.filter((c) => !c.story && !c.op).length < target && guard++ < 10) {

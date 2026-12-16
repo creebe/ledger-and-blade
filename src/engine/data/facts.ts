@@ -145,6 +145,16 @@ export const FACTS = {
   coop_fund_refused: "Asked the co-op to call off its strike fund.",
   penny_proof: "Kept Mirela Dask's proof that the Treasury's new pennies are already light.",
   first_call_refused: "Refused the bank's first call on the guild's time after the bank paid 200 silver of the loan for it.",
+  // Act II, part B: the Council (act2-3; docs/design/ARC.md §1.7)
+  seat_silver_lost: "The Fourteen's seat money was lost on the road, or never sent: the bank keeps its two Council seats.",
+  fourteen_ferrers: "Backed Lord Ferrers: the Fourteen pay the bank for time on their castles instead of buying its seats.",
+  fourteen_out: "Stayed out of the Fourteen's quarrel over the bank's seats.",
+  strike_out: "Stayed out of the porters' strike when Dagny asked the guild onto the picket.",
+  gallery_porters: "At the vote on the Crown's Answer, Dagny's porters filled the gallery: the Lower Town voted the guild's way.",
+  brune_spoke: "At the vote on the Crown's Answer, Sister Brune spoke against selling the realm to a lender: the lender's seats didn't vote.",
+  aske_spoke: "At the vote on the Crown's Answer, Lady Aske spoke for the families: the Fourteen voted the guild's way.",
+  vorn_words_read: "At the vote on the Crown's Answer, the guild read what Vorn said about the next treaty into the record: Ostrander's seats didn't vote.",
+  aldermen_paid: "At the vote on the Crown's Answer, the guild paid the lender's aldermen 300 silver to vote its way.",
 } as const;
 
 /**
@@ -153,13 +163,7 @@ export const FACTS = {
  * story checker's horizon. The checker doesn't count them as unused; each PR that adds a
  * scene setting one removes it from here (tests/story.test.ts holds the list honest).
  */
-export const PENDING_FACTS = [
-  'fenn_heard',
-  'advice_sell', 'advice_tax', 'advice_debase', 'advice_default', 'advice_none',
-  'seats_bought', 'seat_audit_passed', 'coster_ruined', 'coster_owned', 'coster_left',
-  'strike_joined', 'strike_broken', 'vorn_promise_broken',
-  'answer_sell', 'answer_tax', 'answer_debase', 'answer_default', 'answer_guild_won', 'answer_guild_lost',
-] as const satisfies readonly (keyof typeof FACTS)[];
+export const PENDING_FACTS: readonly FactId[] = [];
 
 export type FactId = keyof typeof FACTS;
 
@@ -204,7 +208,7 @@ export const EXCLUSIVE_FACTS: FactId[][] = [
   ['college_bond', 'college_spoke', 'college_amos_fined'],
   ['advice_sell', 'advice_tax', 'advice_debase', 'advice_default', 'advice_none'],
   ['coster_ruined', 'coster_owned', 'coster_left'],
-  ['strike_joined', 'strike_broken'],
+  ['strike_joined', 'strike_broken', 'strike_out'],
   ['answer_sell', 'answer_tax', 'answer_debase', 'answer_default'],
   ['answer_guild_won', 'answer_guild_lost'],
   ['count_done', 'count_failed'],
@@ -216,9 +220,13 @@ export const EXCLUSIVE_FACTS: FactId[][] = [
   ['penny_proof', 'penny_sold_fenn'],
   ['vorn_silence', 'first_call_refused'],
   ['vorn_carry', 'first_call_refused'],
+  ['seats_bought', 'seat_silver_lost'],
+  ['seats_bought', 'fourteen_ferrers'],
+  ['seat_silver_lost', 'fourteen_ferrers', 'fourteen_out'],
+  ['gallery_porters', 'brune_spoke', 'aske_spoke', 'vorn_words_read', 'aldermen_paid'],
 ];
 
-export type NpcId = 'vorn' | 'fenn' | 'marta' | 'isbet' | 'dagny' | 'coster' | 'brune' | 'aske' | 'pask' | 'mayne' | 'plaice' | 'jory' | 'wren';
+export type NpcId = 'vorn' | 'fenn' | 'marta' | 'isbet' | 'dagny' | 'coster' | 'brune' | 'aske' | 'pask' | 'mayne' | 'plaice' | 'jory' | 'wren' | 'ferrers';
 export type NpcStatus = 'alive' | 'dead' | 'gone';
 
 export const NPCS: Record<NpcId, { name: string; role: string; faction: string }> = {
@@ -234,6 +242,7 @@ export const NPCS: Record<NpcId, { name: string; role: string; faction: string }
   mayne: { name: 'Captain Rufus Mayne', role: 'Commands the Ninth. He was a sergeant at Cassel Ford. He is always recruiting.', faction: 'ninth' },
   plaice: { name: 'Master Assayer Corwin Plaice', role: 'Runs the Assay Office. He enforces the licensing rules clause by clause.', faction: 'assay' },
   wren: { name: 'Wren Hobb', role: "Marta's younger daughter. She deals with the families Hobb & Daughters collect from. She gives them time to pay.", faction: 'hobbs' },
+  ferrers: { name: 'Lord Simon Ferrers', role: 'Leads the families of the Fourteen who would rather pay the bank than lose their land.', faction: 'fourteen' },
   jory: { name: 'Jory Abbot', role: 'The hall\'s clerk. He came with the building and has kept its books through three guildmasters.', faction: 'guild' },
 };
 

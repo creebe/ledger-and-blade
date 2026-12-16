@@ -222,7 +222,7 @@ describe("act2-2: scene 32, The Next Treaty, and the bank's first call", () => {
     let cs = choicesOf('vorn_treaty', s);
     expect(cs.map((c) => c.effects.flag)).toEqual(['vorn_carry', 'vorn_declined']);
     expect(cs[0].effects.crowns).toBe(100);
-    expect(cs[0].detail).toMatch(/promise breaks: Ostrander's −20, Vorn −30/);
+    expect(cs[0].detail).toMatch(/promise breaks: Ostrander's −25, Vorn −30/);
     s.flags.bank_paid_loan = true;
     cs = choicesOf('vorn_treaty', s);
     expect(cs[0].effects.crowns ?? 0).toBe(0);

@@ -113,6 +113,33 @@ export function answerSetup(s: GameState): Pick<AnswerQuestion, 'positions' | 'l
 }
 
 /**
+ * Seats changed hands while the Answer is posted (the Fourteen's seat money can come home after
+ * week 67). A holder that lost its seats leaves the count; one that gained them takes its starting place.
+ */
+export function syncAnswerSeats(s: GameState) {
+  const q = s.council.question;
+  if (!q) return;
+  const setup = answerSetup(s);
+  for (const h of Object.keys(q.positions) as FactionId[]) {
+    if (seatsOf(s, h)) continue;
+    delete q.positions[h];
+    delete q.base[h];
+    delete q.locks[h];
+    delete q.steps[h];
+  }
+  for (const h of seatedFactions(s)) {
+    if (h in q.positions) continue;
+    q.positions[h] = setup.positions[h] ?? 'none';
+    q.base[h] = q.positions[h];
+    if (setup.locks[h]) q.locks[h] = setup.locks[h];
+    if (setup.follows.includes(h)) q.follows.push(h);
+    if (setup.fixed.includes(h)) q.fixed.push(h);
+  }
+  q.follows = q.follows.filter((h) => seatsOf(s, h));
+  q.fixed = q.fixed.filter((h) => seatsOf(s, h));
+}
+
+/**
  * Whether the Answer is posted when an agenda is due. Normally week 67; a save that was
  * already past week 67 when the Answer came into the game gets it at its next agenda.
  */
@@ -134,11 +161,21 @@ export function postAnswer(s: GameState) {
   ]);
 }
 
+/**
+ * Whether a holder that follows the guild votes for its declared answer without lobbying. The lender
+ * holds Crown paper too: even when Orme or Coster bring its seats to the guild's side, it needs one
+ * lobby step before it votes to stop paying the bank (act2-3; DECISIONS.md).
+ */
+function followsGuild(q: AnswerQuestion, h: FactionId) {
+  if (!q.player || !q.follows.includes(h) || q.locks[h]?.includes(q.player)) return false;
+  return !(h === 'weighhouse' && q.player === 'default');
+}
+
 /** How a holder votes on the Answer right now. */
 export function answerVote(s: GameState, h: SeatHolder, q: AnswerQuestion | undefined = s.council.question): AnswerPos {
   if (!q || h === 'vacant') return 'abstain';
   if (h === 'guild') return q.player ?? 'none';
-  if (q.player && q.follows.includes(h) && !q.locks[h]?.includes(q.player)) return q.player;
+  if (q.player && followsGuild(q, h)) return q.player;
   return q.positions[h] ?? 'none';
 }
 
@@ -162,10 +199,28 @@ export function answerTally(s: GameState, q: AnswerQuestion | undefined = s.coun
   return { counts, undecided, abstaining, winner, tied: tied.length > 1 };
 }
 
+/**
+ * The count as it would stand if the Answer were posted now, with some facts added and the guild
+ * backing `player` (scene 42's advice). Pure: the state is not changed.
+ */
+export function previewAnswer(s: GameState, extra: Partial<GameState['flags']>, player?: AnswerId) {
+  const t: GameState = { ...s, flags: { ...s.flags, ...extra } };
+  const setup = answerSetup(t);
+  const q: AnswerQuestion = { id: 'answer', options: [...ANSWER_IDS], ...setup, base: { ...setup.positions }, steps: {}, voteWeek: ANSWER_VOTE_WEEK, player };
+  return answerTally(t, q);
+}
+
+/** The seats for each answer, in words: "selling 4, stopping payment 2". */
+export function countWords(counts: Record<AnswerId, number>) {
+  return ANSWER_IDS.filter((a) => counts[a] > 0).map((a) => `${ANSWER_SHORT[a]} ${counts[a]}`).join(', ');
+}
+/** Short names for the four answers, for counts and detail lines. */
+export const ANSWER_SHORT: Record<AnswerId, string> = { sell: 'selling', tax: 'the household tax', debase: 'thinner pennies', default: 'stopping payment' };
+
 /** Lobby steps a holder needs to move to the guild's answer. */
 export function stepsNeeded(s: GameState, h: FactionId) {
   // the lender holds Crown paper too: it takes two steps to vote to stop paying the bank
-  if (h === 'weighhouse') return s.council.question?.player === 'default' ? 2 : 1;
+  if (h === 'weighhouse') return s.council.question?.player !== 'default' ? 1 : s.council.question.follows.includes('weighhouse') ? 1 : 2;
   if (h !== 'exchequer') return 1;
   return s.flags.fenn_ally ? 1 : s.flags.fenn_heard ? 2 : 3;
 }
@@ -199,6 +254,16 @@ export function canLobbyAnswer(s: GameState, h: FactionId): string | undefined {
   return undefined;
 }
 
+/** What breaking the promise to Vorn (scene 32) costs with Ostrander's: −25 (act2-3; it was −20, which +100 silver more than paid for). */
+export const VORN_PROMISE_COST = -25;
+
+/** The guild promised Vorn the sale and then backed another answer, or none at all. */
+export function breakVornPromise(s: GameState) {
+  s.flags.vorn_promise_broken = true;
+  applyStanding(s, 'ostranders', VORN_PROMISE_COST);
+  s.npcs.vorn.attitude = Math.max(-100, s.npcs.vorn.attitude - 30);
+}
+
 /** Declare (or change) the answer the guild backs. Changing it starts every holder's steps from zero. */
 export function declareAnswer(s: GameState, a: AnswerId): string | undefined {
   const q = s.council.question;
@@ -210,10 +275,8 @@ export function declareAnswer(s: GameState, a: AnswerId): string | undefined {
   track(s, 'stance');
   // a promise to Vorn (scene 32) to argue for the sale
   if (s.flags.vorn_carry && a !== 'sell' && !s.flags.vorn_promise_broken) {
-    s.flags.vorn_promise_broken = true;
-    applyStanding(s, 'ostranders', -20);
-    s.npcs.vorn.attitude = Math.max(-100, s.npcs.vorn.attitude - 30);
-    addDispatch(s, 'politics', 'Vorn hears what the guild backs', ["The guild promised Vorn it would argue for the sale. Ostrander's standing −20."]);
+    breakVornPromise(s);
+    addDispatch(s, 'politics', 'Vorn hears what the guild backs', [`The guild promised Vorn it would argue for the sale. Ostrander's standing ${VORN_PROMISE_COST}.`]);
   }
   return undefined;
 }
@@ -266,6 +329,31 @@ export function answerRivalLobbying(s: GameState) {
   }
 }
 
+/**
+ * The braid's last move on the day of the vote (scene 44, The Crown's Answer): a seat-holder votes for
+ * the guild's declared answer, or doesn't vote at all. Lobbying has closed, so nothing moves it after.
+ */
+export function braidMove(s: GameState, h: FactionId, to: 'guild' | 'abstain', lines: string[]) {
+  const q = s.council.question;
+  if (!q || !seatsOf(s, h)) return;
+  if (to === 'guild') {
+    if (!q.player || q.locks[h]?.includes(q.player)) return;
+    q.positions[h] = q.player;
+  } else q.positions[h] = 'abstain';
+  q.follows = q.follows.filter((x) => x !== h);
+  if (!q.fixed.includes(h)) q.fixed.push(h);
+  lines.push(to === 'abstain' ? `${FACTIONS[h].name} won't vote on the Crown's Answer.` : `${FACTIONS[h].name} will vote to ${ANSWERS[q.player!].label.toLowerCase()}.`);
+}
+
+/** The count if one holder made the braid's move: for the scene's detail lines. Pure. */
+export function previewMove(s: GameState, h: FactionId, to: 'guild' | 'abstain') {
+  const q = s.council.question;
+  if (!q) return undefined;
+  const c: AnswerQuestion = { ...q, positions: { ...q.positions }, follows: q.follows.filter((x) => x !== h) };
+  c.positions[h] = to === 'abstain' ? 'abstain' : q.player;
+  return answerTally(s, c);
+}
+
 /** The vote at the end of week 72. Sets the answer's fact, applies its effects and clears the question. */
 export function resolveAnswer(s: GameState) {
   const q = s.council.question;
@@ -286,6 +374,11 @@ export function resolveAnswer(s: GameState) {
   lines.push(...def.effects.filter((e) => !e.includes('seats goes to')));
   const ended = endReplacedDecrees(s);
   if (ended.length) lines.push(`The Answer replaces ${ended.join(' and ')}, which ${ended.length > 1 ? 'end' : 'ends'} now.`);
+  // a promise to argue for the sale is also broken by backing nothing (act2-3)
+  if (s.flags.vorn_carry && !s.flags.vorn_promise_broken && !q.player) {
+    breakVornPromise(s);
+    lines.push(`The guild promised Vorn it would argue for the sale and backed no answer. Ostrander's standing ${VORN_PROMISE_COST}.`);
+  }
   if (q.player) {
     const won = q.player === a;
     s.flags[won ? 'answer_guild_won' : 'answer_guild_lost'] = true;

@@ -1,8 +1,12 @@
-import type { FactId, ContractEffect, FactionId, MaterialId, PhaseDef, Season, TagId } from '../core/types';
+import type { FactId, ContractEffect, EventEffect, FactionId, MaterialId, PhaseDef, Season, TagId } from '../core/types';
+
+/** A story contract's outcome beyond its own effects: seats changing hands and characters' attitudes. */
+export type StoryOutcome = Pick<EventEffect, 'seat' | 'npcs'>;
 import type { ContractExpedition } from '../expeditions/types';
 import { SITE_CONTRACTS } from './contracts-sites';
 import { BACKER_CONTRACTS } from './backer-scenes';
 import { ACT2_CONTRACTS } from './act2-scenes';
+import { ACT2_COUNCIL_CONTRACTS } from './act2-council';
 
 export interface ContractTemplate {
   id: string;
@@ -32,6 +36,9 @@ export interface ContractTemplate {
   successFlag?: FactId;
   failFlag?: FactId;
   expireFlags?: FactId[]; // set if the contract is accepted but never sent
+  /** story contracts: what else the outcome changes that a contract's own effects can't (Council seats, characters' attitudes). The failure side also applies on expiry */
+  successStory?: StoryOutcome;
+  failStory?: StoryOutcome;
   expire?: { title: string; text: string };
   // where the expedition goes, how far and what for. Unset parts come from the region and threat
   expedition?: Partial<ContractExpedition>;
@@ -215,6 +222,7 @@ export const CONTRACT_TEMPLATES: ContractTemplate[] = [
   ...SITE_CONTRACTS,
   ...BACKER_CONTRACTS,
   ...ACT2_CONTRACTS,
+  ...ACT2_COUNCIL_CONTRACTS,
   {
     id: 'wolf_cull',
     type: 'Hunt',
