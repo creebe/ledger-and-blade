@@ -251,7 +251,7 @@ describe('act2-2: scene 33, Marta Asks a Question, and Wren Hobb', () => {
   it('with Isbet dead, Marta only tells the guild Wren will run the firm', () => {
     const s = fresh();
     s.npcs.isbet.status = 'dead';
-    expect(textOf('marta_succession', s)).toMatch(/Isbet is dead/);
+    expect(textOf('marta_succession', s)).toMatch(/Your people killed Isbet/);
     const cs = choicesOf('marta_succession', s);
     expect(cs.map((c) => c.label)).toEqual(['Continue']);
     expect(cs[0].effects.flag).toBe('heir_wren');

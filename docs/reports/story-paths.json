@@ -43274,7 +43274,7 @@
      "id": "vets_muster",
      "title": "The Old Soldiers Offer to Fight",
      "kind": "story",
-     "file": "src/engine/data/act2-scenes.ts:269",
+     "file": "src/engine/data/act2-scenes.ts:271",
      "trigger": [
       "Weeks 40–56",
       "after The Old Soldiers' Half Year (`vets_year`), The Crown Can't Pay (`fenn_numbers`)",
@@ -43320,7 +43320,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 296
+             "line": 298
             }
            ]
           }
@@ -43349,7 +43349,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 303
+             "line": 305
             }
            ]
           }
@@ -43389,7 +43389,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 296
+             "line": 298
             }
            ]
           }
@@ -43418,7 +43418,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 303
+             "line": 305
             }
            ]
           }
@@ -43458,7 +43458,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 289
+             "line": 291
             }
            ]
           }
@@ -43487,7 +43487,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 303
+             "line": 305
             }
            ]
           }
@@ -43527,7 +43527,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 289
+             "line": 291
             }
            ]
           }
@@ -43556,7 +43556,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 303
+             "line": 305
             }
            ]
           }
@@ -43596,7 +43596,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 296
+             "line": 298
             }
            ]
           }
@@ -43625,7 +43625,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 303
+             "line": 305
             }
            ]
           }
@@ -43665,7 +43665,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 289
+             "line": 291
             }
            ]
           }
@@ -43694,7 +43694,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 303
+             "line": 305
             }
            ]
           }
@@ -43734,7 +43734,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 296
+             "line": 298
             }
            ]
           }
@@ -43763,7 +43763,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 303
+             "line": 305
             }
            ]
           }
@@ -43803,7 +43803,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 289
+             "line": 291
             }
            ]
           }
@@ -43832,7 +43832,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 303
+             "line": 305
             }
            ]
           }
@@ -43858,7 +43858,7 @@
      "id": "orme_votes",
      "title": "The Lender's Votes",
      "kind": "story",
-     "file": "src/engine/data/act2-scenes.ts:312",
+     "file": "src/engine/data/act2-scenes.ts:314",
      "trigger": [
       "Weeks 40–56",
       "after The Lender's Board Meets (`orme_board`), The Crown Can't Pay (`fenn_numbers`)",
@@ -43916,7 +43916,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 341
+             "line": 343
             }
            ]
           }
@@ -43945,7 +43945,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 347
+             "line": 349
             }
            ]
           }
@@ -43984,7 +43984,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 341
+             "line": 343
             }
            ]
           }
@@ -44013,7 +44013,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 347
+             "line": 349
             }
            ]
           }
@@ -44052,7 +44052,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 341
+             "line": 343
             }
            ]
           }
@@ -44081,7 +44081,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 347
+             "line": 349
             }
            ]
           }
@@ -44122,7 +44122,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 334
+             "line": 336
             }
            ]
           }
@@ -44151,7 +44151,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 347
+             "line": 349
             }
            ]
           }
@@ -44192,7 +44192,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 334
+             "line": 336
             }
            ]
           }
@@ -44221,7 +44221,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 347
+             "line": 349
             }
            ]
           }
@@ -44262,7 +44262,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 334
+             "line": 336
             }
            ]
           }
@@ -44291,7 +44291,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 347
+             "line": 349
             }
            ]
           }
@@ -44305,7 +44305,7 @@
      "id": "coop_fund",
      "title": "The Strike Fund",
      "kind": "story",
-     "file": "src/engine/data/act2-scenes.ts:356",
+     "file": "src/engine/data/act2-scenes.ts:358",
      "trigger": [
       "Weeks 40–56",
       "after The Co-op's Meeting (`coop_meeting`), The Crown Can't Pay (`fenn_numbers`)",
@@ -44365,7 +44365,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 374
+             "line": 376
             }
            ]
           }
@@ -44394,7 +44394,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 381
+             "line": 383
             }
            ]
           }
@@ -44423,7 +44423,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 387
+             "line": 389
             }
            ]
           }
@@ -44463,7 +44463,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 374
+             "line": 376
             }
            ]
           }
@@ -44492,7 +44492,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 381
+             "line": 383
             }
            ]
           }
@@ -44521,7 +44521,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 387
+             "line": 389
             }
            ]
           }
@@ -44561,7 +44561,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 374
+             "line": 376
             }
            ]
           }
@@ -44590,7 +44590,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 381
+             "line": 383
             }
            ]
           }
@@ -44619,7 +44619,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 387
+             "line": 389
             }
            ]
           }
@@ -44633,7 +44633,7 @@
      "id": "college_penny",
      "title": "Mirela Weighs a Penny",
      "kind": "story",
-     "file": "src/engine/data/act2-scenes.ts:396",
+     "file": "src/engine/data/act2-scenes.ts:398",
      "trigger": [
       "Weeks 40–56",
       "after The Stillroom Report (`college_proof`), The Crown Can't Pay (`fenn_numbers`)",
@@ -44685,7 +44685,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 415
+             "line": 417
             }
            ]
           }
@@ -44712,7 +44712,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 429
+             "line": 431
             }
            ]
           }
@@ -44750,7 +44750,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 421
+             "line": 423
             }
            ]
           }
@@ -44777,7 +44777,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 435
+             "line": 437
             }
            ]
           }
@@ -82175,7 +82175,7 @@
      "trigger": [
       "Weeks 32–42",
       "after Half a Year (`act1_slice_end`)",
-      "when (vorn_slip or ostranders_open or bank_paid_loan)",
+      "when week <= 42 and (vorn_slip or ostranders_open or bank_paid_loan)",
       "needs alive: Factor Maelis Vorn"
      ],
      "reads": [
@@ -82759,7 +82759,7 @@
        "varies": [
         "fenn_stakes"
        ],
-       "skipped": "its trigger (((vorn_slip or ostranders_open or bank_paid_loan))) is false here",
+       "skipped": "its trigger ((week <= 42 and (vorn_slip or ostranders_open or bank_paid_loan))) is false here",
        "truncated": false,
        "outcomes": []
       }
@@ -82769,7 +82769,7 @@
      "id": "marta_succession",
      "title": "Marta Asks a Question",
      "kind": "story",
-     "file": "src/engine/data/act2-scenes.ts:204",
+     "file": "src/engine/data/act2-scenes.ts:206",
      "trigger": [
       "Weeks 36–46",
       "after Hobb & Daughters (`hobbs_arrive`)",
@@ -82815,7 +82815,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 234
+             "line": 236
             }
            ]
           }
@@ -82845,7 +82845,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 240
+             "line": 242
             }
            ]
           },
@@ -82864,7 +82864,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 254
+             "line": 256
             }
            ]
           }
@@ -82894,7 +82894,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 246
+             "line": 248
             }
            ]
           }
@@ -82934,7 +82934,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 234
+             "line": 236
             }
            ]
           }
@@ -82964,7 +82964,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 240
+             "line": 242
             }
            ]
           },
@@ -82983,7 +82983,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 254
+             "line": 256
             }
            ]
           }
@@ -83013,7 +83013,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 246
+             "line": 248
             }
            ]
           }
@@ -83053,7 +83053,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 234
+             "line": 236
             }
            ]
           }
@@ -83083,7 +83083,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 240
+             "line": 242
             }
            ]
           },
@@ -83102,7 +83102,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 254
+             "line": 256
             }
            ]
           }
@@ -83132,7 +83132,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 246
+             "line": 248
             }
            ]
           }
@@ -83172,7 +83172,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 234
+             "line": 236
             }
            ]
           }
@@ -83202,7 +83202,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 240
+             "line": 242
             }
            ]
           },
@@ -83221,7 +83221,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 254
+             "line": 256
             }
            ]
           }
@@ -83251,7 +83251,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 246
+             "line": 248
             }
            ]
           }
@@ -83291,7 +83291,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 234
+             "line": 236
             }
            ]
           }
@@ -83321,7 +83321,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 240
+             "line": 242
             }
            ]
           },
@@ -83340,7 +83340,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 254
+             "line": 256
             }
            ]
           }
@@ -83370,7 +83370,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 246
+             "line": 248
             }
            ]
           }
@@ -83410,7 +83410,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 234
+             "line": 236
             }
            ]
           }
@@ -83440,7 +83440,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 240
+             "line": 242
             }
            ]
           },
@@ -83459,7 +83459,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 254
+             "line": 256
             }
            ]
           }
@@ -83489,7 +83489,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 246
+             "line": 248
             }
            ]
           }

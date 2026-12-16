@@ -2295,7 +2295,7 @@ Story beat · src/engine/data/events.ts:443 · **When:** Weeks 9–18; after Sum
   - scene The Co-op's Meeting (`coop_meeting`) (thread: The backers)
     - choice "Leave the meeting": [IF ostranders_open]  Nan tells the room the guild has gone over to the bank.  [ELSE]  Nan tells the room the guild has forgotten that the co-op paid for its license.  [END]
   - scene The Next Treaty (`vorn_treaty`) (thread: Act II: the Crown's numbers)
-    - fires when (vorn_slip or ostranders_open or bank_paid_loan)
+    - fires when week <= 42 and (vorn_slip or ostranders_open or bank_paid_loan)
   - scene Coster's Page (`coster_page`) (thread: The lender)
     - choice "Sell it to Vorn" at `root` shown only if ostranders_open
   - scene The Bank's Gift (`brune_donation`) (thread: Saint Oda's)
@@ -4424,7 +4424,7 @@ Also set on some of these routes, read by nothing later: `vorn_q_hobbs`.
   - scene The Co-op's Meeting (`coop_meeting`) (thread: The backers)
     - choice "Leave the meeting": [IF ostranders_open]  Nan tells the room the guild has gone over to the bank.  [ELSE]  Nan tells the room the guild has forgotten that the co-op paid for its license.  [END]
   - scene The Next Treaty (`vorn_treaty`) (thread: Act II: the Crown's numbers)
-    - fires when (vorn_slip or ostranders_open or bank_paid_loan)
+    - fires when week <= 42 and (vorn_slip or ostranders_open or bank_paid_loan)
   - scene Coster's Page (`coster_page`) (thread: The lender)
     - choice "Sell it to Vorn" at `root` shown only if ostranders_open
   - scene The Bank's Gift (`brune_donation`) (thread: Saint Oda's)
@@ -4463,7 +4463,7 @@ Also set on some of these routes, read by nothing later: `vorn_q_hobbs`.
   - scene Vorn Asks About the Silver (`vorn_board`)
     - choice "Ask her straight out whether the bank wants the silver to fail" at `root` shown only if (vorn_slip or vorn_q_want)
   - scene The Next Treaty (`vorn_treaty`) (thread: Act II: the Crown's numbers)
-    - fires when (vorn_slip or ostranders_open or bank_paid_loan)
+    - fires when week <= 42 and (vorn_slip or ostranders_open or bank_paid_loan)
     - text at `root`: [IF vorn_slip]  "You know the bank wants to write the next treaty. If the Council hears that before the vote, it won't sell the bank anything. I want the Council to hear it after the vote, or never."  [ELSE]  "Next summer the Council votes on how the Crown answers the bank. The bank wants the Crown to sell what it still owns. I want your guild to argue fo…
     - text at `root`: [IF vorn_slip and fenn_stakes]  "You told Fenn already. He has kept it to himself so far."  [END]
     - text at `root`: [IF bank_paid_loan]  "The bank has already paid for your time, so there is nothing more on the table."  [IF vorn_slip]  "Two hundred silver to keep it to yourselves."  [ELSE]  "A hundred silver now."  [END]
@@ -4593,7 +4593,7 @@ Follow-up (random draw) · src/engine/data/events.ts:773 · **When:** when ostra
 
 - `bank_paid_loan` changes:
   - scene The Next Treaty (`vorn_treaty`) (thread: Act II: the Crown's numbers)
-    - fires when (vorn_slip or ostranders_open or bank_paid_loan)
+    - fires when week <= 42 and (vorn_slip or ostranders_open or bank_paid_loan)
     - text at `root`: [IF bank_paid_loan]  "The bank paid 200 silver of your loan for first call on your time," she says. "I'm calling it in."  [END]
     - text at `root`: [IF bank_paid_loan]  "The bank has already paid for your time, so there is nothing more on the table."  [IF vorn_slip]  "Two hundred silver to keep it to yourselves."  [ELSE]  "A hundred silver now."  [END]
     - choice "Agreed. We'll keep it quiet." at `root` shown only if (vorn_slip and bank_paid_loan)
@@ -10237,7 +10237,7 @@ The scene does not fire: its trigger ((backedBy('college'))) is false here. That
 
 ### 11.14 The Old Soldiers Offer to Fight (`vets_muster`)
 
-Story beat · src/engine/data/act2-scenes.ts:269 · **When:** Weeks 40–56; after The Old Soldiers' Half Year (`vets_year`), The Crown Can't Pay (`fenn_numbers`); when backedBy('veterans').
+Story beat · src/engine/data/act2-scenes.ts:271 · **When:** Weeks 40–56; after The Old Soldiers' Half Year (`vets_year`), The Crown Can't Pay (`fenn_numbers`); when backedBy('veterans').
 
 **Reads:** who backed the guild, `vets_owed`, `vets_pensions_paid`, `vets_shut`.
 
@@ -10448,7 +10448,7 @@ The scene does not fire: its trigger ((backedBy('veterans'))) is false here. Tha
 
 ### 11.15 The Lender's Votes (`orme_votes`)
 
-Story beat · src/engine/data/act2-scenes.ts:312 · **When:** Weeks 40–56; after The Lender's Board Meets (`orme_board`), The Crown Can't Pay (`fenn_numbers`); when backedBy('merchant').
+Story beat · src/engine/data/act2-scenes.ts:314 · **When:** Weeks 40–56; after The Lender's Board Meets (`orme_board`), The Crown Can't Pay (`fenn_numbers`); when backedBy('merchant').
 
 **Reads:** who backed the guild, `orme_job_refused`, `orme_refused`, `treaty_exposed`, `vorn_carry`.
 
@@ -10692,7 +10692,7 @@ Also set on some of these routes, read by nothing later: `orme_votes_bought`.
 
 ### 11.16 The Strike Fund (`coop_fund`)
 
-Story beat · src/engine/data/act2-scenes.ts:356 · **When:** Weeks 40–56; after The Co-op's Meeting (`coop_meeting`), The Crown Can't Pay (`fenn_numbers`); when backedBy('coop').
+Story beat · src/engine/data/act2-scenes.ts:358 · **When:** Weeks 40–56; after The Co-op's Meeting (`coop_meeting`), The Crown Can't Pay (`fenn_numbers`); when backedBy('coop').
 
 **Reads:** who backed the guild, `coop_paid`, `coop_snub`, `coop_stood`.
 
@@ -10825,7 +10825,7 @@ The scene does not fire: its trigger ((backedBy('coop'))) is false here. That is
 
 ### 11.17 Mirela Weighs a Penny (`college_penny`)
 
-Story beat · src/engine/data/act2-scenes.ts:396 · **When:** Weeks 40–56; after The Stillroom Report (`college_proof`), The Crown Can't Pay (`fenn_numbers`); when backedBy('college').
+Story beat · src/engine/data/act2-scenes.ts:398 · **When:** Weeks 40–56; after The Stillroom Report (`college_proof`), The Crown Can't Pay (`fenn_numbers`); when backedBy('college').
 
 **Reads:** who backed the guild, `college_tests`.
 
@@ -10994,7 +10994,7 @@ Story beat · src/engine/data/act2-scenes.ts:42 · **When:** Weeks 30–36; afte
 
 **Path 12.1A.1** · sets no fact; adds `treasury_count` · 2 routes
 
-- **You choose:** We'll count the stores for you. · _Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/root/c1`
+- **You choose:** We'll count the stores for you. · _Fenn +5. Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/root/c1`
   - **Result:** "Thank you. The keys will be at the Treasury door. Please go at night."
   - **Effects:** adds contract The Crown's Bonded Stores (`treasury_count`)
 
@@ -11009,7 +11009,7 @@ Story beat · src/engine/data/act2-scenes.ts:42 · **When:** Weeks 30–36; afte
 >
 > "I'll make up my mind before the Council votes on the Answer next summer. It depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
 
-- **You choose:** We'll count the stores for you. · _Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/lean/c1`
+- **You choose:** We'll count the stores for you. · _Fenn +5. Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/lean/c1`
   - **Result:** "Thank you. The keys will be at the Treasury door. Please go at night."
   - **Effects:** adds contract The Crown's Bonded Stores (`treasury_count`)
 
@@ -11059,7 +11059,7 @@ Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 
 **Path 12.1B.1** · sets no fact; adds `treasury_count` · 2 routes
 
-- **You choose:** We'll count the stores for you. · _Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/root/c1`
+- **You choose:** We'll count the stores for you. · _Fenn +5. Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/root/c1`
   - **Result:** "Thank you. The keys will be at the Treasury door. Please go at night."
   - **Effects:** adds contract The Crown's Bonded Stores (`treasury_count`)
 
@@ -11074,7 +11074,7 @@ Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 >
 > "I'll make up my mind before the Council votes on the Answer next summer. It depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
 
-- **You choose:** We'll count the stores for you. · _Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/lean/c1`
+- **You choose:** We'll count the stores for you. · _Fenn +5. Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/lean/c1`
   - **Result:** "Thank you. The keys will be at the Treasury door. Please go at night."
   - **Effects:** adds contract The Crown's Bonded Stores (`treasury_count`)
 
@@ -11126,7 +11126,7 @@ Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 
 **Path 12.1C.1** · sets no fact; adds `treasury_count` · 2 routes
 
-- **You choose:** We'll count the stores for you. · _Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/root/c1`
+- **You choose:** We'll count the stores for you. · _Fenn +5. Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/root/c1`
   - **Result:** "Thank you. The keys will be at the Treasury door. Please go at night."
   - **Effects:** adds contract The Crown's Bonded Stores (`treasury_count`)
 
@@ -11141,7 +11141,7 @@ Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 >
 > "I'll make up my mind before the Council votes on the Answer next summer. It depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
 
-- **You choose:** We'll count the stores for you. · _Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/lean/c1`
+- **You choose:** We'll count the stores for you. · _Fenn +5. Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/lean/c1`
   - **Result:** "Thank you. The keys will be at the Treasury door. Please go at night."
   - **Effects:** adds contract The Crown's Bonded Stores (`treasury_count`)
 
@@ -11191,7 +11191,7 @@ Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 
 **Path 12.1D.1** · sets no fact; adds `treasury_count` · 2 routes
 
-- **You choose:** We'll count the stores for you. · _Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/root/c1`
+- **You choose:** We'll count the stores for you. · _Fenn +5. Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/root/c1`
   - **Result:** "Thank you. The keys will be at the Treasury door. Please go at night."
   - **Effects:** adds contract The Crown's Bonded Stores (`treasury_count`)
 
@@ -11206,7 +11206,7 @@ Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 >
 > "I'll make up my mind before the Council votes on the Answer next summer. It depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
 
-- **You choose:** We'll count the stores for you. · _Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/lean/c1`
+- **You choose:** We'll count the stores for you. · _Fenn +5. Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/lean/c1`
   - **Result:** "Thank you. The keys will be at the Treasury door. Please go at night."
   - **Effects:** adds contract The Crown's Bonded Stores (`treasury_count`)
 
@@ -11258,7 +11258,7 @@ Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 
 **Path 12.1E.1** · sets no fact; adds `treasury_count` · 2 routes
 
-- **You choose:** We'll count the stores for you. · _Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/root/c1`
+- **You choose:** We'll count the stores for you. · _Fenn +5. Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/root/c1`
   - **Result:** "Thank you. The keys will be at the Treasury door. Please go at night."
   - **Effects:** adds contract The Crown's Bonded Stores (`treasury_count`)
 
@@ -11273,7 +11273,7 @@ Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 >
 > "I'll make up my mind before the Council votes on the Answer next summer. It depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
 
-- **You choose:** We'll count the stores for you. · _Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/lean/c1`
+- **You choose:** We'll count the stores for you. · _Fenn +5. Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/lean/c1`
   - **Result:** "Thank you. The keys will be at the Treasury door. Please go at night."
   - **Effects:** adds contract The Crown's Bonded Stores (`treasury_count`)
 
@@ -11323,7 +11323,7 @@ Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 
 **Path 12.1F.1** · sets no fact; adds `treasury_count` · 2 routes
 
-- **You choose:** We'll count the stores for you. · _Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/root/c1`
+- **You choose:** We'll count the stores for you. · _Fenn +5. Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/root/c1`
   - **Result:** "Thank you. The keys will be at the Treasury door. Please go at night."
   - **Effects:** adds contract The Crown's Bonded Stores (`treasury_count`)
 
@@ -11338,7 +11338,7 @@ Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 >
 > "I'll make up my mind before the Council votes on the Answer next summer. It depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
 
-- **You choose:** We'll count the stores for you. · _Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/lean/c1`
+- **You choose:** We'll count the stores for you. · _Fenn +5. Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3._ · `fenn_numbers/lean/c1`
   - **Result:** "Thank you. The keys will be at the Treasury door. Please go at night."
   - **Effects:** adds contract The Crown's Bonded Stores (`treasury_count`)
 
@@ -11379,7 +11379,7 @@ Also set on some of these routes, read by nothing later: `fenn_q_lean`.
 
 ### 12.2 The Next Treaty (`vorn_treaty`)
 
-Story beat · src/engine/data/act2-scenes.ts:172 · **When:** Weeks 32–42; after Half a Year (`act1_slice_end`); when (vorn_slip or ostranders_open or bank_paid_loan); needs alive: Factor Maelis Vorn.
+Story beat · src/engine/data/act2-scenes.ts:172 · **When:** Weeks 32–42; after Half a Year (`act1_slice_end`); when week <= 42 and (vorn_slip or ostranders_open or bank_paid_loan); needs alive: Factor Maelis Vorn.
 
 **Reads:** `bank_paid_loan`, `fenn_stakes`, `ostranders_open`, `vorn_slip`.
 
@@ -11529,7 +11529,7 @@ Story beat · src/engine/data/act2-scenes.ts:172 · **When:** Weeks 32–42; aft
 
 **Path 12.2E.1** · sets `vorn_carry`, `vorn_first_look` · 1 route
 
-- **You choose:** We'll argue for the sale. · _No silver: the bank already paid 200 off your loan for this. Ostrander's +10. Vorn will show the guild anything the bank sells before anyone else sees it. If you back any other answer at the Council, the promise breaks: Ostrander's −20, Vorn −30._ · `vorn_treaty/root/c7`
+- **You choose:** We'll argue for the sale. · _No silver: the bank already paid 200 off your loan for this. Ostrander's +10, Vorn +10. Vorn will show the guild anything the bank sells before anyone else sees it. If you back any other answer at the Council, the promise breaks: Ostrander's −20, Vorn −30._ · `vorn_treaty/root/c7`
   - **Result:** "Good," Vorn says. "The Council votes on the Answer in the summer. I'll expect your guild to back the sale then."
   - **Effects:** sets `vorn_carry`, `vorn_first_look`
 
@@ -11553,7 +11553,7 @@ Story beat · src/engine/data/act2-scenes.ts:172 · **When:** Weeks 32–42; aft
 
 **Path 12.2F.1** · sets `vorn_carry`, `vorn_first_look` · 1 route
 
-- **You choose:** We'll argue for the sale. · _+100 silver. Ostrander's +10. Vorn will show the guild anything the bank sells before anyone else sees it. If you back any other answer at the Council, the promise breaks: Ostrander's −20, Vorn −30._ · `vorn_treaty/root/c9`
+- **You choose:** We'll argue for the sale. · _+100 silver. Ostrander's +10, Vorn +10. Vorn will show the guild anything the bank sells before anyone else sees it. If you back any other answer at the Council, the promise breaks: Ostrander's −20, Vorn −30._ · `vorn_treaty/root/c9`
   - **Result:** "Good," Vorn says. "The Council votes on the Answer in the summer. I'll expect your guild to back the sale then."
   - **Effects:** sets `vorn_carry`, `vorn_first_look`
 
@@ -11565,7 +11565,7 @@ Story beat · src/engine/data/act2-scenes.ts:172 · **When:** Weeks 32–42; aft
 
 #### 12.2G Variant G: does not fire
 
-The scene does not fire: its trigger (((vorn_slip or ostranders_open or bank_paid_loan))) is false here. That is the case for: not `bank_paid_loan`, not `ostranders_open`, not `vorn_slip`.
+The scene does not fire: its trigger ((week <= 42 and (vorn_slip or ostranders_open or bank_paid_loan))) is false here. That is the case for: not `bank_paid_loan`, not `ostranders_open`, not `vorn_slip`.
 
 **What the facts this scene sets change later** (`vorn_treaty`):
 
@@ -11596,7 +11596,7 @@ The scene does not fire: its trigger (((vorn_slip or ostranders_open or bank_pai
 
 ### 12.3 Marta Asks a Question (`marta_succession`)
 
-Story beat · src/engine/data/act2-scenes.ts:204 · **When:** Weeks 36–46; after Hobb & Daughters (`hobbs_arrive`); when hobbs active and (hobbs stage ?? 0) < 2; needs alive: Marta Hobb.
+Story beat · src/engine/data/act2-scenes.ts:206 · **When:** Weeks 36–46; after Hobb & Daughters (`hobbs_arrive`); when hobbs active and (hobbs stage ?? 0) < 2; needs alive: Marta Hobb.
 
 **Reads:** `hobbs_share`, `isbet_betrayed`, `isbet_pact`.
 

@@ -125,7 +125,7 @@ Every conversation node in every story beat was reached.
 - **coop_fund/root**: Ask them to call it off (18) · Lend them the hall for meetings (9) · Put in 60 silver (12)
 - **college_penny/root**: Keep the proof (24) · Sell the proof to Fenn so it stays quiet (17)
 - **orme_votes/root**: Done. (19) · No. (19)
-- **vets_muster/root**: Tell them to stay home (18) · Ask them to be ready (23)
+- **vets_muster/root**: Tell them to stay home (17) · Ask them to be ready (24)
 
 ## Facts
 

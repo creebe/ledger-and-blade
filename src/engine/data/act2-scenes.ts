@@ -54,7 +54,9 @@ const FENN_NUMBERS: EventDef = {
         ? '"The payment you carried to Port Anselm bought the Crown this year," he says. "It won\'t buy us the next one."'
         : s.flags.silver_lost
           ? '"We have already missed one payment," he says. "The bank will want an answer from us sooner than I would like."'
-          : '"Hobb & Daughters carried the last payment," he says. "Some of it went missing on the road, and the Treasury made up the difference."',
+          : s.flags.hobbs_skim_proved
+            ? '"Hobb & Daughters carried the last payment," he says. "You proved they took some of it, and Marta paid it back."'
+            : '"Hobb & Daughters carried the last payment," he says. "Some of it went missing on the road, and the Treasury made up the difference."',
       s.flags.fenn_ally && '"You sit at the Treasury\'s table, so you have seen some of these figures."',
       '"Next year the Crown owes the bank four payments. Together they come to more than the Crown will take in all year. The Council will vote next summer on how the Crown answers the bank. That vote is called the Crown\'s Answer."',
       '"There are four answers. We can sell what the Crown still owns: the chain house that works the river chain, the Crown mills, and the Treasury\'s buildings on Quay Street. We can tax every household in Varrow. We can put less silver in the penny and pay the bank in more pennies. Or we can stop paying, and the treaty lets the bank collect however it likes."',
@@ -72,7 +74,9 @@ const FENN_NUMBERS: EventDef = {
             : s.clocks.cointrust >= 45
               ? '"People still trust the penny. I would put less silver in it and pay the bank in more pennies. Prices would rise a little for everyone."'
               : '"People already distrust the penny, so I can\'t thin it any further. I would tax every household. The Lower Town would pay most of it."',
-          '"I\'ll make up my mind before the Council votes on the Answer next summer. It depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."',
+          s.flags.silver_lost
+            ? '"I\'ll make up my mind before the Council votes on the Answer next summer. If the guild has advice, I would like to hear it before I decide."'
+            : '"I\'ll make up my mind before the Council votes on the Answer next summer. It depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."',
         ),
       choices: fennNumbersChoices,
     },
@@ -209,8 +213,9 @@ const MARTA_SUCCESSION: EventDef = {
   npcs: ['marta'],
   after: ['hobbs_arrive'],
   window: [36, 46],
-  // Marta doesn't ask a guild her firm is at open war with
-  condition: (s) => !!s.rivals.hobbs?.active && (s.rivals.hobbs?.stage ?? 0) < 2,
+  // Marta doesn't ask a guild her firm is at open war with. A story beat stays ready after its window
+  // closes, so it is bound to week 60: later, "by next summer" would be wrong (scene 53 needs a version without it)
+  condition: (s) => s.week <= 60 && !!s.rivals.hobbs?.active && (s.rivals.hobbs?.stage ?? 0) < 2,
   title: 'Marta Asks a Question',
   speaker: 'Marta Hobb',
   text: (s) =>
@@ -221,14 +226,15 @@ const MARTA_SUCCESSION: EventDef = {
           '"Isbet would keep the firm collecting for the bank and run it her own way, which is colder than mine. Wren would stop working for the bank. Isbet has told me that if I choose Wren, she\'ll go and work for the bank herself."',
           s.flags.isbet_pact
             ? '"I hear Isbet already does business with you."'
-            : s.flags.isbet_betrayed && '"You told me about Isbet\'s private offer last year. I remember that."',
-          s.flags.hobbs_share && '"You own a quarter of our pay, so you have a say."',
+            : s.flags.isbet_betrayed && '"You told me about Isbet\'s private offer in the spring. I remember that."',
+          s.flags.hobbs_share && '"You pay us a quarter of everything you earn, so you have a say in who runs the firm."',
           '"You\'ve worked against my girls for a year now. Which of them should run Hobb & Daughters?"',
         )
       : lines(
-          'Marta Hobb comes to the hall. She has been ill since the winter and walks with a stick.',
-          '"The physician says I should stop working by next summer, dear," she says. "Isbet is dead, so my younger girl, Wren, will run the firm when I stop. Wren deals with the families we collect from, and she gives them time to pay. She\'ll stop working for the bank."',
-          '"Until then I run it myself. I wanted you to hear it from me."',
+          // only the guild can kill Isbet (a guild war), so Marta writes instead of visiting
+          'A letter comes from Marta Hobb.',
+          '"The physician says I must stop working by next summer. Your people killed Isbet, so my younger girl, Wren, will run the firm when I stop. Wren deals with the families we collect from, and she gives them time to pay. She will stop the firm working for the bank."',
+          '"Until then I run Hobb & Daughters myself, and I run it against you."',
         ),
   choices: (s) =>
     s.npcs.isbet?.status === 'alive'
@@ -257,7 +263,7 @@ const MARTA_SUCCESSION: EventDef = {
             label: 'Continue',
             detail: 'Wren runs Hobb & Daughters from next summer and stops it working for the bank.',
             effects: { flag: 'heir_wren' },
-            resultText: '"Wren will come and see you," Marta says.',
+            resultText: 'Jory files the letter with the guild\'s papers.',
           },
         ],
 };
@@ -290,14 +296,14 @@ const VETS_MUSTER: EventDef = {
     s.flags.vets_owed
       ? {
           label: 'Ask them to be ready',
-          detail: '−60 silver: 30 for their kit and 30 toward what the guild owes. Treasury +2. About twenty old soldiers will turn out for the guild if it comes to fighting next year.',
+          detail: '−60 silver: 30 for their kit and 30 toward what the guild owes. Treasury +2. About twenty old soldiers will turn out for the guild if the bank comes to collect by force.',
           requires: { crowns: 60 },
           effects: { crowns: -60, standing: { exchequer: 2 }, flag: 'vets_ready' },
-          resultText: '"That\'ll do," Tobin says. "I\'ll tell the Kettle."',
+          resultText: `"That'll do," ${s.flags.vets_shut ? 'Tobin' : 'Gil'} says. "I'll tell the Kettle."`,
         }
       : {
           label: 'Ask them to be ready',
-          detail: '−30 silver for their kit. Treasury +2. About twenty old soldiers will turn out for the guild if it comes to fighting next year.',
+          detail: '−30 silver for their kit. Treasury +2. About twenty old soldiers will turn out for the guild if the bank comes to collect by force.',
           requires: { crowns: 30 },
           effects: { crowns: -30, standing: { exchequer: 2 }, flag: 'vets_ready' },
           resultText: `"We'll drill on the green on Sundays," ${s.flags.vets_shut ? 'Tobin' : 'Gil'} says.`,
@@ -329,7 +335,7 @@ const ORME_VOTES: EventDef = {
         : s.flags.vorn_carry && '"I hear you promised Vorn the sale. The lender votes to sell already, so my votes are only worth something to you if you back another answer."',
       s.flags.orme_refused || s.flags.orme_job_refused
         ? '"You haven\'t done me any favors, so this costs 150 silver."'
-        : '"In return, your guild carries the wool merchants\' convoy to Harrowmere in the spring after next."',
+        : `"In return, your guild carries the wool merchants' convoy to Harrowmere in the spring ${s.week <= 48 ? 'after next' : 'of your guild\'s third year'}."`,
     ),
   choices: (s) => [
     s.flags.orme_refused || s.flags.orme_job_refused
@@ -342,7 +348,7 @@ const ORME_VOTES: EventDef = {
         }
       : {
           label: 'Done.',
-          detail: "The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny. In the spring after next, the guild carries the wool merchants' convoy to Harrowmere.",
+          detail: "The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny. In the spring of the guild's third year, it carries the wool merchants' convoy to Harrowmere. Losing that convoy will cost standing with the lender and Orme.",
           effects: { flag: 'orme_votes_bought' },
           resultText: '"Good," Orme says. "Now you owe me a convoy."',
         },
@@ -407,7 +413,9 @@ const COLLEGE_PENNY: EventDef = {
   text: (s) =>
     lines(
       'Mirela Dask comes to the hall with a set of scales.',
-      '"I weighed twenty new pennies from the Treasury\'s mint," she says. "They are lighter than the old ones. The Treasury is already putting less silver in the penny, before any vote. I can prove it."',
+      s.council.history.some((h) => h.id === 'debasement' && h.passed)
+        ? '"I weighed twenty new pennies from the Treasury\'s mint," she says. "They are lighter than the Council\'s decree allows. The mint is taking out more silver than the Council voted for. I can prove it."'
+        : '"I weighed twenty new pennies from the Treasury\'s mint," she says. "They are lighter than the old ones. The Treasury is already putting less silver in the penny, before any vote. I can prove it."',
       s.flags.college_tests
         ? '"I used the same method as the stillroom tests. It costs nothing more."'
         : '"I need 30 silver of reagents to test the metal properly."',
