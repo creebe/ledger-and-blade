@@ -103,7 +103,7 @@ Weeks 30–36.
 
 *Lord Treasurer Fenn*
 
-> "People already distrust the penny, so I can't thin it any further. I would tax every household. The Lower Town would pay most of it."
+> "People already distrust the penny. As things stand, I would tax every household. The Lower Town would pay most of it."
 >
 > "I'll make up my mind before the Council votes on the Answer next summer. It depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
 
@@ -130,7 +130,7 @@ Weeks 32–42.
   - Vorn counts out the silver on your table. "Keep it from the Council."
 - **The Council should hear it.** — Ostrander's −15, Vorn −20, Lower Town +4. The lender's two seats will start undecided on the Crown's Answer instead of voting to sell.
   - You tell the Council's aldermen what Vorn said. The lender's aldermen say they will want to see the bank's terms for the next treaty before they vote to sell it anything. Vorn writes it down in her small book.
-- **Keep your silver. We'll decide later what to say.** — Vorn −5. You can still read her words to the Council on the day of the vote.
+- **Keep your silver. We'll decide later what to say.** — Vorn −5. The guild keeps what she said and can use it later.
   - "Then the bank will assume the Council knows," Vorn says.
 
 ### Version A, after the guild told Fenn the bank's aim
@@ -149,7 +149,7 @@ Weeks 32–42.
   - Vorn counts out the silver on your table. "Keep it from the Council."
 - **The Council should hear it.** — Ostrander's −15, Vorn −20, Lower Town +4. The lender's two seats will start undecided on the Crown's Answer instead of voting to sell.
   - You tell the Council's aldermen what Vorn said. The lender's aldermen say they will want to see the bank's terms for the next treaty before they vote to sell it anything. Vorn writes it down in her small book.
-- **Keep your silver. We'll decide later what to say.** — Vorn −5. You can still read her words to the Council on the day of the vote.
+- **Keep your silver. We'll decide later what to say.** — Vorn −5. The guild keeps what she said and can use it later.
   - "Then the bank will assume the Council knows," Vorn says.
 
 ### Version A, after the bank paid 200 silver of the loan (the first call)
@@ -168,7 +168,7 @@ Weeks 32–42.
   - "Then the bank and the guild are square," Vorn says.
 - **The Council should hear it.** — Ostrander's −25: you refuse the bank's first call as well. Vorn −20, Lower Town +4. The lender's two seats will start undecided on the Crown's Answer instead of voting to sell.
   - You tell the Council's aldermen what Vorn said. The lender's aldermen say they will want to see the bank's terms for the next treaty before they vote to sell it anything. Vorn writes it down in her small book.
-- **We'll decide later what to say.** — Ostrander's −10: you refuse the bank's first call. Vorn −5. You can still read her words to the Council on the day of the vote.
+- **We'll decide later what to say.** — Ostrander's −10: you refuse the bank's first call. Vorn −5. The guild keeps what she said and can use it later.
   - "Then the bank will assume the Council knows," Vorn says.
 
 ### Version B: the guild takes bank work, no slip
@@ -211,9 +211,9 @@ Weeks 36–46.
 
 *Marta Hobb*
 
-> Marta Hobb comes to the hall. She has been ill since the winter and walks with a stick.
+> Marta Hobb comes to the hall. She has been ill for months and walks with a stick.
 >
-> "The physician says I should stop working by next summer, dear," she says. "So someone else will run the firm. I have two daughters in it. You know Isbet. Wren is my younger girl. She deals with the families we collect from, and she gives them time to pay."
+> "The physician says I should stop working next year, dear," she says. "So someone else will run the firm. I have two daughters in it. You know Isbet. Wren is my younger girl. She deals with the families we collect from, and she gives them time to pay."
 >
 > "Isbet would keep the firm collecting for the bank and run it her own way, which is colder than mine. Wren would stop the firm working for the bank. Isbet has told me that if I choose Wren, she'll go and work for the bank herself."
 >
@@ -230,9 +230,9 @@ Weeks 36–46.
 
 *Marta Hobb*
 
-> Marta Hobb comes to the hall. She has been ill since the winter and walks with a stick.
+> Marta Hobb comes to the hall. She has been ill for months and walks with a stick.
 >
-> "The physician says I should stop working by next summer, dear," she says. "So someone else will run the firm. I have two daughters in it. You know Isbet. Wren is my younger girl. She deals with the families we collect from, and she gives them time to pay."
+> "The physician says I should stop working next year, dear," she says. "So someone else will run the firm. I have two daughters in it. You know Isbet. Wren is my younger girl. She deals with the families we collect from, and she gives them time to pay."
 >
 > "Isbet would keep the firm collecting for the bank and run it her own way, which is colder than mine. Wren would stop the firm working for the bank. Isbet has told me that if I choose Wren, she'll go and work for the bank herself."
 >
@@ -253,9 +253,9 @@ Weeks 36–46.
 
 *Marta Hobb*
 
-> Marta Hobb comes to the hall. She has been ill since the winter and walks with a stick.
+> Marta Hobb comes to the hall. She has been ill for months and walks with a stick.
 >
-> "The physician says I should stop working by next summer, dear," she says. "So someone else will run the firm. I have two daughters in it. You know Isbet. Wren is my younger girl. She deals with the families we collect from, and she gives them time to pay."
+> "The physician says I should stop working next year, dear," she says. "So someone else will run the firm. I have two daughters in it. You know Isbet. Wren is my younger girl. She deals with the families we collect from, and she gives them time to pay."
 >
 > "Isbet would keep the firm collecting for the bank and run it her own way, which is colder than mine. Wren would stop the firm working for the bank. Isbet has told me that if I choose Wren, she'll go and work for the bank herself."
 >
@@ -276,11 +276,11 @@ Weeks 36–46.
 
 > A letter comes from Marta Hobb.
 >
-> "The physician says I must stop working by next summer. Your people killed Isbet, so my younger girl, Wren, will run the firm when I stop. Wren deals with the families we collect from, and she gives them time to pay. She will stop the firm working for the bank."
+> "The physician says I must stop working next year. Your people killed Isbet, so my younger girl, Wren, will run the firm when I stop. Wren deals with the families we collect from, and she gives them time to pay. She will stop the firm working for the bank."
 >
 > "Until then I run Hobb & Daughters myself, and I run it against you."
 
-- **Continue** — Wren runs Hobb & Daughters from next summer and stops it working for the bank.
+- **Continue** — Wren runs Hobb & Daughters from next year and stops it working for the bank.
   - Jory files the letter with the guild's papers.
 
 ## The Old Soldiers Offer to Fight (`vets_muster`)
@@ -351,7 +351,7 @@ Weeks 40–56, minor beat.
 >
 > "In return, your guild carries the wool merchants' convoy to Harrowmere in the spring after next."
 
-- **Done.** — The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny. In the spring of the guild's third year, it carries the wool merchants' convoy to Harrowmere. Losing that convoy will cost standing with the lender and Orme.
+- **Done.** — The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny. In the spring of the guild's third year, it carries the wool merchants' convoy to Harrowmere. Losing that convoy will cost standing with the lender.
   - "Good," Orme says. "Now you owe me a convoy."
 - **No.** — No cost. The lender's seats vote their own way.
   - "As you like," Orme says.
@@ -368,7 +368,7 @@ Weeks 40–56, minor beat.
 >
 > "In return, your guild carries the wool merchants' convoy to Harrowmere in the spring after next."
 
-- **Done.** — The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny. In the spring of the guild's third year, it carries the wool merchants' convoy to Harrowmere. Losing that convoy will cost standing with the lender and Orme.
+- **Done.** — The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny. In the spring of the guild's third year, it carries the wool merchants' convoy to Harrowmere. Losing that convoy will cost standing with the lender.
   - "Good," Orme says. "Now you owe me a convoy."
 - **No.** — No cost. The lender's seats vote their own way.
   - "As you like," Orme says.
@@ -385,7 +385,7 @@ Weeks 40–56, minor beat.
 >
 > "In return, your guild carries the wool merchants' convoy to Harrowmere in the spring after next."
 
-- **Done.** — The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny. In the spring of the guild's third year, it carries the wool merchants' convoy to Harrowmere. Losing that convoy will cost standing with the lender and Orme.
+- **Done.** — The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny. In the spring of the guild's third year, it carries the wool merchants' convoy to Harrowmere. Losing that convoy will cost standing with the lender.
   - "Good," Orme says. "Now you owe me a convoy."
 - **No.** — No cost. The lender's seats vote their own way.
   - "As you like," Orme says.
