@@ -300,7 +300,7 @@ export function seededBases(): GameState[] {
   const all = weekBases(5);
   const [a, b, c] = all;
   // the act2-3 seeds need a guild that lives to the vote in week 72: the three with the most silver
-  const [d, e, f] = all.slice(3).sort((x, y) => y.crowns - x.crowns);
+  const [d, e, f, g] = all.slice(3).sort((x, y) => y.crowns - x.crowns);
   Object.assign(a.flags, { vorn_slip: true, bank_paid_loan: true, fenn_stakes: true });
   Object.assign(b.flags, { ostranders_open: true, bank_paid_loan: true });
   delete b.flags.vorn_slip;
@@ -315,9 +315,13 @@ export function seededBases(): GameState[] {
   Object.assign(e.flags, { vorn_carry: true, vorn_first_look: true });
   e.eventWeeks.vorn_treaty = 25;
   // act2-3: the friends the braid can call on, Dagny (fed the bread riot) and Sister Brune (the salts came home)
-  for (const k of ['dagny_contact', 'salts_failed'] as const) delete f.flags[k];
-  Object.assign(f.flags, { dagny_friend: true, met_dagny: true, salts_delivered: true, met_oda: true });
-  return [a, b, c, d, e, f];
+  // the strike is marked as already over, so the Lower Town is still the guild's to win at the vote
+  for (const x of [f, g]) {
+    for (const k of ['dagny_contact', 'salts_failed', 'dagny_refused', 'ansel_lost'] as const) delete x.flags[k];
+    Object.assign(x.flags, { dagny_friend: true, met_dagny: true, salts_delivered: true, met_oda: true });
+    x.eventWeeks.dagny_strike = 25;
+  }
+  return [a, b, c, d, e, f, g];
 }
 
 /** The first week of Act II's beats: they are judged by the games that start from week-26 bases. */
