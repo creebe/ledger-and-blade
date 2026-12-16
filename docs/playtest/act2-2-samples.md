@@ -12,7 +12,7 @@ Weeks 30–36.
 
 *Lord Treasurer Fenn*
 
-> Lord Treasurer Fenn comes to Tallow Street. He apologizes for coming without warning.
+> Lord Treasurer Fenn comes to Tallow Street.
 >
 > "The payment you carried to Port Anselm bought the Crown this year," he says. "It won't buy us the next one."
 >
@@ -24,7 +24,7 @@ Weeks 30–36.
 >
 > "I'm sorry to ask this of you. Before the Council votes, I need to know what the Crown still holds. The Crown keeps grain, wool and salt in its bonded stores, the warehouses on the river Quays. They were last counted before the war. I want them counted at night, before the bank's clerks hear about it and put their own figure on them."
 
-- **We'll count the stores for you.** — Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3.
+- **We'll count the stores for you.** — Fenn +5. Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3.
   - "Thank you. The keys will be at the Treasury door. Please go at night."
 - **Which answer do you lean toward?** — No cost
   - (Fenn answers; see the question's own sample below.)
@@ -35,7 +35,7 @@ Weeks 30–36.
 
 *Lord Treasurer Fenn*
 
-> Lord Treasurer Fenn comes to Tallow Street. He apologizes for coming without warning.
+> Lord Treasurer Fenn comes to Tallow Street.
 >
 > "We have already missed one payment," he says. "The bank will want an answer from us sooner than I would like."
 >
@@ -45,7 +45,7 @@ Weeks 30–36.
 >
 > "I'm sorry to ask this of you. Before the Council votes, I need to know what the Crown still holds. The Crown keeps grain, wool and salt in its bonded stores, the warehouses on the river Quays. They were last counted before the war. I want them counted at night, before the bank's clerks hear about it and put their own figure on them."
 
-- **We'll count the stores for you.** — Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3.
+- **We'll count the stores for you.** — Fenn +5. Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3.
   - "Thank you. The keys will be at the Treasury door. Please go at night."
 - **Which answer do you lean toward?** — No cost
   - (Fenn answers; see the question's own sample below.)
@@ -56,7 +56,7 @@ Weeks 30–36.
 
 *Lord Treasurer Fenn*
 
-> Lord Treasurer Fenn comes to Tallow Street. He apologizes for coming without warning.
+> Lord Treasurer Fenn comes to Tallow Street.
 >
 > "Hobb & Daughters carried the last payment," he says. "Some of it went missing on the road, and the Treasury made up the difference."
 >
@@ -66,7 +66,7 @@ Weeks 30–36.
 >
 > "I'm sorry to ask this of you. Before the Council votes, I need to know what the Crown still holds. The Crown keeps grain, wool and salt in its bonded stores, the warehouses on the river Quays. They were last counted before the war. I want them counted at night, before the bank's clerks hear about it and put their own figure on them."
 
-- **We'll count the stores for you.** — Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3.
+- **We'll count the stores for you.** — Fenn +5. Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3.
   - "Thank you. The keys will be at the Treasury door. Please go at night."
 - **Which answer do you lean toward?** — No cost
   - (Fenn answers; see the question's own sample below.)
@@ -79,9 +79,9 @@ Weeks 30–36.
 
 > "We have already missed a payment, so we have no time for anything slow. I would sell what the Crown still owns."
 >
-> "I'll make up my mind before the Council votes on the Answer next summer. It depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
+> "I'll make up my mind before the Council votes on the Answer next summer. If the guild has advice, I would like to hear it before I decide."
 
-- **We'll count the stores for you.** — Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3.
+- **We'll count the stores for you.** — Fenn +5. Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3.
   - "Thank you. The keys will be at the Treasury door. Please go at night."
 - **The guild will speak when the Council votes.** — Fenn +2. No job.
   - "Of course. I'll be glad to hear from you then."
@@ -94,7 +94,7 @@ Weeks 30–36.
 >
 > "I'll make up my mind before the Council votes on the Answer next summer. It depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
 
-- **We'll count the stores for you.** — Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3.
+- **We'll count the stores for you.** — Fenn +5. Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3.
   - "Thank you. The keys will be at the Treasury door. Please go at night."
 - **The guild will speak when the Council votes.** — Fenn +2. No job.
   - "Of course. I'll be glad to hear from you then."
@@ -107,7 +107,7 @@ Weeks 30–36.
 >
 > "I'll make up my mind before the Council votes on the Answer next summer. It depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."
 
-- **We'll count the stores for you.** — Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3.
+- **We'll count the stores for you.** — Fenn +5. Adds the story contract "The Crown's Bonded Stores". Success: Treasury +6, Influence +1, and Fenn trusts the guild more. Failure, or letting it lapse: Treasury −3.
   - "Thank you. The keys will be at the Treasury door. Please go at night."
 - **The guild will speak when the Council votes.** — Fenn +2. No job.
   - "Of course. I'll be glad to hear from you then."
@@ -181,7 +181,7 @@ Weeks 32–42.
 >
 > "A hundred silver now."
 
-- **We'll argue for the sale.** — +100 silver. Ostrander's +10. Vorn will show the guild anything the bank sells before anyone else sees it. If you back any other answer at the Council, the promise breaks: Ostrander's −20, Vorn −30.
+- **We'll argue for the sale.** — +100 silver. Ostrander's +10, Vorn +10. Vorn will show the guild anything the bank sells before anyone else sees it. If you back any other answer at the Council, the promise breaks: Ostrander's −20, Vorn −30.
   - "Good," Vorn says. "The Council votes on the Answer in the summer. I'll expect your guild to back the sale then."
 - **The guild will decide for itself.** — Vorn −3.
   - "Fine," Vorn says. "I'll ask another guild."
@@ -198,7 +198,7 @@ Weeks 32–42.
 >
 > "The bank has already paid for your time, so there is nothing more on the table."
 
-- **We'll argue for the sale.** — No silver: the bank already paid 200 off your loan for this. Ostrander's +10. Vorn will show the guild anything the bank sells before anyone else sees it. If you back any other answer at the Council, the promise breaks: Ostrander's −20, Vorn −30.
+- **We'll argue for the sale.** — No silver: the bank already paid 200 off your loan for this. Ostrander's +10, Vorn +10. Vorn will show the guild anything the bank sells before anyone else sees it. If you back any other answer at the Council, the promise breaks: Ostrander's −20, Vorn −30.
   - "Good," Vorn says. "The Council votes on the Answer in the summer. I'll expect your guild to back the sale then."
 - **The guild will decide for itself.** — Ostrander's −10: you refuse the bank's first call. Vorn −3.
   - "Then the bank paid 200 silver for nothing," Vorn says. She writes it down in her small book.
@@ -238,7 +238,7 @@ Weeks 36–46.
 >
 > "I hear Isbet already does business with you."
 >
-> "You own a quarter of our pay, so you have a say."
+> "You pay us a quarter of everything you earn, so you have a say in who runs the firm."
 >
 > "You've worked against my girls for a year now. Which of them should run Hobb & Daughters?"
 
@@ -259,7 +259,7 @@ Weeks 36–46.
 >
 > "Isbet would keep the firm collecting for the bank and run it her own way, which is colder than mine. Wren would stop working for the bank. Isbet has told me that if I choose Wren, she'll go and work for the bank herself."
 >
-> "You told me about Isbet's private offer last year. I remember that."
+> "You told me about Isbet's private offer in the spring. I remember that."
 >
 > "You've worked against my girls for a year now. Which of them should run Hobb & Daughters?"
 
@@ -274,14 +274,14 @@ Weeks 36–46.
 
 *Marta Hobb*
 
-> Marta Hobb comes to the hall. She has been ill since the winter and walks with a stick.
+> A letter comes from Marta Hobb.
 >
-> "The physician says I should stop working by next summer, dear," she says. "Isbet is dead, so my younger girl, Wren, will run the firm when I stop. Wren deals with the families we collect from, and she gives them time to pay. She'll stop working for the bank."
+> "The physician says I must stop working by next summer. Your people killed Isbet, so my younger girl, Wren, will run the firm when I stop. Wren deals with the families we collect from, and she gives them time to pay. She will stop the firm working for the bank."
 >
-> "Until then I run it myself. I wanted you to hear it from me."
+> "Until then I run Hobb & Daughters myself, and I run it against you."
 
 - **Continue** — Wren runs Hobb & Daughters from next summer and stops it working for the bank.
-  - "Wren will come and see you," Marta says.
+  - Jory files the letter with the guild's papers.
 
 ## The Old Soldiers Offer to Fight (`vets_muster`)
 
@@ -295,7 +295,7 @@ Weeks 40–56, minor beat.
 >
 > "The men at the Kettle remember who carried their pensions."
 
-- **Ask them to be ready** — −30 silver for their kit. Treasury +2. About twenty old soldiers will turn out for the guild if it comes to fighting next year.
+- **Ask them to be ready** — −30 silver for their kit. Treasury +2. About twenty old soldiers will turn out for the guild if the bank comes to collect by force.
   - "We'll drill on the green on Sundays," Gil says.
 - **Tell them to stay home** — Morale +3: your people would rather fight without old soldiers to look after.
   - "Then we'll stay home," Gil says.
@@ -308,8 +308,8 @@ Weeks 40–56, minor beat.
 >
 > "The guild still owes the four of us. If you want the men ready, you pay for their kit and something toward that debt."
 
-- **Ask them to be ready** — −60 silver: 30 for their kit and 30 toward what the guild owes. Treasury +2. About twenty old soldiers will turn out for the guild if it comes to fighting next year.
-  - "That'll do," Tobin says. "I'll tell the Kettle."
+- **Ask them to be ready** — −60 silver: 30 for their kit and 30 toward what the guild owes. Treasury +2. About twenty old soldiers will turn out for the guild if the bank comes to collect by force.
+  - "That'll do," Gil says. "I'll tell the Kettle."
 - **Tell them to stay home** — Morale +3: your people would rather fight without old soldiers to look after.
   - "Then we'll stay home," Gil says.
 
@@ -319,7 +319,7 @@ Weeks 40–56, minor beat.
 >
 > "If the Crown stops paying the bank next summer, the bank will collect by force," Tobin says. "About twenty of us from Cassel Ford live in the Lower Town. We would turn out with your guild if it comes to fighting. We need kit, and we want to know you'll call us."
 
-- **Ask them to be ready** — −30 silver for their kit. Treasury +2. About twenty old soldiers will turn out for the guild if it comes to fighting next year.
+- **Ask them to be ready** — −30 silver for their kit. Treasury +2. About twenty old soldiers will turn out for the guild if the bank comes to collect by force.
   - "We'll drill on the green on Sundays," Tobin says.
 - **Tell them to stay home** — Morale +3: your people would rather fight without old soldiers to look after.
   - "Then we'll stay home," Tobin says.
@@ -332,7 +332,7 @@ Weeks 40–56, minor beat.
 >
 > "The guild still owes the four of us. If you want the men ready, you pay for their kit and something toward that debt."
 
-- **Ask them to be ready** — −60 silver: 30 for their kit and 30 toward what the guild owes. Treasury +2. About twenty old soldiers will turn out for the guild if it comes to fighting next year.
+- **Ask them to be ready** — −60 silver: 30 for their kit and 30 toward what the guild owes. Treasury +2. About twenty old soldiers will turn out for the guild if the bank comes to collect by force.
   - "That'll do," Tobin says. "I'll tell the Kettle."
 - **Tell them to stay home** — Morale +3: your people would rather fight without old soldiers to look after.
   - "Then we'll stay home," Tobin says.
@@ -351,7 +351,7 @@ Weeks 40–56, minor beat.
 >
 > "In return, your guild carries the wool merchants' convoy to Harrowmere in the spring after next."
 
-- **Done.** — The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny. In the spring after next, the guild carries the wool merchants' convoy to Harrowmere.
+- **Done.** — The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny. In the spring of the guild's third year, it carries the wool merchants' convoy to Harrowmere. Losing that convoy will cost standing with the lender and Orme.
   - "Good," Orme says. "Now you owe me a convoy."
 - **No.** — No cost. The lender's seats vote their own way.
   - "As you like," Orme says.
@@ -368,7 +368,7 @@ Weeks 40–56, minor beat.
 >
 > "In return, your guild carries the wool merchants' convoy to Harrowmere in the spring after next."
 
-- **Done.** — The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny. In the spring after next, the guild carries the wool merchants' convoy to Harrowmere.
+- **Done.** — The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny. In the spring of the guild's third year, it carries the wool merchants' convoy to Harrowmere. Losing that convoy will cost standing with the lender and Orme.
   - "Good," Orme says. "Now you owe me a convoy."
 - **No.** — No cost. The lender's seats vote their own way.
   - "As you like," Orme says.
@@ -385,7 +385,7 @@ Weeks 40–56, minor beat.
 >
 > "In return, your guild carries the wool merchants' convoy to Harrowmere in the spring after next."
 
-- **Done.** — The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny. In the spring after next, the guild carries the wool merchants' convoy to Harrowmere.
+- **Done.** — The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny. In the spring of the guild's third year, it carries the wool merchants' convoy to Harrowmere. Losing that convoy will cost standing with the lender and Orme.
   - "Good," Orme says. "Now you owe me a convoy."
 - **No.** — No cost. The lender's seats vote their own way.
   - "As you like," Orme says.
