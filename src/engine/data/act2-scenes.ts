@@ -10,6 +10,9 @@ import type { EventDef } from './events';
 import type { BackerId } from './starts';
 
 const backedBy = (id: BackerId) => (s: GameState) => s.start?.backer === id;
+/** A story beat stays ready after its window closes: these weeks keep Act II's part A before the Answer is posted (week 67). */
+const LAST_FENN_WEEK = 48;
+const LAST_BACKER_WEEK = 60;
 const lines = (...xs: (string | false | undefined)[]) => xs.filter(Boolean).join('\n\n');
 
 // ---------------------------------------------------------------------------
@@ -45,6 +48,8 @@ const FENN_NUMBERS: EventDef = {
   npcs: ['fenn'],
   after: ['act1_slice_end'],
   window: [30, 36],
+  // an old save past Half a Year gets the scene late, but never after year one: it speaks of next summer's vote
+  condition: (s) => s.week <= LAST_FENN_WEEK,
   title: "The Crown Can't Pay",
   speaker: 'Lord Treasurer Fenn',
   text: (s) =>
@@ -73,7 +78,7 @@ const FENN_NUMBERS: EventDef = {
             ? '"The bank wants an answer soon. A sale is the fastest way to raise silver, so I would sell what the Crown still owns."'
             : s.clocks.cointrust >= 45
               ? '"People still trust the penny. I would put less silver in it and pay the bank in more pennies. Prices would rise a little for everyone."'
-              : '"People already distrust the penny, so I can\'t thin it any further. I would tax every household. The Lower Town would pay most of it."',
+              : '"People already distrust the penny. As things stand, I would tax every household. The Lower Town would pay most of it."',
           s.flags.silver_lost
             ? '"I\'ll make up my mind before the Council votes on the Answer next summer. If the guild has advice, I would like to hear it before I decide."'
             : '"I\'ll make up my mind before the Council votes on the Answer next summer. It depends on what people think of the penny by then. If the guild has advice, I would like to hear it before I decide."',
@@ -113,7 +118,7 @@ const vornTreatyChoices = (s: GameState): EventChoice[] => {
       },
       {
         label: "We'll decide later what to say.",
-        detail: "Ostrander's −10: you refuse the bank's first call. Vorn −5. You can still read her words to the Council on the day of the vote.",
+        detail: "Ostrander's −10: you refuse the bank's first call. Vorn −5. The guild keeps what she said and can use it later.",
         effects: { standing: { ostranders: -10 }, flag: 'vorn_refused', flags: ['first_call_refused'], npc: { id: 'vorn', attitude: -5 } },
         resultText: '"Then the bank will assume the Council knows," Vorn says.',
       },
@@ -135,7 +140,7 @@ const vornTreatyChoices = (s: GameState): EventChoice[] => {
       },
       {
         label: "Keep your silver. We'll decide later what to say.",
-        detail: 'Vorn −5. You can still read her words to the Council on the day of the vote.',
+        detail: 'Vorn −5. The guild keeps what she said and can use it later.',
         effects: { flag: 'vorn_refused', npc: { id: 'vorn', attitude: -5 } },
         resultText: '"Then the bank will assume the Council knows," Vorn says.',
       },
@@ -214,15 +219,15 @@ const MARTA_SUCCESSION: EventDef = {
   after: ['hobbs_arrive'],
   window: [36, 46],
   // Marta doesn't ask a guild her firm is at open war with. A story beat stays ready after its window
-  // closes, so it is bound to week 60: later, "by next summer" would be wrong (scene 53 needs a version without it)
+  // closes, so it is bound to week 60: later, "next year" would be wrong (scene 53 needs a version without it)
   condition: (s) => s.week <= 60 && !!s.rivals.hobbs?.active && (s.rivals.hobbs?.stage ?? 0) < 2,
   title: 'Marta Asks a Question',
   speaker: 'Marta Hobb',
   text: (s) =>
     s.npcs.isbet?.status === 'alive'
       ? lines(
-          'Marta Hobb comes to the hall. She has been ill since the winter and walks with a stick.',
-          '"The physician says I should stop working by next summer, dear," she says. "So someone else will run the firm. I have two daughters in it. You know Isbet. Wren is my younger girl. She deals with the families we collect from, and she gives them time to pay."',
+          'Marta Hobb comes to the hall. She has been ill for months and walks with a stick.',
+          '"The physician says I should stop working next year, dear," she says. "So someone else will run the firm. I have two daughters in it. You know Isbet. Wren is my younger girl. She deals with the families we collect from, and she gives them time to pay."',
           '"Isbet would keep the firm collecting for the bank and run it her own way, which is colder than mine. Wren would stop the firm working for the bank. Isbet has told me that if I choose Wren, she\'ll go and work for the bank herself."',
           s.flags.isbet_pact
             ? '"I hear Isbet already does business with you."'
@@ -233,7 +238,7 @@ const MARTA_SUCCESSION: EventDef = {
       : lines(
           // only the guild can kill Isbet (a guild war), so Marta writes instead of visiting
           'A letter comes from Marta Hobb.',
-          '"The physician says I must stop working by next summer. Your people killed Isbet, so my younger girl, Wren, will run the firm when I stop. Wren deals with the families we collect from, and she gives them time to pay. She will stop the firm working for the bank."',
+          '"The physician says I must stop working next year. Your people killed Isbet, so my younger girl, Wren, will run the firm when I stop. Wren deals with the families we collect from, and she gives them time to pay. She will stop the firm working for the bank."',
           '"Until then I run Hobb & Daughters myself, and I run it against you."',
         ),
   choices: (s) =>
@@ -261,7 +266,7 @@ const MARTA_SUCCESSION: EventDef = {
       : [
           {
             label: 'Continue',
-            detail: 'Wren runs Hobb & Daughters from next summer and stops it working for the bank.',
+            detail: 'Wren runs Hobb & Daughters from next year and stops it working for the bank.',
             effects: { flag: 'heir_wren' },
             resultText: 'Jory files the letter with the guild\'s papers.',
           },
@@ -280,7 +285,7 @@ const VETS_MUSTER: EventDef = {
   minor: true,
   window: [40, 56],
   after: ['vets_year', 'fenn_numbers'],
-  condition: backedBy('veterans'),
+  condition: (s) => backedBy('veterans')(s) && s.week <= LAST_BACKER_WEEK,
   title: 'The Old Soldiers Offer to Fight',
   // no fixed speaker: after vets_shut Gil stopped speaking for the guild, so Tobin comes alone
   text: (s) =>
@@ -323,7 +328,7 @@ const ORME_VOTES: EventDef = {
   minor: true,
   window: [40, 56],
   after: ['orme_board', 'fenn_numbers'],
-  condition: backedBy('merchant'),
+  condition: (s) => backedBy('merchant')(s) && s.week <= LAST_BACKER_WEEK,
   title: "The Lender's Votes",
   speaker: 'Matthias Orme',
   text: (s) =>
@@ -348,7 +353,7 @@ const ORME_VOTES: EventDef = {
         }
       : {
           label: 'Done.',
-          detail: "The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny. In the spring of the guild's third year, it carries the wool merchants' convoy to Harrowmere. Losing that convoy will cost standing with the lender and Orme.",
+          detail: "The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny. In the spring of the guild's third year, it carries the wool merchants' convoy to Harrowmere. Losing that convoy will cost standing with the lender.",
           effects: { flag: 'orme_votes_bought' },
           resultText: '"Good," Orme says. "Now you owe me a convoy."',
         },
@@ -367,7 +372,7 @@ const COOP_FUND: EventDef = {
   minor: true,
   window: [40, 56],
   after: ['coop_meeting', 'fenn_numbers'],
-  condition: backedBy('coop'),
+  condition: (s) => backedBy('coop')(s) && s.week <= LAST_BACKER_WEEK,
   title: 'The Strike Fund',
   speaker: 'Nan Tolley',
   text: (s) =>
@@ -407,7 +412,7 @@ const COLLEGE_PENNY: EventDef = {
   minor: true,
   window: [40, 56],
   after: ['college_proof', 'fenn_numbers'],
-  condition: backedBy('college'),
+  condition: (s) => backedBy('college')(s) && s.week <= LAST_BACKER_WEEK,
   title: 'Mirela Weighs a Penny',
   speaker: 'Mirela Dask',
   text: (s) =>

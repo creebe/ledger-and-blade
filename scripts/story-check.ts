@@ -280,6 +280,21 @@ export function exploreStory(runs: number, weeks: number, opts: { bases?: GameSt
   return report;
 }
 
+/**
+ * Rare Act I states random play seldom reaches by week 26, added to the bases so the explorer reads
+ * every version of the Act II text: Vorn's slip with the bank's paid loan (and Fenn told), Vorn's
+ * version B after the paid loan, and Isbet killed with the feud cooled below open war (Marta's letter).
+ */
+export function seededBases(): GameState[] {
+  const [a, b, c] = weekBases(5);
+  Object.assign(a.flags, { vorn_slip: true, bank_paid_loan: true, fenn_stakes: true });
+  Object.assign(b.flags, { ostranders_open: true, bank_paid_loan: true });
+  delete b.flags.vorn_slip;
+  c.npcs.isbet.status = 'dead';
+  c.rivals.hobbs.stage = 0;
+  return [a, b, c];
+}
+
 /** The first week of Act II's beats: they are judged by the games that start from week-26 bases. */
 export const ACT2_FROM = 27;
 
@@ -325,7 +340,7 @@ export function mergeReports(early: StoryReport, late: StoryReport): StoryReport
 /** The whole story checker: Act I from week 1, Act II from the week-26 bases (to week 56 by default). */
 export function exploreAll(runs = 400, weeks = 30, lateRuns = 300, lateWeeks = 31): { early: StoryReport; late: StoryReport; all: StoryReport } {
   const early = exploreStory(runs, weeks);
-  const late = exploreStory(lateRuns, lateWeeks, { bases: weekBases(5) });
+  const late = exploreStory(lateRuns, lateWeeks, { bases: [...weekBases(5), ...seededBases()] });
   return { early, late, all: mergeReports(early, late) };
 }
 

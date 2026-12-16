@@ -152,9 +152,9 @@ export const CODEX: CodexEntry[] = [
     text: "Marta Hobb's younger daughter. She deals with the families Hobb & Daughters collect from. She gives them time to pay.",
     source: (s) =>
       s.flags.heir_wren
-        ? `Marta told you about her. Wren will run Hobb & Daughters when Marta steps down${s.week <= 72 ? ' next summer' : ''}.`
+        ? `Marta told you about her. Wren will run Hobb & Daughters when Marta steps down${s.week <= 48 ? ' next year' : ''}.`
         : s.flags.heir_isbet || s.flags.heir_none
-          ? `Marta told you about her. Isbet will run Hobb & Daughters when Marta steps down${s.week <= 72 ? ' next summer' : ''}.`
+          ? `Marta told you about her. Isbet will run Hobb & Daughters when Marta steps down${s.week <= 48 ? ' next year' : ''}.`
           : 'Marta told you about her.',
     unlock: (s) => fired(s, 'marta_succession'),
   },
@@ -396,6 +396,8 @@ export const JORY: HallLine[] = [
   { id: 'j_first_look', text: "Jory has written Vorn's promise in the ledger: the guild sees anything the bank sells before anyone else.", when: (s) => !!s.flags.vorn_first_look },
   { id: 'j_count_done', text: "Jory has pinned Fenn's note of thanks for the count of the Crown's stores. Fenn trusts the guild more for it.", when: (s) => !!s.flags.count_done && s.week <= 72 },
   { id: 'j_penny_fenn', text: "Jory has entered Fenn's 80 silver for Mirela's figures. Fenn trusts the guild to keep the Treasury's secrets.", when: (s) => !!s.flags.penny_sold_fenn && s.week <= 72 },
+  { id: 'j_orme_bought', text: "Jory reminds you that Orme will bring the lender's two seats to whatever answer the guild backs, except thinner pennies.", when: (s) => !!s.flags.orme_votes_bought && s.week <= 72 },
+  { id: 'j_coop_fund', text: "Jory says Nan Tolley has counted the guild's 60 silver into the co-op's strike fund.", when: (s) => !!s.flags.coop_fund_paid && s.week <= 72 },
   { id: 'j_orme_votes', text: "Jory notes that the guild turned down Orme's offer, so the lender's two seats will vote their own way on the Crown's Answer.", when: (s) => !!s.flags.orme_votes_refused && s.week <= 72 },
   { id: 'j_coop_hall', text: 'The co-op meets in the hall on Thursday nights. Jory says a man from the watch counts the people going in.', when: (s) => !!s.flags.coop_hall && s.week <= 72 },
   { id: 'j_penny_proof', text: "Mirela's figures on the light pennies are locked in the strongbox.", when: (s) => !!s.flags.penny_proof },

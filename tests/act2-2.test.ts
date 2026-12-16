@@ -322,6 +322,36 @@ describe("act2-2: the backers' second beats", () => {
   });
 });
 
+describe('act2-2: every Act II part A scene keeps to year one (systems review)', () => {
+  it("an old save past Half a Year gets Fenn's scene only through week 48, and the backer beats only through week 60", () => {
+    const s = fresh('veterans');
+    s.week = 48;
+    expect(def('fenn_numbers').condition!(s)).toBe(true);
+    s.week = 49;
+    expect(def('fenn_numbers').condition!(s)).toBe(false);
+    for (const [id, b] of [['vets_muster', 'veterans'], ['orme_votes', 'merchant'], ['coop_fund', 'coop'], ['college_penny', 'college']]) {
+      const t = fresh(b);
+      t.week = 60;
+      expect(def(id).condition!(t), id).toBe(true);
+      t.week = 61;
+      expect(def(id).condition!(t), id).toBe(false);
+    }
+  });
+
+  it("the bank's offer comes only before Vorn's scene, so its first call is always called in and never paid twice", () => {
+    const s = fresh();
+    s.factions.ostranders.standing = 20;
+    s.week = 20;
+    expect(def('bank_offer').condition!(s)).toBe(true);
+    expect(choicesOf('bank_offer', s)[0].detail).toMatch(/Vorn will call in the favor/);
+    s.week = 42;
+    expect(def('bank_offer').condition!(s)).toBe(false);
+    s.week = 35;
+    s.eventWeeks.vorn_treaty = 34;
+    expect(def('bank_offer').condition!(s)).toBe(false);
+  });
+});
+
 describe('act2-2: reached from the week-26 fixture', () => {
   it("playing on from fixture26, Fenn's scene and the backer's beat fire and every new fact read is registered", () => {
     const base = fixture26();
