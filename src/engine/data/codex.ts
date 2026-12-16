@@ -398,7 +398,7 @@ export const JORY: HallLine[] = [
   { id: 'j_penny_fenn', text: "Jory has entered Fenn's 80 silver for Mirela's figures. Fenn trusts the guild to keep the Treasury's secrets.", when: (s) => !!s.flags.penny_sold_fenn && s.week <= 72 },
   { id: 'j_orme_votes', text: "Jory notes that the guild turned down Orme's offer, so the lender's two seats will vote their own way on the Crown's Answer.", when: (s) => !!s.flags.orme_votes_refused && s.week <= 72 },
   { id: 'j_coop_hall', text: 'The co-op meets in the hall on Thursday nights. Jory says a man from the watch counts the people going in.', when: (s) => !!s.flags.coop_hall && s.week <= 72 },
-  { id: 'j_penny_proof', text: "Mirela's figures on the light pennies are locked in the strongbox. Jory says the mint would hate to hear them read out at the Council.", when: (s) => !!s.flags.penny_proof },
+  { id: 'j_penny_proof', text: "Mirela's figures on the light pennies are locked in the strongbox.", when: (s) => !!s.flags.penny_proof },
   { id: 'j_lines', text: 'Jory has brought the ledger up to date. He says the books balance.' },
   { id: 'j_stove', text: 'Jory says this is the coldest the hall has been in years. Supplies cost more in winter.', when: (s) => (s.week - 1) % 48 >= 36 },
   { id: 'j_hobbs', text: "Jory says one of the Hobb girls has watched the hall from the Copper Kettle all week. Hobb & Daughters, a rival guild, are after your contracts.", when: (s) => s.rivals.hobbs.active && s.rivals.hobbs.aggression >= 0.6 },

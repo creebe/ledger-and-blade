@@ -77,7 +77,7 @@ Weeks 30–36.
 
 *Lord Treasurer Fenn*
 
-> "The bank wants an answer soon, and a sale raises silver fastest. I would sell what the Crown still owns."
+> "The bank wants an answer soon. A sale is the fastest way to raise silver, so I would sell what the Crown still owns."
 >
 > "I'll make up my mind before the Council votes on the Answer next summer. If the guild has advice, I would like to hear it before I decide."
 
@@ -259,7 +259,7 @@ Weeks 36–46.
 >
 > "Isbet would keep the firm collecting for the bank and run it her own way, which is colder than mine. Wren would stop the firm working for the bank. Isbet has told me that if I choose Wren, she'll go and work for the bank herself."
 >
-> "You told me about Isbet's private offer in the spring, so I trust you to answer this straight."
+> "You told me about Isbet's private offer, so I trust you to answer this straight."
 >
 > "You've had a year of dealing with my girls. Which of them should run Hobb & Daughters?"
 
@@ -315,7 +315,7 @@ Weeks 40–56, minor beat.
 
 ### After "the guild is yours to run", then paying back the 80
 
-> Tobin Moss comes to the hall alone. Gil Hendry stopped speaking for the guild when you told him it was yours to run.
+> Tobin Moss comes to the hall alone. Gil Hendry stays away: he still holds it against the guild that you told him it was yours to run.
 >
 > "If the Crown stops paying the bank next summer, the bank will collect by force," Tobin says. "About twenty of us from Cassel Ford live in the Lower Town. We would turn out with your guild if it comes to fighting. We need kit, and we want to know you'll call us."
 
@@ -326,7 +326,7 @@ Weeks 40–56, minor beat.
 
 ### After "the guild is yours to run", then refusing the 80
 
-> Tobin Moss comes to the hall alone. Gil Hendry stopped speaking for the guild when you told him it was yours to run.
+> Tobin Moss comes to the hall alone. Gil Hendry stays away: he still holds it against the guild that you told him it was yours to run.
 >
 > "If the Crown stops paying the bank next summer, the bank will collect by force," Tobin says. "About twenty of us from Cassel Ford live in the Lower Town. We would turn out with your guild if it comes to fighting. We need kit, and we want to know you'll call us."
 >
