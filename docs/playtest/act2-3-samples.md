@@ -86,16 +86,14 @@ Weeks 56–62.
   - The lender's board reads the proof and takes Coster's keys to the city scales. The aldermen say they will make up their own minds on the Crown's Answer.
 - **Tell Coster the lender votes our way now.** — Heat +6. Coster −30. The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny. Before they vote to stop paying the bank, the guild still has to lobby them once.
   - "Very well," Coster says. "I will write to the bank tonight. After the vote, I want back every copy you made."
-- **Leave it.** — No cost. The lender's two seats vote to sell what the Crown owns, and lobbying can't move them. After this, the household tax can only win if Ostrander's seats or the lender's seats stop voting on the Answer.
+- **Leave it.** — No cost. The lender's two seats vote to sell what the Crown owns, and lobbying can't move them. After this, the household tax can only win if Ostrander's two seats or the lender's two seats don't vote on the Crown's Answer.
   - Jory files the proof with the guild's papers.
 
 ### Wool merchant's start, after Orme bought the lender's votes for the guild
 
 > Matthias Orme comes to the hall. "Alderman Coster has promised the lender's two Council seats to the bank," he says. "When the Council votes on the Crown's Answer, they vote to sell what the Crown owns. In return, Ostrander's forgives Coster's own debts. I sit on the lender's board, so I have seen the bank's letter. I would rather someone other than me took it to the board."
 >
-> "Those are the votes I promised you. Coster sold them twice."
->
-> "My promise holds either way," Orme says. "What the board does about Coster is up to you."
+> "Those are the votes I promised you. Coster sold them twice. My promise holds either way, and what the board does about Coster is up to you."
 
 - **Take it to the lender's board.** — Treasury +4, the lender −4. Coster loses his office. Orme's promise still holds: the lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny.
   - The lender's board reads the proof and takes Coster's keys to the city scales. Orme tells the aldermen how to vote on the Crown's Answer.
@@ -112,7 +110,7 @@ Weeks 56–62.
   - The lender's board reads the proof and takes Coster's keys to the city scales. The aldermen say they will make up their own minds on the Crown's Answer.
 - **Tell Coster the lender votes our way now.** — Heat +6. Coster −30. The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny. Before they vote to stop paying the bank, the guild still has to lobby them once.
   - "Very well," Coster says. "I will write to the bank tonight. After the vote, I want back every copy you made."
-- **Leave it.** — No cost. The lender's two seats vote to sell what the Crown owns, and lobbying can't move them. After this, the household tax can only win if Ostrander's seats or the lender's seats stop voting on the Answer.
+- **Leave it.** — No cost. The lender's two seats vote to sell what the Crown owns, and lobbying can't move them. After this, the household tax can only win if Ostrander's two seats or the lender's two seats don't vote on the Crown's Answer.
   - Jory files the proof with the guild's papers.
 
 ### Another start, no deal with Pask: a clerk from the lender
@@ -125,7 +123,7 @@ Weeks 56–62.
   - The lender's board reads the proof and takes Coster's keys to the city scales. The aldermen say they will make up their own minds on the Crown's Answer.
 - **Tell Coster the lender votes our way now.** — Heat +6. Coster −30. The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny. Before they vote to stop paying the bank, the guild still has to lobby them once.
   - "Very well," Coster says. "I will write to the bank tonight. After the vote, I want back every copy you made."
-- **Leave it.** — No cost. The lender's two seats vote to sell what the Crown owns, and lobbying can't move them. After this, the household tax can only win if Ostrander's seats or the lender's seats stop voting on the Answer.
+- **Leave it.** — No cost. The lender's two seats vote to sell what the Crown owns, and lobbying can't move them. After this, the household tax can only win if Ostrander's two seats or the lender's two seats don't vote on the Crown's Answer.
   - Jory files the proof with the guild's papers.
 
 ### The clerk, after the guild used Coster's page from the river strongbox (and holds it)
@@ -140,7 +138,7 @@ Weeks 56–62.
   - The lender's board reads the proof and takes Coster's keys to the city scales. The aldermen say they will make up their own minds on the Crown's Answer.
 - **Tell Coster the lender votes our way now.** — No Heat: Coster knows the guild has had his page from the river strongbox. Coster −30. The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny. Before they vote to stop paying the bank, the guild still has to lobby them once.
   - "Very well," Coster says. "I will write to the bank tonight. After the vote, I want back every copy you made."
-- **Leave it.** — No cost. The lender's two seats vote to sell what the Crown owns, and lobbying can't move them. After this, the household tax can only win if Ostrander's seats or the lender's seats stop voting on the Answer.
+- **Leave it.** — No cost. The lender's two seats vote to sell what the Crown owns, and lobbying can't move them. After this, the household tax can only win if Ostrander's two seats or the lender's two seats don't vote on the Crown's Answer.
   - Jory files the proof with the guild's papers.
 
 ### The clerk, after the audit passed in the spring (leaving Coster no longer closes the tax)
@@ -231,7 +229,7 @@ Weeks 58–64.
 
 - **We'll stand with you.** — Lower Town +10, the lender −8, Dagny +10, Heat +12: the Act Against Strikes makes the picket unlawful. For the next two weeks no work in Varrow is posted, because your people are on the picket. On the Crown's Answer, the Lower Town's two seats vote for whatever answer the guild backs, except a household tax.
   - "Good," Dagny says. "Be at the chain stairs at dawn."
-- **We'll open the quays for the lender.** — +120 silver. The lender +10, Lower Town −15, Dagny −40, Unrest +6. Dagny won't deal with the guild again. On the Crown's Answer, the Lower Town's two seats vote to stop paying the bank, and lobbying can't move them. After this, thinner pennies can only win if Ostrander's seats or the lender's seats stop voting on the Answer.
+- **We'll open the quays for the lender.** — +120 silver. The lender +10, Lower Town −15, Dagny −40, Unrest +6. Dagny won't deal with the guild again. On the Crown's Answer, the Lower Town's two seats vote to stop paying the bank, and lobbying can't move them. After this, thinner pennies can only win if Ostrander's two seats or the lender's two seats don't vote on the Crown's Answer.
   - Your people clear the chain stairs for the lender's carters. Dagny sees it from the picket line.
 - **The guild stays out.** — Lower Town −3. The Lower Town's two seats stay where they were on the Crown's Answer.
   - "Suit yourselves," Dagny says.
@@ -271,7 +269,7 @@ Weeks 62–66.
   - "Then that is how the Treasury will vote," Fenn says. "Thank you."
 - **Stop paying the bank.** — The Treasury's three seats vote to stop paying the bank. If the guild backs it at the Council, it has 5 of the nine seats as things stand, enough to win.
   - "Then that is how the Treasury will vote," Fenn says. "Thank you."
-- **That's the Crown's decision.** — No cost. Fenn decides himself: as things stand, the Treasury's three seats vote to put less silver in the penny; he makes up his mind when the Answer is posted.
+- **That's the Crown's decision.** — No cost. Fenn decides when the Crown's Answer is posted in week 67. As things stand, the Treasury's three seats would vote to put less silver in the penny.
   - "Very well. I'll decide it myself," Fenn says.
 
 ### Version A, after asking his lean last autumn, and after promising Vorn the sale
@@ -296,7 +294,7 @@ Weeks 62–66.
   - "Then that is how the Treasury will vote," Fenn says. "Thank you." Factor Vorn hears what the guild advised within the week.
 - **Stop paying the bank.** — The Treasury's three seats vote to stop paying the bank. If the guild backs it at the Council, it has 5 of the nine seats as things stand, enough to win. This breaks the guild's promise to Vorn to back the sale: Ostrander's −25, Vorn −30.
   - "Then that is how the Treasury will vote," Fenn says. "Thank you." Factor Vorn hears what the guild advised within the week.
-- **That's the Crown's decision.** — No cost. Fenn decides himself: as things stand, the Treasury's three seats vote to put less silver in the penny; he makes up his mind when the Answer is posted.
+- **That's the Crown's decision.** — No cost. Fenn decides when the Crown's Answer is posted in week 67. As things stand, the Treasury's three seats would vote to put less silver in the penny.
   - "Very well. I'll decide it myself," Fenn says.
 
 ### Version A, after the Fourteen bought the bank's seats and the guild joined the strike
@@ -321,7 +319,7 @@ Weeks 62–66.
   - "Then that is how the Treasury will vote," Fenn says. "Thank you."
 - **Stop paying the bank.** — The Treasury's three seats vote to stop paying the bank. If the guild backs it at the Council, it has 7 of the nine seats as things stand, enough to win.
   - "Then that is how the Treasury will vote," Fenn says. "Thank you."
-- **That's the Crown's decision.** — No cost. Fenn decides himself: as things stand, the Treasury's three seats vote to tax every household in Varrow; he makes up his mind when the Answer is posted.
+- **That's the Crown's decision.** — No cost. Fenn decides when the Crown's Answer is posted in week 67. As things stand, the Treasury's three seats would vote to tax every household in Varrow.
   - "Very well. I'll decide it myself," Fenn says.
 
 ### Version B, Fenn doesn't trust the guild enough; the silver was lost
@@ -340,7 +338,7 @@ Weeks 62–66.
 
 - **Hear us out first.** — −4 Influence. Fenn listens: moving the Treasury's three seats to the guild's answer at the Council takes two lobby steps instead of three.
   - "I'll listen," Fenn says. "I can't promise more than that."
-- **Understood.** — No cost. As things stand, the Treasury's three seats vote to sell what the Crown still owns; Fenn makes up his mind when the Answer is posted. Moving them at the Council takes three lobby steps.
+- **Understood.** — No cost. As things stand, the Treasury's three seats would vote to sell what the Crown still owns. Fenn decides when the Crown's Answer is posted in week 67. Moving them at the Council takes three lobby steps.
   - "Thank you for hearing me out," Fenn says.
 
 ### Version B: Coin Trust below 45, the co-op's strike fund paid
@@ -359,7 +357,7 @@ Weeks 62–66.
 
 - **Hear us out first.** — −4 Influence. Fenn listens: moving the Treasury's three seats to the guild's answer at the Council takes two lobby steps instead of three.
   - "I'll listen," Fenn says. "I can't promise more than that."
-- **Understood.** — No cost. As things stand, the Treasury's three seats vote to put less silver in the penny; Fenn makes up his mind when the Answer is posted. Moving them at the Council takes three lobby steps.
+- **Understood.** — No cost. As things stand, the Treasury's three seats would vote to put less silver in the penny. Fenn decides when the Crown's Answer is posted in week 67. Moving them at the Council takes three lobby steps.
   - "Thank you for hearing me out," Fenn says.
 
 ### Version B: Coin Trust below 45
@@ -378,7 +376,7 @@ Weeks 62–66.
 
 - **Hear us out first.** — −4 Influence. Fenn listens: moving the Treasury's three seats to the guild's answer at the Council takes two lobby steps instead of three.
   - "I'll listen," Fenn says. "I can't promise more than that."
-- **Understood.** — No cost. As things stand, the Treasury's three seats vote to tax every household in Varrow; Fenn makes up his mind when the Answer is posted. Moving them at the Council takes three lobby steps.
+- **Understood.** — No cost. As things stand, the Treasury's three seats would vote to tax every household in Varrow. Fenn decides when the Crown's Answer is posted in week 67. Moving them at the Council takes three lobby steps.
   - "Thank you for hearing me out," Fenn says.
 
 ## The Crown's Answer (`answer_vote`)
@@ -509,7 +507,7 @@ Week 72, the week of the vote.
 
 Threat 4, drovers, pays 80 silver. Steps: *Loading the Silver* (Load the silver without anyone on Drover's Road talking about it.); *The Road to Varrow* (Bring the carts down Drover's Road. Lord Ferrers' people know the date and may try to stop them.); *Quay Street* (Hand the silver over at Ostrander's office and get the seats written in the Council's book.).
 
-- Done: `seats_bought`: Ostrander's two Council seats pass to the Fourteen, Fourteen +12, Ostrander's −10, Aske +15. Failed: `seat_silver_lost`: Fourteen −6, Aske −10. Never sent: `seat_silver_lost`, Fourteen −6, Aske −10, and the player reads **The seat money stayed on Drover's Road.** No squad carried the families' money to Quay Street. Ostrander's keeps its two Council seats, and any silver the guild put in is gone.
+- Done: `seats_bought`: Ostrander's two Council seats pass to the Fourteen, Fourteen +12, Ostrander's −10, Aske +15. Failed: `seat_silver_lost`: Fourteen −6, Aske −10. Never sent: `seat_silver_lost`, Fourteen −6, Aske −10, and the player reads **The seat money stayed on Drover's Road.** No squad carried the families' money to Quay Street. Ostrander's keeps its two Council seats. Any silver the guild put in is lost.
 
 ## The Answer is posted (week 67)
 

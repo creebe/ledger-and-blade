@@ -251,7 +251,7 @@ describe('act2-3: 40 Coster Sells the Lender\'s Votes', () => {
 
   it('leaving it says it closes the household tax while the bank votes, and stops saying so once it cannot', () => {
     const left = choicesOf('coster_votes', at(58)).find((c) => c.effects.flag === 'coster_left')!;
-    expect(left.detail).toMatch(/After this, the household tax can only win if Ostrander's seats or the lender's seats stop voting on the Answer\./);
+    expect(left.detail).toMatch(/After this, the household tax can only win if Ostrander's two seats or the lender's two seats don't vote on the Crown's Answer\./);
     // after a broken strike, leaving Coster closes thinner pennies too
     const both = choicesOf('coster_votes', at(58, ['strike_broken'])).find((c) => c.effects.flag === 'coster_left')!;
     expect(both.detail).toMatch(/the household tax or thinner pennies can only win/);

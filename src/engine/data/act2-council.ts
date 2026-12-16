@@ -123,11 +123,14 @@ function closesText(s: GameState, extra: Partial<GameState['flags']>): string {
   const before = closedAnswers(s, {});
   const now = closedAnswers(s, extra).filter((a) => !before.includes(a) && a !== 'sell');
   if (!now.length) return '';
-  const names = now.map((a) => ANSWER_SHORT[a]).join(' or ');
-  const reopen = now.every((a) => !closedAnswers(s, extra, 'ostranders').includes(a) || !closedAnswers(s, extra, 'weighhouse').includes(a));
-  return reopen
-    ? ` After this, ${names} can only win if Ostrander's seats or the lender's seats stop voting on the Answer.`
-    : ` After this, ${names} can't win on the Answer.`;
+  const words = now.map((a) => ANSWER_SHORT[a]);
+  const names = words.length > 1 ? `${words.slice(0, -1).join(', ')} or ${words[words.length - 1]}` : words[0];
+  // name only the holders whose silence really reopens every closed answer
+  const reopens = (h: 'ostranders' | 'weighhouse') => (s.council.seats[h] ?? 0) > 0 && now.every((a) => !closedAnswers(s, extra, h).includes(a));
+  const who = [reopens('ostranders') && "Ostrander's two seats", reopens('weighhouse') && "the lender's two seats"].filter(Boolean).join(' or ');
+  return who
+    ? ` After this, ${names} can only win if ${who} don't vote on the Crown's Answer.`
+    : ` After this, ${names} can't win on the Crown's Answer, however the guild lobbies.`;
 }
 
 const costerChoices = (s: GameState): EventChoice[] => {
@@ -179,11 +182,9 @@ const COSTER_VOTES: EventDef = {
         : s.flags.pask_deal
           ? 'Wenna Pask comes up from the river flats with a wet sheet of paper. "Who throws a bank\'s receipt in the river?" she says. "It\'s from Ostrander\'s to Alderman Coster: his debts to the bank, forgiven. And what has Coster been telling the aldermen all month? That the lender\'s two seats will vote to sell what the Crown owns. What do you think the bank paid for?"'
           : 'A clerk from the lender\'s counting house comes to see Jory. She has copied a letter from Alderman Coster to Ostrander\'s. The bank forgives Coster\'s own debts, and Coster brings the lender\'s two Council seats to the sale when the Council votes on the Crown\'s Answer. She won\'t sign her name to it, but the guild can use the copy.',
-      s.start?.backer === 'merchant' && s.flags.orme_votes_bought && '"Those are the votes I promised you. Coster sold them twice."',
+      s.start?.backer === 'merchant' && s.flags.orme_votes_bought && '"Those are the votes I promised you. Coster sold them twice. My promise holds either way, and what the board does about Coster is up to you."',
       s.flags.coster_squeezed && 'Coster has avoided your people since the guild used his page from the river strongbox.',
-      s.flags.orme_votes_bought
-        ? '"My promise holds either way," Orme says. "What the board does about Coster is up to you."'
-        : 'What the guild does with this decides how the lender\'s two seats vote on the Crown\'s Answer.',
+      !(s.start?.backer === 'merchant' && s.flags.orme_votes_bought) && 'What the guild does with this decides how the lender\'s two seats vote on the Crown\'s Answer.',
     ),
   choices: costerChoices,
 };
@@ -310,7 +311,7 @@ const fennChoiceChoices = (s: GameState): EventChoice[] => {
       },
       {
         label: 'Understood.',
-        detail: `No cost. As things stand, the Treasury's three seats vote to ${ANSWER_WORDS[lean]}; Fenn makes up his mind when the Answer is posted. Moving them at the Council takes ${s.flags.fenn_ally ? 'one lobby step: the guild sits at the Treasury\'s table' : 'three lobby steps'}.`,
+        detail: `No cost. As things stand, the Treasury's three seats would vote to ${ANSWER_WORDS[lean]}. Fenn decides when the Crown's Answer is posted in week 67. Moving them at the Council takes ${s.flags.fenn_ally ? 'one lobby step, because the guild has a seat at the Treasury\'s table' : 'three lobby steps'}.`,
         effects: { flag: 'advice_none' },
         resultText: '"Thank you for hearing me out," Fenn says.',
       },
@@ -346,7 +347,7 @@ const fennChoiceChoices = (s: GameState): EventChoice[] => {
     },
     {
       label: "That's the Crown's decision.",
-      detail: `No cost. Fenn decides himself: as things stand, the Treasury's three seats vote to ${ANSWER_WORDS[lean]}; he makes up his mind when the Answer is posted.`,
+      detail: `No cost. Fenn decides when the Crown's Answer is posted in week 67. As things stand, the Treasury's three seats would vote to ${ANSWER_WORDS[lean]}.`,
       effects: { flag: 'advice_none' },
       resultText: '"Very well. I\'ll decide it myself," Fenn says.',
     },
@@ -529,6 +530,6 @@ export const ACT2_COUNCIL_CONTRACTS: ContractTemplate[] = [
     successFlag: 'seats_bought',
     failFlag: 'seat_silver_lost',
     expireFlags: ['seat_silver_lost'],
-    expire: { title: 'The seat money stayed on Drover\'s Road', text: "No squad carried the families' money to Quay Street. Ostrander's keeps its two Council seats, and any silver the guild put in is gone." },
+    expire: { title: 'The seat money stayed on Drover\'s Road', text: "No squad carried the families' money to Quay Street. Ostrander's keeps its two Council seats. Any silver the guild put in is lost." },
   },
 ];

@@ -334,7 +334,7 @@ export function declareAnswer(s: GameState, a: AnswerId): string | undefined {
   // a promise to Vorn (scene 32) to argue for the sale
   if (s.flags.vorn_carry && a !== 'sell' && !s.flags.vorn_promise_broken) {
     breakVornPromise(s);
-    addDispatch(s, 'politics', 'Vorn hears what the guild backs', [`The guild promised Vorn it would argue for the sale and has backed another answer. Ostrander's standing ${VORN_PROMISE_COST}, Vorn −30.`]);
+    addDispatch(s, 'politics', 'Vorn hears what the guild backs', [`The guild promised Vorn it would argue for the sale and has backed another answer. Ostrander's −${-VORN_PROMISE_COST}, Vorn −30.`]);
   }
   return undefined;
 }
@@ -435,7 +435,7 @@ export function resolveAnswer(s: GameState) {
   // a promise to argue for the sale is also broken by backing nothing (act2-3)
   if (s.flags.vorn_carry && !s.flags.vorn_promise_broken && !q.player) {
     breakVornPromise(s);
-    lines.push(`The guild promised Vorn it would argue for the sale and backed no answer. Ostrander's standing ${VORN_PROMISE_COST}, Vorn −30.`);
+    lines.push(`The guild promised Vorn it would argue for the sale and backed no answer. Ostrander's −${-VORN_PROMISE_COST}, Vorn −30.`);
   }
   if (q.player) {
     const won = q.player === a;
