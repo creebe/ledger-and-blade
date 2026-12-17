@@ -2,6 +2,31 @@
 
 Newest first. Each entry says what changed for a player, why (quoting the owner's feedback where it came from playtesting), and what was and wasn't checked. The live site is https://creebe.github.io/ledger-and-blade/ and is only republished on the owner's word; each entry notes whether it is live.
 
+## v0.21.2 (2026-12-17): The Council
+**v0.21.2: Act II, part B: the Council votes on the Crown's Answer.** *Not live.*
+
+- **What changed for a player.** Five new scenes run in weeks 50–72 and end in the vote.
+  - **The Fourteen split.** Lady Aske wants the noble families to buy back the bank's two Council seats. Lord Simon Ferrers, who leads the families who would rather pay the bank than lose their land, wants the money paid to the bank instead. If the guild saved Aske's silver, carrying it is free; otherwise the guild puts in 300 silver. A new story job carries the money, and the seats pass to the Fourteen if it gets through. A guild that betrayed Aske meets Lord Ferrers instead.
+  - **Coster sells the lender's votes** to the bank. Orme, Pask or a lender's clerk brings the proof. The guild can ruin him, own him or leave him, and the choice says which answers leaving him closes.
+  - **The porters stop work.** Dagny asks the guild onto the picket; the lender pays to open the quays. Joining keeps city work off the board for two weeks; breaking the strike ends Dagny for good.
+  - **Fenn asks what the guild would do.** If he trusts the guild, he takes its advice, and each choice shows the count it would get. Otherwise the guild can pay to be heard.
+  - **The Crown's Answer.** In the week of the vote, the guild sees every seat, the count and the gallery, and makes one last move: Dagny's porters, Sister Brune, Lady Aske, Vorn's words read into the record, or 300 silver to the lender's aldermen. Only moves that would change a vote are offered.
+  - **The posting** now says where each seat-holder starts and why. Breaking the promise to Vorn costs Ostrander's −25 (was −20), and backing no answer breaks it too; the Answer card warns beforehand.
+  - **A lender that follows the guild** (Orme or Coster) still needs one lobby step before it votes to stop paying.
+  - **Contested jobs** cost 8 feud from year two (9 in year one).
+- **Why.**
+  - The roadmap's Act II, built from the approved arc design (ARC §1.7).
+  - The open items from act2-1 and act2-2: what leaving Coster closes, Vorn's "decide later", the promise to Vorn, Orme's free votes, the posting's reasons.
+  - Main's watch item: war by week 144 was 28% against a target of 20% or less. 74 of 76 first wars were with the Ninth in year 3, fed by contested jobs while every rival sits at full aggression.
+- **What was checked.**
+  - 275 tests pass, including 49 new ones (`tests/act2-3.test.ts`) and a save migration to version 20.
+  - The story checker now plays Act II through the vote: 0 violations, nothing unreached, no unused facts; `PENDING_FACTS` is empty.
+  - Path audit (two passes), plain words (two passes), writing, story, systems and engine reviewers all ran; every critical and major finding is fixed.
+  - The sims are below.
+- **What wasn't checked.**
+  - No UI screenshots. The UI changes are one cost string and one warning line on the Answer card.
+  - The answers' own scenes (act2-4) and the act's close (act2-5) aren't built, so the vote's result can't be played through further yet.
+
 ## v0.21.1 (2026-12-16): The Crown's numbers
 **v0.21.1: Act II begins: the Crown's numbers.** *Not live.*
 
