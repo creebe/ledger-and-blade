@@ -222,7 +222,7 @@ describe("act2-2: scene 32, The Next Treaty, and the bank's first call", () => {
     let cs = choicesOf('vorn_treaty', s);
     expect(cs.map((c) => c.effects.flag)).toEqual(['vorn_carry', 'vorn_declined']);
     expect(cs[0].effects.crowns).toBe(100);
-    expect(cs[0].detail).toMatch(/promise breaks: Ostrander's −20, Vorn −30/);
+    expect(cs[0].detail).toMatch(/promise breaks: Ostrander's −25, Vorn −30/);
     s.flags.bank_paid_loan = true;
     cs = choicesOf('vorn_treaty', s);
     expect(cs[0].effects.crowns ?? 0).toBe(0);
@@ -370,7 +370,9 @@ describe('act2-2: reached from the week-26 fixture', () => {
     for (const l of lines) {
       const s = fresh();
       s.week = 50;
-      for (const f of Object.keys(FACTS)) if (l.when?.toString().includes(`flags.${f}`)) s.flags[f as FactId] = true;
+      const src = l.when?.toString() ?? '';
+      // a fact the line needs is read as `!!s.flags.x` or `s.flags.x`; one it excludes as `!s.flags.x` (act2-3's lines)
+      for (const f of Object.keys(FACTS)) if (src.includes(`flags.${f}`) && !(src.includes(`!s.flags.${f}`) && !src.includes(`!!s.flags.${f}`))) s.flags[f as FactId] = true;
       s.flags.vorn_promise_broken = false;
       expect(l.when ? l.when(s) : true, l.id).toBe(true);
     }

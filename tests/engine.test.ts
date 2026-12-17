@@ -700,6 +700,15 @@ describe('engine', () => {
     expect(g.npcs.wren).toEqual({ status: 'alive', attitude: 0 });
   });
 
+  it('version 19 saves track Lord Ferrers, alive and with no opinion of the guild', () => {
+    const s = newGame(48) as unknown as { version: number; npcs: Record<string, unknown> };
+    delete s.npcs.ferrers;
+    s.version = 19;
+    const g = migrateSave(s as never)!;
+    expect(g.version).toBe(SAVE_VERSION);
+    expect(g.npcs.ferrers).toEqual({ status: 'alive', attitude: 0 });
+  });
+
   it('a member who earns enough fame becomes a Legend, is named by the street and gets a signature', () => {
     const s = newGame(41);
     s.pendingEvents = [];

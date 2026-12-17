@@ -4,6 +4,7 @@ import { PROFESSIONS } from './professions';
 import { CAST_RANDOM, CAST_STORY } from './cast';
 import { BACKER_STORY } from './backer-scenes';
 import { ACT2_STORY } from './act2-scenes';
+import { ACT2_COUNCIL_STORY } from './act2-council';
 import { rosterCap } from '../economy/buildings';
 
 type Txt = string | ((s: GameState, m?: Member) => string);
@@ -542,7 +543,7 @@ const CORE_STORY: EventDef[] = [
 ];
 
 /** Every story beat (Act I, the backers, Act II). Beats whose window closes first are checked first, since only one fires a week. */
-export const STORY_EVENTS: EventDef[] = [...CORE_STORY, ...CAST_STORY, ...BACKER_STORY, ...ACT2_STORY].sort((a, b) => (a.window?.[1] ?? 0) - (b.window?.[1] ?? 0));
+export const STORY_EVENTS: EventDef[] = [...CORE_STORY, ...CAST_STORY, ...BACKER_STORY, ...ACT2_STORY, ...ACT2_COUNCIL_STORY].sort((a, b) => (a.window?.[1] ?? 0) - (b.window?.[1] ?? 0));
 
 function summonsChoices(s: GameState): EventChoice[] {
   const c: (EventChoice | false)[] = [
@@ -687,7 +688,8 @@ const WORLD_EVENTS: EventDef[] = [
     weight: 2,
     cooldown: 6,
     // a contact sends news; so does Dagny once the guild has got her brother out ("I owe you")
-    condition: (s) => !!(s.flags.dagny_contact || s.flags.ansel_freed),
+    // after the guild broke the porters' strike (act2-3) Dagny never writes to it again
+    condition: (s) => !!(s.flags.dagny_contact || s.flags.ansel_freed) && !s.flags.strike_broken,
     speaker: 'Dagny Fell',
     text: 'A porter\'s boy brings you a note from Dagny.',
     choices: [{ label: 'Read it', detail: '+2 Intel', effects: { intel: 2 }, resultText: 'It\'s mostly dock gossip, but some of it is useful.' }],

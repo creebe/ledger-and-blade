@@ -46,6 +46,7 @@ const FILES = [
   'src/engine/rivals/rival.ts',
   'src/engine/core/turn.ts',
   'src/engine/politics/council.ts',
+  'src/engine/politics/answer.ts',
   'src/engine/economy/board.ts',
   ...walk('src/ui', /\.tsx?$/),
   'src/App.tsx',

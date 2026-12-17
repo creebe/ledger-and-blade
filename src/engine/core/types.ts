@@ -338,6 +338,7 @@ export interface EventEffect extends ContractEffect {
   rivalAggression?: number;
   rival?: RivalId; // which rival rivalRenown/rivalAggression/feud apply to (default Hobb & Daughters)
   seat?: { from: SeatHolder; to: SeatHolder; n: number }; // Council seats change hands
+  answerMove?: { holder: FactionId; to: 'guild' | 'abstain' }; // the braid (The Crown's Answer): a seat-holder votes the guild's answer, or not at all
   feud?: number;
   flags?: FactId[]; // further facts set by the same choice
   unflag?: FactId; // a fact that stops being true

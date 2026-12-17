@@ -95,7 +95,7 @@ const FENN_NUMBERS: EventDef = {
 // ---------------------------------------------------------------------------
 
 const FIRST_LOOK = "Vorn will show the guild anything the bank sells before anyone else sees it.";
-const BROKEN = "If you back any other answer at the Council, the promise breaks: Ostrander's −20, Vorn −30.";
+const BROKEN = "If you back any other answer at the Council, or none, the promise breaks: Ostrander's −25, Vorn −30.";
 const EXPOSED = "The lender's two seats will start undecided on the Crown's Answer instead of voting to sell.";
 const EXPOSED_TEXT = "You tell the Council's aldermen what Vorn said. The lender's aldermen say they will want to see the bank's terms for the next treaty before they vote to sell it anything. Vorn writes it down in her small book.";
 
@@ -293,7 +293,7 @@ const VETS_MUSTER: EventDef = {
       s.flags.vets_shut
         ? 'Tobin Moss comes to the hall alone. Gil Hendry stays away: he still holds it against the guild that you told him it was yours to run.'
         : 'Gil Hendry comes to the hall with Tobin Moss.',
-      `"If the Crown stops paying the bank next summer, the bank will collect by force," ${s.flags.vets_shut ? 'Tobin' : 'Gil'} says. "About twenty of us from Cassel Ford live in the Lower Town. We would turn out with your guild if it comes to fighting. We need kit, and we want to know you'll call us."`,
+      `"If the Crown stops paying the bank ${s.week <= 48 ? 'next' : 'this'} summer, the bank will collect by force," ${s.flags.vets_shut ? 'Tobin' : 'Gil'} says. "About twenty of us from Cassel Ford live in the Lower Town. We would turn out with your guild if it comes to fighting. We need kit, and we want to know you'll call us."`,
       s.flags.vets_pensions_paid && '"The men at the Kettle remember who carried their pensions."',
       s.flags.vets_owed && '"The guild still owes the four of us. If you want the men ready, you pay for their kit and something toward that debt."',
     ),
@@ -328,13 +328,14 @@ const ORME_VOTES: EventDef = {
   minor: true,
   window: [40, 56],
   after: ['orme_board', 'fenn_numbers'],
-  condition: (s) => backedBy('merchant')(s) && s.week <= LAST_BACKER_WEEK,
+  // after Coster's scene (act2-3) the lender's votes are already settled: Orme no longer offers them
+  condition: (s) => backedBy('merchant')(s) && s.week <= LAST_BACKER_WEEK && s.eventWeeks.coster_votes === undefined,
   title: "The Lender's Votes",
   speaker: 'Matthias Orme',
   text: (s) =>
     lines(
       'Matthias Orme comes to the hall.',
-      '"Next summer the Council votes on how the Crown answers the bank," he says. "The lender has two seats on the Council. I can bring both of them to whatever answer your guild backs, except putting less silver in the penny. The lender won\'t vote to thin its own coin."',
+      `"${s.week <= 48 ? 'Next' : 'This'} summer the Council votes on how the Crown answers the bank," he says. "The lender has two seats on the Council. I can bring both of them to whatever answer your guild backs, except putting less silver in the penny. The lender won't vote to thin its own coin."`,
       s.flags.treaty_exposed
         ? '"Since you told the Council about the bank\'s treaty, the lender\'s aldermen don\'t know which way to vote. They\'ll follow me."'
         : s.flags.vorn_carry && '"I hear you promised Vorn the sale. The lender votes to sell already, so my votes are only worth something to you if you back another answer."',
@@ -346,14 +347,14 @@ const ORME_VOTES: EventDef = {
     s.flags.orme_refused || s.flags.orme_job_refused
       ? {
           label: 'Done.',
-          detail: "−150 silver. The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny.",
+          detail: "−150 silver. The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny. Before they vote to stop paying the bank, the guild still has to lobby them once.",
           requires: { crowns: 150 },
           effects: { crowns: -150, flag: 'orme_votes_bought' },
           resultText: 'Orme puts the silver in his purse. "The aldermen will vote your way."',
         }
       : {
           label: 'Done.',
-          detail: "The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny. In the spring of the guild's third year, it carries the wool merchants' convoy to Harrowmere. Losing that convoy will cost standing with the lender.",
+          detail: "The lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny. Before they vote to stop paying the bank, the guild still has to lobby them once. In the spring of the guild's third year, it carries the wool merchants' convoy to Harrowmere. Losing that convoy will cost standing with the lender.",
           effects: { flag: 'orme_votes_bought' },
           resultText: '"Good," Orme says. "Now you owe me a convoy."',
         },
@@ -378,7 +379,7 @@ const COOP_FUND: EventDef = {
   text: (s) =>
     lines(
       'Nan Tolley comes up from the river steps.',
-      '"The co-op is collecting a strike fund," she says. "If the Council talks about taxing the households next summer, the porters will stop work to tell them no. We need money to feed people while they\'re out."',
+      `"The co-op is collecting a strike fund," she says. "If the Council talks about taxing the households ${s.week <= 48 ? 'next' : 'this'} summer, the porters will stop work to tell them no. We need money to feed people while they're out."`,
       s.flags.coop_stood || s.flags.coop_paid
         ? '"You stood by us at the river steps. We\'re asking you first."'
         : s.flags.coop_snub && '"You told me our money was a gift to the guild. Here\'s a chance to give some back."',

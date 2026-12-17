@@ -220,6 +220,12 @@ export function endReplacedDecrees(s: GameState) {
 /** Called once per week at the end of the turn. */
 export function weeklyCouncil(s: GameState) {
   s.council.active = s.council.active.filter((a) => a.untilWeek > s.week);
+  // the Act Against Strikes is about the porters' strike: once the strike is called, the lender withdraws it from the agenda
+  if (s.eventWeeks.dagny_strike !== undefined && s.council.agenda.some((a) => a.id === 'combination_act')) {
+    s.council.agenda = s.council.agenda.filter((a) => a.id !== 'combination_act');
+    if (!s.council.agenda.length) s.council.voteWeek = undefined;
+    addDispatch(s, 'politics', 'The Act Against Strikes is withdrawn', ['The porters have called their strike, so the lender has withdrawn the Act Against Strikes from the Council\'s agenda. Any Influence spent lobbying on it is gone.']);
+  }
   if (s.council.question) {
     if (s.week >= s.council.question.voteWeek) resolveAnswer(s);
     else answerRivalLobbying(s);

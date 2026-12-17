@@ -6,8 +6,8 @@ import { ACT2_FROM, beatRate, exploreAll } from '../scripts/story-check';
 // Plays many games with random story choices and checks the narrative holds
 // together: no dead branches, broken text, contradictions or out-of-order beats.
 describe('story coherence', () => {
-  // Act I from week 1 for 30 weeks; Act II from twenty week-26 starts (five per backer) to week 56
-  const { all: r, late } = exploreAll(400, 30, 300, 31);
+  // Act I from week 1 for 30 weeks; Act II from twenty week-26 starts (five per backer) to the vote on the Crown's Answer
+  const { all: r, late } = exploreAll(400, 30, 300);
 
   it('has no violations', () => {
     expect(r.violations.slice(0, 10)).toEqual([]);

@@ -18,6 +18,7 @@ import {
   moveSeats,
   newGame,
   postAnswer,
+  stepsNeeded,
   resolveAnswer,
   answerRivalLobbying,
   seatHolders,
@@ -151,8 +152,11 @@ describe('M1: Council seats as state', () => {
     for (const id of ['seat_audit', 'combination_act', 'crown_mills', 'war_levy']) expect(DECREES.find((d) => d.id === id)!.available!(s), id).toBe(false);
     const t = at(50);
     for (const id of ['seat_audit', 'crown_mills']) expect(DECREES.find((d) => d.id === id)!.available!(t), id).toBe(true);
-    // the Act Against Strikes waits for the strike scene (act2-3)
-    expect(DECREES.find((d) => d.id === 'combination_act')!.available!(t)).toBe(false);
+    // the Act Against Strikes is on the agenda in year two until the porters' strike has happened (act2-3)
+    const strikes = DECREES.find((d) => d.id === 'combination_act')!;
+    expect(strikes.available!(t)).toBe(true);
+    t.eventWeeks.dagny_strike = 50;
+    expect(strikes.available!(t)).toBe(false);
   });
 
   it("puts the audit on the spring agenda of year two while Ostrander's holds seats", () => {
@@ -340,17 +344,25 @@ describe('M2: the Crown’s Answer', () => {
   it('row 6: the lender follows the guild, except to put less silver in the penny', () => {
     for (const f of ['coster_owned', 'orme_votes_bought'] as const) {
       const s = answerAt([f], 60); // Fenn leans debase
-      declareAnswer(s, 'default');
-      expect(answerVote(s, 'weighhouse')).toBe('default');
-      expect(winner(s)).toBe('default'); // L2 + LT2 against O2 and T3 on debase
       declareAnswer(s, 'debase');
       expect(answerVote(s, 'weighhouse')).toBe('sell');
+      declareAnswer(s, 'tax');
+      expect(answerVote(s, 'weighhouse')).toBe('tax');
+      declareAnswer(s, 'default');
+      // act2-3: the lender holds Crown paper, so even when it follows the guild it takes one lobby step to vote to stop paying
+      expect(answerVote(s, 'weighhouse')).toBe('sell');
+      expect(stepsNeeded(s, 'weighhouse')).toBe(1);
+      lobbyRoute(s, ['weighhouse']);
+      expect(answerVote(s, 'weighhouse')).toBe('default');
+      expect(winner(s)).toBe('default'); // L2 + LT2 against O2 and T3 on debase
     }
     const lean = answerAt(['coster_owned', 'silver_lost']); // Fenn leans sell: T3 + O2 beat L + LT
     declareAnswer(lean, 'default');
+    lobbyRoute(lean, ['weighhouse']);
     expect(winner(lean)).toBe('sell');
     const audit = answerAt(['coster_owned', 'silver_lost', 'seat_audit_passed']);
     declareAnswer(audit, 'default');
+    lobbyRoute(audit, ['weighhouse']);
     expect(winner(audit)).toBe('default');
   });
 
@@ -474,7 +486,21 @@ describe('M2: the Crown’s Answer', () => {
     expect(s.flags.vorn_promise_broken).toBeFalsy();
     declareAnswer(s, 'tax');
     expect(s.flags.vorn_promise_broken).toBe(true);
-    expect(s.factions.ostranders.standing).toBe(st - 20);
+    expect(s.factions.ostranders.standing).toBe(st - 25);
+  });
+
+  it('act2-3: backing no answer by the vote also breaks a promise to Vorn', () => {
+    const s = answerAt(['vorn_carry']);
+    const st = s.factions.ostranders.standing;
+    s.week = 72;
+    resolveAnswer(s);
+    expect(s.flags.vorn_promise_broken).toBe(true);
+    expect(s.factions.ostranders.standing).toBe(st - 25);
+    const kept = answerAt(['vorn_carry']);
+    declareAnswer(kept, 'sell');
+    kept.week = 72;
+    resolveAnswer(kept);
+    expect(kept.flags.vorn_promise_broken).toBeFalsy();
   });
 
   it('resolves: sets one answer and the guild’s result, and applies its effects', () => {
@@ -538,6 +564,7 @@ describe('M2 review fixes', () => {
   it('a holder that followed the guild gains standing with it when it wins', () => {
     const s = answerAt(['coster_owned'], 60);
     declareAnswer(s, 'default');
+    lobbyRoute(s, ['weighhouse']);
     const st = s.factions.weighhouse.standing;
     resolveAnswer(s);
     expect(s.flags.answer_guild_won).toBe(true);

@@ -10,9 +10,10 @@ import { MATERIAL_INFO } from '../economy/market';
 import { earnDeedFame, earnFame, mournLegend, squadHas } from '../people/legends';
 import { levelUp } from '../missions/missions';
 import { triggerDoorScene } from '../story/scenes';
+import { applyStoryOutcome } from '../story/outcomes';
 import { addRecord } from '../missions/narrative';
 import { raiseFeud, resolveOperation } from '../rivals/war';
-import { FEUD_CONTESTED } from '../core/tuning';
+import { contestedFeud } from '../core/tuning';
 import { rivalTakesContract } from '../rivals/rival';
 import { chance, uid } from '../core/rng';
 import type { Approach, Contract, GameState, MaterialId, Member, Mission, MissionReport, OutcomeTier } from '../core/types';
@@ -565,13 +566,14 @@ export function settleExpedition(s: GameState, ms: Mission) {
   if (c.op) resolveOperation(s, c, rewardMult > 0, summary);
   else if (c.contestedBy && rewardMult > 0) {
     const before = s.rivals[c.contestedBy].feud ?? 0;
-    raiseFeud(s, c.contestedBy, FEUD_CONTESTED);
+    raiseFeud(s, c.contestedBy, contestedFeud(s.week));
     const rise = Math.round((s.rivals[c.contestedBy].feud ?? 0) - before);
     summary.push(`${RIVALS[c.contestedBy].name} wanted this job and lost it to you.${rise > 0 ? ` Feud +${rise}` : ''}`);
   }
   const tpl = TEMPLATE_BY_ID[c.templateId];
   const outcomeFlag = rewardMult > 0 ? tpl?.successFlag : tpl?.failFlag;
   if (outcomeFlag) s.flags[outcomeFlag] = true;
+  applyStoryOutcome(s, tpl, rewardMult > 0, summary);
 
   // morale
   const moraleDelta = tier === 'Triumph' ? 10 : tier === 'Success' ? 6 : tier === 'Costly Success' ? 0 : tier === 'Failure' ? -8 : -15;
@@ -626,6 +628,7 @@ export function withdrawAtDoor(s: GameState, ms: Mission) {
   // a story job called off counts as failed, so the story can move on
   const tpl = TEMPLATE_BY_ID[c.templateId];
   if (tpl?.failFlag) s.flags[tpl.failFlag] = true;
+  applyStoryOutcome(s, tpl, false, summary);
   addDispatch(s, 'mission', `Withdrawn: ${c.title}`, summary, ms.id);
 }
 

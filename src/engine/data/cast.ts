@@ -1,5 +1,6 @@
 // The wider cast of Act I: a face for every faction and rival, and follow-ups
 // that react to what the guild did earlier. See docs/STORY.md, sections 4 and 5.
+import { ANSWER_VOTE } from './act2-council';
 import type { EventChoice, GameState, Member } from '../core/types';
 
 /** Met Dagny already. A save from before v0.19.4 has dagny_contact or dagny_friend but no met_dagny. */
@@ -812,6 +813,8 @@ export const CAST_RANDOM: EventDef[] = [
 // ---------------------------------------------------------------------------
 
 export const QUEUED_EVENTS: EventDef[] = [
+  // queued by triggerEvents in the week of the vote on the Crown's Answer (Act II's braid, data/act2-council.ts)
+  ANSWER_VOTE,
   {
     // queued by triggerEvents the week a squad brings the Ninth's colors home from Skell Gap
     id: 'ninth_colours',

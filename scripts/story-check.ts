@@ -5,7 +5,7 @@ import { EVENT_DEFS } from '../src/engine/data/registry';
 import { EXCLUSIVE_FACTS, FACTS, PENDING_FACTS, type FactId } from '../src/engine/data/facts';
 import { STORY_EVENTS } from '../src/engine/data/events';
 import { CODEX, CODEX_BY_ID } from '../src/engine/data/codex';
-import { advanceWeek, canChoose, dispatchExpedition, newGame, planBlocked, suggestPlan, type GameState } from '../src/engine';
+import { advanceWeek, canChoose, canLobbyAnswer, declareAnswer, dispatchExpedition, lobby, lobbyAnswer, newGame, setPosition, planBlocked, seatedFactions, suggestPlan, type GameState } from '../src/engine';
 import { botTurn, resolvePending } from './sim';
 
 const BAD_TEXT = /undefined|NaN|\[object |\{\w+\}|\$\{|null\b/;
@@ -209,6 +209,24 @@ export function exploreStory(runs: number, weeks: number, opts: { bases?: GameSt
         dispatchExpedition(s, c.id, plan);
         resolvePending(s, { minChance: 0.45, chooser });
       }
+      // the Crown's Answer: random bots never take a side, so the explorer backs a random answer once it is
+      // posted (most games) and lobbies a random seat-holder now and then, so every move of the vote is reached
+      // the spring vote of year two: the explorer sometimes backs the audit and lobbies for it, so the audit can pass
+      const audit = s.council.agenda.find((x) => x.id === 'seat_audit');
+      if (audit && rand() < 0.3) {
+        setPosition(s, 'seat_audit', 1);
+        for (const h of ['exchequer', 'weighhouse'] as const) lobby(s, 'seat_audit', h, 'influence');
+      }
+      const q = s.council.question;
+      // weighted toward the tax and thinner pennies: most of the braid's moves need an answer the Lower Town and the Fourteen don't start on
+      if (q && !q.player && s.week < q.voteWeek && rand() < 0.6) {
+        const r = rand();
+        declareAnswer(s, r < 0.4 ? 'debase' : r < 0.7 ? 'tax' : r < 0.85 ? 'default' : 'sell');
+      }
+      if (q?.player && rand() < 0.5) {
+        const open = seatedFactions(s).filter((h) => !canLobbyAnswer(s, h));
+        if (open.length) lobbyAnswer(s, open[Math.floor(rand() * open.length)]);
+      }
       void before;
       if (s.pendingEvents.length) violate('stuck', `Events left unresolved: ${s.pendingEvents.map((e) => e.defId).join(', ')}`);
       advanceWeek(s);
@@ -283,16 +301,46 @@ export function exploreStory(runs: number, weeks: number, opts: { bases?: GameSt
 /**
  * Rare Act I states random play seldom reaches by week 26, added to the bases so the explorer reads
  * every version of the Act II text: Vorn's slip with the bank's paid loan (and Fenn told), Vorn's
- * version B after the paid loan, and Isbet killed with the feud cooled below open war (Marta's letter).
+ * version B after the paid loan, Isbet killed with the feud cooled below open war (Marta's letter),
+ * two guilds Fenn trusts (the silver delivered and a seat at his table), one of them with the
+ * promise to Vorn already made, so his advice can break it, and a guild with Dagny and Sister Brune as
+ * friends, so the vote on the Crown's Answer offers their moves.
  */
 export function seededBases(): GameState[] {
-  const [a, b, c] = weekBases(5);
+  const all = weekBases(5);
+  const [a, b, c] = all;
+  // the act2-3 seeds need a guild that lives to the vote in week 72: the three with the most silver
+  const [d, e, f, g, h] = all.slice(3).sort((x, y) => y.crowns - x.crowns);
   Object.assign(a.flags, { vorn_slip: true, bank_paid_loan: true, fenn_stakes: true });
   Object.assign(b.flags, { ostranders_open: true, bank_paid_loan: true });
   delete b.flags.vorn_slip;
   c.npcs.isbet.status = 'dead';
   c.rivals.hobbs.stage = 0;
-  return [a, b, c];
+  // act2-3: Fenn trusts the guild (he takes its advice in Fenn Asks What You Would Do), once with the promise to Vorn already made
+  for (const x of [d, e]) {
+    for (const f of ['silver_lost', 'silver_abandoned', 'silver_declined', 'tapestry_lost'] as const) delete x.flags[f];
+    Object.assign(x.flags, { silver_accepted: true, silver_delivered: true, fenn_ally: true });
+  }
+  for (const f of ['vorn_silence', 'treaty_exposed', 'vorn_refused', 'vorn_declined', 'first_call_refused'] as const) delete e.flags[f];
+  Object.assign(e.flags, { vorn_carry: true, vorn_first_look: true });
+  e.eventWeeks.vorn_treaty = 25;
+  // act2-3: the friends the braid can call on, Dagny (fed the bread riot) and Sister Brune (the salts came home)
+  // the strike is marked as already over, so the Lower Town is still the guild's to win at the vote
+  for (const x of [f, g]) {
+    for (const k of ['dagny_contact', 'salts_failed', 'dagny_refused', 'ansel_lost'] as const) delete x.flags[k];
+    Object.assign(x.flags, { dagny_friend: true, met_dagny: true, salts_delivered: true, met_oda: true });
+    x.eventWeeks.dagny_strike = 25;
+  }
+  // f also kept Vorn's words for later (decide later), so reading them into the record is on offer at the vote
+  for (const k of ['vorn_silence', 'treaty_exposed', 'vorn_carry', 'vorn_declined', 'vorn_q_want'] as const) delete f.flags[k];
+  Object.assign(f.flags, { vorn_slip: true, vorn_refused: true });
+  f.eventWeeks.vorn_treaty = 25;
+  // and one where the Fourteen already hold the bank's seats, bought with the seat money, so Lady Aske can speak at the vote
+  for (const k of ['fourteen_out', 'fourteen_ferrers', 'seat_silver_lost', 'aske_betrayed'] as const) delete h.flags[k];
+  Object.assign(h.flags, { met_fourteen: true, seats_bought: true });
+  h.council.seats = { exchequer: 3, weighhouse: 2, fourteen: 2, lowertown: 2 };
+  h.eventWeeks.fourteen_split = 25;
+  return [a, b, c, d, e, f, g, h];
 }
 
 /** The first week of Act II's beats: they are judged by the games that start from week-26 bases. */
@@ -337,8 +385,11 @@ export function mergeReports(early: StoryReport, late: StoryReport): StoryReport
   return r;
 }
 
-/** The whole story checker: Act I from week 1, Act II from the week-26 bases (to week 56 by default). */
-export function exploreAll(runs = 400, weeks = 30, lateRuns = 300, lateWeeks = 31): { early: StoryReport; late: StoryReport; all: StoryReport } {
+/** The whole story checker: Act I from week 1, Act II from the week-26 bases (through the vote in week 72 by default). */
+/** Act II games run from the week-26 bases through the vote on the Crown's Answer at the end of week 72. */
+export const ACT2_WEEKS = 47;
+
+export function exploreAll(runs = 400, weeks = 30, lateRuns = 300, lateWeeks = ACT2_WEEKS): { early: StoryReport; late: StoryReport; all: StoryReport } {
   const early = exploreStory(runs, weeks);
   const late = exploreStory(lateRuns, lateWeeks, { bases: [...weekBases(5), ...seededBases()] });
   return { early, late, all: mergeReports(early, late) };
@@ -349,7 +400,7 @@ const median = (xs: number[]) => (xs.length ? [...xs].sort((a, b) => a - b)[Math
 export function reportMarkdown(r: StoryReport): string {
   const L: string[] = [];
   L.push('# Story coverage report', '');
-  L.push(`Generated by \`npm run story\`: ${r.runs} games × ${r.weeks} weeks from week 1, plus Act II games from twenty week-26 starts (five per backer) to week 56; random story choices, careful management bot. Beats that open in week ${ACT2_FROM} or later are counted in the Act II games.`, '');
+  L.push(`Generated by \`npm run story\`: ${r.runs} games × ${r.weeks} weeks from week 1, plus Act II games from twenty week-26 starts (five per backer) to week ${26 + ACT2_WEEKS}; random story choices, careful management bot. Beats that open in week ${ACT2_FROM} or later are counted in the Act II games.`, '');
   L.push(`## Problems: ${r.violations.length}`, '');
   if (!r.violations.length) L.push('None found.', '');
   const byKind: Record<string, Violation[]> = {};
