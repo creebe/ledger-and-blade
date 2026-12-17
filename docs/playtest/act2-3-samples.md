@@ -22,7 +22,7 @@ Weeks 50–58.
   - "Wonderful," Lady Aske says. "The farmer at the barn expects you."
 - **Lord Ferrers has the better plan.** — Fourteen +4, Aske −25, Ferrers +20. The families pay the bank each year, and the bank leaves their castles alone. The bank keeps its two Council seats.
   - You say so at the families' meeting. Lady Aske leaves before the vote. Lord Ferrers thanks the guild.
-- **The guild stays out of the families' business.** — Fourteen −3. Lady Aske sends her own people with her silver: the bank's two Council seats pass to the Fourteen, and the guild gets no credit for it. On the Crown's Answer, the Fourteen's two seats start on stopping payment to the bank.
+- **The guild stays out of the families' business.** — Fourteen −3. Lady Aske sends her own people with her silver: the bank's two Council seats pass to the Fourteen, and the guild gets no credit for it. Lady Aske won't speak for the guild at the Council. On the Crown's Answer, the Fourteen's two seats start on stopping payment to the bank.
   - "Then I'll send my own people," Lady Aske says.
 
 ### Version A: the silver was lost on the road
@@ -93,7 +93,7 @@ Weeks 56–62.
 
 > Matthias Orme comes to the hall. "Alderman Coster has promised the lender's two Council seats to the bank," he says. "When the Council votes on the Crown's Answer, they vote to sell what the Crown owns. In return, Ostrander's forgives Coster's own debts. I sit on the lender's board, so I have seen the bank's letter. I would rather someone other than me took it to the board."
 >
-> "Those are the votes I promised you. Coster sold them twice. My promise holds either way, and what the board does about Coster is up to you."
+> "Those are the votes I promised you. Coster sold them twice. My promise holds either way. What the board does about Coster is up to you."
 
 - **Take it to the lender's board.** — Treasury +4, the lender −4. Coster loses his office. Orme's promise still holds: the lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny.
   - The lender's board reads the proof and takes Coster's keys to the city scales. Orme tells the aldermen how to vote on the Crown's Answer.
@@ -334,7 +334,7 @@ Weeks 62–66.
 >
 > "As things are, I would sell what the Crown still owns. The bank has wanted an answer since we missed the payment. A sale raises silver fastest."
 >
-> "That is how the Treasury will vote. If the guild wants it to vote another way, the Council is the place to argue."
+> "Unless things change before the Answer is posted, that is how the Treasury will vote. If the guild wants it to vote another way, the Council is the place to argue."
 
 - **Hear us out first.** — −4 Influence. Fenn listens: moving the Treasury's three seats to the guild's answer at the Council takes two lobby steps instead of three.
   - "I'll listen," Fenn says. "I can't promise more than that."
@@ -353,7 +353,7 @@ Weeks 62–66.
 >
 > "As things are, I would put less silver in the penny. The porters would strike against a household tax."
 >
-> "That is how the Treasury will vote. If the guild wants it to vote another way, the Council is the place to argue."
+> "Unless things change before the Answer is posted, that is how the Treasury will vote. If the guild wants it to vote another way, the Council is the place to argue."
 
 - **Hear us out first.** — −4 Influence. Fenn listens: moving the Treasury's three seats to the guild's answer at the Council takes two lobby steps instead of three.
   - "I'll listen," Fenn says. "I can't promise more than that."
@@ -372,7 +372,7 @@ Weeks 62–66.
 >
 > "As things are, I would tax every household in Varrow. People already distrust the penny, so the households will have to pay."
 >
-> "That is how the Treasury will vote. If the guild wants it to vote another way, the Council is the place to argue."
+> "Unless things change before the Answer is posted, that is how the Treasury will vote. If the guild wants it to vote another way, the Council is the place to argue."
 
 - **Hear us out first.** — −4 Influence. Fenn listens: moving the Treasury's three seats to the guild's answer at the Council takes two lobby steps instead of three.
   - "I'll listen," Fenn says. "I can't promise more than that."

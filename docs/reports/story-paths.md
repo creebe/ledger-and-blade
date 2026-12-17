@@ -2285,7 +2285,7 @@ Story beat · src/engine/data/events.ts:444 · **When:** Weeks 9–18; after Sum
     - text at `root`: [IF fenn_ally]  "You sit at the Treasury's table, so you have seen some of these figures."  [END]
   - scene Fenn Asks What You Would Do (`fenn_choice`) (thread: Act II: the Council)
     - choice "Hear us out first." at `root` shown only if (fennTrust(s) < FENN_TRUSTS_AT) and not fenn_ally
-    - choice "Understood.": [IF fenn_ally]  one lobby step: the guild sits at the Treasury's table  [ELSE]  three lobby steps  [END]
+    - choice "Understood.": [IF fenn_ally]  one lobby step, because the guild has a seat at the Treasury's table  [ELSE]  three lobby steps  [END]
   - scene A Treasury Writ (`field_writ`) (thread: On the road)
     - fires picks a member where onRoad(s, m) and fenn_ally
   - expedition line "expedition line fenn_ally_seals" (`fenn_ally_seals`)
@@ -10831,8 +10831,8 @@ Story beat · src/engine/data/act2-scenes.ts:325 · **When:** Weeks 40–56; aft
 
 - `orme_votes_bought` changes:
   - scene Coster Sells the Lender's Votes (`coster_votes`) (thread: Act II: the Council)
-    - text at `root`: [IF backer is merchant and orme_votes_bought]  "Those are the votes I promised you. Coster sold them twice."  [END]
-    - text at `root`: [IF orme_votes_bought]  "My promise holds either way," Orme says. "What the board does about Coster is up to you."  [ELSE]  What the guild does with this decides how the lender's two seats vote on the Crown's Answer.  [END]
+    - text at `root`: [IF backer is merchant and orme_votes_bought]  "Those are the votes I promised you. Coster sold them twice. My promise holds either way. What the board does about Coster is up to you."  [END]
+    - text at `root`: [IF not (backer is merchant and orme_votes_bought)]  What the guild does with this decides how the lender's two seats vote on the Crown's Answer.  [END]
     - choice "Take it to the lender's board.": [IF (orme_votes_bought)]  Treasury +4, the lender −4. Coster loses his office. Orme's promise still holds: the lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny.  [ELSE]  Treasury +4, the lender −4. Coster loses his office. The lender's two seats start undecided on the Crown's Answer instead of voting to …
     - choice "Take it to the lender's board.": [IF (orme_votes_bought)]  The lender's board reads the proof and takes Coster's keys to the city scales. Orme tells the aldermen how to vote on the Crown's Answer.  [ELSE]  The lender's board reads the proof and takes Coster's keys to the city scales. The aldermen say they will make up their own minds on the Crown's Answer.  [END]
     - …and 3 more places in it
@@ -12342,7 +12342,7 @@ Story beat · src/engine/data/act2-council.ts:82 · **When:** Weeks 50–58; aft
 *Story contract The Fourteen's Seat Money (`seat_silver`):* Lady Aske is buying Ostrander's two Council seats for the Fourteen. Carry the families' silver from Drover's Road to Ostrander's office on Quay Street. The families who back Lord Ferrers want that money paid to the bank to keep their castles instead.
 - Done: sets `seats_bought`.
 - Failed: sets `seat_silver_lost`.
-- Never sent: sets `seat_silver_lost`. Player reads: **The seat money stayed on Drover's Road.** No squad carried the families' money to Quay Street. Ostrander's keeps its two Council seats, and any silver the guild put in is gone.
+- Never sent: sets `seat_silver_lost`. Player reads: **The seat money stayed on Drover's Road.** No squad carried the families' money to Quay Street. Ostrander's keeps its two Council seats. Any silver the guild put in is lost.
 
 **Path 13.1B.2** · sets `fourteen_ferrers` · 1 route
 
@@ -12352,7 +12352,7 @@ Story beat · src/engine/data/act2-council.ts:82 · **When:** Weeks 50–58; aft
 
 **Path 13.1B.3** · sets `fourteen_out`, `seats_bought` · 1 route
 
-- **You choose:** The guild stays out of the families' business. · _Fourteen −3. Lady Aske sends her own people with her silver: the bank's two Council seats pass to the Fourteen, and the guild gets no credit for it. On the Crown's Answer, the Fourteen's two seats start on stopping payment to the bank._ · `fourteen_split/root/c6`
+- **You choose:** The guild stays out of the families' business. · _Fourteen −3. Lady Aske sends her own people with her silver: the bank's two Council seats pass to the Fourteen, and the guild gets no credit for it. Lady Aske won't speak for the guild at the Council. On the Crown's Answer, the Fourteen's two seats start on stopping payment to the bank._ · `fourteen_split/root/c6`
   - **Result:** "Then I'll send my own people," Lady Aske says.
   - **Effects:** sets `fourteen_out`, `seats_bought`
 
@@ -12379,7 +12379,7 @@ Story beat · src/engine/data/act2-council.ts:82 · **When:** Weeks 50–58; aft
 *Story contract The Fourteen's Seat Money (`seat_silver`):* Lady Aske is buying Ostrander's two Council seats for the Fourteen. Carry the families' silver from Drover's Road to Ostrander's office on Quay Street. The families who back Lord Ferrers want that money paid to the bank to keep their castles instead.
 - Done: sets `seats_bought`.
 - Failed: sets `seat_silver_lost`.
-- Never sent: sets `seat_silver_lost`. Player reads: **The seat money stayed on Drover's Road.** No squad carried the families' money to Quay Street. Ostrander's keeps its two Council seats, and any silver the guild put in is gone.
+- Never sent: sets `seat_silver_lost`. Player reads: **The seat money stayed on Drover's Road.** No squad carried the families' money to Quay Street. Ostrander's keeps its two Council seats. Any silver the guild put in is lost.
 
 **Path 13.1C.2** · sets `fourteen_ferrers` · 1 route
 
@@ -12416,7 +12416,7 @@ Story beat · src/engine/data/act2-council.ts:82 · **When:** Weeks 50–58; aft
 *Story contract The Fourteen's Seat Money (`seat_silver`):* Lady Aske is buying Ostrander's two Council seats for the Fourteen. Carry the families' silver from Drover's Road to Ostrander's office on Quay Street. The families who back Lord Ferrers want that money paid to the bank to keep their castles instead.
 - Done: sets `seats_bought`.
 - Failed: sets `seat_silver_lost`.
-- Never sent: sets `seat_silver_lost`. Player reads: **The seat money stayed on Drover's Road.** No squad carried the families' money to Quay Street. Ostrander's keeps its two Council seats, and any silver the guild put in is gone.
+- Never sent: sets `seat_silver_lost`. Player reads: **The seat money stayed on Drover's Road.** No squad carried the families' money to Quay Street. Ostrander's keeps its two Council seats. Any silver the guild put in is lost.
 
 **Path 13.1D.2** · sets `fourteen_ferrers` · 1 route
 
@@ -12453,7 +12453,7 @@ Story beat · src/engine/data/act2-council.ts:82 · **When:** Weeks 50–58; aft
 
 ### 13.2 Coster Sells the Lender's Votes (`coster_votes`)
 
-Story beat · src/engine/data/act2-council.ts:167 · **When:** Weeks 56–62; when week <= 64 and not coster_exposed; needs alive: Alderman Piet Coster.
+Story beat · src/engine/data/act2-council.ts:170 · **When:** Weeks 56–62; when week <= 64 and not coster_exposed; needs alive: Alderman Piet Coster.
 
 **Reads:** who backed the guild, `coster_exposed`, `coster_ledger`, `coster_squeezed`, `orme_votes_bought`, `pask_deal`.
 
@@ -12469,11 +12469,11 @@ The scene does not fire: its trigger ((week <= 64 and not coster_exposed)) is fa
 
 > [IF backer is merchant] Matthias Orme comes to the hall. "Alderman Coster has promised the lender's two Council seats to the bank," he says. "When the Council votes on the Crown's Answer, they vote to sell what the Crown owns. In return, Ostrander's forgives Coster's own debts. I sit on the lender's board, so I have seen the bank's letter. I would rather someone other than me took it to the board." [ELSE IF pask_deal] Wenna Pask comes up from the river flats with a wet sheet of paper. "Who throws a bank's receipt in the river?" she says. "It's from Ostrander's to Alderman Coster: his debts to the bank, forgiven. And what has Coster been telling the aldermen all month? That the lender's two seats will vote to sell what the Crown owns. What do you think the bank paid for?" [ELSE] A clerk from the lender's counting house comes to see Jory. She has copied a letter from Alderman Coster to Ostrander's. The bank forgives Coster's own debts, and Coster brings the lender's two Council seats to the sale when the Council votes on the Crown's Answer. She won't sign her name to it, but the guild can use the copy. [END]
 >
-> [IF backer is merchant and orme_votes_bought] "Those are the votes I promised you. Coster sold them twice." [END]
+> [IF backer is merchant and orme_votes_bought] "Those are the votes I promised you. Coster sold them twice. My promise holds either way. What the board does about Coster is up to you." [END]
 >
 > [IF coster_squeezed] Coster has avoided your people since the guild used his page from the river strongbox. [END]
 >
->  "My promise holds either way," Orme says. "What the board does about Coster is up to you."
+> [IF not (backer is merchant and orme_votes_bought)] What the guild does with this decides how the lender's two seats vote on the Crown's Answer. [END]
 
 2 routes, 2 outcomes.
 
@@ -12485,7 +12485,7 @@ The scene does not fire: its trigger ((week <= 64 and not coster_exposed)) is fa
 >
 > [IF coster_squeezed] Coster has avoided your people since the guild used his page from the river strongbox. [END]
 >
->  "My promise holds either way," Orme says. "What the board does about Coster is up to you."
+>  What the guild does with this decides how the lender's two seats vote on the Crown's Answer.
 
 - **You choose:** Take it to the lender's board. · _Treasury +4, the lender −4. Coster loses his office. Orme's promise still holds: the lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny._ · `coster_votes/root/c1`
   - **Result:** The lender's board reads the proof and takes Coster's keys to the city scales. Orme tells the aldermen how to vote on the Crown's Answer.
@@ -12499,7 +12499,7 @@ The scene does not fire: its trigger ((week <= 64 and not coster_exposed)) is fa
 >
 > [IF coster_squeezed] Coster has avoided your people since the guild used his page from the river strongbox. [END]
 >
->  "My promise holds either way," Orme says. "What the board does about Coster is up to you."
+>  What the guild does with this decides how the lender's two seats vote on the Crown's Answer.
 
 - **You choose:** Leave it. · _No cost. Orme's promise still holds: the lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny._ · `coster_votes/root/c3`
   - **Result:** "Then Coster can explain to the bank why the votes went elsewhere," Orme says.
@@ -12565,11 +12565,11 @@ The scene does not fire: its trigger ((week <= 64 and not coster_exposed)) is fa
 
 > [IF backer is merchant] Matthias Orme comes to the hall. "Alderman Coster has promised the lender's two Council seats to the bank," he says. "When the Council votes on the Crown's Answer, they vote to sell what the Crown owns. In return, Ostrander's forgives Coster's own debts. I sit on the lender's board, so I have seen the bank's letter. I would rather someone other than me took it to the board." [ELSE IF pask_deal] Wenna Pask comes up from the river flats with a wet sheet of paper. "Who throws a bank's receipt in the river?" she says. "It's from Ostrander's to Alderman Coster: his debts to the bank, forgiven. And what has Coster been telling the aldermen all month? That the lender's two seats will vote to sell what the Crown owns. What do you think the bank paid for?" [ELSE] A clerk from the lender's counting house comes to see Jory. She has copied a letter from Alderman Coster to Ostrander's. The bank forgives Coster's own debts, and Coster brings the lender's two Council seats to the sale when the Council votes on the Crown's Answer. She won't sign her name to it, but the guild can use the copy. [END]
 >
-> [IF backer is merchant and orme_votes_bought] "Those are the votes I promised you. Coster sold them twice." [END]
+> [IF backer is merchant and orme_votes_bought] "Those are the votes I promised you. Coster sold them twice. My promise holds either way. What the board does about Coster is up to you." [END]
 >
 > [IF coster_squeezed] Coster has avoided your people since the guild used his page from the river strongbox. [END]
 >
->  "My promise holds either way," Orme says. "What the board does about Coster is up to you."
+> [IF not (backer is merchant and orme_votes_bought)] What the guild does with this decides how the lender's two seats vote on the Crown's Answer. [END]
 
 2 routes, 2 outcomes.
 
@@ -12581,7 +12581,7 @@ The scene does not fire: its trigger ((week <= 64 and not coster_exposed)) is fa
 >
 > [IF coster_squeezed] Coster has avoided your people since the guild used his page from the river strongbox. [END]
 >
->  "My promise holds either way," Orme says. "What the board does about Coster is up to you."
+>  What the guild does with this decides how the lender's two seats vote on the Crown's Answer.
 
 - **You choose:** Take it to the lender's board. · _Treasury +4, the lender −4. Coster loses his office. Orme's promise still holds: the lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny._ · `coster_votes/root/c1`
   - **Result:** The lender's board reads the proof and takes Coster's keys to the city scales. Orme tells the aldermen how to vote on the Crown's Answer.
@@ -12595,7 +12595,7 @@ The scene does not fire: its trigger ((week <= 64 and not coster_exposed)) is fa
 >
 > [IF coster_squeezed] Coster has avoided your people since the guild used his page from the river strongbox. [END]
 >
->  "My promise holds either way," Orme says. "What the board does about Coster is up to you."
+>  What the guild does with this decides how the lender's two seats vote on the Crown's Answer.
 
 - **You choose:** Leave it. · _No cost. Orme's promise still holds: the lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny._ · `coster_votes/root/c3`
   - **Result:** "Then Coster can explain to the bank why the votes went elsewhere," Orme says.
@@ -12661,11 +12661,9 @@ The scene does not fire: its trigger ((week <= 64 and not coster_exposed)) is fa
 
 > Matthias Orme comes to the hall. "Alderman Coster has promised the lender's two Council seats to the bank," he says. "When the Council votes on the Crown's Answer, they vote to sell what the Crown owns. In return, Ostrander's forgives Coster's own debts. I sit on the lender's board, so I have seen the bank's letter. I would rather someone other than me took it to the board." 
 >
->  "Those are the votes I promised you. Coster sold them twice." 
+>  "Those are the votes I promised you. Coster sold them twice. My promise holds either way. What the board does about Coster is up to you." 
 >
 > [IF coster_squeezed] Coster has avoided your people since the guild used his page from the river strongbox. [END]
->
->  "My promise holds either way," Orme says. "What the board does about Coster is up to you."
 
 2 routes, 2 outcomes.
 
@@ -12734,7 +12732,7 @@ The scene does not fire: its trigger ((week <= 64 and not coster_exposed)) is fa
 
 ### 13.3 The Porters Stop Work (`dagny_strike`)
 
-Story beat · src/engine/data/act2-council.ts:229 · **When:** Weeks 58–64; when week <= 66; needs alive: Dagny Fell.
+Story beat · src/engine/data/act2-council.ts:230 · **When:** Weeks 58–64; when week <= 66; needs alive: Dagny Fell.
 
 **Reads:** `ansel_freed`, `ansel_lost`, `coop_fund_paid`, `coop_hall`, `dagny_refused`, `met_dagny`.
 
@@ -12979,7 +12977,7 @@ Story beat · src/engine/data/act2-council.ts:229 · **When:** Weeks 58–64; wh
 
 ### 13.4 Fenn Asks What You Would Do (`fenn_choice`)
 
-Story beat · src/engine/data/act2-council.ts:356 · **When:** Weeks 62–66; after The Crown Can't Pay (`fenn_numbers`); when week <= 66; needs alive: Lord Treasurer Aubrey Fenn.
+Story beat · src/engine/data/act2-council.ts:357 · **When:** Weeks 62–66; after The Crown Can't Pay (`fenn_numbers`); when week <= 66; needs alive: Lord Treasurer Aubrey Fenn.
 
 **Reads:** `fenn_ally`, `fenn_q_lean`, `vorn_carry`, `vorn_promise_broken`.
 
@@ -12995,19 +12993,19 @@ Story beat · src/engine/data/act2-council.ts:356 · **When:** Weeks 62–66; af
 >
 > "As things are, I would {ANSWER_WORDS[lean]}. {leanReason(s)}"
 >
-> [IF (fennTrust(s) >= FENN_TRUSTS_AT)] "The guild has done more for the Crown this year than anyone. If you tell me what the Treasury should vote for, it will vote for it." [ELSE] "That is how the Treasury will vote. If the guild wants it to vote another way, the Council is the place to argue." [END]
+> [IF (fennTrust(s) >= FENN_TRUSTS_AT)] "The guild has done more for the Crown this year than anyone. If you tell me what the Treasury should vote for, it will vote for it." [ELSE] "Unless things change before the Answer is posted, that is how the Treasury will vote. If the guild wants it to vote another way, the Council is the place to argue." [END]
 
 6 routes, 5 outcomes.
 
 **Path 13.4A.1** · sets `advice_none` · 2 routes
 
-- **You choose:** Understood. · _No cost. As things stand, the Treasury's three seats vote to {ANSWER_WORDS[lean]}; Fenn makes up his mind when the Answer is posted. Moving them at the Council takes one lobby step: the guild sits at the Treasury's table ._ (shown only if (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c2`
+- **You choose:** Understood. · _No cost. As things stand, the Treasury's three seats would vote to {ANSWER_WORDS[lean]}. Fenn decides when the Crown's Answer is posted in week 67. Moving them at the Council takes one lobby step, because the guild has a seat at the Treasury's table ._ (shown only if (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c2`
   - **Result:** "Thank you for hearing me out," Fenn says.
   - **Effects:** sets `advice_none`
 
 *Route 2:*
 
-- **You choose:** That's the Crown's decision. · _No cost. Fenn decides himself: as things stand, the Treasury's three seats vote to {ANSWER_WORDS[lean]}; he makes up his mind when the Answer is posted._ (shown only if not (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c7`
+- **You choose:** That's the Crown's decision. · _No cost. Fenn decides when the Crown's Answer is posted in week 67. As things stand, the Treasury's three seats would vote to {ANSWER_WORDS[lean]}._ (shown only if not (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c7`
   - **Result:** "Very well. I'll decide it myself," Fenn says.
   - **Effects:** sets `advice_none`
 
@@ -13047,19 +13045,19 @@ Story beat · src/engine/data/act2-council.ts:356 · **When:** Weeks 62–66; af
 >
 > "As things are, I would {ANSWER_WORDS[lean]}. {leanReason(s)}"
 >
-> [IF (fennTrust(s) >= FENN_TRUSTS_AT)] "The guild has done more for the Crown this year than anyone. If you tell me what the Treasury should vote for, it will vote for it." [ELSE] "That is how the Treasury will vote. If the guild wants it to vote another way, the Council is the place to argue." [END]
+> [IF (fennTrust(s) >= FENN_TRUSTS_AT)] "The guild has done more for the Crown this year than anyone. If you tell me what the Treasury should vote for, it will vote for it." [ELSE] "Unless things change before the Answer is posted, that is how the Treasury will vote. If the guild wants it to vote another way, the Council is the place to argue." [END]
 
 6 routes, 5 outcomes.
 
 **Path 13.4B.1** · sets `advice_none` · 2 routes
 
-- **You choose:** Understood. · _No cost. As things stand, the Treasury's three seats vote to {ANSWER_WORDS[lean]}; Fenn makes up his mind when the Answer is posted. Moving them at the Council takes one lobby step: the guild sits at the Treasury's table ._ (shown only if (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c2`
+- **You choose:** Understood. · _No cost. As things stand, the Treasury's three seats would vote to {ANSWER_WORDS[lean]}. Fenn decides when the Crown's Answer is posted in week 67. Moving them at the Council takes one lobby step, because the guild has a seat at the Treasury's table ._ (shown only if (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c2`
   - **Result:** "Thank you for hearing me out," Fenn says.
   - **Effects:** sets `advice_none`
 
 *Route 2:*
 
-- **You choose:** That's the Crown's decision. · _No cost. Fenn decides himself: as things stand, the Treasury's three seats vote to {ANSWER_WORDS[lean]}; he makes up his mind when the Answer is posted._ (shown only if not (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c7`
+- **You choose:** That's the Crown's decision. · _No cost. Fenn decides when the Crown's Answer is posted in week 67. As things stand, the Treasury's three seats would vote to {ANSWER_WORDS[lean]}._ (shown only if not (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c7`
   - **Result:** "Very well. I'll decide it myself," Fenn says.
   - **Effects:** sets `advice_none`
 
@@ -13099,7 +13097,7 @@ Story beat · src/engine/data/act2-council.ts:356 · **When:** Weeks 62–66; af
 >
 > "As things are, I would {ANSWER_WORDS[lean]}. {leanReason(s)}"
 >
-> [IF (fennTrust(s) >= FENN_TRUSTS_AT)] "The guild has done more for the Crown this year than anyone. If you tell me what the Treasury should vote for, it will vote for it." [ELSE] "That is how the Treasury will vote. If the guild wants it to vote another way, the Council is the place to argue." [END]
+> [IF (fennTrust(s) >= FENN_TRUSTS_AT)] "The guild has done more for the Crown this year than anyone. If you tell me what the Treasury should vote for, it will vote for it." [ELSE] "Unless things change before the Answer is posted, that is how the Treasury will vote. If the guild wants it to vote another way, the Council is the place to argue." [END]
 
 7 routes, 6 outcomes.
 
@@ -13111,13 +13109,13 @@ Story beat · src/engine/data/act2-council.ts:356 · **When:** Weeks 62–66; af
 
 **Path 13.4C.2** · sets `advice_none` · 2 routes
 
-- **You choose:** Understood. · _No cost. As things stand, the Treasury's three seats vote to {ANSWER_WORDS[lean]}; Fenn makes up his mind when the Answer is posted. Moving them at the Council takes three lobby steps ._ (shown only if (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c2`
+- **You choose:** Understood. · _No cost. As things stand, the Treasury's three seats would vote to {ANSWER_WORDS[lean]}. Fenn decides when the Crown's Answer is posted in week 67. Moving them at the Council takes three lobby steps ._ (shown only if (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c2`
   - **Result:** "Thank you for hearing me out," Fenn says.
   - **Effects:** sets `advice_none`
 
 *Route 2:*
 
-- **You choose:** That's the Crown's decision. · _No cost. Fenn decides himself: as things stand, the Treasury's three seats vote to {ANSWER_WORDS[lean]}; he makes up his mind when the Answer is posted._ (shown only if not (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c7`
+- **You choose:** That's the Crown's decision. · _No cost. Fenn decides when the Crown's Answer is posted in week 67. As things stand, the Treasury's three seats would vote to {ANSWER_WORDS[lean]}._ (shown only if not (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c7`
   - **Result:** "Very well. I'll decide it myself," Fenn says.
   - **Effects:** sets `advice_none`
 
@@ -13157,7 +13155,7 @@ Story beat · src/engine/data/act2-council.ts:356 · **When:** Weeks 62–66; af
 >
 > "As things are, I would {ANSWER_WORDS[lean]}. {leanReason(s)}"
 >
-> [IF (fennTrust(s) >= FENN_TRUSTS_AT)] "The guild has done more for the Crown this year than anyone. If you tell me what the Treasury should vote for, it will vote for it." [ELSE] "That is how the Treasury will vote. If the guild wants it to vote another way, the Council is the place to argue." [END]
+> [IF (fennTrust(s) >= FENN_TRUSTS_AT)] "The guild has done more for the Crown this year than anyone. If you tell me what the Treasury should vote for, it will vote for it." [ELSE] "Unless things change before the Answer is posted, that is how the Treasury will vote. If the guild wants it to vote another way, the Council is the place to argue." [END]
 
 7 routes, 6 outcomes.
 
@@ -13169,13 +13167,13 @@ Story beat · src/engine/data/act2-council.ts:356 · **When:** Weeks 62–66; af
 
 **Path 13.4D.2** · sets `advice_none` · 2 routes
 
-- **You choose:** Understood. · _No cost. As things stand, the Treasury's three seats vote to {ANSWER_WORDS[lean]}; Fenn makes up his mind when the Answer is posted. Moving them at the Council takes three lobby steps ._ (shown only if (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c2`
+- **You choose:** Understood. · _No cost. As things stand, the Treasury's three seats would vote to {ANSWER_WORDS[lean]}. Fenn decides when the Crown's Answer is posted in week 67. Moving them at the Council takes three lobby steps ._ (shown only if (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c2`
   - **Result:** "Thank you for hearing me out," Fenn says.
   - **Effects:** sets `advice_none`
 
 *Route 2:*
 
-- **You choose:** That's the Crown's decision. · _No cost. Fenn decides himself: as things stand, the Treasury's three seats vote to {ANSWER_WORDS[lean]}; he makes up his mind when the Answer is posted._ (shown only if not (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c7`
+- **You choose:** That's the Crown's decision. · _No cost. Fenn decides when the Crown's Answer is posted in week 67. As things stand, the Treasury's three seats would vote to {ANSWER_WORDS[lean]}._ (shown only if not (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c7`
   - **Result:** "Very well. I'll decide it myself," Fenn says.
   - **Effects:** sets `advice_none`
 
@@ -13215,19 +13213,19 @@ Story beat · src/engine/data/act2-council.ts:356 · **When:** Weeks 62–66; af
 >
 > "As things are, I would {ANSWER_WORDS[lean]}. {leanReason(s)}"
 >
-> [IF (fennTrust(s) >= FENN_TRUSTS_AT)] "The guild has done more for the Crown this year than anyone. If you tell me what the Treasury should vote for, it will vote for it." [ELSE] "That is how the Treasury will vote. If the guild wants it to vote another way, the Council is the place to argue." [END]
+> [IF (fennTrust(s) >= FENN_TRUSTS_AT)] "The guild has done more for the Crown this year than anyone. If you tell me what the Treasury should vote for, it will vote for it." [ELSE] "Unless things change before the Answer is posted, that is how the Treasury will vote. If the guild wants it to vote another way, the Council is the place to argue." [END]
 
 6 routes, 5 outcomes.
 
 **Path 13.4E.1** · sets `advice_none` · 2 routes
 
-- **You choose:** Understood. · _No cost. As things stand, the Treasury's three seats vote to {ANSWER_WORDS[lean]}; Fenn makes up his mind when the Answer is posted. Moving them at the Council takes one lobby step: the guild sits at the Treasury's table ._ (shown only if (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c2`
+- **You choose:** Understood. · _No cost. As things stand, the Treasury's three seats would vote to {ANSWER_WORDS[lean]}. Fenn decides when the Crown's Answer is posted in week 67. Moving them at the Council takes one lobby step, because the guild has a seat at the Treasury's table ._ (shown only if (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c2`
   - **Result:** "Thank you for hearing me out," Fenn says.
   - **Effects:** sets `advice_none`
 
 *Route 2:*
 
-- **You choose:** That's the Crown's decision. · _No cost. Fenn decides himself: as things stand, the Treasury's three seats vote to {ANSWER_WORDS[lean]}; he makes up his mind when the Answer is posted._ (shown only if not (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c7`
+- **You choose:** That's the Crown's decision. · _No cost. Fenn decides when the Crown's Answer is posted in week 67. As things stand, the Treasury's three seats would vote to {ANSWER_WORDS[lean]}._ (shown only if not (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c7`
   - **Result:** "Very well. I'll decide it myself," Fenn says.
   - **Effects:** sets `advice_none`
 
@@ -13267,19 +13265,19 @@ Story beat · src/engine/data/act2-council.ts:356 · **When:** Weeks 62–66; af
 >
 > "As things are, I would {ANSWER_WORDS[lean]}. {leanReason(s)}"
 >
-> [IF (fennTrust(s) >= FENN_TRUSTS_AT)] "The guild has done more for the Crown this year than anyone. If you tell me what the Treasury should vote for, it will vote for it." [ELSE] "That is how the Treasury will vote. If the guild wants it to vote another way, the Council is the place to argue." [END]
+> [IF (fennTrust(s) >= FENN_TRUSTS_AT)] "The guild has done more for the Crown this year than anyone. If you tell me what the Treasury should vote for, it will vote for it." [ELSE] "Unless things change before the Answer is posted, that is how the Treasury will vote. If the guild wants it to vote another way, the Council is the place to argue." [END]
 
 6 routes, 5 outcomes.
 
 **Path 13.4F.1** · sets `advice_none` · 2 routes
 
-- **You choose:** Understood. · _No cost. As things stand, the Treasury's three seats vote to {ANSWER_WORDS[lean]}; Fenn makes up his mind when the Answer is posted. Moving them at the Council takes one lobby step: the guild sits at the Treasury's table ._ (shown only if (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c2`
+- **You choose:** Understood. · _No cost. As things stand, the Treasury's three seats would vote to {ANSWER_WORDS[lean]}. Fenn decides when the Crown's Answer is posted in week 67. Moving them at the Council takes one lobby step, because the guild has a seat at the Treasury's table ._ (shown only if (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c2`
   - **Result:** "Thank you for hearing me out," Fenn says.
   - **Effects:** sets `advice_none`
 
 *Route 2:*
 
-- **You choose:** That's the Crown's decision. · _No cost. Fenn decides himself: as things stand, the Treasury's three seats vote to {ANSWER_WORDS[lean]}; he makes up his mind when the Answer is posted._ (shown only if not (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c7`
+- **You choose:** That's the Crown's decision. · _No cost. Fenn decides when the Crown's Answer is posted in week 67. As things stand, the Treasury's three seats would vote to {ANSWER_WORDS[lean]}._ (shown only if not (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c7`
   - **Result:** "Very well. I'll decide it myself," Fenn says.
   - **Effects:** sets `advice_none`
 
@@ -13319,7 +13317,7 @@ Story beat · src/engine/data/act2-council.ts:356 · **When:** Weeks 62–66; af
 >
 > "As things are, I would {ANSWER_WORDS[lean]}. {leanReason(s)}"
 >
-> [IF (fennTrust(s) >= FENN_TRUSTS_AT)] "The guild has done more for the Crown this year than anyone. If you tell me what the Treasury should vote for, it will vote for it." [ELSE] "That is how the Treasury will vote. If the guild wants it to vote another way, the Council is the place to argue." [END]
+> [IF (fennTrust(s) >= FENN_TRUSTS_AT)] "The guild has done more for the Crown this year than anyone. If you tell me what the Treasury should vote for, it will vote for it." [ELSE] "Unless things change before the Answer is posted, that is how the Treasury will vote. If the guild wants it to vote another way, the Council is the place to argue." [END]
 
 7 routes, 6 outcomes.
 
@@ -13331,13 +13329,13 @@ Story beat · src/engine/data/act2-council.ts:356 · **When:** Weeks 62–66; af
 
 **Path 13.4G.2** · sets `advice_none` · 2 routes
 
-- **You choose:** Understood. · _No cost. As things stand, the Treasury's three seats vote to {ANSWER_WORDS[lean]}; Fenn makes up his mind when the Answer is posted. Moving them at the Council takes three lobby steps ._ (shown only if (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c2`
+- **You choose:** Understood. · _No cost. As things stand, the Treasury's three seats would vote to {ANSWER_WORDS[lean]}. Fenn decides when the Crown's Answer is posted in week 67. Moving them at the Council takes three lobby steps ._ (shown only if (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c2`
   - **Result:** "Thank you for hearing me out," Fenn says.
   - **Effects:** sets `advice_none`
 
 *Route 2:*
 
-- **You choose:** That's the Crown's decision. · _No cost. Fenn decides himself: as things stand, the Treasury's three seats vote to {ANSWER_WORDS[lean]}; he makes up his mind when the Answer is posted._ (shown only if not (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c7`
+- **You choose:** That's the Crown's decision. · _No cost. Fenn decides when the Crown's Answer is posted in week 67. As things stand, the Treasury's three seats would vote to {ANSWER_WORDS[lean]}._ (shown only if not (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c7`
   - **Result:** "Very well. I'll decide it myself," Fenn says.
   - **Effects:** sets `advice_none`
 
@@ -13377,7 +13375,7 @@ Story beat · src/engine/data/act2-council.ts:356 · **When:** Weeks 62–66; af
 >
 > "As things are, I would {ANSWER_WORDS[lean]}. {leanReason(s)}"
 >
-> [IF (fennTrust(s) >= FENN_TRUSTS_AT)] "The guild has done more for the Crown this year than anyone. If you tell me what the Treasury should vote for, it will vote for it." [ELSE] "That is how the Treasury will vote. If the guild wants it to vote another way, the Council is the place to argue." [END]
+> [IF (fennTrust(s) >= FENN_TRUSTS_AT)] "The guild has done more for the Crown this year than anyone. If you tell me what the Treasury should vote for, it will vote for it." [ELSE] "Unless things change before the Answer is posted, that is how the Treasury will vote. If the guild wants it to vote another way, the Council is the place to argue." [END]
 
 7 routes, 6 outcomes.
 
@@ -13389,13 +13387,13 @@ Story beat · src/engine/data/act2-council.ts:356 · **When:** Weeks 62–66; af
 
 **Path 13.4H.2** · sets `advice_none` · 2 routes
 
-- **You choose:** Understood. · _No cost. As things stand, the Treasury's three seats vote to {ANSWER_WORDS[lean]}; Fenn makes up his mind when the Answer is posted. Moving them at the Council takes three lobby steps ._ (shown only if (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c2`
+- **You choose:** Understood. · _No cost. As things stand, the Treasury's three seats would vote to {ANSWER_WORDS[lean]}. Fenn decides when the Crown's Answer is posted in week 67. Moving them at the Council takes three lobby steps ._ (shown only if (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c2`
   - **Result:** "Thank you for hearing me out," Fenn says.
   - **Effects:** sets `advice_none`
 
 *Route 2:*
 
-- **You choose:** That's the Crown's decision. · _No cost. Fenn decides himself: as things stand, the Treasury's three seats vote to {ANSWER_WORDS[lean]}; he makes up his mind when the Answer is posted._ (shown only if not (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c7`
+- **You choose:** That's the Crown's decision. · _No cost. Fenn decides when the Crown's Answer is posted in week 67. As things stand, the Treasury's three seats would vote to {ANSWER_WORDS[lean]}._ (shown only if not (fennTrust(s) < FENN_TRUSTS_AT)) · `fenn_choice/root/c7`
   - **Result:** "Very well. I'll decide it myself," Fenn says.
   - **Effects:** sets `advice_none`
 
@@ -13455,7 +13453,7 @@ Story beat · src/engine/data/act2-council.ts:356 · **When:** Weeks 62–66; af
 
 ### 13.5 The Crown's Answer (`answer_vote`)
 
-Queued scene · src/engine/data/act2-council.ts:463 · **When:** see source.
+Queued scene · src/engine/data/act2-council.ts:464 · **When:** see source.
 
 **Queued by the rules, not drawn:** its real gate is in code (`story/scenes.ts:88`); this report treats it as possible.
 

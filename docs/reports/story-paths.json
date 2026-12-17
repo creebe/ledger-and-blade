@@ -450626,7 +450626,7 @@
      "id": "coster_votes",
      "title": "Coster Sells the Lender's Votes",
      "kind": "story",
-     "file": "src/engine/data/act2-council.ts:167",
+     "file": "src/engine/data/act2-council.ts:170",
      "trigger": [
       "Weeks 56–62",
       "when week <= 64 and not coster_exposed",
@@ -450689,7 +450689,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 138
+             "line": 141
             }
            ]
           }
@@ -450718,7 +450718,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 156
+             "line": 159
             }
            ]
           }
@@ -450760,7 +450760,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 138
+             "line": 141
             }
            ]
           }
@@ -450789,7 +450789,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 150
+             "line": 153
             }
            ]
           }
@@ -450818,7 +450818,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 156
+             "line": 159
             }
            ]
           }
@@ -450860,7 +450860,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 138
+             "line": 141
             }
            ]
           }
@@ -450889,7 +450889,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 156
+             "line": 159
             }
            ]
           }
@@ -450931,7 +450931,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 138
+             "line": 141
             }
            ]
           }
@@ -450960,7 +450960,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 150
+             "line": 153
             }
            ]
           }
@@ -450989,7 +450989,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 156
+             "line": 159
             }
            ]
           }
@@ -451031,7 +451031,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 138
+             "line": 141
             }
            ]
           }
@@ -451060,7 +451060,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 156
+             "line": 159
             }
            ]
           }
@@ -451102,7 +451102,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 138
+             "line": 141
             }
            ]
           }
@@ -451131,7 +451131,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 150
+             "line": 153
             }
            ]
           }
@@ -451160,7 +451160,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 156
+             "line": 159
             }
            ]
           }
@@ -451174,7 +451174,7 @@
      "id": "dagny_strike",
      "title": "The Porters Stop Work",
      "kind": "story",
-     "file": "src/engine/data/act2-council.ts:229",
+     "file": "src/engine/data/act2-council.ts:230",
      "trigger": [
       "Weeks 58–64",
       "when week <= 66",
@@ -451222,7 +451222,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 208
+             "line": 209
             }
            ]
           }
@@ -451251,7 +451251,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 214
+             "line": 215
             }
            ]
           }
@@ -451280,7 +451280,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 220
+             "line": 221
             }
            ]
           }
@@ -451322,7 +451322,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 208
+             "line": 209
             }
            ]
           }
@@ -451351,7 +451351,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 214
+             "line": 215
             }
            ]
           }
@@ -451380,7 +451380,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 220
+             "line": 221
             }
            ]
           }
@@ -451420,7 +451420,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 208
+             "line": 209
             }
            ]
           }
@@ -451449,7 +451449,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 214
+             "line": 215
             }
            ]
           }
@@ -451478,7 +451478,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 220
+             "line": 221
             }
            ]
           }
@@ -451518,7 +451518,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 208
+             "line": 209
             }
            ]
           }
@@ -451547,7 +451547,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 214
+             "line": 215
             }
            ]
           }
@@ -451576,7 +451576,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 220
+             "line": 221
             }
            ]
           }
@@ -451616,7 +451616,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 208
+             "line": 209
             }
            ]
           }
@@ -451645,7 +451645,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 214
+             "line": 215
             }
            ]
           }
@@ -451674,7 +451674,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 220
+             "line": 221
             }
            ]
           }
@@ -451712,7 +451712,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 205
+             "line": 206
             }
            ]
           }
@@ -451726,7 +451726,7 @@
      "id": "fenn_choice",
      "title": "Fenn Asks What You Would Do",
      "kind": "story",
-     "file": "src/engine/data/act2-council.ts:356",
+     "file": "src/engine/data/act2-council.ts:357",
      "trigger": [
       "Weeks 62–66",
       "after The Crown Can't Pay (`fenn_numbers`)",
@@ -451776,7 +451776,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 311
+             "line": 312
             }
            ]
           },
@@ -451795,7 +451795,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 347
+             "line": 348
             }
            ]
           }
@@ -451825,7 +451825,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 323
+             "line": 324
             }
            ]
           }
@@ -451857,7 +451857,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 329
+             "line": 330
             }
            ]
           }
@@ -451889,7 +451889,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 335
+             "line": 336
             }
            ]
           }
@@ -451921,7 +451921,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 341
+             "line": 342
             }
            ]
           }
@@ -451962,7 +451962,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 311
+             "line": 312
             }
            ]
           },
@@ -451981,7 +451981,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 347
+             "line": 348
             }
            ]
           }
@@ -452011,7 +452011,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 323
+             "line": 324
             }
            ]
           }
@@ -452043,7 +452043,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 329
+             "line": 330
             }
            ]
           }
@@ -452075,7 +452075,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 335
+             "line": 336
             }
            ]
           }
@@ -452107,7 +452107,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 341
+             "line": 342
             }
            ]
           }
@@ -452150,7 +452150,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 304
+             "line": 305
             }
            ]
           }
@@ -452180,7 +452180,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 311
+             "line": 312
             }
            ]
           },
@@ -452199,7 +452199,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 347
+             "line": 348
             }
            ]
           }
@@ -452229,7 +452229,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 323
+             "line": 324
             }
            ]
           }
@@ -452261,7 +452261,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 329
+             "line": 330
             }
            ]
           }
@@ -452293,7 +452293,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 335
+             "line": 336
             }
            ]
           }
@@ -452325,7 +452325,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 341
+             "line": 342
             }
            ]
           }
@@ -452366,7 +452366,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 304
+             "line": 305
             }
            ]
           }
@@ -452396,7 +452396,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 311
+             "line": 312
             }
            ]
           },
@@ -452415,7 +452415,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 347
+             "line": 348
             }
            ]
           }
@@ -452445,7 +452445,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 323
+             "line": 324
             }
            ]
           }
@@ -452477,7 +452477,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 329
+             "line": 330
             }
            ]
           }
@@ -452509,7 +452509,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 335
+             "line": 336
             }
            ]
           }
@@ -452541,7 +452541,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 341
+             "line": 342
             }
            ]
           }
@@ -452584,7 +452584,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 311
+             "line": 312
             }
            ]
           },
@@ -452603,7 +452603,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 347
+             "line": 348
             }
            ]
           }
@@ -452633,7 +452633,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 323
+             "line": 324
             }
            ]
           }
@@ -452665,7 +452665,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 329
+             "line": 330
             }
            ]
           }
@@ -452697,7 +452697,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 335
+             "line": 336
             }
            ]
           }
@@ -452729,7 +452729,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 341
+             "line": 342
             }
            ]
           }
@@ -452770,7 +452770,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 311
+             "line": 312
             }
            ]
           },
@@ -452789,7 +452789,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 347
+             "line": 348
             }
            ]
           }
@@ -452819,7 +452819,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 323
+             "line": 324
             }
            ]
           }
@@ -452851,7 +452851,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 329
+             "line": 330
             }
            ]
           }
@@ -452883,7 +452883,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 335
+             "line": 336
             }
            ]
           }
@@ -452915,7 +452915,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 341
+             "line": 342
             }
            ]
           }
@@ -452958,7 +452958,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 304
+             "line": 305
             }
            ]
           }
@@ -452988,7 +452988,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 311
+             "line": 312
             }
            ]
           },
@@ -453007,7 +453007,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 347
+             "line": 348
             }
            ]
           }
@@ -453037,7 +453037,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 323
+             "line": 324
             }
            ]
           }
@@ -453069,7 +453069,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 329
+             "line": 330
             }
            ]
           }
@@ -453101,7 +453101,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 335
+             "line": 336
             }
            ]
           }
@@ -453133,7 +453133,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 341
+             "line": 342
             }
            ]
           }
@@ -453174,7 +453174,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 304
+             "line": 305
             }
            ]
           }
@@ -453204,7 +453204,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 311
+             "line": 312
             }
            ]
           },
@@ -453223,7 +453223,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 347
+             "line": 348
             }
            ]
           }
@@ -453253,7 +453253,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 323
+             "line": 324
             }
            ]
           }
@@ -453285,7 +453285,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 329
+             "line": 330
             }
            ]
           }
@@ -453317,7 +453317,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 335
+             "line": 336
             }
            ]
           }
@@ -453349,7 +453349,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 341
+             "line": 342
             }
            ]
           }
@@ -453363,7 +453363,7 @@
      "id": "answer_vote",
      "title": "The Crown's Answer",
      "kind": "queued",
-     "file": "src/engine/data/act2-council.ts:463",
+     "file": "src/engine/data/act2-council.ts:464",
      "trigger": [],
      "reads": [
       "dagny_friend",
@@ -453416,7 +453416,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 421
+             "line": 422
             }
            ]
           }
@@ -453446,7 +453446,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 427
+             "line": 428
             }
            ]
           }
@@ -453476,7 +453476,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 434
+             "line": 435
             }
            ]
           }
@@ -453506,7 +453506,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 440
+             "line": 441
             }
            ]
           }
@@ -453536,7 +453536,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 446
+             "line": 447
             }
            ]
           }
@@ -453561,7 +453561,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 453
+             "line": 454
             }
            ]
           }

@@ -173,3 +173,103 @@ No critical findings: every scene reaches a choice the player can afford, and no
 | Note | 7 | — | — |
 
 Nothing fixed, per the brief (another reviewer is editing `src/` in parallel). Every fix above is text or a condition on facts that already exist. The exceptions, which are design proposals for main, are M3's cost for *Leave it*, M4's `aske_plate_lapsed`, M6's refund, m5's frozen lean and m11's cost for Aske.
+
+## Second pass
+
+Auditor: story-path-auditor, branch `claude/act2-3`. Read against `af37a78` (the plain-words second pass landed while this pass ran, on top of the fix commits `4c2f2ba` and `8763239`; line numbers below are for `af37a78`). Per the brief, no source file was edited.
+
+### Tool output
+
+- `npm run paths`: `story paths: 16 threads, 75 scenes, 2554 routes, 540 outcomes, 9616 combinations (9314 unseen in 400 games); 0 routes end without closing; 0 unchecked character names; 0 choices on a job that had left`
+- `npm run story`: `violations: 0 (Act II games: 0); unreached: none; read-never-set: none; never-set: none; pending set: none`
+- `npx tsc --noEmit -p .`: clean. `npx vitest run tests/act2-2.test.ts tests/act2-3.test.ts`: 89 passed.
+- `npx vite-node scripts/act2-council-samples.ts`: regenerated `docs/playtest/act2-3-samples.md` (553 lines, identical to the committed file).
+- `docs/reports/story-paths.md` and `.json` as committed in `af37a78` were stale (the closure line, Orme's line, Fenn's detail lines and the expiry text all changed in that commit without a rerun). Rerunning `npm run paths` leaves both files modified in the working tree; commit them with the next change.
+
+### What I read
+
+- **§13 Act II: the Council:** 5 scenes, 26 variants, 92 paths (1342 routes, 92 outcomes), the `seat_silver` contract's three endings, and the combinations table (4320 groups, 98 seen).
+- **§12 Act II: the Crown's numbers:** 3 scenes, 66 paths, 162 groups (58 seen); `vorn_treaty` and `fenn_numbers` in full.
+- **§11 the backers' Act II beats:** `vets_muster`, `orme_votes`, `coop_fund`, `college_penny`.
+- **Act I inputs:** `aske_plate`, the lender's scenes, `bread_riot`, `dagny_brother`, `ansel_chain`, `pask_chain`, `brune_salts`, `quarter_day`, `fenn_tapestry`, `ostrander_agent`, as in the first pass.
+- **Code:** the full diff `917fe4d..af37a78` in `src/`, `closedAnswers` (`answer.ts:249`) and `closesText` (`act2-council.ts:122`), worked by hand through every order of `coster_left`, `strike_broken`, `coster_owned`/`orme_votes_bought`, `seats_bought` and `seat_audit_passed`; every rendered line in the samples file; the bible's §5g and §11.
+
+### First-pass findings
+
+| # | Status | Where now | Check |
+|---|---|---|---|
+| M1 | **Fixed** | `act2-council.ts:122-134`, `:163`, `:217`; `answer.ts:249` | `closedAnswers` computes, before and after the choice, which answers the guild can no longer win, and with which holder silenced. Worked by hand: `coster_left` alone closes the tax, reopened by either Ostrander's or the lender (Brune); `strike_broken` first and then `coster_left` closes the tax and thinner pennies; `coster_owned` or `orme_votes_bought` plus `strike_broken` closes thinner pennies, and the *open the quays* line now says so; with `seats_bought` or the audit passed, nothing is closed and nothing is said. Since `af37a78` the line names only the holders whose silence really reopens every closed answer. |
+| M2 | **Fixed** | `codex.ts:368`, `:424`, `:426` | `coster_ruined` street talk and `j_coster_left` skip `orme_votes_bought`; `j_orme_votes` skips `coster_owned`. No remaining pair contradicts. |
+| M3 | **Fixed (text)** | `act2-council.ts:185-187` | In Orme's version the closing line no longer says the choice decides the vote; Orme says his promise holds either way. The design proposal (a cost for *Leave it* in this version) is still open for main; the choice is now honest about being Treasury +4 / lender −4 / Coster gone against nothing. |
+| M4 | **Fixed** | `act2-council.ts:104` | "My family's silver has been gone since last year" holds for both the failed and the lapsed job. `aske_plate_lapsed` not added (design, still open). |
+| M5 | **Fixed** | `act2-scenes.ts:296`, `:337`, `:381` | `next`/`this` on `s.week <= 48`. Year one is weeks 1–48, so this is right. No other wrong "next summer" in these threads (`act2-scenes.ts:66, 83` are `fenn_numbers`, weeks 30–36). |
+| M6 | **Fixed (text)** | `act2-council.ts:55`, `:533` | The detail says "If the job fails or lapses, the guild's 300 silver is gone"; the expiry says "Any silver the guild put in is lost." Refund not added (design, still open). |
+| M7 | **Fixed** | `act2-council.ts:249` | `ansel_lost && !dagny_refused` now gets "Ansel is still on the galleys. You said you would get him out." (Variant 13.3D). `ansel_lost` is only set by `dagny_brother` with `dagny_refused`, or by the `ansel_chain` job failing or lapsing, so the line is shown exactly when the guild promised. |
+| m1 | **Fixed** | `answer.ts:337`, `:438`; `act2-council.ts` advice result text | Both dispatches say "Ostrander's −25, Vorn −30"; advice that breaks the promise ends "Factor Vorn hears what the guild advised within the week." |
+| m2 | **Fixed** | `act2-council.ts:422`, `:435` | Dagny and Aske moves need `player !== 'sell'`. The sample "guild backs selling" shows only *Let the vote stand*. |
+| m3 | **Fixed** | `act2-council.ts:422`, `:474` | Move and gallery line both need `dagny_friend && !dagny_refused` (or `strike_joined` for the move). |
+| m4 | **Fixed** | `act2-council.ts:407`, `:441`, `:478` | `vornWordsUsable` gates both the move and the papers line. `j_vorn_words` still shows after `seats_bought`; it promises nothing, so this is acceptable. |
+| m5 | **Fixed** | `act2-council.ts:313-316`, `:348-351` | Both lines say "As things stand … would vote to …" and "Fenn decides when the Crown's Answer is posted in week 67." See new finding S2. |
+| m6 | **Fixed** | `act2-council.ts:283` | Tense reads `eventWeeks.dagny_strike`, which `scenes.ts:60` sets when the scene fires (the no-Dagny report too). |
+| m7 | **Fixed** | `act2-council.ts:305`, `:314` | With `fenn_ally`, *Hear us out* is hidden and *Understood* says one lobby step "because the guild has a seat at the Treasury's table" (matches `fenn_ally` in `facts.ts:27` and `events.ts:468`). |
+| m8 | **Fixed** | `act2-council.ts:373` | "last year". `fenn_numbers` fires in weeks 30–36. |
+| m9 | **Fixed** | `codex.ts:365` | Line ends at "keeps its two Council seats." |
+| m10 | **Fixed** | `codex.ts:427` | Lobby step added. |
+| m11 | **Fixed (rule)** | `act2-council.ts:435` | Aske's move needs `!fourteen_out`, so staying out now loses it. The choice's detail line doesn't say so: see new finding S3. |
+
+All 7 major and 11 minor first-pass findings are fixed. The design proposals still open for main: a cost for *Leave it* in Orme's version (M3), `aske_plate_lapsed` (M4), a refund on expiry (M6), and freezing Fenn's lean (m5).
+
+### New findings
+
+No critical or major findings.
+
+**S1 (Minor). The story bible wasn't updated for the fixes.** Reported.
+- Where: `docs/STORY.md:493`, `:497`, `:498-499`, `:502`, `:504`, `:507`, `:509`, `:510`. `git diff 917fe4d HEAD -- docs/STORY.md` is empty. CLAUDE.md requires the bible to change in the same pull request.
+- What is out of date:
+  - `:497` (40): "the detail line says what that closes: while Ostrander's two seats vote, a household tax can't win." Now computed by `closedAnswers`; it can name the tax or thinner pennies, and names the holders whose silence reopens them. In Orme's version Orme says his promise holds either way, and the "decides how the lender's two seats vote" line is dropped.
+  - `:498-499` (41): "With `coster_left` as well, the detail line says a tax or thinner pennies can then only win if the bank's seats stop voting." Now computed for every state (also `coster_owned`/`orme_votes_bought` plus `strike_broken`). The reads list is missing `ansel_lost` without `dagny_refused` ("Ansel is still on the galleys. You said you would get him out.").
+  - `:502` (42): "last autumn" is now "last year"; the strike reason has a past-tense form after the strike.
+  - `:504` (42, version B): with `fenn_ally`, *Hear us out* is hidden and *Understood* says one step.
+  - `:507` (Dagny's move): `dagny_friend` and not `dagny_refused`, or `strike_joined`; not when the guild backs selling. The gallery line follows the same rule.
+  - `:509` (Aske's move): also needs not `fourteen_out` and the guild not backing selling.
+  - `:510` (Vorn's move): also needs Ostrander's seated and voting; the papers line shows only when the move is offered.
+  - `:493` (seat money expiry): the text the player reads.
+  - §11.14–11.16: the backers' beats say "this summer" from week 49.
+- Fix: update those bullet points to match the code as above.
+
+**S2 (Minor). Fenn's untrusted line says the vote is settled; the detail beneath it says it isn't.** Reported.
+- Where: Variants 13.4C/D/G/H and 13.4A/B with low trust, `act2-council.ts:377` against `:314`.
+- Fenn says "That is how the Treasury will vote." The *Understood* detail now says "As things stand, the Treasury's three seats would vote to …. Fenn decides when the Crown's Answer is posted in week 67." The detail is right (`fennLean` is read again in week 67), so Fenn's line is the one that overstates.
+- Fix: `'"Unless things change before the Answer is posted, that is how the Treasury will vote. If the guild wants it to vote another way, the Council is the place to argue."'`
+
+**S3 (Minor). Staying out of the seat money now costs Aske's voice at the vote, and the choice doesn't say so.** Reported.
+- Where: Path 13.1B.3, `act2-council.ts:69`.
+- After the m11 fix, *The guild stays out* (with `aske_plate_saved`) still wins the Fourteen's seats free but loses *Ask Lady Aske to speak for the families* at the vote. The detail line names only Fourteen −3 and "the guild gets no credit for it". A player choosing between carrying the silver (risk, Fourteen +12, Aske +15, 80 silver) and staying out can't see the one thing that now separates them at the Council.
+- Fix: `` `Fourteen −3. Lady Aske sends her own people with her silver: the bank's two Council seats pass to the Fourteen, and the guild gets no credit for it. Lady Aske won't speak for the guild at the Council. ${SEATS_DO}` ``
+
+**S4 (Minor). Orme's merged line has a tacked-on ", and" clause.** Reported.
+- Where: Variant 13.2F, `act2-council.ts:185`.
+- "My promise holds either way, and what the board does about Coster is up to you." STORY.md §7 bans tacked-on ", and …" clauses.
+- Fix: `'"Those are the votes I promised you. Coster sold them twice. My promise holds either way. What the board does about Coster is up to you."'`
+
+**S5 (Note). `closedAnswers` treats the Treasury as movable even after Fenn took the guild's advice.** Reported.
+- Where: `answer.ts:256` (`h !== 'exchequer'`).
+- The strike's window (58–64) overlaps Fenn's (62–66). If Fenn has already taken the guild's advice, the Treasury is fixed and can't be lobbied (`canLobbyAnswer`: "Fenn is voting the way the guild advised him"), but `closedAnswers` still moves it. The strike's closure line can then understate what *open the quays* closes. The player chose the advice and knows the Treasury is fixed, so this is minor in effect.
+- Fix: in `closedAnswers`, count the Treasury as locked when the guild advised Fenn: `const locked = setup.locks[h]?.includes(a) || (setup.fixed.includes(h) && !setup.follows.includes(h));` (the Treasury is in `fixed` only when advised).
+
+**S6 (Note). The design proposals from the first pass are still open** (M3's cost for *Leave it* in Orme's version, M4's `aske_plate_lapsed`, M6's refund, m5's frozen lean). None is a defect now that the text is honest. N3 (a line from Vorn after the vote when the promise is kept) and N4 (a member-free strike report when Dagny is dead) also stand.
+
+**S7 (Note). The backers' combinations table shows 0 of 4752 groups seen.** The explorer plays 30 weeks and the backers' Act II beats open in week 40, and the table crosses facts from different starts. This was true before the fixes; no defect.
+
+### Counts (second pass)
+
+| | Count |
+|---|---|
+| First-pass findings fixed | 18 of 18 (7 major, 11 minor) |
+| First-pass findings not fixed | 0 |
+| New critical | 0 |
+| New major | 0 |
+| New minor | 4 (S1–S4), all reported |
+| New notes | 3 (S5–S7) |
+
+Nothing fixed in this pass, per the brief. Critical or major findings still open: none.

@@ -253,7 +253,7 @@ export function closedAnswers(s: GameState, extra: Partial<GameState['flags']>, 
   return ANSWER_IDS.filter((a) => {
     const positions: AnswerQuestion['positions'] = {};
     for (const h of Object.keys(setup.positions) as FactionId[]) {
-      const locked = setup.locks[h]?.includes(a) || (setup.fixed.includes(h) && h !== 'exchequer' && !setup.follows.includes(h));
+      const locked = setup.locks[h]?.includes(a) || (setup.fixed.includes(h) && !setup.follows.includes(h));
       positions[h] = h === silence ? 'abstain' : setup.positions[h] === 'abstain' ? 'abstain' : locked ? setup.positions[h] : a;
     }
     const q: AnswerQuestion = { id: 'answer', options: [...ANSWER_IDS], ...setup, positions, base: { ...positions }, steps: {}, voteWeek: ANSWER_VOTE_WEEK, player: a };

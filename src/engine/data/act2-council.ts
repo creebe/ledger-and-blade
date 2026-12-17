@@ -66,7 +66,7 @@ const fourteenChoices = (s: GameState): EventChoice[] => {
     saved
       ? {
           label: "The guild stays out of the families' business.",
-          detail: `Fourteen −3. Lady Aske sends her own people with her silver: the bank's two Council seats pass to the Fourteen, and the guild gets no credit for it. ${SEATS_DO}`,
+          detail: `Fourteen −3. Lady Aske sends her own people with her silver: the bank's two Council seats pass to the Fourteen, and the guild gets no credit for it. Lady Aske won't speak for the guild at the Council. ${SEATS_DO}`,
           effects: { standing: { fourteen: -3 }, flag: 'fourteen_out', flags: ['seats_bought'], seat: { from: 'ostranders', to: 'fourteen', n: 2 } },
           resultText: '"Then I\'ll send my own people," Lady Aske says.',
         }
@@ -182,7 +182,7 @@ const COSTER_VOTES: EventDef = {
         : s.flags.pask_deal
           ? 'Wenna Pask comes up from the river flats with a wet sheet of paper. "Who throws a bank\'s receipt in the river?" she says. "It\'s from Ostrander\'s to Alderman Coster: his debts to the bank, forgiven. And what has Coster been telling the aldermen all month? That the lender\'s two seats will vote to sell what the Crown owns. What do you think the bank paid for?"'
           : 'A clerk from the lender\'s counting house comes to see Jory. She has copied a letter from Alderman Coster to Ostrander\'s. The bank forgives Coster\'s own debts, and Coster brings the lender\'s two Council seats to the sale when the Council votes on the Crown\'s Answer. She won\'t sign her name to it, but the guild can use the copy.',
-      s.start?.backer === 'merchant' && s.flags.orme_votes_bought && '"Those are the votes I promised you. Coster sold them twice. My promise holds either way, and what the board does about Coster is up to you."',
+      s.start?.backer === 'merchant' && s.flags.orme_votes_bought && '"Those are the votes I promised you. Coster sold them twice. My promise holds either way. What the board does about Coster is up to you."',
       s.flags.coster_squeezed && 'Coster has avoided your people since the guild used his page from the river strongbox.',
       !(s.start?.backer === 'merchant' && s.flags.orme_votes_bought) && 'What the guild does with this decides how the lender\'s two seats vote on the Crown\'s Answer.',
     ),
@@ -374,7 +374,7 @@ const FENN_CHOICE: EventDef = {
       `"As things are, I would ${ANSWER_WORDS[lean]}. ${leanReason(s)}"`,
       trusted
         ? '"The guild has done more for the Crown this year than anyone. If you tell me what the Treasury should vote for, it will vote for it."'
-        : '"That is how the Treasury will vote. If the guild wants it to vote another way, the Council is the place to argue."',
+        : '"Unless things change before the Answer is posted, that is how the Treasury will vote. If the guild wants it to vote another way, the Council is the place to argue."',
     );
   },
   choices: fennChoiceChoices,
