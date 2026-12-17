@@ -22,7 +22,7 @@ Weeks 50–58.
   - "Wonderful," Lady Aske says. "The farmer at the barn expects you."
 - **Lord Ferrers has the better plan.** — Fourteen +4, Aske −25, Ferrers +20. The families pay the bank each year, and the bank leaves their castles alone. The bank keeps its two Council seats.
   - You say so at the families' meeting. Lady Aske leaves before the vote. Lord Ferrers thanks the guild.
-- **The guild stays out of the families' business.** — Fourteen −3. Lady Aske sends her own people with her silver: the bank's two Council seats pass to the Fourteen, and the guild gets no credit for it. Lady Aske won't speak for the guild at the Council. On the Crown's Answer, the Fourteen's two seats start on stopping payment to the bank.
+- **The guild stays out of the families' business.** — Fourteen −3. Lady Aske sends her own people with her silver, and the bank's two Council seats pass to the Fourteen. Lady Aske won't speak for the guild at the Council. On the Crown's Answer, the Fourteen's two seats start on stopping payment to the bank.
   - "Then I'll send my own people," Lady Aske says.
 
 ### Version A: the silver was lost on the road
@@ -39,7 +39,7 @@ Weeks 50–58.
   - "Wonderful," Lady Aske says. "I'll have the families' purse ready at Aske."
 - **Lord Ferrers has the better plan.** — Fourteen +4, Aske −25, Ferrers +20. The families pay the bank each year, and the bank leaves their castles alone. The bank keeps its two Council seats.
   - You say so at the families' meeting. Lady Aske leaves before the vote. Lord Ferrers thanks the guild.
-- **The guild stays out of the families' business.** — Fourteen −3. Without the money, the families buy nothing, and the bank keeps its two Council seats.
+- **The guild stays out of the families' business.** — Fourteen −3. The families can't pay for the seats without the guild's money, so the bank keeps its two Council seats.
   - "I see," Lady Aske says.
 
 ### Version A: the guild stayed out of the silver
@@ -56,14 +56,14 @@ Weeks 50–58.
   - "Wonderful," Lady Aske says. "I'll have the families' purse ready at Aske."
 - **Lord Ferrers has the better plan.** — Fourteen +4, Aske −25, Ferrers +20. The families pay the bank each year, and the bank leaves their castles alone. The bank keeps its two Council seats.
   - You say so at the families' meeting. Lady Aske leaves before the vote. Lord Ferrers thanks the guild.
-- **The guild stays out of the families' business.** — Fourteen −3. Without the money, the families buy nothing, and the bank keeps its two Council seats.
+- **The guild stays out of the families' business.** — Fourteen −3. The families can't pay for the seats without the guild's money, so the bank keeps its two Council seats.
   - "I see," Lady Aske says.
 
 ### Version B, Lord Ferrers: the guild told the bank's assessors about the silver
 
 > Lord Simon Ferrers comes to the hall. He leads the families of the Fourteen who would rather pay the bank than lose their land.
 >
-> "Lady Aske won't speak to you, so I will," he says. "The bank has offered to sell back the two Council seats it took from an alderman who owed it money. Lady Aske wants the families to buy them. I want the same money spent on the bank's patience. We would pay Ostrander's a sum each year, and the bank would leave our castles alone."
+> "Lady Aske won't speak to you, so I will," he says. "The bank has offered to sell back the two Council seats it took from an alderman who owed it money. Lady Aske wants the families to buy them. I want the same money paid to the bank so it leaves our land alone. We would pay Ostrander's a sum each year."
 >
 > "My tenants have farmed that land for longer than my family has owned it. I won't lose it over a vote. The bank wants a licensed guild to vouch that the families will pay. You told the bank's assessors about Lady Aske's silver, so the bank will take your word."
 
@@ -162,7 +162,7 @@ Weeks 58–64.
 
 > Dagny Fell comes to the hall.
 >
-> "The porters stop work on Monday," she says. "One week. Nothing moves on the quays until the Council hears there'll be no tax on the Lower Town. They vote on the Crown's Answer this summer, and a tax on every household is one of the answers."
+> "The porters stop work next week, for one week," she says. "Nothing moves on the quays, so the Council knows the Lower Town won't pay a household tax. They vote on the Crown's Answer this summer, and a tax on every household is one of the answers."
 >
 > "I want your people on the picket at the chain stairs, the steps up from the quays by the river chain."
 >
@@ -181,7 +181,7 @@ Weeks 58–64.
 
 > Dagny Fell comes to the hall.
 >
-> "The porters stop work on Monday," she says. "One week. Nothing moves on the quays until the Council hears there'll be no tax on the Lower Town. They vote on the Crown's Answer this summer, and a tax on every household is one of the answers."
+> "The porters stop work next week, for one week," she says. "Nothing moves on the quays, so the Council knows the Lower Town won't pay a household tax. They vote on the Crown's Answer this summer, and a tax on every household is one of the answers."
 >
 > "I want your people on the picket at the chain stairs, the steps up from the quays by the river chain."
 >
@@ -202,7 +202,7 @@ Weeks 58–64.
 
 > Dagny Fell comes to the hall.
 >
-> "The porters stop work on Monday," she says. "One week. Nothing moves on the quays until the Council hears there'll be no tax on the Lower Town. They vote on the Crown's Answer this summer, and a tax on every household is one of the answers."
+> "The porters stop work next week, for one week," she says. "Nothing moves on the quays, so the Council knows the Lower Town won't pay a household tax. They vote on the Crown's Answer this summer, and a tax on every household is one of the answers."
 >
 > "You left Ansel to the galleys, so I'm not asking as a friend. The picket needs numbers. I want your people at the chain stairs, the steps up from the quays by the river chain."
 >
@@ -219,7 +219,7 @@ Weeks 58–64.
 
 > Dagny Fell comes to the hall.
 >
-> "The porters stop work on Monday," she says. "One week. Nothing moves on the quays until the Council hears there'll be no tax on the Lower Town. They vote on the Crown's Answer this summer, and a tax on every household is one of the answers."
+> "The porters stop work next week, for one week," she says. "Nothing moves on the quays, so the Council knows the Lower Town won't pay a household tax. They vote on the Crown's Answer this summer, and a tax on every household is one of the answers."
 >
 > "I want your people on the picket at the chain stairs, the steps up from the quays by the river chain."
 >
@@ -240,7 +240,7 @@ Weeks 58–64.
 >
 > The lender's aldermen hire men from out of town to unload the barges. The porters go back to work at the end of the week.
 
-- **Continue** — The Lower Town's two seats stay where they were on the Crown's Answer.
+- **Continue** — No change to where the Lower Town's two seats start on the Crown's Answer.
   - Jory pins the porters' handbill next to the notice board.
 
 ## Fenn Asks What You Would Do (`fenn_choice`)
@@ -261,13 +261,13 @@ Weeks 62–66.
 >
 > "The guild has done more for the Crown this year than anyone. If you tell me what the Treasury should vote for, it will vote for it."
 
-- **Sell what the Crown still owns.** — The Treasury's three seats vote to sell what the Crown still owns. If the guild backs it at the Council, it has 7 of the nine seats as things stand, enough to win.
+- **Sell what the Crown still owns.** — The Treasury's three seats vote to sell what the Crown still owns. If the guild also backs this at the Council, it has 7 of 9 seats as things stand, enough to win.
   - "Then that is how the Treasury will vote," Fenn says. "Thank you."
-- **Tax every household.** — The Treasury's three seats vote to tax every household in Varrow. If the guild backs it at the Council, it has 3 of the nine seats as things stand. Selling would win with 4.
+- **Tax every household.** — The Treasury's three seats vote to tax every household in Varrow. If the guild also backs this at the Council, it has 3 of 9 seats as things stand. Selling would win with 4.
   - "Then that is how the Treasury will vote," Fenn says. "Thank you."
-- **Put less silver in the penny.** — The Treasury's three seats vote to put less silver in the penny. If the guild backs it at the Council, it has 3 of the nine seats as things stand. Selling would win with 4.
+- **Put less silver in the penny.** — The Treasury's three seats vote to put less silver in the penny. If the guild also backs this at the Council, it has 3 of 9 seats as things stand. Selling would win with 4.
   - "Then that is how the Treasury will vote," Fenn says. "Thank you."
-- **Stop paying the bank.** — The Treasury's three seats vote to stop paying the bank. If the guild backs it at the Council, it has 5 of the nine seats as things stand, enough to win.
+- **Stop paying the bank.** — The Treasury's three seats vote to stop paying the bank. If the guild also backs this at the Council, it has 5 of 9 seats as things stand, enough to win.
   - "Then that is how the Treasury will vote," Fenn says. "Thank you."
 - **That's the Crown's decision.** — No cost. Fenn decides when the Crown's Answer is posted in week 67. As things stand, the Treasury's three seats would vote to put less silver in the penny.
   - "Very well. I'll decide it myself," Fenn says.
@@ -286,13 +286,13 @@ Weeks 62–66.
 >
 > "The guild has done more for the Crown this year than anyone. If you tell me what the Treasury should vote for, it will vote for it."
 
-- **Sell what the Crown still owns.** — The Treasury's three seats vote to sell what the Crown still owns. If the guild backs it at the Council, it has 7 of the nine seats as things stand, enough to win.
+- **Sell what the Crown still owns.** — The Treasury's three seats vote to sell what the Crown still owns. If the guild also backs this at the Council, it has 7 of 9 seats as things stand, enough to win.
   - "Then that is how the Treasury will vote," Fenn says. "Thank you."
-- **Tax every household.** — The Treasury's three seats vote to tax every household in Varrow. If the guild backs it at the Council, it has 3 of the nine seats as things stand. Selling would win with 4. This breaks the guild's promise to Vorn to back the sale: Ostrander's −25, Vorn −30.
+- **Tax every household.** — The Treasury's three seats vote to tax every household in Varrow. If the guild also backs this at the Council, it has 3 of 9 seats as things stand. Selling would win with 4. This breaks the guild's promise to Vorn to back the sale: Ostrander's −25, Vorn −30.
   - "Then that is how the Treasury will vote," Fenn says. "Thank you." Factor Vorn hears what the guild advised within the week.
-- **Put less silver in the penny.** — The Treasury's three seats vote to put less silver in the penny. If the guild backs it at the Council, it has 3 of the nine seats as things stand. Selling would win with 4. This breaks the guild's promise to Vorn to back the sale: Ostrander's −25, Vorn −30.
+- **Put less silver in the penny.** — The Treasury's three seats vote to put less silver in the penny. If the guild also backs this at the Council, it has 3 of 9 seats as things stand. Selling would win with 4. This breaks the guild's promise to Vorn to back the sale: Ostrander's −25, Vorn −30.
   - "Then that is how the Treasury will vote," Fenn says. "Thank you." Factor Vorn hears what the guild advised within the week.
-- **Stop paying the bank.** — The Treasury's three seats vote to stop paying the bank. If the guild backs it at the Council, it has 5 of the nine seats as things stand, enough to win. This breaks the guild's promise to Vorn to back the sale: Ostrander's −25, Vorn −30.
+- **Stop paying the bank.** — The Treasury's three seats vote to stop paying the bank. If the guild also backs this at the Council, it has 5 of 9 seats as things stand, enough to win. This breaks the guild's promise to Vorn to back the sale: Ostrander's −25, Vorn −30.
   - "Then that is how the Treasury will vote," Fenn says. "Thank you." Factor Vorn hears what the guild advised within the week.
 - **That's the Crown's decision.** — No cost. Fenn decides when the Crown's Answer is posted in week 67. As things stand, the Treasury's three seats would vote to put less silver in the penny.
   - "Very well. I'll decide it myself," Fenn says.
@@ -311,13 +311,13 @@ Weeks 62–66.
 >
 > "The guild has done more for the Crown this year than anyone. If you tell me what the Treasury should vote for, it will vote for it."
 
-- **Sell what the Crown still owns.** — The Treasury's three seats vote to sell what the Crown still owns. If the guild backs it at the Council, it has 7 of the nine seats as things stand, enough to win.
+- **Sell what the Crown still owns.** — The Treasury's three seats vote to sell what the Crown still owns. If the guild also backs this at the Council, it has 7 of 9 seats as things stand, enough to win.
   - "Then that is how the Treasury will vote," Fenn says. "Thank you."
-- **Tax every household.** — The Treasury's three seats vote to tax every household in Varrow. If the guild backs it at the Council, it has 3 of the nine seats as things stand. Stopping payment would win with 4.
+- **Tax every household.** — The Treasury's three seats vote to tax every household in Varrow. If the guild also backs this at the Council, it has 3 of 9 seats as things stand. Stopping payment would win with 4.
   - "Then that is how the Treasury will vote," Fenn says. "Thank you."
-- **Put less silver in the penny.** — The Treasury's three seats vote to put less silver in the penny. If the guild backs it at the Council, it has 5 of the nine seats as things stand, enough to win.
+- **Put less silver in the penny.** — The Treasury's three seats vote to put less silver in the penny. If the guild also backs this at the Council, it has 5 of 9 seats as things stand, enough to win.
   - "Then that is how the Treasury will vote," Fenn says. "Thank you."
-- **Stop paying the bank.** — The Treasury's three seats vote to stop paying the bank. If the guild backs it at the Council, it has 7 of the nine seats as things stand, enough to win.
+- **Stop paying the bank.** — The Treasury's three seats vote to stop paying the bank. If the guild also backs this at the Council, it has 7 of 9 seats as things stand, enough to win.
   - "Then that is how the Treasury will vote," Fenn says. "Thank you."
 - **That's the Crown's decision.** — No cost. Fenn decides when the Crown's Answer is posted in week 67. As things stand, the Treasury's three seats would vote to tax every household in Varrow.
   - "Very well. I'll decide it myself," Fenn says.
@@ -387,11 +387,11 @@ Week 72, the week of the vote.
 
 > The Council meets at the end of the week to vote on the Crown's Answer. Lobbying has closed.
 >
-> How the seats stand: The Treasury, 3 seats, for the household tax; the lender, 2 seats, for selling; Ostrander's, 2 seats, for selling; the Lower Town, 2 seats, for stopping payment.
+> How the seats stand: the Treasury, 3 seats, for the household tax; the lender, 2 seats, for selling; Ostrander's, 2 seats, for selling; the Lower Town, 2 seats, for stopping payment.
 >
 > The count: selling 4, the household tax 3, stopping payment 2. As things stand, selling wins.
 >
-> The guild backs thinner pennies: to put less silver in the penny.
+> The guild backs thinner pennies, the answer to put less silver in the penny.
 >
 > Dagny Fell is in the gallery with a few porters. Sister Brune of Saint Oda's is in the gallery. Factor Vorn sits behind Ostrander's two members.
 >
@@ -408,11 +408,11 @@ Week 72, the week of the vote.
 
 > The Council meets at the end of the week to vote on the Crown's Answer. Lobbying has closed.
 >
-> How the seats stand: The Treasury, 3 seats, for the household tax; the lender, 2 seats, for selling; Ostrander's, 2 seats, for selling; the Lower Town, 2 seats, for stopping payment.
+> How the seats stand: the Treasury, 3 seats, for the household tax; the lender, 2 seats, for selling; Ostrander's, 2 seats, for selling; the Lower Town, 2 seats, for stopping payment.
 >
 > The count: selling 4, the household tax 3, stopping payment 2. As things stand, selling wins.
 >
-> The guild backs the household tax: to tax every household in Varrow.
+> The guild backs the household tax, the answer to tax every household in Varrow.
 >
 > Sister Brune of Saint Oda's is in the gallery. Factor Vorn sits behind Ostrander's two members. Jory has brought the guild's papers, with what Vorn said about the next treaty.
 >
@@ -429,11 +429,11 @@ Week 72, the week of the vote.
 
 > The Council meets at the end of the week to vote on the Crown's Answer. Lobbying has closed.
 >
-> How the seats stand: The Treasury, 3 seats, for selling; the lender, 2 seats, for selling; the Lower Town, 2 seats, for stopping payment; the Fourteen, 2 seats, for stopping payment.
+> How the seats stand: the Treasury, 3 seats, for selling; the lender, 2 seats, for selling; the Lower Town, 2 seats, for stopping payment; the Fourteen, 2 seats, for stopping payment.
 >
 > The count: selling 5, stopping payment 4. As things stand, selling wins.
 >
-> The guild backs stopping payment: to stop paying the bank.
+> The guild backs stopping payment, the answer to stop paying the bank.
 >
 > Lady Aske sits in one of the Fourteen's new seats.
 >
@@ -448,11 +448,11 @@ Week 72, the week of the vote.
 
 > The Council meets at the end of the week to vote on the Crown's Answer. Lobbying has closed.
 >
-> How the seats stand: The Treasury, 3 seats, for the household tax; the lender, 2 seats, for selling; Ostrander's, 2 seats, for selling; the Lower Town, 2 seats, for stopping payment.
+> How the seats stand: the Treasury, 3 seats, for the household tax; the lender, 2 seats, for selling; Ostrander's, 2 seats, for selling; the Lower Town, 2 seats, for stopping payment.
 >
 > The count: selling 4, the household tax 3, stopping payment 2. As things stand, selling wins.
 >
-> The guild backs selling: to sell what the Crown still owns.
+> The guild backs selling, the answer to sell what the Crown still owns.
 >
 > Dagny Fell is in the gallery with a few porters. Sister Brune of Saint Oda's is in the gallery. Factor Vorn sits behind Ostrander's two members.
 >
@@ -465,7 +465,7 @@ Week 72, the week of the vote.
 
 > The Council meets at the end of the week to vote on the Crown's Answer. Lobbying has closed.
 >
-> How the seats stand: The Treasury, 3 seats, for the household tax; the lender, 2 seats, for selling; Ostrander's, 2 seats, for selling; the Lower Town, 2 seats, for stopping payment.
+> How the seats stand: the Treasury, 3 seats, for the household tax; the lender, 2 seats, for selling; Ostrander's, 2 seats, for selling; the Lower Town, 2 seats, for stopping payment.
 >
 > The count: selling 4, the household tax 3, stopping payment 2. As things stand, selling wins.
 >
@@ -486,11 +486,11 @@ Week 72, the week of the vote.
 
 > The Council meets at the end of the week to vote on the Crown's Answer. Lobbying has closed.
 >
-> How the seats stand: The Treasury, 3 seats, for the household tax; the lender, 2 seats, for selling; Ostrander's, 2 seats, for selling; the Lower Town, 2 seats, for thinner pennies.
+> How the seats stand: the Treasury, 3 seats, for the household tax; the lender, 2 seats, for selling; Ostrander's, 2 seats, for selling; the Lower Town, 2 seats, for thinner pennies.
 >
 > The count: selling 4, the household tax 3, thinner pennies 2. As things stand, selling wins.
 >
-> The guild backs thinner pennies: to put less silver in the penny.
+> The guild backs thinner pennies, the answer to put less silver in the penny.
 >
 > The porters who stood on the picket with your people are outside the chamber. Factor Vorn sits behind Ostrander's two members.
 >

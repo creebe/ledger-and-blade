@@ -223,7 +223,7 @@ export function weeklyCouncil(s: GameState) {
   // the Act Against Strikes is about the porters' strike: once it has happened, the lender withdraws it from the agenda
   if (s.eventWeeks.dagny_strike !== undefined && s.council.agenda.some((a) => a.id === 'combination_act')) {
     s.council.agenda = s.council.agenda.filter((a) => a.id !== 'combination_act');
-    addDispatch(s, 'politics', 'The Act Against Strikes is withdrawn', ['The porters are back at work, so the lender has withdrawn The Act Against Strikes from the Council\'s agenda.']);
+    addDispatch(s, 'politics', 'The Act Against Strikes is withdrawn', ['The porters are back at work, so the lender has withdrawn the Act Against Strikes from the Council\'s agenda.']);
   }
   if (s.council.question) {
     if (s.week >= s.council.question.voteWeek) resolveAnswer(s);

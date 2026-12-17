@@ -367,7 +367,7 @@ export const CRIER: CrierLine[] = [
   { id: 'fourteen_no_deal', text: "The Fourteen's meeting broke up without a decision. Ostrander's keeps its two Council seats.", when: (s) => !!s.flags.fourteen_out && !s.flags.seats_bought, weight: 2, once: true },
   { id: 'coster_ruined', text: "The lender's board has taken Alderman Coster's keys to the city scales. The aldermen say they will make up their own minds on the Crown's Answer.", when: (s) => !s.flags.orme_votes_bought && !!s.flags.coster_ruined, weight: 3, once: true },
   { id: 'strike_joined', text: "The porters are back at work. They say your guild's people stood on the picket at the chain stairs with them.", when: (s) => !!s.flags.strike_joined, weight: 3, once: true },
-  { id: 'strike_broken', text: "The porters are back at work. They say your guild opened the quays for the lender, and Dagny Fell says she is done with your guild.", when: (s) => !!s.flags.strike_broken, weight: 3, once: true },
+  { id: 'strike_broken', text: "The porters are back at work. They say your guild opened the quays for the lender. Dagny Fell says she is done with your guild.", when: (s) => !!s.flags.strike_broken, weight: 3, once: true },
   { id: 'strike_out', text: 'The porters are back at work. Dagny Fell tells the docks your guild stayed out of the strike.', when: (s) => !!s.flags.strike_out, weight: 2, once: true },
   // the vote on the Crown's Answer (the braid): what the guild did on the day
   { id: 'vote_porters', text: "Porters filled the Council's gallery for the vote on the Crown's Answer. They say they came because your guild asked them to.", when: (s) => !!s.flags.gallery_porters, weight: 4, once: true },

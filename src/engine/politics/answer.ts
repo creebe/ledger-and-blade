@@ -136,7 +136,7 @@ export function syncAnswerSeats(s: GameState, lines: string[] = []) {
     if (setup.locks[h]) q.locks[h] = setup.locks[h];
     if (setup.follows.includes(h)) q.follows.push(h);
     if (setup.fixed.includes(h)) q.fixed.push(h);
-    lines.push(`On the Crown's Answer, ${FACTIONS[h].name} start ${POS_WORDS(q.positions[h])}. Why: ${startReason(s, h)}`);
+    lines.push(`On the Crown's Answer, ${FACTIONS[h].name.replace(/^The /, 'the ')} start ${POS_WORDS(q.positions[h])}. Why: ${startReason(s, h)}.`);
   }
   q.follows = q.follows.filter((h) => seatsOf(s, h));
   q.fixed = q.fixed.filter((h) => seatsOf(s, h));

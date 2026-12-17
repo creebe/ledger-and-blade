@@ -5596,7 +5596,7 @@ Story beat · src/engine/data/events.ts:316 · **When:** Weeks 5–7; when unres
   - scene Dagny Asks (`dagny_brother`)
     - reads it in code the export cannot show as text (see the scene source)
   - scene The Porters Stop Work (`dagny_strike`) (thread: Act II: the Council)
-    - text at `root`: [IF met_dagny]  Dagny Fell comes to the hall. "The porters stop work on Monday," she says. "One week. Nothing moves on the quays until the Council hears there'll be no tax on the Lower Town. They vote on the Crown's Answer this summer, and a tax on every household is one of the answers." [IF dagny_refused] "You left Ansel to the galleys, so I'm not aski…
+    - text at `root`: [IF met_dagny]  Dagny Fell comes to the hall. "The porters stop work next week, for one week," she says. "Nothing moves on the quays, so the Council knows the Lower Town won't pay a household tax. They vote on the Crown's Answer this summer, and a tax on every household is one of the answers." [IF dagny_refused] "You left Ansel to the galleys, so I'm no…
     - choice "Continue" at `root` shown only if (not met_dagny)
     - choice "We'll stand with you." at `root` shown only if not (not met_dagny)
     - choice "We'll open the quays for the lender." at `root` shown only if not (not met_dagny)
@@ -5876,7 +5876,7 @@ Story beat · src/engine/data/cast.ts:356 · **When:** Weeks 11–15; after Brea
     - choice "Ask Dagny to fill the gallery with porters." at `root` shown only if dagny_friend and not dagny_refused and not strike_broken and alive('dagny') and (q.player) is not 'sell' and moves('lowertown')
 - `met_dagny` changes:
   - scene The Porters Stop Work (`dagny_strike`) (thread: Act II: the Council)
-    - text at `root`: [IF met_dagny]  Dagny Fell comes to the hall. "The porters stop work on Monday," she says. "One week. Nothing moves on the quays until the Council hears there'll be no tax on the Lower Town. They vote on the Crown's Answer this summer, and a tax on every household is one of the answers." [IF dagny_refused] "You left Ansel to the galleys, so I'm not aski…
+    - text at `root`: [IF met_dagny]  Dagny Fell comes to the hall. "The porters stop work next week, for one week," she says. "Nothing moves on the quays, so the Council knows the Lower Town won't pay a household tax. They vote on the Crown's Answer this summer, and a tax on every household is one of the answers." [IF dagny_refused] "You left Ansel to the galleys, so I'm no…
     - choice "Continue" at `root` shown only if (not met_dagny)
     - choice "We'll stand with you." at `root` shown only if not (not met_dagny)
     - choice "We'll open the quays for the lender." at `root` shown only if not (not met_dagny)
@@ -12303,7 +12303,7 @@ Story beat · src/engine/data/act2-council.ts:82 · **When:** Weeks 50–58; aft
 
 > Lord Simon Ferrers comes to the hall. He leads the families of the Fourteen who would rather pay the bank than lose their land.
 >
-> "Lady Aske won't speak to you, so I will," he says. "The bank has offered to sell back the two Council seats it took from an alderman who owed it money. Lady Aske wants the families to buy them. I want the same money spent on the bank's patience. We would pay Ostrander's a sum each year, and the bank would leave our castles alone."
+> "Lady Aske won't speak to you, so I will," he says. "The bank has offered to sell back the two Council seats it took from an alderman who owed it money. Lady Aske wants the families to buy them. I want the same money paid to the bank so it leaves our land alone. We would pay Ostrander's a sum each year."
 >
 > "My tenants have farmed that land for longer than my family has owned it. I won't lose it over a vote. The bank wants a licensed guild to vouch that the families will pay. You told the bank's assessors about Lady Aske's silver, so the bank will take your word."
 
@@ -12354,7 +12354,7 @@ Story beat · src/engine/data/act2-council.ts:82 · **When:** Weeks 50–58; aft
 
 **Path 13.1B.3** · sets `fourteen_out`, `seats_bought` · 1 route
 
-- **You choose:** The guild stays out of the families' business. · _Fourteen −3. Lady Aske sends her own people with her silver: the bank's two Council seats pass to the Fourteen, and the guild gets no credit for it. Lady Aske won't speak for the guild at the Council. On the Crown's Answer, the Fourteen's two seats start on stopping payment to the bank._ · `fourteen_split/root/c6`
+- **You choose:** The guild stays out of the families' business. · _Fourteen −3. Lady Aske sends her own people with her silver, and the bank's two Council seats pass to the Fourteen. Lady Aske won't speak for the guild at the Council. On the Crown's Answer, the Fourteen's two seats start on stopping payment to the bank._ · `fourteen_split/root/c6`
   - **Result:** "Then I'll send my own people," Lady Aske says.
   - **Effects:** sets `fourteen_out`, `seats_bought`
 
@@ -12391,7 +12391,7 @@ Story beat · src/engine/data/act2-council.ts:82 · **When:** Weeks 50–58; aft
 
 **Path 13.1C.3** · sets `fourteen_out` · 1 route
 
-- **You choose:** The guild stays out of the families' business. · _Fourteen −3. Without the money, the families buy nothing, and the bank keeps its two Council seats._ · `fourteen_split/root/c7`
+- **You choose:** The guild stays out of the families' business. · _Fourteen −3. The families can't pay for the seats without the guild's money, so the bank keeps its two Council seats._ · `fourteen_split/root/c7`
   - **Result:** "I see," Lady Aske says.
   - **Effects:** sets `fourteen_out`
 
@@ -12428,7 +12428,7 @@ Story beat · src/engine/data/act2-council.ts:82 · **When:** Weeks 50–58; aft
 
 **Path 13.1D.3** · sets `fourteen_out` · 1 route
 
-- **You choose:** The guild stays out of the families' business. · _Fourteen −3. Without the money, the families buy nothing, and the bank keeps its two Council seats._ · `fourteen_split/root/c7`
+- **You choose:** The guild stays out of the families' business. · _Fourteen −3. The families can't pay for the seats without the guild's money, so the bank keeps its two Council seats._ · `fourteen_split/root/c7`
   - **Result:** "I see," Lady Aske says.
   - **Effects:** sets `fourteen_out`
 
@@ -12746,7 +12746,7 @@ Story beat · src/engine/data/act2-council.ts:230 · **When:** Weeks 58–64; wh
 
 > Dagny Fell comes to the hall.
 >
-> "The porters stop work on Monday," she says. "One week. Nothing moves on the quays until the Council hears there'll be no tax on the Lower Town. They vote on the Crown's Answer this summer, and a tax on every household is one of the answers."
+> "The porters stop work next week, for one week," she says. "Nothing moves on the quays, so the Council knows the Lower Town won't pay a household tax. They vote on the Crown's Answer this summer, and a tax on every household is one of the answers."
 >
 >  "You left Ansel to the galleys, so I'm not asking as a friend. The picket needs numbers. I want your people at the chain stairs, the steps up from the quays by the river chain." 
 >
@@ -12786,7 +12786,7 @@ Story beat · src/engine/data/act2-council.ts:230 · **When:** Weeks 58–64; wh
 
 > Dagny Fell comes to the hall.
 >
-> "The porters stop work on Monday," she says. "One week. Nothing moves on the quays until the Council hears there'll be no tax on the Lower Town. They vote on the Crown's Answer this summer, and a tax on every household is one of the answers."
+> "The porters stop work next week, for one week," she says. "Nothing moves on the quays, so the Council knows the Lower Town won't pay a household tax. They vote on the Crown's Answer this summer, and a tax on every household is one of the answers."
 >
 >  "You left Ansel to the galleys, so I'm not asking as a friend. The picket needs numbers. I want your people at the chain stairs, the steps up from the quays by the river chain." 
 >
@@ -12826,7 +12826,7 @@ Story beat · src/engine/data/act2-council.ts:230 · **When:** Weeks 58–64; wh
 
 > Dagny Fell comes to the hall.
 >
-> "The porters stop work on Monday," she says. "One week. Nothing moves on the quays until the Council hears there'll be no tax on the Lower Town. They vote on the Crown's Answer this summer, and a tax on every household is one of the answers."
+> "The porters stop work next week, for one week," she says. "Nothing moves on the quays, so the Council knows the Lower Town won't pay a household tax. They vote on the Crown's Answer this summer, and a tax on every household is one of the answers."
 >
 >  "I want your people on the picket at the chain stairs, the steps up from the quays by the river chain." 
 >
@@ -12866,7 +12866,7 @@ Story beat · src/engine/data/act2-council.ts:230 · **When:** Weeks 58–64; wh
 
 > Dagny Fell comes to the hall.
 >
-> "The porters stop work on Monday," she says. "One week. Nothing moves on the quays until the Council hears there'll be no tax on the Lower Town. They vote on the Crown's Answer this summer, and a tax on every household is one of the answers."
+> "The porters stop work next week, for one week," she says. "Nothing moves on the quays, so the Council knows the Lower Town won't pay a household tax. They vote on the Crown's Answer this summer, and a tax on every household is one of the answers."
 >
 >  "I want your people on the picket at the chain stairs, the steps up from the quays by the river chain." 
 >
@@ -12906,7 +12906,7 @@ Story beat · src/engine/data/act2-council.ts:230 · **When:** Weeks 58–64; wh
 
 > Dagny Fell comes to the hall.
 >
-> "The porters stop work on Monday," she says. "One week. Nothing moves on the quays until the Council hears there'll be no tax on the Lower Town. They vote on the Crown's Answer this summer, and a tax on every household is one of the answers."
+> "The porters stop work next week, for one week," she says. "Nothing moves on the quays, so the Council knows the Lower Town won't pay a household tax. They vote on the Crown's Answer this summer, and a tax on every household is one of the answers."
 >
 >  "I want your people on the picket at the chain stairs, the steps up from the quays by the river chain." 
 >
@@ -12952,7 +12952,7 @@ Story beat · src/engine/data/act2-council.ts:230 · **When:** Weeks 58–64; wh
 
 **Path 13.3F.1** · sets no fact · 1 route
 
-- **You choose:** Continue · _The Lower Town's two seats stay where they were on the Crown's Answer._ · `dagny_strike/root/c1`
+- **You choose:** Continue · _No change to where the Lower Town's two seats start on the Crown's Answer._ · `dagny_strike/root/c1`
   - **Result:** Jory pins the porters' handbill next to the notice board.
 
 **What the facts this scene sets change later** (`dagny_strike`):
@@ -13469,11 +13469,11 @@ Queued scene · src/engine/data/act2-council.ts:464 · **When:** see source.
 
 > [IF not (council.question)] The Council meets to vote on the Crown's Answer. [ELSE] The Council meets at the end of the week to vote on the Crown's Answer. Lobbying has closed.
 >
-> How the seats stand: {seatHolders(s).map((h, i) => `${i ? lowerThe(holderLabel(h)) : hold…}.
+> How the seats stand: {seatHolders(s).map((h) => `${lowerThe(holderLabel(h))}, ${seatWord(…}.
 >
 > The count: {countWords(t.counts) or 'no seats on any answer'}. As things stand, {ANSWER_SHORT[t.winner]} wins[IF (answerTally(s)).tied] because the Treasury breaks ties [END].
 >
-> [IF (council.question).player] The guild backs {ANSWER_SHORT[q.player]}: to {ANSWER_WORDS[q.player]}. [ELSE] The guild has backed no answer, so it can only stop seats from voting. [END]
+> [IF (council.question).player] The guild backs {ANSWER_SHORT[q.player]}, the answer to {ANSWER_WORDS[q.player]}. [ELSE] The guild has backed no answer, so it can only stop seats from voting. [END]
 >
 > {gallery.join(' ')}
 >

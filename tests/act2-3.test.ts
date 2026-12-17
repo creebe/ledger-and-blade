@@ -318,7 +318,7 @@ describe('act2-3: 42 Fenn Asks What You Would Do', () => {
   it('with trust 3 or more he takes the advice: four answers and "the Crown\'s decision"', () => {
     const s = at(63, ['fenn_stakes', 'silver_delivered']);
     expect(labels('fenn_choice', s)).toEqual(['Sell what the Crown still owns.', 'Tax every household.', 'Put less silver in the penny.', 'Stop paying the bank.', "That's the Crown's decision."]);
-    expect(choicesOf('fenn_choice', s)[3].detail).toMatch(/The Treasury's three seats vote to stop paying the bank\. If the guild backs it at the Council, it has 5 of the nine seats as things stand, enough to win\./);
+    expect(choicesOf('fenn_choice', s)[3].detail).toMatch(/The Treasury's three seats vote to stop paying the bank\. If the guild also backs this at the Council, it has 5 of 9 seats as things stand, enough to win\./);
     choose('fenn_choice', s, 'Stop paying the bank.');
     expect(post(s).council.question!.positions.exchequer).toBe('default');
   });
@@ -516,7 +516,7 @@ describe('act2-3: 44 The Crown\'s Answer, the braid\'s moves', () => {
   it('shows the count and who is in the gallery', () => {
     const s = vote(['salts_delivered', 'dagny_friend'], 'debase');
     const text = textOf('answer_vote', s);
-    expect(text).toMatch(/How the seats stand: The Treasury, 3 seats, for thinner pennies; the lender, 2 seats, for selling/);
+    expect(text).toMatch(/How the seats stand: the Treasury, 3 seats, for thinner pennies; the lender, 2 seats, for selling/);
     expect(text).toMatch(/The count: selling 4, thinner pennies 3, stopping payment 2\. As things stand, selling wins\./);
     expect(text).toMatch(/Sister Brune of Saint Oda's is in the gallery/);
     expect(text).toMatch(/Dagny Fell is in the gallery/);
@@ -633,7 +633,7 @@ describe('act2-3: systems-review fixes', () => {
     expect(s.dispatches.at(-1)!.body.join(' ')).toMatch(/backing none by the end of week 71: Ostrander's −25, Vorn −30/);
     const lines: string[] = [];
     applyStoryOutcome(s, TEMPLATE_BY_ID.seat_silver, true, lines);
-    expect(lines.join(' ')).toMatch(/On the Crown's Answer, The Fourteen start for stopping payment/);
+    expect(lines.join(' ')).toMatch(/On the Crown's Answer, the Fourteen start for stopping payment/);
   });
 
   it('a contested job costs 9 feud in year one and 8 from year two, as the warning says', async () => {

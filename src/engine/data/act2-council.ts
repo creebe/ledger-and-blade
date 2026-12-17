@@ -66,13 +66,13 @@ const fourteenChoices = (s: GameState): EventChoice[] => {
     saved
       ? {
           label: "The guild stays out of the families' business.",
-          detail: `Fourteen −3. Lady Aske sends her own people with her silver: the bank's two Council seats pass to the Fourteen, and the guild gets no credit for it. Lady Aske won't speak for the guild at the Council. ${SEATS_DO}`,
+          detail: `Fourteen −3. Lady Aske sends her own people with her silver, and the bank's two Council seats pass to the Fourteen. Lady Aske won't speak for the guild at the Council. ${SEATS_DO}`,
           effects: { standing: { fourteen: -3 }, flag: 'fourteen_out', flags: ['seats_bought'], seat: { from: 'ostranders', to: 'fourteen', n: 2 } },
           resultText: '"Then I\'ll send my own people," Lady Aske says.',
         }
       : {
           label: "The guild stays out of the families' business.",
-          detail: 'Fourteen −3. Without the money, the families buy nothing, and the bank keeps its two Council seats.',
+          detail: "Fourteen −3. The families can't pay for the seats without the guild's money, so the bank keeps its two Council seats.",
           effects: { standing: { fourteen: -3 }, flag: 'fourteen_out' },
           resultText: '"I see," Lady Aske says.',
         },
@@ -91,7 +91,7 @@ const FOURTEEN_SPLIT: EventDef = {
     s.flags.aske_betrayed
       ? lines(
           'Lord Simon Ferrers comes to the hall. He leads the families of the Fourteen who would rather pay the bank than lose their land.',
-          '"Lady Aske won\'t speak to you, so I will," he says. "The bank has offered to sell back the two Council seats it took from an alderman who owed it money. Lady Aske wants the families to buy them. I want the same money spent on the bank\'s patience. We would pay Ostrander\'s a sum each year, and the bank would leave our castles alone."',
+          '"Lady Aske won\'t speak to you, so I will," he says. "The bank has offered to sell back the two Council seats it took from an alderman who owed it money. Lady Aske wants the families to buy them. I want the same money paid to the bank so it leaves our land alone. We would pay Ostrander\'s a sum each year."',
           '"My tenants have farmed that land for longer than my family has owned it. I won\'t lose it over a vote. The bank wants a licensed guild to vouch that the families will pay. You told the bank\'s assessors about Lady Aske\'s silver, so the bank will take your word."',
         )
       : lines(
@@ -203,7 +203,7 @@ const lenderLeansTax = (s: GameState) => !(s.flags.orme_votes_bought || s.flags.
 
 const strikeChoices = (s: GameState): EventChoice[] => {
   if (!s.flags.met_dagny)
-    return [{ label: 'Continue', detail: "The Lower Town's two seats stay where they were on the Crown's Answer.", effects: {}, resultText: 'Jory pins the porters\' handbill next to the notice board.' }];
+    return [{ label: 'Continue', detail: "No change to where the Lower Town's two seats start on the Crown's Answer.", effects: {}, resultText: 'Jory pins the porters\' handbill next to the notice board.' }];
   const heat = strikesUnlawful(s) ? 12 : 4;
   return [
     {
@@ -239,7 +239,7 @@ const DAGNY_STRIKE: EventDef = {
     s.flags.met_dagny
       ? lines(
           'Dagny Fell comes to the hall.',
-          '"The porters stop work on Monday," she says. "One week. Nothing moves on the quays until the Council hears there\'ll be no tax on the Lower Town. They vote on the Crown\'s Answer this summer, and a tax on every household is one of the answers."',
+          '"The porters stop work next week, for one week," she says. "Nothing moves on the quays, so the Council knows the Lower Town won\'t pay a household tax. They vote on the Crown\'s Answer this summer, and a tax on every household is one of the answers."',
           s.flags.dagny_refused
             ? '"You left Ansel to the galleys, so I\'m not asking as a friend. The picket needs numbers. I want your people at the chain stairs, the steps up from the quays by the river chain."'
             : '"I want your people on the picket at the chain stairs, the steps up from the quays by the river chain."',
@@ -293,8 +293,8 @@ function adviceCount(s: GameState, a: AnswerId): string {
   const t = previewAnswer(s, { [ADVICE_FACT[a]]: true }, a);
   const n = t.counts[a];
   return t.winner === a
-    ? `If the guild backs it at the Council, it has ${n} of the nine seats as things stand, enough to win.`
-    : `If the guild backs it at the Council, it has ${n} of the nine seats as things stand. ${cap(ANSWER_SHORT[t.winner])} would win with ${t.counts[t.winner]}.`;
+    ? `If the guild also backs this at the Council, it has ${n} of 9 seats as things stand, enough to win.`
+    : `If the guild also backs this at the Council, it has ${n} of 9 seats as things stand. ${cap(ANSWER_SHORT[t.winner])} would win with ${t.counts[t.winner]}.`;
 }
 
 const fennChoiceChoices = (s: GameState): EventChoice[] => {
@@ -479,9 +479,9 @@ export const ANSWER_VOTE: EventDef = {
     ].filter(Boolean) as string[];
     return lines(
       `The Council meets at the end of the week to vote on the Crown's Answer. Lobbying has closed.`,
-      `How the seats stand: ${seatHolders(s).map((h, i) => `${i ? lowerThe(holderLabel(h)) : holderLabel(h)}, ${seatWord(seatsOf(s, h))}, ${voteWords(s, h)}`).join('; ')}.`,
+      `How the seats stand: ${seatHolders(s).map((h) => `${lowerThe(holderLabel(h))}, ${seatWord(seatsOf(s, h))}, ${voteWords(s, h)}`).join('; ')}.`,
       `The count: ${countWords(t.counts) || 'no seats on any answer'}. As things stand, ${ANSWER_SHORT[t.winner]} wins${t.tied ? " because the Treasury breaks ties" : ''}.`,
-      q.player ? `The guild backs ${ANSWER_SHORT[q.player]}: to ${ANSWER_WORDS[q.player]}.` : 'The guild has backed no answer, so it can only stop seats from voting.',
+      q.player ? `The guild backs ${ANSWER_SHORT[q.player]}, the answer to ${ANSWER_WORDS[q.player]}.` : 'The guild has backed no answer, so it can only stop seats from voting.',
       gallery.join(' '),
       s.flags.vorn_carry && !s.flags.vorn_promise_broken && !q.player && `The guild promised Vorn it would argue for the sale. Having backed no answer, it breaks that promise at the vote: Ostrander's −${-VORN_PROMISE_COST}, Vorn −30.`,
       'The guild can make one last move before the vote.',

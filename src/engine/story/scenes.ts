@@ -251,7 +251,7 @@ export function applyEventEffect(state: GameState, e: EventEffect, ev: GameEvent
     const after: string[] = [];
     syncAnswerSeats(state, after);
     lines.push(`${e.seat.to === 'guild' ? 'The guild' : e.seat.to === 'vacant' ? 'Empty seats' : FACTIONS[e.seat.to].name} now ${e.seat.to === 'vacant' ? 'make up' : 'holds'} ${seatsOf(state, e.seat.to)} of the nine Council seats.`);
-    lines.push(...after.map((l) => `${l}.`));
+    lines.push(...after);
   }
   if (e.answerMove) braidMove(state, e.answerMove.holder, e.answerMove.to, lines);
   for (const f of e.flags ?? []) {
