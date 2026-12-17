@@ -105,7 +105,7 @@ export function answerSetup(s: GameState): Pick<AnswerQuestion, 'positions' | 'l
 
   // the Fourteen, once seated: Aske's side wants the treaty torn up
   positions.fourteen = 'default';
-  // they bought the bank's seats to vote against it: the Hobbs can't lobby them to sell (only the guild and the braid move them)
+  // they bought the bank's seats to vote against it: nobody moves them to sell (not the Hobbs, the guild or the braid)
   locks.fourteen = ['sell'];
 
   // keep only holders with seats
@@ -454,7 +454,7 @@ export function resolveAnswer(s: GameState) {
       s.renown += 2;
     } else s.renown = Math.max(0, s.renown - 1);
     for (const h of seatedFactions(s)) {
-      // a holder that followed the guild voted with it
+      // a holder that followed the guild counts as starting on its side, including the lender before its one step for stopping payment
       const base: AnswerPos | undefined = q.follows.includes(h) && !q.locks[h]?.includes(q.player) ? q.player : q.base[h];
       if (!base || base === 'none' || base === 'abstain') continue;
       if (base === q.player) applyStanding(s, h, won ? 2 : 1);

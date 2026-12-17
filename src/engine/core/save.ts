@@ -117,6 +117,8 @@ export function migrateSave(g: GameState): GameState | null {
   if (g.version === 19) {
     // act2-3 tracks Lord Simon Ferrers of the Fourteen (docs/design/ARC.md M11): alive, with no opinion of the guild yet
     g.npcs.ferrers = g.npcs.ferrers ?? { status: 'alive', attitude: 0 };
+    // the Fourteen won't be lobbied to sell (act2-3): an Answer already posted gets the same lock
+    if (g.council.question && !g.council.question.locks.fourteen) g.council.question.locks.fourteen = ['sell'];
     g.version = 20;
   }
   return g.version === SAVE_VERSION ? g : null;

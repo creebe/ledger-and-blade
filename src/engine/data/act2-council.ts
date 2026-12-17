@@ -427,7 +427,7 @@ const answerVoteChoices = (s: GameState): EventChoice[] => {
     },
     !!s.flags.salts_delivered && alive('brune') && seated('weighhouse') && answerVote(s, 'weighhouse') === 'sell' && player !== 'sell' && {
       label: 'Ask Sister Brune to speak.',
-      detail: `She speaks against selling the realm to a lender. The lender's two seats don't vote. ${afterMove(s, 'weighhouse', 'abstain')}`,
+      detail: `She speaks against selling the Crown's property to the bank. The lender's two seats don't vote. ${afterMove(s, 'weighhouse', 'abstain')}`,
       effects: { answerMove: { holder: 'weighhouse', to: 'abstain' }, flag: 'brune_spoke' },
       resultText: 'Sister Brune tells the chamber that the lender charged the almshouse interest on last winter\'s firewood. The lender\'s aldermen leave before the vote.',
     },
@@ -512,7 +512,7 @@ export const ACT2_COUNCIL_CONTRACTS: ContractTemplate[] = [
     hidden: [['thugs', 'soldiers']],
     phases: [
       P('Loading the Silver', ['stealth', 'endurance'], 0.9, 0.3, 'Load the silver without anyone on Drover\'s Road talking about it.'),
-      P('The Road to Varrow', ['assault', 'endurance'], 1.1, 0.8, "Bring the carts down Drover's Road. Lord Ferrers' people know the date and may try to stop them."),
+      P('The Road to Varrow', ['assault', 'endurance'], 1.1, 0.8, "Bring the carts down Drover's Road. Road agents have heard the silver is moving."),
       P('Quay Street', ['guile', 'stealth'], 0.9, 0.4, "Hand the silver over at Ostrander's office and get the seats written in the Council's book."),
     ],
     expedition: { length: 'medium' },

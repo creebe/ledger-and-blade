@@ -516,7 +516,7 @@ Built in act2-3 from `docs/design/ARC.md` §1.7 (`src/engine/data/act2-council.t
 
 **After the vote**, a street-talk line names the braid's move (`vote_porters`, `vote_brune`, `vote_aske`, `vote_vorn`, `vote_paid`), and Jory remarks whether the guild's answer won or lost (`answer_guild_won`, `answer_guild_lost`, through week 84). Until the later scenes that pay them off (46, 56, 73), street talk says what `seats_bought`, `seat_silver_lost`, `fourteen_ferrers`, `fourteen_out`, `coster_ruined` and each strike outcome set in motion, and Jory reminds the guild of `coster_left`, `coster_owned` and Fenn's advice until the vote. Ferrers has a Codex entry.
 
-**Facts that can never be true together:** `seats_bought` ⟂ `seat_silver_lost`; `seats_bought` ⟂ `fourteen_ferrers`; `seat_silver_lost` ⟂ `fourteen_ferrers` ⟂ `fourteen_out`; the three `coster_*` of 40; the three `strike_*`; the five `advice_*`; the five braid moves.
+**Facts that can never be true together:** `seats_bought` ⟂ `seat_silver_lost`; `seats_bought` ⟂ `fourteen_ferrers`; `seat_silver_lost` ⟂ `fourteen_ferrers` ⟂ `fourteen_out`; the three `coster_*` of 40; the three `strike_*`; the five `advice_*` and `fenn_heard`; the five braid moves.
 
 **Testing.** The story checker's Act II games now run from the week-26 bases through the vote (week 73), back a random answer and lobby now and then once the Answer is posted, and add three seeded bases (two guilds Fenn trusts, one with the promise to Vorn, and one with Dagny and Brune as friends). `tests/act2-3.test.ts` covers the windows and bounds, every version, the seat money, Ferrers, the picket, every §7.1 route through the scenes, the braid's moves, `vorn_promise_broken` and the exclusive sets. `PENDING_FACTS` is now empty.
 

@@ -121,7 +121,7 @@ describe('act2-3: the exclusive facts', () => {
     ['seat_silver_lost', 'fourteen_ferrers', 'fourteen_out'],
     ['coster_ruined', 'coster_owned', 'coster_left'],
     ['strike_joined', 'strike_broken', 'strike_out'],
-    ['advice_sell', 'advice_tax', 'advice_debase', 'advice_default', 'advice_none'],
+    ['advice_sell', 'advice_tax', 'advice_debase', 'advice_default', 'advice_none', 'fenn_heard'],
     ['gallery_porters', 'brune_spoke', 'aske_spoke', 'vorn_words_read', 'aldermen_paid'],
   ];
   it('each group is registered in EXCLUSIVE_FACTS', () => {

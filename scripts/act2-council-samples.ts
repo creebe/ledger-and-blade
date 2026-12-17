@@ -46,7 +46,7 @@ const CASES: Record<string, Case[]> = {
   ],
   fenn_choice: [
     { label: 'Version A, Fenn trusts the guild (told him the bank\'s aim, delivered the silver); Coin Trust 50', facts: ['fenn_stakes', 'silver_delivered'], set: (s) => (s.clocks.cointrust = 50) },
-    { label: 'Version A, after asking his lean last autumn, and after promising Vorn the sale', facts: ['fenn_stakes', 'silver_delivered', 'fenn_q_lean', 'vorn_carry'], set: (s) => (s.clocks.cointrust = 50) },
+    { label: 'Version A, after asking his lean last year, and after promising Vorn the sale', facts: ['fenn_stakes', 'silver_delivered', 'fenn_q_lean', 'vorn_carry'], set: (s) => (s.clocks.cointrust = 50) },
     { label: 'Version A, after the Fourteen bought the bank\'s seats and the guild joined the strike', facts: ['fenn_stakes', 'silver_delivered', 'strike_joined'], set: (s) => { s.clocks.cointrust = 40; s.council.seats = { exchequer: 3, weighhouse: 2, fourteen: 2, lowertown: 2 }; } },
     { label: 'Version B, Fenn doesn\'t trust the guild enough; the silver was lost', facts: ['silver_lost', 'fenn_q_lean'] },
     { label: 'Version B: Coin Trust below 45, the co-op\'s strike fund paid', facts: ['coop_fund_paid'], set: (s) => (s.clocks.cointrust = 40) },

@@ -328,7 +328,8 @@ const ORME_VOTES: EventDef = {
   minor: true,
   window: [40, 56],
   after: ['orme_board', 'fenn_numbers'],
-  condition: (s) => backedBy('merchant')(s) && s.week <= LAST_BACKER_WEEK,
+  // after Coster's scene (act2-3) the lender's votes are already settled: Orme no longer offers them
+  condition: (s) => backedBy('merchant')(s) && s.week <= LAST_BACKER_WEEK && s.eventWeeks.coster_votes === undefined,
   title: "The Lender's Votes",
   speaker: 'Matthias Orme',
   text: (s) =>

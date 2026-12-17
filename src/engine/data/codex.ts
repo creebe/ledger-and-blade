@@ -187,7 +187,7 @@ export const CODEX: CodexEntry[] = [
     title: 'Alderman Piet Coster',
     category: 'People',
     text: 'Master of the city scales and the man who holds your loan. He weighs every coin before he accepts it. He believes in honest weights, and he also means to profit from the Debt.',
-    source: () => 'He came about your loan.',
+    source: (s) => (s.flags.coster_ruined ? "He came about your loan. The lender's board has since taken his keys to the city scales." : 'He came about your loan.'),
     unlock: (s) => fired(s, 'coster_interest'),
   },
   {
@@ -364,7 +364,7 @@ export const CRIER: CrierLine[] = [
   { id: 'seats_bought', text: "Lady Aske has bought the bank's two Council seats for the Fourteen. The families will vote on the Crown's Answer, and Aske says they will vote to stop paying the bank.", when: (s) => !!s.flags.seats_bought, weight: 3, once: true },
   { id: 'seat_money_lost', text: "The Fourteen's seat money never reached Quay Street. Ostrander's keeps its two Council seats.", when: (s) => !!s.flags.seat_silver_lost, weight: 3, once: true },
   { id: 'ferrers_terms', text: "Lord Ferrers' families have agreed to pay Ostrander's every year so the bank leaves their castles alone. The bank keeps its two Council seats.", when: (s) => !!s.flags.fourteen_ferrers, weight: 3, once: true },
-  { id: 'fourteen_no_deal', text: "The Fourteen's meeting broke up without a decision. Ostrander's keeps its two Council seats.", when: (s) => !!s.flags.fourteen_out && !s.flags.seats_bought, weight: 2, once: true },
+  { id: 'fourteen_no_deal', text: "The Fourteen's meeting broke up without a decision. Ostrander's keeps its two Council seats.", when: (s) => !!s.flags.fourteen_out && !s.flags.seats_bought && !s.flags.aske_betrayed, weight: 2, once: true },
   { id: 'coster_ruined', text: "The lender's board has taken Alderman Coster's keys to the city scales. The aldermen say they will make up their own minds on the Crown's Answer.", when: (s) => !s.flags.orme_votes_bought && !!s.flags.coster_ruined, weight: 3, once: true },
   { id: 'strike_joined', text: "The porters are back at work. They say your guild's people stood on the picket at the chain stairs with them.", when: (s) => !!s.flags.strike_joined, weight: 3, once: true },
   { id: 'strike_broken', text: "The porters are back at work. They say your guild opened the quays for the lender. Dagny Fell says she is done with your guild.", when: (s) => !!s.flags.strike_broken, weight: 3, once: true },

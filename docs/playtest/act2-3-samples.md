@@ -272,7 +272,7 @@ Weeks 62–66.
 - **That's the Crown's decision.** — No cost. Fenn decides when the Crown's Answer is posted in week 67. As things stand, the Treasury's three seats would vote to put less silver in the penny.
   - "Very well. I'll decide it myself," Fenn says.
 
-### Version A, after asking his lean last autumn, and after promising Vorn the sale
+### Version A, after asking his lean last year, and after promising Vorn the sale
 
 *Lord Treasurer Fenn*
 
@@ -399,7 +399,7 @@ Week 72, the week of the vote.
 
 - **Ask Dagny to fill the gallery with porters.** — Unrest +3. The Lower Town's two seats vote for thinner pennies. Then the count is selling 4, the household tax 3, thinner pennies 2. Selling would win.
   - Two hundred porters fill the gallery. The Lower Town's members vote the way the gallery wants.
-- **Ask Sister Brune to speak.** — She speaks against selling the realm to a lender. The lender's two seats don't vote. Then the count is selling 2, the household tax 3, stopping payment 2. The household tax would win.
+- **Ask Sister Brune to speak.** — She speaks against selling the Crown's property to the bank. The lender's two seats don't vote. Then the count is selling 2, the household tax 3, stopping payment 2. The household tax would win.
   - Sister Brune tells the chamber that the lender charged the almshouse interest on last winter's firewood. The lender's aldermen leave before the vote.
 - **Let the vote stand.** — No cost. As the seats stand, selling wins.
   - The guild watches the vote from the gallery.
@@ -418,7 +418,7 @@ Week 72, the week of the vote.
 >
 > The guild can make one last move before the vote.
 
-- **Ask Sister Brune to speak.** — She speaks against selling the realm to a lender. The lender's two seats don't vote. Then the count is selling 2, the household tax 3, stopping payment 2. The household tax would win.
+- **Ask Sister Brune to speak.** — She speaks against selling the Crown's property to the bank. The lender's two seats don't vote. Then the count is selling 2, the household tax 3, stopping payment 2. The household tax would win.
   - Sister Brune tells the chamber that the lender charged the almshouse interest on last winter's firewood. The lender's aldermen leave before the vote.
 - **Read what Vorn told us into the record.** — Ostrander's −10, Vorn −30. The Council hears that the bank wants to write the next treaty. Ostrander's two seats don't vote. Then the count is selling 2, the household tax 3, stopping payment 2. The household tax would win.
   - Jory reads Vorn's words from the guild's papers. The Council votes to keep Ostrander's members out of the vote on the Crown's debt. Vorn leaves the chamber.
@@ -475,7 +475,7 @@ Week 72, the week of the vote.
 >
 > The guild can make one last move before the vote.
 
-- **Ask Sister Brune to speak.** — She speaks against selling the realm to a lender. The lender's two seats don't vote. Then the count is selling 2, the household tax 3, stopping payment 2. The household tax would win.
+- **Ask Sister Brune to speak.** — She speaks against selling the Crown's property to the bank. The lender's two seats don't vote. Then the count is selling 2, the household tax 3, stopping payment 2. The household tax would win.
   - Sister Brune tells the chamber that the lender charged the almshouse interest on last winter's firewood. The lender's aldermen leave before the vote.
 - **Read what Vorn told us into the record.** — Ostrander's −10, Vorn −30. The Council hears that the bank wants to write the next treaty. Ostrander's two seats don't vote. Then the count is selling 2, the household tax 3, stopping payment 2. The household tax would win.
   - Jory reads Vorn's words from the guild's papers. The Council votes to keep Ostrander's members out of the vote on the Crown's debt. Vorn leaves the chamber.
@@ -505,7 +505,7 @@ Week 72, the week of the vote.
 
 > Lady Aske is buying Ostrander's two Council seats for the Fourteen. Carry the families' silver from Drover's Road to Ostrander's office on Quay Street. The families who back Lord Ferrers want that money paid to the bank to keep their castles instead.
 
-Threat 4, drovers, pays 80 silver. Steps: *Loading the Silver* (Load the silver without anyone on Drover's Road talking about it.); *The Road to Varrow* (Bring the carts down Drover's Road. Lord Ferrers' people know the date and may try to stop them.); *Quay Street* (Hand the silver over at Ostrander's office and get the seats written in the Council's book.).
+Threat 4, drovers, pays 80 silver. Steps: *Loading the Silver* (Load the silver without anyone on Drover's Road talking about it.); *The Road to Varrow* (Bring the carts down Drover's Road. Road agents have heard the silver is moving.); *Quay Street* (Hand the silver over at Ostrander's office and get the seats written in the Council's book.).
 
 - Done: `seats_bought`: Ostrander's two Council seats pass to the Fourteen, Fourteen +12, Ostrander's −10, Aske +15. Failed: `seat_silver_lost`: Fourteen −6, Aske −10. Never sent: `seat_silver_lost`, Fourteen −6, Aske −10, and the player reads **The seat money stayed on Drover's Road.** No squad carried the families' money to Quay Street. Ostrander's keeps its two Council seats. Any silver the guild put in is lost.
 

@@ -385,7 +385,7 @@ export function mergeReports(early: StoryReport, late: StoryReport): StoryReport
   return r;
 }
 
-/** The whole story checker: Act I from week 1, Act II from the week-26 bases (to week 56 by default). */
+/** The whole story checker: Act I from week 1, Act II from the week-26 bases (through the vote in week 72 by default). */
 /** Act II games run from the week-26 bases through the vote on the Crown's Answer at the end of week 72. */
 export const ACT2_WEEKS = 47;
 
