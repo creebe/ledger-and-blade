@@ -414,7 +414,7 @@ export const JORY: HallLine[] = [
   { id: 'j_back_door', text: 'Jory has put a second bolt on the stores door. Supplies keep going missing while the Mudlarks are against you.', when: (s) => (s.factions.mudlarks?.standing ?? 0) <= -25, weight: 2 },
   // promises the guild made in Act II, until the vote they are about
   { id: 'j_vorn_quiet', text: "Jory reminds you that the guild promised Vorn to keep the bank's plan for the next treaty from the Council.", when: (s) => !!s.flags.vorn_silence && s.week <= 72 },
-  { id: 'j_vorn_sale', text: 'Jory reminds you that the guild promised Vorn to back the sale when the Council votes on the Crown\'s Answer.', when: (s) => !!s.flags.vorn_carry && !s.flags.vorn_promise_broken && s.week <= 72 },
+  { id: 'j_vorn_sale', text: 'Jory reminds you that the guild promised Vorn to back the sale when the Council votes on the Crown\'s Answer. Backing no answer breaks the promise too.', when: (s) => !!s.flags.vorn_carry && !s.flags.vorn_promise_broken && s.week <= 72 },
   { id: 'j_vorn_words', text: "Jory has written down what Vorn said about the next treaty and keeps it with the Council papers.", when: (s) => !!s.flags.vorn_refused && s.week <= 72 },
   { id: 'j_first_look', text: "Jory has written Vorn's promise in the ledger: the guild sees anything the bank sells before anyone else.", when: (s) => !!s.flags.vorn_first_look },
   { id: 'j_count_done', text: "Jory has pinned Fenn's note of thanks for the count of the Crown's stores. Fenn trusts the guild more for it.", when: (s) => !!s.flags.count_done && s.week <= 72 },

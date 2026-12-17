@@ -248,8 +248,10 @@ export function applyEventEffect(state: GameState, e: EventEffect, ev: GameEvent
   if (e.feud) raiseFeud(state, e.rival ?? 'hobbs', e.feud);
   if (e.unflag) delete state.flags[e.unflag];
   if (e.seat && moveSeats(state, e.seat.from, e.seat.to, e.seat.n)) {
-    syncAnswerSeats(state);
+    const after: string[] = [];
+    syncAnswerSeats(state, after);
     lines.push(`${e.seat.to === 'guild' ? 'The guild' : e.seat.to === 'vacant' ? 'Empty seats' : FACTIONS[e.seat.to].name} now ${e.seat.to === 'vacant' ? 'make up' : 'holds'} ${seatsOf(state, e.seat.to)} of the nine Council seats.`);
+    lines.push(...after.map((l) => `${l}.`));
   }
   if (e.answerMove) braidMove(state, e.answerMove.holder, e.answerMove.to, lines);
   for (const f of e.flags ?? []) {

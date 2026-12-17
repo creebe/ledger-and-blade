@@ -105,6 +105,8 @@ export function answerSetup(s: GameState): Pick<AnswerQuestion, 'positions' | 'l
 
   // the Fourteen, once seated: Aske's side wants the treaty torn up
   positions.fourteen = 'default';
+  // they bought the bank's seats to vote against it: the Hobbs can't lobby them to sell (only the guild and the braid move them)
+  locks.fourteen = ['sell'];
 
   // keep only holders with seats
   for (const k of Object.keys(positions) as FactionId[]) if (!seatsOf(s, k)) delete positions[k];
@@ -116,7 +118,7 @@ export function answerSetup(s: GameState): Pick<AnswerQuestion, 'positions' | 'l
  * Seats changed hands while the Answer is posted (the Fourteen's seat money can come home after
  * week 67). A holder that lost its seats leaves the count; one that gained them takes its starting place.
  */
-export function syncAnswerSeats(s: GameState) {
+export function syncAnswerSeats(s: GameState, lines: string[] = []) {
   const q = s.council.question;
   if (!q) return;
   const setup = answerSetup(s);
@@ -134,6 +136,7 @@ export function syncAnswerSeats(s: GameState) {
     if (setup.locks[h]) q.locks[h] = setup.locks[h];
     if (setup.follows.includes(h)) q.follows.push(h);
     if (setup.fixed.includes(h)) q.fixed.push(h);
+    lines.push(`On the Crown's Answer, ${FACTIONS[h].name} start ${POS_WORDS(q.positions[h])}. Why: ${startReason(s, h)}`);
   }
   q.follows = q.follows.filter((h) => seatsOf(s, h));
   q.fixed = q.fixed.filter((h) => seatsOf(s, h));
@@ -189,6 +192,7 @@ export function postAnswer(s: GameState) {
     ...seatedFactions(s).map((h) => `${FACTIONS[h].name}, ${seatsOf(s, h)} ${seatsOf(s, h) === 1 ? 'seat' : 'seats'}: ${setup.follows.includes(h) ? "with the guild's answer" : POS_WORDS(setup.positions[h])}. Why: ${startReason(s, h)}.`),
     `Declare which answer the guild backs on the Realm screen, then lobby the seat-holders with Influence. Lobbying closes at the end of week ${voteWeek - 1}.`,
     ...(s.rivals.hobbs.active ? ['Hobb & Daughters will lobby for selling what the Crown owns until the end of week ' + (voteWeek - 2) + '.'] : []),
+    ...(s.flags.vorn_carry && !s.flags.vorn_promise_broken ? [vornPromiseWarning(voteWeek)] : []),
   ]);
 }
 
@@ -293,6 +297,7 @@ export function answerLobbyCost(s: GameState, h: FactionId) {
 const LOCK_REASON: Partial<Record<FactionId, (s: GameState, a: AnswerId) => string>> = {
   weighhouse: (s, a) => (s.flags.coster_left && a !== 'debase' ? "Coster has promised the lender's votes to the bank" : "The lender won't vote to put less silver in its own coin"),
   ostranders: () => "Ostrander's votes only to sell",
+  fourteen: () => "The Fourteen bought the bank's seats to vote against it, so they won't vote to sell",
   lowertown: (s, a) => (s.flags.strike_broken && a !== 'tax' ? "The Lower Town won't vote with the guild since the guild broke the strike" : "The Lower Town won't vote to tax itself"),
 };
 
@@ -311,6 +316,10 @@ export function canLobbyAnswer(s: GameState, h: FactionId): string | undefined {
   if (s.council.lobbied[h] === s.week) return `${FACTIONS[h].short} has already been lobbied this week`;
   return undefined;
 }
+
+/** The warning while the promise to Vorn stands and the guild hasn't backed the sale: the Answer card and the posting say it. */
+export const vornPromiseWarning = (voteWeek: number) =>
+  `The guild promised Vorn it would argue for the sale. Backing another answer breaks the promise, and so does backing none by the end of week ${voteWeek - 1}: Ostrander's −${-VORN_PROMISE_COST}, Vorn −30.`;
 
 /** What breaking the promise to Vorn (scene 32) costs with Ostrander's: −25 (act2-3; it was −20, which +100 silver more than paid for). */
 export const VORN_PROMISE_COST = -25;

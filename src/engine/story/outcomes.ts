@@ -14,7 +14,7 @@ export function applyStoryOutcome(s: GameState, tpl: ContractTemplate | undefine
   if (o.seat && moveSeats(s, o.seat.from, o.seat.to, o.seat.n)) {
     const to = o.seat.to;
     lines.push(`${to === 'guild' ? 'The guild' : to === 'vacant' ? 'Empty seats' : FACTIONS[to].name} now ${to === 'vacant' ? 'make up' : 'holds'} ${seatsOf(s, to)} of the nine Council seats`);
-    syncAnswerSeats(s);
+    syncAnswerSeats(s, lines);
   }
   for (const x of o.npcs ?? []) {
     const n = s.npcs[x.id];

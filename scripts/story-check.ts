@@ -5,7 +5,7 @@ import { EVENT_DEFS } from '../src/engine/data/registry';
 import { EXCLUSIVE_FACTS, FACTS, PENDING_FACTS, type FactId } from '../src/engine/data/facts';
 import { STORY_EVENTS } from '../src/engine/data/events';
 import { CODEX, CODEX_BY_ID } from '../src/engine/data/codex';
-import { advanceWeek, canChoose, canLobbyAnswer, declareAnswer, dispatchExpedition, lobbyAnswer, newGame, planBlocked, seatedFactions, suggestPlan, type GameState } from '../src/engine';
+import { advanceWeek, canChoose, canLobbyAnswer, declareAnswer, dispatchExpedition, lobby, lobbyAnswer, newGame, setPosition, planBlocked, seatedFactions, suggestPlan, type GameState } from '../src/engine';
 import { botTurn, resolvePending } from './sim';
 
 const BAD_TEXT = /undefined|NaN|\[object |\{\w+\}|\$\{|null\b/;
@@ -211,8 +211,18 @@ export function exploreStory(runs: number, weeks: number, opts: { bases?: GameSt
       }
       // the Crown's Answer: random bots never take a side, so the explorer backs a random answer once it is
       // posted (most games) and lobbies a random seat-holder now and then, so every move of the vote is reached
+      // the spring vote of year two: the explorer sometimes backs the audit and lobbies for it, so the audit can pass
+      const audit = s.council.agenda.find((x) => x.id === 'seat_audit');
+      if (audit && rand() < 0.3) {
+        setPosition(s, 'seat_audit', 1);
+        for (const h of ['exchequer', 'weighhouse'] as const) lobby(s, 'seat_audit', h, 'influence');
+      }
       const q = s.council.question;
-      if (q && !q.player && s.week < q.voteWeek && rand() < 0.6) declareAnswer(s, q.options[Math.floor(rand() * q.options.length)]);
+      // weighted toward the tax and thinner pennies: most of the braid's moves need an answer the Lower Town and the Fourteen don't start on
+      if (q && !q.player && s.week < q.voteWeek && rand() < 0.6) {
+        const r = rand();
+        declareAnswer(s, r < 0.4 ? 'debase' : r < 0.7 ? 'tax' : r < 0.85 ? 'default' : 'sell');
+      }
       if (q?.player && rand() < 0.5) {
         const open = seatedFactions(s).filter((h) => !canLobbyAnswer(s, h));
         if (open.length) lobbyAnswer(s, open[Math.floor(rand() * open.length)]);
@@ -300,7 +310,7 @@ export function seededBases(): GameState[] {
   const all = weekBases(5);
   const [a, b, c] = all;
   // the act2-3 seeds need a guild that lives to the vote in week 72: the three with the most silver
-  const [d, e, f, g] = all.slice(3).sort((x, y) => y.crowns - x.crowns);
+  const [d, e, f, g, h] = all.slice(3).sort((x, y) => y.crowns - x.crowns);
   Object.assign(a.flags, { vorn_slip: true, bank_paid_loan: true, fenn_stakes: true });
   Object.assign(b.flags, { ostranders_open: true, bank_paid_loan: true });
   delete b.flags.vorn_slip;
@@ -321,7 +331,16 @@ export function seededBases(): GameState[] {
     Object.assign(x.flags, { dagny_friend: true, met_dagny: true, salts_delivered: true, met_oda: true });
     x.eventWeeks.dagny_strike = 25;
   }
-  return [a, b, c, d, e, f, g];
+  // f also kept Vorn's words for later (decide later), so reading them into the record is on offer at the vote
+  for (const k of ['vorn_silence', 'treaty_exposed', 'vorn_carry', 'vorn_declined', 'vorn_q_want'] as const) delete f.flags[k];
+  Object.assign(f.flags, { vorn_slip: true, vorn_refused: true });
+  f.eventWeeks.vorn_treaty = 25;
+  // and one where the Fourteen already hold the bank's seats, bought with the seat money, so Lady Aske can speak at the vote
+  for (const k of ['fourteen_out', 'fourteen_ferrers', 'seat_silver_lost', 'aske_betrayed'] as const) delete h.flags[k];
+  Object.assign(h.flags, { met_fourteen: true, seats_bought: true });
+  h.council.seats = { exchequer: 3, weighhouse: 2, fourteen: 2, lowertown: 2 };
+  h.eventWeeks.fourteen_split = 25;
+  return [a, b, c, d, e, f, g, h];
 }
 
 /** The first week of Act II's beats: they are judged by the games that start from week-26 bases. */

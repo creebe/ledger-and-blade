@@ -14,6 +14,7 @@ import {
   seatHolders,
   seatsOf,
   stepsNeeded,
+  vornPromiseWarning,
   type AnswerId,
   type AnswerPos,
   type FactionId,
@@ -120,6 +121,7 @@ export function AnswerCard({ g }: { g: GameState }) {
       )}
       {voteWeek && <p className="tiny muted">The vote is at the end of this week. The guild's answer is locked.</p>}
       {!q.player && <p className="tiny muted">Choose the answer the guild backs before you lobby. Factions on your side gain standing with you, more if you win.</p>}
+      {g.flags.vorn_carry && !g.flags.vorn_promise_broken && q.player !== 'sell' && !voteWeek && <p className="tiny muted answer-vorn-promise">{vornPromiseWarning(q.voteWeek)}</p>}
       <div className="council-factions">
         {seatHolders(g).map((h) => {
           const v = answerVote(g, h);

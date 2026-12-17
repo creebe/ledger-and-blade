@@ -606,3 +606,39 @@ describe('act2-3: a real game plays through the Council to the vote', () => {
     expect(['answer_sell', 'answer_tax', 'answer_debase', 'answer_default'].filter((f) => s.flags[f as FactId]).length).toBe(1);
   });
 });
+
+describe('act2-3: systems-review fixes', () => {
+  it('the Hobbs cannot lobby the Fourteen to sell', async () => {
+    const { answerRivalLobbying } = await import('../src/engine');
+    const s = at(60);
+    s.council.seats = { exchequer: 3, weighhouse: 2, fourteen: 2, lowertown: 2 };
+    post(s);
+    s.rivals.hobbs.active = true;
+    s.rivals.hobbs.aggression = 1;
+    for (let i = 0; i < 40; i++) answerRivalLobbying(s);
+    expect(answerVote(s, 'fourteen')).toBe('default');
+  });
+
+  it('the Act Against Strikes leaves the agenda once the strike has happened', async () => {
+    const { weeklyCouncil } = await import('../src/engine');
+    const s = at(58);
+    s.council.agenda = [{ id: 'combination_act', positions: {}, base: {}, player: 0 } as never];
+    s.eventWeeks.dagny_strike = 58;
+    weeklyCouncil(s);
+    expect(s.council.agenda).toEqual([]);
+  });
+
+  it('the posting and the seat change say what the guild needs to know', () => {
+    const s = post(at(60, ['vorn_carry']));
+    expect(s.dispatches.at(-1)!.body.join(' ')).toMatch(/backing none by the end of week 71: Ostrander's −25, Vorn −30/);
+    const lines: string[] = [];
+    applyStoryOutcome(s, TEMPLATE_BY_ID.seat_silver, true, lines);
+    expect(lines.join(' ')).toMatch(/On the Crown's Answer, The Fourteen start for stopping payment/);
+  });
+
+  it('a contested job costs 9 feud in year one and 8 from year two, as the warning says', async () => {
+    const { contestedFeud } = await import('../src/engine/core/tuning');
+    expect(contestedFeud(48)).toBe(9);
+    expect(contestedFeud(49)).toBe(8);
+  });
+});

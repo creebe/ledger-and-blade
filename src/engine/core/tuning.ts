@@ -66,6 +66,8 @@ export const FEUD_CONTESTED = 9;
  * week 144 (ARC §8.4: at most 20%). Year one keeps 9, so its feud and war rates are unchanged.
  */
 export const FEUD_CONTESTED_LATER = 8;
+/** The feud a contested job adds in a given week (shown before the choice, applied on return). */
+export const contestedFeud = (week: number) => (week >= LATER_YEARS_FROM ? FEUD_CONTESTED_LATER : FEUD_CONTESTED);
 /** Intel to search the hall for spies. */
 export const SWEEP_COST = 3;
 

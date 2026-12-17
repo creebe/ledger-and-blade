@@ -6,7 +6,7 @@
 // reads the facts set here on the Crown's Answer (politics/answer.ts). See docs/STORY.md §5g.
 import type { AnswerId, EventChoice, GameState, PhaseDef } from '../core/types';
 import type { FactionId } from '../core/types';
-import { ANSWER_SHORT, ANSWER_WORDS, answerTally, closedAnswers, answerVote, countWords, FENN_TRUSTS_AT, fennLean, fennTrust, previewAnswer, previewMove } from '../politics/answer';
+import { ANSWER_SHORT, ANSWER_WORDS, answerTally, closedAnswers, VORN_PROMISE_COST, answerVote, countWords, FENN_TRUSTS_AT, fennLean, fennTrust, previewAnswer, previewMove } from '../politics/answer';
 import { holderName, seatHolders, seatsOf } from '../politics/council';
 import { FACTIONS } from './factions';
 import type { ContractTemplate } from './contracts';
@@ -286,7 +286,7 @@ function leanReason(s: GameState): string {
 
 /** An advice choice's detail line: the Treasury's vote, the count if the guild backs it too, and a broken promise to Vorn. */
 const adviceDetail = (s: GameState, a: AnswerId, breaks: boolean) =>
-  `The Treasury's three seats vote to ${ANSWER_WORDS[a]}. ${adviceCount(s, a)}${breaks ? " This breaks the guild's promise to Vorn to back the sale: Ostrander's −25, Vorn −30." : ''}`;
+  `The Treasury's three seats vote to ${ANSWER_WORDS[a]}. ${adviceCount(s, a)}${breaks ? ` This breaks the guild's promise to Vorn to back the sale: Ostrander's −${-VORN_PROMISE_COST}, Vorn −30.` : ''}`;
 
 /** How the advice would stand at the Council if the guild backs the same answer. */
 function adviceCount(s: GameState, a: AnswerId): string {
@@ -330,19 +330,19 @@ const fennChoiceChoices = (s: GameState): EventChoice[] => {
     {
       label: ADVICE_LABEL.tax,
       detail: adviceDetail(s, 'tax', breaks),
-      effects: breaks ? { flag: 'advice_tax', flags: ['vorn_promise_broken'], standing: { ostranders: -25 }, npc: { id: 'vorn', attitude: -30 } } : { flag: 'advice_tax' },
+      effects: breaks ? { flag: 'advice_tax', flags: ['vorn_promise_broken'], standing: { ostranders: VORN_PROMISE_COST }, npc: { id: 'vorn', attitude: -30 } } : { flag: 'advice_tax' },
       resultText: advisedBroken,
     },
     {
       label: ADVICE_LABEL.debase,
       detail: adviceDetail(s, 'debase', breaks),
-      effects: breaks ? { flag: 'advice_debase', flags: ['vorn_promise_broken'], standing: { ostranders: -25 }, npc: { id: 'vorn', attitude: -30 } } : { flag: 'advice_debase' },
+      effects: breaks ? { flag: 'advice_debase', flags: ['vorn_promise_broken'], standing: { ostranders: VORN_PROMISE_COST }, npc: { id: 'vorn', attitude: -30 } } : { flag: 'advice_debase' },
       resultText: advisedBroken,
     },
     {
       label: ADVICE_LABEL.default,
       detail: adviceDetail(s, 'default', breaks),
-      effects: breaks ? { flag: 'advice_default', flags: ['vorn_promise_broken'], standing: { ostranders: -25 }, npc: { id: 'vorn', attitude: -30 } } : { flag: 'advice_default' },
+      effects: breaks ? { flag: 'advice_default', flags: ['vorn_promise_broken'], standing: { ostranders: VORN_PROMISE_COST }, npc: { id: 'vorn', attitude: -30 } } : { flag: 'advice_default' },
       resultText: advisedBroken,
     },
     {
@@ -419,7 +419,7 @@ const answerVoteChoices = (s: GameState): EventChoice[] => {
   const moves = (h: FactionId) => !!player && seated(h) && !q?.locks[h]?.includes(player) && answerVote(s, h) !== player;
   const alive = (id: 'dagny' | 'brune' | 'aske' | 'vorn') => s.npcs[id]?.status === 'alive';
   const choices: (EventChoice | false)[] = [
-    ((!!s.flags.dagny_friend && !s.flags.dagny_refused) || !!s.flags.strike_joined) && !s.flags.strike_broken && alive('dagny') && player !== 'sell' && moves('lowertown') && {
+    !!s.flags.dagny_friend && !s.flags.dagny_refused && !s.flags.strike_broken && alive('dagny') && player !== 'sell' && moves('lowertown') && {
       label: 'Ask Dagny to fill the gallery with porters.',
       detail: `Unrest +3. The Lower Town's two seats vote for ${playerWords(s)}. ${afterMove(s, 'lowertown', 'guild')}`,
       effects: { clocks: { unrest: 3 }, answerMove: { holder: 'lowertown', to: 'guild' }, flag: 'gallery_porters' },
@@ -483,7 +483,7 @@ export const ANSWER_VOTE: EventDef = {
       `The count: ${countWords(t.counts) || 'no seats on any answer'}. As things stand, ${ANSWER_SHORT[t.winner]} wins${t.tied ? " because the Treasury breaks ties" : ''}.`,
       q.player ? `The guild backs ${ANSWER_SHORT[q.player]}: to ${ANSWER_WORDS[q.player]}.` : 'The guild has backed no answer, so it can only stop seats from voting.',
       gallery.join(' '),
-      s.flags.vorn_carry && !s.flags.vorn_promise_broken && !q.player && "The guild promised Vorn it would argue for the sale. Having backed no answer, it breaks that promise at the vote: Ostrander's −25, Vorn −30.",
+      s.flags.vorn_carry && !s.flags.vorn_promise_broken && !q.player && `The guild promised Vorn it would argue for the sale. Having backed no answer, it breaks that promise at the vote: Ostrander's −${-VORN_PROMISE_COST}, Vorn −30.`,
       'The guild can make one last move before the vote.',
     );
   },
