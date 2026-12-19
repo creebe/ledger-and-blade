@@ -103,12 +103,12 @@ const ASKE_FORECLOSURE: EventDef = {
       ? lines(
           s.flags.fourteen_ferrers || s.flags.fourteen_out ? 'Lord Simon Ferrers comes to the hall.' : 'Lord Simon Ferrers comes to the hall. He leads the families of the Fourteen who would rather pay the bank than lose their land.',
           '"The bank\'s assessors took Lady Aske\'s castle this week," he says. "The sale paid the bank for a year, so it is collecting the castles the families pledged to it. It started with hers."',
-          '"She asked nobody for help. She hasn\'t forgiven the guild for telling the assessors about her silver."',
+          '"She went to her cousins in Harrowmere without asking the guild for help. She hasn\'t forgiven the guild for telling the assessors about her silver."',
           s.flags.fourteen_ferrers ? '"My families pay the bank every year, so it leaves our castles alone. I came to tell you before you heard it in the street."' : '"My families will be next. I came to tell you before you heard it in the street."',
         )
       : lines(
           'Lady Aske comes to the hall.',
-          '"The Council sold what the Crown owned, and that paid the bank for a year," she says. "Now the bank is collecting the castles the Fourteen pledged to it, and it starts with mine. The assessors come to Aske at the end of the month with men from Quay Street to take the keys."',
+          '"The Council sold what the Crown owned. That paid the bank for a year," she says. "Now the bank is collecting the castles the Fourteen pledged to it, and it starts with mine. The assessors come to Aske at the end of the month with men from Quay Street to take the keys."',
           s.flags.fourteen_ferrers && '"You backed Lord Ferrers at the families\' meeting. His families pay the bank every year, so the assessors leave their castles alone. Mine comes first."',
           s.flags.seat_silver_lost && '"The seat money never reached Quay Street, so the bank kept its two seats. The families have no vote on the Council to stop this."',
           s.flags.fourteen_out && '"The guild stayed out of the families\' business last spring. I\'m asking anyway."',
@@ -143,7 +143,7 @@ const ALMONER_SEAT: EventDef = {
       'Sister Brune comes to the hall.',
       '"Lord Treasurer Fenn has offered Saint Oda\'s one of the Treasury\'s three Council seats," she says. "The price is that I tell the Lower Town from the pulpit to pay the household tax."',
       '"With a seat, the almshouse has a vote when the Council decides the money for firewood and bread. Without one, I go to the Treasury every winter and ask. The people at our gate are the ones paying the tax."',
-      s.flags.salts_delivered && '"Your people brought the fever salts back from the Saltfens when nobody else would. I want the guild\'s advice."',
+      s.flags.salts_delivered && '"Your people brought the fever salts back from the Saltfens when the almshouse had none left. I want the guild\'s advice."',
       '"What would you do?"',
     ),
   choices: [
@@ -255,7 +255,7 @@ const pennyChoices = (s: GameState): EventChoice[] => {
       detail: `−3 Influence. Treasury +6, Fenn +10, Plaice −10. The truth comes out anyway in week ${PENNY_TRUTH_WEEK}: Coin Trust −15 then.`,
       requires: { influence: 3 },
       effects: { influence: -3, standing: { exchequer: 6 }, flag: 'penny_delayed', npc: { id: 'plaice', attitude: -10 }, npcs: [{ id: 'fenn', attitude: 10 }] },
-      resultText: `"Clause eleven allows a delay at the Crown's request," Plaice says. "I will publish in week ${PENNY_TRUTH_WEEK} and not a week later."`,
+      resultText: `"Clause eleven allows a delay at the Crown's request," Plaice says. "I will publish in week ${PENNY_TRUTH_WEEK}."`,
     },
     {
       label: 'Sell the figures to the lender.',
@@ -277,14 +277,14 @@ const PLAICE_PENNY: EventDef = {
     s.npcs.plaice?.status !== 'alive'
       ? lines(
           "The new Master Assayer pins the Assay Office's test of the new penny to the Office door. The penny carries less silver than the Council's decree allows. The Treasury's mint has taken a second cut.",
-          "The Assay Office's license from the Crown obliges it to publish what it finds in the city's coin, and the new Master Assayer didn't wait.",
+          "The Assay Office's license from the Crown obliges it to publish what it finds in the city's coin. The new Master Assayer published at once.",
         )
       : lines(
           'Master Assayer Plaice comes to the hall.',
           '"The new penny is lighter than the Council\'s decree allows," he says. "The decree takes one part in five of the silver out. The mint is taking one part in four. Someone at the Treasury\'s mint has taken a second cut."',
           '"Clause eleven of the Assay Office\'s license from the Crown obliges me to publish what I find in the city\'s coin. Lord Treasurer Fenn has asked me to wait until next summer."',
           s.flags.penny_proof && '"I am told the guild holds Mirela Dask\'s figures on the same pennies. They agree with mine."',
-          '"I publish at the Assay Office door at the end of the month. The lender will be glad of it, and the Treasury will not. I would like the guild\'s people at the door that day."',
+          '"I publish at the Assay Office door at the end of the month. The lender will be glad of it. The Treasury will be angry. I would like the guild\'s people at the door that day."',
         ),
   choices: pennyChoices,
 };
@@ -336,8 +336,8 @@ const SCALES_FIGHT: EventDef = {
       s.npcs.coster?.status === 'alive'
         ? '"The lender weighs every penny at the city scales against a full-weight penny of the old king\'s, to the grain," Coster says. "A light penny is taken at what it weighs. Two stalls on Fish Quay closed yesterday, and a crowd threw mud at my clerks this morning. The lender will pay 100 silver for the guild to guard the scales for a month."'
         : s.start?.backer === 'merchant'
-          ? '"The lender\'s moneychangers weigh every penny now and take the light ones at what they weigh," Orme says. "Stalls are closing in the Lower Town, and the crowds blame the scales. I\'d count it a favor if your people guarded the city scales for a month. The lender pays 100 silver."'
-          : '"The lender\'s moneychangers weigh every penny now and take the light ones at what they weigh," Pruitt says. "Stalls are closing in the Lower Town, and the crowds blame the scales. The lender will pay 100 silver for the guild to guard the city scales for a month."',
+          ? '"The lender\'s moneychangers weigh every penny now," Orme says. "They take a light penny at what it weighs. Stalls are closing in the Lower Town, and the crowds blame the scales. I\'d count it a favor if your people guarded the city scales for a month. The lender pays 100 silver."'
+          : '"The lender\'s moneychangers weigh every penny now," Pruitt says. "They take a light penny at what it weighs. Stalls are closing in the Lower Town, and the crowds blame the scales. The lender will pay 100 silver for the guild to guard the city scales for a month."',
       s.npcs.coster?.status === 'alive' && s.flags.coster_owned && '"You told me last spring that the lender votes your way. I would like something back for it."',
       s.flags.penny_sold_lender && "The lender has had the Assay Office's figures since the guild sold them.",
       s.flags.penny_published && "The Assay Office's weights for the new penny are pinned on its door.",

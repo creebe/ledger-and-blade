@@ -63,7 +63,8 @@ function abstains(s: GameState, h: SeatHolder, decreeId: string) {
  */
 export function againstTheBank(s: GameState, positions: AgendaItem['positions']): AgendaItem['positions'] {
   const bank = positions.ostranders ?? 0;
-  if (!s.flags.answer_default || s.week > ANSWER_LASTS_UNTIL || !bank) return positions;
+  // always a copy: agenda items are lobbied in place, and the decree's own positions must never change
+  if (!s.flags.answer_default || s.week > ANSWER_LASTS_UNTIL || !bank) return { ...positions };
   const out = { ...positions };
   for (const f of Object.keys(FACTIONS) as FactionId[]) if (f !== 'ostranders') out[f] = clamp((out[f] ?? 0) - bank, -1, 1) as Stance;
   return out;

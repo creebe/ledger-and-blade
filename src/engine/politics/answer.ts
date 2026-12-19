@@ -469,7 +469,7 @@ export function resolveAnswer(s: GameState) {
     lines.push(
       a === 'sell'
         ? `Factor Vorn sends a note: "The guild argued for the sale, as it promised. The bank will remember it." Ostrander's +${VORN_KEPT_STANDING}.`
-        : `Factor Vorn sends a note: "The guild argued for the sale, as it promised, and the Council chose otherwise. The bank will remember that you kept your word." Ostrander's +${VORN_KEPT_STANDING}.`,
+        : `Factor Vorn sends a note: "The guild argued for the sale, as it promised. The Council chose otherwise. The bank will remember that you kept your word." Ostrander's +${VORN_KEPT_STANDING}.`,
     );
   }
   if (q.player) {
