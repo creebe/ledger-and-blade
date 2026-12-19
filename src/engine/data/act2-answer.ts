@@ -32,7 +32,7 @@ const chainChoices = (s: GameState): EventChoice[] =>
     },
     {
       label: 'No.',
-      detail: 'Lower Town +3: the porters see the guild turn down the bank\'s chain.',
+      detail: 'Lower Town +3: the porters see the guild turn down the bank\'s work at the chain house.',
       effects: { standing: { lowertown: 3 }, flag: 'chain_declined' },
       resultText: '"Then I\'ll find someone else," Vorn says.',
     },

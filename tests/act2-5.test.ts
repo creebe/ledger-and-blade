@@ -11,7 +11,7 @@ import { applyEventEffect } from '../src/engine/story/scenes';
 import { afterLeaderDies, inTruce, leaderOf } from '../src/engine/rivals/war';
 import { hobbsHead, WREN_CALMER } from '../src/engine/rivals/hobbs';
 import { weeklyCouncil } from '../src/engine/politics/council';
-import { ACT2_CLOSE_STORY, ISBET_TRUCE_COST, ISBET_TRUCE_COST_COLD, ISBET_TRUCE_UNTIL, NINTH_BANK_AGGRESSION, NINTH_GUILE, NINTH_GUILE_FRIEND, NINTH_PAY, NINTH_TRUCE_UNTIL, PASK_COUNT_PRICE, twoYearsText } from '../src/engine/data/act2-close';
+import { ACT2_CLOSE_STORY, ISBET_TRUCE_COST, ISBET_TRUCE_COST_COLD, ISBET_TRUCE_WEEKS, NINTH_BANK_AGGRESSION, NINTH_GUILE, NINTH_GUILE_FRIEND, NINTH_PAY, NINTH_TRUCE_UNTIL, PASK_COUNT_PRICE, twoYearsText } from '../src/engine/data/act2-close';
 import { fixture96, fixtureAfterAnswer } from '../scripts/fixtures';
 import { botTurn } from '../scripts/sim';
 import type { EventChoice } from '../src/engine/core/types';
@@ -96,17 +96,17 @@ describe('act2-5: Marta Steps Down (53)', () => {
     expect(def('hobbs_sisters').condition!(s)).toBe(false);
     expect(def('hobbs_sisters').npcs).toEqual(['marta']);
   });
-  it('Isbet runs it after heir_isbet: Marta retires, a truce until week 112 for 2 Influence, and the firm keeps the bank', () => {
+  it('Isbet runs it after heir_isbet: Marta retires, a 16-week truce for 2 Influence, and the firm keeps the bank', () => {
     const s = at(80, ['heir_isbet']);
     s.eventWeeks.marta_succession = 40;
     expect(textOf('hobbs_sisters', s)).toContain('You told me she should');
     const lobbyBefore = s.rivals.hobbs.aggression;
-    choose('hobbs_sisters', s, 'Propose a truce until next summer.');
+    choose('hobbs_sisters', s, 'Propose a truce for sixteen weeks.');
     expect(s.npcs.marta.status).toBe('gone');
     expect(s.flags.hobbs_isbet).toBe(true);
     expect(s.flags.isbet_truce).toBe(true);
     expect(s.influence).toBe(50 - ISBET_TRUCE_COST);
-    expect(s.rivals.hobbs.truceUntil).toBe(ISBET_TRUCE_UNTIL);
+    expect(s.rivals.hobbs.truceUntil).toBe(80 + ISBET_TRUCE_WEEKS);
     expect(inTruce(s, 'hobbs')).toBe(true);
     expect(s.rivals.hobbs.aggression).toBe(lobbyBefore);
     expect(hobbsHead(s)).toBe('isbet');
@@ -241,7 +241,7 @@ describe("act2-5: Mayne Is Offered the Bank's Money (54)", () => {
     expect(s.flags.ninth_bank).toBe(true);
     expect(s.rivals.ninth.aggression).toBeCloseTo(Math.min(1, a + NINTH_BANK_AGGRESSION));
     const t = base();
-    choose('mayne_sides', t, "Take the bank's money.");
+    choose('mayne_sides', t, "Tell him to take the bank's money.");
     expect(t.flags.ninth_bank).toBe(true);
     const u = base();
     choose('mayne_sides', u, 'Ask him to sit it out.');

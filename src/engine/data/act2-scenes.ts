@@ -228,7 +228,7 @@ const MARTA_SUCCESSION: EventDef = {
       ? lines(
           'Marta Hobb comes to the hall. She has been ill for months and walks with a stick.',
           '"The physician says I should stop working next year, dear," she says. "So someone else will run the firm. I have two daughters in it. You know Isbet. Wren is my younger girl. She deals with the families we collect from, and she gives them time to pay."',
-          '"Isbet would keep the firm collecting for the bank and run it her own way, which is colder than mine. Wren would stop the firm working for the bank. Isbet has told me that if I choose Wren, she\'ll go and work for the bank herself."',
+          '"Isbet would keep the firm collecting for the bank and run it her own way, which is colder than mine. Wren would stop the firm from working for the bank. Isbet has told me that if I choose Wren, she\'ll go and work for the bank herself."',
           s.flags.isbet_pact
             ? '"I hear Isbet already does business with you."'
             : s.flags.isbet_betrayed && '"You told me about Isbet\'s private offer, so I trust you to answer this straight."',
@@ -238,7 +238,7 @@ const MARTA_SUCCESSION: EventDef = {
       : lines(
           // only the guild can kill Isbet (a guild war), so Marta writes instead of visiting
           'A letter comes from Marta Hobb.',
-          '"The physician says I must stop working next year. Your people killed Isbet, so my younger girl, Wren, will run the firm when I stop. Wren deals with the families we collect from, and she gives them time to pay. She will stop the firm working for the bank."',
+          '"The physician says I must stop working next year. Your people killed Isbet, so my younger girl, Wren, will run the firm when I stop. Wren deals with the families we collect from, and she gives them time to pay. She will stop the firm from working for the bank."',
           '"Until then I run Hobb & Daughters myself, and I run it against you."',
         ),
   choices: (s) =>
@@ -252,7 +252,7 @@ const MARTA_SUCCESSION: EventDef = {
           },
           {
             label: 'Wren.',
-            detail: 'Marta +10, Wren +15, Isbet −20. When Marta steps down next year, Wren runs the firm and stops it working for the bank. Isbet goes to work for the bank.',
+            detail: 'Marta +10, Wren +15, Isbet −20. When Marta steps down next year, Wren runs the firm and stops it from working for the bank. Isbet goes to work for the bank.',
             effects: { flag: 'heir_wren', npc: { id: 'marta', attitude: 10 }, npcs: [{ id: 'wren', attitude: 15 }, { id: 'isbet', attitude: -20 }] },
             resultText: '"Wren, then," Marta says. "Isbet won\'t thank you for it."',
           },
@@ -266,7 +266,7 @@ const MARTA_SUCCESSION: EventDef = {
       : [
           {
             label: 'Continue',
-            detail: 'Wren runs Hobb & Daughters from next year and stops it working for the bank.',
+            detail: 'Wren runs Hobb & Daughters from next year and stops it from working for the bank.',
             effects: { flag: 'heir_wren' },
             resultText: 'Jory files the letter with the guild\'s papers.',
           },

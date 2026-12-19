@@ -141,7 +141,7 @@ export const CODEX: CodexEntry[] = [
     id: 'marta',
     title: 'Marta Hobb',
     category: 'People',
-    text: 'Marta runs Hobb & Daughters, your rival guild, and has collected debts in Varrow for thirty years. She calls everyone "dear". Her eldest daughter, Isbet, puts a price on everything, people included.',
+    text: 'Marta Hobb has collected debts in Varrow for thirty years with Hobb & Daughters, your rival guild. She calls everyone "dear". Her eldest daughter, Isbet, puts a price on everything, people included.',
     source: (s) => (s.npcs.marta?.status === 'gone' ? `She visited, with her daughters. She has retired to the coast, and ${s.flags.hobbs_wren ? 'Wren' : 'Isbet'} runs the firm now.` : 'She visited, with her daughters.'),
     unlock: (s) => fired(s, 'hobbs_arrive'),
   },
@@ -404,7 +404,7 @@ export const CRIER: CrierLine[] = [
   { id: 'seats_fourteen', text: "The Fourteen sit in Ostrander's old seats on the Council. Your guild backed them.", when: (s) => !!s.flags.seats_fourteen, weight: 3, once: true },
   { id: 'seats_lowertown', text: "The porters and trades now hold Ostrander's old seats on the Council as well as their own. The Lower Town says your guild backed them for it.", when: (s) => !!s.flags.seats_lowertown, weight: 3, once: true },
   { id: 'seats_empty', text: "Ostrander's chairs stand empty in the Council chamber. The Council hasn't given the bank's seats to anyone.", when: (s) => !!s.flags.seats_empty, weight: 2, once: true },
-  { id: 'paid_talk', text: "People are still talking about the silver reaching the coast. Someone has written a popular song about it.", when: (s) => !!s.flags.silver_delivered, weight: 3, once: true },
+  { id: 'paid_talk', text: "People are still talking about the silver reaching the coast.", when: (s) => !!s.flags.silver_delivered, weight: 3, once: true },
 ];
 
 // ---------------------------------------------------------------------------

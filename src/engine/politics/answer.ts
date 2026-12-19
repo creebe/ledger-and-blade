@@ -205,7 +205,7 @@ export function postAnswer(s: GameState) {
     'Where the seat-holders start:',
     ...seatedFactions(s).map((h) => `${FACTIONS[h].name}, ${seatsOf(s, h)} ${seatsOf(s, h) === 1 ? 'seat' : 'seats'}: ${setup.follows.includes(h) ? "with the guild's answer" : POS_WORDS(setup.positions[h])}. Why: ${startReason(s, h)}.`),
     `Declare which answer the guild backs on the Realm screen, then lobby the seat-holders with Influence. Lobbying closes at the end of week ${voteWeek - 1}.`,
-    ...(s.rivals.hobbs.active ? ['Hobb & Daughters will lobby for selling what the Crown owns until the end of week ' + (voteWeek - 2) + '.'] : []),
+    ...(s.rivals.hobbs.active && !s.flags.hobbs_wren ? ['Hobb & Daughters will lobby for selling what the Crown owns until the end of week ' + (voteWeek - 2) + '.'] : []),
     ...(s.flags.vorn_carry && !s.flags.vorn_promise_broken ? [vornPromiseWarning(voteWeek)] : []),
   ]);
 }
@@ -390,7 +390,7 @@ export function lobbyAnswer(s: GameState, h: FactionId): string | undefined {
 export function answerRivalLobbying(s: GameState) {
   const q = s.council.question;
   const r = s.rivals.hobbs;
-  if (!q || !r.active || s.week >= answerLobbyCloses(q)) return;
+  if (!q || !r.active || s.flags.hobbs_wren || s.week >= answerLobbyCloses(q)) return;
   if (!chance(s, 0.25 + r.aggression * 0.35)) return;
   // they can undo the guild's steps on the Treasury, but the Crown's officers don't move on the bank's collectors' word alone
   const targets = seatedFactions(s).filter(
