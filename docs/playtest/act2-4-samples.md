@@ -18,11 +18,11 @@ Weeks 74–80.
 >
 > "The sale gave Ostrander's the chain house, where the river chain is raised and the tolls are paid. The bank's own guards arrive in the spring. Until then I need people at the chain house day and night."
 >
-> "I'll pay 25 silver a week through the winter. The porters and the Mudlarks won't like seeing the guild guard the bank's chain."
+> "I'll pay 25 silver a week through the winter. The porters won't like seeing the guild guard the bank's chain."
 
-- **We'll guard the chain house.** — +25 silver a week through week 96, when the bank's own guards arrive. Ostrander's +10, Lower Town −8, Mudlarks −10.
+- **We'll guard the chain house.** — +25 silver a week through week 96, when the bank's own guards arrive, while the guild's standing with Ostrander's is 0 or more. Ostrander's +10, Lower Town −8.
   - "Good," Vorn says. "The first watch starts tomorrow night. The bank pays every week."
-- **Ask Hobb & Daughters.** — No cost. Hobb & Daughters take the bank's pay for the chain house: their renown +3, Isbet +10.
+- **Send her to Hobb & Daughters.** — No cost. Hobb & Daughters take the bank's pay for the chain house: their renown +3, Isbet +10.
   - "Hobb & Daughters work for the bank already," Vorn says. "I'll ask them."
 - **No.** — No change.
   - "Then I'll find someone else," Vorn says.
@@ -37,11 +37,11 @@ Weeks 74–80.
 >
 > "The sale gave Ostrander's the chain house, where the river chain is raised and the tolls are paid. The bank's own guards arrive in the spring. Until then I need people at the chain house day and night."
 >
-> "I'll pay 25 silver a week through the winter. The porters and the Mudlarks won't like seeing the guild guard the bank's chain."
+> "I'll pay 25 silver a week through the winter. The porters won't like seeing the guild guard the bank's chain."
 
-- **We'll guard the chain house.** — +25 silver a week through week 96, when the bank's own guards arrive. Ostrander's +10, Lower Town −8, Mudlarks −10.
+- **We'll guard the chain house.** — +25 silver a week through week 96, when the bank's own guards arrive, while the guild's standing with Ostrander's is 0 or more. Ostrander's +10, Lower Town −8.
   - "Good," Vorn says. "The first watch starts tomorrow night. The bank pays every week."
-- **Ask Hobb & Daughters.** — No cost. Hobb & Daughters take the bank's pay for the chain house: their renown +3, Isbet +10.
+- **Send her to Hobb & Daughters.** — No cost. Hobb & Daughters take the bank's pay for the chain house: their renown +3, Isbet +10.
   - "Hobb & Daughters work for the bank already," Vorn says. "I'll ask them."
 - **No.** — No change.
   - "Then I'll find someone else," Vorn says.
@@ -56,9 +56,9 @@ Weeks 74–80.
 >
 > "The sale gave Ostrander's the chain house, where the river chain is raised and the tolls are paid. The bank's own guards arrive in the spring. Until then I need people at the chain house day and night."
 >
-> "I'll pay 25 silver a week through the winter. The porters and the Mudlarks won't like seeing the guild guard the bank's chain."
+> "I'll pay 25 silver a week through the winter. The porters won't like seeing the guild guard the bank's chain."
 
-- **We'll guard the chain house.** — +25 silver a week through week 96, when the bank's own guards arrive. Ostrander's +10, Lower Town −8, Mudlarks −10.
+- **We'll guard the chain house.** — +25 silver a week through week 96, when the bank's own guards arrive, while the guild's standing with Ostrander's is 0 or more. Ostrander's +10, Lower Town −8.
   - "Good," Vorn says. "The first watch starts tomorrow night. The bank pays every week."
 - **No.** — No change.
   - "Then I'll find someone else," Vorn says.
@@ -71,7 +71,7 @@ Weeks 80–90.
 
 > Lady Aske comes to the hall.
 >
-> "The Council sold what the Crown owned. That paid the bank for a year," she says. "Now the bank is collecting the castles the Fourteen pledged to it, and it starts with mine. The assessors come to Aske at the end of the month with men from Quay Street to take the keys."
+> "The Council sold what the Crown owned. That paid the bank for a year," she says. "Now the bank is collecting the castles the Fourteen pledged to it, and it starts with mine. The assessors come to Aske, my family's castle on Drover's Road, at the end of the month with men from Quay Street to take the keys."
 >
 > "You backed Lord Ferrers at the families' meeting. His families pay the bank every year, so the assessors leave their castles alone. Mine comes first."
 >
@@ -83,14 +83,14 @@ Weeks 80–90.
   - "Wonderful," Lady Aske says. "The assessors come at the end of the month. I'll have the gate barred until your people arrive."
 - **We'll help you leave with what you can carry.** — Aske +10, Fourteen +4. The castle is lost to the bank.
   - Your people load two carts at Aske before the assessors arrive. Lady Aske goes to her cousins in Harrowmere.
-- **We'll help the assessors.** — +150 silver. Ostrander's +10, Aske −40, Fourteen −15. The castle is lost to the bank, and the guild's people put Lady Aske out of it.
+- **We'll help the assessors.** — +150 silver from the bank. Ostrander's +10, Aske −40, Fourteen −15. The castle is lost to the bank. The guild's people put Lady Aske out of it.
   - Your people go to Aske with the bank's assessors. Lady Aske hands over the keys at the gate.
 
 ### Version A: the seat money never reached Quay Street
 
 > Lady Aske comes to the hall.
 >
-> "The Council sold what the Crown owned. That paid the bank for a year," she says. "Now the bank is collecting the castles the Fourteen pledged to it, and it starts with mine. The assessors come to Aske at the end of the month with men from Quay Street to take the keys."
+> "The Council sold what the Crown owned. That paid the bank for a year," she says. "Now the bank is collecting the castles the Fourteen pledged to it, and it starts with mine. The assessors come to Aske, my family's castle on Drover's Road, at the end of the month with men from Quay Street to take the keys."
 >
 > "The seat money never reached Quay Street, so the bank kept its two seats. The families have no vote on the Council to stop this."
 >
@@ -102,14 +102,14 @@ Weeks 80–90.
   - "Wonderful," Lady Aske says. "The assessors come at the end of the month. I'll have the gate barred until your people arrive."
 - **We'll help you leave with what you can carry.** — Aske +10, Fourteen +4. The castle is lost to the bank.
   - Your people load two carts at Aske before the assessors arrive. Lady Aske goes to her cousins in Harrowmere.
-- **We'll help the assessors.** — +150 silver. Ostrander's +10, Aske −40, Fourteen −15. The castle is lost to the bank, and the guild's people put Lady Aske out of it.
+- **We'll help the assessors.** — +150 silver from the bank. Ostrander's +10, Aske −40, Fourteen −15. The castle is lost to the bank. The guild's people put Lady Aske out of it.
   - Your people go to Aske with the bank's assessors. Lady Aske hands over the keys at the gate.
 
 ### Version A: the guild stayed out of the families' business
 
 > Lady Aske comes to the hall.
 >
-> "The Council sold what the Crown owned. That paid the bank for a year," she says. "Now the bank is collecting the castles the Fourteen pledged to it, and it starts with mine. The assessors come to Aske at the end of the month with men from Quay Street to take the keys."
+> "The Council sold what the Crown owned. That paid the bank for a year," she says. "Now the bank is collecting the castles the Fourteen pledged to it, and it starts with mine. The assessors come to Aske, my family's castle on Drover's Road, at the end of the month with men from Quay Street to take the keys."
 >
 > "The guild stayed out of the families' business last spring. I'm asking anyway."
 >
@@ -121,7 +121,7 @@ Weeks 80–90.
   - "Wonderful," Lady Aske says. "The assessors come at the end of the month. I'll have the gate barred until your people arrive."
 - **We'll help you leave with what you can carry.** — Aske +10, Fourteen +4. The castle is lost to the bank.
   - Your people load two carts at Aske before the assessors arrive. Lady Aske goes to her cousins in Harrowmere.
-- **We'll help the assessors.** — +150 silver. Ostrander's +10, Aske −40, Fourteen −15. The castle is lost to the bank, and the guild's people put Lady Aske out of it.
+- **We'll help the assessors.** — +150 silver from the bank. Ostrander's +10, Aske −40, Fourteen −15. The castle is lost to the bank. The guild's people put Lady Aske out of it.
   - Your people go to Aske with the bank's assessors. Lady Aske hands over the keys at the gate.
 
 ### Version B, Lord Ferrers: the guild told the bank's assessors about her silver, and backed Ferrers
@@ -132,7 +132,7 @@ Weeks 80–90.
 >
 > "She went to her cousins in Harrowmere without asking the guild for help. She hasn't forgiven the guild for telling the assessors about her silver."
 >
-> "My families pay the bank every year, so it leaves our castles alone. I came to tell you before you heard it in the street."
+> "My families pay the bank every year, so it leaves our land and our tenants alone. I came to tell you before you heard it in the street."
 
 - **Continue** — Lady Aske's castle is lost to the bank.
   - Lord Ferrers leaves for Drover's Road.
@@ -164,16 +164,16 @@ Weeks 74–80.
 >
 > "Lord Treasurer Fenn has offered Saint Oda's one of the Treasury's three Council seats," she says. "The price is that I tell the Lower Town from the pulpit to pay the household tax."
 >
-> "With a seat, the almshouse has a vote when the Council decides the money for firewood and bread. Without one, I go to the Treasury every winter and ask. The people at our gate are the ones paying the tax."
+> "If the almshouse has a seat, it votes when the Council sets the Crown's money for firewood and bread. Now I go to the Treasury every winter and ask for it. The people at our gate are the ones paying the tax."
 >
 > "Your people brought the fever salts back from the Saltfens when the almshouse had none left. I want the guild's advice."
 >
 > "What would you do?"
 
-- **Take the seat.** — Saint Oda's takes one of the Treasury's three Council seats and votes on decrees from the next Council. Saint Oda's +10, Lower Town −6, Brune +5. Brune tells the Lower Town to pay the tax.
-  - "Then I'll preach it on Sunday," Brune says. "God forgive me, the almshouse needs the vote."
-- **Take the seat and preach against the tax anyway.** — Saint Oda's takes one of the Treasury's three Council seats and votes on decrees from the next Council. Saint Oda's +10, Lower Town +4, Brune +5, Treasury −8, Fenn −15. Fenn gave the seat for the sermon and won't get it.
-  - "Fenn will be angry," Brune says. "The seat is written in the Council's book by then."
+- **Take the seat.** — Saint Oda's takes one of the Treasury's three Council seats and votes on decrees from now on, including any the Council is about to vote on. Saint Oda's +10, Lower Town −6, Brune +5. Brune tells the Lower Town to pay the tax.
+  - "Then I'll preach it on Sunday," Brune says. "God forgive me, but the almshouse needs the vote."
+- **Take the seat and preach against the tax anyway.** — Saint Oda's takes one of the Treasury's three Council seats and votes on decrees from now on, including any the Council is about to vote on. Saint Oda's +10, Lower Town +4, Brune +5, Treasury −8, Fenn −15. Fenn gave the seat in return for a sermon in favor of the tax. He won't get it.
+  - "Fenn will be angry," Brune says. "The seat goes into the Council's book on Friday, and I preach on Sunday."
 - **Refuse it.** — Lower Town +6, Treasury −4. The Treasury keeps its three seats.
   - "Then I'll keep asking every winter," Brune says.
 
@@ -185,14 +185,14 @@ Weeks 74–80.
 >
 > "Lord Treasurer Fenn has offered Saint Oda's one of the Treasury's three Council seats," she says. "The price is that I tell the Lower Town from the pulpit to pay the household tax."
 >
-> "With a seat, the almshouse has a vote when the Council decides the money for firewood and bread. Without one, I go to the Treasury every winter and ask. The people at our gate are the ones paying the tax."
+> "If the almshouse has a seat, it votes when the Council sets the Crown's money for firewood and bread. Now I go to the Treasury every winter and ask for it. The people at our gate are the ones paying the tax."
 >
 > "What would you do?"
 
-- **Take the seat.** — Saint Oda's takes one of the Treasury's three Council seats and votes on decrees from the next Council. Saint Oda's +10, Lower Town −6, Brune +5. Brune tells the Lower Town to pay the tax.
-  - "Then I'll preach it on Sunday," Brune says. "God forgive me, the almshouse needs the vote."
-- **Take the seat and preach against the tax anyway.** — Saint Oda's takes one of the Treasury's three Council seats and votes on decrees from the next Council. Saint Oda's +10, Lower Town +4, Brune +5, Treasury −8, Fenn −15. Fenn gave the seat for the sermon and won't get it.
-  - "Fenn will be angry," Brune says. "The seat is written in the Council's book by then."
+- **Take the seat.** — Saint Oda's takes one of the Treasury's three Council seats and votes on decrees from now on, including any the Council is about to vote on. Saint Oda's +10, Lower Town −6, Brune +5. Brune tells the Lower Town to pay the tax.
+  - "Then I'll preach it on Sunday," Brune says. "God forgive me, but the almshouse needs the vote."
+- **Take the seat and preach against the tax anyway.** — Saint Oda's takes one of the Treasury's three Council seats and votes on decrees from now on, including any the Council is about to vote on. Saint Oda's +10, Lower Town +4, Brune +5, Treasury −8, Fenn −15. Fenn gave the seat in return for a sermon in favor of the tax. He won't get it.
+  - "Fenn will be angry," Brune says. "The seat goes into the Council's book on Friday, and I preach on Sunday."
 - **Refuse it.** — Lower Town +6, Treasury −4. The Treasury keeps its three seats.
   - "Then I'll keep asking every winter," Brune says.
 
@@ -202,14 +202,14 @@ Weeks 80–90.
 
 ### Unrest 62: Dagny comes, after the guild stood on the picket
 
-> Dagny Fell comes to the hall. "The tax collectors are on Tallow Street with a cart," she says. "Families who can't pay are losing their beds to it. There's a crowd outside, and it will turn ugly before dark."
+> Dagny Fell comes to the hall. "The tax collectors are on Tallow Street with a cart," she says. "Families who can't pay are losing their beds to it. There's a crowd outside. By dark it'll be a bloody fight."
 >
 > "Your people stood on the picket with us at the strike. Stand with us again."
 >
-> The Treasury will pay a guild to guard its collectors. The families who lose their beds need somewhere to sleep.
+> The Treasury will pay 150 silver to a guild that guards its collectors. Families who have lost their beds need somewhere to sleep.
 
 - **Guard the collectors.** — +150 silver. Treasury +8, Lower Town −12, Unrest −5, Dagny −15.
-  - Your people walk the cart down Tallow Street. The crowd breaks up when the watch arrives.
+  - Your people walk the cart down Tallow Street. The crowd breaks up when more of the watch arrives.
 - **Shelter the families in the hall.** — −20 supplies. Lower Town +10, Treasury −6, Heat +4, Dagny +5.
   - Six families sleep in the hall's common room for a week. Jory feeds them from the stores.
 - **Stay out.** — Unrest +5.
@@ -217,14 +217,14 @@ Weeks 80–90.
 
 ### Unrest 62: Dagny comes, after the guild left Ansel to the galleys
 
-> Dagny Fell comes to the hall. "The tax collectors are on Tallow Street with a cart," she says. "Families who can't pay are losing their beds to it. There's a crowd outside, and it will turn ugly before dark."
+> Dagny Fell comes to the hall. "The tax collectors are on Tallow Street with a cart," she says. "Families who can't pay are losing their beds to it. There's a crowd outside. By dark it'll be a bloody fight."
 >
 > "You left Ansel to the galleys, so I don't expect much from you."
 >
-> The Treasury will pay a guild to guard its collectors. The families who lose their beds need somewhere to sleep.
+> The Treasury will pay 150 silver to a guild that guards its collectors. Families who have lost their beds need somewhere to sleep.
 
 - **Guard the collectors.** — +150 silver. Treasury +8, Lower Town −12, Unrest −5, Dagny −15.
-  - Your people walk the cart down Tallow Street. The crowd breaks up when the watch arrives.
+  - Your people walk the cart down Tallow Street. The crowd breaks up when more of the watch arrives.
 - **Shelter the families in the hall.** — −20 supplies. Lower Town +10, Treasury −6, Heat +4, Dagny +5.
   - Six families sleep in the hall's common room for a week. Jory feeds them from the stores.
 - **Stay out.** — Unrest +5.
@@ -234,10 +234,10 @@ Weeks 80–90.
 
 > The Treasury's tax collectors come to Tallow Street with a cart and four men from the watch. Families who can't pay are losing their furniture to the cart. A crowd has gathered outside the hall.
 >
-> The Treasury will pay a guild to guard its collectors. The families who lose their beds need somewhere to sleep.
+> The Treasury will pay 150 silver to a guild that guards its collectors. Families who have lost their beds need somewhere to sleep.
 
 - **Guard the collectors.** — +150 silver. Treasury +8, Lower Town −12, Unrest −5.
-  - Your people walk the cart down Tallow Street. The crowd breaks up when the watch arrives.
+  - Your people walk the cart down Tallow Street. The crowd breaks up when more of the watch arrives.
 - **Shelter the families in the hall.** — −20 supplies. Lower Town +10, Treasury −6, Heat +4.
   - Six families sleep in the hall's common room for a week. Jory feeds them from the stores.
 - **Stay out.** — Unrest +5.
@@ -245,9 +245,9 @@ Weeks 80–90.
 
 ### Unrest 50: the tax is being paid (a report)
 
-> The Treasury's tax collectors go street by street through the Lower Town. Most households pay the household tax.
+> The Treasury's tax collectors go street by street through the Lower Town. Most households pay.
 >
-> The street stays calm, so the collectors finish Tallow Street in a day. A crowd gathers against them when Unrest is 55 or more.
+> Unrest is below 55, so the street stays calm. The collectors finish Tallow Street in a day.
 
 - **Continue** — No change.
   - Jory files the Treasury's notice of the household tax.
@@ -262,43 +262,43 @@ Weeks 74–82.
 
 > Master Assayer Plaice comes to the hall.
 >
-> "The new penny is lighter than the Council's decree allows," he says. "The decree takes one part in five of the silver out. The mint is taking one part in four. Someone at the Treasury's mint has taken a second cut."
+> "The new penny is lighter than the Council's decree allows," he says. "The decree takes a fifth of the silver out. The mint is taking a quarter. Someone at the Treasury's mint has taken a second cut. Here are my figures."
 >
-> "Clause eleven of the Assay Office's license from the Crown obliges me to publish what I find in the city's coin. Lord Treasurer Fenn has asked me to wait until next summer."
+> "Clause four of the Assay Office's license from the Crown obliges me to publish what I find in the city's coin. Lord Treasurer Fenn has asked me to wait until next summer."
 >
-> "I publish at the Assay Office door at the end of the month. The lender will be glad of it. The Treasury will be angry. I would like the guild's people at the door that day."
+> "I publish at the Assay Office door at the end of the month. The Treasury will be angry with me, and the lender will start weighing every penny. I would like the guild's people at the door that day."
 
 - **We'll guard you.** — Coin Trust −10, Treasury −8, the lender +8, Plaice +20. The Assay Office's feud with the guild −15. Plaice publishes the weights at the Assay Office door.
-  - Your people stand at the Assay Office door while Plaice pins up the weights. By evening the whole city has read them.
+  - Your people stand at the Assay Office door while Plaice pins up the weights. By evening the moneychangers on Quay Street have copied them out.
 - **Ask him to wait until next summer.** — −3 Influence. Treasury +6, Fenn +10, Plaice −10. The truth comes out anyway in week 110: Coin Trust −15 then.
-  - "Clause eleven allows a delay at the Crown's request," Plaice says. "I will publish in week 110."
-- **Sell the figures to the lender.** — +150 silver. The lender +10, Treasury −10, Plaice −15. The lender's moneychangers start weighing pennies before the news is out.
+  - "Clause four allows a delay at the Crown's request," Plaice says. "I will publish in week 110."
+- **Sell the figures to the lender.** — +150 silver. The lender +10, Treasury −10, Plaice −15. The lender's moneychangers start weighing pennies before the news is out. Plaice publishes at the end of the month anyway: Coin Trust −10.
   - The lender's clerk counts out the silver. The moneychangers have new scales on their tables by the end of the week.
 
 ### The guild kept Mirela Dask's figures (the Arcanists' start)
 
 > Master Assayer Plaice comes to the hall.
 >
-> "The new penny is lighter than the Council's decree allows," he says. "The decree takes one part in five of the silver out. The mint is taking one part in four. Someone at the Treasury's mint has taken a second cut."
+> "The new penny is lighter than the Council's decree allows," he says. "The decree takes a fifth of the silver out. The mint is taking a quarter. Someone at the Treasury's mint has taken a second cut. Here are my figures."
 >
-> "Clause eleven of the Assay Office's license from the Crown obliges me to publish what I find in the city's coin. Lord Treasurer Fenn has asked me to wait until next summer."
+> "Clause four of the Assay Office's license from the Crown obliges me to publish what I find in the city's coin. Lord Treasurer Fenn has asked me to wait until next summer."
 >
-> "I am told the guild holds Mirela Dask's figures on the same pennies. They agree with mine."
+> "I am told the guild holds Mirela Dask's figures on the Treasury's pennies from last year. They show the same thing."
 >
-> "I publish at the Assay Office door at the end of the month. The lender will be glad of it. The Treasury will be angry. I would like the guild's people at the door that day."
+> "I publish at the Assay Office door at the end of the month. The Treasury will be angry with me, and the lender will start weighing every penny. I would like the guild's people at the door that day."
 
 - **We'll guard you.** — Coin Trust −10, Treasury −8, the lender +8, Plaice +20. The Assay Office's feud with the guild −15. Plaice publishes the weights at the Assay Office door.
-  - Your people stand at the Assay Office door while Plaice pins up the weights. By evening the whole city has read them.
+  - Your people stand at the Assay Office door while Plaice pins up the weights. By evening the moneychangers on Quay Street have copied them out.
 - **Ask him to wait until next summer.** — −3 Influence. Treasury +6, Fenn +10, Plaice −10. The truth comes out anyway in week 110: Coin Trust −15 then.
-  - "Clause eleven allows a delay at the Crown's request," Plaice says. "I will publish in week 110."
-- **Sell the figures to the lender.** — +200 silver (Mirela's figures as well). The lender +10, Treasury −10, Plaice −15. The lender's moneychangers start weighing pennies before the news is out.
+  - "Clause four allows a delay at the Crown's request," Plaice says. "I will publish in week 110."
+- **Sell the figures to the lender.** — +200 silver, with Mirela's figures sold as well. The lender +10, Treasury −10, Plaice −15. The lender's moneychangers start weighing pennies before the news is out. Plaice publishes at the end of the month anyway: Coin Trust −10.
   - The lender's clerk counts out the silver. The moneychangers have new scales on their tables by the end of the week.
 
 ### Plaice died in a guild war: the new Master Assayer (a report)
 
-> The new Master Assayer pins the Assay Office's test of the new penny to the Office door. The penny carries less silver than the Council's decree allows. The Treasury's mint has taken a second cut.
+> The new Master Assayer has pinned the Assay Office's test of the new penny to its door. The penny carries less silver than the Council's decree allows. The Treasury's mint has taken a second cut.
 >
-> The Assay Office's license from the Crown obliges it to publish what it finds in the city's coin. The new Master Assayer published at once.
+> The Assay Office's license from the Crown obliges it to publish what it finds in the city's coin. The Master Assayer published at once.
 
 - **Continue** — Coin Trust −10.
   - The lender's moneychangers start weighing every penny the same afternoon.
@@ -309,11 +309,11 @@ Weeks 82–92.
 
 ### Coster is still master of the city scales, and the guild owns his votes; Plaice published
 
-> Alderman Coster comes to the hall with his brass balance.
+> Alderman Coster comes to the hall.
 >
 > "The lender weighs every penny at the city scales against a full-weight penny of the old king's, to the grain," Coster says. "A light penny is taken at what it weighs. Two stalls on Fish Quay closed yesterday, and a crowd threw mud at my clerks this morning. The lender will pay 100 silver for the guild to guard the scales for a month."
 >
-> "You told me last spring that the lender votes your way. I would like something back for it."
+> "Before the vote you made the lender vote your way. I would like something back for it."
 >
 > The Assay Office's weights for the new penny are pinned on its door.
 >
@@ -330,7 +330,7 @@ Weeks 82–92.
 
 > Matthias Orme comes to the hall.
 >
-> "The lender's moneychangers weigh every penny now," Orme says. "They take a light penny at what it weighs. Stalls are closing in the Lower Town, and the crowds blame the scales. I'd count it a favor if your people guarded the city scales for a month. The lender pays 100 silver."
+> "The lender's moneychangers weigh every penny now," Orme says. "They take a light penny at what it weighs. Stalls are closing in the Lower Town. The crowds blame the scales. I'd count it a favor if your people guarded the city scales for a month. The lender pays 100 silver."
 >
 > The lender has had the Assay Office's figures since the guild sold them.
 >
@@ -345,9 +345,9 @@ Weeks 82–92.
 
 ### Another start, Coster gone: Alderman Joan Pruitt; Plaice is waiting until next summer
 
-> Alderman Joan Pruitt, who speaks for the lender since Coster left the city scales, comes to the hall.
+> Alderman Joan Pruitt, who now speaks for the lender at the city scales, comes to the hall.
 >
-> "The lender's moneychangers weigh every penny now," Pruitt says. "They take a light penny at what it weighs. Stalls are closing in the Lower Town, and the crowds blame the scales. The lender will pay 100 silver for the guild to guard the city scales for a month."
+> "The lender's moneychangers weigh every penny now," Pruitt says. "They take a light penny at what it weighs. Stalls are closing in the Lower Town. The crowds blame the scales. The lender will pay 100 silver for the guild to guard the city scales for a month."
 >
 > The Assay Office hasn't published the weights of the new penny yet. The moneychangers use their own scales.
 >
@@ -372,7 +372,7 @@ Weeks 74–78.
 
 > Factor Vorn comes to the hall with a printed notice.
 >
-> "This is Ostrander's notice to the Crown. The Crown has stopped paying, so under the treaty the bank may collect from any Crown property it chooses. It starts with the river."
+> "This is Ostrander's notice to the Crown. The Crown has stopped paying, so under the treaty the bank may collect from any Crown property it chooses. It starts by closing the river at the chain."
 >
 > "Before it starts, the bank is offering licensed guilds a retainer: 300 silver now, for the guild's work when the bank calls on it next year."
 
@@ -380,7 +380,7 @@ Weeks 74–78.
   - "Good," Vorn says. She counts the silver onto Jory's desk. "The bank will send for you in the spring."
 - **No.** — Ostrander's −10.
   - "Then the bank will hire someone else," Vorn says.
-- **Give us until the spring.** — Guile check (difficulty 14). Success: no cost, and the guild decides in the spring. Failure: Vorn −10, and she takes it as a no.
+- **Give us until the spring.** — Guile check (difficulty 14). Success: no cost, and Vorn will come back for the guild's answer in the spring. Failure: Ostrander's −10 and Vorn −10, the same as saying no.
   - Passed: "The spring, then," Vorn says. "I'll come back for your answer."
   - Failed: "The bank wants an answer now," Vorn says. "I'll write it down as a no."
 
@@ -392,7 +392,7 @@ Weeks 74–78.
 >
 > "The guild argued for the sale, as it promised," she says. "The Council stopped paying anyway. I came to you first."
 >
-> "This is Ostrander's notice to the Crown. The Crown has stopped paying, so under the treaty the bank may collect from any Crown property it chooses. It starts with the river."
+> "This is Ostrander's notice to the Crown. The Crown has stopped paying, so under the treaty the bank may collect from any Crown property it chooses. It starts by closing the river at the chain."
 >
 > "Before it starts, the bank is offering licensed guilds a retainer: 300 silver now, for the guild's work when the bank calls on it next year."
 
@@ -400,7 +400,7 @@ Weeks 74–78.
   - "Good," Vorn says. She counts the silver onto Jory's desk. "The bank will send for you in the spring."
 - **No.** — Ostrander's −10.
   - "Then the bank will hire someone else," Vorn says.
-- **Give us until the spring.** — Guile check (difficulty 14). Success: no cost, and the guild decides in the spring. Failure: Vorn −10, and she takes it as a no.
+- **Give us until the spring.** — Guile check (difficulty 14). Success: no cost, and Vorn will come back for the guild's answer in the spring. Failure: Ostrander's −10 and Vorn −10, the same as saying no.
   - Passed: "The spring, then," Vorn says. "I'll come back for your answer."
   - Failed: "The bank wants an answer now," Vorn says. "I'll write it down as a no."
 
@@ -410,7 +410,7 @@ Weeks 74–78.
 
 > Factor Vorn comes to the hall with a printed notice.
 >
-> "This is Ostrander's notice to the Crown. The Crown has stopped paying, so under the treaty the bank may collect from any Crown property it chooses. It starts with the river."
+> "This is Ostrander's notice to the Crown. The Crown has stopped paying, so under the treaty the bank may collect from any Crown property it chooses. It starts by closing the river at the chain."
 >
 > "Before it starts, the bank is offering licensed guilds a retainer: 300 silver now, for the guild's work when the bank calls on it next year."
 >
@@ -420,7 +420,7 @@ Weeks 74–78.
   - "Good," Vorn says. She counts the silver onto Jory's desk. "The bank will send for you in the spring."
 - **No.** — Ostrander's −10.
   - "Then the bank will hire someone else," Vorn says.
-- **Give us until the spring.** — Guile check (difficulty 14). Success: no cost, and the guild decides in the spring. Failure: Vorn −10, and she takes it as a no.
+- **Give us until the spring.** — Guile check (difficulty 14). Success: no cost, and Vorn will come back for the guild's answer in the spring. Failure: Ostrander's −10 and Vorn −10, the same as saying no.
   - Passed: "The spring, then," Vorn says. "I'll come back for your answer."
   - Failed: "The bank wants an answer now," Vorn says. "I'll write it down as a no."
 
@@ -432,7 +432,7 @@ Weeks 74–78.
 >
 > "You read my words to the Council. I'm here anyway, because the bank wants licensed guilds on its side."
 >
-> "This is Ostrander's notice to the Crown. The Crown has stopped paying, so under the treaty the bank may collect from any Crown property it chooses. It starts with the river."
+> "This is Ostrander's notice to the Crown. The Crown has stopped paying, so under the treaty the bank may collect from any Crown property it chooses. It starts by closing the river at the chain."
 >
 > "Before it starts, the bank is offering licensed guilds a retainer: 300 silver now, for the guild's work when the bank calls on it next year."
 
@@ -440,7 +440,7 @@ Weeks 74–78.
   - "Good," Vorn says. She counts the silver onto Jory's desk. "The bank will send for you in the spring."
 - **No.** — Ostrander's −10.
   - "Then the bank will hire someone else," Vorn says.
-- **Give us until the spring.** — Guile check (difficulty 14). Success: no cost, and the guild decides in the spring. Failure: Vorn −10, and she takes it as a no.
+- **Give us until the spring.** — Guile check (difficulty 14). Success: no cost, and Vorn will come back for the guild's answer in the spring. Failure: Ostrander's −10 and Vorn −10, the same as saying no.
   - Passed: "The spring, then," Vorn says. "I'll come back for your answer."
   - Failed: "The bank wants an answer now," Vorn says. "I'll write it down as a no."
 
@@ -454,16 +454,16 @@ Weeks 78–86.
 
 > Lord Treasurer Fenn comes to the hall.
 >
-> "I'm sorry to trouble you," he says. "Since the Crown stopped paying, Ostrander's 2 members haven't come to the Council. The seats count as empty until the Council gives them to someone else."
+> "I'm sorry to trouble you," he says. "Since the Crown stopped paying, Ostrander's two members haven't come to the Council. The seats count as empty until the Council gives them to someone else."
 >
-> "I would like the guild's view on who should have them. Whoever the guild backs, it will cost the guild 3 Influence in favors at the Council."
+> "I would like the guild's view on who should have them. Backing anyone for them will cost the guild 3 Influence in favors at the Council."
 
-- **The Fourteen.** — −3 Influence. The Fourteen take Ostrander's 2 seats and vote on decrees from the next Council. Fourteen +8, Lower Town −4.
+- **The Fourteen.** — −3 Influence. The Fourteen take Ostrander's 2 seats and vote on decrees from now on, including any the Council is about to vote on. Fourteen +8, Lower Town −4.
   - "Then I'll put the families' names to the Council," Fenn says.
-- **The Lower Town.** — −3 Influence. The Lower Town takes Ostrander's 2 seats and votes them on decrees from the next Council. Lower Town +8, the lender −4.
+- **The Lower Town.** — −3 Influence. The Lower Town takes Ostrander's 2 seats and votes on decrees from now on, including any the Council is about to vote on. Lower Town +8, the lender −4.
   - "The aldermen won't like it," Fenn says. "I'll put it to the Council."
 - **Leave them empty.** — No cost. The seats stay empty and don't vote.
-  - "Then the Council sits with empty chairs," Fenn says.
+  - "Very well. I'll tell the Council the seats stay empty," Fenn says.
 
 ### The guild never met the Fourteen, and has 2 Influence
 
@@ -471,22 +471,22 @@ Weeks 78–86.
 
 > Lord Treasurer Fenn comes to the hall.
 >
-> "I'm sorry to trouble you," he says. "Since the Crown stopped paying, Ostrander's 2 members haven't come to the Council. The seats count as empty until the Council gives them to someone else."
+> "I'm sorry to trouble you," he says. "Since the Crown stopped paying, Ostrander's two members haven't come to the Council. The seats count as empty until the Council gives them to someone else."
 >
-> "I would like the guild's view on who should have them. Whoever the guild backs, it will cost the guild 3 Influence in favors at the Council."
+> "I would like the guild's view on who should have them. Backing anyone for them will cost the guild 3 Influence in favors at the Council."
 
-- **The Lower Town.** — −3 Influence. The Lower Town takes Ostrander's 2 seats and votes them on decrees from the next Council. Lower Town +8, the lender −4.
+- **The Lower Town.** — −3 Influence. The Lower Town takes Ostrander's 2 seats and votes on decrees from now on, including any the Council is about to vote on. Lower Town +8, the lender −4.
   - "The aldermen won't like it," Fenn says. "I'll put it to the Council."
 - **Leave them empty.** — No cost. The seats stay empty and don't vote.
-  - "Then the Council sits with empty chairs," Fenn says.
+  - "Very well. I'll tell the Council the seats stay empty," Fenn says.
 
 # The story contract
 
 ## Holding Aske (`hold_aske`)
 
-> Ostrander's assessors are coming to Lady Aske's castle on Drover's Road with men from Quay Street to take the keys. Hold the gate with her people and send them back to Varrow without them.
+> Ostrander's assessors are coming to Lady Aske's castle on Drover's Road with men from Quay Street to take the keys. Hold the gate with her people and send the assessors back to Varrow without the keys.
 
-Threat 5, Drover's Road, pays 60 silver. Steps: *Barring the Gate* (Get to Aske before the assessors and bar the gate with Lady Aske's people.); *The Assessors' Men* (The men from Quay Street try the gate. Hold it.); *Sending Them Home* (Make the assessors leave without the keys and without a fight they can take back to the bank.).
+Threat 5, Drover's Road, pays 60 silver. Steps: *Barring the Gate* (Get to Aske before the assessors and bar the gate with Lady Aske's people.); *The Assessors' Men* (The men from Quay Street try the gate. Hold it.); *Sending Them Home* (Make the assessors leave without the keys. Avoid a fight the bank could hold against the guild.).
 
 - Done: `aske_castle_held`: the castle stays with the family, Fourteen +10, Ostrander's −10, Aske +15. Failed: `aske_castle_lost`. Never sent: `aske_castle_lost`, and the player reads **The assessors took Aske.** No squad went to Aske. The bank's assessors took the keys, and Lady Aske left for her cousins in Harrowmere.
 
@@ -535,8 +535,8 @@ The end of the result dispatch at the end of week 72, when the guild promised Vo
 
 - **Take it to the lender's board.** — Treasury +4, the lender −4. Coster loses his office. Orme's promise still holds: the lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny.
   - The lender's board reads the proof and takes Coster's keys to the city scales. Orme tells the aldermen how to vote on the Crown's Answer.
-- **Leave it.** — Coster keeps working the aldermen for the bank. On the Crown's Answer the lender's two seats vote to sell until the guild lobbies them once (twice to stop paying the bank). Orme's promise still covers everything except putting less silver in the penny.
-  - "Then Coster will keep telling the aldermen to sell," Orme says. "I'll bring them round, but you will have to argue for it at the Council."
+- **Leave it.** — No cost. Coster keeps working the aldermen for the bank. On the Crown's Answer the lender's two seats vote to sell until the guild lobbies them once (twice to stop paying the bank). Orme's promise still covers everything except putting less silver in the penny.
+  - "Then Coster will keep telling the aldermen to sell," Orme says. "I'll bring them around, but you will have to argue for it at the Council."
 
 ## Fenn Asks What You Would Do (`fenn_choice`)
 

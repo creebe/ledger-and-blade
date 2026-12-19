@@ -58,7 +58,7 @@ None found.
 | plaice_penny | 74–82 | 23% | 74 / 75 / 82 | 0 |
 | seats_walk | 78–86 | 23% | 78 / 79 / 82 | 0 |
 | aske_foreclosure | 80–90 | 18% | 80 / 81 / 85 | 0 |
-| levy_riot | 80–90 | 25% | 80 / 81 / 86 | 0 |
+| levy_riot | 80–90 | 25% | 80 / 81 / 87 | 0 |
 | scales_fight | 82–92 | 25% | 82 / 83 / 89 | 0 |
 
 ## The Crown's silver: how it resolved
@@ -142,10 +142,10 @@ Every conversation node in every story beat was reached.
 - **college_penny/root**: Keep the proof (16) · Sell the proof to Fenn so it stays quiet (23)
 - **orme_votes/root**: Done. (15) · No. (22)
 - **vets_muster/root**: Tell them to stay home (20) · Ask them to be ready (30)
-- **chain_house_sold/root**: We'll guard the chain house. (21) · Ask Hobb & Daughters. (14) · No. (25)
-- **aske_foreclosure/root**: We'll help you leave with what you can carry. (8) · We'll help you hold it. (13) · Continue (6) · We'll help the assessors. (15)
+- **chain_house_sold/root**: We'll guard the chain house. (21) · Send her to Hobb & Daughters. (14) · No. (25)
+- **aske_foreclosure/root**: We'll help you leave with what you can carry. (7) · We'll help you hold it. (14) · Continue (6) · We'll help the assessors. (15)
 - **almoner_seat/root**: Take the seat and preach against the tax anyway. (19) · Refuse it. (13) · Take the seat. (16)
-- **levy_riot/root**: Stay out. (19) · Guard the collectors. (29) · Shelter the families in the hall. (8) · Continue (4)
+- **levy_riot/root**: Stay out. (20) · Guard the collectors. (32) · Shelter the families in the hall. (8)
 - **plaice_penny/root**: We'll guard you. (19) · Continue (12) · Ask him to wait until next summer. (13) · Sell the figures to the lender. (10)
 - **scales_fight/root**: Guard the scales. (12) · Stay out. (26) · The guild pays and takes pennies by count. (22)
 - **notice_of_collection/root**: We'll take the retainer. (24) · Give us until the spring. (18) · No. (18)
@@ -299,17 +299,17 @@ Every conversation node in every story beat was reached.
 | aldermen_paid | 3% | At the vote on the Crown's Answer, the guild paid the lender's aldermen 300 silver to vote its way. |
 | chain_guard | 9% | Guards the chain house for the bank after the sale, at 25 silver a week through the winter. |
 | chain_hobbs | 6% | Sent Vorn to Hobb & Daughters to guard the chain house after the sale. |
-| aske_castle_held | 3% | Held Lady Aske's castle against the bank's assessors after the sale. |
+| aske_castle_held | 4% | Held Lady Aske's castle against the bank's assessors after the sale. |
 | aske_castle_lost | 14% | Lady Aske's castle was lost to the bank. |
 | aske_evicted | 6% | The guild helped the bank's assessors put Lady Aske out of her castle. |
 | oda_seat | 14% | Saint Oda's took one of the Treasury's Council seats after the household tax passed. |
 | oda_defiant | 8% | Sister Brune took the Council seat and preached against the household tax anyway. |
 | oda_refused | 6% | Saint Oda's refused the Treasury's Council seat on the guild's advice. |
-| collectors_guarded | 12% | Guarded the Treasury's tax collectors on Tallow Street. |
+| collectors_guarded | 13% | Guarded the Treasury's tax collectors on Tallow Street. |
 | hall_shelter | 3% | Sheltered families who lost their beds to the tax collectors in the hall. |
 | levy_out | 8% | Stayed out when the tax collectors met a crowd on Tallow Street. |
 | penny_published | 13% | The weights of the new, thinner penny were published at the Assay Office door. |
-| penny_delayed | 6% | Asked Plaice to wait a season before publishing the weights of the new penny; they come out in week 110. |
+| penny_delayed | 6% | Asked Plaice to wait until next summer before publishing the weights of the new penny; they come out in week 110. |
 | penny_sold_lender | 4% | Sold the weights of the new penny to the lender before they were published. |
 | scales_guarded | 5% | Guarded the lender's city scales while its moneychangers weighed every penny. |
 | pennies_by_count | 9% | The guild pays and takes pennies by count while the lender weighs them. |

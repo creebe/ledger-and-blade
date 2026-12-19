@@ -7,11 +7,11 @@
  "totals": {
   "threads": 20,
   "scenes": 83,
-  "routes": 2467,
-  "outcomes": 651,
+  "routes": 2587,
+  "outcomes": 683,
   "combos": 9662,
   "stuck": [],
-  "unseen": 9290,
+  "unseen": 9292,
   "unchecked": [],
   "jobGone": []
  },
@@ -450735,7 +450735,7 @@
              "choice": "coster_votes/root/c3",
              "label": "Leave it.",
              "outcome": "chosen",
-             "result": "\"Then Coster will keep telling the aldermen to sell,\" Orme says. \"I'll bring them round, but you will have to argue for it at the Council.\"",
+             "result": "\"Then Coster will keep telling the aldermen to sell,\" Orme says. \"I'll bring them around, but you will have to argue for it at the Council.\"",
              "sets": [
               "coster_left"
              ],
@@ -450906,7 +450906,7 @@
              "choice": "coster_votes/root/c3",
              "label": "Leave it.",
              "outcome": "chosen",
-             "result": "\"Then Coster will keep telling the aldermen to sell,\" Orme says. \"I'll bring them round, but you will have to argue for it at the Council.\"",
+             "result": "\"Then Coster will keep telling the aldermen to sell,\" Orme says. \"I'll bring them around, but you will have to argue for it at the Council.\"",
              "sets": [
               "coster_left"
              ],
@@ -451077,7 +451077,7 @@
              "choice": "coster_votes/root/c3",
              "label": "Leave it.",
              "outcome": "chosen",
-             "result": "\"Then Coster will keep telling the aldermen to sell,\" Orme says. \"I'll bring them round, but you will have to argue for it at the Council.\"",
+             "result": "\"Then Coster will keep telling the aldermen to sell,\" Orme says. \"I'll bring them around, but you will have to argue for it at the Council.\"",
              "sets": [
               "coster_left"
              ],
@@ -673923,12 +673923,13 @@
     "vorn_carry",
     "vorn_promise_broken",
     "vorn_words_read",
+    "met_mudlarks",
     "met_fourteen",
     "seats_bought",
     "aske_betrayed",
     "fourteen_ferrers"
    ],
-   "rawCombos": 480,
+   "rawCombos": 960,
    "truncated": false,
    "scenes": [
     {
@@ -673943,15 +673944,17 @@
      ],
      "reads": [
       "answer_sell",
+      "met_mudlarks",
       "vorn_carry",
       "vorn_promise_broken",
       "vorn_words_read"
      ],
-     "routes": 24,
+     "routes": 48,
      "variants": [
       {
        "when": {
-        "vorn_words_read": true
+        "vorn_words_read": true,
+        "met_mudlarks": true
        },
        "varies": [
         "vorn_carry",
@@ -674003,7 +674006,7 @@
             {
              "node": "root",
              "choice": "chain_house_sold/root/c2",
-             "label": "Ask Hobb & Daughters.",
+             "label": "Send her to Hobb & Daughters.",
              "outcome": "chosen",
              "shownIf": "hobbs active",
              "result": "\"Hobb & Daughters work for the bank already,\" Vorn says. \"I'll ask them.\"",
@@ -674051,7 +674054,8 @@
       },
       {
        "when": {
-        "vorn_words_read": false
+        "vorn_words_read": true,
+        "met_mudlarks": false
        },
        "varies": [
         "vorn_carry",
@@ -674103,7 +674107,209 @@
             {
              "node": "root",
              "choice": "chain_house_sold/root/c2",
-             "label": "Ask Hobb & Daughters.",
+             "label": "Send her to Hobb & Daughters.",
+             "outcome": "chosen",
+             "shownIf": "hobbs active",
+             "result": "\"Hobb & Daughters work for the bank already,\" Vorn says. \"I'll ask them.\"",
+             "sets": [
+              "chain_hobbs"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 27
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "chain_declined"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "chain_house_sold/root/c3",
+             "label": "No.",
+             "outcome": "chosen",
+             "result": "\"Then I'll find someone else,\" Vorn says.",
+             "sets": [
+              "chain_declined"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 33
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "vorn_words_read": false,
+        "met_mudlarks": true
+       },
+       "varies": [
+        "vorn_carry",
+        "vorn_promise_broken"
+       ],
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [
+          "chain_guard"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "chain_house_sold/root/c1",
+             "label": "We'll guard the chain house.",
+             "outcome": "chosen",
+             "result": "\"Good,\" Vorn says. \"The first watch starts tomorrow night. The bank pays every week.\"",
+             "sets": [
+              "chain_guard"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 21
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "chain_hobbs"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "chain_house_sold/root/c2",
+             "label": "Send her to Hobb & Daughters.",
+             "outcome": "chosen",
+             "shownIf": "hobbs active",
+             "result": "\"Hobb & Daughters work for the bank already,\" Vorn says. \"I'll ask them.\"",
+             "sets": [
+              "chain_hobbs"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 27
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "chain_declined"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "chain_house_sold/root/c3",
+             "label": "No.",
+             "outcome": "chosen",
+             "result": "\"Then I'll find someone else,\" Vorn says.",
+             "sets": [
+              "chain_declined"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 33
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "vorn_words_read": false,
+        "met_mudlarks": false
+       },
+       "varies": [
+        "vorn_carry",
+        "vorn_promise_broken"
+       ],
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [
+          "chain_guard"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "chain_house_sold/root/c1",
+             "label": "We'll guard the chain house.",
+             "outcome": "chosen",
+             "result": "\"Good,\" Vorn says. \"The first watch starts tomorrow night. The bank pays every week.\"",
+             "sets": [
+              "chain_guard"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 21
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "chain_hobbs"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "chain_house_sold/root/c2",
+             "label": "Send her to Hobb & Daughters.",
              "outcome": "chosen",
              "shownIf": "hobbs active",
              "result": "\"Hobb & Daughters work for the bank already,\" Vorn says. \"I'll ask them.\"",
@@ -674153,7 +674359,8 @@
        "when": {
         "vorn_carry": true,
         "vorn_promise_broken": false,
-        "vorn_words_read": true
+        "vorn_words_read": true,
+        "met_mudlarks": true
        },
        "truncated": false,
        "outcomes": [
@@ -674201,7 +674408,7 @@
             {
              "node": "root",
              "choice": "chain_house_sold/root/c2",
-             "label": "Ask Hobb & Daughters.",
+             "label": "Send her to Hobb & Daughters.",
              "outcome": "chosen",
              "shownIf": "hobbs active",
              "result": "\"Hobb & Daughters work for the bank already,\" Vorn says. \"I'll ask them.\"",
@@ -674251,7 +674458,8 @@
        "when": {
         "vorn_carry": true,
         "vorn_promise_broken": false,
-        "vorn_words_read": false
+        "vorn_words_read": true,
+        "met_mudlarks": false
        },
        "truncated": false,
        "outcomes": [
@@ -674299,7 +674507,205 @@
             {
              "node": "root",
              "choice": "chain_house_sold/root/c2",
-             "label": "Ask Hobb & Daughters.",
+             "label": "Send her to Hobb & Daughters.",
+             "outcome": "chosen",
+             "shownIf": "hobbs active",
+             "result": "\"Hobb & Daughters work for the bank already,\" Vorn says. \"I'll ask them.\"",
+             "sets": [
+              "chain_hobbs"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 27
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "chain_declined"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "chain_house_sold/root/c3",
+             "label": "No.",
+             "outcome": "chosen",
+             "result": "\"Then I'll find someone else,\" Vorn says.",
+             "sets": [
+              "chain_declined"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 33
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "vorn_carry": true,
+        "vorn_promise_broken": false,
+        "vorn_words_read": false,
+        "met_mudlarks": true
+       },
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [
+          "chain_guard"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "chain_house_sold/root/c1",
+             "label": "We'll guard the chain house.",
+             "outcome": "chosen",
+             "result": "\"Good,\" Vorn says. \"The first watch starts tomorrow night. The bank pays every week.\"",
+             "sets": [
+              "chain_guard"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 21
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "chain_hobbs"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "chain_house_sold/root/c2",
+             "label": "Send her to Hobb & Daughters.",
+             "outcome": "chosen",
+             "shownIf": "hobbs active",
+             "result": "\"Hobb & Daughters work for the bank already,\" Vorn says. \"I'll ask them.\"",
+             "sets": [
+              "chain_hobbs"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 27
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "chain_declined"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "chain_house_sold/root/c3",
+             "label": "No.",
+             "outcome": "chosen",
+             "result": "\"Then I'll find someone else,\" Vorn says.",
+             "sets": [
+              "chain_declined"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 33
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "vorn_carry": true,
+        "vorn_promise_broken": false,
+        "vorn_words_read": false,
+        "met_mudlarks": false
+       },
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [
+          "chain_guard"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "chain_house_sold/root/c1",
+             "label": "We'll guard the chain house.",
+             "outcome": "chosen",
+             "result": "\"Good,\" Vorn says. \"The first watch starts tomorrow night. The bank pays every week.\"",
+             "sets": [
+              "chain_guard"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 21
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "chain_hobbs"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "chain_house_sold/root/c2",
+             "label": "Send her to Hobb & Daughters.",
              "outcome": "chosen",
              "shownIf": "hobbs active",
              "result": "\"Hobb & Daughters work for the bank already,\" Vorn says. \"I'll ask them.\"",
@@ -674724,7 +675130,7 @@
       "aske_castle_held": false,
       "aske_evicted": false
      },
-     "routes": 64,
+     "routes": 128,
      "seen": 9,
      "examples": [
       [
@@ -674750,8 +675156,8 @@
       "aske_castle_held": false,
       "aske_evicted": false
      },
-     "routes": 64,
-     "seen": 6,
+     "routes": 128,
+     "seen": 5,
      "examples": [
       [
        "chain_house_sold#1",
@@ -674776,8 +675182,8 @@
       "aske_castle_held": true,
       "aske_evicted": false
      },
-     "routes": 16,
-     "seen": 2,
+     "routes": 32,
+     "seen": 3,
      "examples": [
       [
        "chain_house_sold#1",
@@ -674802,7 +675208,7 @@
       "aske_evicted": true,
       "aske_castle_held": false
      },
-     "routes": 16,
+     "routes": 32,
      "seen": 4,
      "examples": [
       [
@@ -674828,7 +675234,7 @@
       "aske_castle_held": false,
       "aske_evicted": false
      },
-     "routes": 64,
+     "routes": 128,
      "seen": 2,
      "examples": [
       [
@@ -674854,7 +675260,7 @@
       "aske_castle_held": false,
       "aske_evicted": false
      },
-     "routes": 64,
+     "routes": 128,
      "seen": 4,
      "examples": [
       [
@@ -674880,7 +675286,7 @@
       "aske_castle_held": true,
       "aske_evicted": false
      },
-     "routes": 16,
+     "routes": 32,
      "seen": 3,
      "examples": [
       [
@@ -674906,7 +675312,7 @@
       "aske_evicted": true,
       "aske_castle_held": false
      },
-     "routes": 16,
+     "routes": 32,
      "seen": 5,
      "examples": [
       [
@@ -674932,7 +675338,7 @@
       "aske_castle_held": false,
       "aske_evicted": false
      },
-     "routes": 64,
+     "routes": 128,
      "seen": 7,
      "examples": [
       [
@@ -674958,7 +675364,7 @@
       "aske_castle_held": false,
       "aske_evicted": false
      },
-     "routes": 64,
+     "routes": 128,
      "seen": 9,
      "examples": [
       [
@@ -674984,7 +675390,7 @@
       "aske_castle_held": true,
       "aske_evicted": false
      },
-     "routes": 16,
+     "routes": 32,
      "seen": 3,
      "examples": [
       [
@@ -675010,7 +675416,7 @@
       "aske_evicted": true,
       "aske_castle_held": false
      },
-     "routes": 16,
+     "routes": 32,
      "seen": 6,
      "examples": [
       [
@@ -675086,7 +675492,7 @@
              "choice": "almoner_seat/root/c1",
              "label": "Take the seat.",
              "outcome": "chosen",
-             "result": "\"Then I'll preach it on Sunday,\" Brune says. \"God forgive me, the almshouse needs the vote.\"",
+             "result": "\"Then I'll preach it on Sunday,\" Brune says. \"God forgive me, but the almshouse needs the vote.\"",
              "sets": [
               "oda_seat"
              ],
@@ -675116,7 +675522,7 @@
              "choice": "almoner_seat/root/c2",
              "label": "Take the seat and preach against the tax anyway.",
              "outcome": "chosen",
-             "result": "\"Fenn will be angry,\" Brune says. \"The seat is written in the Council's book by then.\"",
+             "result": "\"Fenn will be angry,\" Brune says. \"The seat goes into the Council's book on Friday, and I preach on Sunday.\"",
              "sets": [
               "oda_seat",
               "oda_defiant"
@@ -675186,7 +675592,7 @@
              "choice": "almoner_seat/root/c1",
              "label": "Take the seat.",
              "outcome": "chosen",
-             "result": "\"Then I'll preach it on Sunday,\" Brune says. \"God forgive me, the almshouse needs the vote.\"",
+             "result": "\"Then I'll preach it on Sunday,\" Brune says. \"God forgive me, but the almshouse needs the vote.\"",
              "sets": [
               "oda_seat"
              ],
@@ -675216,7 +675622,7 @@
              "choice": "almoner_seat/root/c2",
              "label": "Take the seat and preach against the tax anyway.",
              "outcome": "chosen",
-             "result": "\"Fenn will be angry,\" Brune says. \"The seat is written in the Council's book by then.\"",
+             "result": "\"Fenn will be angry,\" Brune says. \"The seat goes into the Council's book on Friday, and I preach on Sunday.\"",
              "sets": [
               "oda_seat",
               "oda_defiant"
@@ -675269,7 +675675,7 @@
      "file": "src/engine/data/act2-answer.ts:207",
      "trigger": [
       "Weeks 80–90",
-      "when answer_tax and week <= 94"
+      "when answer_tax and week <= 94 and (unrest clock >= LEVY_RIOT_UNREST or week >= 90)"
      ],
      "reads": [
       "answer_tax",
@@ -675334,7 +675740,7 @@
              "label": "Guard the collectors.",
              "outcome": "chosen",
              "shownIf": "not (unrest clock < LEVY_RIOT_UNREST)",
-             "result": "Your people walk the cart down Tallow Street. The crowd breaks up when the watch arrives.",
+             "result": "Your people walk the cart down Tallow Street. The crowd breaks up when more of the watch arrives.",
              "sets": [
               "collectors_guarded"
              ],
@@ -675412,9 +675818,11 @@
        "when": {
         "met_dagny": true,
         "strike_broken": false,
-        "strike_joined": true,
-        "dagny_refused": true
+        "strike_joined": true
        },
+       "varies": [
+        "dagny_refused"
+       ],
        "truncated": false,
        "outcomes": [
         {
@@ -675461,134 +675869,7 @@
              "label": "Guard the collectors.",
              "outcome": "chosen",
              "shownIf": "not (unrest clock < LEVY_RIOT_UNREST)",
-             "result": "Your people walk the cart down Tallow Street. The crowd breaks up when the watch arrives.",
-             "sets": [
-              "collectors_guarded"
-             ],
-             "clears": [],
-             "contracts": [],
-             "line": 185
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "sets": [
-          "hall_shelter"
-         ],
-         "clears": [],
-         "contracts": [],
-         "end": "closes",
-         "routes": 1,
-         "paths": [
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "levy_riot/root/c3",
-             "label": "Shelter the families in the hall.",
-             "outcome": "chosen",
-             "shownIf": "not (unrest clock < LEVY_RIOT_UNREST)",
-             "result": "Six families sleep in the hall's common room for a week. Jory feeds them from the stores.",
-             "sets": [
-              "hall_shelter"
-             ],
-             "clears": [],
-             "contracts": [],
-             "line": 191
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "sets": [
-          "levy_out"
-         ],
-         "clears": [],
-         "contracts": [],
-         "end": "closes",
-         "routes": 1,
-         "paths": [
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "levy_riot/root/c4",
-             "label": "Stay out.",
-             "outcome": "chosen",
-             "shownIf": "not (unrest clock < LEVY_RIOT_UNREST)",
-             "result": "The crowd turns the collectors' cart over at the end of the street. The watch comes at dusk.",
-             "sets": [
-              "levy_out"
-             ],
-             "clears": [],
-             "contracts": [],
-             "line": 198
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "when": {
-        "met_dagny": true,
-        "strike_broken": false,
-        "strike_joined": true,
-        "dagny_refused": false
-       },
-       "truncated": false,
-       "outcomes": [
-        {
-         "sets": [],
-         "clears": [],
-         "contracts": [],
-         "end": "closes",
-         "routes": 1,
-         "paths": [
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "levy_riot/root/c1",
-             "label": "Continue",
-             "outcome": "chosen",
-             "shownIf": "(unrest clock < LEVY_RIOT_UNREST)",
-             "result": "Jory files the Treasury's notice of the household tax.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 181
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "sets": [
-          "collectors_guarded"
-         ],
-         "clears": [],
-         "contracts": [],
-         "end": "closes",
-         "routes": 1,
-         "paths": [
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "levy_riot/root/c2",
-             "label": "Guard the collectors.",
-             "outcome": "chosen",
-             "shownIf": "not (unrest clock < LEVY_RIOT_UNREST)",
-             "result": "Your people walk the cart down Tallow Street. The crowd breaks up when the watch arrives.",
+             "result": "Your people walk the cart down Tallow Street. The crowd breaks up when more of the watch arrives.",
              "sets": [
               "collectors_guarded"
              ],
@@ -675715,7 +675996,7 @@
              "label": "Guard the collectors.",
              "outcome": "chosen",
              "shownIf": "not (unrest clock < LEVY_RIOT_UNREST)",
-             "result": "Your people walk the cart down Tallow Street. The crowd breaks up when the watch arrives.",
+             "result": "Your people walk the cart down Tallow Street. The crowd breaks up when more of the watch arrives.",
              "sets": [
               "collectors_guarded"
              ],
@@ -675842,7 +676123,7 @@
              "label": "Guard the collectors.",
              "outcome": "chosen",
              "shownIf": "not (unrest clock < LEVY_RIOT_UNREST)",
-             "result": "Your people walk the cart down Tallow Street. The crowd breaks up when the watch arrives.",
+             "result": "Your people walk the cart down Tallow Street. The crowd breaks up when more of the watch arrives.",
              "sets": [
               "collectors_guarded"
              ],
@@ -675930,7 +676211,7 @@
       "levy_out": false
      },
      "routes": 48,
-     "seen": 1,
+     "seen": 0,
      "examples": [
       [
        "almoner_seat#1",
@@ -675956,7 +676237,7 @@
       "levy_out": false
      },
      "routes": 48,
-     "seen": 6,
+     "seen": 7,
      "examples": [
       [
        "almoner_seat#1",
@@ -676034,7 +676315,7 @@
       "levy_out": false
      },
      "routes": 48,
-     "seen": 3,
+     "seen": 0,
      "examples": [
       [
        "almoner_seat#2",
@@ -676060,7 +676341,7 @@
       "levy_out": false
      },
      "routes": 48,
-     "seen": 9,
+     "seen": 11,
      "examples": [
       [
        "almoner_seat#2",
@@ -676112,7 +676393,7 @@
       "hall_shelter": false
      },
      "routes": 48,
-     "seen": 4,
+     "seen": 5,
      "examples": [
       [
        "almoner_seat#2",
@@ -676240,19 +676521,19 @@
    "inputs": [
     "assay_active",
     "penny_proof",
+    "coster_squeezed",
     "@backer",
     "coster_owned",
-    "penny_sold_lender",
-    "penny_published"
+    "penny_sold_lender"
    ],
-   "rawCombos": 336,
+   "rawCombos": 576,
    "truncated": false,
    "scenes": [
     {
      "id": "plaice_penny",
      "title": "Plaice Tests the New Penny",
      "kind": "story",
-     "file": "src/engine/data/act2-answer.ts:269",
+     "file": "src/engine/data/act2-answer.ts:270",
      "trigger": [
       "Weeks 74–82",
       "when answer_debase and assay_active and week <= 86"
@@ -676295,7 +676576,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 245
+             "line": 246
             }
            ]
           },
@@ -676308,13 +676589,13 @@
              "label": "We'll guard you.",
              "outcome": "chosen",
              "shownIf": "not (plaice status is not 'alive')",
-             "result": "Your people stand at the Assay Office door while Plaice pins up the weights. By evening the whole city has read them.",
+             "result": "Your people stand at the Assay Office door while Plaice pins up the weights. By evening the moneychangers on Quay Street have copied them out.",
              "sets": [
               "penny_published"
              ],
              "clears": [],
              "contracts": [],
-             "line": 247
+             "line": 248
             }
            ]
           }
@@ -676338,13 +676619,13 @@
              "label": "Ask him to wait until next summer.",
              "outcome": "chosen",
              "shownIf": "not (plaice status is not 'alive')",
-             "result": "\"Clause eleven allows a delay at the Crown's request,\" Plaice says. \"I will publish in week {PENNY_TRUTH_WEEK}.\"",
+             "result": "\"Clause four allows a delay at the Crown's request,\" Plaice says. \"I will publish in week {PENNY_TRUTH_WEEK}.\"",
              "sets": [
               "penny_delayed"
              ],
              "clears": [],
              "contracts": [],
-             "line": 253
+             "line": 254
             }
            ]
           }
@@ -676374,7 +676655,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 260
+             "line": 261
             }
            ]
           }
@@ -676413,7 +676694,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 245
+             "line": 246
             }
            ]
           },
@@ -676426,13 +676707,13 @@
              "label": "We'll guard you.",
              "outcome": "chosen",
              "shownIf": "not (plaice status is not 'alive')",
-             "result": "Your people stand at the Assay Office door while Plaice pins up the weights. By evening the whole city has read them.",
+             "result": "Your people stand at the Assay Office door while Plaice pins up the weights. By evening the moneychangers on Quay Street have copied them out.",
              "sets": [
               "penny_published"
              ],
              "clears": [],
              "contracts": [],
-             "line": 247
+             "line": 248
             }
            ]
           }
@@ -676456,13 +676737,13 @@
              "label": "Ask him to wait until next summer.",
              "outcome": "chosen",
              "shownIf": "not (plaice status is not 'alive')",
-             "result": "\"Clause eleven allows a delay at the Crown's request,\" Plaice says. \"I will publish in week {PENNY_TRUTH_WEEK}.\"",
+             "result": "\"Clause four allows a delay at the Crown's request,\" Plaice says. \"I will publish in week {PENNY_TRUTH_WEEK}.\"",
              "sets": [
               "penny_delayed"
              ],
              "clears": [],
              "contracts": [],
-             "line": 253
+             "line": 254
             }
            ]
           }
@@ -676492,7 +676773,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 260
+             "line": 261
             }
            ]
           }
@@ -676517,7 +676798,7 @@
      "id": "scales_fight",
      "title": "The Lender Weighs Every Penny",
      "kind": "story",
-     "file": "src/engine/data/act2-answer.ts:322",
+     "file": "src/engine/data/act2-answer.ts:323",
      "trigger": [
       "Weeks 82–92",
       "when answer_debase and week <= 94"
@@ -676526,14 +676807,16 @@
       "@backer",
       "answer_debase",
       "coster_owned",
+      "coster_squeezed",
       "penny_delayed",
       "penny_published",
       "penny_sold_lender"
      ],
-     "routes": 144,
+     "routes": 240,
      "variants": [
       {
        "when": {
+        "coster_squeezed": true,
         "coster_owned": true,
         "penny_sold_lender": false,
         "penny_published": true,
@@ -676567,7 +676850,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 301
+             "line": 302
             }
            ]
           }
@@ -676596,7 +676879,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 307
+             "line": 308
             }
            ]
           }
@@ -676625,7 +676908,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 313
+             "line": 314
             }
            ]
           }
@@ -676635,6 +676918,7 @@
       },
       {
        "when": {
+        "coster_squeezed": true,
         "coster_owned": false,
         "penny_sold_lender": false,
         "penny_published": true,
@@ -676668,7 +676952,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 301
+             "line": 302
             }
            ]
           }
@@ -676697,7 +676981,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 307
+             "line": 308
             }
            ]
           }
@@ -676726,7 +677010,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 313
+             "line": 314
             }
            ]
           }
@@ -676736,6 +677020,211 @@
       },
       {
        "when": {
+        "coster_squeezed": false,
+        "coster_owned": true,
+        "penny_sold_lender": false,
+        "penny_published": true,
+        "penny_delayed": false
+       },
+       "varies": [
+        "@backer"
+       ],
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [
+          "scales_guarded"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c1",
+             "label": "Guard the scales.",
+             "outcome": "chosen",
+             "result": "Your people stand by the city scales for a month. The crowds stay back.",
+             "sets": [
+              "scales_guarded"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 302
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "pennies_by_count"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c2",
+             "label": "The guild pays and takes pennies by count.",
+             "outcome": "chosen",
+             "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
+             "sets": [
+              "pennies_by_count"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 308
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "scales_out"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c3",
+             "label": "Stay out.",
+             "outcome": "chosen",
+             "result": "Two more stalls close on Fish Quay that week.",
+             "sets": [
+              "scales_out"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 314
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "coster_squeezed": false,
+        "coster_owned": false,
+        "penny_sold_lender": false,
+        "penny_published": true,
+        "penny_delayed": false
+       },
+       "varies": [
+        "@backer"
+       ],
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [
+          "scales_guarded"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c1",
+             "label": "Guard the scales.",
+             "outcome": "chosen",
+             "result": "Your people stand by the city scales for a month. The crowds stay back.",
+             "sets": [
+              "scales_guarded"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 302
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "pennies_by_count"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c2",
+             "label": "The guild pays and takes pennies by count.",
+             "outcome": "chosen",
+             "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
+             "sets": [
+              "pennies_by_count"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 308
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "scales_out"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c3",
+             "label": "Stay out.",
+             "outcome": "chosen",
+             "result": "Two more stalls close on Fish Quay that week.",
+             "sets": [
+              "scales_out"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 314
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "coster_squeezed": true,
         "coster_owned": true,
         "penny_sold_lender": false,
         "penny_published": false,
@@ -676769,7 +677258,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 301
+             "line": 302
             }
            ]
           }
@@ -676798,7 +677287,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 307
+             "line": 308
             }
            ]
           }
@@ -676827,7 +677316,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 313
+             "line": 314
             }
            ]
           }
@@ -676837,6 +677326,7 @@
       },
       {
        "when": {
+        "coster_squeezed": true,
         "coster_owned": false,
         "penny_sold_lender": false,
         "penny_published": false,
@@ -676870,7 +677360,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 301
+             "line": 302
             }
            ]
           }
@@ -676899,7 +677389,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 307
+             "line": 308
             }
            ]
           }
@@ -676928,7 +677418,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 313
+             "line": 314
             }
            ]
           }
@@ -676938,6 +677428,211 @@
       },
       {
        "when": {
+        "coster_squeezed": false,
+        "coster_owned": true,
+        "penny_sold_lender": false,
+        "penny_published": false,
+        "penny_delayed": true
+       },
+       "varies": [
+        "@backer"
+       ],
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [
+          "scales_guarded"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c1",
+             "label": "Guard the scales.",
+             "outcome": "chosen",
+             "result": "Your people stand by the city scales for a month. The crowds stay back.",
+             "sets": [
+              "scales_guarded"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 302
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "pennies_by_count"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c2",
+             "label": "The guild pays and takes pennies by count.",
+             "outcome": "chosen",
+             "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
+             "sets": [
+              "pennies_by_count"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 308
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "scales_out"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c3",
+             "label": "Stay out.",
+             "outcome": "chosen",
+             "result": "Two more stalls close on Fish Quay that week.",
+             "sets": [
+              "scales_out"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 314
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "coster_squeezed": false,
+        "coster_owned": false,
+        "penny_sold_lender": false,
+        "penny_published": false,
+        "penny_delayed": true
+       },
+       "varies": [
+        "@backer"
+       ],
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [
+          "scales_guarded"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c1",
+             "label": "Guard the scales.",
+             "outcome": "chosen",
+             "result": "Your people stand by the city scales for a month. The crowds stay back.",
+             "sets": [
+              "scales_guarded"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 302
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "pennies_by_count"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c2",
+             "label": "The guild pays and takes pennies by count.",
+             "outcome": "chosen",
+             "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
+             "sets": [
+              "pennies_by_count"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 308
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "scales_out"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c3",
+             "label": "Stay out.",
+             "outcome": "chosen",
+             "result": "Two more stalls close on Fish Quay that week.",
+             "sets": [
+              "scales_out"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 314
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "coster_squeezed": true,
         "coster_owned": true,
         "penny_sold_lender": true,
         "penny_published": false,
@@ -676971,7 +677666,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 301
+             "line": 302
             }
            ]
           }
@@ -677000,7 +677695,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 307
+             "line": 308
             }
            ]
           }
@@ -677029,7 +677724,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 313
+             "line": 314
             }
            ]
           }
@@ -677039,6 +677734,7 @@
       },
       {
        "when": {
+        "coster_squeezed": true,
         "coster_owned": false,
         "penny_sold_lender": true,
         "penny_published": false,
@@ -677072,7 +677768,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 301
+             "line": 302
             }
            ]
           }
@@ -677101,7 +677797,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 307
+             "line": 308
             }
            ]
           }
@@ -677130,7 +677826,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 313
+             "line": 314
             }
            ]
           }
@@ -677140,9 +677836,11 @@
       },
       {
        "when": {
+        "coster_squeezed": false,
         "coster_owned": true,
         "penny_sold_lender": true,
-        "penny_published": false
+        "penny_published": false,
+        "penny_delayed": false
        },
        "varies": [
         "@backer"
@@ -677172,7 +677870,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 301
+             "line": 302
             }
            ]
           }
@@ -677201,7 +677899,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 307
+             "line": 308
             }
            ]
           }
@@ -677230,7 +677928,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 313
+             "line": 314
             }
            ]
           }
@@ -677240,209 +677938,11 @@
       },
       {
        "when": {
-        "coster_owned": true,
-        "penny_sold_lender": false,
-        "penny_published": true
-       },
-       "varies": [
-        "@backer"
-       ],
-       "truncated": false,
-       "outcomes": [
-        {
-         "sets": [
-          "scales_guarded"
-         ],
-         "clears": [],
-         "contracts": [],
-         "end": "closes",
-         "routes": 1,
-         "paths": [
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "scales_fight/root/c1",
-             "label": "Guard the scales.",
-             "outcome": "chosen",
-             "result": "Your people stand by the city scales for a month. The crowds stay back.",
-             "sets": [
-              "scales_guarded"
-             ],
-             "clears": [],
-             "contracts": [],
-             "line": 301
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "sets": [
-          "pennies_by_count"
-         ],
-         "clears": [],
-         "contracts": [],
-         "end": "closes",
-         "routes": 1,
-         "paths": [
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "scales_fight/root/c2",
-             "label": "The guild pays and takes pennies by count.",
-             "outcome": "chosen",
-             "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
-             "sets": [
-              "pennies_by_count"
-             ],
-             "clears": [],
-             "contracts": [],
-             "line": 307
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "sets": [
-          "scales_out"
-         ],
-         "clears": [],
-         "contracts": [],
-         "end": "closes",
-         "routes": 1,
-         "paths": [
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "scales_fight/root/c3",
-             "label": "Stay out.",
-             "outcome": "chosen",
-             "result": "Two more stalls close on Fish Quay that week.",
-             "sets": [
-              "scales_out"
-             ],
-             "clears": [],
-             "contracts": [],
-             "line": 313
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "when": {
-        "coster_owned": true,
-        "penny_sold_lender": false,
-        "penny_published": false
-       },
-       "varies": [
-        "@backer"
-       ],
-       "truncated": false,
-       "outcomes": [
-        {
-         "sets": [
-          "scales_guarded"
-         ],
-         "clears": [],
-         "contracts": [],
-         "end": "closes",
-         "routes": 1,
-         "paths": [
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "scales_fight/root/c1",
-             "label": "Guard the scales.",
-             "outcome": "chosen",
-             "result": "Your people stand by the city scales for a month. The crowds stay back.",
-             "sets": [
-              "scales_guarded"
-             ],
-             "clears": [],
-             "contracts": [],
-             "line": 301
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "sets": [
-          "pennies_by_count"
-         ],
-         "clears": [],
-         "contracts": [],
-         "end": "closes",
-         "routes": 1,
-         "paths": [
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "scales_fight/root/c2",
-             "label": "The guild pays and takes pennies by count.",
-             "outcome": "chosen",
-             "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
-             "sets": [
-              "pennies_by_count"
-             ],
-             "clears": [],
-             "contracts": [],
-             "line": 307
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "sets": [
-          "scales_out"
-         ],
-         "clears": [],
-         "contracts": [],
-         "end": "closes",
-         "routes": 1,
-         "paths": [
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "scales_fight/root/c3",
-             "label": "Stay out.",
-             "outcome": "chosen",
-             "result": "Two more stalls close on Fish Quay that week.",
-             "sets": [
-              "scales_out"
-             ],
-             "clears": [],
-             "contracts": [],
-             "line": 313
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "when": {
+        "coster_squeezed": false,
         "coster_owned": false,
         "penny_sold_lender": true,
-        "penny_published": false
+        "penny_published": false,
+        "penny_delayed": false
        },
        "varies": [
         "@backer"
@@ -677472,7 +677972,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 301
+             "line": 302
             }
            ]
           }
@@ -677501,7 +678001,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 307
+             "line": 308
             }
            ]
           }
@@ -677530,7 +678030,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 313
+             "line": 314
             }
            ]
           }
@@ -677540,9 +678040,9 @@
       },
       {
        "when": {
-        "coster_owned": false,
-        "penny_sold_lender": false,
-        "penny_published": true
+        "coster_squeezed": true,
+        "coster_owned": true,
+        "penny_sold_lender": true
        },
        "varies": [
         "@backer"
@@ -677572,7 +678072,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 301
+             "line": 302
             }
            ]
           }
@@ -677601,7 +678101,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 307
+             "line": 308
             }
            ]
           }
@@ -677630,7 +678130,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 313
+             "line": 314
             }
            ]
           }
@@ -677640,9 +678140,9 @@
       },
       {
        "when": {
-        "coster_owned": false,
-        "penny_sold_lender": false,
-        "penny_published": false
+        "coster_squeezed": true,
+        "coster_owned": true,
+        "penny_sold_lender": false
        },
        "varies": [
         "@backer"
@@ -677672,7 +678172,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 301
+             "line": 302
             }
            ]
           }
@@ -677701,7 +678201,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 307
+             "line": 308
             }
            ]
           }
@@ -677730,7 +678230,607 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 313
+             "line": 314
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "coster_squeezed": true,
+        "coster_owned": false,
+        "penny_sold_lender": true
+       },
+       "varies": [
+        "@backer"
+       ],
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [
+          "scales_guarded"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c1",
+             "label": "Guard the scales.",
+             "outcome": "chosen",
+             "result": "Your people stand by the city scales for a month. The crowds stay back.",
+             "sets": [
+              "scales_guarded"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 302
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "pennies_by_count"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c2",
+             "label": "The guild pays and takes pennies by count.",
+             "outcome": "chosen",
+             "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
+             "sets": [
+              "pennies_by_count"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 308
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "scales_out"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c3",
+             "label": "Stay out.",
+             "outcome": "chosen",
+             "result": "Two more stalls close on Fish Quay that week.",
+             "sets": [
+              "scales_out"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 314
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "coster_squeezed": true,
+        "coster_owned": false,
+        "penny_sold_lender": false
+       },
+       "varies": [
+        "@backer"
+       ],
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [
+          "scales_guarded"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c1",
+             "label": "Guard the scales.",
+             "outcome": "chosen",
+             "result": "Your people stand by the city scales for a month. The crowds stay back.",
+             "sets": [
+              "scales_guarded"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 302
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "pennies_by_count"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c2",
+             "label": "The guild pays and takes pennies by count.",
+             "outcome": "chosen",
+             "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
+             "sets": [
+              "pennies_by_count"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 308
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "scales_out"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c3",
+             "label": "Stay out.",
+             "outcome": "chosen",
+             "result": "Two more stalls close on Fish Quay that week.",
+             "sets": [
+              "scales_out"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 314
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "coster_squeezed": false,
+        "coster_owned": true,
+        "penny_sold_lender": true
+       },
+       "varies": [
+        "@backer"
+       ],
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [
+          "scales_guarded"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c1",
+             "label": "Guard the scales.",
+             "outcome": "chosen",
+             "result": "Your people stand by the city scales for a month. The crowds stay back.",
+             "sets": [
+              "scales_guarded"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 302
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "pennies_by_count"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c2",
+             "label": "The guild pays and takes pennies by count.",
+             "outcome": "chosen",
+             "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
+             "sets": [
+              "pennies_by_count"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 308
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "scales_out"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c3",
+             "label": "Stay out.",
+             "outcome": "chosen",
+             "result": "Two more stalls close on Fish Quay that week.",
+             "sets": [
+              "scales_out"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 314
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "coster_squeezed": false,
+        "coster_owned": true,
+        "penny_sold_lender": false
+       },
+       "varies": [
+        "@backer"
+       ],
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [
+          "scales_guarded"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c1",
+             "label": "Guard the scales.",
+             "outcome": "chosen",
+             "result": "Your people stand by the city scales for a month. The crowds stay back.",
+             "sets": [
+              "scales_guarded"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 302
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "pennies_by_count"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c2",
+             "label": "The guild pays and takes pennies by count.",
+             "outcome": "chosen",
+             "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
+             "sets": [
+              "pennies_by_count"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 308
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "scales_out"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c3",
+             "label": "Stay out.",
+             "outcome": "chosen",
+             "result": "Two more stalls close on Fish Quay that week.",
+             "sets": [
+              "scales_out"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 314
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "coster_squeezed": false,
+        "coster_owned": false,
+        "penny_sold_lender": true
+       },
+       "varies": [
+        "@backer"
+       ],
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [
+          "scales_guarded"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c1",
+             "label": "Guard the scales.",
+             "outcome": "chosen",
+             "result": "Your people stand by the city scales for a month. The crowds stay back.",
+             "sets": [
+              "scales_guarded"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 302
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "pennies_by_count"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c2",
+             "label": "The guild pays and takes pennies by count.",
+             "outcome": "chosen",
+             "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
+             "sets": [
+              "pennies_by_count"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 308
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "scales_out"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c3",
+             "label": "Stay out.",
+             "outcome": "chosen",
+             "result": "Two more stalls close on Fish Quay that week.",
+             "sets": [
+              "scales_out"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 314
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "coster_squeezed": false,
+        "coster_owned": false,
+        "penny_sold_lender": false
+       },
+       "varies": [
+        "@backer"
+       ],
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [
+          "scales_guarded"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c1",
+             "label": "Guard the scales.",
+             "outcome": "chosen",
+             "result": "Your people stand by the city scales for a month. The crowds stay back.",
+             "sets": [
+              "scales_guarded"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 302
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "pennies_by_count"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c2",
+             "label": "The guild pays and takes pennies by count.",
+             "outcome": "chosen",
+             "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
+             "sets": [
+              "pennies_by_count"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 308
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "scales_out"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "scales_fight/root/c3",
+             "label": "Stay out.",
+             "outcome": "chosen",
+             "result": "Two more stalls close on Fish Quay that week.",
+             "sets": [
+              "scales_out"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 314
             }
            ]
           }
@@ -677751,7 +678851,7 @@
       "pennies_by_count": false,
       "scales_out": false
      },
-     "routes": 48,
+     "routes": 64,
      "seen": 7,
      "examples": [
       [
@@ -677777,7 +678877,7 @@
       "scales_guarded": false,
       "scales_out": false
      },
-     "routes": 48,
+     "routes": 64,
      "seen": 8,
      "examples": [
       [
@@ -677803,7 +678903,7 @@
       "scales_guarded": false,
       "pennies_by_count": false
      },
-     "routes": 48,
+     "routes": 64,
      "seen": 16,
      "examples": [
       [
@@ -677829,7 +678929,7 @@
       "pennies_by_count": false,
       "scales_out": false
      },
-     "routes": 16,
+     "routes": 32,
      "seen": 3,
      "examples": [
       [
@@ -677855,7 +678955,7 @@
       "scales_guarded": false,
       "scales_out": false
      },
-     "routes": 16,
+     "routes": 32,
      "seen": 6,
      "examples": [
       [
@@ -677881,7 +678981,7 @@
       "scales_guarded": false,
       "pennies_by_count": false
      },
-     "routes": 16,
+     "routes": 32,
      "seen": 4,
      "examples": [
       [
@@ -677907,7 +679007,7 @@
       "pennies_by_count": false,
       "scales_out": false
      },
-     "routes": 32,
+     "routes": 64,
      "seen": 1,
      "examples": [
       [
@@ -677933,7 +679033,7 @@
       "scales_guarded": false,
       "scales_out": false
      },
-     "routes": 32,
+     "routes": 64,
      "seen": 4,
      "examples": [
       [
@@ -677959,7 +679059,7 @@
       "scales_guarded": false,
       "pennies_by_count": false
      },
-     "routes": 32,
+     "routes": 64,
      "seen": 5,
      "examples": [
       [
@@ -677979,13 +679079,13 @@
     {
      "state": {
       "penny_sold_lender": false,
-      "penny_published": false,
       "scales_guarded": true,
       "pennies_by_count": false,
       "scales_out": false,
+      "penny_published": false,
       "penny_delayed": false
      },
-     "routes": 16,
+     "routes": 32,
      "seen": 1,
      "examples": [
       [
@@ -678005,13 +679105,13 @@
     {
      "state": {
       "penny_sold_lender": false,
-      "penny_published": false,
       "pennies_by_count": true,
       "scales_guarded": false,
       "scales_out": false,
+      "penny_published": false,
       "penny_delayed": false
      },
-     "routes": 16,
+     "routes": 32,
      "seen": 4,
      "examples": [
       [
@@ -678031,13 +679131,13 @@
     {
      "state": {
       "penny_sold_lender": false,
-      "penny_published": false,
       "scales_out": true,
       "scales_guarded": false,
       "pennies_by_count": false,
+      "penny_published": false,
       "penny_delayed": false
      },
-     "routes": 16,
+     "routes": 32,
      "seen": 1,
      "examples": [
       [
@@ -678073,7 +679173,7 @@
      "id": "notice_of_collection",
      "title": "Notice of Collection",
      "kind": "story",
-     "file": "src/engine/data/act2-answer.ts:358",
+     "file": "src/engine/data/act2-answer.ts:361",
      "trigger": [
       "Weeks 74–78",
       "when answer_default and week <= 82",
@@ -678122,7 +679222,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 377
+             "line": 380
             }
            ]
           }
@@ -678151,7 +679251,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 383
+             "line": 386
             }
            ]
           },
@@ -678170,7 +679270,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 389
+             "line": 392
             }
            ]
           }
@@ -678200,7 +679300,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 389
+             "line": 392
             }
            ]
           }
@@ -678242,7 +679342,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 377
+             "line": 380
             }
            ]
           }
@@ -678271,7 +679371,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 383
+             "line": 386
             }
            ]
           },
@@ -678290,7 +679390,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 389
+             "line": 392
             }
            ]
           }
@@ -678320,7 +679420,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 389
+             "line": 392
             }
            ]
           }
@@ -678360,7 +679460,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 377
+             "line": 380
             }
            ]
           }
@@ -678389,7 +679489,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 383
+             "line": 386
             }
            ]
           },
@@ -678408,7 +679508,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 389
+             "line": 392
             }
            ]
           }
@@ -678438,7 +679538,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 389
+             "line": 392
             }
            ]
           }
@@ -678478,7 +679578,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 377
+             "line": 380
             }
            ]
           }
@@ -678507,7 +679607,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 383
+             "line": 386
             }
            ]
           },
@@ -678526,7 +679626,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 389
+             "line": 392
             }
            ]
           }
@@ -678556,7 +679656,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 389
+             "line": 392
             }
            ]
           }
@@ -678598,7 +679698,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 377
+             "line": 380
             }
            ]
           }
@@ -678627,7 +679727,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 383
+             "line": 386
             }
            ]
           },
@@ -678646,7 +679746,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 389
+             "line": 392
             }
            ]
           }
@@ -678676,7 +679776,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 389
+             "line": 392
             }
            ]
           }
@@ -678718,7 +679818,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 377
+             "line": 380
             }
            ]
           }
@@ -678747,7 +679847,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 383
+             "line": 386
             }
            ]
           },
@@ -678766,7 +679866,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 389
+             "line": 392
             }
            ]
           }
@@ -678796,7 +679896,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 389
+             "line": 392
             }
            ]
           }
@@ -678810,7 +679910,7 @@
      "id": "seats_walk",
      "title": "The Empty Seats",
      "kind": "story",
-     "file": "src/engine/data/act2-answer.ts:436",
+     "file": "src/engine/data/act2-answer.ts:439",
      "trigger": [
       "Weeks 78–86",
       "when answer_default and (council.seats.ostranders ?? 0) > 0 and week <= 90",
@@ -678851,7 +679951,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 413
+             "line": 416
             }
            ]
           }
@@ -678880,7 +679980,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 420
+             "line": 423
             }
            ]
           }
@@ -678903,13 +680003,13 @@
              "choice": "seats_walk/root/c3",
              "label": "Leave them empty.",
              "outcome": "chosen",
-             "result": "\"Then the Council sits with empty chairs,\" Fenn says.",
+             "result": "\"Very well. I'll tell the Council the seats stay empty,\" Fenn says.",
              "sets": [
               "seats_empty"
              ],
              "clears": [],
              "contracts": [],
-             "line": 427
+             "line": 430
             }
            ]
           }
@@ -678946,7 +680046,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 420
+             "line": 423
             }
            ]
           }
@@ -678969,13 +680069,13 @@
              "choice": "seats_walk/root/c3",
              "label": "Leave them empty.",
              "outcome": "chosen",
-             "result": "\"Then the Council sits with empty chairs,\" Fenn says.",
+             "result": "\"Very well. I'll tell the Council the seats stay empty,\" Fenn says.",
              "sets": [
               "seats_empty"
              ],
              "clears": [],
              "contracts": [],
-             "line": 427
+             "line": 430
             }
            ]
           }
@@ -679767,7 +680867,7 @@
       "roll_struck": false
      },
      "routes": 1920,
-     "seen": 583,
+     "seen": 584,
      "examples": [
       [
        "brawl: not drawn",
@@ -679804,7 +680904,7 @@
       "roll_struck": false
      },
      "routes": 1920,
-     "seen": 175,
+     "seen": 177,
      "examples": [
       [
        "brawl: not drawn",
@@ -679841,7 +680941,7 @@
       "roll_names_hung": false
      },
      "routes": 1920,
-     "seen": 182,
+     "seen": 179,
      "examples": [
       [
        "brawl: not drawn",
