@@ -378,6 +378,7 @@ export const STORY_LINES: StoryLineDef[] = [
     id: 'hobbs_war_isbet',
     at: 'setout',
     facts: ['isbet_betrayed'],
+    not: ['hobbs_wren'],
     feud: { rival: 'hobbs', stage: 1 },
     alive: ['isbet'],
     text: "Isbet Hobb knows the guild told her mother about her private split of the river work. The guild is in a feud with Hobb & Daughters.",

@@ -6,7 +6,7 @@ import { addDispatch } from '../core/util';
 import { moveSeats } from './council';
 
 /** The bank pays the guild to guard the chain house (scene 45) through the winter. */
-export const CHAIN_GUARD_PAY = 25;
+export const CHAIN_GUARD_PAY = 10;
 /** The bank's own guards take over the chain house in the spring of year three. */
 export const CHAIN_GUARD_UNTIL = 96;
 

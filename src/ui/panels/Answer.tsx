@@ -117,7 +117,7 @@ export function AnswerCard({ g }: { g: GameState }) {
         <b>As things stand: {ANSWERS[t.winner].label}</b>
         {t.tied ? " (a tie, decided by the Treasury's choice)" : ''}
       </p>
-      {g.rivals.hobbs.active && g.week < answerLobbyCloses(q) && (
+      {g.rivals.hobbs.active && !g.flags.hobbs_wren && g.week < answerLobbyCloses(q) && (
         <p className="tiny muted">Hobb & Daughters lobby for selling until the end of week {answerLobbyCloses(q) - 1}. They can't move a seat-holder that a scene has settled.</p>
       )}
       {voteWeek && <p className="tiny muted">The vote is at the end of this week. The guild's answer is locked.</p>}

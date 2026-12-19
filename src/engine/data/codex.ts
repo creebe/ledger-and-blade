@@ -141,8 +141,8 @@ export const CODEX: CodexEntry[] = [
     id: 'marta',
     title: 'Marta Hobb',
     category: 'People',
-    text: 'Marta runs Hobb & Daughters, your rival guild, and has collected debts in Varrow for thirty years. She calls everyone "dear". Her eldest daughter, Isbet, puts a price on everything, people included.',
-    source: () => 'She visited, with her daughters.',
+    text: 'Marta Hobb has collected debts in Varrow for thirty years with Hobb & Daughters, your rival guild. She calls everyone "dear". Her eldest daughter, Isbet, puts a price on everything, people included.',
+    source: (s) => (s.npcs.marta?.status === 'gone' ? `She visited, with her daughters. She has retired to the coast${s.rivals.hobbs?.active ? `, and ${s.flags.hobbs_wren ? 'Wren' : 'Isbet'} runs the firm now` : ', and Hobb & Daughters have closed'}.` : 'She visited, with her daughters.'),
     unlock: (s) => fired(s, 'hobbs_arrive'),
   },
   {
@@ -151,12 +151,19 @@ export const CODEX: CodexEntry[] = [
     category: 'People',
     text: "Marta Hobb's younger daughter. She deals with the families Hobb & Daughters collect from. She gives them time to pay.",
     source: (s) =>
-      s.flags.heir_wren
-        ? `Marta told you about her. Wren will run Hobb & Daughters when Marta steps down${s.week <= 48 ? ' next year' : ''}.`
-        : s.flags.heir_isbet || s.flags.heir_none
-          ? `Marta told you about her. Isbet will run Hobb & Daughters when Marta steps down${s.week <= 48 ? ' next year' : ''}.`
-          : 'Marta told you about her.',
-    unlock: (s) => fired(s, 'marta_succession'),
+      s.flags.hobbs_wren && s.npcs.wren?.status === 'dead'
+        ? 'She ran Hobb & Daughters until your guild killed her.'
+        : s.flags.hobbs_wren
+          ? 'She runs Hobb & Daughters now, and the firm has stopped working for the bank.'
+        : s.flags.hobbs_isbet
+          ? 'She works for her sister Isbet, who runs Hobb & Daughters now.'
+          : s.flags.heir_wren
+            ? `Marta told you about her. Wren will run Hobb & Daughters when Marta steps down${s.week <= 48 ? ' next year' : ''}.`
+            : s.flags.heir_isbet || s.flags.heir_none
+              ? `Marta told you about her. Isbet will run Hobb & Daughters when Marta steps down${s.week <= 48 ? ' next year' : ''}.`
+              : 'Marta told you about her.',
+    // Marta Steps Down names her too, whoever takes over
+    unlock: (s) => fired(s, 'marta_succession') || !!s.flags.hobbs_wren || (fired(s, 'hobbs_sisters') && !!s.flags.hobbs_isbet),
   },
   {
     id: 'dagny',
@@ -377,7 +384,7 @@ export const CRIER: CrierLine[] = [
   { id: 'vote_paid', text: "People on Quay Street say your guild paid the lender's aldermen for their votes on the Crown's Answer.", when: (s) => !!s.flags.aldermen_paid, weight: 4, once: true },
   // Act II, part C (act2-4): what each answer's scenes set in motion, until Act III reads it
   { id: 'chain_guard', text: "Your guild's people stand watch at the chain house for Ostrander's. The porters on the quays are angry about it.", when: (s) => !!s.flags.chain_guard && s.week <= 96, weight: 3, once: true },
-  { id: 'chain_hobbs', text: "Hobb & Daughters guard the chain house for Ostrander's now. Their people take the tolls at the chain.", when: (s) => !!s.flags.chain_hobbs && s.week <= 96, weight: 3, once: true },
+  { id: 'chain_hobbs', text: "Hobb & Daughters guard the chain house for Ostrander's now. Their people take the tolls at the chain.", when: (s) => !!s.flags.chain_hobbs && !s.flags.hobbs_wren && s.week <= 96, weight: 3, once: true },
   { id: 'chain_declined', text: "Ostrander's has hired men from Port Anselm to watch the chain house until the bank's guards arrive. The bank's clerks say your guild turned the work down.", when: (s) => !!s.flags.chain_declined && s.week <= 96, weight: 2, once: true },
   { id: 'aske_held', text: "The bank's assessors came back from Aske without the keys. People on Drover's Road say your guild's people held the gate.", when: (s) => !!s.flags.aske_castle_held, weight: 3, once: true },
   { id: 'aske_lost', text: "Lady Aske has left her castle for her cousins in Harrowmere. The bank's assessors hold the keys.", when: (s) => !!s.flags.aske_castle_lost && !s.flags.aske_evicted, weight: 3, once: true },
@@ -399,7 +406,7 @@ export const CRIER: CrierLine[] = [
   { id: 'seats_fourteen', text: "The Fourteen sit in Ostrander's old seats on the Council. Your guild backed them.", when: (s) => !!s.flags.seats_fourteen, weight: 3, once: true },
   { id: 'seats_lowertown', text: "The porters and trades now hold Ostrander's old seats on the Council as well as their own. The Lower Town says your guild backed them for it.", when: (s) => !!s.flags.seats_lowertown, weight: 3, once: true },
   { id: 'seats_empty', text: "Ostrander's chairs stand empty in the Council chamber. The Council hasn't given the bank's seats to anyone.", when: (s) => !!s.flags.seats_empty, weight: 2, once: true },
-  { id: 'paid_talk', text: "People are still talking about the silver reaching the coast. Someone has written a popular song about it.", when: (s) => !!s.flags.silver_delivered, weight: 3, once: true },
+  { id: 'paid_talk', text: "People are still talking about the silver reaching the coast.", when: (s) => !!s.flags.silver_delivered, weight: 3, once: true },
 ];
 
 // ---------------------------------------------------------------------------

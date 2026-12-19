@@ -595,24 +595,27 @@ export const CAST_RANDOM: EventDef[] = [
   },
   {
     id: 'hobbs_audit',
-    npcs: ['marta', 'isbet'],
+    // Isbet sells the share back for her mother, or for herself once she runs the firm (act2-5)
+    npcs: ['isbet'],
     title: 'Isbet Checks the Books',
     speaker: 'Isbet Hobb',
     weight: 2,
     cooldown: 999,
-    condition: (s) => !!s.flags.hobbs_share && s.week >= 14,
-    text:
+    condition: (s) => !!s.flags.hobbs_share && s.week >= 14 && (s.npcs.marta?.status === 'alive' || !!s.flags.hobbs_isbet),
+    text: (s) =>
       "Isbet Hobb arrives with a ledger and spends the afternoon at your counting-room table, going through every contract you've taken since you sold her mother the share. She finds nothing wrong.\n\n" +
-      'When she has finished, she closes the ledger. "My mother would sell the share back. Two hundred and fifty silver. She thinks you\'ll say no."',
+      (s.flags.hobbs_isbet
+        ? 'When she has finished, she closes the ledger. "I run the firm now, and I would sell the share back. Two hundred and fifty silver."'
+        : 'When she has finished, she closes the ledger. "My mother would sell the share back. Two hundred and fifty silver. She thinks you\'ll say no."'),
     choices: [
       {
         label: 'Buy it back',
         detail: '−250 silver. You keep all your contract pay again, and the Hobbs start competing in earnest.',
         requires: { crowns: 250 },
         effects: { crowns: -250, unflag: 'hobbs_share', rivalAggression: 0.25, npc: { id: 'isbet', attitude: 5 } },
-        resultText: 'Isbet counts the money and tears up the old agreement. "My mother will be annoyed. I\'m glad to have the silver."',
+        resultText: 'Isbet counts the money and tears up the old agreement. "I\'m glad to have the silver."',
       },
-      { label: 'Keep the arrangement', effects: {}, resultText: '"I\'ll tell her. She\'ll be pleased to be right."' },
+      { label: 'Keep the arrangement', effects: {}, resultText: '"Then the quarter stays as it is," Isbet says.' },
     ],
   },
   {

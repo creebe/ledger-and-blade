@@ -33,7 +33,7 @@ import { exploreAll } from './story-check';
 
 const MAX_PATHS_PER_SCENE = 4000;
 const MAX_SPLITS = 4; // unknown facts split per scene; more are left as conditions
-const MAX_COMBOS = 12000;
+const MAX_COMBOS = 40000;
 const EXPLORER_RUNS = Number(process.env.RUNS ?? 400);
 const EXPLORER_WEEKS = 30;
 
@@ -1102,7 +1102,8 @@ const json = {
         })),
       })),
     })),
-    combos: r.combos.map((c) => ({ state: c.st, routes: c.count, seen: seenIn(c.st), examples: c.history })),
+    // one example history per combination keeps the file under GitHub's 50 MB advice (the backers thread has about 19,000 combinations)
+    combos: r.combos.map((c) => ({ state: c.st, routes: c.count, seen: seenIn(c.st), examples: c.history.slice(0, 1) })),
   })),
 };
 

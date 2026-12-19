@@ -10,6 +10,8 @@ import { addDispatch, clamp } from '../core/util';
 import { applyClock, applyStanding, factionName, spend, track } from '../core/effects';
 import { LATER_YEARS_FROM } from '../core/tuning';
 import { answerRivalLobbying, isAnswerSeason, postAnswer, resolveAnswer } from './answer';
+import { hobbsHead } from '../rivals/hobbs';
+import { NPCS } from '../data/facts';
 
 export const ANNOUNCE_WEEK = 7; // week of the season the agenda is posted
 export const VOTE_WEEK = 12; // the vote happens at the end of this week
@@ -178,10 +180,11 @@ function announce(s: GameState) {
   ]);
 }
 
-/** Hobb & Daughters lobby on the bank's behalf, one faction a week, while the firm is active. */
+/** Hobb & Daughters lobby on the bank's behalf, one faction a week, while the firm is active and works for the bank (not under Wren). */
 function rivalLobbying(s: GameState) {
   const r = s.rivals.hobbs;
-  if (!r.active) return;
+  if (!r.active || s.flags.hobbs_wren) return;
+  const head = hobbsHead(s);
   for (const item of s.council.agenda) {
     const bank = item.base.ostranders;
     if (!bank || !chance(s, 0.25 + r.aggression * 0.35)) continue;
@@ -191,7 +194,7 @@ function rivalLobbying(s: GameState) {
     const p = clamp((item.positions[f] ?? 0) + bank, -1, 1) as Stance;
     item.positions[f] = p;
     addDispatch(s, 'rival', 'Hobb & Daughters work the Council', [
-      `Marta Hobb has been lobbying ${factionName(f)}. They now lean ${p > 0 ? 'toward' : p < 0 ? 'against' : 'to neither side of'} ${DECREE_BY_ID[item.id].title}.`,
+      `${head ? NPCS[head].name : 'Hobb & Daughters'} ${head ? 'has' : 'have'} been lobbying ${factionName(f)}. They now lean ${p > 0 ? 'toward' : p < 0 ? 'against' : 'to neither side of'} ${DECREE_BY_ID[item.id].title}.`,
     ]);
     return; // one move a week
   }

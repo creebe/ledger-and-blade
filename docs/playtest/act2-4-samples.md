@@ -18,13 +18,13 @@ Weeks 74–80.
 >
 > "The sale gave Ostrander's the chain house, where the river chain is raised and the tolls are paid. The bank's own guards arrive in the spring. Until then I need people at the chain house day and night."
 >
-> "I'll pay 25 silver a week through the winter. The porters won't like seeing the guild guard the bank's chain."
+> "I'll pay 10 silver a week through the winter. The porters won't like seeing the guild guard the bank's chain."
 
-- **We'll guard the chain house.** — +25 silver a week through week 96, when the bank's own guards arrive, while the guild's standing with Ostrander's is 0 or more. Ostrander's +10, Lower Town −8.
+- **We'll guard the chain house.** — +10 silver a week through week 96, when the bank's own guards arrive, while the guild's standing with Ostrander's is 0 or more. Ostrander's +10, Lower Town −8.
   - "Good," Vorn says. "The first watch starts tomorrow night. The bank pays every week."
 - **Send her to Hobb & Daughters.** — No cost. Hobb & Daughters take the bank's pay for the chain house: their renown +3, Isbet +10.
   - "Hobb & Daughters work for the bank already," Vorn says. "I'll ask them."
-- **No.** — Lower Town +3: the porters see the guild turn down the bank's chain.
+- **No.** — Lower Town +3: the porters see the guild turn down the bank's work at the chain house.
   - "Then I'll find someone else," Vorn says.
 
 ### The guild kept its promise to Vorn to back the sale
@@ -37,13 +37,13 @@ Weeks 74–80.
 >
 > "The sale gave Ostrander's the chain house, where the river chain is raised and the tolls are paid. The bank's own guards arrive in the spring. Until then I need people at the chain house day and night."
 >
-> "I'll pay 25 silver a week through the winter. The porters won't like seeing the guild guard the bank's chain."
+> "I'll pay 10 silver a week through the winter. The porters won't like seeing the guild guard the bank's chain."
 
-- **We'll guard the chain house.** — +25 silver a week through week 96, when the bank's own guards arrive, while the guild's standing with Ostrander's is 0 or more. Ostrander's +10, Lower Town −8.
+- **We'll guard the chain house.** — +10 silver a week through week 96, when the bank's own guards arrive, while the guild's standing with Ostrander's is 0 or more. Ostrander's +10, Lower Town −8.
   - "Good," Vorn says. "The first watch starts tomorrow night. The bank pays every week."
 - **Send her to Hobb & Daughters.** — No cost. Hobb & Daughters take the bank's pay for the chain house: their renown +3, Isbet +10.
   - "Hobb & Daughters work for the bank already," Vorn says. "I'll ask them."
-- **No.** — Lower Town +3: the porters see the guild turn down the bank's chain.
+- **No.** — Lower Town +3: the porters see the guild turn down the bank's work at the chain house.
   - "Then I'll find someone else," Vorn says.
 
 ### The guild read Vorn's words into the record at the vote; the Hobbs' firm has closed
@@ -56,11 +56,11 @@ Weeks 74–80.
 >
 > "The sale gave Ostrander's the chain house, where the river chain is raised and the tolls are paid. The bank's own guards arrive in the spring. Until then I need people at the chain house day and night."
 >
-> "I'll pay 25 silver a week through the winter. The porters won't like seeing the guild guard the bank's chain."
+> "I'll pay 10 silver a week through the winter. The porters won't like seeing the guild guard the bank's chain."
 
-- **We'll guard the chain house.** — +25 silver a week through week 96, when the bank's own guards arrive, while the guild's standing with Ostrander's is 0 or more. Ostrander's +10, Lower Town −8.
+- **We'll guard the chain house.** — +10 silver a week through week 96, when the bank's own guards arrive, while the guild's standing with Ostrander's is 0 or more. Ostrander's +10, Lower Town −8.
   - "Good," Vorn says. "The first watch starts tomorrow night. The bank pays every week."
-- **No.** — Lower Town +3: the porters see the guild turn down the bank's chain.
+- **No.** — Lower Town +3: the porters see the guild turn down the bank's work at the chain house.
   - "Then I'll find someone else," Vorn says.
 
 ## The Assessors Come for Aske (`aske_foreclosure`)

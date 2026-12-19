@@ -127,8 +127,8 @@ export function generateContract(state: GameState, template?: ContractTemplate):
 function pickContester(state: GameState, t: ContractTemplate): RivalId | undefined {
   const approaches = new Set(t.phases.flatMap((p) => p.approaches));
   const taste: Record<RivalId, number> = {
-    // Isbet's private arrangement keeps her firm off the river work
-    hobbs: (t.type === 'Collection' || t.type === 'Escort' || t.patrons.includes('ostranders') ? 3 : 1) * (state.flags.isbet_pact ? 0.35 : 1),
+    // Isbet's private arrangement keeps her firm off the river work, while she lives (Wren keeps to it after taking over)
+    hobbs: (t.type === 'Collection' || t.type === 'Escort' || t.patrons.includes('ostranders') ? 3 : 1) * (state.flags.isbet_pact && state.npcs.isbet?.status !== 'dead' ? 0.35 : 1),
     ninth: approaches.has('assault') ? (t.type === 'Hunt' || t.type === 'Escort' ? 3 : 1.5) : 0.3,
     assay: approaches.has('arcana') || t.materials?.some((m) => m.id === 'reagents') ? 2.5 : 0,
   };

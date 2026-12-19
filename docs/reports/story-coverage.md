@@ -53,13 +53,17 @@ None found.
 | dagny_strike | 58–64 | 87% | 58 / 59 / 64 | 0 |
 | fenn_choice | 62–66 | 100% | 62 / 63 / 66 | 0 |
 | notice_of_collection | 74–78 | 25% | 74 / 75 / 78 | 0 |
-| chain_house_sold | 74–80 | 25% | 74 / 75 / 78 | 0 |
+| chain_house_sold | 74–80 | 25% | 74 / 74 / 80 | 0 |
 | almoner_seat | 74–80 | 20% | 74 / 75 / 80 | 0 |
-| plaice_penny | 74–82 | 23% | 74 / 75 / 82 | 0 |
-| seats_walk | 78–86 | 23% | 78 / 79 / 83 | 0 |
-| aske_foreclosure | 80–90 | 18% | 80 / 81 / 85 | 0 |
-| levy_riot | 80–90 | 25% | 80 / 81 / 87 | 0 |
-| scales_fight | 82–92 | 25% | 82 / 83 / 89 | 0 |
+| plaice_penny | 74–82 | 23% | 74 / 74 / 79 | 0 |
+| seats_walk | 78–86 | 23% | 78 / 79 / 86 | 0 |
+| aske_foreclosure | 80–90 | 18% | 80 / 81 / 86 | 0 |
+| levy_riot | 80–90 | 25% | 80 / 81 / 90 | 0 |
+| hobbs_sisters | 76–90 | 70% | 76 / 77 / 85 | 0 |
+| scales_fight | 82–92 | 25% | 82 / 83 / 92 | 0 |
+| mayne_sides | 84–94 | 73% | 84 / 85 / 93 | 0 |
+| pask_ships | 86–94 | 55% | 86 / 87 / 93 | 0 |
+| act2_end | 95–96 | 100% | 95 / 95 / 96 | 0 |
 
 ## The Crown's silver: how it resolved
 
@@ -142,14 +146,18 @@ Every conversation node in every story beat was reached.
 - **college_penny/root**: Keep the proof (16) · Sell the proof to Fenn so it stays quiet (23)
 - **orme_votes/root**: Done. (15) · No. (22)
 - **vets_muster/root**: Tell them to stay home (20) · Ask them to be ready (30)
-- **chain_house_sold/root**: We'll guard the chain house. (21) · Send her to Hobb & Daughters. (14) · No. (25)
-- **aske_foreclosure/root**: We'll help you leave with what you can carry. (7) · We'll help you hold it. (14) · Continue (6) · We'll help the assessors. (15)
-- **almoner_seat/root**: Take the seat and preach against the tax anyway. (19) · Refuse it. (13) · Take the seat. (16)
-- **levy_riot/root**: Stay out. (20) · Guard the collectors. (32) · Shelter the families in the hall. (8)
-- **plaice_penny/root**: We'll guard you. (19) · Continue (12) · Ask him to wait until next summer. (13) · Sell the figures to the lender. (10)
-- **scales_fight/root**: Guard the scales. (15) · Stay out. (23) · Take pennies by count at the hall. (22)
-- **notice_of_collection/root**: We'll take the retainer. (24) · Give us until the spring. (18) · No. (18)
-- **seats_walk/root**: The Lower Town. (11) · Leave them empty. (35) · The Fourteen. (8)
+- **chain_house_sold/root**: We'll guard the chain house. (16) · Send her to Hobb & Daughters. (19) · No. (25)
+- **hobbs_sisters/root**: Congratulate her. (77) · Continue (30) · Propose a truce for sixteen weeks. (37) · Tell her the guild is sorry about Isbet. (10) · Offer Wren a pact for next year. (8) · Wish her well. (6)
+- **aske_foreclosure/root**: We'll help you leave with what you can carry. (14) · We'll help you hold it. (8) · Continue (6) · We'll help the assessors. (14)
+- **mayne_sides/root**: We'll match it. (42) · Ask him to sit it out. (48) · Tell him to take the bank's money. (44) · Continue (40)
+- **pask_ships/root**: No. (45) · We'll buy the count for the guild. (44) · We'll buy it for Lord Treasurer Fenn. (43)
+- **act2_end/root**: Continue (240)
+- **almoner_seat/root**: Take the seat. (19) · Refuse it. (13) · Take the seat and preach against the tax anyway. (16)
+- **levy_riot/root**: Stay out. (24) · Guard the collectors. (28) · Shelter the families in the hall. (8)
+- **plaice_penny/root**: We'll guard you. (19) · Continue (12) · Sell the figures to the lender. (17) · Ask him to wait until next summer. (6)
+- **scales_fight/root**: Stay out. (21) · Take pennies by count at the hall. (21) · Guard the scales. (18)
+- **notice_of_collection/root**: No. (22) · We'll take the retainer. (23) · Give us until the spring. (15)
+- **seats_walk/root**: Leave them empty. (39) · The Fourteen. (7) · The Lower Town. (8)
 
 ## Facts
 
@@ -297,30 +305,39 @@ Every conversation node in every story beat was reached.
 | aske_spoke | 1% | At the vote on the Crown's Answer, Lady Aske spoke for the families: the Fourteen voted the guild's way. |
 | vorn_words_read | 1% | At the vote on the Crown's Answer, the guild read what Vorn said about the next treaty into the record: Ostrander's seats didn't vote. |
 | aldermen_paid | 3% | At the vote on the Crown's Answer, the guild paid the lender's aldermen 300 silver to vote its way. |
-| chain_guard | 9% | Guards the chain house for the bank after the sale, at 25 silver a week through the winter. |
-| chain_hobbs | 6% | Sent Vorn to Hobb & Daughters to guard the chain house after the sale. |
-| aske_castle_held | 4% | Held Lady Aske's castle against the bank's assessors after the sale. |
-| aske_castle_lost | 14% | Lady Aske's castle was lost to the bank. |
+| chain_guard | 7% | Guards the chain house for the bank after the sale, at 10 silver a week through the winter. |
+| chain_hobbs | 8% | Sent Vorn to Hobb & Daughters to guard the chain house after the sale. |
+| aske_castle_held | 3% | Held Lady Aske's castle against the bank's assessors after the sale. |
+| aske_castle_lost | 15% | Lady Aske's castle was lost to the bank. |
 | aske_evicted | 6% | The guild helped the bank's assessors put Lady Aske out of her castle. |
 | oda_seat | 14% | Saint Oda's took one of the Treasury's Council seats after the household tax passed. |
-| oda_defiant | 8% | Sister Brune took the Council seat and preached against the household tax anyway. |
+| oda_defiant | 7% | Sister Brune took the Council seat and preached against the household tax anyway. |
 | oda_refused | 6% | Saint Oda's refused the Treasury's Council seat on the guild's advice. |
-| collectors_guarded | 13% | Guarded the Treasury's tax collectors on Tallow Street. |
+| collectors_guarded | 12% | Guarded the Treasury's tax collectors on Tallow Street. |
 | hall_shelter | 3% | Sheltered families who lost their beds to the tax collectors in the hall. |
-| levy_out | 8% | Stayed out when the tax collectors met a crowd on Tallow Street. |
+| levy_out | 10% | Stayed out when the tax collectors met a crowd on Tallow Street. |
 | penny_published | 13% | The weights of the new, thinner penny were published at the Assay Office door. |
-| penny_delayed | 6% | Asked Plaice to wait until next summer before publishing the weights of the new penny; they come out in week 110. |
-| penny_sold_lender | 4% | Sold the weights of the new penny to the lender before they were published. |
-| scales_guarded | 6% | Guarded the lender's city scales while its moneychangers weighed every penny. |
+| penny_delayed | 3% | Asked Plaice to wait until next summer before publishing the weights of the new penny; they come out in week 110. |
+| penny_sold_lender | 7% | Sold the weights of the new penny to the lender before they were published. |
+| scales_guarded | 8% | Guarded the lender's city scales while its moneychangers weighed every penny. |
 | pennies_by_count | 9% | The guild pays and takes pennies by count while the lender weighs them. |
-| scales_out | 10% | Stayed out when the lender's moneychangers weighed every penny. |
+| scales_out | 9% | Stayed out when the lender's moneychangers weighed every penny. |
 | bank_side | 10% | Took Ostrander's retainer after the Crown stopped paying: the guild has promised the bank its work next year. |
-| bank_refused | 12% | Turned down Ostrander's retainer after the Crown stopped paying. |
+| bank_refused | 13% | Turned down Ostrander's retainer after the Crown stopped paying. |
 | bank_undecided | 3% | Asked Vorn for time to decide on the bank's retainer, and got it. |
 | seats_fourteen | 3% | Backed the Fourteen for Ostrander's empty Council seats after the Crown stopped paying. |
-| seats_lowertown | 5% | Backed the Lower Town for Ostrander's empty Council seats after the Crown stopped paying. |
-| seats_empty | 14% | Left Ostrander's Council seats empty after the Crown stopped paying. |
+| seats_lowertown | 3% | Backed the Lower Town for Ostrander's empty Council seats after the Crown stopped paying. |
+| seats_empty | 16% | Left Ostrander's Council seats empty after the Crown stopped paying. |
 | chain_declined | 11% | Turned down Vorn's offer to guard the chain house after the sale. |
+| hobbs_isbet | 55% | Isbet Hobb runs Hobb & Daughters after Marta, and the firm keeps working for the bank. |
+| hobbs_wren | 15% | Wren Hobb runs Hobb & Daughters after Marta. The firm has stopped working for the bank, and Isbet collects for Ostrander's herself. |
+| isbet_truce | 16% | Agreed a sixteen-week truce with Isbet Hobb when she took over Hobb & Daughters. |
+| wren_pact | 3% | Agreed with Wren Hobb that Hobb & Daughters stand with the guild against whoever the bank hires to collect next year. |
+| ninth_ours | 18% | Matched the bank's offer to Captain Mayne: the Ninth take the guild's pay next year. |
+| ninth_neutral | 11% | Talked Captain Mayne into keeping the Ninth out of next year's fighting. |
+| ninth_bank | 44% | The Ninth took the bank's pay to march with its hired company next year. |
+| pask_warned | 18% | Bought Wenna Pask's count of the ships the bank has hired, so the guild can buy in supplies before the river closes. |
+| fenn_warned | 18% | Bought Wenna Pask's count of the bank's ships for Fenn, so the Treasury can buy in grain before the river closes. |
 
 **Pending** (read by the Council engine; set by later act PRs or after week 30): 
 

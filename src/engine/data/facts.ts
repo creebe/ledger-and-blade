@@ -157,7 +157,7 @@ export const FACTS = {
   vorn_words_read: "At the vote on the Crown's Answer, the guild read what Vorn said about the next treaty into the record: Ostrander's seats didn't vote.",
   aldermen_paid: "At the vote on the Crown's Answer, the guild paid the lender's aldermen 300 silver to vote its way.",
   // Act II, part C: the Answer (act2-4; docs/design/ARC.md §1.8)
-  chain_guard: "Guards the chain house for the bank after the sale, at 25 silver a week through the winter.",
+  chain_guard: "Guards the chain house for the bank after the sale, at 10 silver a week through the winter.",
   chain_hobbs: "Sent Vorn to Hobb & Daughters to guard the chain house after the sale.",
   aske_castle_held: "Held Lady Aske's castle against the bank's assessors after the sale.",
   aske_castle_lost: "Lady Aske's castle was lost to the bank.",
@@ -181,6 +181,16 @@ export const FACTS = {
   seats_lowertown: "Backed the Lower Town for Ostrander's empty Council seats after the Crown stopped paying.",
   seats_empty: "Left Ostrander's Council seats empty after the Crown stopped paying.",
   chain_declined: "Turned down Vorn's offer to guard the chain house after the sale.",
+  // Act II's close (act2-5; docs/design/ARC.md §1.8, scenes 53–56)
+  hobbs_isbet: "Isbet Hobb runs Hobb & Daughters after Marta, and the firm keeps working for the bank.",
+  hobbs_wren: "Wren Hobb runs Hobb & Daughters after Marta. The firm has stopped working for the bank, and Isbet collects for Ostrander's herself.",
+  isbet_truce: 'Agreed a sixteen-week truce with Isbet Hobb when she took over Hobb & Daughters.',
+  wren_pact: "Agreed with Wren Hobb that Hobb & Daughters stand with the guild against whoever the bank hires to collect next year.",
+  ninth_ours: "Matched the bank's offer to Captain Mayne: the Ninth take the guild's pay next year.",
+  ninth_neutral: 'Talked Captain Mayne into keeping the Ninth out of next year\'s fighting.',
+  ninth_bank: "The Ninth took the bank's pay to march with its hired company next year.",
+  pask_warned: "Bought Wenna Pask's count of the ships the bank has hired, so the guild can buy in supplies before the river closes.",
+  fenn_warned: "Bought Wenna Pask's count of the bank's ships for Fenn, so the Treasury can buy in grain before the river closes.",
 } as const;
 
 /**
@@ -263,6 +273,10 @@ export const EXCLUSIVE_FACTS: FactId[][] = [
   ['aske_castle_held', 'aske_evicted'],
   ['aske_castle_held', 'aske_betrayed'],
   ['gallery_porters', 'brune_spoke', 'aske_spoke', 'vorn_words_read', 'aldermen_paid'],
+  ['hobbs_isbet', 'hobbs_wren'],
+  ['wren_pact', 'hobbs_isbet'],
+  ['ninth_ours', 'ninth_neutral', 'ninth_bank'],
+  ['pask_warned', 'fenn_warned'],
 ];
 
 export type NpcId = 'vorn' | 'fenn' | 'marta' | 'isbet' | 'dagny' | 'coster' | 'brune' | 'aske' | 'pask' | 'mayne' | 'plaice' | 'jory' | 'wren' | 'ferrers';

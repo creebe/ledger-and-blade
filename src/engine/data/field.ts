@@ -173,17 +173,24 @@ export const FIELD_EVENTS: EventDef[] = [
     id: 'field_rivals',
     title: 'Hobb\'s People Are Packing',
     weight: 3,
-    member: (s, m) => onRoad(s, m) && missionOf(s, m)?.contract.contestedBy === 'hobbs' && s.npcs.isbet?.status === 'alive',
+    // whoever runs the firm leads the crew: Isbet, or Wren once she has taken over (Isbet then collects for the bank)
+    member: (s, m) => onRoad(s, m) && missionOf(s, m)?.contract.contestedBy === 'hobbs' && s.npcs[s.flags.hobbs_wren ? 'wren' : 'isbet']?.status === 'alive',
     text: (s, m) =>
-      `The pot boy from the Copper Kettle runs in to say that Hobb & Daughters are loading packs in their yard for the same job you've given ${first(m)}: "${missionOf(s, m)?.contract.title}". Isbet Hobb is leading them, and they mean to leave today.` +
-      (s.flags.isbet_betrayed && s.npcs.marta?.status === 'alive'
-        ? `\n\nHe has a message from Isbet. She sends her mother's regards.`
-        : s.flags.isbet_pact
-          ? `\n\nHe has a message from Isbet. She says this job is outside your arrangement on the river.`
-          : ''),
+      `The pot boy from the Copper Kettle runs in to say that Hobb & Daughters are loading packs in their yard for the same job you've given ${first(m)}: "${missionOf(s, m)?.contract.title}". ${s.flags.hobbs_wren ? 'Wren Hobb' : 'Isbet Hobb'} is leading them, and they mean to leave today.` +
+      (s.flags.hobbs_wren
+        ? ''
+        : s.flags.isbet_betrayed && s.npcs.marta?.status === 'alive'
+          ? `\n\nHe has a message from Isbet. She sends her mother's regards.`
+          : s.flags.isbet_pact
+            ? `\n\nHe has a message from Isbet. She says this job is outside your arrangement on the river.`
+            : ''),
     choices: (s, m) => {
       const ms = missionOf(s, m);
       const t = ms?.contract.threat ?? 3;
+      // whoever leads the crew takes the raid personally: Isbet, or Wren once she runs the firm
+      const lead = s.flags.hobbs_wren ? 'wren' : 'isbet';
+      const Lead = lead === 'wren' ? 'Wren' : 'Isbet';
+      const snub = !!s.flags.isbet_betrayed && !s.flags.hobbs_wren;
       const pe = squadCheck(s, ms, 'endurance', 8 + t);
       const ps = squadCheck(s, ms, 'stealth', 10 + t);
       const bonus = Math.round((ms?.contract.reward ?? 100) * 0.2);
@@ -198,23 +205,23 @@ export const FIELD_EVENTS: EventDef[] = [
         },
         {
           label: 'Raid their camp on the road',
-          detail: `Stealth check (${pct(ps)}). Success: Hobb & Daughters lose face (rival renown −3), Heat +2, Isbet −10. Failure: Heat +5, Isbet −15 and a fight.`,
+          detail: `Stealth check (${pct(ps)}). Success: Hobb & Daughters lose face (rival renown −3), Heat +2, ${Lead} −10. Failure: Heat +5, ${Lead} −15 and a fight.`,
           check: { approach: 'stealth', difficulty: 10 + t },
-          effects: { heat: 2, rivalRenown: -3, npc: { id: 'isbet', attitude: -10 }, log: "On the first night out, they cut the girths on Hobb & Daughters' saddles and scattered their horses." },
-          failEffects: { heat: 5, mission: { wounds: 14 }, npc: { id: 'isbet', attitude: -15 }, log: "On the first night out, Isbet was waiting for them in the Hobbs' camp. There was a fight." },
+          effects: { heat: 2, rivalRenown: -3, npc: { id: lead, attitude: -10 }, log: "On the first night out, they cut the girths on Hobb & Daughters' saddles and scattered their horses." },
+          failEffects: { heat: 5, mission: { wounds: 14 }, npc: { id: lead, attitude: -15 }, log: `On the first night out, ${Lead} was waiting for them in the Hobbs' camp. There was a fight.` },
           resultText: "The squad leaves with orders to raid the Hobbs' camp on the first night out.",
         },
         {
           label: 'Let them go first',
           detail: 'They will have stirred things up (the fights there will be harder).',
           effects: { mission: { chain: 1.1 }, log: 'As ordered, the squad let Hobb & Daughters go first. The Hobbs had stirred things up before the squad arrived.' },
-          resultText: s.flags.isbet_betrayed ? 'The Hobbs are out of town by noon. Isbet rides past the hall door without looking at it.' : 'The Hobbs are out of town by noon.',
+          resultText: snub ? 'The Hobbs are out of town by noon. Isbet rides past the hall door without looking at it.' : 'The Hobbs are out of town by noon.',
         },
         {
           label: 'Call them back',
           detail: 'The squad stays home and Hobb & Daughters take the job (their renown +1). The squad\'s pack returns to the stores. Squad morale −3.',
           effects: { mission: { callBack: true, rivalTakes: true } },
-          resultText: s.flags.isbet_betrayed
+          resultText: snub
             ? 'The squad unpacks and stays in the hall. The Hobbs leave for the job by noon. Isbet rides past the hall door without looking at it.'
             : 'The squad unpacks and stays in the hall. The Hobbs leave for the job by noon.',
         },

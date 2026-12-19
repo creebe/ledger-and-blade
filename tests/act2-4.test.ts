@@ -156,7 +156,7 @@ describe('act2-4: the exclusive facts', () => {
 });
 
 describe('act2-4: 45 The Bank Buys the Chain House', () => {
-  it('guarding pays 25 a week from the next week through week 96', () => {
+  it('guarding pays CHAIN_GUARD_PAY a week from the next week through week 96', () => {
     const s = at(75, ['answer_sell']);
     s.eventWeeks.chain_house_sold = 75;
     choose('chain_house_sold', s, "We'll guard the chain house.");
@@ -444,7 +444,7 @@ describe('act2-4: a real game plays on from the vote', () => {
 });
 
 describe('act2-4: systems-review fixes', () => {
-  it('the chain house pays 25 a week through week 96 while Ostrander\'s standing is 0 or more, then a dispatch says it ends', () => {
+  it('the chain house pays CHAIN_GUARD_PAY a week through week 96 while Ostrander\'s standing is 0 or more, then a dispatch says it ends', () => {
     const s = at(75, ['answer_sell', 'chain_guard']);
     s.eventWeeks.chain_house_sold = 75;
     const start = s.crowns;
