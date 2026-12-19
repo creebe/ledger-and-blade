@@ -154,7 +154,9 @@ describe('act2-5: Marta Steps Down (53)', () => {
     s.npcs.isbet.status = 'dead';
     s.eventWeeks.marta_succession = 40;
     expect(textOf('hobbs_sisters', s)).toContain('Your people killed my sister');
-    expect(labels('hobbs_sisters', s)).toEqual(['Offer Wren a pact for next year.', 'Wish her well.']);
+    expect(labels('hobbs_sisters', s)).toEqual(['Offer Wren a pact for next year.', 'Tell her the guild is sorry about Isbet.']);
+    // the guild that killed her sister pays for the pact
+    expect(choicesOf('hobbs_sisters', s)[0].requires?.influence).toBe(3);
     const war = at(80, ['heir_isbet']);
     war.rivals.hobbs.stage = 2;
     war.rivals.hobbs.feud = 70;
@@ -311,10 +313,13 @@ describe('act2-5: Two Years (56)', () => {
       // ARC Appendix A's other "read by 56" facts, and act2-5's own
       'count_done', 'count_failed', 'treaty_exposed', 'vorn_refused', 'vorn_declined', 'vorn_promise_broken', 'coop_hall', 'seat_audit_passed', 'coster_left', 'strike_broken', 'penny_published', 'penny_delayed',
       'hobbs_isbet', 'hobbs_wren', 'wren_pact', 'ninth_ours', 'ninth_neutral', 'ninth_bank', 'pask_warned', 'fenn_warned',
+      // the path audit's m8: the backers' Act II beats and the refused first call
+      'vets_ready', 'vets_home', 'orme_votes_bought', 'orme_votes_refused', 'coop_fund_paid', 'coop_fund_refused', 'penny_proof', 'penny_sold_fenn', 'first_call_refused',
     ];
     for (const f of owed) {
       const s = answered('tax');
       s.rivals.hobbs.active = true;
+      s.rivals.ninth.active = true;
       s.council.answerResult!.player = 'sell';
       const without = twoYearsText(s);
       s.flags[f] = true;
@@ -326,10 +331,32 @@ describe('act2-5: Two Years (56)', () => {
     s.council.seats = { exchequer: 3, weighhouse: 2, lowertown: 2, vacant: 2 };
     expect(twoYearsText(s)).toContain("The bank's old Council seats stand empty.");
   });
-  it('says the guild is still at Aske while Holding Aske is on the road', () => {
+  it('says the guild is still at Aske while Holding Aske is on the road, and that Aske is waiting while it is on the board', () => {
     const s = answered('sell');
     s.missions.push({ id: 'm1', contract: { templateId: 'hold_aske' }, report: undefined } as never);
     expect(twoYearsText(s)).toContain('Your people are still at Aske');
+    const b = answered('sell');
+    b.board.push({ id: 'c1', templateId: 'hold_aske' } as never);
+    expect(twoYearsText(b)).toContain('Holding Aske is still on the notice board');
+    expect(twoYearsText(b)).not.toContain('Your people are still at Aske');
+  });
+  it('says the firm closed, and that the Ninth broke up, when they did; under Wren the Hobbs no longer guard the chain house', () => {
+    const s = answered('sell', ['ninth_active', 'chain_hobbs', 'hobbs_wren']);
+    s.eventWeeks.hobbs_arrive = 2;
+    s.rivals.hobbs.active = false;
+    s.rivals.ninth.active = false;
+    s.npcs.mayne.status = 'dead';
+    const t = twoYearsText(s);
+    expect(t).toContain('Hobb & Daughters has closed.');
+    expect(t).toContain('The Ninth broke up after Captain Mayne was killed.');
+    expect(t).toContain('until Wren Hobb took over the firm');
+    const v = at(76, ['answer_sell', 'hobbs_wren']);
+    expect(labels('chain_house_sold', v)).not.toContain('Send her to Hobb & Daughters.');
+  });
+  it("a guild that told Marta about Isbet's offer pays more for Isbet's truce", () => {
+    const s = at(80, ['heir_isbet', 'isbet_betrayed']);
+    expect(choicesOf('hobbs_sisters', s)[0].requires?.influence).toBe(ISBET_TRUCE_COST_COLD);
+    expect(textOf('hobbs_sisters', s)).toContain('You told my mother about my offer on the river');
   });
 });
 

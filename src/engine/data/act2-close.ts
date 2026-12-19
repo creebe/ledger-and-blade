@@ -17,9 +17,11 @@ const alive = (s: GameState, id: keyof GameState['npcs']) => s.npcs[id]?.status 
 
 /** Isbet's truce lasts 16 weeks from the scene (ARC 53: "a 16-week truce"), as long as a pact. */
 export const ISBET_TRUCE_WEEKS = 16;
-/** Influence the truce costs; Isbet wants more after the guild wouldn't answer her mother (heir_none). */
+/** Influence the truce costs; Isbet wants more after the guild wouldn't answer her mother (heir_none) or told her mother about her river offer (isbet_betrayed). */
 export const ISBET_TRUCE_COST = 2;
 export const ISBET_TRUCE_COST_COLD = 3;
+/** Influence Wren's pact costs after the guild killed Isbet. */
+export const WREN_PACT_COST_COLD = 3;
 
 /** Who takes over from Marta: Wren after the guild's advice or with Isbet dead, else Isbet. */
 export const martaHeir = (s: GameState): 'isbet' | 'wren' => (s.flags.heir_wren || !alive(s, 'isbet') ? 'wren' : 'isbet');
@@ -42,20 +44,17 @@ const sistersChoices = (s: GameState): EventChoice[] => {
         resultText: 'Jory writes the new name in the ledger beside Hobb & Daughters.',
       },
     ];
+  // a cold Isbet: the guild wouldn't answer her mother, or told her mother about her river offer
+  const cold = !!(s.flags.heir_none || s.flags.isbet_betrayed);
   if (heir === 'isbet') {
-    const cost = s.flags.heir_none ? ISBET_TRUCE_COST_COLD : ISBET_TRUCE_COST;
+    const cost = cold ? ISBET_TRUCE_COST_COLD : ISBET_TRUCE_COST;
     const pact = s.flags.isbet_pact ? ' Isbet keeps to the split of the river work.' : '';
     return [
       {
         label: 'Propose a truce for sixteen weeks.',
         detail: `−${cost} Influence. Hobb & Daughters make no moves against the guild, and the guild makes none against them, until week ${s.week + ISBET_TRUCE_WEEKS}.${pact}`,
         requires: { influence: cost },
-        effects: {
-          influence: -cost,
-          hobbsHeir: 'isbet',
-          truce: { rival: 'hobbs', until: s.week + ISBET_TRUCE_WEEKS },
-          flag: 'isbet_truce',
-        },
+        effects: { influence: -cost, hobbsHeir: 'isbet', truce: { rival: 'hobbs', until: s.week + ISBET_TRUCE_WEEKS }, flag: 'isbet_truce' },
         resultText: `"Until week ${s.week + ISBET_TRUCE_WEEKS}, then," Isbet says. "I'll tell my crews tonight."`,
       },
       {
@@ -66,18 +65,35 @@ const sistersChoices = (s: GameState): EventChoice[] => {
       },
     ];
   }
+  // Wren after the guild killed Isbet: the pact costs the guild Influence, and she won't be wished well
+  if (!alive(s, 'isbet'))
+    return [
+      {
+        label: 'Offer Wren a pact for next year.',
+        detail: `−${WREN_PACT_COST_COLD} Influence. Wren signs a promise that Hobb & Daughters will stand with the guild against whoever the bank hires to collect next year.`,
+        requires: { influence: WREN_PACT_COST_COLD },
+        effects: { influence: -WREN_PACT_COST_COLD, hobbsHeir: 'wren', flag: 'wren_pact' },
+        resultText: '"I\'ll sign it for the firm\'s sake," Wren says. "Not for yours."',
+      },
+      {
+        label: 'Tell her the guild is sorry about Isbet.',
+        detail: 'Wren +5.',
+        effects: { hobbsHeir: 'wren', npc: { id: 'wren', attitude: 5 } },
+        resultText: '"That doesn\'t change anything," Wren says.',
+      },
+    ];
   return [
     {
       label: 'Offer Wren a pact for next year.',
-      detail: 'No cost. Wren agrees that Hobb & Daughters stand with the guild against whoever the bank hires to collect next year.',
+      detail: 'No cost. Wren signs a promise that Hobb & Daughters will stand with the guild against whoever the bank hires to collect next year.',
       effects: { hobbsHeir: 'wren', flag: 'wren_pact' },
       resultText: '"Agreed," Wren says. "I\'ll write it down and sign it."',
     },
     {
       label: 'Wish her well.',
-      detail: 'Wren +10.',
-      effects: { hobbsHeir: 'wren', npc: { id: 'wren', attitude: 10 } },
-      resultText: '"Thank you," Wren says.',
+      detail: "Wren +10, Intel +2: Wren tells the guild what the bank's clerks have been asking the firm.",
+      effects: { hobbsHeir: 'wren', intel: 2, npc: { id: 'wren', attitude: 10 } },
+      resultText: '"Thank you," Wren says. "The bank\'s clerks came to the firm last week and asked which streets in the Lower Town owe the most. I thought you should know."',
     },
   ];
 };
@@ -112,7 +128,9 @@ const HOBBS_SISTERS: EventDef = {
         asked ? '"Wren stays at the firm and works for her sister."' : '"My younger girl, Wren, stays at the firm and works for her sister."',
         '"The firm keeps collecting for Ostrander\'s," Isbet says. "The bank pays better than anyone else in Varrow."',
         s.flags.isbet_pact && '"Our split of the river work stands."',
+        s.flags.hobbs_share && '"You still pay the firm a quarter of what you earn," Isbet says. "I\'ll keep checking the books."',
         s.flags.heir_none && '"You wouldn\'t tell my mother who should run the firm, so I don\'t owe you anything. If you want a truce, it costs more."',
+        s.flags.isbet_betrayed && !s.flags.heir_none && '"You told my mother about my offer on the river. I remember it. If you want a truce, it costs more."',
       );
     if (isbet)
       return lines(
@@ -121,6 +139,8 @@ const HOBBS_SISTERS: EventDef = {
         '"Isbet has gone to work for Ostrander\'s. She collects for the bank on Quay Street now."',
         '"The firm has stopped collecting for the bank," Wren says. "We\'ll collect for the merchants, and we\'ll give people time to pay. Next year the bank will hire people to collect by force. I don\'t want my crews fighting yours when that happens."',
         s.flags.hobbs_share && '"You still pay the firm a quarter of what you earn. That stays as it is."',
+        s.flags.isbet_pact && '"Isbet\'s split of the river work with you stays as it is. I\'ll keep to it."',
+        s.flags.chain_hobbs && '"I\'ve told Factor Vorn to find other guards for the chain house."',
       );
     // the guild killed Isbet: Marta won't come, so Wren comes alone
     return lines(
@@ -129,6 +149,7 @@ const HOBBS_SISTERS: EventDef = {
       '"Your people killed my sister. I\'m here because the firm still has to deal with your guild."',
       '"The firm has stopped collecting for the bank. Next year the bank will hire people to collect by force. I don\'t want my crews fighting yours when that happens."',
       s.flags.hobbs_share && '"You still pay the firm a quarter of what you earn. That stays as it is."',
+      s.flags.chain_hobbs && '"I\'ve told Factor Vorn to find other guards for the chain house."',
     );
   },
   choices: sistersChoices,
@@ -181,7 +202,7 @@ const mayneChoices = (s: GameState): EventChoice[] => {
     },
     {
       label: 'Ask him to sit it out.',
-      detail: `Guile check (difficulty ${guile}${friend ? ', lower because Mayne likes the guild' : ''}). Success: no cost, and the Ninth stay out of next year's fighting. Failure: the Ninth take the bank's pay and march with its company, and they become more aggressive toward the guild.`,
+      detail: `Guile check (difficulty ${guile}${friend ? ', lower because Mayne likes the guild' : ''}). Success: no cost, and the guild has Mayne's word that the Ninth won't march with the bank's company. Failure: the Ninth take the bank's pay and march with its company, and they become more aggressive toward the guild.`,
       check: { approach: 'guile', difficulty: guile },
       effects: { flag: 'ninth_neutral' },
       failEffects: {
@@ -194,14 +215,9 @@ const mayneChoices = (s: GameState): EventChoice[] => {
     },
     {
       label: "Tell him to take the bank's money.",
-      detail: "Mayne +5. The Ninth march with the bank's company next year, and they become more aggressive toward the guild.",
-      effects: {
-        flag: 'ninth_bank',
-        rival: 'ninth',
-        rivalAggression: NINTH_BANK_AGGRESSION,
-        npc: { id: 'mayne', attitude: 5 },
-      },
-      resultText: '"No hard feelings, then," Mayne says.',
+      detail: "Mayne +5, Intel +3: Mayne tells the guild where the bank's company means to march. The Ninth march with it next year, and they become more aggressive toward the guild.",
+      effects: { flag: 'ninth_bank', rival: 'ninth', rivalAggression: NINTH_BANK_AGGRESSION, intel: 3, npc: { id: 'mayne', attitude: 5 } },
+      resultText: '"No hard feelings, then," Mayne says. "The company lands at Port Anselm and marches up the river road. I\'ll tell you when."',
     },
   ];
 };
@@ -262,14 +278,14 @@ const PASK_SHIPS: EventDef = {
   choices: [
     {
       label: "We'll buy the count for the guild's stores.",
-      detail: `−${PASK_COUNT_PRICE} silver, Intel +4. Jory knows when the ships sail and can buy in supplies before the river closes.`,
+      detail: `−${PASK_COUNT_PRICE} silver, Intel +4. Jory keeps the count: which ships, how many men, and when they sail.`,
       requires: { crowns: PASK_COUNT_PRICE },
       effects: { crowns: -PASK_COUNT_PRICE, intel: 4, flag: 'pask_warned' },
       resultText: "Pask leaves a page of figures on Jory's desk.",
     },
     {
       label: "We'll buy it for Lord Treasurer Fenn.",
-      detail: `−${PASK_COUNT_PRICE} silver. Treasury +4, Fenn +5. The Treasury knows when the ships sail and can buy in grain for the Lower Town before the river closes.`,
+      detail: `−${PASK_COUNT_PRICE} silver. Treasury +4, Fenn +5. The Treasury gets the count and knows when the ships sail.`,
       requires: { crowns: PASK_COUNT_PRICE },
       effects: {
         crowns: -PASK_COUNT_PRICE,
@@ -316,7 +332,9 @@ const NEXT_MOVE: Record<AnswerId, string> = {
 };
 
 /** The Act II story job Two Years waits on, if it is still on the board or on the road. */
-const askeStillOpen = (s: GameState) => s.board.some((c) => c.templateId === 'hold_aske') || s.missions.some((m) => m.contract.templateId === 'hold_aske' && !m.report);
+/** Holding Aske still on the board (nobody sent yet), or on the road. */
+const askeOnBoard = (s: GameState) => s.board.some((c) => c.templateId === 'hold_aske');
+const askeOnRoad = (s: GameState) => s.missions.some((m) => m.contract.templateId === 'hold_aske' && !m.report);
 
 const ACT2_END: EventDef = {
   id: 'act2_end',
@@ -327,6 +345,7 @@ const ACT2_END: EventDef = {
   chance: 0.6,
   condition: (s) => !!s.council.answerResult,
   title: 'Two Years',
+  // in the order things happened: the vote, then what led to it, then what followed, then next year
   text: (s) => {
     const r = s.council.answerResult;
     const answer = r?.answer;
@@ -338,45 +357,64 @@ const ACT2_END: EventDef = {
         s.flags.answer_guild_lost && r?.player && `The guild backed ${BACKED[r.player]} and lost the vote.`,
         !s.flags.answer_guild_won && !s.flags.answer_guild_lost && 'The guild backed no answer.',
         s.flags.gallery_porters && "On the day, Dagny's porters filled the Council's gallery because the guild asked them to.",
-        s.flags.brune_spoke && "On the day, Sister Brune spoke against selling the Crown's property to the bank. The lender's aldermen left before the vote.",
+        s.flags.brune_spoke && "On the day, Sister Brune told the Council that the lender charged the almshouse interest on last winter's firewood. The lender's aldermen left before the vote.",
         s.flags.aske_spoke && 'On the day, Lady Aske spoke for the families because the guild asked her to.',
-        s.flags.vorn_words_read && "On the day, the guild read into the record what Vorn said about the bank writing the next treaty. Ostrander's members abstained.",
+        s.flags.vorn_words_read && "On the day, the guild read into the record what Vorn said about the bank writing the next treaty. The Council kept Ostrander's members out of the vote.",
         s.flags.aldermen_paid && "On the day, the guild paid the lender's aldermen 300 silver for their votes.",
         (s.flags.advice_sell || s.flags.advice_tax || s.flags.advice_debase || s.flags.advice_default) && "Fenn voted the Treasury's seats as the guild advised.",
-        s.flags.advice_none && "Fenn voted the Treasury's seats his own way.",
+        s.flags.advice_none && "The guild gave Fenn no advice on the Treasury's vote.",
       ]
         .filter(Boolean)
         .join(' '),
       [
         s.flags.count_done && "The guild's count of the Crown's stores on the river quays is in the Treasury's books.",
-        s.flags.count_failed && "Fenn took the Treasury's figures from before the war to the Council, because the guild's count of the Crown's stores failed.",
+        s.flags.count_failed && "Fenn took the Treasury's figures from before the war to the Council, because the guild never brought in its count of the Crown's stores.",
         s.flags.vorn_carry && !s.flags.vorn_promise_broken && 'The guild kept its promise to Vorn and argued for the sale.',
         s.flags.vorn_promise_broken && 'The guild broke its promise to Vorn to argue for the sale.',
-        s.flags.vorn_silence && "The guild kept the bank's plan for the next treaty to itself, as it promised Vorn.",
+        s.flags.vorn_silence && "The guild kept the bank's plan for the next treaty from the Council, as it promised Vorn.",
         s.flags.treaty_exposed && 'The guild told the Council that the bank wants to write the next treaty.',
-        s.flags.vorn_refused && !s.flags.vorn_words_read && 'The guild turned Vorn down and kept what she said about the next treaty to itself.',
+        s.flags.vorn_refused && !s.flags.vorn_words_read && 'The guild turned Vorn down and kept what she said about the next treaty from the Council.',
         s.flags.vorn_declined && "The guild turned down Vorn's request to argue for the sale.",
-        s.flags.seat_audit_passed && "The Council's audit of the bought seats stands, so Ostrander's members can't vote on the Crown's debt.",
-        s.flags.seats_fourteen && "The Fourteen sit in the bank's old Council seats.",
-        s.flags.seats_lowertown && "The Lower Town holds the bank's old Council seats as well as its own.",
-        (s.flags.seats_empty || (s.flags.answer_default && !s.flags.seats_fourteen && !s.flags.seats_lowertown && (s.council.seats.vacant ?? 0) > 0)) && "The bank's old Council seats stand empty.",
-        s.flags.oda_seat && !s.flags.oda_defiant && "Saint Oda's holds one of the Treasury's old Council seats.",
-        s.flags.oda_defiant && "Saint Oda's holds one of the Treasury's old Council seats, and Sister Brune preaches against the household tax.",
-        s.flags.oda_refused && "Saint Oda's turned down the Treasury's Council seat.",
+        s.flags.first_call_refused && "The guild turned down the bank's first call on its time, after the bank paid 200 silver of its loan.",
+        s.flags.vets_ready && 'The old soldiers from Cassel Ford are ready to turn out for the guild.',
+        s.flags.vets_home && 'The old soldiers stayed home, as the guild asked.',
+        s.flags.orme_votes_bought && !s.flags.orme_refused && !s.flags.orme_job_refused && "Orme expects the guild's people for his wool convoy to Harrowmere in the spring.",
+        s.flags.orme_votes_refused && "The guild turned down Orme's offer of the lender's votes.",
+        s.flags.coop_fund_paid && "The co-op's strike fund still holds the guild's 60 silver.",
+        s.flags.coop_fund_refused && 'The co-op kept collecting its strike fund after the guild asked it to stop.',
+        s.flags.penny_proof && "Mirela's figures on the light pennies are in the guild's strongbox.",
+        s.flags.penny_sold_fenn && "Fenn keeps Mirela's figures on the light pennies at the Treasury.",
+        s.flags.seats_bought && 'The Fourteen hold two seats on the Council.',
+        s.flags.fourteen_ferrers && "Lord Ferrers' families pay the bank every year to keep their castles.",
+        s.flags.seat_silver_lost && "The Fourteen's seat money never reached Quay Street, so the bank kept its seats for the vote.",
+        s.flags.fourteen_out && "The guild stayed out of the Fourteen's quarrel over the bank's seats.",
+        s.flags.seat_audit_passed && (s.council.seats.ostranders ?? 0) > 0 && "The Council's audit of the bought seats stands, so Ostrander's members can't vote on the Crown's debt.",
+        s.flags.coster_ruined && s.npcs.coster?.status !== 'dead' && "Coster lost the city scales after the guild took his deal with the bank to the lender's board.",
+        s.flags.coster_owned && alive(s, 'coster') && "Coster does what the guild tells him on the lender's board.",
+        s.flags.coster_left && s.npcs.coster?.status !== 'dead' && "The guild left Coster's deal with the bank alone.",
+        s.flags.strike_joined && "Your people stood on the porters' picket during the strike.",
+        s.flags.strike_broken && 'Dagny Fell has refused to deal with the guild since it opened the quays during the strike.',
+        s.flags.strike_out && "The guild stayed out of the porters' strike.",
+        s.flags.coop_hall && 'The co-op still meets in your hall on Thursday nights.',
       ]
         .filter(Boolean)
         .join(' '),
       [
-        s.flags.chain_guard && "Your people guarded the chain house for the bank this winter. The bank's own guards take over in the spring.",
-        s.flags.chain_hobbs && 'Hobb & Daughters guarded the chain house for the bank this winter.',
+        s.flags.chain_guard && "Your people guarded the chain house for the bank from the summer. The bank's own guards take over in the spring.",
+        s.flags.chain_hobbs &&
+          (s.flags.hobbs_wren ? 'Hobb & Daughters guarded the chain house for the bank until Wren Hobb took over the firm.' : 'Hobb & Daughters guarded the chain house for the bank from the summer.'),
         s.flags.chain_declined && "The guild turned down the bank's work at the chain house.",
         s.flags.aske_castle_held && "Lady Aske still holds her castle on Drover's Road. Your people sent the bank's assessors home.",
         s.flags.aske_evicted && "Your people helped the bank's assessors put Lady Aske out of her castle. She lives with her cousins in Harrowmere.",
         s.flags.aske_castle_lost && !s.flags.aske_evicted && 'Lady Aske lost her castle to the bank. She lives with her cousins in Harrowmere.',
-        askeStillOpen(s) && "Your people are still at Aske, holding the gate against the bank's assessors.",
+        askeOnRoad(s) && "Your people are still at Aske, holding the gate against the bank's assessors.",
+        askeOnBoard(s) && !askeOnRoad(s) && "Lady Aske is waiting for the guild's people at her gate. Holding Aske is still on the notice board.",
         s.flags.collectors_guarded && 'Your people guarded the tax collectors on Tallow Street.',
         s.flags.hall_shelter && 'Families who lost their beds to the tax collectors slept in your hall.',
         s.flags.levy_out && 'The guild stayed in the hall when the tax collectors met a crowd on Tallow Street.',
+        s.flags.oda_seat && !s.flags.oda_defiant && "Saint Oda's holds one of the Treasury's old Council seats.",
+        s.flags.oda_defiant && "Saint Oda's holds one of the Treasury's old Council seats, and Sister Brune preaches against the household tax.",
+        s.flags.oda_refused && "Saint Oda's turned down the Treasury's Council seat.",
         s.flags.penny_published && "The Assay Office has published the new penny's weights. It carries less silver than the Council's decree allows.",
         s.flags.penny_delayed && `${alive(s, 'plaice') ? 'Master Assayer Plaice' : 'The Assay Office'} will publish the new penny's weights in week 110.`,
         s.flags.penny_sold_lender && "The guild sold the new penny's weights to the lender before they were published.",
@@ -386,21 +424,9 @@ const ACT2_END: EventDef = {
         s.flags.bank_side && "The guild took the bank's retainer, so the bank expects its work next year.",
         s.flags.bank_refused && "The guild turned down the bank's retainer.",
         s.flags.bank_undecided && "The guild owes Vorn an answer on the bank's retainer this spring.",
-      ]
-        .filter(Boolean)
-        .join(' '),
-      [
-        s.flags.seats_bought && 'The Fourteen hold two seats on the Council.',
-        s.flags.fourteen_ferrers && "Lord Ferrers' families pay the bank every year to keep their castles.",
-        s.flags.seat_silver_lost && "The Fourteen's seat money never reached Quay Street, so the bank kept its seats.",
-        s.flags.fourteen_out && "The guild stayed out of the Fourteen's quarrel over the bank's seats.",
-        s.flags.strike_joined && "Your people stood on the porters' picket during the strike.",
-        s.flags.strike_broken && 'Dagny Fell has refused to deal with the guild since it opened the quays during the strike.',
-        s.flags.strike_out && "The guild stayed out of the porters' strike.",
-        s.flags.coster_ruined && s.npcs.coster?.status !== 'dead' && "Coster lost the city scales after the guild took his deal with the bank to the lender's board.",
-        s.flags.coster_owned && alive(s, 'coster') && "Coster does what the guild tells him on the lender's board.",
-        s.flags.coster_left && s.npcs.coster?.status !== 'dead' && "The guild left Coster's deal with the bank alone.",
-        s.flags.coop_hall && 'The co-op still meets in your hall on Thursday nights.',
+        s.flags.seats_fourteen && "The Fourteen sit in the bank's old Council seats.",
+        s.flags.seats_lowertown && "The Lower Town holds the bank's old Council seats as well as its own.",
+        (s.flags.seats_empty || (s.flags.answer_default && !s.flags.seats_fourteen && !s.flags.seats_lowertown && (s.council.seats.vacant ?? 0) > 0)) && "The bank's old Council seats stand empty.",
       ]
         .filter(Boolean)
         .join(' '),
@@ -413,10 +439,12 @@ const ACT2_END: EventDef = {
           `She has agreed to a truce with the guild until week ${s.rivals.hobbs.truceUntil}.`,
         s.flags.hobbs_wren && alive(s, 'wren') && s.rivals.hobbs.active && 'Wren Hobb runs Hobb & Daughters. The firm has stopped working for the bank.',
         s.flags.hobbs_wren && alive(s, 'isbet') && "Isbet Hobb collects for Ostrander's on Quay Street.",
-        s.flags.wren_pact && alive(s, 'wren') && s.rivals.hobbs.active && 'Wren has agreed to stand with the guild against whoever the bank hires next year.',
-        s.flags.ninth_ours && "The Ninth take the guild's pay next year.",
-        s.flags.ninth_neutral && alive(s, 'mayne') && "Captain Mayne has agreed to keep the Ninth out of next year's fighting.",
-        s.flags.ninth_bank && "The Ninth have taken the bank's pay for next year.",
+        s.flags.wren_pact && alive(s, 'wren') && s.rivals.hobbs.active && 'Wren has signed a promise to stand with the guild against whoever the bank hires next year.',
+        s.eventWeeks.hobbs_arrive !== undefined && !s.rivals.hobbs.active && 'Hobb & Daughters has closed. Its debts were sold to the bank.',
+        s.flags.ninth_ours && s.rivals.ninth.active && "The Ninth take the guild's pay next year.",
+        s.flags.ninth_neutral && alive(s, 'mayne') && "Captain Mayne has given his word that the Ninth will stay out of next year's fighting.",
+        s.flags.ninth_bank && s.rivals.ninth.active && "The Ninth have taken the bank's pay for next year.",
+        s.flags.ninth_active && !s.rivals.ninth.active && s.npcs.mayne?.status === 'dead' && 'The Ninth broke up after Captain Mayne was killed.',
         s.flags.pask_warned && "Jory has Pask's count of the ships the bank has hired.",
         s.flags.fenn_warned && "Fenn has Pask's count of the ships the bank has hired and is buying in grain.",
       ]

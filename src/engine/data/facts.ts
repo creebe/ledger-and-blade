@@ -157,7 +157,7 @@ export const FACTS = {
   vorn_words_read: "At the vote on the Crown's Answer, the guild read what Vorn said about the next treaty into the record: Ostrander's seats didn't vote.",
   aldermen_paid: "At the vote on the Crown's Answer, the guild paid the lender's aldermen 300 silver to vote its way.",
   // Act II, part C: the Answer (act2-4; docs/design/ARC.md §1.8)
-  chain_guard: "Guards the chain house for the bank after the sale, at 15 silver a week through the winter.",
+  chain_guard: "Guards the chain house for the bank after the sale, at 10 silver a week through the winter.",
   chain_hobbs: "Sent Vorn to Hobb & Daughters to guard the chain house after the sale.",
   aske_castle_held: "Held Lady Aske's castle against the bank's assessors after the sale.",
   aske_castle_lost: "Lady Aske's castle was lost to the bank.",

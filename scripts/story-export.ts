@@ -278,6 +278,12 @@ function factUse(src: Src, root: ts.Node, into: FactUse = { sets: new Set(), cle
       if (ts.isBinaryExpression(par) && par.left === n && par.operatorToken.kind === ts.SyntaxKind.EqualsToken) into.sets.add(n.name.text);
       else into.reads.add(n.name.text);
     }
+    // Marta Steps Down's hand-over effect sets who runs the firm (rivals/hobbs.ts handOverHobbs)
+    if (ts.isPropertyAssignment(n) && propName(n.name) === 'hobbsHeir') {
+      const v = strVal(n.initializer);
+      if (v !== 'wren') into.sets.add('hobbs_isbet');
+      if (v !== 'isbet') into.sets.add('hobbs_wren');
+    }
     if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === 'fired') {
       const id = strVal(n.arguments[1]);
       if (id) into.scenes.add(id);

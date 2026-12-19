@@ -382,7 +382,7 @@ export const CRIER: CrierLine[] = [
   { id: 'vote_paid', text: "People on Quay Street say your guild paid the lender's aldermen for their votes on the Crown's Answer.", when: (s) => !!s.flags.aldermen_paid, weight: 4, once: true },
   // Act II, part C (act2-4): what each answer's scenes set in motion, until Act III reads it
   { id: 'chain_guard', text: "Your guild's people stand watch at the chain house for Ostrander's. The porters on the quays are angry about it.", when: (s) => !!s.flags.chain_guard && s.week <= 96, weight: 3, once: true },
-  { id: 'chain_hobbs', text: "Hobb & Daughters guard the chain house for Ostrander's now. Their people take the tolls at the chain.", when: (s) => !!s.flags.chain_hobbs && s.week <= 96, weight: 3, once: true },
+  { id: 'chain_hobbs', text: "Hobb & Daughters guard the chain house for Ostrander's now. Their people take the tolls at the chain.", when: (s) => !!s.flags.chain_hobbs && !s.flags.hobbs_wren && s.week <= 96, weight: 3, once: true },
   { id: 'chain_declined', text: "Ostrander's has hired men from Port Anselm to watch the chain house until the bank's guards arrive. The bank's clerks say your guild turned the work down.", when: (s) => !!s.flags.chain_declined && s.week <= 96, weight: 2, once: true },
   { id: 'aske_held', text: "The bank's assessors came back from Aske without the keys. People on Drover's Road say your guild's people held the gate.", when: (s) => !!s.flags.aske_castle_held, weight: 3, once: true },
   { id: 'aske_lost', text: "Lady Aske has left her castle for her cousins in Harrowmere. The bank's assessors hold the keys.", when: (s) => !!s.flags.aske_castle_lost && !s.flags.aske_evicted, weight: 3, once: true },

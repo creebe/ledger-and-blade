@@ -173,14 +173,17 @@ export const FIELD_EVENTS: EventDef[] = [
     id: 'field_rivals',
     title: 'Hobb\'s People Are Packing',
     weight: 3,
-    member: (s, m) => onRoad(s, m) && missionOf(s, m)?.contract.contestedBy === 'hobbs' && s.npcs.isbet?.status === 'alive',
+    // whoever runs the firm leads the crew: Isbet, or Wren once she has taken over (Isbet then collects for the bank)
+    member: (s, m) => onRoad(s, m) && missionOf(s, m)?.contract.contestedBy === 'hobbs' && s.npcs[s.flags.hobbs_wren ? 'wren' : 'isbet']?.status === 'alive',
     text: (s, m) =>
-      `The pot boy from the Copper Kettle runs in to say that Hobb & Daughters are loading packs in their yard for the same job you've given ${first(m)}: "${missionOf(s, m)?.contract.title}". Isbet Hobb is leading them, and they mean to leave today.` +
-      (s.flags.isbet_betrayed && s.npcs.marta?.status === 'alive'
-        ? `\n\nHe has a message from Isbet. She sends her mother's regards.`
-        : s.flags.isbet_pact
-          ? `\n\nHe has a message from Isbet. She says this job is outside your arrangement on the river.`
-          : ''),
+      `The pot boy from the Copper Kettle runs in to say that Hobb & Daughters are loading packs in their yard for the same job you've given ${first(m)}: "${missionOf(s, m)?.contract.title}". ${s.flags.hobbs_wren ? 'Wren Hobb' : 'Isbet Hobb'} is leading them, and they mean to leave today.` +
+      (s.flags.hobbs_wren
+        ? ''
+        : s.flags.isbet_betrayed && s.npcs.marta?.status === 'alive'
+          ? `\n\nHe has a message from Isbet. She sends her mother's regards.`
+          : s.flags.isbet_pact
+            ? `\n\nHe has a message from Isbet. She says this job is outside your arrangement on the river.`
+            : ''),
     choices: (s, m) => {
       const ms = missionOf(s, m);
       const t = ms?.contract.threat ?? 3;

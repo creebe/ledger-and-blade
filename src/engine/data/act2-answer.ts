@@ -24,7 +24,8 @@ const chainChoices = (s: GameState): EventChoice[] =>
       effects: { standing: { ostranders: 10, lowertown: -8, ...(s.flags.met_mudlarks ? { mudlarks: -10 } : {}) }, flag: 'chain_guard' },
       resultText: '"Good," Vorn says. "The first watch starts tomorrow night. The bank pays every week."',
     },
-    s.rivals.hobbs.active && {
+    // not once Wren runs the firm: she has stopped it working for the bank
+    s.rivals.hobbs.active && !s.flags.hobbs_wren && {
       label: 'Send her to Hobb & Daughters.',
       detail: `No cost. Hobb & Daughters take the bank's pay for the chain house: their renown +3${s.npcs.isbet?.status === 'alive' ? ', Isbet +10' : ''}.`,
       effects: { rival: 'hobbs', rivalRenown: 3, flag: 'chain_hobbs', ...(s.npcs.isbet?.status === 'alive' ? { npcs: [{ id: 'isbet', attitude: 10 }] } : {}) },

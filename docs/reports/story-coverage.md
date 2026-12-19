@@ -147,9 +147,9 @@ Every conversation node in every story beat was reached.
 - **orme_votes/root**: Done. (15) · No. (22)
 - **vets_muster/root**: Tell them to stay home (20) · Ask them to be ready (30)
 - **chain_house_sold/root**: We'll guard the chain house. (16) · Send her to Hobb & Daughters. (19) · No. (25)
-- **hobbs_sisters/root**: Congratulate her. (72) · Continue (30) · Propose a truce until next summer. (42) · Wish her well. (14) · Offer Wren a pact for next year. (10)
+- **hobbs_sisters/root**: Congratulate her. (77) · Continue (30) · Propose a truce for sixteen weeks. (37) · Tell her the guild is sorry about Isbet. (10) · Offer Wren a pact for next year. (8) · Wish her well. (6)
 - **aske_foreclosure/root**: We'll help you leave with what you can carry. (14) · We'll help you hold it. (8) · Continue (6) · We'll help the assessors. (14)
-- **mayne_sides/root**: We'll match it. (42) · Ask him to sit it out. (46) · Take the bank's money. (46) · Continue (40)
+- **mayne_sides/root**: We'll match it. (42) · Ask him to sit it out. (46) · Tell him to take the bank's money. (46) · Continue (40)
 - **pask_ships/root**: No. (44) · We'll buy the count for the guild's stores. (45) · We'll buy it for Lord Treasurer Fenn. (43)
 - **act2_end/root**: Continue (240)
 - **almoner_seat/root**: Take the seat. (19) · Refuse it. (13) · Take the seat and preach against the tax anyway. (16)
@@ -305,7 +305,7 @@ Every conversation node in every story beat was reached.
 | aske_spoke | 1% | At the vote on the Crown's Answer, Lady Aske spoke for the families: the Fourteen voted the guild's way. |
 | vorn_words_read | 1% | At the vote on the Crown's Answer, the guild read what Vorn said about the next treaty into the record: Ostrander's seats didn't vote. |
 | aldermen_paid | 3% | At the vote on the Crown's Answer, the guild paid the lender's aldermen 300 silver to vote its way. |
-| chain_guard | 7% | Guards the chain house for the bank after the sale, at 25 silver a week through the winter. |
+| chain_guard | 7% | Guards the chain house for the bank after the sale, at 10 silver a week through the winter. |
 | chain_hobbs | 8% | Sent Vorn to Hobb & Daughters to guard the chain house after the sale. |
 | aske_castle_held | 3% | Held Lady Aske's castle against the bank's assessors after the sale. |
 | aske_castle_lost | 15% | Lady Aske's castle was lost to the bank. |
@@ -331,8 +331,8 @@ Every conversation node in every story beat was reached.
 | chain_declined | 11% | Turned down Vorn's offer to guard the chain house after the sale. |
 | hobbs_isbet | 55% | Isbet Hobb runs Hobb & Daughters after Marta, and the firm keeps working for the bank. |
 | hobbs_wren | 15% | Wren Hobb runs Hobb & Daughters after Marta. The firm has stopped working for the bank, and Isbet collects for Ostrander's herself. |
-| isbet_truce | 18% | Agreed a truce with Isbet Hobb when she took over Hobb & Daughters, until the summer of year three. |
-| wren_pact | 4% | Agreed with Wren Hobb that Hobb & Daughters stand with the guild against whoever the bank hires to collect next year. |
+| isbet_truce | 16% | Agreed a sixteen-week truce with Isbet Hobb when she took over Hobb & Daughters. |
+| wren_pact | 3% | Agreed with Wren Hobb that Hobb & Daughters stand with the guild against whoever the bank hires to collect next year. |
 | ninth_ours | 18% | Matched the bank's offer to Captain Mayne: the Ninth take the guild's pay next year. |
 | ninth_neutral | 11% | Talked Captain Mayne into keeping the Ninth out of next year's fighting. |
 | ninth_bank | 44% | The Ninth took the bank's pay to march with its hired company next year. |
