@@ -420,6 +420,8 @@ export function afterLeaderDies(state: GameState, id: RivalId, who: NpcId) {
         state.flags.hobbs_isbet = true;
         addDispatch(state, 'rival', 'Isbet Hobb runs the firm now', [
           'Marta Hobb was buried at Saint Oda\'s. Isbet runs the firm now, and she is more aggressive than her mother was.',
+          // the guild had advised Wren (Marta Asks a Question), but the eldest takes the firm
+          ...(state.flags.heir_wren ? ['Marta had named Wren to run the firm, but Isbet is the eldest and took it over the day of the funeral. Wren stays at the firm and works for her sister.'] : []),
           // her river pact is her own, so it outlives her mother (the trip line hobbs_isbet_runs reads it)
           ...(state.flags.isbet_pact ? ['She keeps to her pact with your guild on the river work. Everywhere else her crews go after your contracts.'] : []),
         ]);

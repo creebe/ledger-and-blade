@@ -116,7 +116,7 @@ const HOBBS_SISTERS: EventDef = {
         'Marta Hobb has stepped down and gone to live on the coast.',
         heir === 'isbet'
           ? `Isbet Hobb runs Hobb & Daughters now. The firm keeps working for the bank. ${asked ? 'Wren' : 'Her younger sister, Wren Hobb,'} stays at the firm.`
-          : `${asked ? 'Wren Hobb' : "Wren Hobb, Marta's younger daughter,"} runs Hobb & Daughters now. She has stopped the firm from working for the bank.${isbet ? " Isbet has gone to collect for Ostrander's on Quay Street." : ''}`,
+          : `${asked ? 'Wren Hobb' : "Wren Hobb, Marta's younger daughter,"} runs Hobb & Daughters now. She has stopped the firm from working for the bank.${isbet ? " Isbet has gone to collect for Ostrander's on Quay Street." : ''}${s.flags.chain_hobbs ? ' Wren has told Factor Vorn to find other guards for the chain house.' : ''}`,
         'Hobb & Daughters are still at open war with your guild.',
       );
     if (heir === 'isbet')
@@ -128,7 +128,7 @@ const HOBBS_SISTERS: EventDef = {
         asked ? '"Wren stays at the firm and works for her sister."' : '"My younger girl, Wren, stays at the firm and works for her sister."',
         '"The firm keeps collecting for Ostrander\'s," Isbet says. "The bank pays better than anyone else in Varrow."',
         s.flags.isbet_pact && '"Our split of the river work stands."',
-        s.flags.hobbs_share && '"You still pay the firm a quarter of what you earn," Isbet says. "I\'ll keep checking the books."',
+        s.flags.hobbs_share && '"You still pay the firm a quarter of what you earn," Isbet says. "That stays as it is."',
         s.flags.heir_none && '"You wouldn\'t tell my mother who should run the firm, so I owe you nothing. A truce costs more now."',
         s.flags.isbet_betrayed && !s.flags.heir_none && '"You told my mother about my offer on the river. If you want a truce now, it costs more."',
       );
@@ -240,8 +240,8 @@ const MAYNE_SIDES: EventDef = {
     return lines(
       'Captain Mayne comes to the hall.',
       `"The bank is hiring soldiers for next year!" Mayne says. "It's bringing in a foreign company to collect what the Crown owes, and it has offered the Ninth a year's pay, ${NINTH_PAY} silver, to march with them. That's more than the Crown paid us in our last three years!"`,
-      friend && '"You brought our colors home. I wanted you to hear it from me first."',
-      s.flags.mayne_q_ford && '"You asked me once what happened to us after Cassel Ford. We lost, and the Crown paid us off in light pennies. I\'d like to be on the winning side for once."',
+      friend && s.eventWeeks.ninth_colours !== undefined && '"You brought our colors home. I wanted you to hear it from me first."',
+      s.flags.mayne_q_ford && '"You asked me once what happened to us after Cassel Ford. We lost, and the Crown paid us off in pennies that were worth half a year later. I\'d like to be on the winning side for once."',
       s.flags.vets_ready && `"${s.flags.vets_shut ? 'Tobin Moss' : 'Gil Hendry'} says the old soldiers in the Lower Town will turn out for your guild."`,
       '"So who pays the Ninth next year?"',
     );
@@ -273,6 +273,7 @@ const PASK_SHIPS: EventDef = {
       '"Count the ships at Port Anselm and you\'ll find twelve more than last year," she says. "Ostrander\'s hired every one of them. Why would a bank need ships?"',
       `"They'll close the river at the chain ${s.flags.answer_default ? 'as soon as the spring comes, now that the Crown has stopped paying' : 'in the spring'}. After that, everything that comes up the river will cost more."`,
       s.flags.pask_deal && '"You buy at my market, so you hear it first."',
+      s.flags.chain_guard && '"Your people stand on the bank\'s chain. Does that make your silver worth less to me?"',
       `"I have the whole count: which ships, how many men, and when they sail. It's yours for ${PASK_COUNT_PRICE} silver. Who you show it to is your business."`,
     ),
   choices: [
@@ -351,7 +352,11 @@ const ACT2_END: EventDef = {
     return lines(
       [
         'Two years have passed since the Treasury issued your guild license.',
-        answer ? ANSWERED[answer] : 'In the summer the Council answered the bank.',
+        answer === 'sell' && s.council.history.some((h) => h.id === 'crown_mills' && h.passed)
+          ? "In the summer the Council answered the bank by selling what the Crown still owned: the chain house, the Treasury's buildings on Quay Street and one of the Treasury's three Council seats. The Crown mills were sold in the spring."
+          : answer
+            ? ANSWERED[answer]
+            : 'In the summer the Council answered the bank.',
         s.flags.answer_guild_won && 'The guild backed that answer and won the vote.',
         s.flags.answer_guild_lost && r?.player && `The guild backed ${BACKED[r.player]} and lost the vote.`,
         !s.flags.answer_guild_won && !s.flags.answer_guild_lost && 'The guild backed no answer.',

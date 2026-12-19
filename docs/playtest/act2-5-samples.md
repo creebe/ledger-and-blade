@@ -73,7 +73,7 @@ Weeks 76–90.
 >
 > "The firm keeps collecting for Ostrander's," Isbet says. "The bank pays better than anyone else in Varrow."
 >
-> "You still pay the firm a quarter of what you earn," Isbet says. "I'll keep checking the books."
+> "You still pay the firm a quarter of what you earn," Isbet says. "That stays as it is."
 >
 > "You told my mother about my offer on the river. If you want a truce now, it costs more."
 
@@ -183,7 +183,7 @@ Weeks 84–94.
 >
 > "You brought our colors home. I wanted you to hear it from me first."
 >
-> "You asked me once what happened to us after Cassel Ford. We lost, and the Crown paid us off in light pennies. I'd like to be on the winning side for once."
+> "You asked me once what happened to us after Cassel Ford. We lost, and the Crown paid us off in pennies that were worth half a year later. I'd like to be on the winning side for once."
 >
 > "Gil Hendry says the old soldiers in the Lower Town will turn out for your guild."
 >
@@ -262,7 +262,7 @@ Weeks 95–96.
 >
 > Your people guarded the chain house for the bank from the summer. The bank's own guards take over in the spring. Lady Aske still holds her castle on Drover's Road. Your people sent the bank's assessors home.
 >
-> Isbet Hobb runs Hobb & Daughters, and the firm still works for the bank. She has agreed to a truce with the guild until week 112. Captain Mayne has given his word that the Ninth will stay out of next year's fighting. Jory has Pask's count of the ships the bank has hired.
+> Isbet Hobb runs Hobb & Daughters, and the firm still works for the bank. She has agreed to a truce with the guild until week 104. Captain Mayne has given his word that the Ninth will stay out of next year's fighting. Jory has Pask's count of the ships the bank has hired.
 >
 > The sale covers one year of the Crown's payments. Ostrander's now owns the chain house and wants the rest of the debt in silver it can ship.
 >

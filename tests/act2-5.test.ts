@@ -260,11 +260,15 @@ describe("act2-5: Mayne Is Offered the Bank's Money (54)", () => {
   it('reads the colors, the question about Cassel Ford and the old soldiers', () => {
     const s = base();
     s.npcs.mayne.attitude = 25;
+    s.eventWeeks.ninth_colours = 60;
     Object.assign(s.flags, { mayne_q_ford: true, vets_ready: true, vets_shut: true });
     const t = textOf('mayne_sides', s);
     expect(t).toContain('You brought our colors home');
     expect(t).toContain('after Cassel Ford');
     expect(t).toContain('Tobin Moss says');
+    // the colors line needs the colors scene, not only Mayne's regard
+    delete s.eventWeeks.ninth_colours;
+    expect(textOf('mayne_sides', s)).not.toContain('You brought our colors home');
   });
 });
 

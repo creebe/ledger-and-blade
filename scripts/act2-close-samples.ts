@@ -36,7 +36,7 @@ const CASES: Record<string, Case[]> = {
   ],
   mayne_sides: [
     { label: 'The Ninth compete for work; Mayne has no special regard for the guild', facts: ['ninth_active'] },
-    { label: "The guild brought the Ninth's colors home (Mayne +20 or more), asked Mayne about Cassel Ford, and the old soldiers are ready", backer: 'veterans', facts: ['ninth_active', 'mayne_q_ford', 'vets_ready'], set: (s) => (s.npcs.mayne.attitude = 25) },
+    { label: "The guild brought the Ninth's colors home (Mayne +20 or more), asked Mayne about Cassel Ford, and the old soldiers are ready", backer: 'veterans', facts: ['ninth_active', 'mayne_q_ford', 'vets_ready'], set: (s) => ((s.npcs.mayne.attitude = 25), (s.eventWeeks.ninth_colours = 60)) },
     { label: 'The Ninth are at open war with the guild (a report)', facts: ['ninth_active'], set: war('ninth') },
   ],
   pask_ships: [
@@ -48,7 +48,7 @@ const CASES: Record<string, Case[]> = {
       label: 'A sale the guild backed and won, keeping its promise to Vorn and paying the aldermen; the guild guarded the chain house and held Aske; Isbet runs the Hobbs with a truce; the Ninth sit it out; the old soldiers are ready',
       backer: 'veterans',
       facts: ['vorn_carry', 'aldermen_paid', 'vets_ready', 'advice_sell', 'count_done', 'chain_guard', 'aske_castle_held', 'met_fourteen', 'fourteen_out', 'strike_joined', 'coster_owned', 'hobbs_isbet', 'isbet_truce', 'ninth_neutral', 'pask_warned'],
-      set: both(answered('sell', 'sell'), (s) => ((s.rivals.hobbs.active = true), (s.rivals.hobbs.truceUntil = 112))),
+      set: both(answered('sell', 'sell'), (s) => ((s.rivals.hobbs.active = true), (s.rivals.hobbs.truceUntil = 104))),
     },
     {
       label: 'A household tax the guild lost (it backed stopping payment); Sister Brune spoke; the guild sheltered families; Saint Oda\'s turned down the seat; Wren runs the Hobbs with a pact; the Ninth take the guild\'s pay',

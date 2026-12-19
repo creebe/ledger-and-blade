@@ -150,7 +150,7 @@ Every conversation node in every story beat was reached.
 - **hobbs_sisters/root**: Congratulate her. (77) · Continue (30) · Propose a truce for sixteen weeks. (37) · Tell her the guild is sorry about Isbet. (10) · Offer Wren a pact for next year. (8) · Wish her well. (6)
 - **aske_foreclosure/root**: We'll help you leave with what you can carry. (14) · We'll help you hold it. (8) · Continue (6) · We'll help the assessors. (14)
 - **mayne_sides/root**: We'll match it. (42) · Ask him to sit it out. (46) · Tell him to take the bank's money. (46) · Continue (40)
-- **pask_ships/root**: No. (44) · We'll buy the count for the guild's stores. (45) · We'll buy it for Lord Treasurer Fenn. (43)
+- **pask_ships/root**: No. (44) · We'll buy the count for the guild. (45) · We'll buy it for Lord Treasurer Fenn. (43)
 - **act2_end/root**: Continue (240)
 - **almoner_seat/root**: Take the seat. (19) · Refuse it. (13) · Take the seat and preach against the tax anyway. (16)
 - **levy_riot/root**: Stay out. (25) · Guard the collectors. (29) · Shelter the families in the hall. (6)

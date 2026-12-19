@@ -283,6 +283,10 @@ export const DATES: DateDef[] = [
       text: (s) =>
         alive(s, 'marta')
           ? 'Marta has called off her wager now that her firm is at war with yours.'
+          : s.npcs.marta?.status === 'gone'
+          ? `Marta has stepped down and gone to the coast, so the wager is off. ${s.flags.hobbs_wren ? 'Wren' : 'Isbet'} paid back the bets.`
+          : s.flags.hobbs_wren && alive(s, 'wren')
+          ? 'With Marta dead, the wager is off. Wren paid back all the bets herself.'
           : alive(s, 'isbet')
           ? 'With Marta dead, the wager is off. Isbet paid back all the bets herself.'
           : "With Marta dead, the wager is off. Her younger daughters paid back the bets on their way to the coast.",

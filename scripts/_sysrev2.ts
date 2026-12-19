@@ -7,7 +7,7 @@ function run(match: boolean, provoke: boolean, seeds: number) {
     const s = newGame(9000 + i);
     const chooser = (st: GameState, ev: any) => {
       const ok = ev.choices.map((c: any, j: number) => ({ c, j })).filter(({ c }: any) => !canChoose(st, c) && c.effects.flag !== 'hobbs_share');
-      if (ev.defId === 'mayne_sides') { fired++; const want = ok.find(({ c }: any) => match ? c.effects.flag === 'ninth_ours' : c.effects.flag === 'ninth_bank'); if (want) { if (match) matched++; return want.j; } }
+      if (ev.defId === 'mayne_sides') { fired++; const want = ok.find(({ c }: any) => match ? c.effects.flag === 'ninth_ours' : c.effects.flag === (process.env.ALT ?? 'ninth_bank')); if (want) { if (match) matched++; return want.j; } }
       return ok.find(({ c }: any) => (c.effects.crowns ?? 0) >= 0 && !c.effects.mission?.withdraw && !c.effects.mission?.callBack)?.j ?? ok[0]?.j ?? 0;
     };
     let warSeen = false;
@@ -23,4 +23,4 @@ function run(match: boolean, provoke: boolean, seeds: number) {
   console.log({ match, provoke, fired, matched, survivors, ninthWarAfter90: ninthWar, ninthFeudWeeks, medSilver: silver[silver.length>>1] });
 }
 const n = Number(process.argv[2] ?? 60);
-run(true, false, n); run(false, false, n); run(true, true, n); run(false, true, n);
+run(false, false, n);
