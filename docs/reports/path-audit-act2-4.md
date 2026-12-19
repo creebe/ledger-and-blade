@@ -102,3 +102,80 @@ Branch `claude/act2-4`. Report only: no edits to `src/` or `tests/`. Judged agai
 | Note | 5 | 0 | 5 (N1 has a proposal) |
 
 Paths read: 143 paths (417 routes, 45 combination groups) in threads 14–17, plus the changed items in thread 13.
+
+---
+
+## Second pass
+
+Report only for `src/` and `tests/`. Judged against the working tree on `claude/act2-4` after commit `b93534e`, plus one uncommitted line in `act2-answer.ts:346` (scene 50 now says "The Assay Office pinned the weights to its door", not "Plaice pinned"). `npx tsc --noEmit -p .` is clean.
+
+### Tool summaries
+
+- `npm run paths`: `story paths: 20 threads, 83 scenes, 2595 routes, 701 outcomes, 9662 combinations (9292 unseen in 400 games); 0 routes end without closing; 0 unchecked character names; 0 choices on a job that had left; 1108 KB`
+- `npm run story`: `violations: 0 (Act II games: 0); unreached: none; read-never-set: none; never-set: none; pending set: none`
+
+### What I read
+
+- Threads 14–17, all 8 scenes (45–52). Variants: 10 + 7 (14), 2 + 4 (15), 3 + 20 (16), 8 + 2 (17), so 56 in all. That gives 158 paths, 425 routes and 45 combination groups, plus `hold_aske`'s three endings and every street-talk and Jory line that reads a part C fact.
+- At the source: `politics/aftermath.ts`, `answer.ts` (`breakVornPromise`, the sale's seat move), the `act2-council.ts` scene 40 *Leave it*, the part C exclusive sets in `facts.ts`, `codex.ts` part C lines, and `answerBases` in `scripts/story-check.ts`.
+- `docs/STORY.md` §5h, the §4 cast rows and §2 seats paragraph, `docs/plan/DECISIONS.md` "Act II part C", and `docs/design/ARC.md` §1.8 (the status line and the scene 51 entry).
+
+### First-pass findings: status
+
+| # | Status | Where |
+|---|---|---|
+| M1 no §5h | **Fixed.** §5h is written, along with the cast rows (Vorn, Fenn, Ferrers, Dagny, Coster, Brune, Plaice, Aske, Orme), the §2 seats paragraph and the §6 heading. It matches the code apart from the slips in s3 below. | STORY.md:524–555 |
+| m1 Vorn and the broken promise | **Fixed.** 45 and 51 both have the line, shown when `vorn_promise_broken && !vorn_words_read`. | act2-answer.ts:55, :376 |
+| m2 why the bank collects | **Fixed.** Both Ferrers and Aske say the bank "no longer needs the families' goodwill on the Council". | :106, :112 |
+| m3 "kept its two seats" | **Fixed.** "…and the sale gave it a third." | :114 |
+| m4 publication after selling the figures | **Fixed.** 50 now says the Assay Office pinned the weights. The uncommitted wording also holds if Plaice died after 49. | :346 |
+| m5 Plaice gives a week number | **Fixed.** "I will publish next summer." | :260 |
+| m6 Vorn's return in the spring | **Fixed** by softening the text: "the bank asks again in the spring" / "The bank will ask again." ARC 57 (Roelofs) can deliver that. | :396, :400 |
+| m7 chain pay stops silently | **Half fixed.** 46's hold detail now names the rule (:76). There is still no dispatch when pay is withheld. See s1. | aftermath.ts:31 |
+| m8 the "No" answers pay nothing | **Fixed.** Lower Town +3 in 45, +4 in 51. | :35–36, :390–391 |
+| m9 "No cost." on Orme's *Leave it* | **Fixed.** Now "No silver or standing." | act2-council.ts:164 |
+| m10 calm 48 is rare | **Kept as a rare fallback** (main's call). Combinations 15.3 #1, #5 and #9 are still seen 0 times. The bible records it (§5h, 48), but DECISIONS doesn't. See s3. | — |
+| m11 the label in 50 | **Fixed.** "Take pennies by count at the hall." | :310 |
+| N1 | Still open: no line tells a `seats_bought` player that Aske is safe after a sale. | — |
+| N2, N3, N5 | Still open: hand-overs for Act III. | — |
+
+### Findings, second pass
+
+No critical or major findings.
+
+#### Minor
+
+**s1. The chain-house pay can be zero from the start, and Vorn says the bank pays.** Paths 14.1C.1 and 14.1D.1 (`vorn_promise_broken`), plus any 14.1*.1 path where Ostrander's standing is below −10. `act2-answer.ts:23`, `:25`; `aftermath.ts:31`.
+- What is wrong: a broken promise costs Ostrander's −25 at the vote (`answer.ts:346`). A guild that comes into 45 below −10 can take the job (Ostrander's +10) and still be under 0. Vorn then says "The bank pays every week." The guild loses Lower Town −8 and Mudlarks −10, gets no pay, and no dispatch explains why. The detail line states the 0-or-more rule, but nothing on screen shows the guild is below it. This is the same root as m7. The explorer can't see it, because `answerBases` sets `vorn_promise_broken` without applying the −25 (every sale base has Ostrander's 30), so I grade it minor rather than major.
+- Fix: (a) in the guard choice's detail, when `s.factions.ostranders.standing + 10 < 0`, add: "The guild's standing with Ostrander's would still be below 0, so the bank won't pay until it rises." (b) In `answerAftermath`, add a one-time dispatch the first week pay is withheld: title "The bank holds back the chain house pay", text "Factor Vorn holds back the guild's pay for the chain house while the guild is out of favor with Ostrander's." (c) For testing, have `answerBases` call `breakVornPromise` (or apply `VORN_PROMISE_COST`) when it sets `vorn_promise_broken`. **Reported.**
+
+**s2. A failed stall in 51 is called "the same as saying no", but it isn't.** Path 17.1*.2 route 2. `act2-answer.ts:396`, `:399`.
+- What is wrong: *No* is now Ostrander's −10 and Lower Town +4. The failed guile check is Ostrander's −10 and Vorn −10, with no Lower Town. The detail promises an equivalence that the m8 fix broke.
+- Fix: text only. `"Guile check (difficulty 14). Success: no cost, and the bank asks again in the spring. Failure: Ostrander's −10 and Vorn −10, and Vorn writes it down as a no."` Or, if the owner wants them equal, add `lowertown: 4` to `failEffects` (an effects change). **Reported.**
+
+**s3. The docs have drifted from the code.**
+- `docs/plan/DECISIONS.md:86` says "a failed guile check in 51 costs Vorn −10 only (ARC), and the detail line says Ostrander's standing doesn't change". The code (:399) and §5h now say Ostrander's −10 and Vorn −10. Fix: "a failed guile check in 51 costs Ostrander's −10 and Vorn −10 (ARC had Vorn −10 only): stalling and failing shouldn't cost less than saying no."
+- DECISIONS doesn't record these later changes: refusing pays Lower Town +3 / +4, selling the figures costs Coin Trust −10, the chain pay stops while Ostrander's is below 0, the week-96 dispatch, and the calm 48 kept as a rare fallback that waits for week 90 (m10 asked for this). Fix: add them to the "Small additions to ARC's numbers" bullet, plus one bullet: "The calm version of 48 (below Unrest 55) is kept as a rare fallback and waits for week 90. The tax's Unrest +15 makes it rare; the explorer hasn't reached it."
+- `docs/STORY.md:541` (45) and `:547` (51) say each scene "Reads the kept promise to Vorn and `vorn_words_read`". Both now also read `vorn_promise_broken`. Fix: "Reads the kept or broken promise to Vorn and `vorn_words_read`."
+- `docs/design/ARC.md:342` (51) still gives *No* as "Ostrander's −10" and the failure as "Vorn −10". The status line at :291 doesn't list these as settled while building. Fix: add "refusing pays the Lower Town (+3 in 45, +4 in 51); a failed stall in 51 also costs Ostrander's −10" to :291. **Reported** (docs; main applies).
+
+#### Notes
+
+**s4. When nobody gets the bank's seats, the `seats_empty` street talk never runs.** If scene 52 never fires (Fenn dead, or the window missed), `answerAftermath` moves the seats to vacant with a dispatch but doesn't set `seats_empty`. That is fine as built, because the dispatch tells the player. But scene 56 and Act III will read `seats_*` and find none set. The hand-over should say that "none set, seats vacant" means the same as `seats_empty`.
+
+**s5. Fenn asks a guild on the bank's retainer whom to give the bank's seats.** After `bank_side` (paths 17.3 #3, #4, #8), the guild has just taken 300 silver from Vorn, and in 52 it can hand Ostrander's seats to the Fourteen or the Lower Town. Neither Fenn nor the bank reacts. This is not a defect; the choice is still real. A one-line `[IF bank_side]` from Fenn ("I know the bank paid the guild a retainer. I'm asking anyway.") would acknowledge it. An Ostrander's cost for giving the seats away would be a new effect, for the owner to decide.
+
+**s6. In the combination tables, every combination is seen except 15.3 #1, #5 and #9 (the calm 48).** That fits the m10 decision; they are rare, not impossible. "Act II games: 0" in the story summary is the checker's old Act II run (from the week-26 bases), and part C reach comes from the 240 `answerBases` games, so it isn't a gap.
+
+### Second-pass counts
+
+| Severity | Found | Fixed | Reported |
+|---|---|---|---|
+| Critical | 0 | 0 | 0 |
+| Major | 0 | 0 | 0 |
+| Minor | 3 (s1–s3) | 0 | 3 |
+| Note | 3 (s4–s6) | 0 | 3 |
+
+First-pass items: M1 and m1–m6, m8, m9 and m11 are fixed. m7 is half fixed (carried into s1). m10 is kept by decision (its DECISIONS record is in s3). N1–N5 are still open hand-overs.
+
+Paths read: 158 paths (425 routes, 45 combination groups) in threads 14–17.

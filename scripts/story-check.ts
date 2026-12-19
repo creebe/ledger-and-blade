@@ -9,6 +9,7 @@ import { advanceWeek, canChoose, canLobbyAnswer, declareAnswer, dispatchExpediti
 import { botTurn, resolvePending } from './sim';
 import { fixtureAfterAnswer } from './fixtures';
 import { ANSWER_IDS } from '../src/engine/data/decrees';
+import { breakVornPromise } from '../src/engine/politics/answer';
 
 const BAD_TEXT = /undefined|NaN|\[object |\{\w+\}|\$\{|null\b/;
 
@@ -366,7 +367,11 @@ export function answerBases(per = 10): GameState[] {
       clear('vorn_silence', 'treaty_exposed', 'vorn_refused', 'vorn_carry', 'vorn_declined', 'vorn_promise_broken', 'first_call_refused', 'vorn_words_read', 'gallery_porters', 'brune_spoke', 'aske_spoke', 'aldermen_paid');
       const v = one(['kept', 'broken', 'words', 'first_call', 'declined', 'silence']);
       if (v === 'kept') set('vorn_carry');
-      if (v === 'broken') set('vorn_carry', 'vorn_promise_broken');
+      if (v === 'broken') {
+        set('vorn_carry');
+        breakVornPromise(s);
+        mine.add('vorn_promise_broken');
+      }
       if (v === 'words') set('vorn_slip', 'vorn_refused', 'vorn_words_read');
       if (v === 'first_call') set('bank_paid_loan', 'vorn_declined', 'first_call_refused');
       if (v === 'declined') set('vorn_declined');

@@ -56,7 +56,7 @@ None found.
 | chain_house_sold | 74–80 | 25% | 74 / 75 / 78 | 0 |
 | almoner_seat | 74–80 | 20% | 74 / 75 / 80 | 0 |
 | plaice_penny | 74–82 | 23% | 74 / 75 / 82 | 0 |
-| seats_walk | 78–86 | 23% | 78 / 79 / 82 | 0 |
+| seats_walk | 78–86 | 23% | 78 / 79 / 83 | 0 |
 | aske_foreclosure | 80–90 | 18% | 80 / 81 / 85 | 0 |
 | levy_riot | 80–90 | 25% | 80 / 81 / 87 | 0 |
 | scales_fight | 82–92 | 25% | 82 / 83 / 89 | 0 |
@@ -147,7 +147,7 @@ Every conversation node in every story beat was reached.
 - **almoner_seat/root**: Take the seat and preach against the tax anyway. (19) · Refuse it. (13) · Take the seat. (16)
 - **levy_riot/root**: Stay out. (20) · Guard the collectors. (32) · Shelter the families in the hall. (8)
 - **plaice_penny/root**: We'll guard you. (19) · Continue (12) · Ask him to wait until next summer. (13) · Sell the figures to the lender. (10)
-- **scales_fight/root**: Guard the scales. (12) · Stay out. (26) · Take pennies by count at the hall. (22)
+- **scales_fight/root**: Guard the scales. (15) · Stay out. (23) · Take pennies by count at the hall. (22)
 - **notice_of_collection/root**: We'll take the retainer. (24) · Give us until the spring. (18) · No. (18)
 - **seats_walk/root**: The Lower Town. (11) · Leave them empty. (35) · The Fourteen. (8)
 
@@ -311,9 +311,9 @@ Every conversation node in every story beat was reached.
 | penny_published | 13% | The weights of the new, thinner penny were published at the Assay Office door. |
 | penny_delayed | 6% | Asked Plaice to wait until next summer before publishing the weights of the new penny; they come out in week 110. |
 | penny_sold_lender | 4% | Sold the weights of the new penny to the lender before they were published. |
-| scales_guarded | 5% | Guarded the lender's city scales while its moneychangers weighed every penny. |
+| scales_guarded | 6% | Guarded the lender's city scales while its moneychangers weighed every penny. |
 | pennies_by_count | 9% | The guild pays and takes pennies by count while the lender weighs them. |
-| scales_out | 11% | Stayed out when the lender's moneychangers weighed every penny. |
+| scales_out | 10% | Stayed out when the lender's moneychangers weighed every penny. |
 | bank_side | 10% | Took Ostrander's retainer after the Crown stopped paying: the guild has promised the bank its work next year. |
 | bank_refused | 12% | Turned down Ostrander's retainer after the Crown stopped paying. |
 | bank_undecided | 3% | Asked Vorn for time to decide on the bank's retainer, and got it. |

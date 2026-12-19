@@ -7,11 +7,11 @@
  "totals": {
   "threads": 20,
   "scenes": 83,
-  "routes": 2595,
-  "outcomes": 701,
+  "routes": 2600,
+  "outcomes": 706,
   "combos": 9662,
   "stuck": [],
-  "unseen": 9292,
+  "unseen": 9293,
   "unchecked": [],
   "jobGone": []
  },
@@ -679314,7 +679314,7 @@
       "scales_out": false
      },
      "routes": 64,
-     "seen": 7,
+     "seen": 9,
      "examples": [
       [
        "plaice_penny#1",
@@ -679366,7 +679366,7 @@
       "pennies_by_count": false
      },
      "routes": 64,
-     "seen": 16,
+     "seen": 14,
      "examples": [
       [
        "plaice_penny#1",
@@ -679548,7 +679548,7 @@
       "penny_delayed": false
      },
      "routes": 32,
-     "seen": 1,
+     "seen": 2,
      "examples": [
       [
        "plaice_penny: does not fire",
@@ -679600,7 +679600,7 @@
       "penny_delayed": false
      },
      "routes": 32,
-     "seen": 1,
+     "seen": 0,
      "examples": [
       [
        "plaice_penny: does not fire",
@@ -680614,12 +680614,14 @@
      ],
      "reads": [
       "answer_default",
+      "bank_side",
       "met_fourteen"
      ],
-     "routes": 5,
+     "routes": 10,
      "variants": [
       {
        "when": {
+        "bank_side": true,
         "met_fourteen": true
        },
        "truncated": false,
@@ -680715,6 +680717,170 @@
       },
       {
        "when": {
+        "bank_side": true,
+        "met_fourteen": false
+       },
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [
+          "seats_lowertown"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "seats_walk/root/c2",
+             "label": "The Lower Town.",
+             "outcome": "chosen",
+             "result": "\"The aldermen won't like it,\" Fenn says. \"I'll put it to the Council.\"",
+             "sets": [
+              "seats_lowertown"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 425
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "seats_empty"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "seats_walk/root/c3",
+             "label": "Leave them empty.",
+             "outcome": "chosen",
+             "result": "\"Very well. I'll tell the Council the seats stay empty,\" Fenn says.",
+             "sets": [
+              "seats_empty"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 432
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "bank_side": false,
+        "met_fourteen": true
+       },
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [
+          "seats_fourteen"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "seats_walk/root/c1",
+             "label": "The Fourteen.",
+             "outcome": "chosen",
+             "result": "\"Then I'll put the families' names to the Council,\" Fenn says.",
+             "sets": [
+              "seats_fourteen"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 418
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "seats_lowertown"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "seats_walk/root/c2",
+             "label": "The Lower Town.",
+             "outcome": "chosen",
+             "result": "\"The aldermen won't like it,\" Fenn says. \"I'll put it to the Council.\"",
+             "sets": [
+              "seats_lowertown"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 425
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "seats_empty"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "seats_walk/root/c3",
+             "label": "Leave them empty.",
+             "outcome": "chosen",
+             "result": "\"Very well. I'll tell the Council the seats stay empty,\" Fenn says.",
+             "sets": [
+              "seats_empty"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 432
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "bank_side": false,
         "met_fourteen": false
        },
        "truncated": false,
@@ -681600,7 +681766,7 @@
       "roll_struck": false
      },
      "routes": 1920,
-     "seen": 176,
+     "seen": 174,
      "examples": [
       [
        "brawl: not drawn",
@@ -681637,7 +681803,7 @@
       "roll_names_hung": false
      },
      "routes": 1920,
-     "seen": 180,
+     "seen": 182,
      "examples": [
       [
        "brawl: not drawn",

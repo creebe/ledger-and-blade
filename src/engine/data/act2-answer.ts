@@ -20,7 +20,7 @@ const chainChoices = (s: GameState): EventChoice[] =>
   [
     {
       label: "We'll guard the chain house.",
-      detail: `+${CHAIN_GUARD_PAY} silver a week through week ${CHAIN_GUARD_UNTIL}, when the bank's own guards arrive, while the guild's standing with Ostrander's is 0 or more. Ostrander's +10, Lower Town −8${s.flags.met_mudlarks ? ', Mudlarks −10' : ''}.`,
+      detail: `+${CHAIN_GUARD_PAY} silver a week through week ${CHAIN_GUARD_UNTIL}, when the bank's own guards arrive, while the guild's standing with Ostrander's is 0 or more. Ostrander's +10, Lower Town −8${s.flags.met_mudlarks ? ', Mudlarks −10' : ''}.${s.factions.ostranders.standing + 10 < 0 ? " The guild's standing with Ostrander's would still be below 0, so the bank won't pay until it rises." : ''}`,
       effects: { standing: { ostranders: 10, lowertown: -8, ...(s.flags.met_mudlarks ? { mudlarks: -10 } : {}) }, flag: 'chain_guard' },
       resultText: '"Good," Vorn says. "The first watch starts tomorrow night. The bank pays every week."',
     },
@@ -393,7 +393,7 @@ const NOTICE_OF_COLLECTION: EventDef = {
     },
     {
       label: 'Give us until the spring.',
-      detail: 'Guile check (difficulty 14). Success: no cost, and the bank asks again in the spring. Failure: Ostrander\'s −10 and Vorn −10, the same as saying no.',
+      detail: 'Guile check (difficulty 14). Success: no cost, and the bank asks again in the spring. Failure: Ostrander\'s −10 and Vorn −10, and Vorn writes it down as a no.',
       check: { approach: 'guile', difficulty: 14 },
       effects: { flag: 'bank_undecided' },
       failEffects: { flag: 'bank_refused', standing: { ostranders: -10 }, npc: { id: 'vorn', attitude: -10 } },
@@ -452,6 +452,7 @@ const SEATS_WALK: EventDef = {
     return lines(
       'Lord Treasurer Fenn comes to the hall.',
       `"I'm sorry to trouble you," he says. "Since the Crown stopped paying, Ostrander's ${n === 1 ? 'member hasn\'t' : `${n === 2 ? 'two' : 'three'} members haven't`} come to the Council. ${n === 1 ? 'The seat counts' : 'The seats count'} as empty until the Council gives ${n === 1 ? 'it' : 'them'} to someone else."`,
+      s.flags.bank_side && '"I know the bank paid the guild a retainer. I\'m asking anyway."',
       `"I would like the guild's view on who should have ${n === 1 ? 'it' : 'them'}. Backing anyone for ${n === 1 ? 'it' : 'them'} will cost the guild ${SEATS_WALK_COST} Influence in favors at the Council."`,
     );
   },

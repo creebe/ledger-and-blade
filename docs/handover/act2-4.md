@@ -20,8 +20,8 @@ Workstream session for ROADMAP phase 2, fourth piece, on branch `claude/act2-4`.
 
 Every reviewer ran in report-only mode in parallel, and I applied the fixes.
 
-- **Story-path auditor** (`docs/reports/path-audit-act2-4.md`): first pass 0 critical, 1 major (no §5h yet; written), 11 minor (10 fixed; m10, the calm tax report being rare, kept as a rare fallback), 5 notes. Second pass: see the report.
-- **Plain-words reviewer**: 15 minor; applied, except keeping "takes a penny as a penny". Second pass: see below.
+- **Story-path auditor** (`docs/reports/path-audit-act2-4.md`): first pass 0 critical, 1 major (no §5h yet; written), 11 minor (10 fixed; m10, the calm tax report being rare, kept as a rare fallback), 5 notes. Second pass: 0 critical, 0 major, 3 minor (all applied: the chain-house detail warns when the bank won't pay, the failed stall's text, doc drift), 3 notes.
+- **Plain-words reviewer**: 15 minor; applied, except keeping "takes a penny as a penny". Second pass: 0 critical, 0 major, 3 minor, all applied.
 - **Writing reviewer**: 30 (10 medium, 20 minor), nearly all applied.
 - **Story reviewer**: 3 medium (Dagny contradicting herself after `dagny_refused` plus `strike_joined`; "clause eleven" clashing with Act I's Clause Eleven, now clause four; Coster visiting after `coster_squeezed`, now a letter) and 10 low, all fixed. It also listed the canon in §2–§5g this branch changed; all updated.
 - **Systems reviewer**: 2 high, 5 medium, 7 low.
@@ -69,4 +69,5 @@ Median silver at week 96 is 28 over the band's top. The bot always takes the fir
   - The 10% supply mark-up after `pennies_by_count` shows only in street talk, not beside the decrees in force.
   - The chain pay stops silently when standing drops below 0 (the detail lines say so).
 - **Balance watch:** median silver at week 96 sits at the top of ARC §8.3's band, because the bot always guards the chain house.
+- **Notes from the second path audit:** if scene 52 never fires, the seats go vacant with a dispatch but no `seats_*` fact is set: 56 and Act III should treat none set as `seats_empty`. The chain-house pay held back below 0 has no dispatch of its own (the detail lines say so).
 - **Don't deploy act2-4 alone:** the retainer and several part C choices are paid off in act2-5 and Act III.

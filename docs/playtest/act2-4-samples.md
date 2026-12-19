@@ -380,7 +380,7 @@ Weeks 74–78.
   - "Good," Vorn says. She counts the silver onto Jory's desk. "The bank will send for you in the spring."
 - **No.** — Ostrander's −10, Lower Town +4.
   - "Then the bank will hire someone else," Vorn says.
-- **Give us until the spring.** — Guile check (difficulty 14). Success: no cost, and the bank asks again in the spring. Failure: Ostrander's −10 and Vorn −10, the same as saying no.
+- **Give us until the spring.** — Guile check (difficulty 14). Success: no cost, and the bank asks again in the spring. Failure: Ostrander's −10 and Vorn −10, and Vorn writes it down as a no.
   - Passed: "The spring, then," Vorn says. "The bank will ask again."
   - Failed: "The bank wants an answer now," Vorn says. "I'll write it down as a no."
 
@@ -400,7 +400,7 @@ Weeks 74–78.
   - "Good," Vorn says. She counts the silver onto Jory's desk. "The bank will send for you in the spring."
 - **No.** — Ostrander's −10, Lower Town +4.
   - "Then the bank will hire someone else," Vorn says.
-- **Give us until the spring.** — Guile check (difficulty 14). Success: no cost, and the bank asks again in the spring. Failure: Ostrander's −10 and Vorn −10, the same as saying no.
+- **Give us until the spring.** — Guile check (difficulty 14). Success: no cost, and the bank asks again in the spring. Failure: Ostrander's −10 and Vorn −10, and Vorn writes it down as a no.
   - Passed: "The spring, then," Vorn says. "The bank will ask again."
   - Failed: "The bank wants an answer now," Vorn says. "I'll write it down as a no."
 
@@ -420,7 +420,7 @@ Weeks 74–78.
   - "Good," Vorn says. She counts the silver onto Jory's desk. "The bank will send for you in the spring."
 - **No.** — Ostrander's −10, Lower Town +4.
   - "Then the bank will hire someone else," Vorn says.
-- **Give us until the spring.** — Guile check (difficulty 14). Success: no cost, and the bank asks again in the spring. Failure: Ostrander's −10 and Vorn −10, the same as saying no.
+- **Give us until the spring.** — Guile check (difficulty 14). Success: no cost, and the bank asks again in the spring. Failure: Ostrander's −10 and Vorn −10, and Vorn writes it down as a no.
   - Passed: "The spring, then," Vorn says. "The bank will ask again."
   - Failed: "The bank wants an answer now," Vorn says. "I'll write it down as a no."
 
@@ -440,7 +440,7 @@ Weeks 74–78.
   - "Good," Vorn says. She counts the silver onto Jory's desk. "The bank will send for you in the spring."
 - **No.** — Ostrander's −10, Lower Town +4.
   - "Then the bank will hire someone else," Vorn says.
-- **Give us until the spring.** — Guile check (difficulty 14). Success: no cost, and the bank asks again in the spring. Failure: Ostrander's −10 and Vorn −10, the same as saying no.
+- **Give us until the spring.** — Guile check (difficulty 14). Success: no cost, and the bank asks again in the spring. Failure: Ostrander's −10 and Vorn −10, and Vorn writes it down as a no.
   - Passed: "The spring, then," Vorn says. "The bank will ask again."
   - Failed: "The bank wants an answer now," Vorn says. "I'll write it down as a no."
 
