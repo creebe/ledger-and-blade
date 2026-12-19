@@ -2,7 +2,7 @@
 // position and spends Influence, Intel or silver to move factions' seats.
 // Seats live in state (docs/design/ARC.md M1): they can change hands, and only
 // holders with seats vote. In year two the summer vote is the Crown's Answer (./answer.ts).
-import { ANSWER_REPLACES, DECREE_BY_ID, DECREES, decreeEffects, HOLDER_ORDER, START_SEATS } from '../data/decrees';
+import { ANSWER_LASTS_UNTIL, ANSWER_REPLACES, DECREE_BY_ID, DECREES, decreeEffects, HOLDER_ORDER, START_SEATS } from '../data/decrees';
 import { FACTIONS } from '../data/factions';
 import { chance, pick, weighted } from '../core/rng';
 import type { AgendaItem, CouncilState, FactionId, GameState, SeatHolder, Stance } from '../core/types';
@@ -46,10 +46,27 @@ export function moveSeats(s: GameState, from: SeatHolder, to: SeatHolder, n: num
   return moved;
 }
 
-/** Whether a holder abstains on this decree: empty seats always, Ostrander's on the Crown's debt after the audit. */
+/**
+ * Whether a holder abstains on this decree: empty seats always; Ostrander's on the Crown's debt after the
+ * audit, and on everything once the Crown has stopped paying (its members walk out, act2-4) until its seats are given away.
+ */
 function abstains(s: GameState, h: SeatHolder, decreeId: string) {
   if (h === 'vacant') return true;
+  if (h === 'ostranders' && s.flags.answer_default) return true;
   return h === 'ostranders' && !!s.flags.seat_audit_passed && !!DECREE_BY_ID[decreeId]?.debt;
+}
+
+/**
+ * After the Crown stops paying, every other seat-holder leans one step against whatever Ostrander's backs
+ * on a new decree, while the Answer's effects last (ARC §1.1, default: "Ostrander's −10 with every faction
+ * that sits on the Council", built in act2-4 as Council positions, since the game has no standing between factions).
+ */
+export function againstTheBank(s: GameState, positions: AgendaItem['positions']): AgendaItem['positions'] {
+  const bank = positions.ostranders ?? 0;
+  if (!s.flags.answer_default || s.week > ANSWER_LASTS_UNTIL || !bank) return positions;
+  const out = { ...positions };
+  for (const f of Object.keys(FACTIONS) as FactionId[]) if (f !== 'ostranders') out[f] = clamp((out[f] ?? 0) - bank, -1, 1) as Stance;
+  return out;
 }
 
 /** How a holder votes on an agenda item: for, against, undecided (0), or abstaining. */
@@ -87,7 +104,7 @@ export type LobbyMethod = 'influence' | 'intel' | 'crowns';
 export function canLobby(s: GameState, item: AgendaItem, f: FactionId): string | undefined {
   if (!item.player) return 'Declare the guild’s position first';
   if (!seatsOf(s, f)) return `${FACTIONS[f].short} holds no Council seats`;
-  if (abstains(s, f, item.id)) return `${FACTIONS[f].short} doesn't vote on the Crown's debt since the audit`;
+  if (abstains(s, f, item.id)) return f === 'ostranders' && s.flags.answer_default ? "Ostrander's members have left the Council since the Crown stopped paying" : `${FACTIONS[f].short} doesn't vote on the Crown's debt since the audit`;
   if (item.positions[f] === item.player) return 'Already on your side';
   if (s.council.lobbied[f] === s.week) return `${FACTIONS[f].short} has already been lobbied this week`;
   return undefined;
@@ -140,13 +157,13 @@ function announce(s: GameState) {
     const audit = pool.find((d) => d.id === 'seat_audit');
     if (audit) {
       pool.splice(pool.indexOf(audit), 1);
-      agenda.push({ id: audit.id, base: { ...audit.positions }, positions: { ...audit.positions }, player: 0 });
+      agenda.push({ id: audit.id, base: againstTheBank(s, audit.positions), positions: againstTheBank(s, audit.positions), player: 0 });
     }
   }
   while (agenda.length < 2 && pool.length) {
     const d = weighted(s, pool.map((x) => ({ item: x, weight: x.weight(s) })));
     pool.splice(pool.indexOf(d), 1);
-    agenda.push({ id: d.id, base: { ...d.positions }, positions: { ...d.positions }, player: 0 });
+    agenda.push({ id: d.id, base: againstTheBank(s, d.positions), positions: againstTheBank(s, d.positions), player: 0 });
   }
   s.council.agenda = agenda;
   s.council.voteWeek = s.week + (VOTE_WEEK - ANNOUNCE_WEEK);
