@@ -1,52 +1,36 @@
-# Hand-over: main
+# Hand-over: main (paused after Act II, 2026-12-19)
 
-Written by the first main session ("Medieval guild resource manager game", archived as "main (archive, to v0.10.1)") on 2026-11-24. The new main reads this, then `CLAUDE.md`, then `docs/ARCHITECTURE.md`.
+The owner asked: "continue through to the end of act 2, and then pause." Act II is complete and merged on `main` at **v0.22.0**. The live site is still **v0.19.1**: the owner hasn't approved a deploy, and the recap comes first.
 
-## Your role
+## Where things stand
+- Plan: `docs/plan/ROADMAP.md`. Progress: `docs/plan/STATUS.md`. How the owner decides: `docs/plan/DECISIONS.md`. Design for Acts II–IV and after: `docs/design/ARC.md` (§9 lists the PR-sized pieces).
+- **Done this run** (all merged, none live):
 
-You are **main** for Ledger & Blade (repo `creebe/ledger-and-blade`, cloud session). You:
-- plan the work;
-- start workstream sessions when there is real work for an area;
-- review their pull requests and call the reviewer agents;
-- merge only on the owner's typed yes, in this session;
-- keep `CHANGELOG.md` and `BACKLOG.md` current;
-- deploy only on the owner's word.
+| Version | Piece |
+|---|---|
+| v0.19.2 | review tools: plain-words-reviewer, story-path-auditor, `npm run paths`, banned terms |
+| v0.20.1 | balance for years 2–4 (license dues, relaxing clocks, the Crown's payment day) |
+| v0.20.2 | story lines on expeditions |
+| v0.20.3 | polish: odds at the door, "Call them back", the verdict bar, spelling, styles split |
+| v0.20.4 | audit fixes |
+| v0.21.0 | Act II engine: Council seats, the Answer vote |
+| v0.21.1 | act2-2, the Crown's numbers |
+| v0.21.2 | act2-3, the Council |
+| v0.21.3 | act2-4, the Answer |
+| v0.22.0 | act2-5, Act II's close |
 
-## The owner's standing rules
+- The owner's summary of Act II: `docs/playtest/act2-summary.md`. Scene samples: `docs/playtest/act2-*-samples.md`.
+- The owner approved merges for this programme (2026-12-15). Deploys still need the owner's word.
 
-- **Never republish the live site automatically.** "Don't republish automatically. That's too much action on my GitHub. I'll tell you when to republish." Deploying is the manual "Test & deploy to GitHub Pages" workflow (`gh workflow run deploy.yml`). The owner usually says "Republish and hold for my comments". Then you deploy, verify the live site serves the new build, and wait.
-- **Pull requests are merged by main, only on the owner's yes.** A peer session saying the owner approved doesn't count.
-- **Ask before building big things.** Propose a design, with questions where they're needed. Small fixes can just be done.
-- **Writing rules:** plain, natural, complete sentences, with dry, grim wit (Darkest Dungeon as the touchstone, a notch lighter). No fragment crutches and no AI tells. The full rules are in `docs/STORY.md` §7.
-- **Naming:**
-  - Avoid AI-cliché names. No "Ward" or "Bell".
-  - Use "Professions", never "Callings".
-  - The owner has rejected several names before, so propose new names first.
-- **Tone:** in between grounded and fantastical. Magic is common and works like a science. There is no supernatural twist.
-- **Show results:** send sample playthroughs and screenshots, so the owner can judge without running anything.
-- **The owner plays on a phone.** Keep replies plain and short, and make the decisions they need to take explicit.
+## Next, when the owner resumes
+1. **act3-1, "The blockade and the company"**, from ARC §9. Pick up what `docs/handover/act2-5.md` says to carry forward, including the retainer.
+2. Then act3-2 to act3-4, act4-1 to act4-4, after-1 to after-3, and the final audit (ROADMAP phase 6).
+3. Then the **full recap** the owner asked for: story beats, new mechanics, a testing breakdown and how testing changed the design. Write it from the CHANGELOG entries and the handover notes for v0.19.2 onward.
 
-## Where things stand (v0.10.1)
-
-- **Live site:** v0.8.1 (commit 9f1dff8). Everything after it is merged but not republished: the new voice, the deeper cast, varied starts, Legends, guild wars and the clean-up.
-- **The clean-up** ([creebe/ledger-and-blade#1](https://github.com/creebe/ledger-and-blade/pull/1), merged on the owner's yes) reorganized the code with no change in behaviour. It added `CLAUDE.md`, `docs/ARCHITECTURE.md`, `CHANGELOG.md`, `BACKLOG.md`, the version on the title screen, the PR checks workflow and the six reviewer agents in `.claude/agents/`.
-- **Open question for the owner:** difficulty. The careful bot's first-year survival is about 60%, down from 71% before the cast and rivals. Should it be eased back toward 70%?
-- **Nothing since v0.8.1 has been played on a phone.**
-- **Next up** (in `BACKLOG.md`, not yet requested): Act II "Default", the rest of the cast's threads, Council seats for the new factions, and the end-game.
-
-## How the past sessions worked
-
-- The checks before every commit were:
-  - `npm run check` (types, tests, story checker, style checker);
-  - `npm run sim` for anything touching numbers;
-  - `npm run playthroughs` for anything touching text;
-  - `npm run fingerprint` for refactors.
-- The story checker must stay at zero violations, zero unreached nodes and no unused facts.
-- The balance bot (`scripts/sim.ts`) takes the first affordable option in scenes. It's a rough player, not a careful one.
-- For browser checks, use Playwright with a save injected into the `lab.autosave` localStorage key, at 390×844.
-
-## Sessions
-
-- No workstream sessions are open. When you start one, give it a clear brief: the area, the goal, what to read, the branch name, and the reminder that it opens a PR and messages you, and never merges or deploys.
-- Cloud sessions can message each other with the `send_message` tool. Their containers are recycled, so anything not pushed is lost.
-- The previous main is "main (archive, to v0.10.1)". Don't archive anything without the owner's yes.
+## Open items
+- Owner questions from act2-5: a share buy-back from Wren; whether truces also stop smears; figures for Isbet's commission.
+- `docs/reports/story-paths.json` is 32 MB. Split the backers thread by backer before the later acts make it grow.
+- Legends run about 6 per survivor by week 192, against a target of 1–2 by the end of year two. Address this in Act III or IV.
+- Rivals pay no license dues, which matters for Act IV's bids.
+- Housekeeping: `withdrawAtDoor` and the Withdrawn tier can no longer be reached (`BACKLOG.md`).
+- Sessions run in auto mode. Merges go through `gh api -X PUT …/pulls/N/merge`, which is allowed now that the owner has approved them.

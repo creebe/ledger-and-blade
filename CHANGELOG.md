@@ -2,6 +2,82 @@
 
 Newest first. Each entry says what changed for a player, why (quoting the owner's feedback where it came from playtesting), and what was and wasn't checked. The live site is https://creebe.github.io/ledger-and-blade/ and is only republished on the owner's word; each entry notes whether it is live.
 
+## v0.22.0 (2026-12-19): Act II's close
+
+**What changed for a player**
+- **Marta Steps Down** (year two, weeks 76–90). Marta retires to the coast and an heir runs Hobb & Daughters.
+  - **Isbet** keeps the bank's work. The guild can buy a 16-week truce from her for 2 Influence, or 3 if the guild wouldn't answer Marta's question or told Marta about Isbet's river offer.
+  - **Wren** drops the bank. Her firm stops lobbying the Council for Ostrander's, calms down and leaves the chain house. She offers a pact against whoever the bank hires next year. If the guild killed Isbet, Wren comes alone and the pact costs Influence.
+  - At open war, the scene is a report.
+  - Whoever runs the firm is now its leader in a guild war. Isbet killed while she runs it hands the firm to Wren; Wren killed closes it.
+- **Mayne Is Offered the Bank's Money** (weeks 84–94). The bank offers the Ninth a year's pay to march with its hired company. The guild can match it for 250 silver (a 24-week truce, and Mayne stops recruiting from the guild), talk Mayne into sitting out (a Guile check), or tell him to take it (Intel +3).
+- **Pask Counts the Bank's Ships** (minor). The bank has hired ships to close the river in the spring. The guild can buy her count for itself, or for Fenn's grain.
+- **Two Years** (weeks 95–96) sums up the act. It covers the vote, what led to it, each answer's aftermath, the sides for next year, and the bank's next move. It ends the scripted story for now.
+- **Other changes**
+  - The chain house pays 10 silver a week after a sale, down from 25.
+  - Isbet can sell the quarter share back while she runs the firm.
+  - Codex entries, *Marta's Wager*, the Hobbs door scene and the trip lines follow the succession.
+  - A scene truce holds from the week it is agreed.
+
+**Why.** It finishes ARC's Act II. It closes act2-3's and act2-4's open items: a line for every Act II outcome that only street talk read, Wren as a war leader, and `hobbs_isbet` on Marta's death. It also settles act2-4's watch item: median silver at week 96 was 4,028, over the 2,000–4,000 band.
+
+**What was checked**
+- **`npm run check`:** 339 tests, including `tests/act2-5.test.ts` with 28. Story checker: 0 violations, no unreached nodes, no unused facts. 0 banned terms.
+- **`npm run paths`:** 21 threads, 5,580 routes, 0 routes that end without closing, 0 unchecked names.
+- **Story-path auditor, all of Act II** and every Act I thread it reads (docs/reports/path-audit-act2.md):
+  - First pass: 0 critical, 6 major, 11 minor, 7 notes.
+  - Second pass: all 17 fixed; 7 new minor, all applied.
+  - **Open: 0 critical, 0 major, 0 minor, 8 notes.**
+- **Plain-words reviewer, all Act II text.** Pass 1: 2 major and 16 minor. Pass 2: 1 major and 10 minor. All applied.
+- **Writing reviewer:** 5 major and 16 minor, applied except invented commission rates for Isbet.
+- **Story reviewer:** 4 medium and 7 low, applied.
+- **Systems reviewer:** 4 medium, 2 low-medium and 5 low. Fixed:
+  - Mayne's truce had run to week 144 and always paid for itself; it is now 24 weeks.
+  - A scene truce didn't cancel that week's planned move.
+  - The Ninth recruited while on the guild's pay.
+  - A kill operation against a retired Marta stayed live.
+  - The share buy-back was lost after Marta retired.
+
+  Left as recorded: smears during a truce, and the one-kill end of Wren's firm.
+- **Balance reviewer:** no retuning needed. `ninth_bank`'s +0.2 aggression had no effect (the Ninth are at 1.0 by week 84), so it was removed with its text.
+- **Not run:** the UI reviewer. The only UI change is one condition on an existing line in `Answer.tsx`.
+- **Fingerprint changes.** Act II text from week 36 changed, and killing Marta now sets `hobbs_isbet`. Year-one survival is identical.
+
+**Live:** no. Nothing is deployed until the owner says so.
+
+## Balance (careful bot; main is v0.21.3)
+
+| | main | act2-5 | Target |
+|---|---|---|---|
+| Year 1 survival (`sim` 100 / `sim:arc` 1,000) | 74% / 68.7% | 74% / 68.7% | 65–75% |
+| Year 2 given year 1 | 91.0% | 90.8% | 88–94% |
+| Year 3 / 4 given the year before | 97.3 / 94.6% | 96.8 / 95.0% | 80–88 (needs Act III) / 88–94 |
+| **Median silver, week 96** | **4,028** | **3,972** | **2,000–4,000** |
+| Median silver, week 144 | 3,831 | 4,039 | 3,000–6,000 |
+| Clocks at week 71: Late payments (p90) / Leverage / Unrest / Coin Trust | 71 (78) / 61 / 58 / 37 | same | 55–75 (<95) / 40–65 / 40–65 / 35–55 |
+| Unrest p90 at weeks 26 / 48 / 71 / 96 | 57 / 78 / 64 / 59 | same | <100 |
+| Feud in year one (passive) | 31.7% | 31.7% | about a third |
+| War by week 96: passive / careful / provoking | 3.3 / 5.3 / 70.3% | 4.0 / 5.0 / 70.3% | rare / rare / usual |
+| **War by week 144** | **17.2%** | **18.4%** | **≤20%** |
+| Legends per game by week 96 | 1.00 | 0.98 | 1–2 |
+
+**Silver: the pay was wrong, not the band.**
+- With the sale forced, guarding the chain house ended year two at a median of 4,078, and declining it at 3,798.
+- At 25 a week the guard paid about 525 over the winter, three to five times any other answer's paid choice.
+- At a pay of 10 the median is inside the band.
+
+**War by week 144** is noise, according to the balance reviewer. Pairing games by seed, 113 gained a war and 101 lost one (z = 0.82). It sits close to the 20% cap on main too.
+
+## For act3-1
+These are listed in docs/handover/act2-5.md:
+- the retainer `bank_side`, which is owed back if the guild stands with the city;
+- `bank_undecided`;
+- `chain_guard`, which ended in week 96;
+- `chain_hobbs` together with `!hobbs_wren`;
+- Wren's pact and the Ninth's truce as pacts against the company;
+- Pask's two facts in M5;
+- Orme's wool convoy.
+
 ## v0.21.3 (2026-12-19): The Answer
 **v0.21.3: Act II, part C: what each answer to the bank costs.** *Not live.*
 
