@@ -148,6 +148,7 @@ export const FACTS = {
   // Act II, part B: the Council (act2-3; docs/design/ARC.md §1.7)
   seat_silver_lost: "The Fourteen's seat money was lost on the road, or never sent: the bank keeps its two Council seats.",
   fourteen_ferrers: "Backed Lord Ferrers: the Fourteen pay the bank each year to keep their castles instead of buying its seats.",
+  aske_plate_lapsed: "Took Lady Aske's silver job and never sent anyone: the bank's assessors listed the silver.",
   fourteen_out: "Stayed out of the Fourteen's quarrel over the bank's seats.",
   strike_out: "Stayed out of the porters' strike when Dagny asked the guild onto the picket.",
   gallery_porters: "At the vote on the Crown's Answer, Dagny's porters filled the gallery: the Lower Town voted the guild's way.",
@@ -155,6 +156,19 @@ export const FACTS = {
   aske_spoke: "At the vote on the Crown's Answer, Lady Aske spoke for the families: the Fourteen voted the guild's way.",
   vorn_words_read: "At the vote on the Crown's Answer, the guild read what Vorn said about the next treaty into the record: Ostrander's seats didn't vote.",
   aldermen_paid: "At the vote on the Crown's Answer, the guild paid the lender's aldermen 300 silver to vote its way.",
+  // Act II, part C: the Answer (act2-4; docs/design/ARC.md §1.8)
+  chain_guard: "Guards the chain house for the bank after the sale, at 25 silver a week through the winter.",
+  chain_hobbs: "Sent Vorn to Hobb & Daughters to guard the chain house after the sale.",
+  aske_castle_held: "Held Lady Aske's castle against the bank's assessors after the sale.",
+  aske_castle_lost: "Lady Aske's castle was lost to the bank.",
+  aske_evicted: "The guild helped the bank's assessors put Lady Aske out of her castle.",
+  oda_seat: "Saint Oda's took one of the Treasury's Council seats after the household tax passed.",
+  oda_defiant: "Sister Brune took the Council seat and preached against the household tax anyway.",
+  oda_refused: "Saint Oda's refused the Treasury's Council seat on the guild's advice.",
+  collectors_guarded: "Guarded the Treasury's tax collectors on Tallow Street.",
+  hall_shelter: 'Sheltered families who lost their beds to the tax collectors in the hall.',
+  levy_out: 'Stayed out when the tax collectors met a crowd on Tallow Street.',
+  chain_declined: "Turned down Vorn's offer to guard the chain house after the sale.",
 } as const;
 
 /**
@@ -196,6 +210,8 @@ export const EXCLUSIVE_FACTS: FactId[][] = [
   ['aske_plate_saved', 'aske_plate_lost'],
   ['aske_plate_saved', 'aske_betrayed'],
   ['aske_plate_lost', 'aske_betrayed'],
+  ['aske_plate_saved', 'aske_plate_lapsed'],
+  ['aske_plate_lapsed', 'aske_betrayed'],
   ['vets_books', 'vets_share', 'vets_shut'],
   ['vets_pensions_skipped', 'vets_pensions_paid', 'vets_pensions_lost'],
   ['vets_comrade_hired', 'vets_debt_paid', 'vets_turned_away', 'vets_comrade_ninth'],
@@ -223,6 +239,12 @@ export const EXCLUSIVE_FACTS: FactId[][] = [
   ['seats_bought', 'seat_silver_lost'],
   ['seats_bought', 'fourteen_ferrers'],
   ['seat_silver_lost', 'fourteen_ferrers', 'fourteen_out'],
+  ['chain_guard', 'chain_hobbs', 'chain_declined'],
+  ['aske_castle_held', 'aske_castle_lost'],
+  ['oda_seat', 'oda_refused'],
+  ['oda_defiant', 'oda_refused'],
+  ['collectors_guarded', 'hall_shelter', 'levy_out'],
+  ['aske_castle_held', 'aske_evicted'],
   ['gallery_porters', 'brune_spoke', 'aske_spoke', 'vorn_words_read', 'aldermen_paid'],
 ];
 

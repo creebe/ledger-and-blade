@@ -5,6 +5,7 @@ import { CAST_RANDOM, CAST_STORY } from './cast';
 import { BACKER_STORY } from './backer-scenes';
 import { ACT2_STORY } from './act2-scenes';
 import { ACT2_COUNCIL_STORY } from './act2-council';
+import { ACT2_ANSWER_STORY } from './act2-answer';
 import { rosterCap } from '../economy/buildings';
 
 type Txt = string | ((s: GameState, m?: Member) => string);
@@ -543,7 +544,7 @@ const CORE_STORY: EventDef[] = [
 ];
 
 /** Every story beat (Act I, the backers, Act II). Beats whose window closes first are checked first, since only one fires a week. */
-export const STORY_EVENTS: EventDef[] = [...CORE_STORY, ...CAST_STORY, ...BACKER_STORY, ...ACT2_STORY, ...ACT2_COUNCIL_STORY].sort((a, b) => (a.window?.[1] ?? 0) - (b.window?.[1] ?? 0));
+export const STORY_EVENTS: EventDef[] = [...CORE_STORY, ...CAST_STORY, ...BACKER_STORY, ...ACT2_STORY, ...ACT2_COUNCIL_STORY, ...ACT2_ANSWER_STORY].sort((a, b) => (a.window?.[1] ?? 0) - (b.window?.[1] ?? 0));
 
 function summonsChoices(s: GameState): EventChoice[] {
   const c: (EventChoice | false)[] = [

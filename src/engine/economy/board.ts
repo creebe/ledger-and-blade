@@ -6,7 +6,7 @@ import type { Contract, FactionId, GameState, MaterialId, RivalId } from '../cor
 import { addDispatch, clamp } from '../core/util';
 import { REWARD_SCALE } from '../core/tuning';
 import { season } from '../core/calendar';
-import { applyContractEffect } from '../core/effects';
+import { applyContractEffect, earn } from '../core/effects';
 import { applyStoryOutcome } from '../story/outcomes';
 import type { ContractExpedition, ExpLength, SiteId } from '../expeditions/types';
 import { MONSTERS, SITES } from '../expeditions/data/content';
@@ -157,6 +157,10 @@ export function refreshBoard(state: GameState) {
     const t = TEMPLATE_BY_ID[c.templateId];
     for (const f of t?.expireFlags ?? []) state.flags[f] = true;
     applyStoryOutcome(state, t, false, lines);
+    if (t?.expireRefund && !(t.expireRefund.unlessFlag && state.flags[t.expireRefund.unlessFlag])) {
+      earn(state, 'Refunds', t.expireRefund.crowns);
+      lines.push(`The guild's ${t.expireRefund.crowns} silver is returned.`);
+    }
     if (t?.expire) addDispatch(state, 'story', t.expire.title, [t.expire.text, ...lines]);
     else addDispatch(state, 'story', `"${c.title}" was left undone`, lines);
   }

@@ -1,4 +1,5 @@
 import { activeMods, clockRest, modProduct, modSum } from '../data/decrees';
+import { answerAftermath } from '../politics/aftermath';
 import { councilNewWeek, weeklyCouncil } from '../politics/council';
 import { discoverLore, weeklyCrier, weeklyJory } from '../story/codex';
 import { denIntel, level, licenseDues, trainCost, trainWeeks, upkeep, weeklyWorkshop } from '../economy/buildings';
@@ -350,6 +351,8 @@ function economyPhase(s: GameState) {
     }
   }
   s.loans = s.loans.filter((l) => l.principal > 0.5);
+  // pay and costs from Act II part C's choices (the chain house, the pennies)
+  answerAftermath(s);
 
   // pay or fail to pay
   if (s.crowns < 0) {

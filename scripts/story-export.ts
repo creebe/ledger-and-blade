@@ -484,7 +484,7 @@ function sceneChoices(ctx: Ctx, n: ts.Node | undefined, prefix: string): Choice[
   });
 }
 
-const SCENE_FILES = ['src/engine/data/events.ts', 'src/engine/data/cast.ts', 'src/engine/data/field.ts', 'src/engine/data/backer-scenes.ts', 'src/engine/data/act2-scenes.ts', 'src/engine/data/act2-council.ts'];
+const SCENE_FILES = ['src/engine/data/events.ts', 'src/engine/data/cast.ts', 'src/engine/data/field.ts', 'src/engine/data/backer-scenes.ts', 'src/engine/data/act2-scenes.ts', 'src/engine/data/act2-council.ts', 'src/engine/data/act2-answer.ts'];
 
 function buildScene(def: EventDef, kind: Scene['kind']): Scene {
   for (const f of SCENE_FILES) {
@@ -715,6 +715,7 @@ const THREADS: Thread[] = [
   { id: 'backers', name: 'The backers', who: 'Gil Hendry and Tobin Moss, Matthias Orme, Nan Tolley, Mirela Dask and Amos Kettering', blurb: 'Whoever paid for the guild license: three or four beats in the first half year, only for that start. See the story bible, section 5e.' },
   { id: 'act2', name: "Act II: the Crown's numbers", who: 'Lord Treasurer Fenn, Factor Vorn, Marta Hobb', blurb: "Year one's second half: the Crown can't pay next year, the bank calls in what it is owed, and Marta asks who should run her firm. See the story bible, section 5f." },
   { id: 'council', name: 'Act II: the Council', who: 'Lady Aske or Lord Ferrers, Coster, Dagny Fell, Lord Treasurer Fenn', blurb: "Year two's spring and summer: the Fourteen split over the bank's seats, Coster sells the lender's votes, the porters stop work, Fenn asks for the guild's advice, and the Council votes on the Crown's Answer. See the story bible, section 5g." },
+  { id: 'answer', name: 'Act II: the Answer', who: 'Factor Vorn, Lady Aske, Sister Brune, Dagny Fell, Master Assayer Plaice, the lender, Lord Treasurer Fenn', blurb: "Year two's autumn and winter: two scenes for whichever answer the Council gave the bank. The sale (the chain house, Aske's castle), the household tax (a seat for Saint Oda's, the collectors on Tallow Street), thinner pennies (Plaice's test, the lender's scales) or stopping payment (the bank's notice, the empty seats). See the story bible, section 5h." },
   { id: 'hall', name: 'The hall', who: 'Jory Abbot and the members', blurb: 'The guild\'s own people: Jory, the dead, wages, Legends.' },
   { id: 'world', name: 'Varrow at large', who: 'No fixed character', blurb: 'Random world events that can fire any week.' },
   { id: 'road', name: 'On the road', who: 'The squad in the yard', blurb: 'Door scenes: news brought to the yard on Tallow Street as a squad sets out for a distant site. The choice is the last order the squad gets before it leaves.' },
@@ -737,6 +738,7 @@ const THREAD_OF: Record<string, string> = {
   vets_muster: 'backers', orme_votes: 'backers', coop_fund: 'backers', college_penny: 'backers',
   fenn_numbers: 'act2', vorn_treaty: 'act2', marta_succession: 'act2',
   fourteen_split: 'council', coster_votes: 'council', dagny_strike: 'council', fenn_choice: 'council', answer_vote: 'council',
+  chain_house_sold: 'answer', aske_foreclosure: 'answer', almoner_seat: 'answer', levy_riot: 'answer', plaice_penny: 'answer', scales_fight: 'answer', notice_of_collection: 'answer', seats_walk: 'answer',
   jory_page: 'hall', legend_named: 'hall', brawl: 'hall', raise: 'hall', homesick: 'hall', nightmares: 'hall', volunteer: 'hall',
 };
 
@@ -766,7 +768,7 @@ function sceneRef(id: string) {
 }
 
 // generic content
-const CONTRACTS = [...collectItems('src/engine/data/contracts.ts', () => 'contracts'), ...collectItems('src/engine/data/contracts-sites.ts', () => 'contracts'), ...collectItems('src/engine/data/backer-scenes.ts', (_id, _o, top) => (top === 'BACKER_CONTRACTS' ? 'contracts' : undefined)), ...collectItems('src/engine/data/act2-scenes.ts', (_id, _o, top) => (top === 'ACT2_CONTRACTS' ? 'contracts' : undefined)), ...collectItems('src/engine/data/act2-council.ts', (_id, _o, top) => (top === 'ACT2_COUNCIL_CONTRACTS' ? 'contracts' : undefined))];
+const CONTRACTS = [...collectItems('src/engine/data/contracts.ts', () => 'contracts'), ...collectItems('src/engine/data/contracts-sites.ts', () => 'contracts'), ...collectItems('src/engine/data/backer-scenes.ts', (_id, _o, top) => (top === 'BACKER_CONTRACTS' ? 'contracts' : undefined)), ...collectItems('src/engine/data/act2-scenes.ts', (_id, _o, top) => (top === 'ACT2_CONTRACTS' ? 'contracts' : undefined)), ...collectItems('src/engine/data/act2-council.ts', (_id, _o, top) => (top === 'ACT2_COUNCIL_CONTRACTS' ? 'contracts' : undefined)), ...collectItems('src/engine/data/act2-answer.ts', (_id, _o, top) => (top === 'ACT2_ANSWER_CONTRACTS' ? 'contracts' : undefined))];
 const CODEX = collectItems('src/engine/data/codex.ts', (_id, _o, top) => (top === 'CODEX' ? 'codex' : top === 'CRIER' ? 'crier' : top === 'JORY' ? 'jory' : undefined));
 const DATES = collectItems('src/engine/data/dates.ts', (_id, _o, top) => (top === 'DATES' ? 'dates' : undefined));
 const TUTORIAL = collectItems('src/engine/data/tutorial.ts', () => 'tutorial');

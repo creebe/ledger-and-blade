@@ -7,6 +7,7 @@ import { SITE_CONTRACTS } from './contracts-sites';
 import { BACKER_CONTRACTS } from './backer-scenes';
 import { ACT2_CONTRACTS } from './act2-scenes';
 import { ACT2_COUNCIL_CONTRACTS } from './act2-council';
+import { ACT2_ANSWER_CONTRACTS } from './act2-answer';
 
 export interface ContractTemplate {
   id: string;
@@ -40,6 +41,8 @@ export interface ContractTemplate {
   successStory?: StoryOutcome;
   failStory?: StoryOutcome;
   expire?: { title: string; text: string };
+  /** silver handed back when the job lapses unsent: the guild's stake, unless the fact says it put none in */
+  expireRefund?: { crowns: number; unlessFlag?: FactId };
   // where the expedition goes, how far and what for. Unset parts come from the region and threat
   expedition?: Partial<ContractExpedition>;
   /** posted only once the site's boss is beaten: the work in its room afterwards */
@@ -223,6 +226,7 @@ export const CONTRACT_TEMPLATES: ContractTemplate[] = [
   ...BACKER_CONTRACTS,
   ...ACT2_CONTRACTS,
   ...ACT2_COUNCIL_CONTRACTS,
+  ...ACT2_ANSWER_CONTRACTS,
   {
     id: 'wolf_cull',
     type: 'Hunt',
@@ -814,7 +818,7 @@ export const CONTRACT_TEMPLATES: ContractTemplate[] = [
     shady: true,
     successFlag: 'aske_plate_saved',
     failFlag: 'aske_plate_lost',
-    expireFlags: ['aske_plate_lost'],
+    expireFlags: ['aske_plate_lost', 'aske_plate_lapsed'],
     expire: { title: 'The assessors reached Aske first', text: "You sent no one for the silver. The bank's assessors listed all of it, and Lady Aske signed the inventory herself." },
   },
   // ---- Operations against rivals (see war.ts). Titles, threat and pay are set when planned. ----

@@ -52,7 +52,7 @@ const fourteenChoices = (s: GameState): EventChoice[] => {
         }
       : {
           label: "We'll put in 300 silver and carry the money.",
-          detail: `−300 silver. ${SEAT_JOB} If the job fails or lapses, the guild's 300 silver is gone. ${SEATS_DO}`,
+          detail: `−300 silver. ${SEAT_JOB} If the squad fails, the guild's 300 silver is lost on the road. If no squad goes before the job lapses, the 300 silver is returned. ${SEATS_DO}`,
           requires: { crowns: 300 },
           effects: { crowns: -300, unlockContract: 'seat_silver' },
           resultText: '"Wonderful," Lady Aske says. "I\'ll have the families\' purse ready at Aske."',
@@ -100,7 +100,9 @@ const FOURTEEN_SPLIT: EventDef = {
           '"The families meet next week to decide what to do with the last of their money. Lord Simon Ferrers leads the families who would rather pay the bank than lose their land. He wants to pay the bank each year to leave our castles alone. I want the seats. I would like the guild to speak for me at the meeting."',
           s.flags.aske_plate_saved
             ? '"Your people got my family\'s silver out before the assessors came. It is still under straw in a barn on Drover\'s Road, and it will pay for the seats. I need your people to carry it to Ostrander\'s office on Quay Street."'
-            : s.flags.aske_plate_lost
+            : s.flags.aske_plate_lapsed
+              ? '"You never sent anyone for my family\'s silver last year, so the bank\'s assessors listed it and I can\'t sell it. The seats cost more than the families can find. I\'m told 300 silver from the guild would make up the difference, if your people also carried the money to Quay Street."'
+              : s.flags.aske_plate_lost
               ? '"My family\'s silver has been gone since last year, so the seats cost more than the families can find. I\'m told 300 silver from the guild would make up the difference, if your people also carried the money to Quay Street."'
               : '"The bank\'s assessors listed my family\'s silver last year, so I can\'t sell it. The seats cost more than the families can find. I\'m told 300 silver from the guild would make up the difference, if your people also carried the money to Quay Street."',
         ),
@@ -159,10 +161,10 @@ const costerChoices = (s: GameState): EventChoice[] => {
     {
       label: 'Leave it.',
       detail: orme
-        ? "No cost. Orme's promise still holds: the lender's two seats vote for whatever answer the guild backs, except putting less silver in the penny."
+        ? "Coster keeps working the aldermen for the bank. On the Crown's Answer the lender's two seats vote to sell until the guild lobbies them once (twice to stop paying the bank). Orme's promise still covers everything except putting less silver in the penny."
         : `No cost. The lender's two seats vote to sell what the Crown owns, and lobbying can't move them.${closesText(s, { coster_left: true })}`,
       effects: { flag: 'coster_left' },
-      resultText: orme ? '"Then Coster can explain to the bank why the votes went elsewhere," Orme says.' : 'Jory files the proof with the guild\'s papers.',
+      resultText: orme ? '"Then Coster will keep telling the aldermen to sell," Orme says. "I\'ll bring them round, but you will have to argue for it at the Council."' : 'Jory files the proof with the guild\'s papers.',
     },
   ].filter(Boolean) as EventChoice[];
 };
@@ -304,15 +306,15 @@ const fennChoiceChoices = (s: GameState): EventChoice[] => {
       // with a seat at the Treasury's table, one lobby step already moves the Treasury: hearing the guild out adds nothing
       !s.flags.fenn_ally && {
         label: 'Hear us out first.',
-        detail: "−4 Influence. Fenn listens: moving the Treasury's three seats to the guild's answer at the Council takes two lobby steps instead of three.",
+        detail: `−4 Influence. Fenn listens: moving the Treasury's three seats to the guild's answer at the Council takes two lobby steps instead of three. Until then they vote to ${ANSWER_WORDS[lean]}.`,
         requires: { influence: 4 },
-        effects: { influence: -4, flag: 'fenn_heard' },
+        effects: { influence: -4, flag: 'fenn_heard', freezeLean: true },
         resultText: '"I\'ll listen," Fenn says. "I can\'t promise more than that."',
       },
       {
         label: 'Understood.',
-        detail: `No cost. As things stand, the Treasury's three seats would vote to ${ANSWER_WORDS[lean]}. Fenn decides when the Crown's Answer is posted in week 67. Moving them at the Council takes ${s.flags.fenn_ally ? 'one lobby step, because the guild has a seat at the Treasury\'s table' : 'three lobby steps'}.`,
-        effects: { flag: 'advice_none' },
+        detail: `No cost. Fenn's mind is made up: the Treasury's three seats vote to ${ANSWER_WORDS[lean]} on the Crown's Answer unless the guild lobbies them. Moving them at the Council takes ${s.flags.fenn_ally ? 'one lobby step, because the guild has a seat at the Treasury\'s table' : 'three lobby steps'}.`,
+        effects: { flag: 'advice_none', freezeLean: true },
         resultText: '"Thank you for hearing me out," Fenn says.',
       },
     ].filter(Boolean) as EventChoice[];
@@ -347,8 +349,8 @@ const fennChoiceChoices = (s: GameState): EventChoice[] => {
     },
     {
       label: "That's the Crown's decision.",
-      detail: `No cost. Fenn decides when the Crown's Answer is posted in week 67. As things stand, the Treasury's three seats would vote to ${ANSWER_WORDS[lean]}.`,
-      effects: { flag: 'advice_none' },
+      detail: `No cost. Fenn decides now: the Treasury's three seats vote to ${ANSWER_WORDS[lean]} on the Crown's Answer unless the guild lobbies them.`,
+      effects: { flag: 'advice_none', freezeLean: true },
       resultText: '"Very well. I\'ll decide it myself," Fenn says.',
     },
   ];
@@ -374,7 +376,7 @@ const FENN_CHOICE: EventDef = {
       `"As things are, I would ${ANSWER_WORDS[lean]}. ${leanReason(s)}"`,
       trusted
         ? '"The guild has done more for the Crown this year than anyone. If you tell me what the Treasury should vote for, it will vote for it."'
-        : '"Unless things change before the Answer is posted, that is how the Treasury will vote. If the guild wants it to vote another way, the Council is the place to argue."',
+        : '"That is how the Treasury will vote. If the guild wants it to vote another way, the Council is the place to argue."',
     );
   },
   choices: fennChoiceChoices,
@@ -530,6 +532,8 @@ export const ACT2_COUNCIL_CONTRACTS: ContractTemplate[] = [
     successFlag: 'seats_bought',
     failFlag: 'seat_silver_lost',
     expireFlags: ['seat_silver_lost'],
-    expire: { title: 'The seat money stayed on Drover\'s Road', text: "No squad carried the families' money to Quay Street. Ostrander's keeps its two Council seats. Any silver the guild put in is lost." },
+    expire: { title: 'The seat money stayed on Drover\'s Road', text: "No squad carried the families' money to Quay Street. Ostrander's keeps its two Council seats." },
+    // a lapse sent nobody, so the guild's 300 comes back (act2-4); a failed trip loses it on the road
+    expireRefund: { crowns: 300, unlessFlag: 'aske_plate_saved' },
   },
 ];

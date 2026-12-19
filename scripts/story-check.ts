@@ -7,6 +7,8 @@ import { STORY_EVENTS } from '../src/engine/data/events';
 import { CODEX, CODEX_BY_ID } from '../src/engine/data/codex';
 import { advanceWeek, canChoose, canLobbyAnswer, declareAnswer, dispatchExpedition, lobby, lobbyAnswer, newGame, setPosition, planBlocked, seatedFactions, suggestPlan, type GameState } from '../src/engine';
 import { botTurn, resolvePending } from './sim';
+import { fixtureAfterAnswer } from './fixtures';
+import { ANSWER_IDS } from '../src/engine/data/decrees';
 
 const BAD_TEXT = /undefined|NaN|\[object |\{\w+\}|\$\{|null\b/;
 
@@ -343,6 +345,92 @@ export function seededBases(): GameState[] {
   return [a, b, c, d, e, f, g, h];
 }
 
+/**
+ * Week-73 starting states for exploring Act II part C (act2-4; docs/design/ARC.md §9): the fixture for
+ * each answer, the Council having just voted, with the Act I and Act II facts that part C's scenes read
+ * drawn at random per copy (each group's facts kept consistent with one another), so every version of
+ * every scene is read. `per` copies for each answer. Deterministic.
+ */
+export function answerBases(per = 10): GameState[] {
+  const out: GameState[] = [];
+  for (const a of ANSWER_IDS) {
+    for (let i = 0; i < per; i++) {
+      const s = fixtureAfterAnswer(a);
+      const r = rng(0xa2c4 + i * 7919 + a.charCodeAt(0) * 131);
+      const one = <T,>(xs: T[]): T => xs[Math.floor(r() * xs.length)];
+      const clear = (...fs: FactId[]) => fs.forEach((f) => delete s.flags[f]);
+      const mine = new Set<FactId>();
+      const set = (...fs: FactId[]) => fs.forEach((f) => ((s.flags[f] = true), mine.add(f)));
+      s.start.backer = one(['veterans', 'merchant', 'coop', 'college']);
+      // Vorn: the promise kept or broken, her words read at the vote, the first call refused
+      clear('vorn_silence', 'treaty_exposed', 'vorn_refused', 'vorn_carry', 'vorn_declined', 'vorn_promise_broken', 'first_call_refused', 'vorn_words_read', 'gallery_porters', 'brune_spoke', 'aske_spoke', 'aldermen_paid');
+      const v = one(['kept', 'broken', 'words', 'first_call', 'declined', 'silence']);
+      if (v === 'kept') set('vorn_carry');
+      if (v === 'broken') set('vorn_carry', 'vorn_promise_broken');
+      if (v === 'words') set('vorn_slip', 'vorn_refused', 'vorn_words_read');
+      if (v === 'first_call') set('bank_paid_loan', 'vorn_declined', 'first_call_refused');
+      if (v === 'declined') set('vorn_declined');
+      if (v === 'silence') set('vorn_slip', 'vorn_silence');
+      // the Fourteen: Aske's plate in Act I and the seat money in scene 38
+      clear('met_fourteen', 'aske_plate_saved', 'aske_plate_lost', 'aske_plate_lapsed', 'aske_betrayed', 'seats_bought', 'seat_silver_lost', 'fourteen_ferrers', 'fourteen_out');
+      delete s.eventWeeks.fourteen_split;
+      const f = one(['none', 'saved_bought', 'saved_ferrers', 'lost_out', 'lapsed_lost', 'betrayed_ferrers', 'betrayed_out', 'lost_ferrers', 'saved_out']);
+      if (f !== 'none') {
+        set('met_fourteen');
+        s.eventWeeks.fourteen_split = 55;
+        if (f.startsWith('saved')) set('aske_plate_saved');
+        if (f.startsWith('lost')) set('aske_plate_lost');
+        if (f.startsWith('lapsed')) set('aske_plate_lost', 'aske_plate_lapsed');
+        if (f.startsWith('betrayed')) set('aske_betrayed');
+        if (f.endsWith('ferrers')) set('fourteen_ferrers');
+        if (f.endsWith('_out')) set('fourteen_out');
+        if (f === 'lapsed_lost') set('seat_silver_lost');
+        if (f === 'saved_bought' || f === 'saved_out') {
+          set('seats_bought');
+          const n = Math.min(2, s.council.seats.ostranders ?? 0);
+          if (n) {
+            s.council.seats.ostranders = (s.council.seats.ostranders ?? 0) - n;
+            if (!s.council.seats.ostranders) delete s.council.seats.ostranders;
+            s.council.seats.fourteen = n;
+          }
+        }
+      }
+      // Saint Oda's and the salts
+      clear('met_oda', 'salts_delivered', 'salts_failed');
+      if (r() < 0.75) set('met_oda', r() < 0.5 ? 'salts_delivered' : 'salts_failed');
+      // Dagny and the strike
+      clear('met_dagny', 'dagny_friend', 'dagny_contact', 'dagny_refused', 'strike_joined', 'strike_broken', 'strike_out');
+      if (r() < 0.85) {
+        set('met_dagny');
+        set(r() < 0.3 ? 'dagny_friend' : 'dagny_contact');
+        set(one(['strike_joined', 'strike_broken', 'strike_out', 'strike_out']));
+      }
+      // the Assay Office, Plaice and Mirela's figures
+      clear('assay_active', 'penny_proof', 'penny_sold_fenn');
+      s.rivals.assay.active = r() < 0.75;
+      if (s.rivals.assay.active) set('assay_active');
+      s.npcs.plaice.status = r() < 0.2 ? 'dead' : 'alive';
+      if (r() < 0.3) set('penny_proof');
+      // Coster and the lender's votes
+      clear('coster_ruined', 'coster_owned', 'coster_left', 'coster_exposed', 'orme_votes_bought');
+      const c = one(['alive', 'ruined', 'owned', 'left', 'exposed']);
+      s.npcs.coster.status = c === 'ruined' || c === 'exposed' ? 'gone' : 'alive';
+      if (c !== 'alive') set(`coster_${c}` as FactId);
+      // the Hobbs
+      s.rivals.hobbs.active = r() < 0.8;
+      s.npcs.isbet.status = r() < 0.15 ? 'dead' : 'alive';
+      // the clocks and the guild's purse, so the riot and the costs come out both ways
+      s.clocks.unrest = Math.round(45 + r() * 35);
+      s.influence = Math.floor(r() * 9);
+      s.supplies = Math.max(s.supplies, Math.floor(30 + r() * 90));
+      // a fact the fixture's own game set that contradicts one drawn here gives way to it
+      for (const group of EXCLUSIVE_FACTS) if (group.filter((x) => s.flags[x]).length > 1) for (const x of group) if (!mine.has(x)) delete s.flags[x];
+      out.push(s);
+    }
+  }
+  return out;
+}
+
 /** The first week of Act II's beats: they are judged by the games that start from week-26 bases. */
 export const ACT2_FROM = 27;
 
@@ -351,8 +439,8 @@ export const ACT2_FROM = 27;
  * the week-26 bases (Act II). Beats that open in week 27 or later take the late run's numbers;
  * facts, nodes and choices are the union of both.
  */
-export function mergeReports(early: StoryReport, late: StoryReport): StoryReport {
-  const lateBeat = (id: string) => (STORY_EVENTS.find((e) => e.id === id)?.window?.[0] ?? 1) >= ACT2_FROM;
+export function mergeReports(early: StoryReport, late: StoryReport, from = ACT2_FROM): StoryReport {
+  const lateBeat = (id: string) => (STORY_EVENTS.find((e) => e.id === id)?.window?.[0] ?? 1) >= from;
   const r: StoryReport = {
     ...early,
     runs: early.runs,
@@ -389,10 +477,16 @@ export function mergeReports(early: StoryReport, late: StoryReport): StoryReport
 /** Act II games run from the week-26 bases through the vote on the Crown's Answer at the end of week 72. */
 export const ACT2_WEEKS = 47;
 
-export function exploreAll(runs = 400, weeks = 30, lateRuns = 300, lateWeeks = ACT2_WEEKS): { early: StoryReport; late: StoryReport; all: StoryReport } {
+/** Act II part C's beats (from week 73) are judged by the games that start from the week-73 answer bases. */
+export const PART_C_FROM = 73;
+/** Part C games run from the week-73 bases to the end of year two. */
+export const PART_C_WEEKS = 24;
+
+export function exploreAll(runs = 400, weeks = 30, lateRuns = 300, lateWeeks = ACT2_WEEKS, partCRuns = 240): { early: StoryReport; late: StoryReport; partC: StoryReport; all: StoryReport } {
   const early = exploreStory(runs, weeks);
   const late = exploreStory(lateRuns, lateWeeks, { bases: [...weekBases(5), ...seededBases()] });
-  return { early, late, all: mergeReports(early, late) };
+  const partC = exploreStory(partCRuns, PART_C_WEEKS, { bases: answerBases() });
+  return { early, late, partC, all: mergeReports(mergeReports(early, late), partC, PART_C_FROM) };
 }
 
 const median = (xs: number[]) => (xs.length ? [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)] : NaN);

@@ -52,6 +52,10 @@ None found.
 | coster_votes | 56–62 | 97% | 56 / 57 / 62 | 0 |
 | dagny_strike | 58–64 | 87% | 58 / 59 / 64 | 0 |
 | fenn_choice | 62–66 | 100% | 62 / 63 / 66 | 0 |
+| chain_house_sold | 74–80 | 25% | 74 / 75 / 78 | 0 |
+| almoner_seat | 74–80 | 20% | 74 / 75 / 80 | 0 |
+| aske_foreclosure | 80–90 | 18% | 80 / 81 / 85 | 0 |
+| levy_riot | 80–90 | 25% | 80 / 81 / 86 | 0 |
 
 ## The Crown's silver: how it resolved
 
@@ -134,6 +138,10 @@ Every conversation node in every story beat was reached.
 - **college_penny/root**: Keep the proof (16) · Sell the proof to Fenn so it stays quiet (23)
 - **orme_votes/root**: Done. (15) · No. (22)
 - **vets_muster/root**: Tell them to stay home (20) · Ask them to be ready (30)
+- **chain_house_sold/root**: We'll guard the chain house. (21) · Ask Hobb & Daughters. (14) · No. (25)
+- **aske_foreclosure/root**: We'll help you leave with what you can carry. (8) · We'll help you hold it. (13) · Continue (6) · We'll help the assessors. (15)
+- **almoner_seat/root**: Take the seat and preach against the tax anyway. (19) · Refuse it. (13) · Take the seat. (16)
+- **levy_riot/root**: Stay out. (19) · Guard the collectors. (29) · Shelter the families in the hall. (8) · Continue (4)
 
 ## Facts
 
@@ -249,10 +257,10 @@ Every conversation node in every story beat was reached.
 | vorn_carry | 8% | Promised Vorn to argue for the sale at the Council. |
 | vorn_promise_broken | 9% | Promised Vorn the sale, then backed another answer. |
 | answer_sell | 21% | The Council answered the bank: sell what the Crown still owns. |
-| answer_tax | 9% | The Council answered the bank: tax every household in Varrow. |
-| answer_debase | 11% | The Council answered the bank: put less silver in the penny. |
+| answer_tax | 7% | The Council answered the bank: tax every household in Varrow. |
+| answer_debase | 12% | The Council answered the bank: put less silver in the penny. |
 | answer_default | 7% | The Council answered the bank: the Crown stops paying. |
-| answer_guild_won | 28% | The answer the guild declared won the vote. |
+| answer_guild_won | 27% | The answer the guild declared won the vote. |
 | answer_guild_lost | 20% | The answer the guild declared lost the vote. |
 | count_failed | 1% | Failed or let lapse the Treasury's count of the Crown's stores. |
 | fenn_q_lean | 10% | Asked Fenn which answer to the bank he leans toward. |
@@ -273,13 +281,26 @@ Every conversation node in every story beat was reached.
 | first_call_refused | 6% | Refused the bank's first call on the guild's time after the bank paid 200 silver of the loan for it. |
 | seat_silver_lost | 5% | The Fourteen's seat money was lost on the road, or never sent: the bank keeps its two Council seats. |
 | fourteen_ferrers | 18% | Backed Lord Ferrers: the Fourteen pay the bank each year to keep their castles instead of buying its seats. |
+| aske_plate_lapsed | 2% | Took Lady Aske's silver job and never sent anyone: the bank's assessors listed the silver. |
 | fourteen_out | 20% | Stayed out of the Fourteen's quarrel over the bank's seats. |
 | strike_out | 18% | Stayed out of the porters' strike when Dagny asked the guild onto the picket. |
 | gallery_porters | 0% | At the vote on the Crown's Answer, Dagny's porters filled the gallery: the Lower Town voted the guild's way. |
 | brune_spoke | 2% | At the vote on the Crown's Answer, Sister Brune spoke against selling the Crown's property to the bank: the lender's seats didn't vote. |
 | aske_spoke | 1% | At the vote on the Crown's Answer, Lady Aske spoke for the families: the Fourteen voted the guild's way. |
 | vorn_words_read | 1% | At the vote on the Crown's Answer, the guild read what Vorn said about the next treaty into the record: Ostrander's seats didn't vote. |
-| aldermen_paid | 4% | At the vote on the Crown's Answer, the guild paid the lender's aldermen 300 silver to vote its way. |
+| aldermen_paid | 3% | At the vote on the Crown's Answer, the guild paid the lender's aldermen 300 silver to vote its way. |
+| chain_guard | 9% | Guards the chain house for the bank after the sale, at 25 silver a week through the winter. |
+| chain_hobbs | 6% | Sent Vorn to Hobb & Daughters to guard the chain house after the sale. |
+| aske_castle_held | 3% | Held Lady Aske's castle against the bank's assessors after the sale. |
+| aske_castle_lost | 14% | Lady Aske's castle was lost to the bank. |
+| aske_evicted | 6% | The guild helped the bank's assessors put Lady Aske out of her castle. |
+| oda_seat | 14% | Saint Oda's took one of the Treasury's Council seats after the household tax passed. |
+| oda_defiant | 8% | Sister Brune took the Council seat and preached against the household tax anyway. |
+| oda_refused | 6% | Saint Oda's refused the Treasury's Council seat on the guild's advice. |
+| collectors_guarded | 12% | Guarded the Treasury's tax collectors on Tallow Street. |
+| hall_shelter | 3% | Sheltered families who lost their beds to the tax collectors in the hall. |
+| levy_out | 8% | Stayed out when the tax collectors met a crowd on Tallow Street. |
+| chain_declined | 11% | Turned down Vorn's offer to guard the chain house after the sale. |
 
 **Pending** (read by the Council engine; set by later act PRs or after week 30): 
 
@@ -291,17 +312,17 @@ Every conversation node in every story beat was reached.
 | The Debt (Common knowledge) | 100% |
 | Guild licenses (Common knowledge) | 100% |
 | Cassel Ford (History) | 100% |
-| The Treaty of Cassel (History) | 49% |
+| The Treaty of Cassel (History) | 60% |
 | The Crown plate (History) | 100% |
 | The Lower Town (Places) | 100% |
 | Drover's Road (Places) | 93% |
 | Harrowmere (Places) | 71% |
-| Kell Mines (Places) | 54% |
+| Kell Mines (Places) | 60% |
 | The Saltfens (Places) | 70% |
-| Port Anselm (Places) | 53% |
+| Port Anselm (Places) | 60% |
 | Factor Maelis Vorn (People) | 100% |
 | Marta Hobb (People) | 100% |
-| Wren Hobb (People) | 46% |
+| Wren Hobb (People) | 60% |
 | Dagny Fell (People) | 98% |
 | Lord Treasurer Aubrey Fenn (People) | 100% |
 | Jory Abbot (People) | 100% |
@@ -310,12 +331,12 @@ Every conversation node in every story beat was reached.
 | Wenna Pask (People) | 100% |
 | Captain Rufus Mayne (People) | 96% |
 | Master Assayer Corwin Plaice (People) | 93% |
-| Lord Simon Ferrers (People) | 40% |
+| Lord Simon Ferrers (People) | 60% |
 | Lady Honora Aske (People) | 77% |
-| Hill trolls (Foes) | 49% |
-| Fireborn (Foes) | 19% |
-| Hedge-wards (Foes) | 37% |
-| Swarms (Foes) | 54% |
+| Hill trolls (Foes) | 60% |
+| Fireborn (Foes) | 60% |
+| Hedge-wards (Foes) | 60% |
+| Swarms (Foes) | 60% |
 | Sell-swords (Foes) | 74% |
 | The Assay Office (Powers & trades) | 100% |
 | Saint Oda's (Powers & trades) | 99% |
