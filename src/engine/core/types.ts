@@ -340,6 +340,8 @@ export interface EventEffect extends ContractEffect {
   seat?: { from: SeatHolder; to: SeatHolder; n: number }; // Council seats change hands
   answerMove?: { holder: FactionId; to: 'guild' | 'abstain' }; // the braid (The Crown's Answer): a seat-holder votes the guild's answer, or not at all
   freezeLean?: boolean; // Fenn Asks What You Would Do: Fenn's own lean is settled now and no longer read again when the Answer is posted
+  hobbsHeir?: 'isbet' | 'wren'; // Marta Steps Down: Marta retires to the coast and the heir runs Hobb & Daughters (rivals/hobbs.ts handOverHobbs)
+  truce?: { rival: RivalId; until: number }; // no hostile moves either way with that rival until the week given (a later end is kept)
   feud?: number;
   flags?: FactId[]; // further facts set by the same choice
   unflag?: FactId; // a fact that stops being true

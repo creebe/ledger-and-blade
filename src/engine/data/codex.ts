@@ -142,7 +142,7 @@ export const CODEX: CodexEntry[] = [
     title: 'Marta Hobb',
     category: 'People',
     text: 'Marta runs Hobb & Daughters, your rival guild, and has collected debts in Varrow for thirty years. She calls everyone "dear". Her eldest daughter, Isbet, puts a price on everything, people included.',
-    source: () => 'She visited, with her daughters.',
+    source: (s) => (s.npcs.marta?.status === 'gone' ? `She visited, with her daughters. She has retired to the coast, and ${s.flags.hobbs_wren ? 'Wren' : 'Isbet'} runs the firm now.` : 'She visited, with her daughters.'),
     unlock: (s) => fired(s, 'hobbs_arrive'),
   },
   {
@@ -151,12 +151,17 @@ export const CODEX: CodexEntry[] = [
     category: 'People',
     text: "Marta Hobb's younger daughter. She deals with the families Hobb & Daughters collect from. She gives them time to pay.",
     source: (s) =>
-      s.flags.heir_wren
-        ? `Marta told you about her. Wren will run Hobb & Daughters when Marta steps down${s.week <= 48 ? ' next year' : ''}.`
-        : s.flags.heir_isbet || s.flags.heir_none
-          ? `Marta told you about her. Isbet will run Hobb & Daughters when Marta steps down${s.week <= 48 ? ' next year' : ''}.`
-          : 'Marta told you about her.',
-    unlock: (s) => fired(s, 'marta_succession'),
+      s.flags.hobbs_wren
+        ? 'She runs Hobb & Daughters now, and the firm has stopped working for the bank.'
+        : s.flags.hobbs_isbet
+          ? 'She works for her sister Isbet, who runs Hobb & Daughters now.'
+          : s.flags.heir_wren
+            ? `Marta told you about her. Wren will run Hobb & Daughters when Marta steps down${s.week <= 48 ? ' next year' : ''}.`
+            : s.flags.heir_isbet || s.flags.heir_none
+              ? `Marta told you about her. Isbet will run Hobb & Daughters when Marta steps down${s.week <= 48 ? ' next year' : ''}.`
+              : 'Marta told you about her.',
+    // Marta Steps Down names her too, whoever takes over
+    unlock: (s) => fired(s, 'marta_succession') || !!s.flags.hobbs_wren || (fired(s, 'hobbs_sisters') && !!s.flags.hobbs_isbet),
   },
   {
     id: 'dagny',

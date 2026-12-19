@@ -484,7 +484,7 @@ function sceneChoices(ctx: Ctx, n: ts.Node | undefined, prefix: string): Choice[
   });
 }
 
-const SCENE_FILES = ['src/engine/data/events.ts', 'src/engine/data/cast.ts', 'src/engine/data/field.ts', 'src/engine/data/backer-scenes.ts', 'src/engine/data/act2-scenes.ts', 'src/engine/data/act2-council.ts', 'src/engine/data/act2-answer.ts'];
+const SCENE_FILES = ['src/engine/data/events.ts', 'src/engine/data/cast.ts', 'src/engine/data/field.ts', 'src/engine/data/backer-scenes.ts', 'src/engine/data/act2-scenes.ts', 'src/engine/data/act2-council.ts', 'src/engine/data/act2-answer.ts', 'src/engine/data/act2-close.ts'];
 
 function buildScene(def: EventDef, kind: Scene['kind']): Scene {
   for (const f of SCENE_FILES) {
@@ -719,6 +719,7 @@ const THREADS: Thread[] = [
   { id: 'answer_tax', name: 'Act II: after the household tax', who: 'Sister Brune, Dagny Fell', blurb: "Year two's autumn and winter if the Council taxed every household: a Council seat for Saint Oda's, and the tax collectors on Tallow Street. See the story bible, section 5h." },
   { id: 'answer_debase', name: 'Act II: after thinner pennies', who: 'Master Assayer Plaice, Coster, Orme or Alderman Pruitt', blurb: "Year two's autumn and winter if the Council put less silver in the penny: Plaice tests the new penny, and the lender weighs every penny. See the story bible, section 5h." },
   { id: 'answer_default', name: 'Act II: after the Crown stops paying', who: 'Factor Vorn, Lord Treasurer Fenn', blurb: "Year two's autumn and winter if the Council stopped paying the bank: the bank's notice and retainer, and Ostrander's empty seats. See the story bible, section 5h." },
+  { id: 'act2_close', name: "Act II's close", who: 'Marta, Isbet and Wren Hobb, Captain Mayne, Wenna Pask', blurb: "Year two's winter, whatever the answer: Marta steps down and an heir runs Hobb & Daughters, the bank offers the Ninth a year's pay, Pask counts the bank's ships, and Two Years sums up the act. See the story bible, section 5i." },
   { id: 'hall', name: 'The hall', who: 'Jory Abbot and the members', blurb: 'The guild\'s own people: Jory, the dead, wages, Legends.' },
   { id: 'world', name: 'Varrow at large', who: 'No fixed character', blurb: 'Random world events that can fire any week.' },
   { id: 'road', name: 'On the road', who: 'The squad in the yard', blurb: 'Door scenes: news brought to the yard on Tallow Street as a squad sets out for a distant site. The choice is the last order the squad gets before it leaves.' },
@@ -742,6 +743,7 @@ const THREAD_OF: Record<string, string> = {
   fenn_numbers: 'act2', vorn_treaty: 'act2', marta_succession: 'act2',
   fourteen_split: 'council', coster_votes: 'council', dagny_strike: 'council', fenn_choice: 'council', answer_vote: 'council',
   chain_house_sold: 'answer_sell', aske_foreclosure: 'answer_sell', almoner_seat: 'answer_tax', levy_riot: 'answer_tax', plaice_penny: 'answer_debase', scales_fight: 'answer_debase', notice_of_collection: 'answer_default', seats_walk: 'answer_default',
+  hobbs_sisters: 'act2_close', mayne_sides: 'act2_close', pask_ships: 'act2_close', act2_end: 'act2_close',
   jory_page: 'hall', legend_named: 'hall', brawl: 'hall', raise: 'hall', homesick: 'hall', nightmares: 'hall', volunteer: 'hall',
 };
 

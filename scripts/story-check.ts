@@ -421,9 +421,40 @@ export function answerBases(per = 10): GameState[] {
       const c = one(['alive', 'ruined', 'owned', 'left', 'exposed']);
       s.npcs.coster.status = c === 'ruined' || c === 'exposed' ? 'gone' : 'alive';
       if (c !== 'alive') set(`coster_${c}` as FactId);
-      // the Hobbs
+      // the Hobbs, and for Marta Steps Down (act2-5): Marta's question answered or not, open war, Marta or Isbet dead
       s.rivals.hobbs.active = r() < 0.8;
       s.npcs.isbet.status = r() < 0.15 ? 'dead' : 'alive';
+      clear('heir_isbet', 'heir_wren', 'heir_none', 'hobbs_isbet', 'hobbs_wren', 'isbet_pact', 'isbet_betrayed', 'hobbs_share');
+      delete s.eventWeeks.marta_succession;
+      const h = one(['isbet', 'wren', 'none', 'unasked', 'unasked']);
+      if (h !== 'unasked') {
+        s.eventWeeks.marta_succession = 40;
+        set(s.npcs.isbet.status === 'dead' ? 'heir_wren' : (`heir_${h}` as FactId));
+      }
+      if (r() < 0.3) set(r() < 0.5 ? 'isbet_pact' : 'isbet_betrayed');
+      if (r() < 0.2) set('hobbs_share');
+      s.rivals.hobbs.stage = r() < 0.15 ? 2 : 0;
+      s.rivals.hobbs.feud = s.rivals.hobbs.stage === 2 ? 70 : Math.floor(r() * 20);
+      s.npcs.marta.status = r() < 0.1 ? 'dead' : 'alive';
+      if (s.npcs.marta.status === 'dead' && s.npcs.isbet.status === 'alive') set('hobbs_isbet');
+      // the Ninth and Captain Mayne (Mayne Is Offered the Bank's Money)
+      clear('ninth_active', 'mayne_q_ford', 'vets_ready', 'vets_home', 'vets_shut');
+      s.rivals.ninth.active = r() < 0.8;
+      if (s.rivals.ninth.active) set('ninth_active');
+      s.npcs.mayne.attitude = r() < 0.3 ? 25 : Math.floor(r() * 15);
+      s.rivals.ninth.stage = r() < 0.15 ? 2 : 0;
+      s.rivals.ninth.feud = s.rivals.ninth.stage === 2 ? 70 : Math.floor(r() * 20);
+      if (r() < 0.4) set('mayne_q_ford');
+      if (s.start.backer === 'veterans' && r() < 0.6) set('vets_ready', ...(r() < 0.4 ? (['vets_shut'] as FactId[]) : []));
+      // the Mudlarks (Pask Counts the Bank's Ships)
+      clear('met_mudlarks', 'pask_deal', 'pask_reported');
+      if (r() < 0.8) {
+        set('met_mudlarks');
+        const p = r();
+        if (p < 0.4) set('pask_deal');
+        else if (p < 0.55) set('pask_reported');
+      }
+      s.crowns = Math.max(s.crowns, Math.floor(r() * 600));
       // the clocks and the guild's purse, so the riot and the costs come out both ways
       s.clocks.unrest = Math.round(45 + r() * 35);
       s.influence = Math.floor(r() * 9);

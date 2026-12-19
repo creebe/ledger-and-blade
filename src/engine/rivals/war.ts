@@ -18,6 +18,7 @@ import type { Approach, Contract, GameState, NpcId, ProfessionId, RivalId } from
 import { addDispatch, clamp, living } from '../core/util';
 import { applyStanding, spend } from '../core/effects';
 import { createMember } from '../people/members';
+import { HOBBS_FIRST_LEADERS, hobbsHead } from './hobbs';
 import { generateContract } from '../economy/board';
 import { FEUD_AT, FEUD_COOL, FEUD_DECAY, FEUD_HOLD, FEUD_RESENT, FEUD_THEIR_MOVE, SWEEP_COST, WAR_AT, WAR_HOLD } from '../core/tuning';
 
@@ -127,9 +128,10 @@ export interface OpOption {
   target?: NpcId;
 }
 
-const LEADERS: Record<RivalId, NpcId[]> = { hobbs: ['marta', 'isbet'], ninth: ['mayne'], assay: ['plaice'] };
+const LEADERS: Record<RivalId, NpcId[]> = { hobbs: HOBBS_FIRST_LEADERS, ninth: ['mayne'], assay: ['plaice'] };
 
 export function leaderOf(state: GameState, id: RivalId): NpcId | undefined {
+  if (id === 'hobbs') return hobbsHead(state);
   return LEADERS[id].find((n) => state.npcs[n]?.status === 'alive');
 }
 
@@ -378,26 +380,53 @@ export function resolveOperation(state: GameState, c: Contract, won: boolean, su
   }
 }
 
+
 /** What becomes of a rival when one of its leaders is killed. */
 export function afterLeaderDies(state: GameState, id: RivalId, who: NpcId) {
   const r = state.rivals[id];
   if (id === 'hobbs') {
-    const heir = (['marta', 'isbet'] as NpcId[]).find((n) => n !== who && state.npcs[n].status === 'alive');
-    if (heir === 'isbet') {
+    const alive = (n: NpcId) => n !== who && state.npcs[n]?.status === 'alive';
+    // Wren can take over once the guild has heard of her (Marta Asks a Question or Marta Steps Down), and only while she is at the firm
+    const wrenCan = alive('wren') && (state.eventWeeks.marta_succession !== undefined || state.eventWeeks.hobbs_sisters !== undefined) && !state.flags.hobbs_wren;
+    const wrenTakesOver = (dead: string) => {
+      delete state.flags.hobbs_isbet;
+      state.flags.hobbs_wren = true;
       r.aggression = 0.75;
       r.renown = Math.max(0, r.renown - 5);
-      addDispatch(state, 'rival', 'Isbet Hobb runs the firm now', [
-        'Marta Hobb was buried at Saint Oda\'s. Isbet runs the firm now, and she is more aggressive than her mother was.',
-        // her river pact is her own, so it outlives her mother (the trip line hobbs_isbet_runs reads it)
-        ...(state.flags.isbet_pact ? ['She keeps to her pact with your guild on the river work. Everywhere else her crews go after your contracts.'] : []),
+      addDispatch(state, 'rival', 'Wren Hobb runs the firm now', [
+        `${dead} Wren Hobb, Marta's younger daughter, runs Hobb & Daughters now. She has stopped the firm working for the bank. She blames your guild, and her crews go after your contracts.`,
       ]);
-    } else if (heir === 'marta') {
-      r.aggression = 1;
-      addDispatch(state, 'rival', 'Marta Hobb buries her daughter', ['Marta is out for revenge. Hobb & Daughters are now as aggressive as they can be.']);
-    } else {
+    };
+    const closes = (text: string) => {
       r.active = false;
       delete state.flags.hobbs_share;
-      addDispatch(state, 'rival', 'Hobb & Daughters closes its doors', ['With Marta and Isbet both dead, the younger daughters sell the firm\'s debts to the bank and leave for the coast. Hobb & Daughters is finished as a rival.']);
+      addDispatch(state, 'rival', 'Hobb & Daughters closes its doors', [text]);
+    };
+    if (who === 'wren') {
+      closes("Wren Hobb was buried at Saint Oda's. Nobody is left to run the firm, so Marta Hobb sold its debts to the bank from the coast. Hobb & Daughters is finished as a rival.");
+    } else if (who === 'isbet' && state.flags.hobbs_isbet) {
+      if (wrenCan) wrenTakesOver("Isbet Hobb was buried at Saint Oda's.");
+      else closes("Isbet Hobb was buried at Saint Oda's. Nobody is left to run the firm, so its debts were sold to the bank. Hobb & Daughters is finished as a rival.");
+    } else {
+      const heir = (['marta', 'isbet'] as NpcId[]).find(alive);
+      if (heir === 'isbet') {
+        r.aggression = 0.75;
+        r.renown = Math.max(0, r.renown - 5);
+        // Isbet runs the firm from now on (ARC M11), so Marta Steps Down never comes
+        state.flags.hobbs_isbet = true;
+        addDispatch(state, 'rival', 'Isbet Hobb runs the firm now', [
+          'Marta Hobb was buried at Saint Oda\'s. Isbet runs the firm now, and she is more aggressive than her mother was.',
+          // her river pact is her own, so it outlives her mother (the trip line hobbs_isbet_runs reads it)
+          ...(state.flags.isbet_pact ? ['She keeps to her pact with your guild on the river work. Everywhere else her crews go after your contracts.'] : []),
+        ]);
+      } else if (heir === 'marta') {
+        r.aggression = 1;
+        addDispatch(state, 'rival', 'Marta Hobb buries her daughter', ['Marta is out for revenge. Hobb & Daughters are now as aggressive as they can be.']);
+      } else if (wrenCan) {
+        wrenTakesOver(who === 'marta' ? "Marta Hobb was buried at Saint Oda's, next to Isbet." : "Isbet Hobb was buried at Saint Oda's.");
+      } else {
+        closes('With Marta and Isbet both dead, the younger daughters sell the firm\'s debts to the bank and leave for the coast. Hobb & Daughters is finished as a rival.');
+      }
     }
   } else if (id === 'ninth') {
     r.active = false;

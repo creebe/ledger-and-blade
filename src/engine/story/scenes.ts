@@ -1,6 +1,7 @@
 import { EVENT_DEFS, STORY_IDS } from '../data/registry';
 import { RANDOM_EVENTS, STORY_EVENTS, type EventDef } from '../data/events';
 import { feudStage, raiseFeud } from '../rivals/war';
+import { handOverHobbs } from '../rivals/hobbs';
 import { FIELD_EVENTS, squadOf } from '../data/field';
 import { callBackAtDoor, sealExpedition, withdrawAtDoor } from '../expeditions/run';
 import { doorFoeScale } from '../expeditions/odds';
@@ -255,6 +256,12 @@ export function applyEventEffect(state: GameState, e: EventEffect, ev: GameEvent
   }
   if (e.answerMove) braidMove(state, e.answerMove.holder, e.answerMove.to, lines);
   if (e.freezeLean) state.council.fennLean = fennLean(state);
+  if (e.hobbsHeir) handOverHobbs(state, e.hobbsHeir);
+  if (e.truce) {
+    const r = state.rivals[e.truce.rival];
+    r.truceUntil = Math.max(r.truceUntil ?? 0, e.truce.until);
+    lines.push(`A truce with ${r.name} until week ${r.truceUntil}.`);
+  }
   for (const f of e.flags ?? []) {
     state.flags[f] = true;
     if (f === 'ninth_active') state.rivals.ninth.active = true;
