@@ -339,6 +339,7 @@ export interface EventEffect extends ContractEffect {
   rival?: RivalId; // which rival rivalRenown/rivalAggression/feud apply to (default Hobb & Daughters)
   seat?: { from: SeatHolder; to: SeatHolder; n: number }; // Council seats change hands
   answerMove?: { holder: FactionId; to: 'guild' | 'abstain' }; // the braid (The Crown's Answer): a seat-holder votes the guild's answer, or not at all
+  freezeLean?: boolean; // Fenn Asks What You Would Do: Fenn's own lean is settled now and no longer read again when the Answer is posted
   feud?: number;
   flags?: FactId[]; // further facts set by the same choice
   unflag?: FactId; // a fact that stops being true
@@ -503,6 +504,8 @@ export interface CouncilState {
   question?: AnswerQuestion;
   /** how the Answer vote went, once it has */
   answerResult?: { week: number; answer: AnswerId; counts: Record<AnswerId, number>; player?: AnswerId };
+  /** Fenn's own lean on the Answer, settled in Fenn Asks What You Would Do (act2-4); unset before it */
+  fennLean?: AnswerId;
   active: { id: string; untilWeek: number }[];
   lobbied: Partial<Record<FactionId, number>>; // week each faction was last lobbied
   history: { week: number; id: string; passed: boolean; votesFor: number; votesAgainst: number; player: Stance }[];

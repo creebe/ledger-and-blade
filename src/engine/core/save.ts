@@ -10,8 +10,9 @@ import { freshRivals } from '../rivals/rival';
 import { stageOfFeud } from '../rivals/war';
 import { freshDates, scheduleDates } from '../story/dates';
 import { migrateToExpeditions } from '../expeditions/migrate';
+import { fennLeanNow } from '../politics/answer';
 
-export const SAVE_VERSION = 20;
+export const SAVE_VERSION = 21;
 
 /** Upgrade older saves in place. Returns null if the save can't be used. */
 export function migrateSave(g: GameState): GameState | null {
@@ -120,6 +121,12 @@ export function migrateSave(g: GameState): GameState | null {
     // the Fourteen won't be lobbied to sell (act2-3): an Answer already posted gets the same lock
     if (g.council.question && !g.council.question.locks.fourteen) g.council.question.locks.fourteen = ['sell'];
     g.version = 20;
+  }
+  if (g.version === 20) {
+    // act2-4 settles Fenn's own lean in Fenn Asks What You Would Do (council.fennLean). A save past that
+    // scene with the Answer not yet posted settles it now, as he would have stated it; otherwise it stays unset
+    if (g.eventWeeks?.fenn_choice !== undefined && !g.council.question && !g.council.answerResult && g.week <= 67) g.council.fennLean = fennLeanNow(g);
+    g.version = 21;
   }
   return g.version === SAVE_VERSION ? g : null;
 }

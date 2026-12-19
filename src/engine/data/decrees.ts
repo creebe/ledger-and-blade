@@ -216,11 +216,16 @@ export const decreeEffects = (s: GameState, d: DecreeDef): string[] => {
   return s.flags?.answer_default ? lines.filter((l) => !/late payments/i.test(l)) : lines;
 };
 
-/** All modifiers in force: decrees, and the Crown's Answer once it has passed. */
+/** The guild pays and takes pennies by count (scene 50): its suppliers charge 10% more through the end of year two. */
+export const PENNIES_BY_COUNT_PRICE = 1.1;
+export const PENNIES_BY_COUNT_UNTIL = 96;
+
+/** All modifiers in force: decrees, the Crown's Answer once it has passed, and the guild's own choices after it. */
 export function activeMods(s: GameState): DecreeMods[] {
   const mods = (s.council?.active ?? []).filter((a) => a.untilWeek >= s.week).map((a) => (DECREE_BY_ID[a.id] ? decreeMods(s, DECREE_BY_ID[a.id]) : {}));
   const answer = passedAnswer(s);
   if (answer && s.week <= ANSWER_LASTS_UNTIL) mods.push(ANSWERS[answer].mods);
+  if (s.flags?.pennies_by_count && s.week <= PENNIES_BY_COUNT_UNTIL) mods.push({ supplyPrice: PENNIES_BY_COUNT_PRICE });
   return mods;
 }
 
@@ -257,9 +262,9 @@ export const ANSWERS: Record<AnswerId, AnswerDef> = {
     label: 'Sell what the Crown still owns',
     who: "The Crown. It sells the chain house that works the river chain, the Crown mills, the Treasury's buildings on Quay Street and one of the Treasury's Council seats.",
     once: { arrears: -35, leverage: 15 },
-    mods: { rewardPatron: { ostranders: 1.15 } },
+    mods: { rewardPatron: { ostranders: 1.1 } },
     rest: { leverage: 10 },
-    effects: ['Late payments −35 and Leverage +15 at once.', "One of the Treasury's seats goes to Ostrander's.", "Ostrander's contracts pay 15% more."],
+    effects: ['Late payments −35 and Leverage +15 at once.', "One of the Treasury's seats goes to Ostrander's.", "Ostrander's contracts pay 10% more."],
   },
   tax: {
     id: 'tax',
@@ -286,7 +291,7 @@ export const ANSWERS: Record<AnswerId, AnswerDef> = {
     once: { cointrust: -10, leverage: 10 },
     mods: {},
     rest: { leverage: 10, cointrust: -8 },
-    effects: ["Late payments go to 100 and stay there: the Crown makes no more payments.", 'Coin Trust −10 and Leverage +10 at once.'],
+    effects: ["Late payments go to 100 and stay there: the Crown makes no more payments.", 'Coin Trust −10 and Leverage +10 at once.', "Ostrander's members leave the Council: the bank's seats don't vote until the Council gives them away.", "Through year three, every other seat-holder leans one step against whatever Ostrander's backs in a decree."],
   },
 };
 export const ANSWER_IDS: AnswerId[] = ['sell', 'tax', 'debase', 'default'];

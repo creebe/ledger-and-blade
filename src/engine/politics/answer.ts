@@ -39,8 +39,17 @@ export function fennTrust(s: GameState): number {
   return t;
 }
 
-/** The answer the Treasury votes for when Fenn doesn't take the guild's advice (ARC §1.3). */
+/**
+ * The answer the Treasury votes for when Fenn doesn't take the guild's advice (ARC §1.3). Settled in
+ * Fenn Asks What You Would Do (act2-4): from then on it is the lean he stated there.
+ */
 export function fennLean(s: GameState): AnswerId {
+  if (s.council.fennLean) return s.council.fennLean;
+  return fennLeanNow(s);
+}
+
+/** Fenn's lean as the facts and clocks read this week, before he has settled it. */
+export function fennLeanNow(s: GameState): AnswerId {
   if (s.flags.silver_lost) return 'sell'; // "we have no time"
   if (s.council.history.some((h) => h.id === 'crown_mills' && h.passed)) return 'sell'; // the mills are already sold
   const lean: AnswerId = s.clocks.cointrust >= 45 ? 'debase' : 'tax'; // "the coin can stand it"
@@ -74,7 +83,11 @@ export function answerSetup(s: GameState): Pick<AnswerQuestion, 'positions' | 'l
 
   // the lender: never votes to thin its own coin
   locks.weighhouse = ['debase'];
-  if (f.coster_owned || f.orme_votes_bought) {
+  if (f.orme_votes_bought && f.coster_left) {
+    // Orme's promise holds, but the guild left Coster working the aldermen for the bank (act2-4): the lender
+    // stays on selling until the guild lobbies it once (twice to stop paying), like any undecided holder
+    positions.weighhouse = 'sell';
+  } else if (f.coster_owned || f.orme_votes_bought) {
     positions.weighhouse = 'sell';
     follows.push('weighhouse');
     fixed.push('weighhouse');
@@ -160,6 +173,7 @@ export function startReason(s: GameState, h: FactionId): string {
     case 'exchequer':
       return advised(s) ? 'the guild advised Fenn, and he took the advice' : "Fenn's own choice";
     case 'weighhouse':
+      if (f.orme_votes_bought && f.coster_left) return "Orme's promise holds, but Coster is working the aldermen for the bank: they vote to sell until the guild lobbies them once (twice to stop paying the bank)";
       if (f.orme_votes_bought) return "Orme brings the lender's seats to whatever answer the guild backs, except thinner pennies; to stop paying the bank, the guild still has to lobby them once";
       if (f.coster_owned) return 'Coster gives the guild these votes, except for thinner pennies; to stop paying the bank, the guild still has to lobby them once';
       if (f.coster_ruined) return 'the aldermen are making up their own minds since Coster lost his office';
@@ -319,7 +333,10 @@ export function canLobbyAnswer(s: GameState, h: FactionId): string | undefined {
 
 /** The warning while the promise to Vorn stands and the guild hasn't backed the sale: the Answer card and the posting say it. */
 export const vornPromiseWarning = (voteWeek: number) =>
-  `The guild promised Vorn it would argue for the sale. Backing another answer breaks the promise, and so does backing none by the end of week ${voteWeek - 1}: Ostrander's −${-VORN_PROMISE_COST}, Vorn −30.`;
+  `The guild promised Vorn it would argue for the sale. Backing another answer breaks the promise, and so does backing none by the end of week ${voteWeek - 1}: Ostrander's −${-VORN_PROMISE_COST}, Vorn −30. Keeping it earns Ostrander's +${VORN_KEPT_STANDING} at the vote.`;
+
+/** What keeping the promise to Vorn earns with Ostrander's at the vote (act2-4). */
+export const VORN_KEPT_STANDING = 5;
 
 /** What breaking the promise to Vorn (scene 32) costs with Ostrander's: −25 (act2-3; it was −20, which +100 silver more than paid for). */
 export const VORN_PROMISE_COST = -25;
@@ -445,6 +462,16 @@ export function resolveAnswer(s: GameState) {
   if (s.flags.vorn_carry && !s.flags.vorn_promise_broken && !q.player) {
     breakVornPromise(s);
     lines.push(`The guild promised Vorn it would argue for the sale and backed no answer. Ostrander's −${-VORN_PROMISE_COST}, Vorn −30.`);
+  }
+  // the promise kept (path audit N3, act2-4): Vorn says so, and the bank counts it
+  if (s.flags.vorn_carry && !s.flags.vorn_promise_broken && q.player === 'sell') {
+    applyStanding(s, 'ostranders', VORN_KEPT_STANDING);
+    if (s.npcs.vorn?.status !== 'alive') lines.push(`The guild argued for the sale, as it promised Ostrander's. Ostrander's +${VORN_KEPT_STANDING}.`);
+    else lines.push(
+      a === 'sell'
+        ? `Factor Vorn sends a note: "The guild argued for the sale, as it promised. The bank will remember it." Ostrander's +${VORN_KEPT_STANDING}.`
+        : `Factor Vorn sends a note: "The guild argued for the sale, as it promised. The Council chose otherwise. The bank will remember that you kept your word." Ostrander's +${VORN_KEPT_STANDING}.`,
+    );
   }
   if (q.player) {
     const won = q.player === a;

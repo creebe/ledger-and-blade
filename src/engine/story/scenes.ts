@@ -16,7 +16,7 @@ import { addStoryContract } from '../economy/board';
 import { applyContractEffect, earn, spend } from '../core/effects';
 import { createMember } from '../people/members';
 import { moveSeats, seatsOf } from '../politics/council';
-import { braidMove, syncAnswerSeats } from '../politics/answer';
+import { braidMove, fennLean, syncAnswerSeats } from '../politics/answer';
 import { FACTIONS } from '../data/factions';
 
 function memberOf(state: GameState, ev: { memberId?: string }): Member | undefined {
@@ -254,6 +254,7 @@ export function applyEventEffect(state: GameState, e: EventEffect, ev: GameEvent
     lines.push(...after);
   }
   if (e.answerMove) braidMove(state, e.answerMove.holder, e.answerMove.to, lines);
+  if (e.freezeLean) state.council.fennLean = fennLean(state);
   for (const f of e.flags ?? []) {
     state.flags[f] = true;
     if (f === 'ninth_active') state.rivals.ninth.active = true;

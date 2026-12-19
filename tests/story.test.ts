@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { FACTS, PENDING_FACTS } from '../src/engine/data/facts';
 import { STORY_EVENTS } from '../src/engine/data/events';
-import { ACT2_FROM, beatRate, exploreAll } from '../scripts/story-check';
+import { ACT2_FROM, PART_C_FROM, beatRate, exploreAll } from '../scripts/story-check';
 
 // Plays many games with random story choices and checks the narrative holds
 // together: no dead branches, broken text, contradictions or out-of-order beats.
 describe('story coherence', () => {
   // Act I from week 1 for 30 weeks; Act II from twenty week-26 starts (five per backer) to the vote on the Crown's Answer
-  const { all: r, late } = exploreAll(400, 30, 300);
+  const { all: r, late, partC } = exploreAll(400, 30, 300);
 
   it('has no violations', () => {
     expect(r.violations.slice(0, 10)).toEqual([]);
@@ -36,9 +36,16 @@ describe('story coherence', () => {
   });
 
   it('reaches every node of every Act II beat from the week-26 starts', () => {
-    const act2 = STORY_EVENTS.filter((e) => (e.window?.[0] ?? 1) >= ACT2_FROM);
+    const act2 = STORY_EVENTS.filter((e) => (e.window?.[0] ?? 1) >= ACT2_FROM && (e.window?.[0] ?? 1) < PART_C_FROM);
     expect(act2.length).toBeGreaterThan(0);
     for (const def of act2) for (const n of ['root', ...Object.keys(def.nodes ?? {})]) expect(late.nodesVisited[def.id]?.has(n), `${def.id}/${n}`).toBe(true);
     expect(late.violations.slice(0, 10)).toEqual([]);
+  });
+
+  it('reaches every node of every Act II part C beat from the week-73 answer starts', () => {
+    const partCBeats = STORY_EVENTS.filter((e) => (e.window?.[0] ?? 1) >= PART_C_FROM);
+    expect(partCBeats.length).toBeGreaterThan(0);
+    for (const def of partCBeats) for (const n of ['root', ...Object.keys(def.nodes ?? {})]) expect(partC.nodesVisited[def.id]?.has(n), `${def.id}/${n}`).toBe(true);
+    expect(partC.violations.slice(0, 10)).toEqual([]);
   });
 });

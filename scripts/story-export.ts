@@ -484,7 +484,7 @@ function sceneChoices(ctx: Ctx, n: ts.Node | undefined, prefix: string): Choice[
   });
 }
 
-const SCENE_FILES = ['src/engine/data/events.ts', 'src/engine/data/cast.ts', 'src/engine/data/field.ts', 'src/engine/data/backer-scenes.ts', 'src/engine/data/act2-scenes.ts', 'src/engine/data/act2-council.ts'];
+const SCENE_FILES = ['src/engine/data/events.ts', 'src/engine/data/cast.ts', 'src/engine/data/field.ts', 'src/engine/data/backer-scenes.ts', 'src/engine/data/act2-scenes.ts', 'src/engine/data/act2-council.ts', 'src/engine/data/act2-answer.ts'];
 
 function buildScene(def: EventDef, kind: Scene['kind']): Scene {
   for (const f of SCENE_FILES) {
@@ -715,6 +715,10 @@ const THREADS: Thread[] = [
   { id: 'backers', name: 'The backers', who: 'Gil Hendry and Tobin Moss, Matthias Orme, Nan Tolley, Mirela Dask and Amos Kettering', blurb: 'Whoever paid for the guild license: three or four beats in the first half year, only for that start. See the story bible, section 5e.' },
   { id: 'act2', name: "Act II: the Crown's numbers", who: 'Lord Treasurer Fenn, Factor Vorn, Marta Hobb', blurb: "Year one's second half: the Crown can't pay next year, the bank calls in what it is owed, and Marta asks who should run her firm. See the story bible, section 5f." },
   { id: 'council', name: 'Act II: the Council', who: 'Lady Aske or Lord Ferrers, Coster, Dagny Fell, Lord Treasurer Fenn', blurb: "Year two's spring and summer: the Fourteen split over the bank's seats, Coster sells the lender's votes, the porters stop work, Fenn asks for the guild's advice, and the Council votes on the Crown's Answer. See the story bible, section 5g." },
+  { id: 'answer_sell', name: 'Act II: after the sale', who: 'Factor Vorn, Lady Aske or Lord Ferrers', blurb: "Year two's autumn and winter if the Council sold what the Crown owns: the bank's chain house needs guards, and the bank collects Aske's castle. See the story bible, section 5h." },
+  { id: 'answer_tax', name: 'Act II: after the household tax', who: 'Sister Brune, Dagny Fell', blurb: "Year two's autumn and winter if the Council taxed every household: a Council seat for Saint Oda's, and the tax collectors on Tallow Street. See the story bible, section 5h." },
+  { id: 'answer_debase', name: 'Act II: after thinner pennies', who: 'Master Assayer Plaice, Coster, Orme or Alderman Pruitt', blurb: "Year two's autumn and winter if the Council put less silver in the penny: Plaice tests the new penny, and the lender weighs every penny. See the story bible, section 5h." },
+  { id: 'answer_default', name: 'Act II: after the Crown stops paying', who: 'Factor Vorn, Lord Treasurer Fenn', blurb: "Year two's autumn and winter if the Council stopped paying the bank: the bank's notice and retainer, and Ostrander's empty seats. See the story bible, section 5h." },
   { id: 'hall', name: 'The hall', who: 'Jory Abbot and the members', blurb: 'The guild\'s own people: Jory, the dead, wages, Legends.' },
   { id: 'world', name: 'Varrow at large', who: 'No fixed character', blurb: 'Random world events that can fire any week.' },
   { id: 'road', name: 'On the road', who: 'The squad in the yard', blurb: 'Door scenes: news brought to the yard on Tallow Street as a squad sets out for a distant site. The choice is the last order the squad gets before it leaves.' },
@@ -737,6 +741,7 @@ const THREAD_OF: Record<string, string> = {
   vets_muster: 'backers', orme_votes: 'backers', coop_fund: 'backers', college_penny: 'backers',
   fenn_numbers: 'act2', vorn_treaty: 'act2', marta_succession: 'act2',
   fourteen_split: 'council', coster_votes: 'council', dagny_strike: 'council', fenn_choice: 'council', answer_vote: 'council',
+  chain_house_sold: 'answer_sell', aske_foreclosure: 'answer_sell', almoner_seat: 'answer_tax', levy_riot: 'answer_tax', plaice_penny: 'answer_debase', scales_fight: 'answer_debase', notice_of_collection: 'answer_default', seats_walk: 'answer_default',
   jory_page: 'hall', legend_named: 'hall', brawl: 'hall', raise: 'hall', homesick: 'hall', nightmares: 'hall', volunteer: 'hall',
 };
 
@@ -766,7 +771,7 @@ function sceneRef(id: string) {
 }
 
 // generic content
-const CONTRACTS = [...collectItems('src/engine/data/contracts.ts', () => 'contracts'), ...collectItems('src/engine/data/contracts-sites.ts', () => 'contracts'), ...collectItems('src/engine/data/backer-scenes.ts', (_id, _o, top) => (top === 'BACKER_CONTRACTS' ? 'contracts' : undefined)), ...collectItems('src/engine/data/act2-scenes.ts', (_id, _o, top) => (top === 'ACT2_CONTRACTS' ? 'contracts' : undefined)), ...collectItems('src/engine/data/act2-council.ts', (_id, _o, top) => (top === 'ACT2_COUNCIL_CONTRACTS' ? 'contracts' : undefined))];
+const CONTRACTS = [...collectItems('src/engine/data/contracts.ts', () => 'contracts'), ...collectItems('src/engine/data/contracts-sites.ts', () => 'contracts'), ...collectItems('src/engine/data/backer-scenes.ts', (_id, _o, top) => (top === 'BACKER_CONTRACTS' ? 'contracts' : undefined)), ...collectItems('src/engine/data/act2-scenes.ts', (_id, _o, top) => (top === 'ACT2_CONTRACTS' ? 'contracts' : undefined)), ...collectItems('src/engine/data/act2-council.ts', (_id, _o, top) => (top === 'ACT2_COUNCIL_CONTRACTS' ? 'contracts' : undefined)), ...collectItems('src/engine/data/act2-answer.ts', (_id, _o, top) => (top === 'ACT2_ANSWER_CONTRACTS' ? 'contracts' : undefined))];
 const CODEX = collectItems('src/engine/data/codex.ts', (_id, _o, top) => (top === 'CODEX' ? 'codex' : top === 'CRIER' ? 'crier' : top === 'JORY' ? 'jory' : undefined));
 const DATES = collectItems('src/engine/data/dates.ts', (_id, _o, top) => (top === 'DATES' ? 'dates' : undefined));
 const TUTORIAL = collectItems('src/engine/data/tutorial.ts', () => 'tutorial');
