@@ -8,7 +8,7 @@
   "threads": 21,
   "scenes": 87,
   "routes": 3645,
-  "outcomes": 1387,
+  "outcomes": 1386,
   "combos": 23920,
   "stuck": [],
   "unseen": 23546,
@@ -1921607,7 +1921607,7 @@
              "label": "Congratulate her.",
              "outcome": "chosen",
              "shownIf": "not (atWar(s)) and ((martaHeir(s)) is 'isbet')",
-             "result": "\"Thank you,\" Isbet says. \"We'll see what the year brings in.\"",
+             "result": "\"Thank you,\" Isbet says. \"I'll send you the firm's rates for next year.\"",
              "sets": [
               "hobbs_isbet"
              ],
@@ -1921638,7 +1921638,7 @@
              "label": "Offer Wren a pact for next year.",
              "outcome": "chosen",
              "shownIf": "not (atWar(s)) and not ((martaHeir(s)) is 'isbet') and (not alive(s, 'isbet'))",
-             "result": "\"I'll sign it for the firm's sake,\" Wren says. \"Not for yours.\"",
+             "result": "\"I'll sign it for the firm's sake, not for yours,\" Wren says.",
              "sets": [
               "hobbs_wren",
               "wren_pact"
@@ -1921689,7 +1921689,7 @@
              "label": "Tell her the guild is sorry about Isbet.",
              "outcome": "chosen",
              "shownIf": "not (atWar(s)) and not ((martaHeir(s)) is 'isbet') and (not alive(s, 'isbet'))",
-             "result": "\"That doesn't change anything,\" Wren says.",
+             "result": "\"Thank you for saying it,\" Wren says. \"The firm and your guild still have to work together.\"",
              "sets": [
               "hobbs_wren"
              ],
@@ -1921813,7 +1921813,7 @@
              "label": "Congratulate her.",
              "outcome": "chosen",
              "shownIf": "not (atWar(s)) and ((martaHeir(s)) is 'isbet')",
-             "result": "\"Thank you,\" Isbet says. \"We'll see what the year brings in.\"",
+             "result": "\"Thank you,\" Isbet says. \"I'll send you the firm's rates for next year.\"",
              "sets": [
               "hobbs_isbet"
              ],
@@ -1921844,7 +1921844,7 @@
              "label": "Offer Wren a pact for next year.",
              "outcome": "chosen",
              "shownIf": "not (atWar(s)) and not ((martaHeir(s)) is 'isbet') and (not alive(s, 'isbet'))",
-             "result": "\"I'll sign it for the firm's sake,\" Wren says. \"Not for yours.\"",
+             "result": "\"I'll sign it for the firm's sake, not for yours,\" Wren says.",
              "sets": [
               "hobbs_wren",
               "wren_pact"
@@ -1921895,7 +1921895,7 @@
              "label": "Tell her the guild is sorry about Isbet.",
              "outcome": "chosen",
              "shownIf": "not (atWar(s)) and not ((martaHeir(s)) is 'isbet') and (not alive(s, 'isbet'))",
-             "result": "\"That doesn't change anything,\" Wren says.",
+             "result": "\"Thank you for saying it,\" Wren says. \"The firm and your guild still have to work together.\"",
              "sets": [
               "hobbs_wren"
              ],
@@ -1922019,7 +1922019,7 @@
              "label": "Congratulate her.",
              "outcome": "chosen",
              "shownIf": "not (atWar(s)) and ((martaHeir(s)) is 'isbet')",
-             "result": "\"Thank you,\" Isbet says. \"We'll see what the year brings in.\"",
+             "result": "\"Thank you,\" Isbet says. \"I'll send you the firm's rates for next year.\"",
              "sets": [
               "hobbs_isbet"
              ],
@@ -1922050,7 +1922050,7 @@
              "label": "Offer Wren a pact for next year.",
              "outcome": "chosen",
              "shownIf": "not (atWar(s)) and not ((martaHeir(s)) is 'isbet') and (not alive(s, 'isbet'))",
-             "result": "\"I'll sign it for the firm's sake,\" Wren says. \"Not for yours.\"",
+             "result": "\"I'll sign it for the firm's sake, not for yours,\" Wren says.",
              "sets": [
               "hobbs_wren",
               "wren_pact"
@@ -1922101,7 +1922101,7 @@
              "label": "Tell her the guild is sorry about Isbet.",
              "outcome": "chosen",
              "shownIf": "not (atWar(s)) and not ((martaHeir(s)) is 'isbet') and (not alive(s, 'isbet'))",
-             "result": "\"That doesn't change anything,\" Wren says.",
+             "result": "\"Thank you for saying it,\" Wren says. \"The firm and your guild still have to work together.\"",
              "sets": [
               "hobbs_wren"
              ],
@@ -1922281,7 +1922281,7 @@
              "outcome": "success",
              "check": "guile check, difficulty guile",
              "shownIf": "not (warWith(s, 'ninth'))",
-             "result": "\"All right. The Ninth sit this one out,\" Mayne says. \"Don't make me sorry I did.\"",
+             "result": "\"All right. The Ninth sit this one out,\" Mayne says. \"Don't make me sorry for it.\"",
              "sets": [
               "ninth_neutral"
              ],
@@ -1922422,7 +1922422,7 @@
              "outcome": "success",
              "check": "guile check, difficulty guile",
              "shownIf": "not (warWith(s, 'ninth'))",
-             "result": "\"All right. The Ninth sit this one out,\" Mayne says. \"Don't make me sorry I did.\"",
+             "result": "\"All right. The Ninth sit this one out,\" Mayne says. \"Don't make me sorry for it.\"",
              "sets": [
               "ninth_neutral"
              ],
@@ -1922565,7 +1922565,7 @@
              "outcome": "success",
              "check": "guile check, difficulty guile",
              "shownIf": "not (warWith(s, 'ninth'))",
-             "result": "\"All right. The Ninth sit this one out,\" Mayne says. \"Don't make me sorry I did.\"",
+             "result": "\"All right. The Ninth sit this one out,\" Mayne says. \"Don't make me sorry for it.\"",
              "sets": [
               "ninth_neutral"
              ],
@@ -1922706,7 +1922706,7 @@
              "outcome": "success",
              "check": "guile check, difficulty guile",
              "shownIf": "not (warWith(s, 'ninth'))",
-             "result": "\"All right. The Ninth sit this one out,\" Mayne says. \"Don't make me sorry I did.\"",
+             "result": "\"All right. The Ninth sit this one out,\" Mayne says. \"Don't make me sorry for it.\"",
              "sets": [
               "ninth_neutral"
              ],
@@ -1922847,7 +1922847,7 @@
              "outcome": "success",
              "check": "guile check, difficulty guile",
              "shownIf": "not (warWith(s, 'ninth'))",
-             "result": "\"All right. The Ninth sit this one out,\" Mayne says. \"Don't make me sorry I did.\"",
+             "result": "\"All right. The Ninth sit this one out,\" Mayne says. \"Don't make me sorry for it.\"",
              "sets": [
               "ninth_neutral"
              ],
@@ -1922990,7 +1922990,7 @@
              "outcome": "success",
              "check": "guile check, difficulty guile",
              "shownIf": "not (warWith(s, 'ninth'))",
-             "result": "\"All right. The Ninth sit this one out,\" Mayne says. \"Don't make me sorry I did.\"",
+             "result": "\"All right. The Ninth sit this one out,\" Mayne says. \"Don't make me sorry for it.\"",
              "sets": [
               "ninth_neutral"
              ],
@@ -1923071,7 +1923071,7 @@
             {
              "node": "root",
              "choice": "pask_ships/root/c1",
-             "label": "We'll buy the count for the guild's stores.",
+             "label": "We'll buy the count for the guild.",
              "outcome": "chosen",
              "result": "Pask leaves a page of figures on Jory's desk.",
              "sets": [
@@ -1923164,7 +1923164,7 @@
             {
              "node": "root",
              "choice": "pask_ships/root/c1",
-             "label": "We'll buy the count for the guild's stores.",
+             "label": "We'll buy the count for the guild.",
              "outcome": "chosen",
              "result": "Pask leaves a page of figures on Jory's desk.",
              "sets": [
@@ -1923240,7 +1923240,7 @@
      "id": "act2_end",
      "title": "Two Years",
      "kind": "story",
-     "file": "src/engine/data/act2-close.ts:339",
+     "file": "src/engine/data/act2-close.ts:338",
      "trigger": [
       "Weeks 95–96",
       "when council.answerResult",
@@ -1923363,7 +1923363,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1923406,7 +1923406,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1923449,7 +1923449,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1923492,7 +1923492,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1923535,7 +1923535,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1923580,7 +1923580,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1923625,7 +1923625,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1923670,7 +1923670,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1923715,7 +1923715,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1923760,7 +1923760,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1923805,7 +1923805,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1923850,7 +1923850,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1923895,7 +1923895,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1923940,7 +1923940,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1923985,7 +1923985,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1924030,7 +1924030,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1924075,7 +1924075,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1924120,7 +1924120,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1924165,7 +1924165,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1924210,7 +1924210,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1924253,7 +1924253,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1924296,7 +1924296,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1924339,7 +1924339,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1924382,7 +1924382,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1924425,7 +1924425,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1924470,7 +1924470,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1924515,7 +1924515,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1924560,7 +1924560,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1924605,7 +1924605,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1924650,7 +1924650,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1924695,7 +1924695,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1924740,7 +1924740,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1924785,7 +1924785,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1924830,7 +1924830,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1924875,7 +1924875,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1924920,7 +1924920,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1924965,7 +1924965,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1925010,7 +1925010,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1925055,7 +1925055,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1925100,7 +1925100,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1925143,7 +1925143,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1925186,7 +1925186,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1925229,7 +1925229,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1925272,7 +1925272,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1925315,7 +1925315,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1925360,7 +1925360,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1925405,7 +1925405,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1925450,7 +1925450,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1925495,7 +1925495,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1925540,7 +1925540,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1925585,7 +1925585,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1925630,7 +1925630,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1925675,7 +1925675,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1925720,7 +1925720,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1925765,7 +1925765,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1925810,7 +1925810,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1925855,7 +1925855,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1925900,7 +1925900,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1925945,7 +1925945,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1925990,7 +1925990,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1926033,7 +1926033,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1926076,7 +1926076,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1926119,7 +1926119,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1926162,7 +1926162,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1926205,7 +1926205,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1926250,7 +1926250,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1926295,7 +1926295,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1926340,7 +1926340,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1926385,7 +1926385,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1926430,7 +1926430,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1926475,7 +1926475,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1926520,7 +1926520,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1926565,7 +1926565,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1926610,7 +1926610,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1926655,7 +1926655,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1926700,7 +1926700,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1926745,7 +1926745,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1926790,7 +1926790,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1926835,7 +1926835,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1926880,7 +1926880,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1926923,7 +1926923,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1926966,7 +1926966,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1927009,7 +1927009,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1927052,7 +1927052,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1927095,7 +1927095,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1927140,7 +1927140,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1927185,7 +1927185,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1927230,7 +1927230,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1927275,7 +1927275,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1927320,7 +1927320,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1927365,7 +1927365,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1927410,7 +1927410,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1927455,7 +1927455,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1927500,7 +1927500,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1927545,7 +1927545,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1927590,7 +1927590,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1927635,7 +1927635,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1927680,7 +1927680,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1927725,7 +1927725,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1927770,7 +1927770,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1927813,7 +1927813,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1927856,7 +1927856,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1927899,7 +1927899,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1927942,7 +1927942,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1927985,7 +1927985,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1928030,7 +1928030,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1928075,7 +1928075,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1928120,7 +1928120,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1928165,7 +1928165,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1928210,7 +1928210,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1928255,7 +1928255,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1928300,7 +1928300,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1928345,7 +1928345,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1928390,7 +1928390,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1928435,7 +1928435,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1928480,7 +1928480,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1928525,7 +1928525,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1928570,7 +1928570,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1928615,7 +1928615,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1928660,7 +1928660,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1928700,7 +1928700,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1928740,7 +1928740,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1928780,7 +1928780,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1928820,7 +1928820,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1928860,7 +1928860,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1928902,7 +1928902,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1928944,7 +1928944,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1928986,7 +1928986,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1929028,7 +1929028,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1929070,7 +1929070,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1929112,7 +1929112,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1929154,7 +1929154,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1929196,7 +1929196,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1929238,7 +1929238,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1929280,7 +1929280,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1929322,7 +1929322,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1929364,7 +1929364,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1929406,7 +1929406,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1929448,7 +1929448,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1929490,7 +1929490,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1929530,7 +1929530,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1929570,7 +1929570,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1929610,7 +1929610,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1929650,7 +1929650,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1929690,7 +1929690,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1929732,7 +1929732,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1929774,7 +1929774,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1929816,7 +1929816,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1929858,7 +1929858,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1929900,7 +1929900,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1929942,7 +1929942,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1929984,7 +1929984,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1930026,7 +1930026,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1930068,7 +1930068,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1930110,7 +1930110,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1930152,7 +1930152,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1930194,7 +1930194,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1930236,7 +1930236,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1930278,7 +1930278,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1930320,7 +1930320,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1930367,7 +1930367,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1930414,7 +1930414,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1930461,7 +1930461,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1930508,7 +1930508,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1930555,7 +1930555,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1930604,7 +1930604,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1930653,7 +1930653,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1930702,7 +1930702,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1930751,7 +1930751,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1930800,7 +1930800,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1930849,7 +1930849,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1930898,7 +1930898,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1930947,7 +1930947,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1930996,7 +1930996,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1931045,7 +1931045,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1931094,7 +1931094,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1931143,7 +1931143,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1931192,7 +1931192,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1931241,7 +1931241,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1931290,7 +1931290,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1931337,7 +1931337,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1931384,7 +1931384,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1931431,7 +1931431,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1931478,7 +1931478,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1931525,7 +1931525,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1931574,7 +1931574,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1931623,7 +1931623,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1931672,7 +1931672,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1931721,7 +1931721,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1931770,7 +1931770,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1931819,7 +1931819,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1931868,7 +1931868,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1931917,7 +1931917,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1931966,7 +1931966,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1932015,7 +1932015,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1932064,7 +1932064,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1932113,7 +1932113,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1932162,7 +1932162,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1932211,7 +1932211,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1932260,7 +1932260,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1932307,7 +1932307,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1932354,7 +1932354,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1932401,7 +1932401,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1932448,7 +1932448,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1932495,7 +1932495,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1932544,7 +1932544,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1932593,7 +1932593,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1932642,7 +1932642,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1932691,7 +1932691,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1932740,7 +1932740,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1932789,7 +1932789,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1932838,7 +1932838,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1932887,7 +1932887,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1932936,7 +1932936,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1932985,7 +1932985,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1933034,7 +1933034,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1933083,7 +1933083,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1933132,7 +1933132,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1933181,7 +1933181,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1933230,7 +1933230,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1933277,7 +1933277,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1933324,7 +1933324,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1933371,7 +1933371,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1933418,7 +1933418,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1933465,7 +1933465,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1933514,7 +1933514,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1933563,7 +1933563,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1933612,7 +1933612,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1933661,7 +1933661,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1933710,7 +1933710,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1933759,7 +1933759,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1933808,7 +1933808,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1933857,7 +1933857,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1933906,7 +1933906,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1933955,7 +1933955,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1934004,7 +1934004,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1934053,7 +1934053,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1934102,7 +1934102,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1934151,7 +1934151,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1934200,7 +1934200,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1934247,7 +1934247,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1934294,7 +1934294,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1934341,7 +1934341,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1934388,7 +1934388,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1934435,7 +1934435,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1934484,7 +1934484,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1934533,7 +1934533,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1934582,7 +1934582,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1934631,7 +1934631,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1934680,7 +1934680,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1934729,7 +1934729,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1934778,7 +1934778,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1934827,7 +1934827,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1934876,7 +1934876,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1934925,7 +1934925,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1934974,7 +1934974,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1935023,7 +1935023,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1935072,7 +1935072,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1935121,7 +1935121,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1935170,7 +1935170,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1935217,7 +1935217,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1935264,7 +1935264,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1935311,7 +1935311,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1935358,7 +1935358,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1935405,7 +1935405,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1935454,7 +1935454,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1935503,7 +1935503,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1935552,7 +1935552,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1935601,7 +1935601,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1935650,7 +1935650,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1935699,7 +1935699,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1935748,7 +1935748,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1935797,7 +1935797,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1935846,7 +1935846,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1935895,7 +1935895,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1935944,7 +1935944,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1935993,7 +1935993,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1936042,7 +1936042,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1936091,7 +1936091,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1936140,7 +1936140,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1936151,6 +1936151,182 @@
       {
        "when": {
         "gallery_porters": true,
+        "brune_spoke": false,
+        "aske_spoke": false,
+        "vorn_words_read": false,
+        "vets_ready": true,
+        "hobbs_wren": true,
+        "hobbs_isbet": false,
+        "ninth_active": false
+       },
+       "varies": [
+        "isbet_truce",
+        "wren_pact"
+       ],
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "act2_end/root/c1",
+             "label": "Continue",
+             "outcome": "chosen",
+             "result": "Back to work.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 456
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "gallery_porters": false,
+        "brune_spoke": true,
+        "aske_spoke": false,
+        "vorn_words_read": false,
+        "vets_ready": true,
+        "hobbs_wren": true,
+        "hobbs_isbet": false,
+        "ninth_active": false
+       },
+       "varies": [
+        "isbet_truce",
+        "wren_pact"
+       ],
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "act2_end/root/c1",
+             "label": "Continue",
+             "outcome": "chosen",
+             "result": "Back to work.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 456
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "gallery_porters": false,
+        "brune_spoke": false,
+        "aske_spoke": true,
+        "vorn_words_read": false,
+        "vets_ready": true,
+        "hobbs_wren": true,
+        "hobbs_isbet": false,
+        "ninth_active": false
+       },
+       "varies": [
+        "isbet_truce",
+        "wren_pact"
+       ],
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "act2_end/root/c1",
+             "label": "Continue",
+             "outcome": "chosen",
+             "result": "Back to work.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 456
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "gallery_porters": false,
+        "brune_spoke": false,
+        "aske_spoke": false,
+        "vorn_words_read": true,
+        "vets_ready": true,
+        "hobbs_wren": true,
+        "hobbs_isbet": false,
+        "ninth_active": false
+       },
+       "varies": [
+        "isbet_truce",
+        "wren_pact"
+       ],
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "act2_end/root/c1",
+             "label": "Continue",
+             "outcome": "chosen",
+             "result": "Back to work.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 456
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "gallery_porters": false,
         "brune_spoke": false,
         "aske_spoke": false,
         "vorn_words_read": false,
@@ -1936184,183 +1936360,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "when": {
-        "gallery_porters": false,
-        "brune_spoke": true,
-        "aske_spoke": false,
-        "vorn_words_read": false,
-        "vets_ready": true,
-        "hobbs_wren": true,
-        "hobbs_isbet": false,
-        "ninth_active": false
-       },
-       "varies": [
-        "isbet_truce",
-        "wren_pact"
-       ],
-       "truncated": false,
-       "outcomes": [
-        {
-         "sets": [],
-         "clears": [],
-         "contracts": [],
-         "end": "closes",
-         "routes": 1,
-         "paths": [
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "act2_end/root/c1",
-             "label": "Continue",
-             "outcome": "chosen",
-             "result": "Back to work.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 457
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "when": {
-        "gallery_porters": false,
-        "brune_spoke": false,
-        "aske_spoke": true,
-        "vorn_words_read": false,
-        "vets_ready": true,
-        "hobbs_wren": true,
-        "hobbs_isbet": false,
-        "ninth_active": false
-       },
-       "varies": [
-        "isbet_truce",
-        "wren_pact"
-       ],
-       "truncated": false,
-       "outcomes": [
-        {
-         "sets": [],
-         "clears": [],
-         "contracts": [],
-         "end": "closes",
-         "routes": 1,
-         "paths": [
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "act2_end/root/c1",
-             "label": "Continue",
-             "outcome": "chosen",
-             "result": "Back to work.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 457
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "when": {
-        "gallery_porters": false,
-        "brune_spoke": false,
-        "aske_spoke": false,
-        "vorn_words_read": true,
-        "vets_ready": true,
-        "hobbs_wren": true,
-        "hobbs_isbet": false,
-        "ninth_active": false
-       },
-       "varies": [
-        "isbet_truce",
-        "wren_pact"
-       ],
-       "truncated": false,
-       "outcomes": [
-        {
-         "sets": [],
-         "clears": [],
-         "contracts": [],
-         "end": "closes",
-         "routes": 1,
-         "paths": [
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "act2_end/root/c1",
-             "label": "Continue",
-             "outcome": "chosen",
-             "result": "Back to work.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 457
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "when": {
-        "gallery_porters": false,
-        "brune_spoke": false,
-        "aske_spoke": false,
-        "vorn_words_read": false,
-        "vets_ready": true,
-        "hobbs_wren": true,
-        "hobbs_isbet": false,
-        "ninth_active": false
-       },
-       "varies": [
-        "isbet_truce",
-        "wren_pact"
-       ],
-       "truncated": false,
-       "outcomes": [
-        {
-         "sets": [],
-         "clears": [],
-         "contracts": [],
-         "end": "closes",
-         "routes": 1,
-         "paths": [
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "act2_end/root/c1",
-             "label": "Continue",
-             "outcome": "chosen",
-             "result": "Back to work.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1936406,7 +1936406,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1936452,7 +1936452,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1936498,7 +1936498,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1936544,7 +1936544,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1936590,7 +1936590,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1936636,7 +1936636,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1936682,7 +1936682,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1936728,7 +1936728,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1936774,7 +1936774,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1936820,7 +1936820,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1936866,7 +1936866,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1936912,7 +1936912,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1936958,7 +1936958,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1937004,7 +1937004,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1937050,7 +1937050,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1937094,7 +1937094,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1937138,7 +1937138,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1937182,7 +1937182,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1937226,7 +1937226,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1937270,7 +1937270,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1937316,7 +1937316,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1937362,7 +1937362,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1937408,7 +1937408,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1937454,7 +1937454,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1937500,7 +1937500,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1937546,7 +1937546,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1937592,7 +1937592,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1937638,7 +1937638,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1937684,7 +1937684,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1937730,7 +1937730,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1937776,7 +1937776,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1937822,7 +1937822,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1937868,7 +1937868,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1937914,7 +1937914,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1937960,7 +1937960,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1938007,7 +1938007,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1938054,7 +1938054,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1938101,7 +1938101,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1938148,7 +1938148,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1938195,7 +1938195,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1938244,7 +1938244,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1938293,7 +1938293,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1938342,7 +1938342,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1938391,7 +1938391,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1938440,7 +1938440,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1938489,7 +1938489,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1938538,7 +1938538,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1938587,7 +1938587,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1938636,7 +1938636,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1938685,7 +1938685,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1938734,7 +1938734,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1938783,7 +1938783,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1938832,7 +1938832,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1938881,7 +1938881,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1938930,7 +1938930,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1938977,7 +1938977,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1939024,7 +1939024,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1939071,7 +1939071,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1939118,7 +1939118,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1939165,7 +1939165,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1939214,7 +1939214,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1939263,7 +1939263,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1939312,7 +1939312,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1939361,7 +1939361,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1939410,7 +1939410,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1939459,7 +1939459,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1939508,7 +1939508,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1939557,7 +1939557,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1939606,7 +1939606,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1939655,7 +1939655,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1939704,7 +1939704,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1939753,7 +1939753,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1939802,7 +1939802,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1939851,7 +1939851,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1939900,7 +1939900,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1939947,7 +1939947,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1939994,7 +1939994,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1940041,7 +1940041,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1940088,7 +1940088,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1940135,7 +1940135,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1940184,7 +1940184,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1940233,7 +1940233,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1940282,7 +1940282,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1940331,7 +1940331,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1940380,7 +1940380,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1940429,7 +1940429,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1940478,7 +1940478,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1940527,7 +1940527,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1940576,7 +1940576,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1940625,7 +1940625,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1940674,7 +1940674,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1940723,7 +1940723,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1940772,7 +1940772,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1940821,7 +1940821,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1940870,7 +1940870,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1940917,7 +1940917,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1940964,7 +1940964,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1941011,7 +1941011,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1941058,7 +1941058,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1941105,7 +1941105,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1941154,7 +1941154,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1941203,7 +1941203,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1941252,7 +1941252,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1941301,7 +1941301,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1941350,7 +1941350,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1941399,7 +1941399,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1941448,7 +1941448,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1941497,7 +1941497,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1941546,7 +1941546,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1941595,7 +1941595,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1941644,7 +1941644,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1941693,7 +1941693,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1941742,7 +1941742,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1941791,7 +1941791,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1941840,7 +1941840,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1941887,7 +1941887,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1941934,7 +1941934,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1941981,7 +1941981,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1942028,7 +1942028,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1942075,7 +1942075,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1942124,7 +1942124,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1942173,7 +1942173,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1942222,7 +1942222,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1942271,7 +1942271,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1942320,7 +1942320,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1942369,7 +1942369,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1942418,7 +1942418,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1942467,7 +1942467,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1942516,7 +1942516,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1942565,7 +1942565,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1942614,7 +1942614,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1942663,7 +1942663,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1942712,7 +1942712,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1942761,7 +1942761,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1942810,7 +1942810,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1942857,7 +1942857,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1942904,7 +1942904,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1942951,7 +1942951,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1942998,7 +1942998,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1943045,7 +1943045,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1943094,7 +1943094,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1943143,7 +1943143,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1943192,7 +1943192,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1943241,7 +1943241,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1943290,7 +1943290,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1943339,7 +1943339,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1943388,7 +1943388,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1943437,7 +1943437,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1943486,7 +1943486,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1943535,7 +1943535,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1943584,7 +1943584,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1943633,7 +1943633,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1943682,7 +1943682,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1943731,7 +1943731,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1943780,7 +1943780,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1943824,7 +1943824,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1943868,7 +1943868,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1943912,7 +1943912,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1943956,7 +1943956,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1944000,7 +1944000,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1944046,7 +1944046,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1944092,7 +1944092,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1944138,7 +1944138,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1944184,7 +1944184,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1944230,7 +1944230,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1944276,7 +1944276,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1944322,7 +1944322,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1944368,7 +1944368,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1944414,7 +1944414,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1944460,7 +1944460,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1944506,7 +1944506,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1944552,7 +1944552,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1944598,7 +1944598,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1944644,7 +1944644,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1944690,7 +1944690,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1944701,182 +1944701,6 @@
       {
        "when": {
         "gallery_porters": true,
-        "brune_spoke": false,
-        "aske_spoke": false,
-        "vorn_words_read": false,
-        "vets_ready": false,
-        "hobbs_wren": false,
-        "hobbs_isbet": true,
-        "wren_pact": false,
-        "ninth_active": false
-       },
-       "varies": [
-        "isbet_truce"
-       ],
-       "truncated": false,
-       "outcomes": [
-        {
-         "sets": [],
-         "clears": [],
-         "contracts": [],
-         "end": "closes",
-         "routes": 1,
-         "paths": [
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "act2_end/root/c1",
-             "label": "Continue",
-             "outcome": "chosen",
-             "result": "Back to work.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 457
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "when": {
-        "gallery_porters": false,
-        "brune_spoke": true,
-        "aske_spoke": false,
-        "vorn_words_read": false,
-        "vets_ready": false,
-        "hobbs_wren": false,
-        "hobbs_isbet": true,
-        "wren_pact": false,
-        "ninth_active": false
-       },
-       "varies": [
-        "isbet_truce"
-       ],
-       "truncated": false,
-       "outcomes": [
-        {
-         "sets": [],
-         "clears": [],
-         "contracts": [],
-         "end": "closes",
-         "routes": 1,
-         "paths": [
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "act2_end/root/c1",
-             "label": "Continue",
-             "outcome": "chosen",
-             "result": "Back to work.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 457
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "when": {
-        "gallery_porters": false,
-        "brune_spoke": false,
-        "aske_spoke": true,
-        "vorn_words_read": false,
-        "vets_ready": false,
-        "hobbs_wren": false,
-        "hobbs_isbet": true,
-        "wren_pact": false,
-        "ninth_active": false
-       },
-       "varies": [
-        "isbet_truce"
-       ],
-       "truncated": false,
-       "outcomes": [
-        {
-         "sets": [],
-         "clears": [],
-         "contracts": [],
-         "end": "closes",
-         "routes": 1,
-         "paths": [
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "act2_end/root/c1",
-             "label": "Continue",
-             "outcome": "chosen",
-             "result": "Back to work.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 457
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "when": {
-        "gallery_porters": false,
-        "brune_spoke": false,
-        "aske_spoke": false,
-        "vorn_words_read": true,
-        "vets_ready": false,
-        "hobbs_wren": false,
-        "hobbs_isbet": true,
-        "wren_pact": false,
-        "ninth_active": false
-       },
-       "varies": [
-        "isbet_truce"
-       ],
-       "truncated": false,
-       "outcomes": [
-        {
-         "sets": [],
-         "clears": [],
-         "contracts": [],
-         "end": "closes",
-         "routes": 1,
-         "paths": [
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "act2_end/root/c1",
-             "label": "Continue",
-             "outcome": "chosen",
-             "result": "Back to work.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 457
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "when": {
-        "gallery_porters": false,
         "brune_spoke": false,
         "aske_spoke": false,
         "vorn_words_read": false,
@@ -1944910,7 +1944734,183 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "gallery_porters": false,
+        "brune_spoke": true,
+        "aske_spoke": false,
+        "vorn_words_read": false,
+        "vets_ready": false,
+        "hobbs_wren": false,
+        "hobbs_isbet": true,
+        "wren_pact": false,
+        "ninth_active": false
+       },
+       "varies": [
+        "isbet_truce"
+       ],
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "act2_end/root/c1",
+             "label": "Continue",
+             "outcome": "chosen",
+             "result": "Back to work.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 456
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "gallery_porters": false,
+        "brune_spoke": false,
+        "aske_spoke": true,
+        "vorn_words_read": false,
+        "vets_ready": false,
+        "hobbs_wren": false,
+        "hobbs_isbet": true,
+        "wren_pact": false,
+        "ninth_active": false
+       },
+       "varies": [
+        "isbet_truce"
+       ],
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "act2_end/root/c1",
+             "label": "Continue",
+             "outcome": "chosen",
+             "result": "Back to work.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 456
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "gallery_porters": false,
+        "brune_spoke": false,
+        "aske_spoke": false,
+        "vorn_words_read": true,
+        "vets_ready": false,
+        "hobbs_wren": false,
+        "hobbs_isbet": true,
+        "wren_pact": false,
+        "ninth_active": false
+       },
+       "varies": [
+        "isbet_truce"
+       ],
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "act2_end/root/c1",
+             "label": "Continue",
+             "outcome": "chosen",
+             "result": "Back to work.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 456
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "gallery_porters": false,
+        "brune_spoke": false,
+        "aske_spoke": false,
+        "vorn_words_read": false,
+        "vets_ready": false,
+        "hobbs_wren": false,
+        "hobbs_isbet": true,
+        "wren_pact": false,
+        "ninth_active": false
+       },
+       "varies": [
+        "isbet_truce"
+       ],
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "act2_end/root/c1",
+             "label": "Continue",
+             "outcome": "chosen",
+             "result": "Back to work.",
+             "sets": [],
+             "clears": [],
+             "contracts": [],
+             "line": 456
             }
            ]
           }
@@ -1944956,7 +1944956,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1945002,7 +1945002,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1945048,7 +1945048,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1945094,7 +1945094,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1945140,7 +1945140,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1945186,7 +1945186,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1945232,7 +1945232,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1945278,7 +1945278,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1945324,7 +1945324,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1945370,7 +1945370,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1945416,7 +1945416,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1945462,7 +1945462,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1945508,7 +1945508,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1945554,7 +1945554,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1945600,7 +1945600,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1945645,7 +1945645,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1945690,7 +1945690,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1945735,7 +1945735,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1945780,7 +1945780,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1945825,7 +1945825,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1945872,7 +1945872,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1945919,7 +1945919,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1945966,7 +1945966,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1946013,7 +1946013,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1946060,7 +1946060,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1946107,7 +1946107,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1946154,7 +1946154,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1946201,7 +1946201,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1946248,7 +1946248,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1946295,7 +1946295,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1946342,7 +1946342,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1946389,7 +1946389,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1946436,7 +1946436,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1946483,7 +1946483,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1946530,7 +1946530,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1946575,7 +1946575,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1946620,7 +1946620,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1946665,7 +1946665,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1946710,7 +1946710,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1946755,7 +1946755,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1946802,7 +1946802,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1946849,7 +1946849,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1946896,7 +1946896,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1946943,7 +1946943,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1946990,7 +1946990,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1947037,7 +1947037,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1947084,7 +1947084,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1947131,7 +1947131,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1947178,7 +1947178,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1947225,7 +1947225,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1947272,7 +1947272,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1947319,7 +1947319,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1947366,7 +1947366,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1947413,7 +1947413,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1947460,7 +1947460,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1947505,7 +1947505,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1947550,7 +1947550,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1947595,7 +1947595,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1947640,7 +1947640,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1947685,7 +1947685,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1947732,7 +1947732,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1947779,7 +1947779,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1947826,7 +1947826,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1947873,7 +1947873,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1947920,7 +1947920,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1947967,7 +1947967,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1948014,7 +1948014,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1948061,7 +1948061,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1948108,7 +1948108,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1948155,7 +1948155,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1948202,7 +1948202,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1948249,7 +1948249,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1948296,7 +1948296,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1948343,7 +1948343,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1948390,7 +1948390,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1948435,7 +1948435,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1948480,7 +1948480,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1948525,7 +1948525,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1948570,7 +1948570,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1948615,7 +1948615,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1948662,7 +1948662,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1948709,7 +1948709,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1948756,7 +1948756,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1948803,7 +1948803,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1948850,7 +1948850,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1948897,7 +1948897,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1948944,7 +1948944,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1948991,7 +1948991,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1949038,7 +1949038,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1949085,7 +1949085,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1949132,7 +1949132,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1949179,7 +1949179,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1949226,7 +1949226,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1949273,7 +1949273,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1949320,7 +1949320,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1949365,7 +1949365,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1949410,7 +1949410,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1949455,7 +1949455,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1949500,7 +1949500,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1949545,7 +1949545,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1949592,7 +1949592,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1949639,7 +1949639,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1949686,7 +1949686,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1949733,7 +1949733,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1949780,7 +1949780,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1949827,7 +1949827,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1949874,7 +1949874,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1949921,7 +1949921,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1949968,7 +1949968,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1950015,7 +1950015,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1950062,7 +1950062,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1950109,7 +1950109,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1950156,7 +1950156,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1950203,7 +1950203,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1950250,7 +1950250,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1950295,7 +1950295,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1950340,7 +1950340,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1950385,7 +1950385,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1950430,7 +1950430,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1950475,7 +1950475,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1950522,7 +1950522,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1950569,7 +1950569,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1950616,7 +1950616,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1950663,7 +1950663,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1950710,7 +1950710,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1950757,7 +1950757,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1950804,7 +1950804,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1950851,7 +1950851,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1950898,7 +1950898,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1950945,7 +1950945,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1950992,7 +1950992,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1951039,7 +1951039,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1951086,7 +1951086,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1951133,7 +1951133,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1951180,7 +1951180,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1951222,7 +1951222,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1951264,7 +1951264,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1951306,7 +1951306,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1951348,7 +1951348,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1951390,7 +1951390,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1951434,7 +1951434,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1951478,7 +1951478,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1951522,7 +1951522,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1951566,7 +1951566,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1951610,7 +1951610,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1951654,7 +1951654,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1951698,7 +1951698,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1951742,7 +1951742,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1951786,7 +1951786,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1951830,7 +1951830,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1951874,7 +1951874,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1951918,7 +1951918,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1951962,7 +1951962,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1952006,7 +1952006,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1952050,7 +1952050,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1952092,7 +1952092,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1952134,7 +1952134,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1952176,7 +1952176,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1952218,7 +1952218,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1952260,7 +1952260,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1952304,7 +1952304,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1952348,7 +1952348,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1952392,7 +1952392,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1952436,7 +1952436,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1952480,7 +1952480,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1952524,7 +1952524,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1952568,7 +1952568,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1952612,7 +1952612,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1952656,7 +1952656,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1952700,7 +1952700,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1952744,7 +1952744,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1952788,7 +1952788,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1952832,7 +1952832,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1952876,7 +1952876,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1952920,7 +1952920,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 457
+             "line": 456
             }
            ]
           }
@@ -1954407,127 +1954407,10 @@
      "variants": [
       {
        "when": {
-        "hobbs_wren": true,
-        "isbet_betrayed": true,
-        "isbet_pact": false
-       },
-       "truncated": false,
-       "outcomes": [
-        {
-         "sets": [],
-         "clears": [],
-         "contracts": [],
-         "end": "closes",
-         "routes": 6,
-         "paths": [
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "field_rivals/root/c1",
-             "label": "Race them there",
-             "outcome": "success",
-             "check": "endurance check, difficulty 8 + t",
-             "result": "The squad leaves at once to get there ahead of the Hobbs.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 194
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "field_rivals/root/c1",
-             "label": "Race them there",
-             "outcome": "failure",
-             "check": "endurance check, difficulty 8 + t",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 194
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "field_rivals/root/c2",
-             "label": "Raid their camp on the road",
-             "outcome": "success",
-             "check": "stealth check, difficulty 10 + t",
-             "result": "The squad leaves with orders to raid the Hobbs' camp on the first night out.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 202
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "field_rivals/root/c2",
-             "label": "Raid their camp on the road",
-             "outcome": "failure",
-             "check": "stealth check, difficulty 10 + t",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 202
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "field_rivals/root/c3",
-             "label": "Let them go first",
-             "outcome": "chosen",
-             "result": "The Hobbs are out of town by noon. Isbet rides past the hall door without looking at it.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 210
-            }
-           ]
-          },
-          {
-           "orders": 1,
-           "steps": [
-            {
-             "node": "root",
-             "choice": "field_rivals/root/c4",
-             "label": "Call them back",
-             "outcome": "chosen",
-             "result": "The squad unpacks and stays in the hall. The Hobbs leave for the job by noon. Isbet rides past the hall door without looking at it.",
-             "sets": [],
-             "clears": [],
-             "contracts": [],
-             "line": 216
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "when": {
-        "hobbs_wren": true,
-        "isbet_betrayed": false
+        "hobbs_wren": true
        },
        "varies": [
+        "isbet_betrayed",
         "isbet_pact"
        ],
        "truncated": false,
@@ -1954552,7 +1954435,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 194
+             "line": 198
             }
            ]
           },
@@ -1954568,7 +1954451,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 194
+             "line": 198
             }
            ]
           },
@@ -1954585,7 +1954468,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 202
+             "line": 206
             }
            ]
           },
@@ -1954601,7 +1954484,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 202
+             "line": 206
             }
            ]
           },
@@ -1954617,7 +1954500,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 210
+             "line": 214
             }
            ]
           },
@@ -1954633,7 +1954516,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 216
+             "line": 220
             }
            ]
           }
@@ -1954669,7 +1954552,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 194
+             "line": 198
             }
            ]
           },
@@ -1954685,7 +1954568,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 194
+             "line": 198
             }
            ]
           },
@@ -1954702,7 +1954585,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 202
+             "line": 206
             }
            ]
           },
@@ -1954718,7 +1954601,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 202
+             "line": 206
             }
            ]
           },
@@ -1954734,7 +1954617,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 210
+             "line": 214
             }
            ]
           },
@@ -1954750,7 +1954633,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 216
+             "line": 220
             }
            ]
           }
@@ -1954786,7 +1954669,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 194
+             "line": 198
             }
            ]
           },
@@ -1954802,7 +1954685,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 194
+             "line": 198
             }
            ]
           },
@@ -1954819,7 +1954702,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 202
+             "line": 206
             }
            ]
           },
@@ -1954835,7 +1954718,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 202
+             "line": 206
             }
            ]
           },
@@ -1954851,7 +1954734,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 210
+             "line": 214
             }
            ]
           },
@@ -1954867,7 +1954750,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 216
+             "line": 220
             }
            ]
           }
@@ -1954903,7 +1954786,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 194
+             "line": 198
             }
            ]
           },
@@ -1954919,7 +1954802,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 194
+             "line": 198
             }
            ]
           },
@@ -1954936,7 +1954819,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 202
+             "line": 206
             }
            ]
           },
@@ -1954952,7 +1954835,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 202
+             "line": 206
             }
            ]
           },
@@ -1954968,7 +1954851,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 210
+             "line": 214
             }
            ]
           },
@@ -1954984,7 +1954867,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 216
+             "line": 220
             }
            ]
           }
@@ -1954998,7 +1954881,7 @@
      "id": "field_weather",
      "title": "The Weather Turns",
      "kind": "road",
-     "file": "src/engine/data/field.ts:227",
+     "file": "src/engine/data/field.ts:231",
      "trigger": [
       "picks a member where onRoad(s, m) and ['Autumn', 'Winter'].includes(seasonOf(week))",
       "random draw, weight 2"
@@ -1955029,7 +1954912,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 234
+             "line": 238
             }
            ]
           },
@@ -1955045,7 +1954928,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 235
+             "line": 239
             }
            ]
           },
@@ -1955075,7 +1954958,7 @@
      "id": "field_tracks",
      "title": "Fresh Tracks",
      "kind": "road",
-     "file": "src/engine/data/field.ts:239",
+     "file": "src/engine/data/field.ts:243",
      "trigger": [
       "picks a member where onRoad(s, m) and squadOf(s, missionOf(s, m)).some((x) => x.profession is 'scout' or x.profession is 'skirmisher') and missionOf(s, m).contract.hidden.some((h) => not h.revealed)",
       "random draw, weight 2.5"
@@ -1955106,7 +1954989,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 249
+             "line": 253
             }
            ]
           },
@@ -1955122,7 +1955005,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 250
+             "line": 254
             }
            ]
           },
@@ -1955152,7 +1955035,7 @@
      "id": "field_crown_wagons",
      "title": "The Crown's Wagons",
      "kind": "road",
-     "file": "src/engine/data/field.ts:254",
+     "file": "src/engine/data/field.ts:258",
      "trigger": [
       "picks a member where onRoad(s, m) and silver_abandoned and missionOf(s, m).contract.expedition.site is 'anselm'",
       "needs alive: Lord Treasurer Aubrey Fenn",
@@ -1955189,7 +1955072,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 266
+             "line": 270
             }
            ]
           },
@@ -1955205,7 +1955088,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 272
+             "line": 276
             }
            ]
           },
@@ -1955221,7 +1955104,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 277
+             "line": 281
             }
            ]
           }
@@ -1955243,7 +1955126,7 @@
      "id": "field_writ",
      "title": "A Treasury Writ",
      "kind": "road",
-     "file": "src/engine/data/field.ts:285",
+     "file": "src/engine/data/field.ts:289",
      "trigger": [
       "picks a member where onRoad(s, m) and fenn_ally",
       "needs alive: Lord Treasurer Aubrey Fenn",
@@ -1955280,7 +1955163,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 297
+             "line": 301
             }
            ]
           },
@@ -1955296,7 +1955179,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 303
+             "line": 307
             }
            ]
           },
@@ -1955312,7 +1955195,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 308
+             "line": 312
             }
            ]
           }
