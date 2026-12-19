@@ -142,7 +142,7 @@ export const CODEX: CodexEntry[] = [
     title: 'Marta Hobb',
     category: 'People',
     text: 'Marta Hobb has collected debts in Varrow for thirty years with Hobb & Daughters, your rival guild. She calls everyone "dear". Her eldest daughter, Isbet, puts a price on everything, people included.',
-    source: (s) => (s.npcs.marta?.status === 'gone' ? `She visited, with her daughters. She has retired to the coast${s.rivals.hobbs?.active ? `, and ${s.flags.hobbs_wren ? 'Wren' : 'Isbet'} runs the firm now` : ', and Hobb & Daughters has closed'}.` : 'She visited, with her daughters.'),
+    source: (s) => (s.npcs.marta?.status === 'gone' ? `She visited, with her daughters. She has retired to the coast${s.rivals.hobbs?.active ? `, and ${s.flags.hobbs_wren ? 'Wren' : 'Isbet'} runs the firm now` : ', and Hobb & Daughters have closed'}.` : 'She visited, with her daughters.'),
     unlock: (s) => fired(s, 'hobbs_arrive'),
   },
   {

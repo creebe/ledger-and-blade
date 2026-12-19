@@ -52,7 +52,7 @@ const sistersChoices = (s: GameState): EventChoice[] => {
     return [
       {
         label: 'Propose a truce for sixteen weeks.',
-        detail: `−${cost} Influence. Truce with Hobb & Daughters until week ${s.week + ISBET_TRUCE_WEEKS}: no raids, thefts or attacks either way.${pact}`,
+        detail: `−${cost} Influence. Truce with Hobb & Daughters until week ${s.week + ISBET_TRUCE_WEEKS}: no raids, thefts or attacks either way, and the guild's planned operations against them leave the board.${pact}`,
         requires: { influence: cost },
         effects: { influence: -cost, hobbsHeir: 'isbet', truce: { rival: 'hobbs', until: s.week + ISBET_TRUCE_WEEKS }, flag: 'isbet_truce' },
         resultText: `"Until week ${s.week + ISBET_TRUCE_WEEKS}, then," Isbet says. "I'll tell my crews tonight."`,
@@ -61,7 +61,7 @@ const sistersChoices = (s: GameState): EventChoice[] => {
         label: 'Congratulate her.',
         detail: `Isbet +5.${pact}`,
         effects: { hobbsHeir: 'isbet', npc: { id: 'isbet', attitude: 5 } },
-        resultText: '"Thank you," Isbet says. "I\'ll send you the firm\'s rates for next year."',
+        resultText: cold ? '"I\'ll send you the firm\'s rates for next year," Isbet says.' : '"Thank you," Isbet says. "I\'ll send you the firm\'s rates for next year."',
       },
     ];
   }
@@ -169,20 +169,13 @@ export const NINTH_TRUCE_WEEKS = 24;
 export const NINTH_GUILE = 15;
 export const NINTH_GUILE_FRIEND = 11;
 export const NINTH_FRIEND_AT = 20;
-/** The Ninth's aggression when they take the bank's pay. */
-export const NINTH_BANK_AGGRESSION = 0.2;
-
 const mayneChoices = (s: GameState): EventChoice[] => {
   if (warWith(s, 'ninth'))
     return [
       {
         label: 'Continue',
         detail: "The Ninth march with the bank's company next year.",
-        effects: {
-          flag: 'ninth_bank',
-          rival: 'ninth',
-          rivalAggression: NINTH_BANK_AGGRESSION,
-        },
+        effects: { flag: 'ninth_bank' },
         resultText: 'Jory files the notice.',
       },
     ];
@@ -191,7 +184,7 @@ const mayneChoices = (s: GameState): EventChoice[] => {
   return [
     {
       label: "We'll match it.",
-      detail: `−${NINTH_PAY} silver. Mayne +15. The Ninth take the guild's pay next year instead of the bank's. Truce with the Ninth until week ${s.week + NINTH_TRUCE_WEEKS}: no raids, thefts or attacks either way, and Mayne stops recruiting from the guild.`,
+      detail: `−${NINTH_PAY} silver. Mayne +15. The Ninth take the guild's pay next year instead of the bank's. Truce with the Ninth until week ${s.week + NINTH_TRUCE_WEEKS}: no raids, thefts or attacks either way, Mayne stops recruiting from the guild, and the guild's planned operations against the Ninth leave the board.`,
       requires: { crowns: NINTH_PAY },
       effects: {
         crowns: -NINTH_PAY,
@@ -203,21 +196,17 @@ const mayneChoices = (s: GameState): EventChoice[] => {
     },
     {
       label: 'Ask him to sit it out.',
-      detail: `Guile check (difficulty ${guile}${friend ? ', lower because Mayne likes the guild' : ''}). Success: no cost, and the guild has Mayne's word that the Ninth won't march with the bank's company. Failure: the Ninth take the bank's pay and march with its company, and they become more aggressive toward the guild.`,
+      detail: `Guile check (difficulty ${guile}${friend ? ', lower because Mayne likes the guild' : ''}). Success: no cost, and the guild has Mayne's word that the Ninth won't march with the bank's company. Failure: the Ninth take the bank's pay and march with its company next year.`,
       check: { approach: 'guile', difficulty: guile },
       effects: { flag: 'ninth_neutral' },
-      failEffects: {
-        flag: 'ninth_bank',
-        rival: 'ninth',
-        rivalAggression: NINTH_BANK_AGGRESSION,
-      },
+      failEffects: { flag: 'ninth_bank' },
       resultText: '"All right. The Ninth sit this one out," Mayne says. "Don\'t make me sorry for it."',
       failText: '"Sitting out doesn\'t pay my men," Mayne says. "I\'m taking the bank\'s silver."',
     },
     {
       label: "Tell him to take the bank's money.",
-      detail: "Mayne +5, Intel +3: Mayne tells the guild where the bank's company means to march. The Ninth march with it next year, and they become more aggressive toward the guild.",
-      effects: { flag: 'ninth_bank', rival: 'ninth', rivalAggression: NINTH_BANK_AGGRESSION, intel: 3, npc: { id: 'mayne', attitude: 5 } },
+      detail: "Mayne +5, Intel +3: Mayne tells the guild where the bank's company means to march. The Ninth march with it next year.",
+      effects: { flag: 'ninth_bank', intel: 3, npc: { id: 'mayne', attitude: 5 } },
       resultText: '"No hard feelings, then," Mayne says. "The company lands at Port Anselm and marches up the river road. I\'ll tell you when."',
     },
   ];
@@ -381,14 +370,14 @@ const ACT2_END: EventDef = {
         s.flags.treaty_exposed && 'The guild told the Council that the bank wants to write the next treaty.',
         s.flags.vorn_refused && !s.flags.vorn_words_read && "The guild turned down Vorn's offer and kept what she said about the next treaty from the Council.",
         s.flags.vorn_declined && "The guild turned down Vorn's request to argue for the sale.",
-        s.flags.first_call_refused && "The guild turned down the bank's first call on its time, after the bank paid 200 silver of the guild's loan.",
+        s.flags.first_call_refused && "That answer refused the bank's first call on the guild's time, which the bank bought by paying 200 silver of the guild's loan.",
         s.flags.vets_ready && 'The old soldiers from Cassel Ford are ready to turn out for the guild.',
         s.flags.vets_home && 'The old soldiers stayed home, as the guild asked.',
         s.flags.orme_votes_bought && !s.flags.orme_refused && !s.flags.orme_job_refused && "Orme expects the guild's people for his wool convoy to Harrowmere in the spring.",
         s.flags.orme_votes_refused && "The guild turned down Orme's offer of the lender's votes.",
-        s.flags.coop_fund_paid && "The co-op's strike fund still holds the guild's 60 silver.",
+        s.flags.coop_fund_paid && "The guild's 60 silver in the co-op's strike fund fed the porters during the strike.",
         s.flags.coop_fund_refused && 'The co-op kept collecting its strike fund after the guild asked it to stop.',
-        s.flags.penny_proof && "Mirela's figures on the light pennies are in the guild's strongbox.",
+        s.flags.penny_proof && !s.flags.penny_sold_lender && "Mirela's figures on the light pennies are in the guild's strongbox.",
         s.flags.penny_sold_fenn && "Fenn keeps Mirela's figures on the light pennies at the Treasury.",
         s.flags.seats_bought && 'The Fourteen hold two seats on the Council.',
         s.flags.fourteen_ferrers && "Lord Ferrers' families pay the bank every year to keep their castles.",
@@ -423,7 +412,7 @@ const ACT2_END: EventDef = {
         s.flags.oda_refused && "Saint Oda's turned down the Treasury's Council seat.",
         s.flags.penny_published && "The Assay Office has published the new penny's weights. It carries less silver than the Council's decree allows.",
         s.flags.penny_delayed && `${alive(s, 'plaice') ? 'Master Assayer Plaice' : 'The Assay Office'} will publish the new penny's weights in week 110.`,
-        s.flags.penny_sold_lender && "The guild sold the new penny's weights to the lender before they were published.",
+        s.flags.penny_sold_lender && `The guild sold the new penny's weights${s.flags.penny_proof ? ", with Mirela's figures," : ''} to the lender before they were published.`,
         s.flags.scales_guarded && "Your people guarded the lender's scales while its moneychangers weighed every penny.",
         s.flags.pennies_by_count && 'The guild took pennies by count at the hall while the lender weighed them.',
         s.flags.scales_out && 'The guild stayed out when the lender weighed every penny.',

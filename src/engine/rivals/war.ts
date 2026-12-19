@@ -407,12 +407,12 @@ export function afterLeaderDies(state: GameState, id: RivalId, who: NpcId) {
     if (who === 'wren') {
       closes(
         state.npcs.marta?.status === 'dead'
-          ? "Wren Hobb was buried at Saint Oda's. Nobody is left to run the firm, so its debts were sold to the bank. Hobb & Daughters is finished as a rival."
-          : "Wren Hobb was buried at Saint Oda's. Nobody is left to run the firm, so Marta Hobb sold its debts to the bank from the coast. Hobb & Daughters is finished as a rival.",
+          ? "Wren Hobb was buried at Saint Oda's. Nobody is left to run the firm, so its debts were sold to the bank. Hobb & Daughters are finished as a rival."
+          : "Wren Hobb was buried at Saint Oda's. Nobody is left to run the firm, so Marta Hobb sold its debts to the bank from the coast. Hobb & Daughters are finished as a rival.",
       );
     } else if (who === 'isbet' && state.flags.hobbs_isbet) {
       if (wrenCan) wrenTakesOver("Isbet Hobb was buried at Saint Oda's.");
-      else closes("Isbet Hobb was buried at Saint Oda's. Nobody is left to run the firm, so its debts were sold to the bank. Hobb & Daughters is finished as a rival.");
+      else closes("Isbet Hobb was buried at Saint Oda's. Nobody is left to run the firm, so its debts were sold to the bank. Hobb & Daughters are finished as a rival.");
     } else {
       const heir = (['marta', 'isbet'] as NpcId[]).find(alive);
       if (heir === 'isbet') {
@@ -433,7 +433,7 @@ export function afterLeaderDies(state: GameState, id: RivalId, who: NpcId) {
       } else if (wrenCan) {
         wrenTakesOver(who === 'marta' ? "Marta Hobb was buried at Saint Oda's, next to Isbet." : "Isbet Hobb was buried at Saint Oda's.");
       } else {
-        closes('With Marta and Isbet both dead, the family sold the firm\'s debts to the bank and left for the coast. Hobb & Daughters is finished as a rival.');
+        closes('With Marta and Isbet both dead, the family sold the firm\'s debts to the bank and left for the coast. Hobb & Daughters are finished as a rival.');
       }
     }
   } else if (id === 'ninth') {

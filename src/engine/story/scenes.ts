@@ -260,9 +260,11 @@ export function applyEventEffect(state: GameState, e: EventEffect, ev: GameEvent
   if (e.truce) {
     const r = state.rivals[e.truce.rival];
     r.truceUntil = Math.max(r.truceUntil ?? 0, e.truce.until);
-    // as the truce operation does: a hostile move planned this week is dropped, and the guild's own operations against them leave the board
+    // as the truce operation does, a hostile move planned this week is dropped; and the guild's own planned operations against them leave the board (the detail lines say so)
     if (r.plan && r.plan.kind !== 'contract') r.plan = { kind: 'none', revealed: true, countered: false };
+    const ops = state.board.filter((c) => c.op?.rival === e.truce!.rival).length;
     state.board = state.board.filter((c) => c.op?.rival !== e.truce!.rival);
+    if (ops) lines.push(`Your operations against ${r.name} are off the board.`);
     lines.push(`A truce with ${r.name} until week ${r.truceUntil}.`);
   }
   for (const f of e.flags ?? []) {

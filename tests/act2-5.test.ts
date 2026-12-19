@@ -11,7 +11,7 @@ import { applyEventEffect } from '../src/engine/story/scenes';
 import { afterLeaderDies, inTruce, leaderOf } from '../src/engine/rivals/war';
 import { hobbsHead, WREN_CALMER } from '../src/engine/rivals/hobbs';
 import { weeklyCouncil } from '../src/engine/politics/council';
-import { ACT2_CLOSE_STORY, ISBET_TRUCE_COST, ISBET_TRUCE_COST_COLD, ISBET_TRUCE_WEEKS, NINTH_BANK_AGGRESSION, NINTH_GUILE, NINTH_GUILE_FRIEND, NINTH_PAY, NINTH_TRUCE_WEEKS, PASK_COUNT_PRICE, twoYearsText } from '../src/engine/data/act2-close';
+import { ACT2_CLOSE_STORY, ISBET_TRUCE_COST, ISBET_TRUCE_COST_COLD, ISBET_TRUCE_WEEKS, NINTH_GUILE, NINTH_GUILE_FRIEND, NINTH_PAY, NINTH_TRUCE_WEEKS, PASK_COUNT_PRICE, twoYearsText } from '../src/engine/data/act2-close';
 import { fixture96, fixtureAfterAnswer } from '../scripts/fixtures';
 import { botTurn } from '../scripts/sim';
 import type { EventChoice } from '../src/engine/core/types';
@@ -260,15 +260,13 @@ describe("act2-5: Mayne Is Offered the Bank's Money (54)", () => {
     expect(s.rivals.ninth.truceUntil).toBe(86 + NINTH_TRUCE_WEEKS);
     expect(s.npcs.mayne.attitude).toBe(15);
   });
-  it('the guile check is easier once Mayne likes the guild; a failure or taking the money makes the Ninth more aggressive', () => {
+  it('the guile check is easier once Mayne likes the guild; a failure or taking the money sends the Ninth to the bank', () => {
     const s = base();
     expect(choicesOf('mayne_sides', s)[1].check?.difficulty).toBe(NINTH_GUILE);
     s.npcs.mayne.attitude = 20;
     expect(choicesOf('mayne_sides', s)[1].check?.difficulty).toBe(NINTH_GUILE_FRIEND);
-    const a = s.rivals.ninth.aggression;
     choose('mayne_sides', s, 'Ask him to sit it out.', true);
     expect(s.flags.ninth_bank).toBe(true);
-    expect(s.rivals.ninth.aggression).toBeCloseTo(Math.min(1, a + NINTH_BANK_AGGRESSION));
     const t = base();
     choose('mayne_sides', t, "Tell him to take the bank's money.");
     expect(t.flags.ninth_bank).toBe(true);

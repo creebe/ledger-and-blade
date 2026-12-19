@@ -1,6 +1,8 @@
-# Path audit: all of Act II (branch `claude/act2-5`, at 86f8da6)
+# Path audit: all of Act II (branch `claude/act2-5`; first pass at 86f8da6, second pass at 6cf3cdc)
 
-**Counts:** critical 0 · major 6 · minor 11 · note 7. Report only: no source file was edited (another session applies fixes).
+**Counts, first pass:** critical 0 · major 6 · minor 11 · note 7.
+**Counts, second pass:** of the first pass's 24, 17 fixed (all 6 major, all 11 minor), N1 and N6 resolved, 5 notes still open (N2–N5, N7). New: critical 0 · major 0 · minor 7 · note 3. **Open now:** critical 0 · major 0 · minor 7 · note 8.
+Report only, both passes: no source file was edited (another session applies fixes).
 
 ## Tool summary lines
 
@@ -147,3 +149,113 @@ I also read the Act I threads that Act II reads (`silver`, `vorn`, `coster`, `ho
 - **N5. Mayne's "You brought our colors home" line is keyed to his attitude (20 or more).** The colors scene sets no fact. A guild that annoyed Mayne in Act I (−5 or −10) and then returned the colors (+20) doesn't get the line or the easier check. The line never lies; it is only sometimes missing.
 - **N6. Act II as a whole.** Act II holds together and is worth the player's time. The Act I facts feed the Council's levers. Almost every part A and B choice pays off inside the act, at the vote or in part C. The Hobbs' succession is consistent across 33 → 53 and every war-death order I traced (Marta first, Isbet first, both, before and after 53), apart from M1, M2, m3 and m5. 56 is long (up to about 30 sentences in six paragraphs), and it puts part C's aftermath before part B's Fourteen, strike and Coster lines. Ordering its paragraphs by when things happened would read better: the vote, then part A and B, then part C, then the close.
 - **N7. Unseen combinations.** For `answer_tax`, the three calm-48 combinations are the rare fallback act2-4 accepted. For `answer_default`, `bank_undecided` with `seats_fourteen` is rare, not impossible. For `act2` and `council`, the unseen combinations come from multiplying Act I inputs; the act2-3 audit covered them. No content is dead.
+
+---
+
+## Second pass (at 6cf3cdc)
+
+### Tool summary lines
+
+- `npm run paths`: `story paths: 21 threads, 87 scenes, 5580 routes, 2679 outcomes, 23922 combinations (23546 unseen in 400 games); 0 routes end without closing; 0 unchecked character names; 0 choices on a job that had left`
+- `npm run story`: `violations: 0 (Act II games: 0); unreached: none; read-never-set: none; never-set: none; pending set: none`
+- `npx tsc --noEmit -p .`: clean.
+
+The branch moved four times during this pass (368eddb → c1d0c6a → 37c1e42 → d883dd5 → 6cf3cdc). The lines above are from a run at 6cf3cdc. Every status below was checked against the source at 6cf3cdc.
+
+### What I read
+
+| Thread | Scenes | Variants | Outcome paths | Combinations (unseen) |
+|---|---|---|---|---|
+| `act2` (31–33) | 3 | 21 | 66 | 162 (41 rows unseen; unchanged) |
+| `backers`, beats 34–37 | 4 | — | — | part of 19008 (see N10) |
+| `council` (38–44) | 5 | 26 | 92 | 4320 (56 rows unseen; unchanged) |
+| `answer_sell` (45–46) | 2 | 17 | 44 | 12 (0) |
+| `answer_tax` (47–48) | 2 | 6 | 22 | 12 (3, the calm 48, as before) |
+| `answer_default` (51–52) | 2 | 12 | 34 | 9 (1, as before) |
+| `answer_debase` (49–50) | 2 | 23 | 66 | 12 (0) |
+| `act2_close` (53–56) | 4 | 1937 | 1970 | 4 (0) |
+
+For the parts of the first pass that changed, I read the diffs of 368eddb, c1d0c6a, 37c1e42 and 6cf3cdc line by line: `act2-close.ts`, `act2-answer.ts`, `field.ts`, `lines-story.ts`, `codex.ts`, `cast.ts` (`hobbs_audit`), `dates.ts` (Marta's Wager), `rivals/hobbs.ts`, `rivals/war.ts`, `rivals/rival.ts` and `story/scenes.ts` (scene truces). For thread 18, I read every variant of 53, 54 and 55, and a sample of 56's 1900-odd variants. For each new line in 56 I checked the facts it reads against where they are set: 32's three refusals, 34's soldiers, 35's votes, 36's fund, 37's figures, the strike (40) and 50.
+
+### Status of the first-pass findings
+
+| # | Status | What changed / what is left |
+|---|---|---|
+| M1 | **Fixed** | Wren alone (Isbet dead): the pact costs 3 Influence (`WREN_PACT_COST_COLD`), and her reply is "I'll sign it for the firm's sake, not for yours." *Wish her well* is now *Tell her the guild is sorry about Isbet* (Wren +5). In c1d0c6a her reply was softened to "Thank you for saying it … The firm and your guild still have to work together." That is in character and doesn't undo the cost. |
+| M2 | **Fixed** | `cold = heir_none \|\| isbet_betrayed` gives the 3-Influence truce and the line "You told my mother about my offer on the river. If you want a truce now, it costs more." One leftover: n1. |
+| M3 | **Fixed** | "The guild gave Fenn no advice on the Treasury's vote." |
+| M4 | **Fixed** | 45 hides *Send her to Hobb & Daughters* under `hobbs_wren`. Both Wren versions of 53 and the open-war version say Wren told Vorn to find other guards. 56 says "until Wren Hobb took over the firm". The `chain_hobbs` street talk needs `!hobbs_wren`. |
+| M5 | **Fixed** | `askeOnRoad` and `askeOnBoard` are separate checks, and the board case says "Lady Aske is waiting …". |
+| M6 | **Fixed** | `field_rivals` checks whoever leads the crew. Under Wren it names Wren in the text, the raid detail, the attitude change and the failure log, and it drops Isbet's messages and the ride-past line (`snub`). `hobbs_war_isbet` has `not: ['hobbs_wren']`. |
+| m1 | **Fixed** | Brune's line and Vorn's words now match what the braid said. |
+| m2 | **Fixed** | "from the Council". |
+| m3 | **Fixed** | 56: "Hobb & Daughters have closed. Their debts were sold to the bank." The Ninth lines check `ninth.active`, with "The Ninth broke up after Captain Mayne was killed." The Codex covers a dead Wren and a closed firm (Marta's source). There is a small wording mismatch (n7). |
+| m4 | **Fixed** | Both lines were added. Wren alone with `isbet_pact` is still silent (n5). |
+| m5 | **Fixed (text)** | 37c1e42: when `heir_wren`, the dispatch "Isbet Hobb runs the firm now" adds "Marta had named Wren to run the firm, but Isbet is the eldest and took it over the day of the funeral. Wren stays at the firm and works for her sister." The player's answer is now acknowledged. The rule alternative (Wren takes over) was not applied. I don't consider that a problem any more: the guild's answer gets its line, and the outcome follows from the death. **Closed.** |
+| m6 | **Fixed** | *Wish her well* gives Intel +2 with the clerks' question. *Tell him to take the bank's money* gives Intel +3 with the Port Anselm landing. |
+| m7 | **Fixed** | Every detail line says what the guild keeps or what changes now. 368eddb and 6cf3cdc also added "Hobb & Daughters stop lobbying the Council for the bank and become less aggressive" to every Wren choice. |
+| m8 | **Fixed** | 56 reads the backers' Act II facts, `first_call_refused`, the Fourteen and Coster. Three of the new lines have slips (n2, n3, n4). |
+| m9 | **Fixed** | "… so the bank kept its seats for the vote". The audit line needs Ostrander's to still hold seats. |
+| m10 | **Fixed** | "never brought in"; the chain-house lines say "from the summer". |
+| m11 | **Fixed** | STORY.md's cast row and §5i give the 16-week truce, and §5i no longer promises "the count". The samples were regenerated, so "until week 112" and the unreachable Two Years cases are gone. |
+| N1 | **Resolved** | Thread 18 now enumerates `hobbs_isbet` / `hobbs_wren`: 1937 variants, and 4 end combinations, all seen (26, 125, 10, 25 games). Path 18.1E.1 (the open-war *Continue*) shows as "sets `hobbs_isbet`, `hobbs_wren`" because the heir is decided at run time. That is a display quirk: in play it sets one of them. |
+| N2 | Open (note) | The 16-week truce can still end before week 96. 56 now hides the truce line once it has expired, so nothing false is shown. |
+| N3 | Open (note) | Vorn's "starts by closing the river at the chain" (`act2-answer.ts:378`) is still without "in the spring". Pask's line in 55 now says "in the spring" for non-default answers. |
+| N4 | Open (note) | The *Holding Aske* failure has `onFailure: {}` and no text, so Harrowmere still appears first in 56. The expiry text does name it. |
+| N5 | Open (note) | The colors line now also needs *The Ninth's Colors* to have fired (37c1e42), so it never lies. It is still keyed to attitude 20, so a guild that returned the colors after annoying Mayne may not get it. |
+| N6 | **Resolved** | 56 is ordered by time: the vote; what led to it; the aftermath and the seats; next year; the bank's next move. |
+| N7 | Open (note) | The unseen combinations are unchanged from the first pass. No content is dead. |
+
+### New findings
+
+No critical or major findings. All seven are minor, and all are text, conditions or one small rule. Each comes from a first-pass fix or from a change made since.
+
+#### n1. Minor. A cold Isbet still says "Thank you"
+- **Thread / path:** `act2_close`, 53, Isbet's version with `heir_none` or `isbet_betrayed`. Path 18.1B–E.3 (*Congratulate her*). `act2-close.ts:64`.
+- **What's wrong:** two lines earlier Isbet says "I owe you nothing" or "You told my mother about my offer on the river". *Congratulate her* then answers "Thank you," Isbet says. "I'll send you the firm's rates for next year." The fix for M2 changed the cost and the opening, but not this reply.
+- **Fix (text):** when `cold`, `resultText: '"I\'ll send you the firm\'s rates for next year," Isbet says.'` Keep the warm line otherwise.
+
+#### n2. Minor. *Two Years* says the strike fund "still holds" the guild's 60 silver after the strike spent it
+- **Thread / path:** `backers` 36 (`coop_fund_paid`) → `council` 40 *The Porters Stop Work* → 56. `act2-close.ts:389`.
+- **What's wrong:** the strike (40) is a story beat in weeks 58–66 with no condition, so it always comes before 56. In it Dagny says "The co-op's strike fund will feed the strikers. Your sixty silver is in it." 56 then says "The co-op's strike fund still holds the guild's 60 silver."
+- **Fix (text):** `s.flags.coop_fund_paid && "The guild's 60 silver in the co-op's strike fund fed the porters during the strike."`
+
+#### n3. Minor. Mirela's figures are "in the guild's strongbox" after the guild sold them to the lender
+- **Thread / path:** `backers` 37 (`penny_proof`) → `answer_debase` 50 *Sell the figures to the lender* ("with Mirela's figures sold as well") → 56. `act2-close.ts:391`, `:426`.
+- **What's wrong:** 56 says both "Mirela's figures on the light pennies are in the guild's strongbox." and "The guild sold the new penny's weights to the lender before they were published." The detail line of 50 told the player the figures went too.
+- **Fix (text):** gate line 391 with `&& !s.flags.penny_sold_lender`. At line 426, use `` `The guild sold the new penny's weights${s.flags.penny_proof ? " and Mirela's figures" : ''} to the lender before they were published.` ``
+
+#### n4. Minor. The refused first call reads as a second refusal
+- **Thread / path:** `act2` 32, version A or B with `bank_paid_loan` → 56. `act2-close.ts:384`.
+- **What's wrong:** `first_call_refused` is only ever set together with `treaty_exposed`, `vorn_refused` or `vorn_declined`, in the same choice. 56 gives that one choice two sentences: "The guild turned down Vorn's request to argue for the sale. The guild turned down the bank's first call on its time, after the bank paid 200 silver of the guild's loan." A player reads two refusals.
+- **Fix (text):** `s.flags.first_call_refused && "That answer refused the bank's first call on the guild's time, which the bank had paid for with 200 silver off the guild's loan."` It already comes straight after whichever Vorn line is shown. When `vorn_refused` and `vorn_words_read` hide the Vorn line, use the current sentence instead.
+
+#### n5. Minor. Under Wren alone, Isbet's river split still works and nobody says so
+- **Thread / path:** `hobbs` (Act I `isbet_pact`) → war kills Isbet → 53, Wren alone. `act2-close.ts:149-157`; `economy/board.ts:131`.
+- **What's wrong:** the warm Wren version now says she'll keep Isbet's split. The Wren-alone version, where the guild killed Isbet, says nothing. Yet `pickContester` still keeps the Hobbs off river work (×0.35) for as long as `isbet_pact` is set. A firm whose new head says "Your people killed my sister" quietly keeps the dead sister's private deal.
+- **Fix (a decision for main):** either end the split with Isbet. In `board.ts`, use `state.flags.isbet_pact && state.npcs.isbet?.status === 'alive'`. Add to Wren alone `s.flags.isbet_pact && '"Isbet\'s split of the river work ended when she died."'`. Or keep the rule and add `'"I\'ll keep to Isbet\'s split of the river work. It was her deal."'`. I'd pick the first, because it matches Wren's grievance and the war dispatch "her crews go after your contracts".
+
+#### n6. Minor. A scene truce clears the guild's operations without a word
+- **Thread / path:** 53 *Propose a truce* (Hobbs) and 54 *We'll match it* (Ninth), from 6cf3cdc. `story/scenes.ts:260-266`; details at `act2-close.ts:55`, `:194`.
+- **What's wrong:** `applyEventEffect` now removes every operation against that rival from the board, including a planned *Have … killed*. The result only says "A truce with … until week N." The detail lines promise "no raids, thefts or attacks either way" and don't mention the guild's own planned operations. (The comment says "as the truce operation does". The truce operation in `war.ts:284-295` drops the rival's plan but leaves the guild's operations on the board, so the two paths differ.) The operations cost nothing to post, so nothing is lost but the player's plan. Still, a job vanishing from the board with no reason given breaks the "explain why" rule.
+- **Fix (text, on what the rule already does):** in `scenes.ts`, when any were removed, `lines.push('Your operations against them are off the board.')`. In both detail lines, append "Your planned operations against them come off the board." Also correct the comment, or make the truce operation do the same.
+
+#### n7. Minor. "Hobb & Daughters has closed" and "Hobb & Daughters have closed"
+- `codex.ts:145` (Marta's source) uses the singular. `act2-close.ts:449` (56, changed to the plural in c1d0c6a) and most other lines use the plural ("Hobb & Daughters make no moves", "are still at open war"). The war dispatches say "Hobb & Daughters is finished as a rival".
+- **Fix (text):** use the plural throughout. Codex: `', and Hobb & Daughters have closed'`. `war.ts:410`, `:411`, `:415`, `:436`: "Hobb & Daughters are finished as a rival." Record the choice in STORY.md's terms.
+
+### New notes
+
+- **N8. Mayne's "I'll tell you when."** The Intel +3 reply on *Tell him to take the bank's money* (`act2-close.ts:221`) promises a later warning. Nothing in Act II delivers it, and that's correct, because it belongs to Act III. Add it to the Act III hand-over list next to `wren_pact` and `pask_warned`.
+- **N9. The Ninth's truce is 24 weeks, not "next year".** From 6cf3cdc the truce runs `s.week + 24`, so it ends between weeks 100 and 118. The scene sells it as "a year's pay" and 56 says "The Ninth take the guild's pay next year". The detail line gives the end week, so nothing is false. Act III should still say when the paid Ninth's truce ends and what they do then. This is the same shape as N2 for Isbet.
+- **N10. The backers' combination table crosses all four backers.** Thread 11's 19008 combinations multiply the soldiers', Orme's, the co-op's and the college's facts together. Each game has one backer, so most rows are impossible by construction. That is why the unseen count is high, and it isn't dead content. `scripts/story-paths.ts` could split thread 11 by `start.backer`, which would make its table readable.
+
+### Second-pass counts
+
+- First-pass findings: 17 of 17 defects fixed. m5 was fixed with text and the rule alternative is no longer needed. N1 and N6 are resolved; N2–N5 and N7 are still open as notes.
+- New: critical 0 · major 0 · minor 7 (n1–n7) · note 3 (N8–N10).
+- **Open now:** critical 0 · major 0 · minor 7 · note 8 (N2, N3, N4, N5, N7, N8, N9, N10).
+
+## Applied after the second pass (act2-5 session)
+
+All seven new minor findings were applied: n1 (a cold Isbet's reply), n2 (the strike fund line), n3 (Mirela's figures after the sale to the lender), n4 (the first call reads as the same answer), n5 (Isbet's river split ends when she dies; DECISIONS), n6 (the truce's detail lines and result say the guild's planned operations leave the board), and n7 (the firm is plural everywhere). The notes N2–N5 and N7–N10 are listed in `docs/handover/act2-5.md` for Act III or the owner. **Open after the fixes:** critical 0 · major 0 · minor 0 · note 8.

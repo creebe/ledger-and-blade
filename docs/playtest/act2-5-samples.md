@@ -22,7 +22,7 @@ Weeks 76–90.
 >
 > "Our split of the river work stands."
 
-- **Propose a truce for sixteen weeks.** — −2 Influence. Truce with Hobb & Daughters until week 92: no raids, thefts or attacks either way. Isbet keeps to the split of the river work.
+- **Propose a truce for sixteen weeks.** — −2 Influence. Truce with Hobb & Daughters until week 92: no raids, thefts or attacks either way, and the guild's planned operations against them leave the board. Isbet keeps to the split of the river work.
   - "Until week 92, then," Isbet says. "I'll tell my crews tonight."
 - **Congratulate her.** — Isbet +5. Isbet keeps to the split of the river work.
   - "Thank you," Isbet says. "I'll send you the firm's rates for next year."
@@ -41,10 +41,10 @@ Weeks 76–90.
 >
 > "You wouldn't tell my mother who should run the firm, so I owe you nothing. A truce costs more now."
 
-- **Propose a truce for sixteen weeks.** — −3 Influence. Truce with Hobb & Daughters until week 92: no raids, thefts or attacks either way.
+- **Propose a truce for sixteen weeks.** — −3 Influence. Truce with Hobb & Daughters until week 92: no raids, thefts or attacks either way, and the guild's planned operations against them leave the board.
   - "Until week 92, then," Isbet says. "I'll tell my crews tonight."
 - **Congratulate her.** — Isbet +5.
-  - "Thank you," Isbet says. "I'll send you the firm's rates for next year."
+  - "I'll send you the firm's rates for next year," Isbet says.
 
 ### Marta never asked the guild (her question didn't come): she chooses Isbet herself
 
@@ -56,7 +56,7 @@ Weeks 76–90.
 >
 > "The firm keeps collecting for Ostrander's," Isbet says. "The bank pays better than anyone else in Varrow."
 
-- **Propose a truce for sixteen weeks.** — −2 Influence. Truce with Hobb & Daughters until week 92: no raids, thefts or attacks either way.
+- **Propose a truce for sixteen weeks.** — −2 Influence. Truce with Hobb & Daughters until week 92: no raids, thefts or attacks either way, and the guild's planned operations against them leave the board.
   - "Until week 92, then," Isbet says. "I'll tell my crews tonight."
 - **Congratulate her.** — Isbet +5.
   - "Thank you," Isbet says. "I'll send you the firm's rates for next year."
@@ -77,10 +77,10 @@ Weeks 76–90.
 >
 > "You told my mother about my offer on the river. If you want a truce now, it costs more."
 
-- **Propose a truce for sixteen weeks.** — −3 Influence. Truce with Hobb & Daughters until week 92: no raids, thefts or attacks either way.
+- **Propose a truce for sixteen weeks.** — −3 Influence. Truce with Hobb & Daughters until week 92: no raids, thefts or attacks either way, and the guild's planned operations against them leave the board.
   - "Until week 92, then," Isbet says. "I'll tell my crews tonight."
 - **Congratulate her.** — Isbet +5.
-  - "Thank you," Isbet says. "I'll send you the firm's rates for next year."
+  - "I'll send you the firm's rates for next year," Isbet says.
 
 ### Wren takes over after the Hobbs guarded the chain house for the bank; the guild has a river pact with Isbet
 
@@ -167,12 +167,12 @@ Weeks 84–94.
 >
 > "So who pays the Ninth next year?"
 
-- **We'll match it.** — −250 silver. Mayne +15. The Ninth take the guild's pay next year instead of the bank's. Truce with the Ninth until week 108: no raids, thefts or attacks either way, and Mayne stops recruiting from the guild.
+- **We'll match it.** — −250 silver. Mayne +15. The Ninth take the guild's pay next year instead of the bank's. Truce with the Ninth until week 108: no raids, thefts or attacks either way, Mayne stops recruiting from the guild, and the guild's planned operations against the Ninth leave the board.
   - "Done!" Mayne says. "The Ninth march for your guild next year."
-- **Ask him to sit it out.** — Guile check (difficulty 15). Success: no cost, and the guild has Mayne's word that the Ninth won't march with the bank's company. Failure: the Ninth take the bank's pay and march with its company, and they become more aggressive toward the guild.
+- **Ask him to sit it out.** — Guile check (difficulty 15). Success: no cost, and the guild has Mayne's word that the Ninth won't march with the bank's company. Failure: the Ninth take the bank's pay and march with its company next year.
   - Passed: "All right. The Ninth sit this one out," Mayne says. "Don't make me sorry for it."
   - Failed: "Sitting out doesn't pay my men," Mayne says. "I'm taking the bank's silver."
-- **Tell him to take the bank's money.** — Mayne +5, Intel +3: Mayne tells the guild where the bank's company means to march. The Ninth march with it next year, and they become more aggressive toward the guild.
+- **Tell him to take the bank's money.** — Mayne +5, Intel +3: Mayne tells the guild where the bank's company means to march. The Ninth march with it next year.
   - "No hard feelings, then," Mayne says. "The company lands at Port Anselm and marches up the river road. I'll tell you when."
 
 ### The guild brought the Ninth's colors home (Mayne +20 or more), asked Mayne about Cassel Ford, and the old soldiers are ready
@@ -189,12 +189,12 @@ Weeks 84–94.
 >
 > "So who pays the Ninth next year?"
 
-- **We'll match it.** — −250 silver. Mayne +15. The Ninth take the guild's pay next year instead of the bank's. Truce with the Ninth until week 108: no raids, thefts or attacks either way, and Mayne stops recruiting from the guild.
+- **We'll match it.** — −250 silver. Mayne +15. The Ninth take the guild's pay next year instead of the bank's. Truce with the Ninth until week 108: no raids, thefts or attacks either way, Mayne stops recruiting from the guild, and the guild's planned operations against the Ninth leave the board.
   - "Done!" Mayne says. "The Ninth march for your guild next year."
-- **Ask him to sit it out.** — Guile check (difficulty 11, lower because Mayne likes the guild). Success: no cost, and the guild has Mayne's word that the Ninth won't march with the bank's company. Failure: the Ninth take the bank's pay and march with its company, and they become more aggressive toward the guild.
+- **Ask him to sit it out.** — Guile check (difficulty 11, lower because Mayne likes the guild). Success: no cost, and the guild has Mayne's word that the Ninth won't march with the bank's company. Failure: the Ninth take the bank's pay and march with its company next year.
   - Passed: "All right. The Ninth sit this one out," Mayne says. "Don't make me sorry for it."
   - Failed: "Sitting out doesn't pay my men," Mayne says. "I'm taking the bank's silver."
-- **Tell him to take the bank's money.** — Mayne +5, Intel +3: Mayne tells the guild where the bank's company means to march. The Ninth march with it next year, and they become more aggressive toward the guild.
+- **Tell him to take the bank's money.** — Mayne +5, Intel +3: Mayne tells the guild where the bank's company means to march. The Ninth march with it next year.
   - "No hard feelings, then," Mayne says. "The company lands at Port Anselm and marches up the river road. I'll tell you when."
 
 ### The Ninth are at open war with the guild (a report)
@@ -408,7 +408,7 @@ Weeks 95–96.
 
 > Two years have passed since the Treasury issued your guild license. In the summer the Council answered the bank by stopping the Crown's payments to it. The guild backed that answer and won the vote. Lady Aske spoke for the families at the vote because the guild asked her to.
 >
-> The co-op's strike fund still holds the guild's 60 silver. The Fourteen hold two seats on the Council.
+> The guild's 60 silver in the co-op's strike fund fed the porters during the strike. The Fourteen hold two seats on the Council.
 >
 > The guild turned down the bank's retainer.
 >
@@ -500,7 +500,7 @@ The dispatch when the guild kills whoever runs Hobb & Daughters (docs/design/ARC
 
 ### Wren runs the firm and is killed: it closes
 
-**Hobb & Daughters closes its doors.** Wren Hobb was buried at Saint Oda's. Nobody is left to run the firm, so Marta Hobb sold its debts to the bank from the coast. Hobb & Daughters is finished as a rival.
+**Hobb & Daughters closes its doors.** Wren Hobb was buried at Saint Oda's. Nobody is left to run the firm, so Marta Hobb sold its debts to the bank from the coast. Hobb & Daughters are finished as a rival.
 
 ### Marta is killed after Isbet, once Marta has named Wren: Wren takes over
 
