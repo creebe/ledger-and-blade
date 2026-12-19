@@ -115,7 +115,7 @@ describe('act2-5: Marta Steps Down (53)', () => {
     const cold = at(80, ['heir_none']);
     cold.eventWeeks.marta_succession = 40;
     expect(textOf('hobbs_sisters', cold)).toContain('You left it to me');
-    expect(textOf('hobbs_sisters', cold)).toContain('it costs more');
+    expect(textOf('hobbs_sisters', cold)).toContain('A truce costs more now');
     expect(choicesOf('hobbs_sisters', cold)[0].requires?.influence).toBe(ISBET_TRUCE_COST_COLD);
     const unasked = at(80);
     expect(textOf('hobbs_sisters', unasked)).toContain('My younger girl, Wren');
@@ -275,7 +275,7 @@ describe("act2-5: Pask Counts the Bank's Ships (55)", () => {
     s.flags.pask_reported = true;
     expect(def('pask_ships').condition!(s)).toBe(false);
     const a = at(88, ['met_mudlarks']);
-    choose('pask_ships', a, "We'll buy the count for the guild's stores.");
+    choose('pask_ships', a, "We'll buy the count for the guild.");
     expect(a.crowns).toBe(2000 - PASK_COUNT_PRICE);
     expect(a.flags.pask_warned).toBe(true);
     expect(a.flags.fenn_warned).toBeUndefined();
@@ -301,7 +301,7 @@ describe('act2-5: Two Years (56)', () => {
       expect(t).toContain('This is where the scripted story ends for now.');
       expect(t).not.toMatch(/undefined|NaN|\{|\}/);
     }
-    expect(twoYearsText(answered('sell'))).toContain('it owns the chain house now');
+    expect(twoYearsText(answered('sell'))).toContain('Ostrander\'s now owns the chain house');
     expect(twoYearsText(answered('default'))).toContain('it will start with the river');
   });
   it('gives a line to every Act II outcome the hand-overs list (each fact changes the text)', () => {
@@ -347,7 +347,7 @@ describe('act2-5: Two Years (56)', () => {
     s.rivals.ninth.active = false;
     s.npcs.mayne.status = 'dead';
     const t = twoYearsText(s);
-    expect(t).toContain('Hobb & Daughters has closed.');
+    expect(t).toContain('Hobb & Daughters have closed.');
     expect(t).toContain('The Ninth broke up after Captain Mayne was killed.');
     expect(t).toContain('until Wren Hobb took over the firm');
     const v = at(76, ['answer_sell', 'hobbs_wren']);

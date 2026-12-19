@@ -22,10 +22,10 @@ Weeks 76–90.
 >
 > "Our split of the river work stands."
 
-- **Propose a truce for sixteen weeks.** — −2 Influence. Hobb & Daughters make no moves against the guild, and the guild makes none against them, until week 92. Isbet keeps to the split of the river work.
+- **Propose a truce for sixteen weeks.** — −2 Influence. Truce with Hobb & Daughters until week 92: neither side moves against the other. Isbet keeps to the split of the river work.
   - "Until week 92, then," Isbet says. "I'll tell my crews tonight."
 - **Congratulate her.** — Isbet +5. Isbet keeps to the split of the river work.
-  - "Thank you," Isbet says. "We'll see what the year brings in."
+  - "Thank you," Isbet says. "I'll send you the firm's rates for next year."
 
 ### The guild told Marta it was for her family to decide (heir_none): Isbet's truce costs 3 Influence
 
@@ -39,12 +39,12 @@ Weeks 76–90.
 >
 > "The firm keeps collecting for Ostrander's," Isbet says. "The bank pays better than anyone else in Varrow."
 >
-> "You wouldn't tell my mother who should run the firm, so I don't owe you anything. If you want a truce, it costs more."
+> "You wouldn't tell my mother who should run the firm, so I owe you nothing. A truce costs more now."
 
-- **Propose a truce for sixteen weeks.** — −3 Influence. Hobb & Daughters make no moves against the guild, and the guild makes none against them, until week 92.
+- **Propose a truce for sixteen weeks.** — −3 Influence. Truce with Hobb & Daughters until week 92: neither side moves against the other.
   - "Until week 92, then," Isbet says. "I'll tell my crews tonight."
 - **Congratulate her.** — Isbet +5.
-  - "Thank you," Isbet says. "We'll see what the year brings in."
+  - "Thank you," Isbet says. "I'll send you the firm's rates for next year."
 
 ### Marta never asked the guild (her question didn't come): she chooses Isbet herself
 
@@ -56,10 +56,10 @@ Weeks 76–90.
 >
 > "The firm keeps collecting for Ostrander's," Isbet says. "The bank pays better than anyone else in Varrow."
 
-- **Propose a truce for sixteen weeks.** — −2 Influence. Hobb & Daughters make no moves against the guild, and the guild makes none against them, until week 92.
+- **Propose a truce for sixteen weeks.** — −2 Influence. Truce with Hobb & Daughters until week 92: neither side moves against the other.
   - "Until week 92, then," Isbet says. "I'll tell my crews tonight."
 - **Congratulate her.** — Isbet +5.
-  - "Thank you," Isbet says. "We'll see what the year brings in."
+  - "Thank you," Isbet says. "I'll send you the firm's rates for next year."
 
 ### The guild told Marta about Isbet's private river offer in Act I: Isbet's truce costs 3 Influence; the guild sold Marta a quarter share
 
@@ -75,12 +75,12 @@ Weeks 76–90.
 >
 > "You still pay the firm a quarter of what you earn," Isbet says. "I'll keep checking the books."
 >
-> "You told my mother about my offer on the river. I remember it. If you want a truce, it costs more."
+> "You told my mother about my offer on the river. If you want a truce now, it costs more."
 
-- **Propose a truce for sixteen weeks.** — −3 Influence. Hobb & Daughters make no moves against the guild, and the guild makes none against them, until week 92.
+- **Propose a truce for sixteen weeks.** — −3 Influence. Truce with Hobb & Daughters until week 92: neither side moves against the other.
   - "Until week 92, then," Isbet says. "I'll tell my crews tonight."
 - **Congratulate her.** — Isbet +5.
-  - "Thank you," Isbet says. "We'll see what the year brings in."
+  - "Thank you," Isbet says. "I'll send you the firm's rates for next year."
 
 ### Wren takes over after the Hobbs guarded the chain house for the bank; the guild has a river pact with Isbet
 
@@ -92,7 +92,7 @@ Weeks 76–90.
 >
 > "The firm has stopped collecting for the bank," Wren says. "We'll collect for the merchants, and we'll give people time to pay. Next year the bank will hire people to collect by force. I don't want my crews fighting yours when that happens."
 >
-> "Isbet's split of the river work with you stays as it is. I'll keep to it."
+> "I'll keep to Isbet's split of the river work with you."
 >
 > "I've told Factor Vorn to find other guards for the chain house."
 
@@ -129,9 +129,9 @@ Weeks 76–90.
 > "The firm has stopped collecting for the bank. Next year the bank will hire people to collect by force. I don't want my crews fighting yours when that happens."
 
 - **Offer Wren a pact for next year.** — −3 Influence. Wren signs a promise that Hobb & Daughters will stand with the guild against whoever the bank hires to collect next year.
-  - "I'll sign it for the firm's sake," Wren says. "Not for yours."
+  - "I'll sign it for the firm's sake, not for yours," Wren says.
 - **Tell her the guild is sorry about Isbet.** — Wren +5.
-  - "That doesn't change anything," Wren says.
+  - "Thank you for saying it," Wren says. "The firm and your guild still have to work together."
 
 ### Hobb & Daughters is at open war with the guild, Isbet takes over (a report)
 
@@ -163,14 +163,14 @@ Weeks 84–94.
 
 > Captain Mayne comes to the hall.
 >
-> "The bank is hiring soldiers for next year!" Mayne says. "It's bringing in a foreign company to collect what the Crown owes, and it has offered the Ninth a year's pay to march with them. 250 silver. That's more than the Crown paid us in our last three years."
+> "The bank is hiring soldiers for next year!" Mayne says. "It's bringing in a foreign company to collect what the Crown owes, and it has offered the Ninth a year's pay, 250 silver, to march with them. That's more than the Crown paid us in our last three years!"
 >
 > "So who pays the Ninth next year?"
 
-- **We'll match it.** — −250 silver. Mayne +15. The Ninth take the guild's pay next year instead of the bank's. Until week 144 the Ninth make no moves against the guild, and the guild makes none against them.
+- **We'll match it.** — −250 silver. Mayne +15. The Ninth take the guild's pay next year instead of the bank's. Truce with the Ninth until week 144: neither side moves against the other.
   - "Done!" Mayne says. "The Ninth march for your guild next year."
 - **Ask him to sit it out.** — Guile check (difficulty 15). Success: no cost, and the guild has Mayne's word that the Ninth won't march with the bank's company. Failure: the Ninth take the bank's pay and march with its company, and they become more aggressive toward the guild.
-  - Passed: "All right. The Ninth sit this one out," Mayne says. "Don't make me sorry I did."
+  - Passed: "All right. The Ninth sit this one out," Mayne says. "Don't make me sorry for it."
   - Failed: "Sitting out doesn't pay my men," Mayne says. "I'm taking the bank's silver."
 - **Tell him to take the bank's money.** — Mayne +5, Intel +3: Mayne tells the guild where the bank's company means to march. The Ninth march with it next year, and they become more aggressive toward the guild.
   - "No hard feelings, then," Mayne says. "The company lands at Port Anselm and marches up the river road. I'll tell you when."
@@ -179,7 +179,7 @@ Weeks 84–94.
 
 > Captain Mayne comes to the hall.
 >
-> "The bank is hiring soldiers for next year!" Mayne says. "It's bringing in a foreign company to collect what the Crown owes, and it has offered the Ninth a year's pay to march with them. 250 silver. That's more than the Crown paid us in our last three years."
+> "The bank is hiring soldiers for next year!" Mayne says. "It's bringing in a foreign company to collect what the Crown owes, and it has offered the Ninth a year's pay, 250 silver, to march with them. That's more than the Crown paid us in our last three years!"
 >
 > "You brought our colors home. I wanted you to hear it from me first."
 >
@@ -189,10 +189,10 @@ Weeks 84–94.
 >
 > "So who pays the Ninth next year?"
 
-- **We'll match it.** — −250 silver. Mayne +15. The Ninth take the guild's pay next year instead of the bank's. Until week 144 the Ninth make no moves against the guild, and the guild makes none against them.
+- **We'll match it.** — −250 silver. Mayne +15. The Ninth take the guild's pay next year instead of the bank's. Truce with the Ninth until week 144: neither side moves against the other.
   - "Done!" Mayne says. "The Ninth march for your guild next year."
 - **Ask him to sit it out.** — Guile check (difficulty 11, lower because Mayne likes the guild). Success: no cost, and the guild has Mayne's word that the Ninth won't march with the bank's company. Failure: the Ninth take the bank's pay and march with its company, and they become more aggressive toward the guild.
-  - Passed: "All right. The Ninth sit this one out," Mayne says. "Don't make me sorry I did."
+  - Passed: "All right. The Ninth sit this one out," Mayne says. "Don't make me sorry for it."
   - Failed: "Sitting out doesn't pay my men," Mayne says. "I'm taking the bank's silver."
 - **Tell him to take the bank's money.** — Mayne +5, Intel +3: Mayne tells the guild where the bank's company means to march. The Ninth march with it next year, and they become more aggressive toward the guild.
   - "No hard feelings, then," Mayne says. "The company lands at Port Anselm and marches up the river road. I'll tell you when."
@@ -224,9 +224,9 @@ Weeks 86–94 (minor).
 >
 > "I have the whole count: which ships, how many men, and when they sail. It's yours for 30 silver. Who you show it to is your business."
 
-- **We'll buy the count for the guild's stores.** — −30 silver, Intel +4. Jory keeps the count: which ships, how many men, and when they sail.
+- **We'll buy the count for the guild.** — −30 silver, Intel +4. The guild keeps Pask's count of the bank's ships.
   - Pask leaves a page of figures on Jory's desk.
-- **We'll buy it for Lord Treasurer Fenn.** — −30 silver. Treasury +4, Fenn +5. The Treasury gets the count and knows when the ships sail.
+- **We'll buy it for Lord Treasurer Fenn.** — −30 silver. Treasury +4, Fenn +5. The Treasury gets the count and can buy in grain before the river closes.
   - Jory takes Pask's figures to the Treasury the same afternoon.
 - **No.** — No cost.
   - "Someone on Quay Street will pay for it," Pask says.
@@ -243,9 +243,9 @@ Weeks 86–94 (minor).
 >
 > "I have the whole count: which ships, how many men, and when they sail. It's yours for 30 silver. Who you show it to is your business."
 
-- **We'll buy the count for the guild's stores.** — −30 silver, Intel +4. Jory keeps the count: which ships, how many men, and when they sail.
+- **We'll buy the count for the guild.** — −30 silver, Intel +4. The guild keeps Pask's count of the bank's ships.
   - Pask leaves a page of figures on Jory's desk.
-- **We'll buy it for Lord Treasurer Fenn.** — −30 silver. Treasury +4, Fenn +5. The Treasury gets the count and knows when the ships sail.
+- **We'll buy it for Lord Treasurer Fenn.** — −30 silver. Treasury +4, Fenn +5. The Treasury gets the count and can buy in grain before the river closes.
   - Jory takes Pask's figures to the Treasury the same afternoon.
 - **No.** — No cost.
   - "Someone on Quay Street will pay for it," Pask says.
@@ -256,7 +256,7 @@ Weeks 95–96.
 
 ### A sale the guild backed and won, keeping its promise to Vorn and paying the aldermen; the guild guarded the chain house and held Aske; Isbet runs the Hobbs with a truce; the Ninth sit it out; the old soldiers are ready
 
-> Two years have passed since the Treasury issued your guild license. In the summer the Council answered the bank by selling what the Crown still owned: the chain house, the Crown mills, the Treasury's buildings on Quay Street and one of the Treasury's three Council seats. The guild backed that answer and won the vote. On the day, the guild paid the lender's aldermen 300 silver for their votes. Fenn voted the Treasury's seats as the guild advised.
+> Two years have passed since the Treasury issued your guild license. In the summer the Council answered the bank by selling what the Crown still owned: the chain house, the Crown mills, the Treasury's buildings on Quay Street and one of the Treasury's three Council seats. The guild backed that answer and won the vote. The guild paid the lender's aldermen 300 silver for their votes. Fenn voted the Treasury's seats as the guild advised.
 >
 > The guild's count of the Crown's stores on the river quays is in the Treasury's books. The guild kept its promise to Vorn and argued for the sale. The old soldiers from Cassel Ford are ready to turn out for the guild. The guild stayed out of the Fourteen's quarrel over the bank's seats. Coster does what the guild tells him on the lender's board. Your people stood on the porters' picket during the strike.
 >
@@ -264,7 +264,7 @@ Weeks 95–96.
 >
 > Isbet Hobb runs Hobb & Daughters, and the firm still works for the bank. She has agreed to a truce with the guild until week 112. Captain Mayne has given his word that the Ninth will stay out of next year's fighting. Jory has Pask's count of the ships the bank has hired.
 >
-> The sale paid the bank for a year. Ostrander's wants the rest in silver it can ship, and it owns the chain house now.
+> The sale covers one year of the Crown's payments. Ostrander's now owns the chain house and wants the rest of the debt in silver it can ship.
 >
 > This is where the scripted story ends for now. Contracts, rivals, the Council and the Debt carry on. You can keep playing.
 
@@ -273,7 +273,7 @@ Weeks 95–96.
 
 ### A household tax the guild lost (it backed stopping payment); Sister Brune spoke; the guild sheltered families; Saint Oda's turned down the seat; Wren runs the Hobbs with a pact; the Ninth take the guild's pay
 
-> Two years have passed since the Treasury issued your guild license. In the summer the Council answered the bank with a tax on every household in Varrow. The guild backed stopping payment to the bank and lost the vote. On the day, Sister Brune told the Council that the lender charged the almshouse interest on last winter's firewood. The lender's aldermen left before the vote. The guild gave Fenn no advice on the Treasury's vote.
+> Two years have passed since the Treasury issued your guild license. In the summer the Council answered the bank with a tax on every household in Varrow. The guild backed stopping payment to the bank and lost the vote. Sister Brune told the Council that the lender charged the almshouse interest on last winter's firewood. The lender's aldermen left before the vote. The guild gave Fenn no advice on the Treasury's vote.
 >
 > The guild told the Council that the bank wants to write the next treaty. The Fourteen's seat money never reached Quay Street, so the bank kept its seats for the vote. The guild left Coster's deal with the bank alone. Dagny Fell has refused to deal with the guild since it opened the quays during the strike. The co-op still meets in your hall on Thursday nights.
 >
@@ -292,13 +292,13 @@ Weeks 95–96.
 
 > Two years have passed since the Treasury issued your guild license. In the summer the Council answered the bank by putting less silver in the penny. The guild backed no answer.
 >
-> Fenn took the Treasury's figures from before the war to the Council, because the guild never brought in its count of the Crown's stores. The guild broke its promise to Vorn to argue for the sale. Lord Ferrers' families pay the bank every year to keep their castles. The Council's audit of the bought seats stands, so Ostrander's members can't vote on the Crown's debt. Coster lost the city scales after the guild took his deal with the bank to the lender's board. The guild stayed out of the porters' strike.
+> Fenn took the Treasury's figures from before the war to the Council, because the guild never brought in its count of the Crown's stores. The guild promised Vorn it would argue for the sale, then backed another answer. Lord Ferrers' families pay the bank every year to keep their castles. The Council's audit of the bought seats stands, so Ostrander's members can't vote on the Crown's debt. Coster lost the city scales after the guild took his deal with the bank to the lender's board. The guild stayed out of the porters' strike.
 >
 > The guild sold the new penny's weights to the lender before they were published. Your people guarded the lender's scales while its moneychangers weighed every penny.
 >
 > The Ninth have taken the bank's pay for next year.
 >
-> Ostrander's now takes only silver bars, and the Treasury has few left.
+> Ostrander's now takes payment only in silver bars. The Treasury has few left.
 >
 > This is where the scripted story ends for now. Contracts, rivals, the Council and the Debt carry on. You can keep playing.
 
@@ -307,7 +307,7 @@ Weeks 95–96.
 
 ### The Crown stopped paying, as the guild backed and won; Vorn's words read into the record; the guild took the retainer; the Lower Town has the bank's seats
 
-> Two years have passed since the Treasury issued your guild license. In the summer the Council answered the bank by stopping the Crown's payments to it. The guild backed that answer and won the vote. On the day, the guild read into the record what Vorn said about the bank writing the next treaty. The Council kept Ostrander's members out of the vote. Fenn voted the Treasury's seats as the guild advised.
+> Two years have passed since the Treasury issued your guild license. In the summer the Council answered the bank by stopping the Crown's payments to it. The guild backed that answer and won the vote. The guild read into the record what Vorn said about the bank writing the next treaty, so the Council kept Ostrander's members out of the vote. Fenn voted the Treasury's seats as the guild advised.
 >
 > The Fourteen hold two seats on the Council.
 >
@@ -337,13 +337,13 @@ Weeks 95–96.
 
 ### A sale the guild lost (it backed thinner pennies); Dagny's porters in the gallery; Holding Aske still on the road; the guild turned down the chain house
 
-> Two years have passed since the Treasury issued your guild license. In the summer the Council answered the bank by selling what the Crown still owned: the chain house, the Crown mills, the Treasury's buildings on Quay Street and one of the Treasury's three Council seats. The guild backed putting less silver in the penny and lost the vote. On the day, Dagny's porters filled the Council's gallery because the guild asked them to.
+> Two years have passed since the Treasury issued your guild license. In the summer the Council answered the bank by selling what the Crown still owned: the chain house, the Crown mills, the Treasury's buildings on Quay Street and one of the Treasury's three Council seats. The guild backed putting less silver in the penny and lost the vote. Dagny's porters filled the Council's gallery for the vote because the guild asked them to.
 >
 > The guild kept the bank's plan for the next treaty from the Council, as it promised Vorn. The guild stayed out of the Fourteen's quarrel over the bank's seats.
 >
 > The guild turned down the bank's work at the chain house. Your people are still at Aske, holding the gate against the bank's assessors.
 >
-> The sale paid the bank for a year. Ostrander's wants the rest in silver it can ship, and it owns the chain house now.
+> The sale covers one year of the Crown's payments. Ostrander's now owns the chain house and wants the rest of the debt in silver it can ship.
 >
 > This is where the scripted story ends for now. Contracts, rivals, the Council and the Debt carry on. You can keep playing.
 
@@ -352,13 +352,13 @@ Weeks 95–96.
 
 ### Thinner pennies; Plaice is waiting until next summer; pennies by count at the hall; the guild paid the aldermen
 
-> Two years have passed since the Treasury issued your guild license. In the summer the Council answered the bank by putting less silver in the penny. The guild backed that answer and won the vote. On the day, the guild paid the lender's aldermen 300 silver for their votes.
+> Two years have passed since the Treasury issued your guild license. In the summer the Council answered the bank by putting less silver in the penny. The guild backed that answer and won the vote. The guild paid the lender's aldermen 300 silver for their votes.
 >
 > The guild turned down Vorn's request to argue for the sale.
 >
 > Master Assayer Plaice will publish the new penny's weights in week 110. The guild took pennies by count at the hall while the lender weighed them.
 >
-> Ostrander's now takes only silver bars, and the Treasury has few left.
+> Ostrander's now takes payment only in silver bars. The Treasury has few left.
 >
 > This is where the scripted story ends for now. Contracts, rivals, the Council and the Debt carry on. You can keep playing.
 
@@ -406,7 +406,7 @@ Weeks 95–96.
 
 ### Stopping payment, as the guild backed: the Fourteen had bought the bank's seats and Lady Aske spoke; the co-op's strike fund
 
-> Two years have passed since the Treasury issued your guild license. In the summer the Council answered the bank by stopping the Crown's payments to it. The guild backed that answer and won the vote. On the day, Lady Aske spoke for the families because the guild asked her to.
+> Two years have passed since the Treasury issued your guild license. In the summer the Council answered the bank by stopping the Crown's payments to it. The guild backed that answer and won the vote. Lady Aske spoke for the families at the vote because the guild asked her to.
 >
 > The co-op's strike fund still holds the guild's 60 silver. The Fourteen hold two seats on the Council.
 >
@@ -427,7 +427,7 @@ Weeks 95–96.
 >
 > Your people guarded the chain house for the bank from the summer. The bank's own guards take over in the spring. Lady Aske is waiting for the guild's people at her gate. Holding Aske is still on the notice board.
 >
-> The sale paid the bank for a year. Ostrander's wants the rest in silver it can ship, and it owns the chain house now.
+> The sale covers one year of the Crown's payments. Ostrander's now owns the chain house and wants the rest of the debt in silver it can ship.
 >
 > This is where the scripted story ends for now. Contracts, rivals, the Council and the Debt carry on. You can keep playing.
 
@@ -440,9 +440,9 @@ Weeks 95–96.
 >
 > The guild turned down the bank's work at the chain house.
 >
-> Isbet Hobb collects for Ostrander's on Quay Street. Hobb & Daughters has closed. Its debts were sold to the bank. The Ninth broke up after Captain Mayne was killed.
+> Isbet Hobb collects for Ostrander's on Quay Street. Hobb & Daughters have closed. Their debts were sold to the bank. The Ninth broke up after Captain Mayne was killed.
 >
-> The sale paid the bank for a year. Ostrander's wants the rest in silver it can ship, and it owns the chain house now.
+> The sale covers one year of the Crown's payments. Ostrander's now owns the chain house and wants the rest of the debt in silver it can ship.
 >
 > This is where the scripted story ends for now. Contracts, rivals, the Council and the Debt carry on. You can keep playing.
 
@@ -457,7 +457,7 @@ Weeks 95–96.
 >
 > Hobb & Daughters guarded the chain house for the bank from the summer. Your people helped the bank's assessors put Lady Aske out of her castle. She lives with her cousins in Harrowmere.
 >
-> The sale paid the bank for a year. Ostrander's wants the rest in silver it can ship, and it owns the chain house now.
+> The sale covers one year of the Crown's payments. Ostrander's now owns the chain house and wants the rest of the debt in silver it can ship.
 >
 > This is where the scripted story ends for now. Contracts, rivals, the Council and the Debt carry on. You can keep playing.
 
@@ -470,7 +470,7 @@ Weeks 95–96.
 >
 > The Assay Office has published the new penny's weights. It carries less silver than the Council's decree allows. The guild stayed out when the lender weighed every penny.
 >
-> Ostrander's now takes only silver bars, and the Treasury has few left.
+> Ostrander's now takes payment only in silver bars. The Treasury has few left.
 >
 > This is where the scripted story ends for now. Contracts, rivals, the Council and the Debt carry on. You can keep playing.
 
@@ -483,7 +483,7 @@ Weeks 95–96.
 >
 > Lady Aske lost her castle to the bank. She lives with her cousins in Harrowmere.
 >
-> The sale paid the bank for a year. Ostrander's wants the rest in silver it can ship, and it owns the chain house now.
+> The sale covers one year of the Crown's payments. Ostrander's now owns the chain house and wants the rest of the debt in silver it can ship.
 >
 > This is where the scripted story ends for now. Contracts, rivals, the Council and the Debt carry on. You can keep playing.
 
@@ -496,7 +496,7 @@ The dispatch when the guild kills whoever runs Hobb & Daughters (docs/design/ARC
 
 ### Isbet runs the firm and is killed: Wren takes over
 
-**Wren Hobb runs the firm now.** Isbet Hobb was buried at Saint Oda's. Wren Hobb, Marta's younger daughter, runs Hobb & Daughters now. She has stopped the firm from working for the bank. She blames your guild, and her crews go after your contracts.
+**Wren Hobb runs the firm now.** Isbet Hobb was buried at Saint Oda's. Wren Hobb, Marta's younger daughter, runs Hobb & Daughters now. She has stopped the firm from working for the bank. She blames your guild for her family's dead. Her crews will go after your contracts.
 
 ### Wren runs the firm and is killed: it closes
 
@@ -504,7 +504,7 @@ The dispatch when the guild kills whoever runs Hobb & Daughters (docs/design/ARC
 
 ### Marta is killed after Isbet, once Marta has named Wren: Wren takes over
 
-**Wren Hobb runs the firm now.** Marta Hobb was buried at Saint Oda's, next to Isbet. Wren Hobb, Marta's younger daughter, runs Hobb & Daughters now. She has stopped the firm from working for the bank. She blames your guild, and her crews go after your contracts.
+**Wren Hobb runs the firm now.** Marta Hobb was buried at Saint Oda's, next to Isbet. Wren Hobb, Marta's younger daughter, runs Hobb & Daughters now. She has stopped the firm from working for the bank. She blames your guild for her family's dead. Her crews will go after your contracts.
 
 ### Marta is killed with Isbet alive: Isbet takes over (as before; it now also sets hobbs_isbet)
 

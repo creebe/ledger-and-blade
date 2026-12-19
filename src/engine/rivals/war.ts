@@ -394,7 +394,7 @@ export function afterLeaderDies(state: GameState, id: RivalId, who: NpcId) {
       r.aggression = 0.75;
       r.renown = Math.max(0, r.renown - 5);
       addDispatch(state, 'rival', 'Wren Hobb runs the firm now', [
-        `${dead} Wren Hobb, Marta's younger daughter, runs Hobb & Daughters now. She has stopped the firm from working for the bank. She blames your guild, and her crews go after your contracts.`,
+        `${dead} Wren Hobb, Marta's younger daughter, runs Hobb & Daughters now. She has stopped the firm from working for the bank. She blames your guild for her family's dead. Her crews will go after your contracts.`,
       ]);
     };
     const closes = (text: string) => {
@@ -429,7 +429,7 @@ export function afterLeaderDies(state: GameState, id: RivalId, who: NpcId) {
       } else if (wrenCan) {
         wrenTakesOver(who === 'marta' ? "Marta Hobb was buried at Saint Oda's, next to Isbet." : "Isbet Hobb was buried at Saint Oda's.");
       } else {
-        closes('With Marta and Isbet both dead, the family sells the firm\'s debts to the bank and leaves for the coast. Hobb & Daughters is finished as a rival.');
+        closes('With Marta and Isbet both dead, the family sold the firm\'s debts to the bank and left for the coast. Hobb & Daughters is finished as a rival.');
       }
     }
   } else if (id === 'ninth') {

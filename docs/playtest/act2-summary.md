@@ -28,12 +28,12 @@ Left alone, the Council sells. Every other answer takes work.
 - **40 Coster Sells the Lender's Votes.** Ruin him, own him, or leave his deal with the bank alone.
 - **41 The Porters Stop Work.** Stand on Dagny's picket, open the quays for the lender, or stay out.
 - **42 Fenn Asks What You Would Do.** If Fenn trusts the guild, its advice sets the Treasury's three seats. If not, the guild can pay to be heard.
-- **44 The Crown's Answer (the braid).** The vote. The guild gets one last move from what it built: Dagny's porters in the gallery, Sister Brune or Lady Aske speaking, Vorn's words read into the record, or 300 silver to the aldermen.
+- **44 The Crown's Answer (the vote, where the threads meet).** The vote. The guild gets one last move from what it built: Dagny's porters in the gallery, Sister Brune or Lady Aske speaking, Vorn's words read into the record, or 300 silver to the aldermen.
 
 **Part C, the Answer (year two autumn and winter, weeks 74–94).** Two scenes for whichever answer passed:
 - **Sale:** the guild can guard the bank's new chain house (45), and the bank's assessors come for Aske's castle (46).
 - **Tax:** Fenn offers Saint Oda's a Council seat for a sermon (47); the tax collectors meet a crowd on Tallow Street (48).
-- **Thinner pennies:** Plaice finds the penny lighter than the decree and must publish (49); the lender weighs every penny and stalls close (50).
+- **Thinner pennies:** Plaice finds the penny lighter than the decree and must publish (49); the lender weighs every penny and the market stalls close (50).
 - **Stopping payment:** Vorn delivers the bank's notice and offers a retainer (51); Fenn asks who should take the bank's empty seats (52).
 
 **Act II's close (weeks 76–96), for every answer.**
@@ -61,7 +61,7 @@ The cheapest route to each answer:
 | Act I choice | What it changes |
 |---|---|
 | The Crown's silver delivered, lost, declined or abandoned | Fenn's opening, his trust, and his lean (sell after the silver was lost) |
-| What Vorn let slip about the next treaty | Scene 32's version; the braid's "read Vorn's words" move |
+| What Vorn let slip about the next treaty | Scene 32's version; the vote-day move "read Vorn's words into the record" |
 | The bank paying 200 of the loan | Vorn calls in that favor in 32; refusing her costs Ostrander's standing |
 | Dagny: the bread riot and Ansel | Whether she asks the guild onto the picket warmly or coldly; the porters in the gallery |
 | The fever salts | Sister Brune can speak at the vote |
@@ -76,7 +76,7 @@ The cheapest route to each answer:
 ## New mechanics in Act II
 
 - **Council seats are state.** Seats can move: the Fourteen can buy the bank's two, the sale gives the bank a Treasury seat, Saint Oda's can take one after the tax, and the bank's seats can be given away after the Crown stops paying.
-- **The Crown's Answer** is a four-way vote with its own lobbying rules (Influence only, rising cost, locks and followers), shown on its own card on the Realm screen.
+- **The Crown's Answer** is a four-way vote with its own lobbying rules (Influence only; each step on a seat-holder costs more than the last; earlier choices lock some seat-holders against some answers, and some follow the guild's answer), shown on its own card on the Realm screen.
 - **The Crown's payment days** from week 60: the Crown pays or misses each season, which moves the clocks.
 - **Each answer's lasting effects,** including the resting levels of the clocks, so the answer still shows a year later.
 - **Story contracts can move seats and attitudes** (the seat money, holding Aske).
@@ -86,4 +86,4 @@ The cheapest route to each answer:
 
 ## What Act III must collect
 
-The bank's retainer (`bank_side`, owed back if the guild stands with the city), `bank_undecided`, the chain-house guard, the Hobbs' heir and Wren's pact, where the Ninth stand, and Pask's count. These are listed in `docs/handover/act2-5.md`.
+The bank's retainer (`bank_side`: the guild must pay it back if it stands with the city), `bank_undecided`, the chain-house guard, the Hobbs' heir and Wren's pact, where the Ninth stand, and Pask's count. These are listed in `docs/handover/act2-5.md`.
