@@ -25,7 +25,7 @@ const chainChoices = (s: GameState): EventChoice[] =>
       resultText: '"Good," Vorn says. "The first watch starts tomorrow night. The bank pays every week."',
     },
     s.rivals.hobbs.active && {
-      label: 'Ask Hobb & Daughters.',
+      label: 'Send her to Hobb & Daughters.',
       detail: `No cost. Hobb & Daughters take the bank's pay for the chain house: their renown +3${s.npcs.isbet?.status === 'alive' ? ', Isbet +10' : ''}.`,
       effects: { rival: 'hobbs', rivalRenown: 3, flag: 'chain_hobbs', ...(s.npcs.isbet?.status === 'alive' ? { npcs: [{ id: 'isbet', attitude: 10 }] } : {}) },
       resultText: '"Hobb & Daughters work for the bank already," Vorn says. "I\'ll ask them."',
@@ -84,7 +84,7 @@ const askeChoices = (s: GameState): EventChoice[] => {
     },
     {
       label: "We'll help the assessors.",
-      detail: "+150 silver. Ostrander's +10, Aske −40, Fourteen −15. The castle is lost to the bank, and the guild's people put Lady Aske out of it.",
+      detail: "+150 silver from the bank. Ostrander's +10, Aske −40, Fourteen −15. The castle is lost to the bank. The guild's people put Lady Aske out of it.",
       effects: { crowns: 150, standing: { ostranders: 10, fourteen: -15 }, flags: ['aske_castle_lost', 'aske_evicted'], npc: { id: 'aske', attitude: -40 } },
       resultText: "Your people go to Aske with the bank's assessors. Lady Aske hands over the keys at the gate.",
     },
@@ -104,11 +104,11 @@ const ASKE_FORECLOSURE: EventDef = {
           s.flags.fourteen_ferrers || s.flags.fourteen_out ? 'Lord Simon Ferrers comes to the hall.' : 'Lord Simon Ferrers comes to the hall. He leads the families of the Fourteen who would rather pay the bank than lose their land.',
           '"The bank\'s assessors took Lady Aske\'s castle this week," he says. "The sale paid the bank for a year, so it is collecting the castles the families pledged to it. It started with hers."',
           '"She went to her cousins in Harrowmere without asking the guild for help. She hasn\'t forgiven the guild for telling the assessors about her silver."',
-          s.flags.fourteen_ferrers ? '"My families pay the bank every year, so it leaves our castles alone. I came to tell you before you heard it in the street."' : '"My families will be next. I came to tell you before you heard it in the street."',
+          s.flags.fourteen_ferrers ? '"My families pay the bank every year, so it leaves our land and our tenants alone. I came to tell you before you heard it in the street."' : '"My families will be next. I came to tell you before you heard it in the street."',
         )
       : lines(
           'Lady Aske comes to the hall.',
-          '"The Council sold what the Crown owned. That paid the bank for a year," she says. "Now the bank is collecting the castles the Fourteen pledged to it, and it starts with mine. The assessors come to Aske at the end of the month with men from Quay Street to take the keys."',
+          '"The Council sold what the Crown owned. That paid the bank for a year," she says. "Now the bank is collecting the castles the Fourteen pledged to it, and it starts with mine. The assessors come to Aske, my family\'s castle on Drover\'s Road, at the end of the month with men from Quay Street to take the keys."',
           s.flags.fourteen_ferrers && '"You backed Lord Ferrers at the families\' meeting. His families pay the bank every year, so the assessors leave their castles alone. Mine comes first."',
           s.flags.seat_silver_lost && '"The seat money never reached Quay Street, so the bank kept its two seats. The families have no vote on the Council to stop this."',
           s.flags.fourteen_out && '"The guild stayed out of the families\' business last spring. I\'m asking anyway."',
@@ -142,7 +142,7 @@ const ALMONER_SEAT: EventDef = {
     lines(
       'Sister Brune comes to the hall.',
       '"Lord Treasurer Fenn has offered Saint Oda\'s one of the Treasury\'s three Council seats," she says. "The price is that I tell the Lower Town from the pulpit to pay the household tax."',
-      '"With a seat, the almshouse has a vote when the Council decides the money for firewood and bread. Without one, I go to the Treasury every winter and ask. The people at our gate are the ones paying the tax."',
+      '"If the almshouse has a seat, it votes when the Council sets the Crown\'s money for firewood and bread. Now I go to the Treasury every winter and ask for it. The people at our gate are the ones paying the tax."',
       s.flags.salts_delivered && '"Your people brought the fever salts back from the Saltfens when the almshouse had none left. I want the guild\'s advice."',
       '"What would you do?"',
     ),
@@ -151,13 +151,13 @@ const ALMONER_SEAT: EventDef = {
       label: 'Take the seat.',
       detail: `${ODA_SEAT} Saint Oda's +10, Lower Town −6, Brune +5. Brune tells the Lower Town to pay the tax.`,
       effects: { seat: { from: 'exchequer', to: 'oda', n: 1 }, standing: { oda: 10, lowertown: -6 }, flag: 'oda_seat', npc: { id: 'brune', attitude: 5 } },
-      resultText: '"Then I\'ll preach it on Sunday," Brune says. "God forgive me, the almshouse needs the vote."',
+      resultText: '"Then I\'ll preach it on Sunday," Brune says. "God forgive me, but the almshouse needs the vote."',
     },
     {
       label: 'Take the seat and preach against the tax anyway.',
-      detail: `${ODA_SEAT} Saint Oda's +10, Lower Town +4, Brune +5, Treasury −8, Fenn −15. Fenn gave the seat for the sermon and won't get it.`,
+      detail: `${ODA_SEAT} Saint Oda's +10, Lower Town +4, Brune +5, Treasury −8, Fenn −15. Fenn gave the seat in return for a sermon in favor of the tax. He won't get it.`,
       effects: { seat: { from: 'exchequer', to: 'oda', n: 1 }, standing: { oda: 10, lowertown: 4, exchequer: -8 }, flags: ['oda_seat', 'oda_defiant'], npc: { id: 'brune', attitude: 5 }, npcs: [{ id: 'fenn', attitude: -15 }] },
-      resultText: '"Fenn will be angry," Brune says. "The seat is written in the Council\'s book by then."',
+      resultText: '"Fenn will be angry," Brune says. "The seat goes into the Council\'s book on Friday, and I preach on Sunday."',
     },
     {
       label: 'Refuse it.',
@@ -186,7 +186,7 @@ const levyChoices = (s: GameState): EventChoice[] => {
       label: 'Guard the collectors.',
       detail: `+150 silver. Treasury +8, Lower Town −12, Unrest −5${dagny ? ', Dagny −15' : ''}.`,
       effects: { crowns: 150, standing: { exchequer: 8, lowertown: -12 }, clocks: { unrest: -5 }, flag: 'collectors_guarded', ...(dagny ? { npc: { id: 'dagny', attitude: -15 } } : {}) },
-      resultText: 'Your people walk the cart down Tallow Street. The crowd breaks up when the watch arrives.',
+      resultText: 'Your people walk the cart down Tallow Street. The crowd breaks up when more of the watch arrives.',
     },
     {
       label: 'Shelter the families in the hall.',
@@ -214,17 +214,17 @@ const LEVY_RIOT: EventDef = {
   text: (s) => {
     if (s.clocks.unrest < LEVY_RIOT_UNREST)
       return lines(
-        "The Treasury's tax collectors go street by street through the Lower Town. Most households pay the household tax.",
-        `The street stays calm, so the collectors finish Tallow Street in a day. A crowd gathers against them when Unrest is ${LEVY_RIOT_UNREST} or more.`,
+        "The Treasury's tax collectors go street by street through the Lower Town. Most households pay.",
+        `Unrest is below ${LEVY_RIOT_UNREST}, so the street stays calm. The collectors finish Tallow Street in a day.`,
       );
     const dagny = s.npcs.dagny?.status === 'alive';
     return lines(
       s.flags.met_dagny && !s.flags.strike_broken && dagny
-        ? 'Dagny Fell comes to the hall. "The tax collectors are on Tallow Street with a cart," she says. "Families who can\'t pay are losing their beds to it. There\'s a crowd outside, and it will turn ugly before dark."'
+        ? 'Dagny Fell comes to the hall. "The tax collectors are on Tallow Street with a cart," she says. "Families who can\'t pay are losing their beds to it. There\'s a crowd outside. By dark it\'ll be a bloody fight."'
         : "The Treasury's tax collectors come to Tallow Street with a cart and four men from the watch. Families who can't pay are losing their furniture to the cart. A crowd has gathered outside the hall.",
       s.flags.met_dagny && !s.flags.strike_broken && dagny && s.flags.strike_joined && '"Your people stood on the picket with us at the strike. Stand with us again."',
       s.flags.met_dagny && !s.flags.strike_broken && dagny && s.flags.dagny_refused && '"You left Ansel to the galleys, so I don\'t expect much from you."',
-      'The Treasury will pay a guild to guard its collectors. The families who lose their beds need somewhere to sleep.',
+      'The Treasury will pay 150 silver to a guild that guards its collectors. Families who have lost their beds need somewhere to sleep.',
     );
   },
   choices: levyChoices,
@@ -248,7 +248,7 @@ const pennyChoices = (s: GameState): EventChoice[] => {
       label: "We'll guard you.",
       detail: "Coin Trust −10, Treasury −8, the lender +8, Plaice +20. The Assay Office's feud with the guild −15. Plaice publishes the weights at the Assay Office door.",
       effects: { clocks: { cointrust: -10 }, standing: { exchequer: -8, weighhouse: 8 }, rival: 'assay', feud: -15, flag: 'penny_published', npc: { id: 'plaice', attitude: 20 } },
-      resultText: 'Your people stand at the Assay Office door while Plaice pins up the weights. By evening the whole city has read them.',
+      resultText: 'Your people stand at the Assay Office door while Plaice pins up the weights. By evening the moneychangers on Quay Street have copied them out.',
     },
     {
       label: 'Ask him to wait until next summer.',
@@ -259,7 +259,7 @@ const pennyChoices = (s: GameState): EventChoice[] => {
     },
     {
       label: 'Sell the figures to the lender.',
-      detail: `+${figuresPrice(s)} silver${s.flags.penny_proof ? " (Mirela's figures as well)" : ''}. The lender +10, Treasury −10, Plaice −15. The lender's moneychangers start weighing pennies before the news is out.`,
+      detail: `+${figuresPrice(s)} silver${s.flags.penny_proof ? ", with Mirela's figures sold as well" : ''}. The lender +10, Treasury −10, Plaice −15. The lender's moneychangers start weighing pennies before the news is out.`,
       effects: { crowns: figuresPrice(s), standing: { weighhouse: 10, exchequer: -10 }, flag: 'penny_sold_lender', npc: { id: 'plaice', attitude: -15 } },
       resultText: "The lender's clerk counts out the silver. The moneychangers have new scales on their tables by the end of the week.",
     },
@@ -276,15 +276,15 @@ const PLAICE_PENNY: EventDef = {
   text: (s) =>
     s.npcs.plaice?.status !== 'alive'
       ? lines(
-          "The new Master Assayer pins the Assay Office's test of the new penny to the Office door. The penny carries less silver than the Council's decree allows. The Treasury's mint has taken a second cut.",
-          "The Assay Office's license from the Crown obliges it to publish what it finds in the city's coin. The new Master Assayer published at once.",
+          "The new Master Assayer has pinned the Assay Office's test of the new penny to its door. The penny carries less silver than the Council's decree allows. The Treasury's mint has taken a second cut.",
+          "The Assay Office's license from the Crown obliges it to publish what it finds in the city's coin. The Master Assayer published at once.",
         )
       : lines(
           'Master Assayer Plaice comes to the hall.',
-          '"The new penny is lighter than the Council\'s decree allows," he says. "The decree takes one part in five of the silver out. The mint is taking one part in four. Someone at the Treasury\'s mint has taken a second cut."',
+          '"The new penny is lighter than the Council\'s decree allows," he says. "The decree takes a fifth of the silver out. The mint is taking a quarter. Someone at the Treasury\'s mint has taken a second cut. Here are my figures."',
           '"Clause eleven of the Assay Office\'s license from the Crown obliges me to publish what I find in the city\'s coin. Lord Treasurer Fenn has asked me to wait until next summer."',
           s.flags.penny_proof && '"I am told the guild holds Mirela Dask\'s figures on the same pennies. They agree with mine."',
-          '"I publish at the Assay Office door at the end of the month. The lender will be glad of it. The Treasury will be angry. I would like the guild\'s people at the door that day."',
+          '"I publish at the Assay Office door at the end of the month. The Treasury will be angry with me, and the lender will start weighing every penny. I would like the guild\'s people at the door that day."',
         ),
   choices: pennyChoices,
 };
@@ -329,16 +329,16 @@ const SCALES_FIGHT: EventDef = {
   text: (s) =>
     lines(
       s.npcs.coster?.status === 'alive'
-        ? 'Alderman Coster comes to the hall with his brass balance.'
+        ? 'Alderman Coster comes to the hall.'
         : s.start?.backer === 'merchant'
           ? 'Matthias Orme comes to the hall.'
-          : 'Alderman Joan Pruitt, who speaks for the lender since Coster left the city scales, comes to the hall.',
+          : 'Alderman Joan Pruitt, who now speaks for the lender at the city scales, comes to the hall.',
       s.npcs.coster?.status === 'alive'
         ? '"The lender weighs every penny at the city scales against a full-weight penny of the old king\'s, to the grain," Coster says. "A light penny is taken at what it weighs. Two stalls on Fish Quay closed yesterday, and a crowd threw mud at my clerks this morning. The lender will pay 100 silver for the guild to guard the scales for a month."'
         : s.start?.backer === 'merchant'
-          ? '"The lender\'s moneychangers weigh every penny now," Orme says. "They take a light penny at what it weighs. Stalls are closing in the Lower Town, and the crowds blame the scales. I\'d count it a favor if your people guarded the city scales for a month. The lender pays 100 silver."'
-          : '"The lender\'s moneychangers weigh every penny now," Pruitt says. "They take a light penny at what it weighs. Stalls are closing in the Lower Town, and the crowds blame the scales. The lender will pay 100 silver for the guild to guard the city scales for a month."',
-      s.npcs.coster?.status === 'alive' && s.flags.coster_owned && '"You told me last spring that the lender votes your way. I would like something back for it."',
+          ? '"The lender\'s moneychangers weigh every penny now," Orme says. "They take a light penny at what it weighs. Stalls are closing in the Lower Town. The crowds blame the scales. I\'d count it a favor if your people guarded the city scales for a month. The lender pays 100 silver."'
+          : '"The lender\'s moneychangers weigh every penny now," Pruitt says. "They take a light penny at what it weighs. Stalls are closing in the Lower Town. The crowds blame the scales. The lender will pay 100 silver for the guild to guard the city scales for a month."',
+      s.npcs.coster?.status === 'alive' && s.flags.coster_owned && '"Last spring you made the lender vote your way. I would like something back for it."',
       s.flags.penny_sold_lender && "The lender has had the Assay Office's figures since the guild sold them.",
       s.flags.penny_published && "The Assay Office's weights for the new penny are pinned on its door.",
       s.flags.penny_delayed && "The Assay Office hasn't published the weights of the new penny yet. The moneychangers use their own scales.",
@@ -369,7 +369,7 @@ const NOTICE_OF_COLLECTION: EventDef = {
       'Factor Vorn comes to the hall with a printed notice.',
       s.flags.vorn_carry && !s.flags.vorn_promise_broken && '"The guild argued for the sale, as it promised," she says. "The Council stopped paying anyway. I came to you first."',
       s.flags.vorn_words_read && '"You read my words to the Council. I\'m here anyway, because the bank wants licensed guilds on its side."',
-      '"This is Ostrander\'s notice to the Crown. The Crown has stopped paying, so under the treaty the bank may collect from any Crown property it chooses. It starts with the river."',
+      '"This is Ostrander\'s notice to the Crown. The Crown has stopped paying, so under the treaty the bank may collect from any Crown property it chooses. It starts by closing the river at the chain."',
       `"Before it starts, the bank is offering licensed guilds a retainer: ${BANK_RETAINER} silver now, for the guild's work when the bank calls on it next year."`,
       s.flags.first_call_refused && '"You already turned down the bank once, after it paid 200 silver of your loan. I\'m asking again."',
     ),
@@ -388,7 +388,7 @@ const NOTICE_OF_COLLECTION: EventDef = {
     },
     {
       label: 'Give us until the spring.',
-      detail: 'Guile check (difficulty 14). Success: no cost, and the guild decides in the spring. Failure: Vorn −10, and she takes it as a no.',
+      detail: 'Guile check (difficulty 14). Success: no cost, and the guild decides in the spring. Failure: Vorn −10, and she records it as a refusal. Ostrander\'s standing doesn\'t change.',
       check: { approach: 'guile', difficulty: 14 },
       effects: { flag: 'bank_undecided' },
       failEffects: { flag: 'bank_refused', npc: { id: 'vorn', attitude: -10 } },
@@ -419,7 +419,7 @@ const seatsChoices = (s: GameState): EventChoice[] => {
     },
     {
       label: 'The Lower Town.',
-      detail: `−${SEATS_WALK_COST} Influence. The Lower Town takes ${seats} and votes them on decrees from the next Council. Lower Town +8, the lender −4.`,
+      detail: `−${SEATS_WALK_COST} Influence. The Lower Town takes ${seats} and votes on decrees from the next Council. Lower Town +8, the lender −4.`,
       requires: { influence: SEATS_WALK_COST },
       effects: { influence: -SEATS_WALK_COST, seat: { from: 'ostranders', to: 'lowertown', n }, standing: { lowertown: 8, weighhouse: -4 }, flag: 'seats_lowertown' },
       resultText: '"The aldermen won\'t like it," Fenn says. "I\'ll put it to the Council."',
@@ -428,7 +428,7 @@ const seatsChoices = (s: GameState): EventChoice[] => {
       label: 'Leave them empty.',
       detail: `No cost. ${n === 1 ? 'The seat stays empty' : 'The seats stay empty'} and ${n === 1 ? "doesn't" : "don't"} vote.`,
       effects: { seat: { from: 'ostranders', to: 'vacant', n }, flag: 'seats_empty' },
-      resultText: '"Then the Council sits with empty chairs," Fenn says.',
+      resultText: '"Very well. I\'ll tell the Council the seats stay empty," Fenn says.',
     },
   ].filter(Boolean) as EventChoice[];
 };
@@ -447,7 +447,7 @@ const SEATS_WALK: EventDef = {
     return lines(
       'Lord Treasurer Fenn comes to the hall.',
       `"I'm sorry to trouble you," he says. "Since the Crown stopped paying, Ostrander's ${n === 1 ? 'member hasn\'t' : `${n} members haven't`} come to the Council. ${n === 1 ? 'The seat counts' : 'The seats count'} as empty until the Council gives ${n === 1 ? 'it' : 'them'} to someone else."`,
-      `"I would like the guild's view on who should have ${n === 1 ? 'it' : 'them'}. Whoever the guild backs, it will cost the guild ${SEATS_WALK_COST} Influence in favors at the Council."`,
+      `"I would like the guild's view on who should have ${n === 1 ? 'it' : 'them'}. Backing anyone for ${n === 1 ? 'it' : 'them'} will cost the guild ${SEATS_WALK_COST} Influence in favors at the Council."`,
     );
   },
   choices: seatsChoices,
@@ -468,7 +468,7 @@ export const ACT2_ANSWER_CONTRACTS: ContractTemplate[] = [
     titles: ['Holding Aske'],
     patrons: ['fourteen'],
     description:
-      "Ostrander's assessors are coming to Lady Aske's castle on Drover's Road with men from Quay Street to take the keys. Hold the gate with her people and send them back to Varrow without them.",
+      "Ostrander's assessors are coming to Lady Aske's castle on Drover's Road with men from Quay Street to take the keys. Hold the gate with her people and send the assessors back to Varrow without the keys.",
     regions: ['drovers'],
     threat: [5, 5],
     tags: ['open_road'],
@@ -476,7 +476,7 @@ export const ACT2_ANSWER_CONTRACTS: ContractTemplate[] = [
     phases: [
       P('Barring the Gate', ['endurance', 'assault'], 0.9, 0.4, "Get to Aske before the assessors and bar the gate with Lady Aske's people."),
       P("The Assessors' Men", ['assault', 'guile'], 1.2, 0.9, 'The men from Quay Street try the gate. Hold it.'),
-      P('Sending Them Home', ['guile', 'assault'], 0.9, 0.5, 'Make the assessors leave without the keys and without a fight they can take back to the bank.'),
+      P('Sending Them Home', ['guile', 'assault'], 0.9, 0.5, 'Make the assessors leave without the keys. Avoid a fight the bank could hold against the guild.'),
     ],
     expedition: { length: 'medium' },
     baseReward: 60,

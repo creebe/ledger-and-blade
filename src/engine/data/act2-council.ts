@@ -161,10 +161,10 @@ const costerChoices = (s: GameState): EventChoice[] => {
     {
       label: 'Leave it.',
       detail: orme
-        ? "Coster keeps working the aldermen for the bank. On the Crown's Answer the lender's two seats vote to sell until the guild lobbies them once (twice to stop paying the bank). Orme's promise still covers everything except putting less silver in the penny."
+        ? "No cost. Coster keeps working the aldermen for the bank. On the Crown's Answer the lender's two seats vote to sell until the guild lobbies them once (twice to stop paying the bank). Orme's promise still covers everything except putting less silver in the penny."
         : `No cost. The lender's two seats vote to sell what the Crown owns, and lobbying can't move them.${closesText(s, { coster_left: true })}`,
       effects: { flag: 'coster_left' },
-      resultText: orme ? '"Then Coster will keep telling the aldermen to sell," Orme says. "I\'ll bring them round, but you will have to argue for it at the Council."' : 'Jory files the proof with the guild\'s papers.',
+      resultText: orme ? '"Then Coster will keep telling the aldermen to sell," Orme says. "I\'ll bring them around, but you will have to argue for it at the Council."' : 'Jory files the proof with the guild\'s papers.',
     },
   ].filter(Boolean) as EventChoice[];
 };

@@ -262,9 +262,9 @@ export const ANSWERS: Record<AnswerId, AnswerDef> = {
     label: 'Sell what the Crown still owns',
     who: "The Crown. It sells the chain house that works the river chain, the Crown mills, the Treasury's buildings on Quay Street and one of the Treasury's Council seats.",
     once: { arrears: -35, leverage: 15 },
-    mods: { rewardPatron: { ostranders: 1.15 } },
+    mods: { rewardPatron: { ostranders: 1.1 } },
     rest: { leverage: 10 },
-    effects: ['Late payments −35 and Leverage +15 at once.', "One of the Treasury's seats goes to Ostrander's.", "Ostrander's contracts pay 15% more."],
+    effects: ['Late payments −35 and Leverage +15 at once.', "One of the Treasury's seats goes to Ostrander's.", "Ostrander's contracts pay 10% more."],
   },
   tax: {
     id: 'tax',

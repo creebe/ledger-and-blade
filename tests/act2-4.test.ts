@@ -173,9 +173,9 @@ describe('act2-4: 45 The Bank Buys the Chain House', () => {
   });
   it('the Hobbs are offered only while the firm works; Vorn says so when the promise was kept', () => {
     const s = at(75, ['answer_sell']);
-    expect(labels('chain_house_sold', s)).not.toContain('Ask Hobb & Daughters.');
+    expect(labels('chain_house_sold', s)).not.toContain('Send her to Hobb & Daughters.');
     s.rivals.hobbs.active = true;
-    expect(labels('chain_house_sold', s)).toContain('Ask Hobb & Daughters.');
+    expect(labels('chain_house_sold', s)).toContain('Send her to Hobb & Daughters.');
     s.flags.vorn_carry = true;
     expect(textOf('chain_house_sold', s)).toMatch(/argued for the sale, as it promised/);
   });
@@ -314,7 +314,7 @@ describe('act2-4: 49 and 50, thinner pennies', () => {
     s.start = { ...s.start!, backer: 'merchant' };
     expect(textOf('scales_fight', s)).toMatch(/^Matthias Orme comes to the hall/);
     s.start = { ...s.start!, backer: 'coop' };
-    expect(textOf('scales_fight', s)).toMatch(/^Alderman Joan Pruitt, who speaks for the lender/);
+    expect(textOf('scales_fight', s)).toMatch(/^Alderman Joan Pruitt, who now speaks for the lender/);
     const before = modProduct(s, 'supplyPrice');
     choose('scales_fight', s, 'The guild pays and takes pennies by count.');
     expect(modProduct(s, 'supplyPrice') / before).toBeCloseTo(1.1);
