@@ -171,6 +171,9 @@ function announce(s: GameState) {
   addDispatch(s, 'politics', 'The Council posts its agenda', [
     `The Council of Varrow, the city council that passes new laws called decrees, will vote at the end of week ${VOTE_WEEK} of the season, in ${VOTE_WEEK - ANNOUNCE_WEEK + 1} weeks.`,
     ...agenda.map((a) => `${DECREE_BY_ID[a.id].title}: ${DECREE_BY_ID[a.id].text}`),
+    ...(s.flags.answer_default && s.week <= ANSWER_LASTS_UNTIL && agenda.some((a) => DECREE_BY_ID[a.id].positions.ostranders)
+      ? ["Since the Crown stopped paying, every other seat-holder starts one step further against whatever Ostrander's backs, and the bank's own seats don't vote."]
+      : []),
     'Declare your position and work on the factions from the Realm screen.',
   ]);
 }
@@ -216,7 +219,8 @@ function resolve(s: GameState) {
       }
       for (const f of seatedFactions(s)) {
         const original = item.base[f];
-        if (!original) continue;
+        // a holder that didn't vote (the bank after its walkout, or on the Crown's debt after the audit) neither likes nor resents the result
+        if (!original || abstains(s, f, item.id)) continue;
         if (original === item.player) applyStanding(s, f, won ? 2 : 1);
         else if (won) applyStanding(s, f, -3); // you beat them
       }

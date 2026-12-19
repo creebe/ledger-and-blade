@@ -16,6 +16,7 @@ import { againstTheBank } from '../src/engine/politics/council';
 import { answerAftermath, CHAIN_GUARD_PAY, PENNY_TRUTH_COINTRUST, PENNY_TRUTH_WEEK } from '../src/engine/politics/aftermath';
 import { ACT2_ANSWER_STORY } from '../src/engine/data/act2-answer';
 import { fixture96, fixtureAfterAnswer } from '../scripts/fixtures';
+import { botTurn, resolvePending } from '../scripts/sim';
 import type { AnswerId, EventChoice } from '../src/engine/core/types';
 
 const def = (id: string) => EVENT_DEFS[id] as EventDef;
@@ -420,12 +421,67 @@ describe('act2-4: readers for every new fact', () => {
 });
 
 describe('act2-4: a real game plays on from the vote', () => {
-  it('from the week-73 fixture for each answer, the week turns over to week 96 with no stuck scene', () => {
+  it('from the week-73 fixture for each answer, a bot plays to week 97: both its scenes fire and nothing is left waiting', () => {
     for (const a of ANSWER_IDS) {
       const s = fixtureAfterAnswer(a);
-      expect(s.pendingEvents.length).toBe(0);
-      advanceWeek(s);
-      expect(s.week).toBe(74);
+      for (const f of ['met_fourteen', 'met_oda', 'assay_active'] as FactId[]) s.flags[f] = true;
+      delete s.flags.seats_bought;
+      s.rivals.assay.active = true;
+      s.npcs.plaice.status = 'alive';
+      s.clocks.unrest = 70;
+      while (s.week < 97 && !s.gameOver) {
+        botTurn(s, { minChance: 0.5, prep: 'good' });
+        advanceWeek(s);
+      }
+      if (s.gameOver) continue;
+      resolvePending(s, { minChance: 0.5, prep: 'good' });
+      expect(s.pendingEvents.length, a).toBe(0);
+      for (const id of SCENES[a]) if (id !== 'seats_walk' || s.flags.seats_fourteen || s.flags.seats_lowertown || s.flags.seats_empty) expect(s.eventWeeks[id], `${id} under ${a}`).toBeGreaterThanOrEqual(74);
+      // after default, the bank's seats are always given away or declared empty by the end of year two
+      if (a === 'default') expect(seatsOf(s, 'ostranders')).toBe(0);
     }
+  });
+});
+
+describe('act2-4: systems-review fixes', () => {
+  it('the chain house pays 25 a week through week 96 while Ostrander\'s standing is 0 or more, then a dispatch says it ends', () => {
+    const s = at(75, ['answer_sell', 'chain_guard']);
+    s.eventWeeks.chain_house_sold = 75;
+    const start = s.crowns;
+    for (let w = 76; w <= 100; w++) {
+      s.week = w;
+      answerAftermath(s);
+    }
+    expect(s.crowns - start).toBe(21 * CHAIN_GUARD_PAY);
+    expect(s.dispatches.some((d) => d.title === "The bank's guards take over the chain house")).toBe(true);
+    const cold = at(80, ['answer_sell', 'chain_guard']);
+    cold.eventWeeks.chain_house_sold = 75;
+    cold.factions.ostranders.standing = -5;
+    const before = cold.crowns;
+    answerAftermath(cold);
+    expect(cold.crowns).toBe(before);
+  });
+  it('selling the weights to the lender still costs Coin Trust: Plaice publishes anyway', () => {
+    const s = at(76, ['answer_debase', 'assay_active']);
+    s.clocks.cointrust = 40;
+    choose('plaice_penny', s, 'Sell the figures to the lender.');
+    expect(s.clocks.cointrust).toBe(30);
+  });
+  it("if The Empty Seats never comes, the bank's seats are declared empty after week 90", () => {
+    const s = at(91, ['answer_default']);
+    expect(seatsOf(s, 'ostranders')).toBe(2);
+    answerAftermath(s);
+    expect(seatsOf(s, 'ostranders')).toBe(0);
+    expect(seatsOf(s, 'vacant')).toBe(2);
+  });
+  it('a failed guile check with Vorn costs the same as saying no; the tax report waits for the end of its window', () => {
+    const f = at(75, ['answer_default']);
+    choose('notice_of_collection', f, 'Give us until the spring.', true);
+    expect(f.factions.ostranders.standing).toBe(-10);
+    const calm = at(82, ['answer_tax']);
+    calm.clocks.unrest = 50;
+    expect(def('levy_riot').condition!(calm)).toBe(false);
+    calm.week = 90;
+    expect(def('levy_riot').condition!(calm)).toBe(true);
   });
 });

@@ -169,7 +169,7 @@ export const FACTS = {
   hall_shelter: 'Sheltered families who lost their beds to the tax collectors in the hall.',
   levy_out: 'Stayed out when the tax collectors met a crowd on Tallow Street.',
   penny_published: "The weights of the new, thinner penny were published at the Assay Office door.",
-  penny_delayed: 'Asked Plaice to wait a season before publishing the weights of the new penny; they come out in week 110.',
+  penny_delayed: 'Asked Plaice to wait until next summer before publishing the weights of the new penny; they come out in week 110.',
   penny_sold_lender: "Sold the weights of the new penny to the lender before they were published.",
   scales_guarded: "Guarded the lender's city scales while its moneychangers weighed every penny.",
   pennies_by_count: 'The guild pays and takes pennies by count while the lender weighs them.',
@@ -261,6 +261,7 @@ export const EXCLUSIVE_FACTS: FactId[][] = [
   ['bank_side', 'bank_refused', 'bank_undecided'],
   ['seats_fourteen', 'seats_lowertown', 'seats_empty'],
   ['aske_castle_held', 'aske_evicted'],
+  ['aske_castle_held', 'aske_betrayed'],
   ['gallery_porters', 'brune_spoke', 'aske_spoke', 'vorn_words_read', 'aldermen_paid'],
 ];
 

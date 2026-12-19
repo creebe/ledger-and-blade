@@ -1,6 +1,6 @@
 # The arc: Acts II–IV, the endings and what comes after
 
-> **Status: Draft design (arc-design workstream, 2026-12-15).** **Built so far:** act2-1, the Council engine (v0.21.0): M1, M2, M3, `fennTrust` and `fennLean` from M4, the new decrees and the fixed spring agenda. act2-2, the Crown's numbers (v0.21.1): scenes 31–37 (`docs/STORY.md` §5f). act2-3, the Council (v0.21.2): scenes 38, 40, 41, 42 and 44, the seat money, Ferrers and the braid (`docs/STORY.md` §5g; "Built in act2-3" below). Where the build settled a detail this draft left open, the section says so under "Built in act2-1". Everything else is not in the game yet. Later sessions build from it one act at a time (`docs/plan/ROADMAP.md`, phases 2–5). When a piece is built, its scenes move into `docs/STORY.md` as **Canon** and this file is updated to say so.
+> **Status: Draft design (arc-design workstream, 2026-12-15).** **Built so far:** act2-1, the Council engine (v0.21.0): M1, M2, M3, `fennTrust` and `fennLean` from M4, the new decrees and the fixed spring agenda. act2-2, the Crown's numbers (v0.21.1): scenes 31–37 (`docs/STORY.md` §5f). act2-3, the Council (v0.21.2): scenes 38, 40, 41, 42 and 44, the seat money, Ferrers and the braid (`docs/STORY.md` §5g; "Built in act2-3" below). act2-4, the Answer (v0.21.3): scenes 45–52, `hold_aske` and the answers' lasting effects (`docs/STORY.md` §5h; "Built in act2-4" below). Where the build settled a detail this draft left open, the section says so under "Built in act2-1". Everything else is not in the game yet. Later sessions build from it one act at a time (`docs/plan/ROADMAP.md`, phases 2–5). When a piece is built, its scenes move into `docs/STORY.md` as **Canon** and this file is updated to say so.
 >
 > Read first: `CLAUDE.md`, `docs/STORY.md` (§3, §3b, §5, §5e, §6, §7), `docs/plan/DECISIONS.md`, `docs/CAST-PROPOSAL.md`.
 
@@ -287,6 +287,8 @@ The summer agenda of year 2 is one item, the Crown's Answer, with four options (
 ### 1.8 Scenes, Act II part C: the Answer (weeks 73–96)
 
 Two scenes per answer, then three for everyone.
+
+**Built in act2-4** (`data/act2-answer.ts`, `politics/aftermath.ts`; Canon in `docs/STORY.md` §5h; decisions in `docs/plan/DECISIONS.md`, "Act II part C"). Each answer's two scenes fire only on that answer, and each has a last week before *Two Years*. Settled while building: the "dispatch" versions are reports with *Continue* (46 after `aske_betrayed`, 48 below Unrest 55, 49 with Plaice dead); Ferrers writes in 46 asking the guild to keep out (holding costs Ferrers −10) and brings the news after `aske_betrayed`; holding Aske also gives Aske +15; Dagny's attitude moves in 48 when she is the one asking; `penny_proof` raises the lender's price in 49 to 200; the chain house pays through week 96; after `answer_default`, Ostrander's seats stop voting until 52 and every other faction leans one step against the bank's decrees through week 144 (the §1.1 "−10 with every faction" as Council positions); the sale's bank pay is ×1.10. Scene 56 must still give a line to the facts only street talk reads (see `docs/handover/act2-4.md`).
 
 **If the Council sold (`answer_sell`)**
 

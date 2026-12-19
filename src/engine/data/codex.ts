@@ -389,7 +389,7 @@ export const CRIER: CrierLine[] = [
   { id: 'levy_shelter', text: 'Families who lost their beds to the tax collectors slept in your guild\'s hall. The Lower Town has heard about it.', when: (s) => !!s.flags.hall_shelter, weight: 3, once: true },
   { id: 'levy_out', text: "A crowd turned over the tax collectors' cart on Tallow Street. The watch says your guild's people stayed in the hall while it happened.", when: (s) => !!s.flags.levy_out, weight: 2, once: true },
   { id: 'penny_published', text: "The Assay Office's weights for the new penny are pinned to its door. The penny carries less silver than the Council's decree allows.", when: (s) => !!s.flags.penny_published, weight: 3, once: true },
-  { id: 'penny_delayed', text: "People say Master Assayer Plaice has tested the new penny and is keeping quiet at the Treasury's request.", when: (s) => !!s.flags.penny_delayed && s.week < 110, weight: 3, once: true },
+  { id: 'penny_delayed', text: "People say Master Assayer Plaice has tested the new penny and is keeping quiet at the Treasury's request.", when: (s) => !!s.flags.penny_delayed && s.week < 110 && s.npcs.plaice?.status === 'alive', weight: 3, once: true },
   { id: 'penny_sold', text: "The lender's moneychangers had new scales on their tables before anyone knew the new penny was light. Quay Street says your guild sold them the figures.", when: (s) => !!s.flags.penny_sold_lender, weight: 3, once: true },
   { id: 'scales_guarded', text: "Your guild's people stand by the lender's city scales. The Lower Town's traders are angry with the guild for it.", when: (s) => !!s.flags.scales_guarded && s.week <= 96, weight: 3, once: true },
   { id: 'pennies_count', text: 'A sign chalked on your hall door says the guild takes a penny as a penny. The stalls on Tallow Street send it their trade.', when: (s) => !!s.flags.pennies_by_count && s.week <= 96, weight: 3, once: true },
@@ -398,7 +398,7 @@ export const CRIER: CrierLine[] = [
   { id: 'bank_refused', text: "Factor Vorn has offered retainers to every licensed guild in Varrow. People say your guild turned her down.", when: (s) => !!s.flags.bank_refused, weight: 3, once: true },
   { id: 'seats_fourteen', text: "The Fourteen sit in Ostrander's old seats on the Council. Your guild backed them.", when: (s) => !!s.flags.seats_fourteen, weight: 3, once: true },
   { id: 'seats_lowertown', text: "The porters and trades now hold Ostrander's old seats on the Council as well as their own. The Lower Town says your guild backed them for it.", when: (s) => !!s.flags.seats_lowertown, weight: 3, once: true },
-  { id: 'seats_empty', text: "Ostrander's chairs stand empty in the Council chamber. Nobody has been given the bank's seats.", when: (s) => !!s.flags.seats_empty, weight: 2, once: true },
+  { id: 'seats_empty', text: "Ostrander's chairs stand empty in the Council chamber. The Council hasn't given the bank's seats to anyone.", when: (s) => !!s.flags.seats_empty, weight: 2, once: true },
   { id: 'paid_talk', text: "People are still talking about the silver reaching the coast. Someone has written a popular song about it.", when: (s) => !!s.flags.silver_delivered, weight: 3, once: true },
 ];
 
@@ -454,7 +454,7 @@ export const JORY: HallLine[] = [
   { id: 'j_advice', text: "Jory has written down the guild's advice to Fenn. The Treasury's three seats will vote for it on the Crown's Answer.", when: (s) => !!(s.flags.advice_sell || s.flags.advice_tax || s.flags.advice_debase || s.flags.advice_default) && s.week <= 72 },
   { id: 'j_answer_won', text: "Jory has pinned the Council's notice of the Crown's Answer above his desk. The guild backed the answer that won.", when: (s) => !!s.flags.answer_guild_won && s.week <= 84 },
   { id: 'j_answer_lost', text: "Jory has filed the Council's notice of the Crown's Answer. The guild backed an answer that lost.", when: (s) => !!s.flags.answer_guild_lost && s.week <= 84 },
-  { id: 'j_bank_undecided', text: "Jory has written in the ledger that the guild owes Vorn an answer on the bank's retainer by the spring.", when: (s) => !!s.flags.bank_undecided && s.week <= 108 },
+  { id: 'j_bank_undecided', text: "Jory has written in the ledger that the guild owes Vorn an answer on the bank's retainer by the spring.", when: (s) => !!s.flags.bank_undecided && s.week <= 96 },
   { id: 'j_penny_proof', text: "Mirela's figures on the light pennies are locked in the strongbox.", when: (s) => !!s.flags.penny_proof },
   { id: 'j_lines', text: 'Jory has brought the ledger up to date. He says the books balance.' },
   { id: 'j_stove', text: 'Jory says this is the coldest the hall has been in years. Supplies cost more in winter.', when: (s) => (s.week - 1) % 48 >= 36 },

@@ -466,7 +466,8 @@ export function resolveAnswer(s: GameState) {
   // the promise kept (path audit N3, act2-4): Vorn says so, and the bank counts it
   if (s.flags.vorn_carry && !s.flags.vorn_promise_broken && q.player === 'sell') {
     applyStanding(s, 'ostranders', VORN_KEPT_STANDING);
-    lines.push(
+    if (s.npcs.vorn?.status !== 'alive') lines.push(`The guild argued for the sale, as it promised Ostrander's. Ostrander's +${VORN_KEPT_STANDING}.`);
+    else lines.push(
       a === 'sell'
         ? `Factor Vorn sends a note: "The guild argued for the sale, as it promised. The bank will remember it." Ostrander's +${VORN_KEPT_STANDING}.`
         : `Factor Vorn sends a note: "The guild argued for the sale, as it promised. The Council chose otherwise. The bank will remember that you kept your word." Ostrander's +${VORN_KEPT_STANDING}.`,
