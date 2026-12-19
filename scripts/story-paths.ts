@@ -1102,7 +1102,8 @@ const json = {
         })),
       })),
     })),
-    combos: r.combos.map((c) => ({ state: c.st, routes: c.count, seen: seenIn(c.st), examples: c.history })),
+    // one example history per combination keeps the file under GitHub's 50 MB advice (the backers thread has about 19,000 combinations)
+    combos: r.combos.map((c) => ({ state: c.st, routes: c.count, seen: seenIn(c.st), examples: c.history.slice(0, 1) })),
   })),
 };
 
