@@ -149,13 +149,13 @@ Every conversation node in every story beat was reached.
 - **chain_house_sold/root**: We'll guard the chain house. (16) · Send her to Hobb & Daughters. (19) · No. (25)
 - **hobbs_sisters/root**: Congratulate her. (77) · Continue (30) · Propose a truce for sixteen weeks. (37) · Tell her the guild is sorry about Isbet. (10) · Offer Wren a pact for next year. (8) · Wish her well. (6)
 - **aske_foreclosure/root**: We'll help you leave with what you can carry. (14) · We'll help you hold it. (8) · Continue (6) · We'll help the assessors. (14)
-- **mayne_sides/root**: We'll match it. (42) · Ask him to sit it out. (46) · Tell him to take the bank's money. (46) · Continue (40)
-- **pask_ships/root**: No. (44) · We'll buy the count for the guild. (45) · We'll buy it for Lord Treasurer Fenn. (43)
+- **mayne_sides/root**: We'll match it. (42) · Ask him to sit it out. (48) · Tell him to take the bank's money. (44) · Continue (40)
+- **pask_ships/root**: No. (45) · We'll buy the count for the guild. (44) · We'll buy it for Lord Treasurer Fenn. (43)
 - **act2_end/root**: Continue (240)
 - **almoner_seat/root**: Take the seat. (19) · Refuse it. (13) · Take the seat and preach against the tax anyway. (16)
-- **levy_riot/root**: Stay out. (25) · Guard the collectors. (29) · Shelter the families in the hall. (6)
+- **levy_riot/root**: Stay out. (24) · Guard the collectors. (28) · Shelter the families in the hall. (8)
 - **plaice_penny/root**: We'll guard you. (19) · Continue (12) · Sell the figures to the lender. (17) · Ask him to wait until next summer. (6)
-- **scales_fight/root**: Stay out. (20) · Take pennies by count at the hall. (20) · Guard the scales. (20)
+- **scales_fight/root**: Stay out. (21) · Take pennies by count at the hall. (21) · Guard the scales. (18)
 - **notice_of_collection/root**: No. (22) · We'll take the retainer. (23) · Give us until the spring. (15)
 - **seats_walk/root**: Leave them empty. (39) · The Fourteen. (7) · The Lower Town. (8)
 
@@ -315,13 +315,13 @@ Every conversation node in every story beat was reached.
 | oda_refused | 6% | Saint Oda's refused the Treasury's Council seat on the guild's advice. |
 | collectors_guarded | 12% | Guarded the Treasury's tax collectors on Tallow Street. |
 | hall_shelter | 3% | Sheltered families who lost their beds to the tax collectors in the hall. |
-| levy_out | 11% | Stayed out when the tax collectors met a crowd on Tallow Street. |
+| levy_out | 10% | Stayed out when the tax collectors met a crowd on Tallow Street. |
 | penny_published | 13% | The weights of the new, thinner penny were published at the Assay Office door. |
 | penny_delayed | 3% | Asked Plaice to wait until next summer before publishing the weights of the new penny; they come out in week 110. |
 | penny_sold_lender | 7% | Sold the weights of the new penny to the lender before they were published. |
 | scales_guarded | 8% | Guarded the lender's city scales while its moneychangers weighed every penny. |
-| pennies_by_count | 8% | The guild pays and takes pennies by count while the lender weighs them. |
-| scales_out | 8% | Stayed out when the lender's moneychangers weighed every penny. |
+| pennies_by_count | 9% | The guild pays and takes pennies by count while the lender weighs them. |
+| scales_out | 9% | Stayed out when the lender's moneychangers weighed every penny. |
 | bank_side | 10% | Took Ostrander's retainer after the Crown stopped paying: the guild has promised the bank its work next year. |
 | bank_refused | 13% | Turned down Ostrander's retainer after the Crown stopped paying. |
 | bank_undecided | 3% | Asked Vorn for time to decide on the bank's retainer, and got it. |
@@ -336,7 +336,7 @@ Every conversation node in every story beat was reached.
 | ninth_ours | 18% | Matched the bank's offer to Captain Mayne: the Ninth take the guild's pay next year. |
 | ninth_neutral | 11% | Talked Captain Mayne into keeping the Ninth out of next year's fighting. |
 | ninth_bank | 44% | The Ninth took the bank's pay to march with its hired company next year. |
-| pask_warned | 19% | Bought Wenna Pask's count of the ships the bank has hired, so the guild can buy in supplies before the river closes. |
+| pask_warned | 18% | Bought Wenna Pask's count of the ships the bank has hired, so the guild can buy in supplies before the river closes. |
 | fenn_warned | 18% | Bought Wenna Pask's count of the bank's ships for Fenn, so the Treasury can buy in grain before the river closes. |
 
 **Pending** (read by the Council engine; set by later act PRs or after week 30): 

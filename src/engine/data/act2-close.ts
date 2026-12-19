@@ -52,7 +52,7 @@ const sistersChoices = (s: GameState): EventChoice[] => {
     return [
       {
         label: 'Propose a truce for sixteen weeks.',
-        detail: `−${cost} Influence. Truce with Hobb & Daughters until week ${s.week + ISBET_TRUCE_WEEKS}: neither side moves against the other.${pact}`,
+        detail: `−${cost} Influence. Truce with Hobb & Daughters until week ${s.week + ISBET_TRUCE_WEEKS}: no raids, thefts or attacks either way.${pact}`,
         requires: { influence: cost },
         effects: { influence: -cost, hobbsHeir: 'isbet', truce: { rival: 'hobbs', until: s.week + ISBET_TRUCE_WEEKS }, flag: 'isbet_truce' },
         resultText: `"Until week ${s.week + ISBET_TRUCE_WEEKS}, then," Isbet says. "I'll tell my crews tonight."`,
@@ -70,14 +70,14 @@ const sistersChoices = (s: GameState): EventChoice[] => {
     return [
       {
         label: 'Offer Wren a pact for next year.',
-        detail: `−${WREN_PACT_COST_COLD} Influence. Wren signs a promise that Hobb & Daughters will stand with the guild against whoever the bank hires to collect next year.`,
+        detail: `−${WREN_PACT_COST_COLD} Influence. Wren signs a promise that Hobb & Daughters will stand with the guild against whoever the bank hires to collect next year. Hobb & Daughters stop lobbying the Council for the bank and become less aggressive.`,
         requires: { influence: WREN_PACT_COST_COLD },
         effects: { influence: -WREN_PACT_COST_COLD, hobbsHeir: 'wren', flag: 'wren_pact' },
         resultText: '"I\'ll sign it for the firm\'s sake, not for yours," Wren says.',
       },
       {
         label: 'Tell her the guild is sorry about Isbet.',
-        detail: 'Wren +5.',
+        detail: 'Wren +5. Hobb & Daughters stop lobbying the Council for the bank and become less aggressive.',
         effects: { hobbsHeir: 'wren', npc: { id: 'wren', attitude: 5 } },
         resultText: '"Thank you for saying it," Wren says. "The firm and your guild still have to work together."',
       },
@@ -85,13 +85,14 @@ const sistersChoices = (s: GameState): EventChoice[] => {
   return [
     {
       label: 'Offer Wren a pact for next year.',
-      detail: 'No cost. Wren signs a promise that Hobb & Daughters will stand with the guild against whoever the bank hires to collect next year.',
+      detail:
+        'No cost. Wren signs a promise that Hobb & Daughters will stand with the guild against whoever the bank hires to collect next year. Hobb & Daughters stop lobbying the Council for the bank and become less aggressive.',
       effects: { hobbsHeir: 'wren', flag: 'wren_pact' },
       resultText: '"Agreed," Wren says. "I\'ll write it down and sign it."',
     },
     {
       label: 'Wish her well.',
-      detail: "Wren +10, Intel +2: Wren tells the guild what the bank's clerks have been asking the firm.",
+      detail: "Wren +10, Intel +2: Wren tells the guild what the bank's clerks have been asking the firm. Hobb & Daughters stop lobbying the Council for the bank and become less aggressive.",
       effects: { hobbsHeir: 'wren', intel: 2, npc: { id: 'wren', attitude: 10 } },
       resultText: '"Thank you," Wren says. "The bank\'s clerks came to the firm last week and asked which streets in the Lower Town owe the most. I thought you should know."',
     },
@@ -128,7 +129,7 @@ const HOBBS_SISTERS: EventDef = {
         asked ? '"Wren stays at the firm and works for her sister."' : '"My younger girl, Wren, stays at the firm and works for her sister."',
         '"The firm keeps collecting for Ostrander\'s," Isbet says. "The bank pays better than anyone else in Varrow."',
         s.flags.isbet_pact && '"Our split of the river work stands."',
-        s.flags.hobbs_share && '"You still pay the firm a quarter of what you earn," Isbet says. "That stays as it is."',
+        s.flags.hobbs_share && '"You still pay the firm a quarter of what you earn," Isbet says. "I\'ll keep checking the books."',
         s.flags.heir_none && '"You wouldn\'t tell my mother who should run the firm, so I owe you nothing. A truce costs more now."',
         s.flags.isbet_betrayed && !s.flags.heir_none && '"You told my mother about my offer on the river. If you want a truce now, it costs more."',
       );
@@ -162,8 +163,8 @@ const HOBBS_SISTERS: EventDef = {
 
 /** What the bank offers the Ninth for a year, and what the guild pays to match it. */
 export const NINTH_PAY = 250;
-/** A Ninth on the guild's pay make no moves against it through the end of year three. */
-export const NINTH_TRUCE_UNTIL = 144;
+/** A Ninth on the guild's pay keep a truce with it for 24 weeks (ARC 78's "pact ally for 24 weeks"). */
+export const NINTH_TRUCE_WEEKS = 24;
 /** The guile check to keep the Ninth out of the fighting; easier once Mayne likes the guild (the colors). */
 export const NINTH_GUILE = 15;
 export const NINTH_GUILE_FRIEND = 11;
@@ -190,12 +191,12 @@ const mayneChoices = (s: GameState): EventChoice[] => {
   return [
     {
       label: "We'll match it.",
-      detail: `−${NINTH_PAY} silver. Mayne +15. The Ninth take the guild's pay next year instead of the bank's. Truce with the Ninth until week ${NINTH_TRUCE_UNTIL}: neither side moves against the other.`,
+      detail: `−${NINTH_PAY} silver. Mayne +15. The Ninth take the guild's pay next year instead of the bank's. Truce with the Ninth until week ${s.week + NINTH_TRUCE_WEEKS}: no raids, thefts or attacks either way, and Mayne stops recruiting from the guild.`,
       requires: { crowns: NINTH_PAY },
       effects: {
         crowns: -NINTH_PAY,
         flag: 'ninth_ours',
-        truce: { rival: 'ninth', until: NINTH_TRUCE_UNTIL },
+        truce: { rival: 'ninth', until: s.week + NINTH_TRUCE_WEEKS },
         npc: { id: 'mayne', attitude: 15 },
       },
       resultText: '"Done!" Mayne says. "The Ninth march for your guild next year."',
@@ -241,7 +242,8 @@ const MAYNE_SIDES: EventDef = {
       'Captain Mayne comes to the hall.',
       `"The bank is hiring soldiers for next year!" Mayne says. "It's bringing in a foreign company to collect what the Crown owes, and it has offered the Ninth a year's pay, ${NINTH_PAY} silver, to march with them. That's more than the Crown paid us in our last three years!"`,
       friend && s.eventWeeks.ninth_colours !== undefined && '"You brought our colors home. I wanted you to hear it from me first."',
-      s.flags.mayne_q_ford && '"You asked me once what happened to us after Cassel Ford. We lost, and the Crown paid us off in pennies that were worth half a year later. I\'d like to be on the winning side for once."',
+      s.flags.mayne_q_ford &&
+        '"You asked me once what happened to us after Cassel Ford. We lost, and the Crown paid us off in pennies that were worth half a year later. I\'d like to be on the winning side for once."',
       s.flags.vets_ready && `"${s.flags.vets_shut ? 'Tobin Moss' : 'Gil Hendry'} says the old soldiers in the Lower Town will turn out for your guild."`,
       '"So who pays the Ninth next year?"',
     );

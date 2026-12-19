@@ -38,7 +38,7 @@ Left alone, the Council sells. Every other answer takes work.
 
 **Act II's close (weeks 76–96), for every answer.**
 - **53 Marta Steps Down.** Marta retires to the coast. Isbet runs the firm and keeps the bank's work (the guild can buy a 16-week truce), or Wren runs it, drops the bank and offers a pact for next year, while Isbet goes to collect for the bank herself.
-- **54 Mayne Is Offered the Bank's Money.** The bank is hiring a foreign company and has offered the Ninth a year's pay. Match it (250 silver: the Ninth take the guild's pay and leave it alone through year three), talk Mayne into sitting out, or let the Ninth march with the bank.
+- **54 Mayne Is Offered the Bank's Money.** The bank is hiring a foreign company and has offered the Ninth a year's pay. Match it (250 silver: the Ninth take the guild's pay and keep a 24-week truce), talk Mayne into sitting out, or let the Ninth march with the bank.
 - **55 Pask Counts the Bank's Ships** (minor). The bank has hired ships to close the river in the spring. Buy her count for the guild's stores or for Fenn's grain.
 - **56 Two Years.** The act's summary: one line for each outcome, then the bank's next move for the answer that passed. It ends the scripted story for now.
 
@@ -82,7 +82,7 @@ The cheapest route to each answer:
 - **Story contracts can move seats and attitudes** (the seat money, holding Aske).
 - **The strike's picket** takes city work off the board for two weeks.
 - **The Hobbs' succession** (new in v0.22.0). Marta retires, and whoever runs the firm is its leader in a war. Under Wren the firm stops lobbying for the bank.
-- **Truces from story choices** (new in v0.22.0): Isbet's 16 weeks, and the Ninth through year three if the guild pays them.
+- **Truces from story choices** (new in v0.22.0): Isbet's 16 weeks, and the Ninth's 24 weeks if the guild pays them.
 
 ## What Act III must collect
 

@@ -11,7 +11,7 @@ import { applyEventEffect } from '../src/engine/story/scenes';
 import { afterLeaderDies, inTruce, leaderOf } from '../src/engine/rivals/war';
 import { hobbsHead, WREN_CALMER } from '../src/engine/rivals/hobbs';
 import { weeklyCouncil } from '../src/engine/politics/council';
-import { ACT2_CLOSE_STORY, ISBET_TRUCE_COST, ISBET_TRUCE_COST_COLD, ISBET_TRUCE_WEEKS, NINTH_BANK_AGGRESSION, NINTH_GUILE, NINTH_GUILE_FRIEND, NINTH_PAY, NINTH_TRUCE_UNTIL, PASK_COUNT_PRICE, twoYearsText } from '../src/engine/data/act2-close';
+import { ACT2_CLOSE_STORY, ISBET_TRUCE_COST, ISBET_TRUCE_COST_COLD, ISBET_TRUCE_WEEKS, NINTH_BANK_AGGRESSION, NINTH_GUILE, NINTH_GUILE_FRIEND, NINTH_PAY, NINTH_TRUCE_WEEKS, PASK_COUNT_PRICE, twoYearsText } from '../src/engine/data/act2-close';
 import { fixture96, fixtureAfterAnswer } from '../scripts/fixtures';
 import { botTurn } from '../scripts/sim';
 import type { EventChoice } from '../src/engine/core/types';
@@ -168,6 +168,33 @@ describe('act2-5: Marta Steps Down (53)', () => {
   });
 });
 
+describe('act2-5: systems-review fixes', () => {
+  it('a truce from a scene drops the hostile move planned that week and the guild\'s operations against that rival', () => {
+    const s = at(80, ['heir_isbet']);
+    s.rivals.hobbs.plan = { kind: 'theft', revealed: false, countered: false };
+    s.board.push({ id: 'op1', op: { rival: 'hobbs', kind: 'intercept' } } as never);
+    choose('hobbs_sisters', s, 'Propose a truce for sixteen weeks.');
+    expect(s.rivals.hobbs.plan?.kind).toBe('none');
+    expect(s.board.some((c) => c.op?.rival === 'hobbs')).toBe(false);
+  });
+  it('Marta retiring takes an operation against her off the board; Isbet dying at the bank leaves Wren\'s firm alone', () => {
+    const s = at(80, ['heir_wren']);
+    s.board.push({ id: 'op2', op: { rival: 'hobbs', kind: 'kill', target: 'marta' } } as never);
+    choose('hobbs_sisters', s, 'Wish her well.');
+    expect(s.board.some((c) => c.op?.target === 'marta')).toBe(false);
+    s.npcs.isbet.status = 'dead';
+    afterLeaderDies(s, 'hobbs', 'isbet');
+    expect(s.rivals.hobbs.active).toBe(true);
+    expect(s.flags.hobbs_wren).toBe(true);
+  });
+  it('Isbet can sell the share back once she runs the firm', () => {
+    const s = at(80, ['hobbs_share', 'hobbs_isbet']);
+    s.npcs.marta.status = 'gone';
+    expect(def('hobbs_audit').condition!(s)).toBe(true);
+    expect(textOf('hobbs_audit', s)).toContain('I run the firm now');
+  });
+});
+
 describe('act2-5: the Hobbs\' war leaders (ARC M11)', () => {
   it('killing Marta with Isbet alive sets hobbs_isbet, so Marta Steps Down never comes', () => {
     const s = at(60);
@@ -224,13 +251,13 @@ describe("act2-5: Mayne Is Offered the Bank's Money (54)", () => {
     s.rivals.ninth.stage = 0;
     return s;
   };
-  it('matching costs 250 and buys a truce with the Ninth through week 144', () => {
+  it('matching costs 250 and buys a 24-week truce with the Ninth', () => {
     const s = base();
     const c = choose('mayne_sides', s, "We'll match it.");
     expect(c.requires?.crowns).toBe(NINTH_PAY);
     expect(s.crowns).toBe(2000 - NINTH_PAY);
     expect(s.flags.ninth_ours).toBe(true);
-    expect(s.rivals.ninth.truceUntil).toBe(NINTH_TRUCE_UNTIL);
+    expect(s.rivals.ninth.truceUntil).toBe(86 + NINTH_TRUCE_WEEKS);
     expect(s.npcs.mayne.attitude).toBe(15);
   });
   it('the guile check is easier once Mayne likes the guild; a failure or taking the money makes the Ninth more aggressive', () => {

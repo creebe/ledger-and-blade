@@ -152,7 +152,7 @@ export const CODEX: CodexEntry[] = [
     text: "Marta Hobb's younger daughter. She deals with the families Hobb & Daughters collect from. She gives them time to pay.",
     source: (s) =>
       s.flags.hobbs_wren && s.npcs.wren?.status === 'dead'
-        ? 'She ran Hobb & Daughters after her mother stepped down, until your guild killed her.'
+        ? 'She ran Hobb & Daughters until your guild killed her.'
         : s.flags.hobbs_wren
           ? 'She runs Hobb & Daughters now, and the firm has stopped working for the bank.'
         : s.flags.hobbs_isbet

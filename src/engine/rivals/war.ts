@@ -369,8 +369,8 @@ export function resolveOperation(state: GameState, c: Contract, won: boolean, su
       summary.push(`${NPCS[op.target].name} is dead. Heat +25, Treasury −15.`);
       afterLeaderDies(state, op.rival, op.target);
     } else if (op.target && state.npcs[op.target].status !== 'alive') {
-      // somebody else got there while the squad was away
-      summary.push(`${NPCS[op.target].name} was already dead when the squad got there.`);
+      // somebody else got there while the squad was away, or the target retired (Marta Steps Down)
+      summary.push(state.npcs[op.target].status === 'gone' ? `${NPCS[op.target].name} had already left Varrow when the squad got there.` : `${NPCS[op.target].name} was already dead when the squad got there.`);
     } else {
       raiseFeud(state, op.rival, 20);
       r.aggression = clamp(r.aggression + 0.3, 0, 1);
@@ -385,6 +385,8 @@ export function resolveOperation(state: GameState, c: Contract, won: boolean, su
 export function afterLeaderDies(state: GameState, id: RivalId, who: NpcId) {
   const r = state.rivals[id];
   if (id === 'hobbs') {
+    // Isbet collecting for the bank isn't at the firm: her death leaves Wren's firm as it is
+    if (who === 'isbet' && state.flags.hobbs_wren) return;
     const alive = (n: NpcId) => n !== who && state.npcs[n]?.status === 'alive';
     // Wren can take over once the guild has heard of her (Marta Asks a Question or Marta Steps Down), and only while she is at the firm
     const wrenCan = alive('wren') && (state.eventWeeks.marta_succession !== undefined || state.eventWeeks.hobbs_sisters !== undefined) && !state.flags.hobbs_wren;

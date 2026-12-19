@@ -52,7 +52,9 @@ function planFor(state: GameState, id: RivalId): RivalPlan {
     // Mayne recruits: fighters who are merely content are fair game
     const targets = living(state).filter((m) => m.status !== 'mission' && m.loyalty < 55 && (FIGHTERS.includes(m.profession) || m.level >= 3));
     if (contested.length && chance(state, 0.25 + r.aggression * 0.3)) return takeContract()!;
-    if (targets.length && chance(state, 0.15 + r.aggression * 0.25)) {
+    // a Ninth on the guild's pay (Mayne Is Offered the Bank's Money) doesn't recruit from it during their truce
+    const paid = !!state.flags.ninth_ours && inTruce(state, 'ninth');
+    if (!paid && targets.length && chance(state, 0.15 + r.aggression * 0.25)) {
       const best = targets.reduce((a: Member, b: Member) => ((b.fame ?? 0) * 0.2 + b.level > (a.fame ?? 0) * 0.2 + a.level ? b : a));
       return { kind: 'poach', target: best.id, revealed: false, countered: false };
     }

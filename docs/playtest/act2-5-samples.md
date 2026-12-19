@@ -22,7 +22,7 @@ Weeks 76–90.
 >
 > "Our split of the river work stands."
 
-- **Propose a truce for sixteen weeks.** — −2 Influence. Truce with Hobb & Daughters until week 92: neither side moves against the other. Isbet keeps to the split of the river work.
+- **Propose a truce for sixteen weeks.** — −2 Influence. Truce with Hobb & Daughters until week 92: no raids, thefts or attacks either way. Isbet keeps to the split of the river work.
   - "Until week 92, then," Isbet says. "I'll tell my crews tonight."
 - **Congratulate her.** — Isbet +5. Isbet keeps to the split of the river work.
   - "Thank you," Isbet says. "I'll send you the firm's rates for next year."
@@ -41,7 +41,7 @@ Weeks 76–90.
 >
 > "You wouldn't tell my mother who should run the firm, so I owe you nothing. A truce costs more now."
 
-- **Propose a truce for sixteen weeks.** — −3 Influence. Truce with Hobb & Daughters until week 92: neither side moves against the other.
+- **Propose a truce for sixteen weeks.** — −3 Influence. Truce with Hobb & Daughters until week 92: no raids, thefts or attacks either way.
   - "Until week 92, then," Isbet says. "I'll tell my crews tonight."
 - **Congratulate her.** — Isbet +5.
   - "Thank you," Isbet says. "I'll send you the firm's rates for next year."
@@ -56,7 +56,7 @@ Weeks 76–90.
 >
 > "The firm keeps collecting for Ostrander's," Isbet says. "The bank pays better than anyone else in Varrow."
 
-- **Propose a truce for sixteen weeks.** — −2 Influence. Truce with Hobb & Daughters until week 92: neither side moves against the other.
+- **Propose a truce for sixteen weeks.** — −2 Influence. Truce with Hobb & Daughters until week 92: no raids, thefts or attacks either way.
   - "Until week 92, then," Isbet says. "I'll tell my crews tonight."
 - **Congratulate her.** — Isbet +5.
   - "Thank you," Isbet says. "I'll send you the firm's rates for next year."
@@ -73,11 +73,11 @@ Weeks 76–90.
 >
 > "The firm keeps collecting for Ostrander's," Isbet says. "The bank pays better than anyone else in Varrow."
 >
-> "You still pay the firm a quarter of what you earn," Isbet says. "That stays as it is."
+> "You still pay the firm a quarter of what you earn," Isbet says. "I'll keep checking the books."
 >
 > "You told my mother about my offer on the river. If you want a truce now, it costs more."
 
-- **Propose a truce for sixteen weeks.** — −3 Influence. Truce with Hobb & Daughters until week 92: neither side moves against the other.
+- **Propose a truce for sixteen weeks.** — −3 Influence. Truce with Hobb & Daughters until week 92: no raids, thefts or attacks either way.
   - "Until week 92, then," Isbet says. "I'll tell my crews tonight."
 - **Congratulate her.** — Isbet +5.
   - "Thank you," Isbet says. "I'll send you the firm's rates for next year."
@@ -96,9 +96,9 @@ Weeks 76–90.
 >
 > "I've told Factor Vorn to find other guards for the chain house."
 
-- **Offer Wren a pact for next year.** — No cost. Wren signs a promise that Hobb & Daughters will stand with the guild against whoever the bank hires to collect next year.
+- **Offer Wren a pact for next year.** — No cost. Wren signs a promise that Hobb & Daughters will stand with the guild against whoever the bank hires to collect next year. Hobb & Daughters stop lobbying the Council for the bank and become less aggressive.
   - "Agreed," Wren says. "I'll write it down and sign it."
-- **Wish her well.** — Wren +10, Intel +2: Wren tells the guild what the bank's clerks have been asking the firm.
+- **Wish her well.** — Wren +10, Intel +2: Wren tells the guild what the bank's clerks have been asking the firm. Hobb & Daughters stop lobbying the Council for the bank and become less aggressive.
   - "Thank you," Wren says. "The bank's clerks came to the firm last week and asked which streets in the Lower Town owe the most. I thought you should know."
 
 ### The guild told Marta that Wren should run the firm; the guild pays the firm a quarter share
@@ -113,9 +113,9 @@ Weeks 76–90.
 >
 > "You still pay the firm a quarter of what you earn. That stays as it is."
 
-- **Offer Wren a pact for next year.** — No cost. Wren signs a promise that Hobb & Daughters will stand with the guild against whoever the bank hires to collect next year.
+- **Offer Wren a pact for next year.** — No cost. Wren signs a promise that Hobb & Daughters will stand with the guild against whoever the bank hires to collect next year. Hobb & Daughters stop lobbying the Council for the bank and become less aggressive.
   - "Agreed," Wren says. "I'll write it down and sign it."
-- **Wish her well.** — Wren +10, Intel +2: Wren tells the guild what the bank's clerks have been asking the firm.
+- **Wish her well.** — Wren +10, Intel +2: Wren tells the guild what the bank's clerks have been asking the firm. Hobb & Daughters stop lobbying the Council for the bank and become less aggressive.
   - "Thank you," Wren says. "The bank's clerks came to the firm last week and asked which streets in the Lower Town owe the most. I thought you should know."
 
 ### The guild killed Isbet in a war (Marta wrote that Wren would take over): Wren comes alone
@@ -128,9 +128,9 @@ Weeks 76–90.
 >
 > "The firm has stopped collecting for the bank. Next year the bank will hire people to collect by force. I don't want my crews fighting yours when that happens."
 
-- **Offer Wren a pact for next year.** — −3 Influence. Wren signs a promise that Hobb & Daughters will stand with the guild against whoever the bank hires to collect next year.
+- **Offer Wren a pact for next year.** — −3 Influence. Wren signs a promise that Hobb & Daughters will stand with the guild against whoever the bank hires to collect next year. Hobb & Daughters stop lobbying the Council for the bank and become less aggressive.
   - "I'll sign it for the firm's sake, not for yours," Wren says.
-- **Tell her the guild is sorry about Isbet.** — Wren +5.
+- **Tell her the guild is sorry about Isbet.** — Wren +5. Hobb & Daughters stop lobbying the Council for the bank and become less aggressive.
   - "Thank you for saying it," Wren says. "The firm and your guild still have to work together."
 
 ### Hobb & Daughters is at open war with the guild, Isbet takes over (a report)
@@ -167,7 +167,7 @@ Weeks 84–94.
 >
 > "So who pays the Ninth next year?"
 
-- **We'll match it.** — −250 silver. Mayne +15. The Ninth take the guild's pay next year instead of the bank's. Truce with the Ninth until week 144: neither side moves against the other.
+- **We'll match it.** — −250 silver. Mayne +15. The Ninth take the guild's pay next year instead of the bank's. Truce with the Ninth until week 108: no raids, thefts or attacks either way, and Mayne stops recruiting from the guild.
   - "Done!" Mayne says. "The Ninth march for your guild next year."
 - **Ask him to sit it out.** — Guile check (difficulty 15). Success: no cost, and the guild has Mayne's word that the Ninth won't march with the bank's company. Failure: the Ninth take the bank's pay and march with its company, and they become more aggressive toward the guild.
   - Passed: "All right. The Ninth sit this one out," Mayne says. "Don't make me sorry for it."
@@ -189,7 +189,7 @@ Weeks 84–94.
 >
 > "So who pays the Ninth next year?"
 
-- **We'll match it.** — −250 silver. Mayne +15. The Ninth take the guild's pay next year instead of the bank's. Truce with the Ninth until week 144: neither side moves against the other.
+- **We'll match it.** — −250 silver. Mayne +15. The Ninth take the guild's pay next year instead of the bank's. Truce with the Ninth until week 108: no raids, thefts or attacks either way, and Mayne stops recruiting from the guild.
   - "Done!" Mayne says. "The Ninth march for your guild next year."
 - **Ask him to sit it out.** — Guile check (difficulty 11, lower because Mayne likes the guild). Success: no cost, and the guild has Mayne's word that the Ninth won't march with the bank's company. Failure: the Ninth take the bank's pay and march with its company, and they become more aggressive toward the guild.
   - Passed: "All right. The Ninth sit this one out," Mayne says. "Don't make me sorry for it."
