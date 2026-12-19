@@ -147,7 +147,7 @@ Every conversation node in every story beat was reached.
 - **almoner_seat/root**: Take the seat and preach against the tax anyway. (19) · Refuse it. (13) · Take the seat. (16)
 - **levy_riot/root**: Stay out. (20) · Guard the collectors. (32) · Shelter the families in the hall. (8)
 - **plaice_penny/root**: We'll guard you. (19) · Continue (12) · Ask him to wait until next summer. (13) · Sell the figures to the lender. (10)
-- **scales_fight/root**: Guard the scales. (12) · Stay out. (26) · The guild pays and takes pennies by count. (22)
+- **scales_fight/root**: Guard the scales. (12) · Stay out. (26) · Take pennies by count at the hall. (22)
 - **notice_of_collection/root**: We'll take the retainer. (24) · Give us until the spring. (18) · No. (18)
 - **seats_walk/root**: The Lower Town. (11) · Leave them empty. (35) · The Fourteen. (8)
 

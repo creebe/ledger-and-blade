@@ -109,9 +109,9 @@ const ASKE_FORECLOSURE: EventDef = {
         )
       : lines(
           'Lady Aske comes to the hall.',
-          '"The Council sold what the Crown owned. That paid the bank for a year," she says. "The bank no longer needs the families\' goodwill on the Council, so now it is collecting the castles the Fourteen pledged to it, and it starts with mine. The assessors come to Aske, my family\'s castle on Drover\'s Road, at the end of the month with men from Quay Street to take the keys."',
+          '"The Council sold what the Crown owned. That paid the bank for a year," she says. "The bank no longer needs the families\' goodwill on the Council, so now it is collecting the castles the Fourteen pledged to it. It starts with mine. The assessors come to Aske, my family\'s castle on Drover\'s Road, at the end of the month with men from Quay Street to take the keys."',
           s.flags.fourteen_ferrers && '"You backed Lord Ferrers at the families\' meeting. His families pay the bank every year, so the assessors leave their castles alone. Mine comes first."',
-          s.flags.seat_silver_lost && '"The seat money never reached Quay Street, so the bank kept its two seats, and the sale gave it a third. The families have no vote on the Council to stop this."',
+          s.flags.seat_silver_lost && '"The seat money never reached Quay Street, so the bank kept its two seats. The sale gave it a third. The families have no vote on the Council to stop this."',
           s.flags.fourteen_out && '"The guild stayed out of the families\' business last spring. I\'m asking anyway."',
           '"I would like the guild\'s people at my gate when they come."',
           (s.flags.fourteen_ferrers || s.flags.fourteen_out || s.flags.seat_silver_lost) &&
@@ -278,7 +278,7 @@ const PLAICE_PENNY: EventDef = {
   text: (s) =>
     s.npcs.plaice?.status !== 'alive'
       ? lines(
-          `${(s.rivals.assay.dormantUntil ?? 0) > s.week ? "The Assay Office's clerks have pinned the Office's test" : "The new Master Assayer has pinned the Assay Office's test"} of the new penny to its door. The penny carries less silver than the Council's decree allows. The Treasury's mint has taken a second cut.`,
+          `${(s.rivals.assay.dormantUntil ?? 0) > s.week ? "The Assay Office's clerks have pinned the Office's test" : "The new Master Assayer has pinned the Assay Office's test"} of the new penny to its door. The penny carries less silver than the Council's decree allows: the decree takes a fifth of the silver out, and the mint has taken a quarter.`,
           `The Assay Office's license from the Crown obliges it to publish what it finds in the city's coin. ${(s.rivals.assay.dormantUntil ?? 0) > s.week ? 'The clerks' : 'The Master Assayer'} published at once.`,
         )
       : lines(
@@ -343,7 +343,7 @@ const SCALES_FIGHT: EventDef = {
           ? '"The lender\'s moneychangers weigh every penny now," Orme says. "They take a light penny at what it weighs. Stalls are closing in the Lower Town. The crowds blame the scales. I\'d count it a favor if your people guarded the city scales for a month. The lender pays 100 silver."'
           : '"The lender\'s moneychangers weigh every penny now," Pruitt says. "They take a light penny at what it weighs. Stalls are closing in the Lower Town. The crowds blame the scales. The lender will pay 100 silver for the guild to guard the city scales for a month."',
       s.npcs.coster?.status === 'alive' && s.flags.coster_owned && '"Before the vote you made the lender vote your way. I would like something back for it."',
-      s.flags.penny_sold_lender && "The lender has had the Assay Office's figures since the guild sold them. Plaice pinned the weights to the Assay Office door at the end of that month.",
+      s.flags.penny_sold_lender && "The lender has had the Assay Office's figures since the guild sold them. The Assay Office pinned the weights to its door at the end of that month.",
       s.flags.penny_published && "The Assay Office's weights for the new penny are pinned on its door.",
       s.flags.penny_delayed && "The Assay Office hasn't published the weights of the new penny yet. The moneychangers use their own scales.",
       "The Lower Town's traders want someone who will take a penny as a penny.",

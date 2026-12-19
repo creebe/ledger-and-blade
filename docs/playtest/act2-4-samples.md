@@ -71,7 +71,7 @@ Weeks 80–90.
 
 > Lady Aske comes to the hall.
 >
-> "The Council sold what the Crown owned. That paid the bank for a year," she says. "The bank no longer needs the families' goodwill on the Council, so now it is collecting the castles the Fourteen pledged to it, and it starts with mine. The assessors come to Aske, my family's castle on Drover's Road, at the end of the month with men from Quay Street to take the keys."
+> "The Council sold what the Crown owned. That paid the bank for a year," she says. "The bank no longer needs the families' goodwill on the Council, so now it is collecting the castles the Fourteen pledged to it. It starts with mine. The assessors come to Aske, my family's castle on Drover's Road, at the end of the month with men from Quay Street to take the keys."
 >
 > "You backed Lord Ferrers at the families' meeting. His families pay the bank every year, so the assessors leave their castles alone. Mine comes first."
 >
@@ -90,9 +90,9 @@ Weeks 80–90.
 
 > Lady Aske comes to the hall.
 >
-> "The Council sold what the Crown owned. That paid the bank for a year," she says. "The bank no longer needs the families' goodwill on the Council, so now it is collecting the castles the Fourteen pledged to it, and it starts with mine. The assessors come to Aske, my family's castle on Drover's Road, at the end of the month with men from Quay Street to take the keys."
+> "The Council sold what the Crown owned. That paid the bank for a year," she says. "The bank no longer needs the families' goodwill on the Council, so now it is collecting the castles the Fourteen pledged to it. It starts with mine. The assessors come to Aske, my family's castle on Drover's Road, at the end of the month with men from Quay Street to take the keys."
 >
-> "The seat money never reached Quay Street, so the bank kept its two seats, and the sale gave it a third. The families have no vote on the Council to stop this."
+> "The seat money never reached Quay Street, so the bank kept its two seats. The sale gave it a third. The families have no vote on the Council to stop this."
 >
 > "I would like the guild's people at my gate when they come."
 >
@@ -109,7 +109,7 @@ Weeks 80–90.
 
 > Lady Aske comes to the hall.
 >
-> "The Council sold what the Crown owned. That paid the bank for a year," she says. "The bank no longer needs the families' goodwill on the Council, so now it is collecting the castles the Fourteen pledged to it, and it starts with mine. The assessors come to Aske, my family's castle on Drover's Road, at the end of the month with men from Quay Street to take the keys."
+> "The Council sold what the Crown owned. That paid the bank for a year," she says. "The bank no longer needs the families' goodwill on the Council, so now it is collecting the castles the Fourteen pledged to it. It starts with mine. The assessors come to Aske, my family's castle on Drover's Road, at the end of the month with men from Quay Street to take the keys."
 >
 > "The guild stayed out of the families' business last spring. I'm asking anyway."
 >
@@ -296,7 +296,7 @@ Weeks 74–82.
 
 ### Plaice died in a guild war: the new Master Assayer (a report)
 
-> The new Master Assayer has pinned the Assay Office's test of the new penny to its door. The penny carries less silver than the Council's decree allows. The Treasury's mint has taken a second cut.
+> The new Master Assayer has pinned the Assay Office's test of the new penny to its door. The penny carries less silver than the Council's decree allows: the decree takes a fifth of the silver out, and the mint has taken a quarter.
 >
 > The Assay Office's license from the Crown obliges it to publish what it finds in the city's coin. The Master Assayer published at once.
 
@@ -332,7 +332,7 @@ Weeks 82–92.
 >
 > "The lender's moneychangers weigh every penny now," Orme says. "They take a light penny at what it weighs. Stalls are closing in the Lower Town. The crowds blame the scales. I'd count it a favor if your people guarded the city scales for a month. The lender pays 100 silver."
 >
-> The lender has had the Assay Office's figures since the guild sold them. Plaice pinned the weights to the Assay Office door at the end of that month.
+> The lender has had the Assay Office's figures since the guild sold them. The Assay Office pinned the weights to its door at the end of that month.
 >
 > The Lower Town's traders want someone who will take a penny as a penny.
 
