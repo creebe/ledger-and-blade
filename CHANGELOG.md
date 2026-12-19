@@ -2,6 +2,46 @@
 
 Newest first. Each entry says what changed for a player, why (quoting the owner's feedback where it came from playtesting), and what was and wasn't checked. The live site is https://creebe.github.io/ledger-and-blade/ and is only republished on the owner's word; each entry notes whether it is live.
 
+## v0.21.3 (2026-12-19): The Answer
+**v0.21.3: Act II, part C: what each answer to the bank costs.** *Not live.*
+
+- **What changed for a player.** After the vote, two scenes in weeks 74–92 follow from whichever answer passed.
+  - **If the Council sold:**
+    - Vorn asks the guild to guard the bank's chain house for 25 silver a week through the winter.
+    - The bank's assessors come for Lady Aske's castle. The guild can hold the gate (a new story job, *Holding Aske*), help her leave, or help the assessors. Lord Ferrers writes asking the guild to keep out; if the guild betrayed Aske, he brings the news himself.
+  - **If the Council taxed every household:**
+    - Fenn offers Saint Oda's one of the Treasury's Council seats if Sister Brune blesses the tax from the pulpit. She can take it, take it and preach against the tax, or refuse.
+    - The tax collectors meet a crowd on Tallow Street, outside the hall. Dagny asks for help if she still deals with the guild.
+  - **If the Council put less silver in the penny:**
+    - Plaice finds the new penny lighter than the decree allows. He can publish with the guild guarding the door, wait until next summer at Fenn's request, or the guild can sell the weights to the lender.
+    - The lender's moneychangers weigh every penny, and the guild can guard the scales or take pennies by count.
+  - **If the Crown stopped paying:**
+    - Vorn brings the bank's notice and offers a 300-silver retainer.
+    - The bank's members walk out of the Council, and Fenn asks whom the guild would back for their seats. Until then the bank's seats don't vote, and through year three the other seat-holders lean against whatever the bank backs.
+  - **Changes to earlier scenes:**
+    - Leaving Coster alone in Orme's version now costs a lobby step.
+    - A guild that never sent anyone for Aske's silver is told so.
+    - The guild's 300 silver for the seat money comes back if the job lapses unsent.
+    - Fenn settles his own vote in *Fenn Asks What You Would Do* and doesn't change it later.
+    - Keeping the promise to Vorn earns Ostrander's +5, with a note from her.
+  - **The sale's bank contracts** pay 10% more, down from 15%.
+- **Why.**
+  - The roadmap's Act II, built from the approved arc design (ARC §1.8, §4).
+  - Main's open items from act2-3, decided as DECISIONS.md asks: choices cost something and pay off, and the player is never cheated (path audit M3, M4, M6, m5 and N3).
+  - The balance watch item from act2-1: with no new cost for the sale, its bank pay comes down.
+- **What was checked.**
+  - 311 tests pass, including 35 new ones (`tests/act2-4.test.ts`):
+    - each answer's scenes fire only on that answer, checked on the week-73 and week-96 fixtures;
+    - the seat changes and the exclusive facts;
+    - the closed items;
+    - the save migration to version 21.
+  - The story checker now plays weeks 73–96 from a base per answer: 0 violations, nothing unreached, no unused facts.
+  - Path audit (two passes), plain words (two passes), writing, story, systems and engine reviewers all ran. No critical or major finding is left.
+  - Sims: below.
+- **What wasn't checked.**
+  - No UI screenshots: the UI is unchanged.
+  - Act II's close (act2-5) and Act III aren't built. The bank's retainer, the chain house and the guild's other choices here are paid off there, so act2-4 shouldn't be deployed alone.
+
 ## v0.21.2 (2026-12-17): The Council
 **v0.21.2: Act II, part B: the Council votes on the Crown's Answer.** *Not live.*
 

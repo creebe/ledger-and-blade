@@ -9,7 +9,8 @@
 | 2 | act2-1 council engine | merged 2026-12-15 as v0.21.0 | #35 | save 18; fixtures for weeks 26, 72, 73 and 96 |
 | 2 | act2-2 the Crown's numbers | merged 2026-12-16 as v0.21.1 | #36 | save 19; war by week 144 is 28% (target 20% or less): watch |
 | 2 | act2-3 the Council | merged 2026-12-17 as v0.21.2 | #37 | save 20; war by week 144 fixed (28% → 17.2%) |
-| 2 | act2-4 the Answer | started 2026-12-17 | | |
+| 2 | act2-4 the Answer | merged 2026-12-19 as v0.21.3 | #38 | save 21; scenes 45–52 |
+| 2 | act2-5 Act II's close | started 2026-12-19 | | |
 | 1b | balance-long | merged 2026-12-15 | #33 | years 2–4 pressure: license dues, clocks relax, the Crown's payment day |
 | — | audit-fixes | merged 2026-12-15 as v0.20.4 | #34 | after: 0 critical, 0 major open, 10 minor open |
 
