@@ -58,7 +58,7 @@ export const FACTIONS: Record<FactionId, FactionDef> = {
     short: "Saint Oda's",
     color: '#3f6b6b',
     sigil: '✚',
-    who: 'The hospital church by the river gate. It runs the almshouse and the fever ward.',
+    who: 'The hospital church by the river gate. It runs the almshouse and the fever beds.',
     stance: 'It preaches against usury, but it takes the bank\'s donations to pay for firewood.',
     perks: 'Better standing helps your wounded mend: +2 health a week at 20, +4 at 40.',
   },

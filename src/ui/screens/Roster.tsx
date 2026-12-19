@@ -164,7 +164,7 @@ export function RosterScreen() {
               </div>
               <div className="row between">
                 <span className="small">
-                  Wage {crowns(m.wage)} a week · leaves in {plural(r.expiresWeek - g.week + 1, 'week')}
+                  Wage {crowns(m.wage)} a week · {r.expiresWeek - g.week + 1 <= 1 ? 'will be unavailable after this week' : `available for ${plural(r.expiresWeek - g.week + 1, 'more week')}`}
                 </span>
                 <Btn
                   className="btn small primary recruit-hire-btn"

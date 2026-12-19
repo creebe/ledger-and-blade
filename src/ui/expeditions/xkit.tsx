@@ -30,7 +30,7 @@ export function Vitals({ m }: { m: Member }) {
         <b className={m.fatigue >= F.spent ? 'bad' : m.fatigue >= F.tired ? 'warn' : ''}>{m.fatigue}</b>
       </span>
       {(m.exposure ?? 0) > 0 && (
-        <span className="x-vital x-exposure" title="Exposure: runoff and fever in the body. At 40, 70 and 95 it brings a Sink change.">
+        <span className="x-vital x-exposure" title="Exposure: runoff and fever in the body. At 40, 70 and 95 it brings a Sink change, a lasting change to the body.">
           <small>Exposure</small>
           <b>{m.exposure}</b>
         </span>

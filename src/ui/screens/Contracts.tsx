@@ -43,6 +43,7 @@ export function ContractsScreen() {
           </span>
         }
       >
+        {board.length > 0 && <p className="tiny muted board-pay-note">Pay rises with the threat (the pips) and with each week on the road. Deeper and longer trips into a site pay more for the danger.</p>}
         {board.length === 0 && <Empty>No contracts this week.</Empty>}
         {board.map((c) => (
           <ContractCard key={c.id} c={c} g={g} onOpen={() => open({ kind: 'planner', contractId: c.id })} />

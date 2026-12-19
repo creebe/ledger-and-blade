@@ -4,7 +4,7 @@ import { activeMods, modProduct } from '../data/decrees';
 import { chance, nextFloat, pick, randInt, shuffle, uid, weighted } from '../core/rng';
 import type { Contract, FactionId, GameState, MaterialId, RivalId } from '../core/types';
 import { addDispatch, clamp } from '../core/util';
-import { REWARD_SCALE } from '../core/tuning';
+import { REWARD_SCALE, ROAD_WEEK_PAY } from '../core/tuning';
 import { season } from '../core/calendar';
 import { applyContractEffect, earn } from '../core/effects';
 import { applyStoryOutcome } from '../story/outcomes';
@@ -86,8 +86,8 @@ export function generateContract(state: GameState, template?: ContractTemplate):
   });
   const standing = state.factions[patron].standing;
   const favor = standing >= 25 ? 1.15 : standing <= -15 ? 0.85 : 1;
-  // pay covers time on the road: longer trips pay more
-  const travelBonus = region.travel * 45;
+  // pay covers time on the road: each road week, out and back, pays ROAD_WEEK_PAY
+  const travelBonus = region.travel * 2 * ROAD_WEEK_PAY;
   // decrees in force change what some work pays
   const decreeMult = (activeMods(state).reduce((p, m) => p * (m.rewardPatron?.[patron] ?? 1), 1)) * (t.shady ? modProduct(state, 'shadyReward') : 1);
   const reward = Math.round(((t.baseReward + t.perThreat * threat) * REWARD_SCALE + travelBonus) * favor * decreeMult * (0.9 + nextFloat(state) * 0.2) / 5) * 5;

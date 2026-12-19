@@ -591,7 +591,8 @@ describe('act2-3: a real game plays through the Council to the vote', () => {
     const { fixtureAt } = await import('../scripts/fixtures');
     const { botTurn } = await import('../scripts/sim');
     const { advanceWeek } = await import('../src/engine');
-    const s = fixtureAt(48);
+    // a seed whose game lasts past the vote: the test is about the scenes, not about surviving
+    const s = fixtureAt(48, undefined, 73);
     while (s.week <= 72 && !s.gameOver) {
       botTurn(s, { minChance: 0.5, prep: 'good' });
       advanceWeek(s);

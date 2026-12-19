@@ -13,7 +13,7 @@ const list: ItemDef[] = [
   { id: 'crossbow', name: 'Arbalest', slot: 'weapon', price: 80, damage: 'pierce', power: 6, ranged: true, bonus: { stealth: -1 }, description: 'Slow and loud, but it punches through mail.' },
   { id: 'ember_focus', name: 'Ember Focus', slot: 'weapon', price: 90, damage: 'blunt', power: 2, element: 'fire', bonus: { arcana: 3 }, description: 'A fire-keyed focus licensed by the Assay Office.' },
   { id: 'rime_focus', name: 'Rime Focus', slot: 'weapon', price: 90, damage: 'blunt', power: 2, element: 'frost', bonus: { arcana: 3 }, description: 'A frost-keyed focus. Slows anything warm-blooded.' },
-  { id: 'storm_focus', name: 'Storm Focus', slot: 'weapon', price: 100, damage: 'blunt', power: 2, element: 'storm', bonus: { arcana: 3 }, description: 'Storm-keyed. Cracks wards and armor alike.' },
+  { id: 'storm_focus', name: 'Storm Focus', slot: 'weapon', price: 100, damage: 'blunt', power: 2, element: 'storm', bonus: { arcana: 3 }, description: 'Storm-keyed. Breaks protective spells and armor alike.' },
   { id: 'dawn_censer', name: 'Dawn Censer', slot: 'weapon', price: 85, damage: 'blunt', power: 3, element: 'radiant', bonus: { arcana: 2, endurance: 1 }, description: "Saint Oda's radiant censer, for burning out rot and fear." },
 
   // ---- Armor ----
@@ -31,7 +31,7 @@ const list: ItemDef[] = [
   { id: 'assay_lens', name: 'Assay Lens', slot: 'trinket', price: 50, bonus: { arcana: 2, guile: 1 }, description: 'Shows whether a reagent is pure or a coin has had silver shaved off.' },
   { id: 'soft_boots', name: 'Soft Boots', slot: 'trinket', price: 35, bonus: { stealth: 2 }, description: 'Felt-soled. Silent on stone.' },
   { id: 'fur_cloak', name: 'Fur-lined Cloak', slot: 'trinket', price: 25, counters: ['cold'], bonus: { endurance: 1 }, description: 'Keeps the squad moving in the cold. Negates Cold.' },
-  { id: 'wardstone', name: 'Wardstone', slot: 'trinket', price: 60, counters: ['warded'], description: "Unpicks enemy wards. Negates Warded's protection." },
+  { id: 'wardstone', name: 'Spell Breaker', slot: 'trinket', price: 60, counters: ['warded'], description: "A charged stone that breaks hedge-wizards' spells. Negates Protective Spells." },
 
   // ---- Consumables (used up on the mission) ----
   { id: 'fire_oil', name: 'Fire Oil', slot: 'consumable', price: 18, grantsElement: 'fire', description: "Coats the carrier's weapon in fire for one mission." },

@@ -194,7 +194,7 @@ export const CAST_STORY: EventDef[] = [
     speaker: 'Alderman Piet Coster',
     text: (s) =>
       'Alderman Piet Coster, one of the merchants who run the lender, arrives with a clerk and a small brass balance.\n\n' +
-      `"Your first payment on the note falls due in week six: ${s.loans[0]?.paymentDue ?? 48} silver exactly. Most new guilds forget, and then I have to send men to collect it."\n\n` +
+      `"Your first payment on the note falls due in week six: ${s.loans[0]?.paymentDue ?? 48} silver exactly."\n\n` +
       '"I also have a small job, if you want it."',
     choices: [
       { label: "What's the job?", effects: {}, next: 'job', resultText: '' },
@@ -215,7 +215,7 @@ export const CAST_STORY: EventDef[] = [
       },
       who: {
         speaker: 'Alderman Coster',
-        text: '"Half the bakers in the Lower Town. That\'s why the loaves are small, and why the porters threw stones at my windows last spring."',
+        text: '"Half the bakers in the Lower Town."',
         choices: costerChoices,
       },
     },
