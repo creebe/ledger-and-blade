@@ -7,12 +7,14 @@
  "totals": {
   "threads": 20,
   "scenes": 83,
-  "routes": 2587,
-  "outcomes": 683,
+  "routes": 2595,
+  "outcomes": 701,
   "combos": 9662,
   "stuck": [],
   "unseen": 9292,
-  "unchecked": [],
+  "unchecked": [
+   "scales_fight: Master Assayer Corwin Plaice (root text)"
+  ],
   "jobGone": []
  },
  "threads": [
@@ -674155,12 +674157,12 @@
       },
       {
        "when": {
+        "vorn_promise_broken": true,
         "vorn_words_read": false,
         "met_mudlarks": true
        },
        "varies": [
-        "vorn_carry",
-        "vorn_promise_broken"
+        "vorn_carry"
        ],
        "truncated": false,
        "outcomes": [
@@ -674256,12 +674258,12 @@
       },
       {
        "when": {
+        "vorn_promise_broken": true,
         "vorn_words_read": false,
         "met_mudlarks": false
        },
        "varies": [
-        "vorn_carry",
-        "vorn_promise_broken"
+        "vorn_carry"
        ],
        "truncated": false,
        "outcomes": [
@@ -674655,6 +674657,204 @@
       {
        "when": {
         "vorn_carry": true,
+        "vorn_promise_broken": false,
+        "vorn_words_read": false,
+        "met_mudlarks": false
+       },
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [
+          "chain_guard"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "chain_house_sold/root/c1",
+             "label": "We'll guard the chain house.",
+             "outcome": "chosen",
+             "result": "\"Good,\" Vorn says. \"The first watch starts tomorrow night. The bank pays every week.\"",
+             "sets": [
+              "chain_guard"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 21
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "chain_hobbs"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "chain_house_sold/root/c2",
+             "label": "Send her to Hobb & Daughters.",
+             "outcome": "chosen",
+             "shownIf": "hobbs active",
+             "result": "\"Hobb & Daughters work for the bank already,\" Vorn says. \"I'll ask them.\"",
+             "sets": [
+              "chain_hobbs"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 27
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "chain_declined"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "chain_house_sold/root/c3",
+             "label": "No.",
+             "outcome": "chosen",
+             "result": "\"Then I'll find someone else,\" Vorn says.",
+             "sets": [
+              "chain_declined"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 33
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "vorn_carry": false,
+        "vorn_promise_broken": false,
+        "vorn_words_read": false,
+        "met_mudlarks": true
+       },
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [
+          "chain_guard"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "chain_house_sold/root/c1",
+             "label": "We'll guard the chain house.",
+             "outcome": "chosen",
+             "result": "\"Good,\" Vorn says. \"The first watch starts tomorrow night. The bank pays every week.\"",
+             "sets": [
+              "chain_guard"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 21
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "chain_hobbs"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "chain_house_sold/root/c2",
+             "label": "Send her to Hobb & Daughters.",
+             "outcome": "chosen",
+             "shownIf": "hobbs active",
+             "result": "\"Hobb & Daughters work for the bank already,\" Vorn says. \"I'll ask them.\"",
+             "sets": [
+              "chain_hobbs"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 27
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "chain_declined"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "chain_house_sold/root/c3",
+             "label": "No.",
+             "outcome": "chosen",
+             "result": "\"Then I'll find someone else,\" Vorn says.",
+             "sets": [
+              "chain_declined"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 33
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "vorn_carry": false,
         "vorn_promise_broken": false,
         "vorn_words_read": false,
         "met_mudlarks": false
@@ -674757,7 +674957,7 @@
      "id": "aske_foreclosure",
      "title": "The Assessors Come for Aske",
      "kind": "story",
-     "file": "src/engine/data/act2-answer.ts:94",
+     "file": "src/engine/data/act2-answer.ts:95",
      "trigger": [
       "Weeks 80–90",
       "when answer_sell and met_fourteen and not seats_bought and week <= 94 and npcs[aske_betrayed ? 'ferrers' : 'aske'].status is 'alive'"
@@ -674765,18 +674965,20 @@
      "reads": [
       "answer_sell",
       "aske_betrayed",
+      "chain_guard",
       "fourteen_ferrers",
       "fourteen_out",
       "met_fourteen",
       "seat_silver_lost",
       "seats_bought"
      ],
-     "routes": 8,
+     "routes": 16,
      "variants": [
       {
        "when": {},
        "varies": [
         "aske_betrayed",
+        "chain_guard",
         "fourteen_ferrers",
         "met_fourteen",
         "seats_bought"
@@ -674792,6 +674994,9 @@
         "aske_betrayed": true,
         "fourteen_ferrers": true
        },
+       "varies": [
+        "chain_guard"
+       ],
        "truncated": false,
        "outcomes": [
         {
@@ -674817,7 +675022,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 69
+             "line": 70
             }
            ]
           }
@@ -674832,6 +675037,9 @@
         "aske_betrayed": true,
         "fourteen_ferrers": false
        },
+       "varies": [
+        "chain_guard"
+       ],
        "truncated": false,
        "outcomes": [
         {
@@ -674857,7 +675065,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 69
+             "line": 70
             }
            ]
           }
@@ -674870,7 +675078,8 @@
         "met_fourteen": true,
         "seats_bought": false,
         "aske_betrayed": false,
-        "fourteen_ferrers": true
+        "fourteen_ferrers": true,
+        "chain_guard": true
        },
        "truncated": false,
        "outcomes": [
@@ -674923,7 +675132,7 @@
              "contracts": [
               "hold_aske"
              ],
-             "line": 73
+             "line": 74
             }
            ]
           }
@@ -674952,7 +675161,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 79
+             "line": 80
             }
            ]
           }
@@ -674983,7 +675192,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 85
+             "line": 86
             }
            ]
           }
@@ -674996,7 +675205,8 @@
         "met_fourteen": true,
         "seats_bought": false,
         "aske_betrayed": false,
-        "fourteen_ferrers": false
+        "fourteen_ferrers": false,
+        "chain_guard": true
        },
        "truncated": false,
        "outcomes": [
@@ -675049,7 +675259,7 @@
              "contracts": [
               "hold_aske"
              ],
-             "line": 73
+             "line": 74
             }
            ]
           }
@@ -675078,7 +675288,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 79
+             "line": 80
             }
            ]
           }
@@ -675109,7 +675319,261 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 85
+             "line": 86
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "met_fourteen": true,
+        "seats_bought": false,
+        "aske_betrayed": false,
+        "fourteen_ferrers": true,
+        "chain_guard": false
+       },
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [],
+         "clears": [],
+         "contracts": [
+          {
+           "id": "hold_aske",
+           "title": "Holding Aske",
+           "ends": [
+            {
+             "id": "hold_aske",
+             "end": "done",
+             "sets": [
+              "aske_castle_held"
+             ]
+            },
+            {
+             "id": "hold_aske",
+             "end": "failed",
+             "sets": [
+              "aske_castle_lost"
+             ]
+            },
+            {
+             "id": "hold_aske",
+             "end": "never sent",
+             "sets": [
+              "aske_castle_lost"
+             ]
+            }
+           ]
+          }
+         ],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "aske_foreclosure/root/c2",
+             "label": "We'll help you hold it.",
+             "outcome": "chosen",
+             "result": "\"Wonderful,\" Lady Aske says. \"The assessors come at the end of the month. I'll have the gate barred until your people arrive.\"",
+             "sets": [],
+             "clears": [],
+             "contracts": [
+              "hold_aske"
+             ],
+             "line": 74
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "aske_castle_lost"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "aske_foreclosure/root/c3",
+             "label": "We'll help you leave with what you can carry.",
+             "outcome": "chosen",
+             "result": "Your people load two carts at Aske before the assessors arrive. Lady Aske goes to her cousins in Harrowmere.",
+             "sets": [
+              "aske_castle_lost"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 80
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "aske_castle_lost",
+          "aske_evicted"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "aske_foreclosure/root/c4",
+             "label": "We'll help the assessors.",
+             "outcome": "chosen",
+             "result": "Your people go to Aske with the bank's assessors. Lady Aske hands over the keys at the gate.",
+             "sets": [
+              "aske_castle_lost",
+              "aske_evicted"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 86
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "met_fourteen": true,
+        "seats_bought": false,
+        "aske_betrayed": false,
+        "fourteen_ferrers": false,
+        "chain_guard": false
+       },
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [],
+         "clears": [],
+         "contracts": [
+          {
+           "id": "hold_aske",
+           "title": "Holding Aske",
+           "ends": [
+            {
+             "id": "hold_aske",
+             "end": "done",
+             "sets": [
+              "aske_castle_held"
+             ]
+            },
+            {
+             "id": "hold_aske",
+             "end": "failed",
+             "sets": [
+              "aske_castle_lost"
+             ]
+            },
+            {
+             "id": "hold_aske",
+             "end": "never sent",
+             "sets": [
+              "aske_castle_lost"
+             ]
+            }
+           ]
+          }
+         ],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "aske_foreclosure/root/c2",
+             "label": "We'll help you hold it.",
+             "outcome": "chosen",
+             "result": "\"Wonderful,\" Lady Aske says. \"The assessors come at the end of the month. I'll have the gate barred until your people arrive.\"",
+             "sets": [],
+             "clears": [],
+             "contracts": [
+              "hold_aske"
+             ],
+             "line": 74
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "aske_castle_lost"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "aske_foreclosure/root/c3",
+             "label": "We'll help you leave with what you can carry.",
+             "outcome": "chosen",
+             "result": "Your people load two carts at Aske before the assessors arrive. Lady Aske goes to her cousins in Harrowmere.",
+             "sets": [
+              "aske_castle_lost"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 80
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "aske_castle_lost",
+          "aske_evicted"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "aske_foreclosure/root/c4",
+             "label": "We'll help the assessors.",
+             "outcome": "chosen",
+             "result": "Your people go to Aske with the bank's assessors. Lady Aske hands over the keys at the gate.",
+             "sets": [
+              "aske_castle_lost",
+              "aske_evicted"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 86
             }
            ]
           }
@@ -675453,7 +675917,7 @@
      "id": "almoner_seat",
      "title": "A Council Seat for Saint Oda's",
      "kind": "story",
-     "file": "src/engine/data/act2-answer.ts:132",
+     "file": "src/engine/data/act2-answer.ts:133",
      "trigger": [
       "Weeks 74–80",
       "when answer_tax and met_oda and week <= 84 and (council.seats.exchequer ?? 0) > 0",
@@ -675498,7 +675962,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 150
+             "line": 151
             }
            ]
           }
@@ -675529,7 +675993,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 156
+             "line": 157
             }
            ]
           }
@@ -675558,7 +676022,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 162
+             "line": 163
             }
            ]
           }
@@ -675598,7 +676062,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 150
+             "line": 151
             }
            ]
           }
@@ -675629,7 +676093,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 156
+             "line": 157
             }
            ]
           }
@@ -675658,7 +676122,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 162
+             "line": 163
             }
            ]
           }
@@ -675672,7 +676136,7 @@
      "id": "levy_riot",
      "title": "The Tax Collectors on Tallow Street",
      "kind": "story",
-     "file": "src/engine/data/act2-answer.ts:207",
+     "file": "src/engine/data/act2-answer.ts:208",
      "trigger": [
       "Weeks 80–90",
       "when answer_tax and week <= 94 and (unrest clock >= LEVY_RIOT_UNREST or week >= 90)"
@@ -675716,7 +676180,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 181
+             "line": 182
             }
            ]
           }
@@ -675746,7 +676210,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 185
+             "line": 186
             }
            ]
           }
@@ -675776,7 +676240,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 191
+             "line": 192
             }
            ]
           }
@@ -675806,7 +676270,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 198
+             "line": 199
             }
            ]
           }
@@ -675845,7 +676309,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 181
+             "line": 182
             }
            ]
           }
@@ -675875,7 +676339,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 185
+             "line": 186
             }
            ]
           }
@@ -675905,7 +676369,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 191
+             "line": 192
             }
            ]
           }
@@ -675935,7 +676399,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 198
+             "line": 199
             }
            ]
           }
@@ -675972,7 +676436,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 181
+             "line": 182
             }
            ]
           }
@@ -676002,7 +676466,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 185
+             "line": 186
             }
            ]
           }
@@ -676032,7 +676496,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 191
+             "line": 192
             }
            ]
           }
@@ -676062,7 +676526,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 198
+             "line": 199
             }
            ]
           }
@@ -676099,7 +676563,7 @@
              "sets": [],
              "clears": [],
              "contracts": [],
-             "line": 181
+             "line": 182
             }
            ]
           }
@@ -676129,7 +676593,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 185
+             "line": 186
             }
            ]
           }
@@ -676159,7 +676623,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 191
+             "line": 192
             }
            ]
           }
@@ -676189,7 +676653,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 198
+             "line": 199
             }
            ]
           }
@@ -676533,7 +676997,7 @@
      "id": "plaice_penny",
      "title": "Plaice Tests the New Penny",
      "kind": "story",
-     "file": "src/engine/data/act2-answer.ts:270",
+     "file": "src/engine/data/act2-answer.ts:271",
      "trigger": [
       "Weeks 74–82",
       "when answer_debase and assay_active and week <= 86"
@@ -676576,7 +677040,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 246
+             "line": 247
             }
            ]
           },
@@ -676595,7 +677059,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 248
+             "line": 249
             }
            ]
           }
@@ -676619,13 +677083,13 @@
              "label": "Ask him to wait until next summer.",
              "outcome": "chosen",
              "shownIf": "not (plaice status is not 'alive')",
-             "result": "\"Clause four allows a delay at the Crown's request,\" Plaice says. \"I will publish in week {PENNY_TRUTH_WEEK}.\"",
+             "result": "\"Clause four allows a delay at the Crown's request,\" Plaice says. \"I will publish next summer.\"",
              "sets": [
               "penny_delayed"
              ],
              "clears": [],
              "contracts": [],
-             "line": 254
+             "line": 255
             }
            ]
           }
@@ -676655,7 +677119,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 261
+             "line": 262
             }
            ]
           }
@@ -676694,7 +677158,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 246
+             "line": 247
             }
            ]
           },
@@ -676713,7 +677177,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 248
+             "line": 249
             }
            ]
           }
@@ -676737,13 +677201,13 @@
              "label": "Ask him to wait until next summer.",
              "outcome": "chosen",
              "shownIf": "not (plaice status is not 'alive')",
-             "result": "\"Clause four allows a delay at the Crown's request,\" Plaice says. \"I will publish in week {PENNY_TRUTH_WEEK}.\"",
+             "result": "\"Clause four allows a delay at the Crown's request,\" Plaice says. \"I will publish next summer.\"",
              "sets": [
               "penny_delayed"
              ],
              "clears": [],
              "contracts": [],
-             "line": 254
+             "line": 255
             }
            ]
           }
@@ -676773,7 +677237,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 261
+             "line": 262
             }
            ]
           }
@@ -676798,7 +677262,7 @@
      "id": "scales_fight",
      "title": "The Lender Weighs Every Penny",
      "kind": "story",
-     "file": "src/engine/data/act2-answer.ts:323",
+     "file": "src/engine/data/act2-answer.ts:324",
      "trigger": [
       "Weeks 82–92",
       "when answer_debase and week <= 94"
@@ -676850,7 +677314,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 302
+             "line": 303
             }
            ]
           }
@@ -676871,7 +677335,7 @@
             {
              "node": "root",
              "choice": "scales_fight/root/c2",
-             "label": "The guild pays and takes pennies by count.",
+             "label": "Take pennies by count at the hall.",
              "outcome": "chosen",
              "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
              "sets": [
@@ -676879,7 +677343,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 308
+             "line": 309
             }
            ]
           }
@@ -676908,7 +677372,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 314
+             "line": 315
             }
            ]
           }
@@ -676952,7 +677416,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 302
+             "line": 303
             }
            ]
           }
@@ -676973,7 +677437,7 @@
             {
              "node": "root",
              "choice": "scales_fight/root/c2",
-             "label": "The guild pays and takes pennies by count.",
+             "label": "Take pennies by count at the hall.",
              "outcome": "chosen",
              "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
              "sets": [
@@ -676981,7 +677445,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 308
+             "line": 309
             }
            ]
           }
@@ -677010,7 +677474,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 314
+             "line": 315
             }
            ]
           }
@@ -677054,7 +677518,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 302
+             "line": 303
             }
            ]
           }
@@ -677075,7 +677539,7 @@
             {
              "node": "root",
              "choice": "scales_fight/root/c2",
-             "label": "The guild pays and takes pennies by count.",
+             "label": "Take pennies by count at the hall.",
              "outcome": "chosen",
              "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
              "sets": [
@@ -677083,7 +677547,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 308
+             "line": 309
             }
            ]
           }
@@ -677112,7 +677576,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 314
+             "line": 315
             }
            ]
           }
@@ -677156,7 +677620,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 302
+             "line": 303
             }
            ]
           }
@@ -677177,7 +677641,7 @@
             {
              "node": "root",
              "choice": "scales_fight/root/c2",
-             "label": "The guild pays and takes pennies by count.",
+             "label": "Take pennies by count at the hall.",
              "outcome": "chosen",
              "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
              "sets": [
@@ -677185,7 +677649,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 308
+             "line": 309
             }
            ]
           }
@@ -677214,7 +677678,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 314
+             "line": 315
             }
            ]
           }
@@ -677258,7 +677722,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 302
+             "line": 303
             }
            ]
           }
@@ -677279,7 +677743,7 @@
             {
              "node": "root",
              "choice": "scales_fight/root/c2",
-             "label": "The guild pays and takes pennies by count.",
+             "label": "Take pennies by count at the hall.",
              "outcome": "chosen",
              "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
              "sets": [
@@ -677287,7 +677751,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 308
+             "line": 309
             }
            ]
           }
@@ -677316,7 +677780,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 314
+             "line": 315
             }
            ]
           }
@@ -677360,7 +677824,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 302
+             "line": 303
             }
            ]
           }
@@ -677381,7 +677845,7 @@
             {
              "node": "root",
              "choice": "scales_fight/root/c2",
-             "label": "The guild pays and takes pennies by count.",
+             "label": "Take pennies by count at the hall.",
              "outcome": "chosen",
              "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
              "sets": [
@@ -677389,7 +677853,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 308
+             "line": 309
             }
            ]
           }
@@ -677418,7 +677882,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 314
+             "line": 315
             }
            ]
           }
@@ -677462,7 +677926,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 302
+             "line": 303
             }
            ]
           }
@@ -677483,7 +677947,7 @@
             {
              "node": "root",
              "choice": "scales_fight/root/c2",
-             "label": "The guild pays and takes pennies by count.",
+             "label": "Take pennies by count at the hall.",
              "outcome": "chosen",
              "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
              "sets": [
@@ -677491,7 +677955,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 308
+             "line": 309
             }
            ]
           }
@@ -677520,7 +677984,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 314
+             "line": 315
             }
            ]
           }
@@ -677564,7 +678028,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 302
+             "line": 303
             }
            ]
           }
@@ -677585,7 +678049,7 @@
             {
              "node": "root",
              "choice": "scales_fight/root/c2",
-             "label": "The guild pays and takes pennies by count.",
+             "label": "Take pennies by count at the hall.",
              "outcome": "chosen",
              "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
              "sets": [
@@ -677593,7 +678057,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 308
+             "line": 309
             }
            ]
           }
@@ -677622,7 +678086,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 314
+             "line": 315
             }
            ]
           }
@@ -677666,7 +678130,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 302
+             "line": 303
             }
            ]
           }
@@ -677687,7 +678151,7 @@
             {
              "node": "root",
              "choice": "scales_fight/root/c2",
-             "label": "The guild pays and takes pennies by count.",
+             "label": "Take pennies by count at the hall.",
              "outcome": "chosen",
              "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
              "sets": [
@@ -677695,7 +678159,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 308
+             "line": 309
             }
            ]
           }
@@ -677724,7 +678188,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 314
+             "line": 315
             }
            ]
           }
@@ -677768,7 +678232,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 302
+             "line": 303
             }
            ]
           }
@@ -677789,7 +678253,7 @@
             {
              "node": "root",
              "choice": "scales_fight/root/c2",
-             "label": "The guild pays and takes pennies by count.",
+             "label": "Take pennies by count at the hall.",
              "outcome": "chosen",
              "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
              "sets": [
@@ -677797,7 +678261,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 308
+             "line": 309
             }
            ]
           }
@@ -677826,7 +678290,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 314
+             "line": 315
             }
            ]
           }
@@ -677870,7 +678334,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 302
+             "line": 303
             }
            ]
           }
@@ -677891,7 +678355,7 @@
             {
              "node": "root",
              "choice": "scales_fight/root/c2",
-             "label": "The guild pays and takes pennies by count.",
+             "label": "Take pennies by count at the hall.",
              "outcome": "chosen",
              "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
              "sets": [
@@ -677899,7 +678363,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 308
+             "line": 309
             }
            ]
           }
@@ -677928,7 +678392,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 314
+             "line": 315
             }
            ]
           }
@@ -677972,7 +678436,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 302
+             "line": 303
             }
            ]
           }
@@ -677993,7 +678457,7 @@
             {
              "node": "root",
              "choice": "scales_fight/root/c2",
-             "label": "The guild pays and takes pennies by count.",
+             "label": "Take pennies by count at the hall.",
              "outcome": "chosen",
              "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
              "sets": [
@@ -678001,7 +678465,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 308
+             "line": 309
             }
            ]
           }
@@ -678030,7 +678494,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 314
+             "line": 315
             }
            ]
           }
@@ -678072,7 +678536,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 302
+             "line": 303
             }
            ]
           }
@@ -678093,7 +678557,7 @@
             {
              "node": "root",
              "choice": "scales_fight/root/c2",
-             "label": "The guild pays and takes pennies by count.",
+             "label": "Take pennies by count at the hall.",
              "outcome": "chosen",
              "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
              "sets": [
@@ -678101,7 +678565,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 308
+             "line": 309
             }
            ]
           }
@@ -678130,7 +678594,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 314
+             "line": 315
             }
            ]
           }
@@ -678172,7 +678636,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 302
+             "line": 303
             }
            ]
           }
@@ -678193,7 +678657,7 @@
             {
              "node": "root",
              "choice": "scales_fight/root/c2",
-             "label": "The guild pays and takes pennies by count.",
+             "label": "Take pennies by count at the hall.",
              "outcome": "chosen",
              "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
              "sets": [
@@ -678201,7 +678665,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 308
+             "line": 309
             }
            ]
           }
@@ -678230,7 +678694,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 314
+             "line": 315
             }
            ]
           }
@@ -678272,7 +678736,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 302
+             "line": 303
             }
            ]
           }
@@ -678293,7 +678757,7 @@
             {
              "node": "root",
              "choice": "scales_fight/root/c2",
-             "label": "The guild pays and takes pennies by count.",
+             "label": "Take pennies by count at the hall.",
              "outcome": "chosen",
              "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
              "sets": [
@@ -678301,7 +678765,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 308
+             "line": 309
             }
            ]
           }
@@ -678330,7 +678794,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 314
+             "line": 315
             }
            ]
           }
@@ -678372,7 +678836,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 302
+             "line": 303
             }
            ]
           }
@@ -678393,7 +678857,7 @@
             {
              "node": "root",
              "choice": "scales_fight/root/c2",
-             "label": "The guild pays and takes pennies by count.",
+             "label": "Take pennies by count at the hall.",
              "outcome": "chosen",
              "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
              "sets": [
@@ -678401,7 +678865,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 308
+             "line": 309
             }
            ]
           }
@@ -678430,7 +678894,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 314
+             "line": 315
             }
            ]
           }
@@ -678472,7 +678936,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 302
+             "line": 303
             }
            ]
           }
@@ -678493,7 +678957,7 @@
             {
              "node": "root",
              "choice": "scales_fight/root/c2",
-             "label": "The guild pays and takes pennies by count.",
+             "label": "Take pennies by count at the hall.",
              "outcome": "chosen",
              "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
              "sets": [
@@ -678501,7 +678965,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 308
+             "line": 309
             }
            ]
           }
@@ -678530,7 +678994,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 314
+             "line": 315
             }
            ]
           }
@@ -678572,7 +679036,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 302
+             "line": 303
             }
            ]
           }
@@ -678593,7 +679057,7 @@
             {
              "node": "root",
              "choice": "scales_fight/root/c2",
-             "label": "The guild pays and takes pennies by count.",
+             "label": "Take pennies by count at the hall.",
              "outcome": "chosen",
              "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
              "sets": [
@@ -678601,7 +679065,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 308
+             "line": 309
             }
            ]
           }
@@ -678630,7 +679094,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 314
+             "line": 315
             }
            ]
           }
@@ -678672,7 +679136,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 302
+             "line": 303
             }
            ]
           }
@@ -678693,7 +679157,7 @@
             {
              "node": "root",
              "choice": "scales_fight/root/c2",
-             "label": "The guild pays and takes pennies by count.",
+             "label": "Take pennies by count at the hall.",
              "outcome": "chosen",
              "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
              "sets": [
@@ -678701,7 +679165,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 308
+             "line": 309
             }
            ]
           }
@@ -678730,7 +679194,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 314
+             "line": 315
             }
            ]
           }
@@ -678772,7 +679236,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 302
+             "line": 303
             }
            ]
           }
@@ -678793,7 +679257,7 @@
             {
              "node": "root",
              "choice": "scales_fight/root/c2",
-             "label": "The guild pays and takes pennies by count.",
+             "label": "Take pennies by count at the hall.",
              "outcome": "chosen",
              "result": "Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.",
              "sets": [
@@ -678801,7 +679265,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 308
+             "line": 309
             }
            ]
           }
@@ -678830,7 +679294,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 314
+             "line": 315
             }
            ]
           }
@@ -679173,7 +679637,7 @@
      "id": "notice_of_collection",
      "title": "Notice of Collection",
      "kind": "story",
-     "file": "src/engine/data/act2-answer.ts:361",
+     "file": "src/engine/data/act2-answer.ts:362",
      "trigger": [
       "Weeks 74–78",
       "when answer_default and week <= 82",
@@ -679222,7 +679686,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 380
+             "line": 382
             }
            ]
           }
@@ -679251,7 +679715,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 386
+             "line": 388
             }
            ]
           },
@@ -679270,7 +679734,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 392
+             "line": 394
             }
            ]
           }
@@ -679294,13 +679758,13 @@
              "label": "Give us until the spring.",
              "outcome": "success",
              "check": "guile check, difficulty 14",
-             "result": "\"The spring, then,\" Vorn says. \"I'll come back for your answer.\"",
+             "result": "\"The spring, then,\" Vorn says. \"The bank will ask again.\"",
              "sets": [
               "bank_undecided"
              ],
              "clears": [],
              "contracts": [],
-             "line": 392
+             "line": 394
             }
            ]
           }
@@ -679310,12 +679774,12 @@
       },
       {
        "when": {
+        "vorn_promise_broken": true,
         "vorn_words_read": false,
         "first_call_refused": false
        },
        "varies": [
-        "vorn_carry",
-        "vorn_promise_broken"
+        "vorn_carry"
        ],
        "truncated": false,
        "outcomes": [
@@ -679342,7 +679806,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 380
+             "line": 382
             }
            ]
           }
@@ -679371,7 +679835,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 386
+             "line": 388
             }
            ]
           },
@@ -679390,7 +679854,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 392
+             "line": 394
             }
            ]
           }
@@ -679414,13 +679878,13 @@
              "label": "Give us until the spring.",
              "outcome": "success",
              "check": "guile check, difficulty 14",
-             "result": "\"The spring, then,\" Vorn says. \"I'll come back for your answer.\"",
+             "result": "\"The spring, then,\" Vorn says. \"The bank will ask again.\"",
              "sets": [
               "bank_undecided"
              ],
              "clears": [],
              "contracts": [],
-             "line": 392
+             "line": 394
             }
            ]
           }
@@ -679460,7 +679924,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 380
+             "line": 382
             }
            ]
           }
@@ -679489,7 +679953,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 386
+             "line": 388
             }
            ]
           },
@@ -679508,7 +679972,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 392
+             "line": 394
             }
            ]
           }
@@ -679532,13 +679996,13 @@
              "label": "Give us until the spring.",
              "outcome": "success",
              "check": "guile check, difficulty 14",
-             "result": "\"The spring, then,\" Vorn says. \"I'll come back for your answer.\"",
+             "result": "\"The spring, then,\" Vorn says. \"The bank will ask again.\"",
              "sets": [
               "bank_undecided"
              ],
              "clears": [],
              "contracts": [],
-             "line": 392
+             "line": 394
             }
            ]
           }
@@ -679578,7 +680042,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 380
+             "line": 382
             }
            ]
           }
@@ -679607,7 +680071,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 386
+             "line": 388
             }
            ]
           },
@@ -679626,7 +680090,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 392
+             "line": 394
             }
            ]
           }
@@ -679650,13 +680114,13 @@
              "label": "Give us until the spring.",
              "outcome": "success",
              "check": "guile check, difficulty 14",
-             "result": "\"The spring, then,\" Vorn says. \"I'll come back for your answer.\"",
+             "result": "\"The spring, then,\" Vorn says. \"The bank will ask again.\"",
              "sets": [
               "bank_undecided"
              ],
              "clears": [],
              "contracts": [],
-             "line": 392
+             "line": 394
             }
            ]
           }
@@ -679698,7 +680162,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 380
+             "line": 382
             }
            ]
           }
@@ -679727,7 +680191,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 386
+             "line": 388
             }
            ]
           },
@@ -679746,7 +680210,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 392
+             "line": 394
             }
            ]
           }
@@ -679770,13 +680234,13 @@
              "label": "Give us until the spring.",
              "outcome": "success",
              "check": "guile check, difficulty 14",
-             "result": "\"The spring, then,\" Vorn says. \"I'll come back for your answer.\"",
+             "result": "\"The spring, then,\" Vorn says. \"The bank will ask again.\"",
              "sets": [
               "bank_undecided"
              ],
              "clears": [],
              "contracts": [],
-             "line": 392
+             "line": 394
             }
            ]
           }
@@ -679787,12 +680251,10 @@
       {
        "when": {
         "vorn_carry": false,
+        "vorn_promise_broken": true,
         "vorn_words_read": false,
         "first_call_refused": true
        },
-       "varies": [
-        "vorn_promise_broken"
-       ],
        "truncated": false,
        "outcomes": [
         {
@@ -679818,7 +680280,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 380
+             "line": 382
             }
            ]
           }
@@ -679847,7 +680309,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 386
+             "line": 388
             }
            ]
           },
@@ -679866,7 +680328,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 392
+             "line": 394
             }
            ]
           }
@@ -679890,13 +680352,249 @@
              "label": "Give us until the spring.",
              "outcome": "success",
              "check": "guile check, difficulty 14",
-             "result": "\"The spring, then,\" Vorn says. \"I'll come back for your answer.\"",
+             "result": "\"The spring, then,\" Vorn says. \"The bank will ask again.\"",
              "sets": [
               "bank_undecided"
              ],
              "clears": [],
              "contracts": [],
-             "line": 392
+             "line": 394
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "vorn_carry": false,
+        "vorn_promise_broken": false,
+        "vorn_words_read": false,
+        "first_call_refused": true
+       },
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [
+          "bank_side"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "notice_of_collection/root/c1",
+             "label": "We'll take the retainer.",
+             "outcome": "chosen",
+             "result": "\"Good,\" Vorn says. She counts the silver onto Jory's desk. \"The bank will send for you in the spring.\"",
+             "sets": [
+              "bank_side"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 382
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "bank_refused"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 2,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "notice_of_collection/root/c2",
+             "label": "No.",
+             "outcome": "chosen",
+             "result": "\"Then the bank will hire someone else,\" Vorn says.",
+             "sets": [
+              "bank_refused"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 388
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "notice_of_collection/root/c3",
+             "label": "Give us until the spring.",
+             "outcome": "failure",
+             "check": "guile check, difficulty 14",
+             "result": "\"The bank wants an answer now,\" Vorn says. \"I'll write it down as a no.\"",
+             "sets": [
+              "bank_refused"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 394
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "bank_undecided"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "notice_of_collection/root/c3",
+             "label": "Give us until the spring.",
+             "outcome": "success",
+             "check": "guile check, difficulty 14",
+             "result": "\"The spring, then,\" Vorn says. \"The bank will ask again.\"",
+             "sets": [
+              "bank_undecided"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 394
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "vorn_carry": false,
+        "vorn_promise_broken": false,
+        "vorn_words_read": false,
+        "first_call_refused": false
+       },
+       "truncated": false,
+       "outcomes": [
+        {
+         "sets": [
+          "bank_side"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "notice_of_collection/root/c1",
+             "label": "We'll take the retainer.",
+             "outcome": "chosen",
+             "result": "\"Good,\" Vorn says. She counts the silver onto Jory's desk. \"The bank will send for you in the spring.\"",
+             "sets": [
+              "bank_side"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 382
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "bank_refused"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 2,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "notice_of_collection/root/c2",
+             "label": "No.",
+             "outcome": "chosen",
+             "result": "\"Then the bank will hire someone else,\" Vorn says.",
+             "sets": [
+              "bank_refused"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 388
+            }
+           ]
+          },
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "notice_of_collection/root/c3",
+             "label": "Give us until the spring.",
+             "outcome": "failure",
+             "check": "guile check, difficulty 14",
+             "result": "\"The bank wants an answer now,\" Vorn says. \"I'll write it down as a no.\"",
+             "sets": [
+              "bank_refused"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 394
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "sets": [
+          "bank_undecided"
+         ],
+         "clears": [],
+         "contracts": [],
+         "end": "closes",
+         "routes": 1,
+         "paths": [
+          {
+           "orders": 1,
+           "steps": [
+            {
+             "node": "root",
+             "choice": "notice_of_collection/root/c3",
+             "label": "Give us until the spring.",
+             "outcome": "success",
+             "check": "guile check, difficulty 14",
+             "result": "\"The spring, then,\" Vorn says. \"The bank will ask again.\"",
+             "sets": [
+              "bank_undecided"
+             ],
+             "clears": [],
+             "contracts": [],
+             "line": 394
             }
            ]
           }
@@ -679910,7 +680608,7 @@
      "id": "seats_walk",
      "title": "The Empty Seats",
      "kind": "story",
-     "file": "src/engine/data/act2-answer.ts:439",
+     "file": "src/engine/data/act2-answer.ts:441",
      "trigger": [
       "Weeks 78–86",
       "when answer_default and (council.seats.ostranders ?? 0) > 0 and week <= 90",
@@ -679951,7 +680649,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 416
+             "line": 418
             }
            ]
           }
@@ -679980,7 +680678,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 423
+             "line": 425
             }
            ]
           }
@@ -680009,7 +680707,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 430
+             "line": 432
             }
            ]
           }
@@ -680046,7 +680744,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 423
+             "line": 425
             }
            ]
           }
@@ -680075,7 +680773,7 @@
              ],
              "clears": [],
              "contracts": [],
-             "line": 430
+             "line": 432
             }
            ]
           }
@@ -680904,7 +681602,7 @@
       "roll_struck": false
      },
      "routes": 1920,
-     "seen": 177,
+     "seen": 176,
      "examples": [
       [
        "brawl: not drawn",
@@ -680941,7 +681639,7 @@
       "roll_names_hung": false
      },
      "routes": 1920,
-     "seen": 179,
+     "seen": 180,
      "examples": [
       [
        "brawl: not drawn",

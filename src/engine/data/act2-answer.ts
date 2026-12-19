@@ -32,8 +32,8 @@ const chainChoices = (s: GameState): EventChoice[] =>
     },
     {
       label: 'No.',
-      detail: 'No change.',
-      effects: { flag: 'chain_declined' },
+      detail: 'Lower Town +3: the porters see the guild turn down the bank\'s chain.',
+      effects: { standing: { lowertown: 3 }, flag: 'chain_declined' },
       resultText: '"Then I\'ll find someone else," Vorn says.',
     },
   ].filter(Boolean) as EventChoice[];
@@ -52,6 +52,7 @@ const CHAIN_HOUSE_SOLD: EventDef = {
       'Factor Vorn comes to the hall.',
       s.flags.vorn_carry && !s.flags.vorn_promise_broken && '"The guild argued for the sale, as it promised," she says. "So I came to you first."',
       s.flags.vorn_words_read && '"You read my words to the Council. I\'m here anyway, because I need people."',
+      s.flags.vorn_promise_broken && !s.flags.vorn_words_read && '"The guild promised to argue for the sale and didn\'t. I\'m here because I need people, not because I trust the guild."',
       '"The sale gave Ostrander\'s the chain house, where the river chain is raised and the tolls are paid. The bank\'s own guards arrive in the spring. Until then I need people at the chain house day and night."',
       `"I'll pay ${CHAIN_GUARD_PAY} silver a week through the winter. The porters won't like seeing the guild guard the bank's chain${s.flags.met_mudlarks ? ', and neither will the Mudlarks' : ''}."`,
     ),
@@ -72,7 +73,7 @@ const askeChoices = (s: GameState): EventChoice[] => {
   return [
     {
       label: "We'll help you hold it.",
-      detail: `Adds the story contract "Holding Aske". Success: the castle stays with the family, Fourteen +10, Ostrander's −10, Aske +15. Failure, or letting it lapse: the castle is lost.${ferrers ? ' Ferrers −10: he asked the guild to stay out of it.' : ''}`,
+      detail: `Adds the story contract "Holding Aske". Success: the castle stays with the family, Fourteen +10, Ostrander's −10, Aske +15. Failure, or letting it lapse: the castle is lost.${ferrers ? ' Ferrers −10: he asked the guild to stay out of it.' : ''}${s.flags.chain_guard ? " The bank stops paying for the chain house while the guild's standing with Ostrander's is below 0." : ''}`,
       effects: { unlockContract: 'hold_aske', ...(ferrers ? { npcs: [{ id: 'ferrers', attitude: -10 }] } : {}) },
       resultText: '"Wonderful," Lady Aske says. "The assessors come at the end of the month. I\'ll have the gate barred until your people arrive."',
     },
@@ -102,15 +103,15 @@ const ASKE_FORECLOSURE: EventDef = {
     s.flags.aske_betrayed
       ? lines(
           s.flags.fourteen_ferrers || s.flags.fourteen_out ? 'Lord Simon Ferrers comes to the hall.' : 'Lord Simon Ferrers comes to the hall. He leads the families of the Fourteen who would rather pay the bank than lose their land.',
-          '"The bank\'s assessors took Lady Aske\'s castle this week," he says. "The sale paid the bank for a year, so it is collecting the castles the families pledged to it. It started with hers."',
+          '"The bank\'s assessors took Lady Aske\'s castle this week," he says. "The sale paid the bank for a year, and the bank no longer needs the families\' goodwill on the Council. So it is collecting the castles the families pledged to it. It started with hers."',
           '"She went to her cousins in Harrowmere without asking the guild for help. She hasn\'t forgiven the guild for telling the assessors about her silver."',
           s.flags.fourteen_ferrers ? '"My families pay the bank every year, so it leaves our land and our tenants alone. I came to tell you before you heard it in the street."' : '"My families will be next. I came to tell you before you heard it in the street."',
         )
       : lines(
           'Lady Aske comes to the hall.',
-          '"The Council sold what the Crown owned. That paid the bank for a year," she says. "Now the bank is collecting the castles the Fourteen pledged to it, and it starts with mine. The assessors come to Aske, my family\'s castle on Drover\'s Road, at the end of the month with men from Quay Street to take the keys."',
+          '"The Council sold what the Crown owned. That paid the bank for a year," she says. "The bank no longer needs the families\' goodwill on the Council, so now it is collecting the castles the Fourteen pledged to it, and it starts with mine. The assessors come to Aske, my family\'s castle on Drover\'s Road, at the end of the month with men from Quay Street to take the keys."',
           s.flags.fourteen_ferrers && '"You backed Lord Ferrers at the families\' meeting. His families pay the bank every year, so the assessors leave their castles alone. Mine comes first."',
-          s.flags.seat_silver_lost && '"The seat money never reached Quay Street, so the bank kept its two seats. The families have no vote on the Council to stop this."',
+          s.flags.seat_silver_lost && '"The seat money never reached Quay Street, so the bank kept its two seats, and the sale gave it a third. The families have no vote on the Council to stop this."',
           s.flags.fourteen_out && '"The guild stayed out of the families\' business last spring. I\'m asking anyway."',
           '"I would like the guild\'s people at my gate when they come."',
           (s.flags.fourteen_ferrers || s.flags.fourteen_out || s.flags.seat_silver_lost) &&
@@ -256,7 +257,7 @@ const pennyChoices = (s: GameState): EventChoice[] => {
       detail: `−3 Influence. Treasury +6, Fenn +10, Plaice −10. The truth comes out anyway in week ${PENNY_TRUTH_WEEK}: Coin Trust −15 then.`,
       requires: { influence: 3 },
       effects: { influence: -3, standing: { exchequer: 6 }, flag: 'penny_delayed', npc: { id: 'plaice', attitude: -10 }, npcs: [{ id: 'fenn', attitude: 10 }] },
-      resultText: `"Clause four allows a delay at the Crown's request," Plaice says. "I will publish in week ${PENNY_TRUTH_WEEK}."`,
+      resultText: `"Clause four allows a delay at the Crown's request," Plaice says. "I will publish next summer."`,
     },
     {
       label: 'Sell the figures to the lender.',
@@ -306,7 +307,7 @@ const scalesChoices = (s: GameState): EventChoice[] => {
       resultText: "Your people stand by the city scales for a month. The crowds stay back.",
     },
     {
-      label: 'The guild pays and takes pennies by count.',
+      label: 'Take pennies by count at the hall.',
       detail: `Lower Town +8, the lender −6. The guild's suppliers want more pennies for the same goods: supplies cost ${Math.round((PENNIES_BY_COUNT_PRICE - 1) * 100)}% more through week ${PENNIES_BY_COUNT_UNTIL}.`,
       effects: { standing: { lowertown: 8, weighhouse: -6 }, flag: 'pennies_by_count' },
       resultText: 'Jory chalks a sign on the hall door: the guild takes a penny as a penny. The stalls on Tallow Street send the guild their trade.',
@@ -342,7 +343,7 @@ const SCALES_FIGHT: EventDef = {
           ? '"The lender\'s moneychangers weigh every penny now," Orme says. "They take a light penny at what it weighs. Stalls are closing in the Lower Town. The crowds blame the scales. I\'d count it a favor if your people guarded the city scales for a month. The lender pays 100 silver."'
           : '"The lender\'s moneychangers weigh every penny now," Pruitt says. "They take a light penny at what it weighs. Stalls are closing in the Lower Town. The crowds blame the scales. The lender will pay 100 silver for the guild to guard the city scales for a month."',
       s.npcs.coster?.status === 'alive' && s.flags.coster_owned && '"Before the vote you made the lender vote your way. I would like something back for it."',
-      s.flags.penny_sold_lender && "The lender has had the Assay Office's figures since the guild sold them.",
+      s.flags.penny_sold_lender && "The lender has had the Assay Office's figures since the guild sold them. Plaice pinned the weights to the Assay Office door at the end of that month.",
       s.flags.penny_published && "The Assay Office's weights for the new penny are pinned on its door.",
       s.flags.penny_delayed && "The Assay Office hasn't published the weights of the new penny yet. The moneychangers use their own scales.",
       "The Lower Town's traders want someone who will take a penny as a penny.",
@@ -372,6 +373,7 @@ const NOTICE_OF_COLLECTION: EventDef = {
       'Factor Vorn comes to the hall with a printed notice.',
       s.flags.vorn_carry && !s.flags.vorn_promise_broken && '"The guild argued for the sale, as it promised," she says. "The Council stopped paying anyway. I came to you first."',
       s.flags.vorn_words_read && '"You read my words to the Council. I\'m here anyway, because the bank wants licensed guilds on its side."',
+      s.flags.vorn_promise_broken && !s.flags.vorn_words_read && '"The guild promised to argue for the sale and didn\'t. The bank still wants licensed guilds on its side."',
       '"This is Ostrander\'s notice to the Crown. The Crown has stopped paying, so under the treaty the bank may collect from any Crown property it chooses. It starts by closing the river at the chain."',
       `"Before it starts, the bank is offering licensed guilds a retainer: ${BANK_RETAINER} silver now, for the guild's work when the bank calls on it next year."`,
       s.flags.first_call_refused && '"You already turned down the bank once, after it paid 200 silver of your loan. I\'m asking again."',
@@ -385,17 +387,17 @@ const NOTICE_OF_COLLECTION: EventDef = {
     },
     {
       label: 'No.',
-      detail: "Ostrander's −10.",
-      effects: { standing: { ostranders: -10 }, flag: 'bank_refused' },
+      detail: "Ostrander's −10, Lower Town +4.",
+      effects: { standing: { ostranders: -10, lowertown: 4 }, flag: 'bank_refused' },
       resultText: '"Then the bank will hire someone else," Vorn says.',
     },
     {
       label: 'Give us until the spring.',
-      detail: 'Guile check (difficulty 14). Success: no cost, and Vorn will come back for the guild\'s answer in the spring. Failure: Ostrander\'s −10 and Vorn −10, the same as saying no.',
+      detail: 'Guile check (difficulty 14). Success: no cost, and the bank asks again in the spring. Failure: Ostrander\'s −10 and Vorn −10, the same as saying no.',
       check: { approach: 'guile', difficulty: 14 },
       effects: { flag: 'bank_undecided' },
       failEffects: { flag: 'bank_refused', standing: { ostranders: -10 }, npc: { id: 'vorn', attitude: -10 } },
-      resultText: '"The spring, then," Vorn says. "I\'ll come back for your answer."',
+      resultText: '"The spring, then," Vorn says. "The bank will ask again."',
       failText: '"The bank wants an answer now," Vorn says. "I\'ll write it down as a no."',
     },
   ],

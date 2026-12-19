@@ -317,7 +317,7 @@ describe('act2-4: 49 and 50, thinner pennies', () => {
     s.start = { ...s.start!, backer: 'coop' };
     expect(textOf('scales_fight', s)).toMatch(/^Alderman Joan Pruitt, who now speaks for the lender/);
     const before = modProduct(s, 'supplyPrice');
-    choose('scales_fight', s, 'The guild pays and takes pennies by count.');
+    choose('scales_fight', s, 'Take pennies by count at the hall.');
     expect(modProduct(s, 'supplyPrice') / before).toBeCloseTo(1.1);
     s.week = 97;
     expect(activeMods(s).some((m) => m.supplyPrice === 1.1)).toBe(false);
