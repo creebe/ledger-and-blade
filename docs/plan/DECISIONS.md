@@ -125,3 +125,6 @@ Every workstream reads this before making a creative call on its own. Add any ne
 - **Story contracts pay a fixed sum, with no ±10% spread** (`contractPay` and `storyPay` in `economy/board.ts`), and Fenn quotes the convoy's real pay. Reason: story-summary §8.5; a character can only quote a number the board will post. The draw is still made, so the random stream is unchanged.
 - **Isbet's pact covers every contract, as the board has it**: her offer, the war dispatch, the Act II lines and the fact now say "the work", not "the river work". Reason: story-summary §8.1, "the code wins".
 - **Vorn's later lines say the guild saw the bank's draft**, not that she said it (path audit M1), and the added `want` line says what the draft is for (M3). Coster still quotes the full first payment after an early payment (audit m4, older than this branch): left open.
+
+## Owner, 2026-12-20
+- Kept the line added after the owner's note-49 rewrite: "Her papers are open on the table. One page is the bank's own draft of a new treaty, for the day the Crown misses a payment." It keeps `vorn_slip` true.
