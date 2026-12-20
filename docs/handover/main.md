@@ -1,6 +1,6 @@
 # Hand-over: main (paused after Act II, 2026-12-19)
 
-The owner asked: "continue through to the end of act 2, and then pause." Act II is complete and merged on `main` at **v0.22.0**. The live site is still **v0.19.1**: the owner hasn't approved a deploy, and the recap comes first.
+The owner asked: "continue through to the end of act 2, and then pause." Act II is complete and merged on `main` at **v0.22.0**. The live site is **v0.22.3** (deployed on the owner's word, 2026-12-20).
 
 ## Where things stand
 - Plan: `docs/plan/ROADMAP.md`. Progress: `docs/plan/STATUS.md`. How the owner decides: `docs/plan/DECISIONS.md`. Design for Acts II–IV and after: `docs/design/ARC.md` (§9 lists the PR-sized pieces).
