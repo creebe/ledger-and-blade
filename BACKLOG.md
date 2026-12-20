@@ -86,5 +86,9 @@ Done: engine and Field UI (v0.13.0), story bible and export (v0.13.1), Act I pay
 - Whether Saint Oda's, the Fourteen and the Mudlarks get Council seats (an Act II question).
 - The end-game: Acts III and IV, endings, and what happens after.
 
+## Next fixes
+- Coster quotes the full payment after an early repayment; he should quote what is still due (found in playtest-fixes-3).
+- Check every place that shows the amount owed is rounded (the owner's notes showed "772.7257500000001").
+
 ## Housekeeping
 - Engine clean-up for the final audit: `withdrawAtDoor` (`expeditions/run.ts`), the `withdraw` mission effect and the Withdrawn tier can no longer be reached, since every door scene now offers "Call them back" instead (v0.19.3). Remove them, or keep them with a reason.

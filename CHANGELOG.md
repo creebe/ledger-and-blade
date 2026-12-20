@@ -2,6 +2,11 @@
 
 Newest first. Each entry says what changed for a player, why (quoting the owner's feedback where it came from playtesting), and what was and wasn't checked. The live site is https://creebe.github.io/ledger-and-blade/ and is only republished on the owner's word; each entry notes whether it is live.
 
+## v0.22.2 (2026-12-20): The Crown's debt includes interest
+- The prologue now says the Crown repays "four million silver, interest included, over fifty years". The owner asked whether the story supports twenty-eight years left after note 26: it does (20,000 a quarter × 200 quarters = four million). Saying "interest included" gives the bank a reason to lend. The Crown's debt runs on a fixed treaty schedule and can't be paid early. The guild's own loan is separate and charges weekly interest, so paying it early still saves money.
+- **Checked:** `npm run check` (339 tests). Text only.
+- **Not live.**
+
 ## v0.22.1 (2026-12-20): Playtest fixes 3
 
 **What changed for a player**
