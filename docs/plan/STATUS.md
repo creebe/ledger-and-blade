@@ -11,6 +11,7 @@
 | 2 | act2-3 the Council | merged 2026-12-17 as v0.21.2 | #37 | save 20; war by week 144 fixed (28% → 17.2%) |
 | 2 | act2-4 the Answer | merged 2026-12-19 as v0.21.3 | #38 | save 21; scenes 45–52 |
 | 2 | act2-5 Act II's close | merged 2026-12-19 as v0.22.0 | #39 | **Act II complete.** Whole-act audit: 0 critical, 0 major, 0 minor open |
+| — | playtest-fixes-3 (notes 25–53) | merged 2026-12-20 as v0.22.1 | #40 | contract pay: road week 40, REWARD_SCALE 1.55 |
 | 3 | act3-1 onward | **paused at the owner's request** (2026-12-19) | | resume from docs/handover/main.md |
 | 1b | balance-long | merged 2026-12-15 | #33 | years 2–4 pressure: license dues, clocks relax, the Crown's payment day |
 | — | audit-fixes | merged 2026-12-15 as v0.20.4 | #34 | after: 0 critical, 0 major open, 10 minor open |

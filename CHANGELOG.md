@@ -2,6 +2,53 @@
 
 Newest first. Each entry says what changed for a player, why (quoting the owner's feedback where it came from playtesting), and what was and wasn't checked. The live site is https://creebe.github.io/ledger-and-blade/ and is only republished on the owner's word; each entry notes whether it is live.
 
+## v0.22.1 (2026-12-20): Playtest fixes 3
+
+**What changed for a player**
+- **The owner's rewrites, word for word** (notes 31–35, 44–49, 51–53): the prologue's guilds and your-guild pages, the grain-tax start, Jory's notice board, Vorn's visit and Coster's lines, and *A Letter for Lord Harl*.
+- **The prologue says plainly what the Debt is** (notes 26–30): four million silver over fifty years, at 20,000 silver four times a year, with twenty-eight years left. The river tolls were sold to the bank for one sum, and the bank now collects them for itself. "Silver plate" is now the palaces' silver dishes and candlesticks, and the chain sentence is plainer.
+- **Facts agree:** Hobb & Daughters "won a big new client" when they start strong (note 25). Isbet's pact now covers every contract, matching what the board does. The Dean, the writ and Fenn's quote now match the code.
+- **The start choices show what they give and cost** (note 36): the hauberk's protection, what Fire Oil does and the shop value; the Arcanist's weekly wage; and how many weeks of wages the 80 silver covers.
+- **No "ward" for something protected** (note 38): the enemy tag is now *Protective Spells*, the Wardstone is the *Spell Breaker*, and Saint Oda's has fever beds. The word is a banned term, with 0 hits.
+- **Exact numbers** (notes 37, 39, 40): the loan payment names its week instead of "on the day". The send-off confirm gives the planned weeks and the real wages. Recruits are "available for N more weeks", or "will be unavailable after this week" in their last week. Silver is rounded everywhere, so the loan shows "773 owed", not 772.7257500000001.
+- **Clarity** (notes 41, 43, 50): the Guildmaster's Notes say the Treasury pays new guilds a bounty for them, with rewards unchanged. "News included" is cut. The Saint Oda's confirm explains what a Sink change is.
+- **Contract pay makes sense with time away** (note 42): each week on the road, out and back, now pays 40 silver (it was 22.5), and the base pay scale is 1.55 (it was 1.65). The board says pay rises with threat and road weeks. Story contracts pay a fixed sum, so Fenn quotes the convoy's real pay.
+
+**Why.** These are the owner's playtest notes 25–53, for example: "We shouldn't say 'about' when writing of important details that could instead be exactly specific" and "Why would a 3wk contract only pay 180 when we have… a 2wk paying 315?". Main's story-summary mismatches were fixed by the rule that the code wins.
+
+**Note 42 diagnosis.** Pay was `(base + perThreat × threat) × 1.65 + 45 × travel`. One travel unit is two road weeks, so a road week paid 22.5, less than a small squad's wages. A threat-1 cull on Drover's Road (3 weeks) paid about 180, while a threat-3 Pellam job (2 weeks) paid 315. Now a road week pays 40, and the lower scale keeps survival in band. The same examples now pay about 205 and 295, and the gap left is the threat, which the pips show.
+
+**Balance (careful bot)**
+
+| | main v0.22.0 | v0.22.1 | Target |
+|---|---|---|---|
+| Year 1 survival (`sim` 100 / `sim:arc` 1,000) | 74% / 68.7% | 73% / 70.7% | 65–75% |
+| Year 2 given year 1 | 90.8% | 92.4% | 88–94% |
+| Year 3 / 4 given the year before | 96.8 / 95.0% | 97.2 / 93.2% | needs Act III / 88–94 |
+| Median silver, week 96 / 144 | 3,972 / 4,039 | 3,733 / 3,916 | 2,000–4,000 / 3,000–6,000 |
+| War by week 144 | 18.4% | 14.7% | ≤20% |
+| Clocks at week 71 | 71 (78) / 61 / 58 / 37 | 71 (77) / 61 / 57 / 37 | unchanged |
+
+**Checked.**
+- `npm run check`: 339 tests pass, and the story checker has 0 violations, nothing unreached and no unused facts.
+- Banned terms: 0. Style flags: 214 before, 212 after.
+- `npm run paths`: 0 routes end without closing.
+- Reviewers: plain-words, writing, story-path-auditor (`docs/reports/path-audit-playtest-fixes-3.md`) and balance. Their fixes are in.
+- The fixture test that plays from week 48 to the vote now picks a seed whose game lasts to week 73. The first seed went bankrupt in week 56 after the pay change, and the test is about the scenes firing, not about surviving.
+
+**Not checked.**
+- No browser check of the UI wording.
+- `sim:arc` at 1,000 games was run before story contracts lost their ±10% spread. `sim` after that change is the same within noise.
+
+**For the owner.**
+- Your note-49 text replaces the node where the Guile check used to reveal the bank's treaty plan, and later scenes read that plan. So one line follows your paragraphs: "Her papers are open on the table. One page is the bank's own draft of a new treaty, for the day the Crown misses a payment." Later lines now say the guild saw the draft. Please confirm or reword it.
+
+**Live?** No. It waits for the owner's word.
+
+## Open
+- Coster quotes the full first payment even after an early payment (path audit m4, older than this branch).
+- Fenn's quote is computed before Accept gives Treasury +3, so at standing 22–24 the posted pay can come out 15% higher.
+
 ## v0.22.0 (2026-12-19): Act II's close
 
 **What changed for a player**
