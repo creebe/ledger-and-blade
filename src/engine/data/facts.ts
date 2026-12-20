@@ -51,7 +51,7 @@ export const FACTS = {
   salts_delivered: "Brought the fever salts back to Saint Oda's.",
   salts_failed: "Failed to bring back the fever salts.",
   mayne_q_ford: 'Asked Mayne what happened to the Ninth after Cassel Ford.',
-  isbet_pact: "Agreed to Isbet's private split of the river work.",
+  isbet_pact: "Agreed to Isbet's private split of the work: the Hobbs contest fewer of the guild's contracts.",
   isbet_betrayed: "Told Marta about Isbet's offer.",
   ansel_freed: "Freed Dagny's brother Ansel from the river chain.",
   ansel_lost: "Ansel Fell was sent to the galleys at Anselm.",

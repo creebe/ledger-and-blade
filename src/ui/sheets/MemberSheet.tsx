@@ -113,7 +113,7 @@ export function MemberSheet({ id }: { id: string }) {
           onClick={() =>
             useStore.getState().confirm({
               title: `Send ${m.name.split(' ')[0]} to Saint Oda's?`,
-              body: [`Exposure is the runoff and fever that work underground leaves in the body. At ${EXP_TUNING.exposure.thresholds.join(", ").replace(/, (\d+)$/, " and $1")} it brings a Sink change: a lasting change to the body, such as violet skin or a thick hide. `A night in the fever beds at Saint Oda's, the hospital church by the river gate, draws ${EXP_TUNING.exposure.treat} Exposure out of them. The next change comes later. Changes they already have stay.`],
+              body: [`Exposure is the runoff and fever that work underground leaves in the body. At ${EXP_TUNING.exposure.thresholds.join(", ").replace(/, (\d+)$/, " and $1")} it brings a Sink change: a lasting change to the body, such as violet skin or a thick hide.`, `A night in the fever beds at Saint Oda's, the hospital church by the river gate, draws ${EXP_TUNING.exposure.treat} Exposure out of them. The next change comes later. Changes they already have stay.`],
               cost: `Costs ${crowns(EXP_TUNING.exposure.treatCost)} · your silver ${game.crowns}\u00a0→\u00a0${game.crowns - EXP_TUNING.exposure.treatCost}`,
               confirmLabel: 'Send them',
               onConfirm: () =>

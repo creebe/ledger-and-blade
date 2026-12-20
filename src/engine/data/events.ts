@@ -8,6 +8,7 @@ import { ACT2_COUNCIL_STORY } from './act2-council';
 import { ACT2_ANSWER_STORY } from './act2-answer';
 import { ACT2_CLOSE_STORY } from './act2-close';
 import { rosterCap } from '../economy/buildings';
+import { storyPay } from '../economy/board';
 
 type Txt = string | ((s: GameState, m?: Member) => string);
 type Choices = EventChoice[] | ((s: GameState, m?: Member) => EventChoice[]);
@@ -430,17 +431,18 @@ const CORE_STORY: EventDef[] = [
       },
       pay: {
         speaker: 'Lord Treasurer Fenn',
-        text: '"Two hundred and twenty silver. It comes out of what\'s left after the payment, and there isn\'t much left."',
+        // the convoy's real posted pay (playtest note 42; story-summary §8.5), not a hand-written figure
+        text: (s) => `"${storyPay(s, 'silver_convoy')} silver. It comes out of what's left after the payment, and there isn't much left."`,
         choices: (s) => summonsChoices(s),
       },
       pay_ok: {
         speaker: 'Lord Treasurer Fenn',
-        text: '"All right, two hundred and eighty. Please don\'t mention it to the guard captain."',
+        text: (s) => `"All right, ${storyPay(s, 'silver_convoy') + 60}. Please don't mention it to the guard captain."`,
         choices: (s) => summonsChoices(s),
       },
       pay_fail: {
         speaker: 'Lord Treasurer Fenn',
-        text: '"Everyone is being squeezed this year, including me. Two hundred and twenty."',
+        text: (s) => `"Everyone is being squeezed this year, including me. ${storyPay(s, 'silver_convoy')} silver."`,
         choices: (s) => summonsChoices(s),
       },
     },

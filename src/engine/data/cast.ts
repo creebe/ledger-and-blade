@@ -423,7 +423,7 @@ export const CAST_STORY: EventDef[] = [
     text: (s) =>
       'A note signed "I. H." asks you to meet at the Copper Kettle.\n\n' +
       'Isbet Hobb is waiting at the back with two cups of small beer.\n\n' +
-      '"There are about thirty river jobs a season," she says. "Mostly escorts and collections. My mother wants all thirty. I would settle for eighteen, and you would have the other twelve."' +
+      '"There are about thirty jobs a season that both our firms go after," she says. "Mostly escorts and collections. My mother wants all thirty. I would settle for eighteen, and you would have the other twelve."' +
       (s.flags.hobbs_share ? '\n\n"I know you already pay us a quarter. This is a separate arrangement, between you and me."' : ''),
     choices: () => [{ label: 'Does your mother know you are here?', effects: {}, next: 'mother', resultText: '' }, ...isbetChoices()],
     nodes: {

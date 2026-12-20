@@ -498,7 +498,7 @@ describe('act2-3: ARC §7.1 — every route reaches its answer through the scene
     choose('answer_vote', brune, 'Ask Sister Brune to speak.');
     expect(winner(brune)).toBe('tax');
     const vorn = make(['vorn_slip', 'vorn_refused']);
-    choose('answer_vote', vorn, 'Read what Vorn told us into the record.');
+    choose('answer_vote', vorn, "Read the bank's plan for the next treaty into the record.");
     expect(winner(vorn)).toBe('tax');
     // paying the aldermen can't move a lender Coster promised to the bank
     expect(labels('answer_vote', closed)).not.toContain("Pay the lender's aldermen.");
@@ -543,12 +543,12 @@ describe('act2-3: 44 The Crown\'s Answer, the braid\'s moves', () => {
   it("reading Vorn's words is the payoff of deciding later; it needs the slip and no silence or exposure", () => {
     const s = vote(['vorn_slip', 'vorn_refused'], 'debase');
     const o = s.factions.ostranders.standing;
-    choose('answer_vote', s, 'Read what Vorn told us into the record.');
+    choose('answer_vote', s, "Read the bank's plan for the next treaty into the record.");
     expect(answerVote(s, 'ostranders')).toBe('abstain');
     expect(s.factions.ostranders.standing).toBe(o - 10);
     expect(s.npcs.vorn.attitude).toBe(-30);
     expect(winner(s)).toBe('debase'); // T3 against L2 on selling and LT2 on stopping payment
-    for (const f of ['vorn_silence', 'treaty_exposed'] as const) expect(labels('answer_vote', vote(['vorn_slip', f], 'debase'))).not.toContain('Read what Vorn told us into the record.');
+    for (const f of ['vorn_silence', 'treaty_exposed'] as const) expect(labels('answer_vote', vote(['vorn_slip', f], 'debase'))).not.toContain("Read the bank's plan for the next treaty into the record.");
   });
 
   it('paying the aldermen moves the lender for 300 silver, except to thinner pennies', () => {
@@ -561,7 +561,7 @@ describe('act2-3: 44 The Crown\'s Answer, the braid\'s moves', () => {
 
   it('without a declared answer the guild can only stop seats voting; "Let the vote stand" is always there', () => {
     const s = vote(['dagny_friend', 'salts_delivered', 'vorn_slip'], undefined);
-    expect(labels('answer_vote', s)).toEqual(['Ask Sister Brune to speak.', 'Read what Vorn told us into the record.', 'Let the vote stand.']);
+    expect(labels('answer_vote', s)).toEqual(['Ask Sister Brune to speak.', "Read the bank's plan for the next treaty into the record.", 'Let the vote stand.']);
     expect(labels('answer_vote', vote([]))).toEqual(['Let the vote stand.']);
   });
 

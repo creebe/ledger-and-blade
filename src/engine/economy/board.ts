@@ -13,6 +13,23 @@ import { MONSTERS, SITES } from '../expeditions/data/content';
 import { bossBeaten, bossBusy } from '../expeditions/bosses';
 
 /** Where a posting sends the squad: the template's own say, else its region at a length for its threat. */
+/** What a template pays at a threat, for a patron and region, before the board's ±10% spread. */
+export function contractPay(state: GameState, t: ContractTemplate, threat: number, patron: FactionId, regionId: string, spread = 1): number {
+  const standing = state.factions[patron].standing;
+  const favor = standing >= 25 ? 1.15 : standing <= -15 ? 0.85 : 1;
+  // pay covers time on the road: each road week, out and back, pays ROAD_WEEK_PAY
+  const travelBonus = (REGIONS[regionId]?.travel ?? 0) * 2 * ROAD_WEEK_PAY;
+  // decrees in force change what some work pays
+  const decreeMult = activeMods(state).reduce((p, m) => p * (m.rewardPatron?.[patron] ?? 1), 1) * (t.shady ? modProduct(state, 'shadyReward') : 1);
+  return Math.round((((t.baseReward + t.perThreat * threat) * REWARD_SCALE + travelBonus) * favor * decreeMult * spread) / 5) * 5;
+}
+
+/** The fixed pay of a story contract as it would be posted now, for dialogue that quotes it. */
+export function storyPay(state: GameState, templateId: string): number {
+  const t = TEMPLATE_BY_ID[templateId];
+  return contractPay(state, t, t.threat[0], t.patrons[0], t.regions[0]);
+}
+
 export function expeditionFor(t: ContractTemplate, regionId: string, threat: number): ContractExpedition {
   const site = (t.expedition?.site ?? (REGIONS[regionId] ? regionId : 'varrow')) as SiteId;
   const travel = REGIONS[regionId]?.travel ?? 0;
@@ -84,13 +101,9 @@ export function generateContract(state: GameState, template?: ContractTemplate):
     const candidates = shuffle(state, [...(pool.length ? pool : cands)]);
     return { candidates, trueTag: pick(state, candidates), revealed: false };
   });
-  const standing = state.factions[patron].standing;
-  const favor = standing >= 25 ? 1.15 : standing <= -15 ? 0.85 : 1;
-  // pay covers time on the road: each road week, out and back, pays ROAD_WEEK_PAY
-  const travelBonus = region.travel * 2 * ROAD_WEEK_PAY;
-  // decrees in force change what some work pays
-  const decreeMult = (activeMods(state).reduce((p, m) => p * (m.rewardPatron?.[patron] ?? 1), 1)) * (t.shady ? modProduct(state, 'shadyReward') : 1);
-  const reward = Math.round(((t.baseReward + t.perThreat * threat) * REWARD_SCALE + travelBonus) * favor * decreeMult * (0.9 + nextFloat(state) * 0.2) / 5) * 5;
+  // story contracts pay a fixed sum, so a character can quote it (storyPay); the draw is still made
+  const spread = 0.9 + nextFloat(state) * 0.2;
+  const reward = contractPay(state, t, threat, patron, regionId, t.story ? 1 : spread);
   const onSuccess = JSON.parse(JSON.stringify(t.onSuccess));
   if (t.shady && onSuccess.heat) onSuccess.heat = Math.round(onSuccess.heat * modProduct(state, 'shadyHeat'));
   const materials: Partial<Record<MaterialId, number>> = {};
@@ -127,7 +140,7 @@ export function generateContract(state: GameState, template?: ContractTemplate):
 function pickContester(state: GameState, t: ContractTemplate): RivalId | undefined {
   const approaches = new Set(t.phases.flatMap((p) => p.approaches));
   const taste: Record<RivalId, number> = {
-    // Isbet's private arrangement keeps her firm off the river work, while she lives (Wren keeps to it after taking over)
+    // Isbet's private arrangement keeps her firm off most of the guild's contracts, while she lives (Wren keeps to it after taking over)
     hobbs: (t.type === 'Collection' || t.type === 'Escort' || t.patrons.includes('ostranders') ? 3 : 1) * (state.flags.isbet_pact && state.npcs.isbet?.status !== 'dead' ? 0.35 : 1),
     ninth: approaches.has('assault') ? (t.type === 'Hunt' || t.type === 'Escort' ? 3 : 1.5) : 0.3,
     assay: approaches.has('arcana') || t.materials?.some((m) => m.id === 'reagents') ? 2.5 : 0,
