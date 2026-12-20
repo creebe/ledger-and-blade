@@ -554,7 +554,7 @@ Lord Treasurer Fenn, the Treasury. The act's spine: the guild license, the commi
 
 > This morning the Treasury, the Crown office that runs the realm's money, gave your guild its license. From today, Ledger & Blade can take paid work anywhere in the realm.
 >
-> The guild owes {loans[0].principal ?? 800} silver to the lender, a group of merchants who lent you the money for the hall. [DEPENDS ON start.backer ?? 'merchant'] veterans: Four old soldiers paid for the license out of their back pay. [OR] merchant: One of those merchants, a wool merchant, paid for the license. [OR] coop: The porters and small traders of the Lower Town paid for the license. [OR] college: Two Arcanists paid for the license. The college of magic had expelled them after a fire. [END]
+> The guild owes {Math.ceil(loans[0].principal ?? 800)} silver to the lender, a group of merchants who lent you the money for the hall. [DEPENDS ON start.backer ?? 'merchant'] veterans: Four old soldiers paid for the license out of their back pay. [OR] merchant: One of those merchants, a wool merchant, paid for the license. [OR] coop: The porters and small traders of the Lower Town paid for the license. [OR] college: Two Arcanists paid for the license. The college of magic had expelled them after a fire. [END]
 >
 > Jory Abbot, the clerk who keeps the hall's books, offers to show you round.
 
@@ -578,7 +578,7 @@ Lord Treasurer Fenn, the Treasury. The act's spine: the guild license, the commi
 
 **Node `loan`**, Jory Abbot
 
-> The ledger sits on the strongbox under the stairs. "We owe the lender {l.principal ?? 800} silver," Jory says. "The first payment is {l.paymentDue ?? 48} silver, in week {l.dueWeek ?? 6}, then one every four weeks after that."
+> The ledger sits on the strongbox under the stairs. "We owe the lender {Math.ceil(l.principal ?? 800)} silver," Jory says. "The first payment is {l.paymentDue ?? 48} silver, in week {l.dueWeek ?? 6}, then one every four weeks after that."
 >
 > "Miss three payments and the lender takes the hall. I've seen it done."
 >
@@ -888,7 +888,7 @@ _Speaker: Lord Treasurer Aubrey Fenn_
 
 ### The Last Tapestry
 
-`fenn_tapestry` · Story beat 15 · data/cast.ts:487
+`fenn_tapestry` · Story beat 15 · data/cast.ts:490
 
 **When:** Weeks 15–20; after The Crown's Payment Day (`quarter_day`); needs alive: Lord Treasurer Aubrey Fenn; 45% a week inside the window.
 
@@ -970,7 +970,7 @@ _Speaker: Lord Treasurer Fenn_
 
 ### A Letter from Fenn
 
-`fenn_letter` · Follow-up · data/cast.ts:760
+`fenn_letter` · Follow-up · data/cast.ts:763
 
 **When:** when scene bread_riot has happened and scene silver_summons has happened; needs alive: Lord Treasurer Aubrey Fenn; random draw, weight 2; fires once.
 
@@ -1097,7 +1097,7 @@ _Same choices as node `pitch` (one shared menu)._
 
 ### Vorn Asks About the Silver
 
-`vorn_board` · Story beat 10 · data/cast.ts:312
+`vorn_board` · Story beat 10 · data/cast.ts:315
 
 **When:** Weeks 8–14; after A Visitor from Ostrander's (`ostrander_agent`), Summoned to the Treasury (`silver_summons`); when silver_accepted and board.some((c) => c.templateId is 'silver_convoy'); needs alive: Factor Maelis Vorn; 90% a week inside the window.
 
@@ -1159,7 +1159,7 @@ Alderman Piet Coster. The guild's lender, the short weights at Hesketh's and Cos
 
 ### The Man with the Scales
 
-`coster_interest` · Story beat 3 · data/cast.ts:187
+`coster_interest` · Story beat 3 · data/cast.ts:188
 
 **When:** Weeks 3–5; needs alive: Alderman Piet Coster; 50% a week inside the window.
 
@@ -1167,9 +1167,11 @@ _Speaker: Alderman Piet Coster_
 
 > Alderman Piet Coster, one of the merchants who run the lender, arrives with a clerk and a small brass balance.
 >
-> "Your first payment on the note falls due in week six: {loans[0].paymentDue ?? 48} silver exactly."
+> [IF loans[0] and (loans[0].paidAhead ?? 0) > 0] "Your first payment on the note falls due in week six. You've already paid {Math.floor(loans[0].paidAhead ?? 0)} silver early, so {loanStillDue(loans[0])} silver is still due."
 >
-> "I also have a small job, if you want it."
+>  [ELSE] "Your first payment on the note falls due in week six: {loans[0] ? loanStillDue(loans[0]) : 48} silver exactly."
+>
+>  [END]"I also have a small job, if you want it."
 
 - **What's the job?** · `coster_interest/root/c1`
   → goes to node `job`
@@ -1238,7 +1240,7 @@ _Speaker: Alderman Piet Coster_
 
 ### Coster Takes It Personally
 
-`coster_bank` · Follow-up · data/cast.ts:621
+`coster_bank` · Follow-up · data/cast.ts:624
 
 **When:** when bank_paid_loan and not coster_squeezed; needs alive: Alderman Piet Coster; random draw, weight 2; fires once.
 
@@ -1257,7 +1259,7 @@ _Speaker: Alderman Coster_
 
 ### Coster's Page
 
-`coster_page` · Follow-up · data/cast.ts:687
+`coster_page` · Follow-up · data/cast.ts:690
 
 **When:** when coster_ledger and not coster_exposed; needs alive: Alderman Piet Coster; random draw, weight 2; fires once.
 
@@ -1327,7 +1329,7 @@ _Speaker: Marta Hobb_
 
 ### The Copper Kettle
 
-`isbet_kettle` · Story beat 12 · data/cast.ts:414
+`isbet_kettle` · Story beat 12 · data/cast.ts:417
 
 **When:** Weeks 12–16; after Hobb & Daughters (`hobbs_arrive`); needs alive: Marta Hobb, Isbet Hobb; 45% a week inside the window.
 
@@ -1374,7 +1376,7 @@ _Speaker: Isbet Hobb_
 
 ### A Cake from Hobb & Daughters
 
-`marta_cake` · Follow-up · data/cast.ts:560
+`marta_cake` · Follow-up · data/cast.ts:563
 
 **When:** when scene hobbs_arrive has happened and (hobbs stage ?? 0) < 2; picks a member where m.level >= 3 and m.status is not 'mission'; needs alive: Marta Hobb; random draw, weight 2; fires once.
 
@@ -1396,7 +1398,7 @@ _Speaker: Isbet Hobb_
 
 ### Isbet Checks the Books
 
-`hobbs_audit` · Follow-up · data/cast.ts:596
+`hobbs_audit` · Follow-up · data/cast.ts:599
 
 **When:** when hobbs_share and week >= 14 and (marta status is 'alive' or hobbs_isbet); needs alive: Isbet Hobb; random draw, weight 2; fires once.
 
@@ -1478,7 +1480,7 @@ Dagny Fell, Porters' Fraternity. The bread riot, the dock tips and Dagny's broth
 
 ### Dagny Asks
 
-`dagny_brother` · Story beat 11 · data/cast.ts:356
+`dagny_brother` · Story beat 11 · data/cast.ts:359
 
 **When:** Weeks 11–15; after Bread and Stones (`bread_riot`); needs alive: Dagny Fell; 50% a week inside the window.
 
@@ -1558,7 +1560,7 @@ Wenna Pask. The low-tide market round the toll chain and the river strongbox.
 
 ### Under the Chain
 
-`pask_chain` · Story beat 7 · data/cast.ts:223
+`pask_chain` · Story beat 7 · data/cast.ts:226
 
 **When:** Weeks 6–10; needs alive: Wenna Pask; 45% a week inside the window.
 
@@ -1627,7 +1629,7 @@ _Same choices as node `why` (one shared menu)._
 
 ### What Came Up in the Strongbox
 
-`pask_strongbox` · Follow-up · data/cast.ts:650
+`pask_strongbox` · Follow-up · data/cast.ts:653
 
 **When:** when met_mudlarks and not pask_reported and week >= 13; needs alive: Wenna Pask, Alderman Piet Coster; random draw, weight 2; fires once.
 
@@ -1660,7 +1662,7 @@ Sister Agathe Brune. Fever salts from the Saltfens and the bank's donation.
 
 ### Fever Salts
 
-`brune_salts` · Story beat 8 · data/cast.ts:263
+`brune_salts` · Story beat 8 · data/cast.ts:266
 
 **When:** Weeks 8–11; needs alive: Sister Agathe Brune; 45% a week inside the window.
 
@@ -1737,7 +1739,7 @@ _Same choices as the opening (one shared menu)._
 
 ### The Bank's Gift
 
-`brune_donation` · Follow-up · data/cast.ts:720
+`brune_donation` · Follow-up · data/cast.ts:723
 
 **When:** when met_oda and ostranders_open and week >= 16; needs alive: Sister Agathe Brune; random draw, weight 2; fires once.
 
@@ -1764,7 +1766,7 @@ Captain Rufus Mayne. The disbanded regiment, recruiting from your roster.
 
 ### An Offer for Your Best
 
-`mayne_offer` · Story beat 9 · data/cast.ts:286
+`mayne_offer` · Story beat 9 · data/cast.ts:289
 
 **When:** Weeks 10–14; picks a member where m.status is 'idle' and (FIGHTERS.includes(m.profession) or m.level >= 2); needs alive: Captain Rufus Mayne; 45% a week inside the window.
 
@@ -1813,7 +1815,7 @@ Master Assayer Corwin Plaice. Licensing the guild's magic.
 
 ### Clause Eleven
 
-`plaice_inspection` · Story beat 14 · data/cast.ts:437
+`plaice_inspection` · Story beat 14 · data/cast.ts:440
 
 **When:** Weeks 12–18; needs alive: Master Assayer Corwin Plaice; 40% a week inside the window.
 
@@ -1868,7 +1870,7 @@ Lady Honora Aske. The family silver, before the bank's assessors arrive.
 
 ### The Family Silver
 
-`aske_plate` · Story beat 16 · data/cast.ts:528
+`aske_plate` · Story beat 16 · data/cast.ts:531
 
 **When:** Weeks 17–22; after The Crown's Payment Day (`quarter_day`); needs alive: Lady Honora Aske; 45% a week inside the window.
 
@@ -3658,7 +3660,7 @@ _Speaker: Your member_
 
 ### A Page in the Roll
 
-`jory_page` · Follow-up · data/cast.ts:781
+`jory_page` · Follow-up · data/cast.ts:784
 
 **When:** when members.some((m) => m.status is 'dead'); needs alive: Jory Abbot; random draw, weight 2; fires once.
 
@@ -3682,7 +3684,7 @@ _Speaker: Jory Abbot_
 
 ### A Name in the Streets
 
-`legend_named` · Queued scene · data/cast.ts:851
+`legend_named` · Queued scene · data/cast.ts:854
 
 _Speaker: Jory Abbot_
 
@@ -3779,7 +3781,7 @@ No fixed character. Random world events that can fire any week.
 
 ### The Ninth's Colors
 
-`ninth_colours` · Queued scene · data/cast.ts:821
+`ninth_colours` · Queued scene · data/cast.ts:824
 
 **When:** needs alive: Captain Rufus Mayne.
 

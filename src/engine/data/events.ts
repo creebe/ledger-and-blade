@@ -104,7 +104,7 @@ const CORE_STORY: EventDef[] = [
     title: 'A Guild License and a Debt',
     text: (s) =>
       `This morning the Treasury, the Crown office that runs the realm's money, gave your guild its license. From today, Ledger & Blade can take paid work anywhere in the realm.\n\n` +
-      `The guild owes ${s.loans[0]?.principal ?? 800} silver to the lender, a group of merchants who lent you the money for the hall. ${BACKER_LINE[s.start?.backer ?? 'merchant']}\n\n` +
+      `The guild owes ${Math.ceil(s.loans[0]?.principal ?? 800)} silver to the lender, a group of merchants who lent you the money for the hall. ${BACKER_LINE[s.start?.backer ?? 'merchant']}\n\n` +
       'Jory Abbot, the clerk who keeps the hall\'s books, offers to show you round.',
     choices: [
       { label: 'Let Jory show you round', effects: {}, next: 'people', resultText: '' },
@@ -133,7 +133,7 @@ const CORE_STORY: EventDef[] = [
         text: (s) => {
           const l = s.loans[0];
           return (
-            `The ledger sits on the strongbox under the stairs. "We owe the lender ${l?.principal ?? 800} silver," Jory says. "The first payment is ${l?.paymentDue ?? 48} silver, in week ${l?.dueWeek ?? 6}, then one every four weeks after that."\n\n` +
+            `The ledger sits on the strongbox under the stairs. "We owe the lender ${Math.ceil(l?.principal ?? 800)} silver," Jory says. "The first payment is ${l?.paymentDue ?? 48} silver, in week ${l?.dueWeek ?? 6}, then one every four weeks after that."\n\n` +
             '"Miss three payments and the lender takes the hall. I\'ve seen it done."\n\n' +
             'Paying early cuts the interest, and the lender counts it toward the next payment.'
           );

@@ -1,6 +1,7 @@
 // The wider cast of Act I: a face for every faction and rival, and follow-ups
 // that react to what the guild did earlier. See docs/STORY.md, sections 4 and 5.
 import { ANSWER_VOTE } from './act2-council';
+import { loanStillDue } from '../core/util';
 import type { EventChoice, GameState, Member } from '../core/types';
 
 /** Met Dagny already. A save from before v0.19.4 has dagny_contact or dagny_friend but no met_dagny. */
@@ -194,7 +195,9 @@ export const CAST_STORY: EventDef[] = [
     speaker: 'Alderman Piet Coster',
     text: (s) =>
       'Alderman Piet Coster, one of the merchants who run the lender, arrives with a clerk and a small brass balance.\n\n' +
-      `"Your first payment on the note falls due in week six: ${s.loans[0]?.paymentDue ?? 48} silver exactly."\n\n` +
+      (s.loans[0] && (s.loans[0].paidAhead ?? 0) > 0
+        ? `"Your first payment on the note falls due in week six. You've already paid ${Math.floor(s.loans[0].paidAhead ?? 0)} silver early, so ${loanStillDue(s.loans[0])} silver is still due."\n\n`
+        : `"Your first payment on the note falls due in week six: ${s.loans[0] ? loanStillDue(s.loans[0]) : 48} silver exactly."\n\n`) +
       '"I also have a small job, if you want it."',
     choices: [
       { label: "What's the job?", effects: {}, next: 'job', resultText: '' },

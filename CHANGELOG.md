@@ -2,10 +2,16 @@
 
 Newest first. Each entry says what changed for a player, why (quoting the owner's feedback where it came from playtesting), and what was and wasn't checked. The live site is https://creebe.github.io/ledger-and-blade/ and is only republished on the owner's word; each entry notes whether it is live.
 
+## v0.22.3 (2026-12-20): Two loan fixes
+- **Coster quotes what's still due.** If you've paid some of the first payment early, he says how much you paid and how much is still due, not the full payment.
+- **The amount owed is a whole number** in the opening scene and Jory's tour. The owner's notes had shown "772.7257500000001 owed". The Hall, the repay confirmation, the start screen and the playtest notes already rounded it.
+- **Checked:** `npm run check` (342 tests, 3 new in `tests/loan-fixes.test.ts`), the build and the sim (careful 73%).
+- **Live** (deployed on the owner's word, 2026-12-20).
+
 ## v0.22.2 (2026-12-20): The Crown's debt includes interest
 - The prologue now says the Crown repays "four million silver, interest included, over fifty years". The owner asked whether the story supports twenty-eight years left after note 26: it does (20,000 a quarter × 200 quarters = four million). Saying "interest included" gives the bank a reason to lend. The Crown's debt runs on a fixed treaty schedule and can't be paid early. The guild's own loan is separate and charges weekly interest, so paying it early still saves money.
 - **Checked:** `npm run check` (339 tests). Text only.
-- **Not live.**
+- **Live** (deployed with v0.22.3 on the owner's word, 2026-12-20).
 
 ## v0.22.1 (2026-12-20): Playtest fixes 3
 
@@ -131,7 +137,7 @@ These are listed in docs/handover/act2-5.md:
 - Orme's wool convoy.
 
 ## v0.21.3 (2026-12-19): The Answer
-**v0.21.3: Act II, part C: what each answer to the bank costs.** *Not live.*
+**v0.21.3: Act II, part C: what each answer to the bank costs.** *Live with v0.22.3.*
 
 - **What changed for a player.** After the vote, two scenes in weeks 74–92 follow from whichever answer passed.
   - **If the Council sold:**
@@ -171,7 +177,7 @@ These are listed in docs/handover/act2-5.md:
   - Act II's close (act2-5) and Act III aren't built. The bank's retainer, the chain house and the guild's other choices here are paid off there, so act2-4 shouldn't be deployed alone.
 
 ## v0.21.2 (2026-12-17): The Council
-**v0.21.2: Act II, part B: the Council votes on the Crown's Answer.** *Not live.*
+**v0.21.2: Act II, part B: the Council votes on the Crown's Answer.** *Live with v0.22.3.*
 
 - **What changed for a player.** Five new scenes run in weeks 50–72 and end in the vote.
   - **The Fourteen split.** Lady Aske wants the noble families to buy back the bank's two Council seats. Lord Simon Ferrers, who leads the families who would rather pay the bank than lose their land, wants the money paid to the bank instead. If the guild saved Aske's silver, carrying it is free; otherwise the guild puts in 300 silver. A new story job carries the money, and the seats pass to the Fourteen if it gets through. A guild that betrayed Aske meets Lord Ferrers instead.
@@ -196,7 +202,7 @@ These are listed in docs/handover/act2-5.md:
   - The answers' own scenes (act2-4) and the act's close (act2-5) aren't built, so the vote's result can't be played through further yet.
 
 ## v0.21.1 (2026-12-16): The Crown's numbers
-**v0.21.1: Act II begins: the Crown's numbers.** *Not live.*
+**v0.21.1: Act II begins: the Crown's numbers.** *Live with v0.22.3.*
 
 - **What changed for a player.** The story no longer ends at *Half a Year*. Seven new scenes run in weeks 30–56.
   - **Lord Treasurer Fenn** comes to the hall. The Crown can't make next year's payments, and the Council will vote next summer on how it answers the bank. That vote is the Crown's Answer, with four options. He asks the guild to count the Crown's bonded stores at night (a new story job). Done well, the count makes Fenn trust the guild more.
@@ -254,7 +260,7 @@ The first piece of Act II (`docs/design/ARC.md`). It adds the systems Act II's s
   - Screenshots at 360 and 390 px in both themes: `docs/previews/v0.21.0/`.
 - **Not checked:** a real phone. A bot that lobbies; the bots never lobby, so the sims always see the sale.
 - Main re-ran `npm run check` (178 tests), the build, the sim and `npm run sim:arc` (careful: year 1 69.3%, year 2 88.5%, year 3 96.7%, year 4 95.5%).
-- **Not live.**
+- **Live** (deployed with v0.22.3 on the owner's word, 2026-12-20).
 
 ## v0.20.4 (2026-12-15): Story-path audit fixes
 The first story-path audit (v0.19.1) left 55 findings open. This fixes them or records why not (`docs/reports/path-audit-after-fixes.md`).
@@ -280,7 +286,7 @@ The first story-path audit (v0.19.1) left 55 findings open. This fixes them or r
   - The fingerprint (text blanked) changes because scene gates and timing changed; each change is listed in the hand-over.
 - **Not checked:** a phone, the playthroughs, and the door-scene card in a browser.
 - Main re-ran `npm run check` (133 tests), the build and the sim on the PR head.
-- **Not live.**
+- **Live** (deployed with v0.22.3 on the owner's word, 2026-12-20).
 
 ## v0.20.3 (2026-12-15): Odds at the door, "Call them back", a clearer verdict bar, and clean-up
 Built as v0.19.3 and merged after v0.20.2.
@@ -291,7 +297,7 @@ Built as v0.19.3 and merged after v0.20.2.
 - **For the team:** the style checker skips initials, numbers in words and lines marked as a character's voice; the sim names its bots (careful is caution 0.5); styles.css is split into 18 files by area.
 - **Why:** follow-ups from v0.16.0 (the odds left out door scenes; neighbouring tiers shared colors), and main's decision that new odds should lead to a real choice.
 - **Checked:** `npm run check` (125 tests with main merged; story checker clean, 0 banned terms) and the build. Sim unchanged (careful 74%). The fingerprint changes only through text. The split styles build byte-identical CSS. Engine, UI, writing and plain-words reviewers, and the story-path auditor (`docs/reports/path-audit-field.md`: 1 major fixed).
-- **Not live.**
+- **Live** (deployed with v0.22.3 on the owner's word, 2026-12-20).
 
 ## v0.20.2 (2026-12-15): The story shows up on expeditions
 Expedition logs used to read the same whatever happened in the story. Reacting to story facts was an owner item deferred earlier and now on the roadmap.
@@ -300,7 +306,7 @@ Expedition logs used to read the same whatever happened in the story. Reacting t
 - **Saves:** version 17. Trips already out get no story lines.
 - **Checked:** `npm run check` (112 tests with main merged; story checker clean, 0 banned terms) and the build; sim careful 74%. Engine, story, writing and plain-words reviewers, and the story-path auditor (`docs/reports/path-audit-dive-facts.md`). The auditor moved some lines behind scene conditions, so that Marta's share is no longer announced on the trip sent to kill her. Samples: `docs/playtest/dive-facts-samples.md`.
 - **Found, for later:** a rules bug where a raid on the Hobbs' own shipment still pays them their quarter share. It's a separate fix, because it changes outcomes.
-- **Not live.**
+- **Live** (deployed with v0.22.3 on the owner's word, 2026-12-20).
 
 ## v0.20.1 (2026-12-15): Pressure in years two to four
 A four-year sim (`npm run sim:arc`) showed that a guild that survives year one grows rich with nothing to spend on (median 7,870 silver at week 96, 12,527 at week 144), almost never dies afterwards, and the Debt clocks sit at 100 from week 72. Main asked for a balance pass before Act II.
@@ -310,7 +316,7 @@ A four-year sim (`npm run sim:arc`) showed that a guild that survives year one g
 - **Checked:** 1,000 games per bot. Careful bot: year 1 69.3%; year 2 90.9% (was 91.8%); year 3 96.8%; year 4 95.6%; median silver 3,781 at week 96 and 3,739 at week 144; clocks at week 72: 68 / 65 / 63 / 37, all inside ARC §8.3. Feud and war rates unchanged. `npm run check` (102 tests), build, writing, engine, UI, systems and balance reviewers. Door-scene foe scaling measured (equal to one threat point), not changed.
 - **Not checked:** a real phone. Year 3 stays above its target until Act III's blockade exists.
 - Main re-ran `npm run check` (105 tests), the build and the sim on the merged result.
-- **Not live.** The site stays at v0.19.1 until the owner has read the recap.
+- **Live** (deployed with v0.22.3 on the owner's word, 2026-12-20).
 
 ## v0.19.2 (2026-12-15): Two special reviewers, and the first full story audit
 The owner asked for "a special agent [to] review writing style to enforce plain terms and words we've already decided on" and another to "play through all combinations of our story choices and review if they are logical, consistent, interesting, worth a player's time and emotional investment".
@@ -319,7 +325,7 @@ The owner asked for "a special agent [to] review writing style to enforce plain 
 - **First audit of v0.19.1:** 14 threads, 63 scenes, 803 routes and 150 thread-end combinations. It found 86 problems (2 critical, 9 major, 55 minor, 20 notes); 31 are fixed here and 55 go to the audit-fixes workstream. Plain words made 38 fixes, mostly introducing a name the first time you meet it, and 9 British spellings were corrected ("Healing Draft", Coldharbor).
 - **Fixes in play:** two Hobb scenes can no longer fire after Marta is dead, and four backer payoff scenes now show all their choices in the story export.
 - **Checked:** `npm run check` (95 tests, 0 banned terms) and the build. With text blanked, the fingerprint matches v0.19.1. Main re-ran both checks and the sim (careful 74%).
-- **Not live.** The site stays at v0.19.1 until the owner has read the full recap.
+- **Live** (deployed with v0.22.3 on the owner's word, 2026-12-20). The site stays at v0.19.1 until the owner has read the full recap.
 
 ## v0.19.1 (2026-12-04): Gil Hendry
 - **The old soldiers' spokesman is now Gil Hendry** (was Hamo Prentice), the owner's pick from four proposed names.

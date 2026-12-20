@@ -5,6 +5,13 @@ What's next, what's open, and what to watch after each release. Main keeps this 
 ## Expeditions: progress
 Done: engine and Field UI (v0.13.0), story bible and export (v0.13.1), Act I payoffs (v0.13.2), six full sites (v0.14.0), feud and Legend balance (v0.14.1). Remaining items are under "Expeditions: still to do" below; the safe-short-trip income loop is still worth watching in the economy workstream.
 
+## To watch from v0.22.3 (live since 2026-12-20)
+- Everything from v0.19.2 to v0.22.3 is now live: the plain-words and path tools, the years-2–4 balance, story lines on trips, odds at the door with "Call them back", the audit fixes, all of Act II, the playtest notes 25–53 and the loan fixes.
+- Act II is new to players. Ask the owner for playtest notes from a game played into year two.
+- Saves: version 21. Older saves upgrade through each migration step.
+- Contract pay changed in v0.22.1 (a road week pays 40; REWARD_SCALE 1.55). Watch whether early income feels right.
+- War by week 144 is about 17–18% (target 20% or less). Legends are about 6 per survivor by week 192; Act III or IV has to address that.
+
 ## To watch from v0.19.0 (live since 2026-12-04)
 - Do the backer threads feel like part of the story, and are their choices clear? Ask the owner for notes from a new game with each backer.
 - In Arcanist games, year-one feuds with the Assay Office rose from 30% to 44%. Watch that this doesn't feel unfair.
@@ -85,10 +92,6 @@ Done: engine and Field UI (v0.13.0), story bible and export (v0.13.1), Act I pay
 - Remaining scenes for the cast (Act II and III threads in `docs/CAST-PROPOSAL.md`).
 - Whether Saint Oda's, the Fourteen and the Mudlarks get Council seats (an Act II question).
 - The end-game: Acts III and IV, endings, and what happens after.
-
-## Next fixes
-- Coster quotes the full payment after an early repayment; he should quote what is still due (found in playtest-fixes-3).
-- Check every place that shows the amount owed is rounded (the owner's notes showed "772.7257500000001").
 
 ## Housekeeping
 - Engine clean-up for the final audit: `withdrawAtDoor` (`expeditions/run.ts`), the `withdraw` mission effect and the Withdrawn tier can no longer be reached, since every door scene now offers "Call them back" instead (v0.19.3). Remove them, or keep them with a reason.
