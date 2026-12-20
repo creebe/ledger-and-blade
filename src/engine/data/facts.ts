@@ -9,7 +9,7 @@ export const FACTS = {
   vorn_q_people: 'Asked Vorn what happens to the people the bank collects from.',
   vorn_q_hobbs: 'Asked Vorn why the bank does not just use Hobb & Daughters.',
   vorn_q_want: 'Asked Vorn what the bank really wants, and learned nothing.',
-  vorn_slip: 'Vorn let slip that the bank wants to draft the next treaty.',
+  vorn_slip: "Saw the bank's draft of the next treaty in Vorn's papers.",
   hobbs_share: 'Sold Marta Hobb a quarter share of contract income.',
   dagny_contact: 'Dagny Fell feeds the guild dock gossip.',
   dagny_friend: 'Dagny Fell respects the guild for feeding the Lower Town for nothing.',

@@ -84,7 +84,7 @@ const vornQuestions = (s: GameState): EventChoice[] =>
     !s.flags.vorn_q_want &&
       !s.flags.vorn_slip && {
       label: 'What does the bank really want from Varrow?',
-      detail: 'Guile check: read between her lines',
+      detail: 'Guile check: see what she is keeping back',
       check: { approach: 'guile', difficulty: 14 },
       effects: { flag: 'vorn_slip' },
       failEffects: { flag: 'vorn_q_want' },
@@ -156,7 +156,7 @@ const CORE_STORY: EventDef[] = [
         choices: (s) => [
           {
             label: 'Arm the guild',
-            detail: "A Mail Hauberk (protection 4; your people's own armor gives 1 or 2) and 2 Fire Oils (each gives one member a fire weapon for one trip, strong against trolls and swarms). Worth 91 silver in the shop. No extra weekly cost.",
+            detail: "Another Mail Hauberk (protection 4, like your Vanguard's, against 1 or 2 for your other people's armor) and 2 Fire Oils (each gives one member a fire weapon for one trip). Fire is strong against trolls and swarms. Shop value 91 silver. No weekly cost.",
             effects: { flag: 'start_arms' },
             resultText: 'You buy a mail hauberk and two flasks of fire oil.',
           },
@@ -164,19 +164,19 @@ const CORE_STORY: EventDef[] = [
           s.start?.backer === 'college'
             ? {
                 label: 'Hire a second Arcanist',
-                detail: `Another college-trained Arcanist joins with no sign-on fee. Arcanists are the best at Arcana, the fire and frost spells. Their wage of ${PROFESSIONS.arcanist.wage} silver a week or more is added to your bills from week 1.`,
+                detail: `Another college-trained Arcanist joins with no sign-on fee. Arcanists are trained in Arcana, which is spellwork. Their wage is at least ${PROFESSIONS.arcanist.wage} silver a week, paid from week 1.`,
                 effects: { freeRecruit: true },
                 resultText: 'Word gets round the college that one of its own is hiring. A second Arcanist turns up the next morning with a sack of books.',
               }
             : {
                 label: 'Hire an Arcanist',
-                detail: `A college-trained Arcanist joins with no sign-on fee. Arcanists are the best at Arcana, the fire and frost spells. Their wage of ${PROFESSIONS.arcanist.wage} silver a week or more is added to your bills from week 1.`,
+                detail: `A college-trained Arcanist joins with no sign-on fee. Arcanists are trained in Arcana, which is spellwork. Their wage is at least ${PROFESSIONS.arcanist.wage} silver a week, paid from week 1.`,
                 effects: { freeRecruit: true },
                 resultText: 'A young Arcanist from the college signs on for the work and the wage.',
               },
           {
             label: 'Keep the coin',
-            detail: ((wages: number) => `+80 silver now. Your people's wages are ${wages} silver a week, so this pays ${wages > 80 ? 'part of one week' : `${Math.floor(80 / wages)} full week${Math.floor(80 / wages) === 1 ? '' : 's'}`} of wages while the guild finds work.`)(s.members.filter((m) => m.status !== 'dead' && m.status !== 'left').reduce((n, m) => n + m.wage, 0)),
+            detail: ((wages: number) => `+80 silver now. Your people's wages are ${wages} silver a week, so this pays ${wages > 80 ? 'part of one week' : `${Math.floor(80 / wages)} full week${Math.floor(80 / wages) === 1 ? '' : 's'}`} of wages.`)(s.members.filter((m) => m.status !== 'dead' && m.status !== 'left').reduce((n, m) => n + m.wage, 0)),
             effects: { crowns: 80 },
             resultText: 'You put the eighty silver in the strongbox under the stairs.',
           },
@@ -232,7 +232,7 @@ const CORE_STORY: EventDef[] = [
           '"To get paid."\n\n' +
           'You wait a moment expecting her to elaborate, but that\'s all she has to say.\n\n' + // the owner's wording (playtest note 49)
           // the Guile check's result: vorn_slip says the guild learned this, so the node must say it
-          'Her papers are open on the table. One page is a draft of the next treaty, in the bank\'s hand.',
+          'Her papers are open on the table. One page is the bank\'s own draft of a new treaty, for the day the Crown misses a payment.',
         choices: vornQuestions,
       },
       want_fail: {
@@ -412,7 +412,7 @@ const CORE_STORY: EventDef[] = [
     speaker: 'Lord Treasurer Aubrey Fenn',
     text:
       'Lord Treasurer Aubrey Fenn sees you in a cold and bare office.\n\n' +
-      '"The Crown\'s payment day is coming, and for once we have it: three wagons of silver, most of what\'s left of the Crown plate. I\'m sorry to ask, but I need someone to see it safely to Port Anselm and the bank\'s ships."',
+      '"The Crown\'s payment day is coming, and for once we have it: three wagons of silver, most of the silver dishes and candlesticks the palaces have left. I\'m sorry to ask, but I need someone to see it safely to Port Anselm and the bank\'s ships."',
     choices: (s) => summonsChoices(s),
     nodes: {
       route: {
@@ -424,7 +424,7 @@ const CORE_STORY: EventDef[] = [
       stakes: {
         speaker: 'Lord Treasurer Fenn',
         text:
-          'You tell him what Vorn said about the bank writing the next treaty.\n\n' +
+          'You tell him about the bank\'s draft of the next treaty that you saw in Vorn\'s papers.\n\n' +
           '"That explains a few things," Fenn says. "Thank you. I won\'t forget that."',
         choices: (s) => summonsChoices(s),
       },
@@ -554,8 +554,8 @@ function summonsChoices(s: GameState): EventChoice[] {
     !s.flags.fenn_route && { label: '"Who knows the route?"', effects: { flag: 'fenn_route' }, next: 'route', resultText: '' },
     !!s.flags.vorn_slip &&
       !s.flags.fenn_stakes && {
-        label: 'Tell him what Vorn let slip about the next treaty',
-        detail: 'Treasury +4, Influence +2',
+        label: "Tell him about the bank's draft of the next treaty",
+        detail: 'Treasury +4, Influence +2, Fenn +15',
         effects: { flag: 'fenn_stakes', standing: { exchequer: 4 }, influence: 2, npc: { id: 'fenn', attitude: 15 } },
         next: 'stakes',
         resultText: '',

@@ -175,7 +175,7 @@ export const CIRCUMSTANCES: Circumstance[] = [
     id: 'hobbs_hungry',
     group: 'rivals',
     title: 'Your rival starts strong',
-    text: 'Hobb & Daughters, a rival guild, won a big new client last year. They start with more renown and compete harder for your contracts.',
+    text: 'Hobb & Daughters, a rival guild, won a big new client last year. They start with more Renown and compete harder for your contracts.',
     apply: (s) => {
       s.rivals.hobbs.aggression = 0.6;
       s.rivals.hobbs.renown = 24;

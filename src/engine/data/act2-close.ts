@@ -354,7 +354,7 @@ const ACT2_END: EventDef = {
         s.flags.gallery_porters && "Dagny's porters filled the Council's gallery for the vote because the guild asked them to.",
         s.flags.brune_spoke && "Sister Brune told the Council that the lender charged the almshouse interest on last winter's firewood. The lender's aldermen left before the vote.",
         s.flags.aske_spoke && 'Lady Aske spoke for the families at the vote because the guild asked her to.',
-        s.flags.vorn_words_read && "The guild read into the record what Vorn said about the bank writing the next treaty, so the Council kept Ostrander's members out of the vote.",
+        s.flags.vorn_words_read && "The guild read the bank's plan for the next treaty into the record, so the Council kept Ostrander's members out of the vote.",
         s.flags.aldermen_paid && "The guild paid the lender's aldermen 300 silver for their votes.",
         (s.flags.advice_sell || s.flags.advice_tax || s.flags.advice_debase || s.flags.advice_default) && "Fenn voted the Treasury's seats as the guild advised.",
         s.flags.advice_none && "The guild gave Fenn no advice on the Treasury's vote.",

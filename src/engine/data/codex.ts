@@ -68,12 +68,12 @@ export const CODEX: CodexEntry[] = [
     title: 'The Treaty of Cassel',
     category: 'History',
     text: "The peace that ended the war made the realm repay what the winners had borrowed from Ostrander's. If the Crown misses an installment, the bank may take any Crown property it chooses, from river tolls to castles.",
-    source: (s) => (s.flags.vorn_slip || s.flags.vorn_q_people ? 'Factor Vorn told you.' : 'You learned it when the Crown missed a payment.'),
+    source: (s) => (s.flags.vorn_q_people ? 'Factor Vorn told you.' : s.flags.vorn_slip ? "You read it in Factor Vorn's papers." : 'You learned it when the Crown missed a payment.'),
     unlock: (s) => !!(s.flags.vorn_slip || s.flags.vorn_q_people || s.flags.silver_lost),
   },
   {
     id: 'crown_plate',
-    title: 'The Crown plate',
+    title: 'The royal silver',
     category: 'History',
     text: "The royal silverware. Most of it has already been melted down to pay the debt. What's left is the Crown's last way to make a payment before it defaults.",
     source: () => 'Lord Treasurer Fenn told you.',
@@ -264,7 +264,7 @@ export const CODEX: CodexEntry[] = [
   },
   {
     id: 'foe_warded',
-    title: 'Hedge-spells',
+    title: 'Protective Spells',
     category: 'Foes',
     text: 'Unlicensed spellwork scratched onto doors and armor. It turns blades aside, but storm weapons and spell breakers cut through it. Selling it is illegal, and the Assay Office is looking for the sellers.',
     source: () => 'Your people ran into it.',

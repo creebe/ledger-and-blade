@@ -441,10 +441,10 @@ const answerVoteChoices = (s: GameState): EventChoice[] => {
       resultText: 'Lady Aske speaks for the families. The Fourteen vote the way the guild asked.',
     },
     vornWordsUsable(s) && {
-      label: 'Read what Vorn told us into the record.',
+      label: "Read the bank's plan for the next treaty into the record.",
       detail: `Ostrander's −10, Vorn −30. The Council hears that the bank wants to write the next treaty. Ostrander's two seats don't vote. ${afterMove(s, 'ostranders', 'abstain')}`,
       effects: { standing: { ostranders: -10 }, answerMove: { holder: 'ostranders', to: 'abstain' }, flag: 'vorn_words_read', npc: { id: 'vorn', attitude: -30 } },
-      resultText: 'Jory reads Vorn\'s words from the guild\'s papers. The Council votes to keep Ostrander\'s members out of the vote on the Crown\'s debt. Vorn leaves the chamber.',
+      resultText: 'Jory reads the bank\'s plan for the next treaty from the guild\'s papers. The Council votes to keep Ostrander\'s members out of the vote on the Crown\'s debt. Vorn leaves the chamber.',
     },
     moves('weighhouse') && {
       label: "Pay the lender's aldermen.",
@@ -477,7 +477,7 @@ export const ANSWER_VOTE: EventDef = {
       s.flags.salts_delivered && s.npcs.brune?.status === 'alive' && "Sister Brune of Saint Oda's is in the gallery.",
       s.flags.seats_bought && s.npcs.aske?.status === 'alive' && "Lady Aske sits in one of the Fourteen's new seats.",
       seatsOf(s, 'ostranders') > 0 && "Factor Vorn sits behind Ostrander's two members.",
-      vornWordsUsable(s) && "Jory has brought the guild's papers, with what Vorn said about the next treaty.",
+      vornWordsUsable(s) && "Jory has brought the guild's papers on the bank's plan for the next treaty.",
     ].filter(Boolean) as string[];
     return lines(
       `The Council meets at the end of the week to vote on the Crown's Answer. Lobbying has closed.`,
