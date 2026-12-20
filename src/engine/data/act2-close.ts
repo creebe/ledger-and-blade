@@ -48,7 +48,7 @@ const sistersChoices = (s: GameState): EventChoice[] => {
   const cold = !!(s.flags.heir_none || s.flags.isbet_betrayed);
   if (heir === 'isbet') {
     const cost = cold ? ISBET_TRUCE_COST_COLD : ISBET_TRUCE_COST;
-    const pact = s.flags.isbet_pact ? ' Isbet keeps to the split of the river work.' : '';
+    const pact = s.flags.isbet_pact ? ' Isbet keeps to the split of the work.' : '';
     return [
       {
         label: 'Propose a truce for sixteen weeks.',
@@ -128,7 +128,7 @@ const HOBBS_SISTERS: EventDef = {
         s.flags.heir_none && '"You left it to me, so I chose Isbet."',
         asked ? '"Wren stays at the firm and works for her sister."' : '"My younger girl, Wren, stays at the firm and works for her sister."',
         '"The firm keeps collecting for Ostrander\'s," Isbet says. "The bank pays better than anyone else in Varrow."',
-        s.flags.isbet_pact && '"Our split of the river work stands."',
+        s.flags.isbet_pact && '"Our split of the work stands."',
         s.flags.hobbs_share && '"You still pay the firm a quarter of what you earn," Isbet says. "I\'ll keep checking the books."',
         s.flags.heir_none && '"You wouldn\'t tell my mother who should run the firm, so I owe you nothing. A truce costs more now."',
         s.flags.isbet_betrayed && !s.flags.heir_none && '"You told my mother about my offer on the river. If you want a truce now, it costs more."',
@@ -140,7 +140,7 @@ const HOBBS_SISTERS: EventDef = {
         '"Isbet has gone to work for Ostrander\'s. She collects for the bank on Quay Street now."',
         '"The firm has stopped collecting for the bank," Wren says. "We\'ll collect for the merchants, and we\'ll give people time to pay. Next year the bank will hire people to collect by force. I don\'t want my crews fighting yours when that happens."',
         s.flags.hobbs_share && '"You still pay the firm a quarter of what you earn. That stays as it is."',
-        s.flags.isbet_pact && '"I\'ll keep to Isbet\'s split of the river work with you."',
+        s.flags.isbet_pact && '"I\'ll keep to Isbet\'s split of the work with you."',
         s.flags.chain_hobbs && '"I\'ve told Factor Vorn to find other guards for the chain house."',
       );
     // the guild killed Isbet: Marta won't come, so Wren comes alone
@@ -354,7 +354,7 @@ const ACT2_END: EventDef = {
         s.flags.gallery_porters && "Dagny's porters filled the Council's gallery for the vote because the guild asked them to.",
         s.flags.brune_spoke && "Sister Brune told the Council that the lender charged the almshouse interest on last winter's firewood. The lender's aldermen left before the vote.",
         s.flags.aske_spoke && 'Lady Aske spoke for the families at the vote because the guild asked her to.',
-        s.flags.vorn_words_read && "The guild read into the record what Vorn said about the bank writing the next treaty, so the Council kept Ostrander's members out of the vote.",
+        s.flags.vorn_words_read && "The guild read the bank's plan for the next treaty into the record, so the Council kept Ostrander's members out of the vote.",
         s.flags.aldermen_paid && "The guild paid the lender's aldermen 300 silver for their votes.",
         (s.flags.advice_sell || s.flags.advice_tax || s.flags.advice_debase || s.flags.advice_default) && "Fenn voted the Treasury's seats as the guild advised.",
         s.flags.advice_none && "The guild gave Fenn no advice on the Treasury's vote.",

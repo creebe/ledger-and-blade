@@ -467,7 +467,7 @@ export const CONTRACT_TEMPLATES: ContractTemplate[] = [
     hidden: [['guards', 'warded', 'soldiers']],
     phases: [
       P('Case the Place', ['stealth', 'guile'], 0.8, 0.2, 'Learn the patrols and the locks.'),
-      P('Break In', ['stealth', 'arcana'], 1.1, 0.7, 'Get through the locks and the wards.'),
+      P('Break In', ['stealth', 'arcana'], 1.1, 0.7, 'Get through the locks and the protective spells.'),
       P('Getaway', ['stealth', 'assault'], 0.9, 0.9, 'Get out with the goods before anyone raises the alarm.'),
     ],
     baseReward: 40,
@@ -510,7 +510,7 @@ export const CONTRACT_TEMPLATES: ContractTemplate[] = [
     type: 'Diplomacy',
     titles: ["Deliver the Bank's Terms", 'A Letter for Lord Harl', 'Notice of Foreclosure'],
     patrons: ['ostranders'],
-    description: "A noble owes Ostrander's money and has stopped opening the bank's letters. Ride to his hall, read him the bank's terms and get his signature.",
+    description: "A noble owes Ostrander's money, and the bank wants new terms. Ride to his hall, read him the bank's terms and get his signature.",
     regions: ['harrowmere', 'drovers'],
     threat: [2, 5],
     tags: [],

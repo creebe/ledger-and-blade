@@ -381,7 +381,7 @@ export const STORY_LINES: StoryLineDef[] = [
     not: ['hobbs_wren'],
     feud: { rival: 'hobbs', stage: 1 },
     alive: ['isbet'],
-    text: "Isbet Hobb knows the guild told her mother about her private split of the river work. The guild is in a feud with Hobb & Daughters.",
+    text: "Isbet Hobb knows the guild told her mother about her private split of the work. The guild is in a feud with Hobb & Daughters.",
   },
   {
     id: 'hobbs_isbet_runs',
@@ -390,7 +390,7 @@ export const STORY_LINES: StoryLineDef[] = [
     dead: ['marta'],
     alive: ['isbet'],
     sites: ['varrow'],
-    text: "Isbet Hobb has run Hobb & Daughters since her mother, Marta, died in the war with the guild. Her crews still leave most of the guild's river work alone, as she agreed at the Copper Kettle.",
+    text: "Isbet Hobb has run Hobb & Daughters since her mother, Marta, died in the war with the guild. Her crews still leave most of the guild's contracts alone, as she agreed at the Copper Kettle.",
   },
 
   // ---- the bank and the lender ----
@@ -489,7 +489,7 @@ export const STORY_LINES: StoryLineDef[] = [
     dead: ['marta'],
     alive: ['isbet'],
     sites: ['varrow'],
-    text: 'Isbet Hobb has run Hobb & Daughters since Marta died in the war with the guild. She knows the guild told her mother about her private split of the river work.',
+    text: 'Isbet Hobb has run Hobb & Daughters since Marta died in the war with the guild. She knows the guild told her mother about her private split of the work.',
   },
   {
     id: 'college_proof_fens',

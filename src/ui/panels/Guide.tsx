@@ -57,6 +57,7 @@ export function GuideCard({ compact, force }: { compact?: boolean; force?: boole
           {claimed}/{v.total}
         </span>
       </div>
+      <p className="tiny muted guide-why-paid">The Treasury pays a new licensed guild a small bounty, in silver, Intel or Influence, for each of these first steps it completes.</p>
       <div className="ap-bar-track" style={{ height: 6, margin: '6px 0 8px' }}>
         <span className="ap-bar-fill progress-fill" style={{ width: `${(claimed / v.total) * 100}%` }} />
       </div>

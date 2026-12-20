@@ -194,7 +194,7 @@ export const CAST_STORY: EventDef[] = [
     speaker: 'Alderman Piet Coster',
     text: (s) =>
       'Alderman Piet Coster, one of the merchants who run the lender, arrives with a clerk and a small brass balance.\n\n' +
-      `"Your first payment on the note falls due in week six: ${s.loans[0]?.paymentDue ?? 48} silver exactly. Most new guilds forget, and then I have to send men to collect it."\n\n` +
+      `"Your first payment on the note falls due in week six: ${s.loans[0]?.paymentDue ?? 48} silver exactly."\n\n` +
       '"I also have a small job, if you want it."',
     choices: [
       { label: "What's the job?", effects: {}, next: 'job', resultText: '' },
@@ -215,7 +215,7 @@ export const CAST_STORY: EventDef[] = [
       },
       who: {
         speaker: 'Alderman Coster',
-        text: '"Half the bakers in the Lower Town. That\'s why the loaves are small, and why the porters threw stones at my windows last spring."',
+        text: '"Half the bakers in the Lower Town."',
         choices: costerChoices,
       },
     },
@@ -423,7 +423,7 @@ export const CAST_STORY: EventDef[] = [
     text: (s) =>
       'A note signed "I. H." asks you to meet at the Copper Kettle.\n\n' +
       'Isbet Hobb is waiting at the back with two cups of small beer.\n\n' +
-      '"There are about thirty river jobs a season," she says. "Mostly escorts and collections. My mother wants all thirty. I would settle for eighteen, and you would have the other twelve."' +
+      '"There are about thirty jobs a season that both our firms go after," she says. "Mostly escorts and collections. My mother wants all thirty. I would settle for eighteen, and you would have the other twelve."' +
       (s.flags.hobbs_share ? '\n\n"I know you already pay us a quarter. This is a separate arrangement, between you and me."' : ''),
     choices: () => [{ label: 'Does your mother know you are here?', effects: {}, next: 'mother', resultText: '' }, ...isbetChoices()],
     nodes: {

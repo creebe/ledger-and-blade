@@ -139,7 +139,7 @@ export const CIRCUMSTANCES: Circumstance[] = [
     id: 'levy_in_force',
     group: 'politics',
     title: 'A grain tax is in force',
-    text: 'The city council has put a tax on grain until week 12. Supplies cost 30% more. Unrest rises and late payments fall every week.',
+    text: 'The city council has put a tax on grain until week 12. Supplies cost 30% more.',
     apply: (s) => decree(s, 'grain_levy'),
   },
   {
@@ -175,7 +175,7 @@ export const CIRCUMSTANCES: Circumstance[] = [
     id: 'hobbs_hungry',
     group: 'rivals',
     title: 'Your rival starts strong',
-    text: 'Hobb & Daughters, a rival guild, lost a big client last year. They start stronger and compete harder for your contracts.',
+    text: 'Hobb & Daughters, a rival guild, won a big new client last year. They start with more Renown and compete harder for your contracts.',
     apply: (s) => {
       s.rivals.hobbs.aggression = 0.6;
       s.rivals.hobbs.renown = 24;

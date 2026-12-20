@@ -44,12 +44,13 @@ function play(seed: number, week: number, answer?: AnswerId): GameState | undefi
 const cache = new Map<string, string>();
 
 /** A deterministic state at the start of `week`, with the given answer forced at the vote. */
-export function fixtureAt(week: number, answer?: AnswerId): GameState {
-  const key = `${week}:${answer ?? ''}`;
+export function fixtureAt(week: number, answer?: AnswerId, survivesTo?: number): GameState {
+  const key = `${week}:${answer ?? ''}:${survivesTo ?? ''}`;
   let json = cache.get(key);
   if (!json) {
     let s: GameState | undefined;
-    for (const seed of SEEDS) if ((s = play(seed, week, answer))) break;
+    // survivesTo: only a seed whose game also lasts to that week, for a test that plays on from the fixture
+    for (const seed of SEEDS) if ((!survivesTo || play(seed, survivesTo, answer)) && (s = play(seed, week, answer))) break;
     if (!s) throw new Error(`No fixture seed survives to week ${week}`);
     json = JSON.stringify(s);
     cache.set(key, json);

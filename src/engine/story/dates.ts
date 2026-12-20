@@ -212,14 +212,14 @@ export function dateTargets(s: GameState, a: ActiveDate = s.dates.current!, fina
       case 'loanPaid':
         return loan
           ? loanStillDue(loan) === 0
-            ? { label: 'Pay the lender on the day', now: 'Already paid early', met, frac: 1 }
+            ? { label: `Pay the lender in week ${loan.dueWeek}`, now: 'Already paid early', met, frac: 1 }
             : final || loan.dueWeek > a.dueWeek
-              ? { label: `Pay the lender ${loanStillDue(loan)} silver on the day`, now: `You have ${s.crowns}`, met, frac: f(s.crowns, loanStillDue(loan)), resource: 'crowns' }
+              ? { label: `Pay the lender ${loanStillDue(loan)} silver in week ${loan.dueWeek}`, now: `You have ${s.crowns}`, met, frac: f(s.crowns, loanStillDue(loan)), resource: 'crowns' }
               : (() => {
                   const day = loanDay(s, loan.dueWeek);
-                  return { label: `Pay the lender ${loanStillDue(loan)} silver on the day`, now: day.onHand >= loanStillDue(loan) ? `about ${day.onHand} that day` : `about ${loanStillDue(loan) - day.onHand} short that day`, met, frac: f(day.onHand, loanStillDue(loan)), resource: 'crowns' as const };
+                  return { label: `Pay the lender ${loanStillDue(loan)} silver in week ${loan.dueWeek}`, now: day.onHand >= loanStillDue(loan) ? `about ${day.onHand} that week` : `about ${loanStillDue(loan) - day.onHand} short that week`, met, frac: f(day.onHand, loanStillDue(loan)), resource: 'crowns' as const };
                 })()
-          : { label: 'Pay the lender on the day', now: 'The loan is paid off', met: true, frac: 1 };
+          : { label: 'Pay the lender', now: 'The loan is paid off', met: true, frac: 1 };
       case 'crowns': {
         // when the Date is judged, what's in the treasury; before then, what the ledger expects
         const by = final ? s.crowns : crownsForecast(s, a.dueWeek);

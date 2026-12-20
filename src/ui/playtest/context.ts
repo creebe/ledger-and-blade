@@ -117,7 +117,7 @@ export function captureContext(st: StoreState): NoteContext {
   lines.push(['Silver', `${g.crowns} silver, weekly costs ${burn}; Supplies ${g.supplies}, Intel ${g.intel}, Influence ${g.influence}, Renown ${g.renown}, Heat ${g.heat}`]);
   const loans = g.loans.filter((l) => l.principal > 0 || loanStillDue(l) > 0);
   if (loans.length)
-    lines.push(['Loan', loans.map((l) => `${loanStillDue(l)} due week ${l.dueWeek} (in ${Math.max(0, l.dueWeek - g.week)} wk) to ${l.lender}, ${l.principal} owed${l.missed ? `, ${l.missed} missed` : ''}`).join('; ')]);
+    lines.push(['Loan', loans.map((l) => `${loanStillDue(l)} due week ${l.dueWeek} (in ${Math.max(0, l.dueWeek - g.week)} wk) to ${l.lender}, ${Math.ceil(l.principal)} owed${l.missed ? `, ${l.missed} missed` : ''}`).join('; ')]);
   const d = currentDate(g);
   if (d) lines.push(['Next Date', `\`date:${d.def.id}\`, in ${d.weeksLeft} week${d.weeksLeft === 1 ? '' : 's'}`]);
   if (g.missions.length) lines.push(['Away', g.missions.map((m) => `squad ${m.number} on \`contract:${m.contract.templateId}\`, home week ${m.returnWeek}`).join('; ')]);

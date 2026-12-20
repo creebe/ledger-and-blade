@@ -166,8 +166,8 @@ export function PrepSheet({ contractId }: { contractId: string }) {
     confirm({
       title: `Send a squad of ${squad.length} to ${info.siteName}?`,
       body: [
-        `${squad.map(first).join(', ')}: ${info.goalText}. They should be away about ${info.weeks === 1 ? 'a week' : `${info.weeks} weeks`}, and leave the yard at the end of this one.`,
-        `Their wages while away: about ${wages} silver.`,
+        `${squad.map(first).join(', ')}: ${info.goalText}. They will be away for ${info.weeks === 1 ? '1 week' : `${info.weeks} weeks`} if they finish the route, and leave the yard at the end of this one.`,
+        `Their wages while away: ${wages} silver (${squad.reduce((t, m) => t + m.wage, 0)} a week).`,
         'Once they leave, you can\'t send them new orders. They follow their standing orders.',
       ],
       cost: cost ? `${cost} silver of supplies to buy · your silver ${g.crowns}\u00a0→\u00a0${g.crowns - cost}` : undefined,
@@ -218,8 +218,8 @@ export function PrepSheet({ contractId }: { contractId: string }) {
           </span>
           <b>{info.goalText}.</b>
           <span className="small">
-            {info.siteName}: about {steps.length} rooms through {info.zones.map((z) => ZONES[z].name).join(', then ')}
-            {camps ? `, with ${camps === 1 ? 'a camp site' : `${camps} camp sites`} on the way` : ''}. Away for about {info.weeks === 1 ? 'a week' : `${info.weeks} weeks`}, road included.
+            {info.siteName}: {steps.length} rooms through {info.zones.map((z) => ZONES[z].name).join(', then ')}
+            {camps ? `, with ${camps === 1 ? 'a camp site' : `${camps} camp sites`} on the way` : ''}. Away for {info.weeks === 1 ? '1 week' : `${info.weeks} weeks`}, road included.
           </span>
           <span className="tiny muted">{c.description}</span>
           <span className="tags">

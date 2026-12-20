@@ -16,50 +16,50 @@ None found.
 | coster_interest | 3–5 | 100% | 3 / 4 / 5 | 0 |
 | hobbs_arrive | 4–6 | 100% | 4 / 5 / 6 | 0 |
 | bread_riot | 5–7 | 100% | 5 / 7 / 7 | 0 |
-| vets_books | 4–8 | 26% | 4 / 8 / 18 | 47 |
-| orme_visit | 4–8 | 22% | 4 / 8 / 18 | 37 |
-| coop_box | 4–8 | 25% | 4 / 8 / 18 | 48 |
-| college_note | 4–8 | 25% | 4 / 9 / 18 | 53 |
+| vets_books | 4–8 | 26% | 4 / 8 / 18 | 48 |
+| orme_visit | 4–8 | 23% | 4 / 8 / 18 | 37 |
+| coop_box | 4–8 | 25% | 4 / 8 / 18 | 50 |
+| college_note | 4–8 | 25% | 4 / 8 / 18 | 43 |
 | silver_summons | 7–9 | 100% | 7 / 8 / 9 | 0 |
 | pask_chain | 6–10 | 100% | 6 / 9 / 10 | 0 |
 | brune_salts | 8–11 | 100% | 8 / 10 / 11 | 0 |
-| vets_pensions | 9–13 | 23% | 10 / 16 / 20 | 74 |
-| mayne_offer | 10–14 | 100% | 10 / 12 / 18 | 38 |
-| vorn_board | 8–14 | 27% | 8 / 10 / 14 | 0 |
-| dagny_brother | 11–15 | 100% | 11 / 12 / 16 | 2 |
-| orme_debt | 10–15 | 22% | 10 / 16 / 20 | 51 |
-| coop_cart | 10–15 | 25% | 10 / 17 / 20 | 60 |
-| isbet_kettle | 12–16 | 100% | 12 / 14 / 17 | 5 |
-| quarter_day | 9–18 | 99% | 9 / 15 / 21 | 12 |
-| plaice_inspection | 12–18 | 100% | 12 / 15 / 19 | 4 |
-| vets_comrade | 14–18 | 26% | 16 / 19 / 21 | 53 |
-| college_surety | 14–18 | 24% | 14 / 18 / 22 | 36 |
-| fenn_tapestry | 15–20 | 100% | 15 / 18 / 22 | 5 |
-| vets_year | 18–21 | 28% | 18 / 21 / 22 | 4 |
+| vets_pensions | 9–13 | 24% | 11 / 16 / 20 | 83 |
+| mayne_offer | 10–14 | 100% | 10 / 12 / 18 | 48 |
+| vorn_board | 8–14 | 28% | 8 / 10 / 14 | 0 |
+| dagny_brother | 11–15 | 100% | 11 / 13 / 16 | 3 |
+| orme_debt | 10–15 | 23% | 10 / 16 / 20 | 54 |
+| coop_cart | 10–15 | 26% | 10 / 17 / 20 | 66 |
+| isbet_kettle | 12–16 | 100% | 12 / 14 / 17 | 7 |
+| quarter_day | 9–18 | 100% | 9 / 15 / 21 | 14 |
+| plaice_inspection | 12–18 | 100% | 12 / 15 / 19 | 8 |
+| vets_comrade | 14–18 | 25% | 14 / 19 / 21 | 52 |
+| college_surety | 14–18 | 24% | 14 / 19 / 22 | 41 |
+| fenn_tapestry | 15–20 | 100% | 15 / 18 / 22 | 9 |
+| vets_year | 18–21 | 27% | 18 / 21 / 22 | 4 |
 | orme_board | 17–21 | 25% | 17 / 19 / 21 | 0 |
-| coop_meeting | 17–21 | 29% | 17 / 20 / 21 | 0 |
-| college_proof | 18–21 | 25% | 18 / 21 / 23 | 6 |
-| aske_plate | 17–22 | 100% | 17 / 19 / 23 | 3 |
+| coop_meeting | 17–21 | 28% | 17 / 20 / 21 | 0 |
+| college_proof | 18–21 | 25% | 18 / 21 / 23 | 9 |
+| aske_plate | 17–22 | 100% | 17 / 20 / 23 | 4 |
 | act1_slice_end | 22–26 | 100% | 22 / 23 / 30 | 12 |
 | fenn_numbers | 30–36 | 100% | 30 / 31 / 36 | 0 |
-| vorn_treaty | 32–42 | 39% | 32 / 33 / 36 | 0 |
-| marta_succession | 36–46 | 100% | 36 / 37 / 42 | 0 |
-| vets_muster | 40–56 | 32% | 40 / 41 / 47 | 0 |
-| orme_votes | 40–56 | 23% | 40 / 40 / 47 | 0 |
-| coop_fund | 40–56 | 34% | 40 / 41 / 44 | 0 |
-| college_penny | 40–56 | 25% | 40 / 41 / 48 | 0 |
-| fourteen_split | 50–58 | 94% | 50 / 51 / 58 | 0 |
-| coster_votes | 56–62 | 97% | 56 / 57 / 62 | 0 |
-| dagny_strike | 58–64 | 87% | 58 / 59 / 64 | 0 |
+| vorn_treaty | 32–42 | 43% | 32 / 33 / 38 | 0 |
+| marta_succession | 36–46 | 100% | 36 / 37 / 44 | 0 |
+| vets_muster | 40–56 | 34% | 40 / 40 / 46 | 0 |
+| orme_votes | 40–56 | 21% | 40 / 41 / 46 | 0 |
+| coop_fund | 40–56 | 41% | 40 / 41 / 46 | 0 |
+| college_penny | 40–56 | 21% | 40 / 40 / 47 | 0 |
+| fourteen_split | 50–58 | 95% | 50 / 51 / 58 | 0 |
+| coster_votes | 56–62 | 87% | 56 / 57 / 62 | 0 |
+| dagny_strike | 58–64 | 89% | 58 / 59 / 63 | 0 |
 | fenn_choice | 62–66 | 100% | 62 / 63 / 66 | 0 |
 | notice_of_collection | 74–78 | 25% | 74 / 75 / 78 | 0 |
-| chain_house_sold | 74–80 | 25% | 74 / 74 / 80 | 0 |
-| almoner_seat | 74–80 | 20% | 74 / 75 / 80 | 0 |
-| plaice_penny | 74–82 | 23% | 74 / 74 / 79 | 0 |
-| seats_walk | 78–86 | 23% | 78 / 79 / 86 | 0 |
-| aske_foreclosure | 80–90 | 18% | 80 / 81 / 86 | 0 |
+| chain_house_sold | 74–80 | 25% | 74 / 75 / 80 | 0 |
+| almoner_seat | 74–80 | 20% | 74 / 74 / 80 | 0 |
+| plaice_penny | 74–82 | 23% | 74 / 75 / 82 | 0 |
+| seats_walk | 78–86 | 23% | 78 / 79 / 82 | 0 |
+| aske_foreclosure | 80–90 | 18% | 80 / 80 / 86 | 0 |
 | levy_riot | 80–90 | 25% | 80 / 81 / 90 | 0 |
-| hobbs_sisters | 76–90 | 70% | 76 / 77 / 85 | 0 |
+| hobbs_sisters | 76–90 | 70% | 76 / 77 / 86 | 0 |
 | scales_fight | 82–92 | 25% | 82 / 83 / 92 | 0 |
 | mayne_sides | 84–94 | 73% | 84 / 85 / 93 | 0 |
 | pask_ships | 86–94 | 55% | 86 / 87 / 93 | 0 |
@@ -67,12 +67,12 @@ None found.
 
 ## The Crown's silver: how it resolved
 
-- guild fell first (bankrupt): 50%
-- lost: 6%
+- guild fell first (bankrupt): 44%
+- lost: 10%
 - delivered: 12%
-- declined (Hobbs carried it): 29%
+- declined (Hobbs carried it): 30%
+- abandoned: 4%
 - guild fell first (collapse): 1%
-- abandoned: 3%
 
 ## Branch coverage
 
@@ -80,262 +80,262 @@ Every conversation node in every story beat was reached.
 
 - **charter/root**: Skip the tour (200) · Let Jory show you round (200)
 - **charter/start**: Arm the guild (127) · Keep the coin (111) · Hire a second Arcanist (43) · Hire an Arcanist (119)
-- **ostrander_agent/root**: Hear her out (193) · Show her the door (207)
-- **ostrander_agent/pitch**: Let's talk terms. (48) · Why not hire Hobb & Daughters? They do this already. (47) · What happens to the people you collect from? (56) · What does the bank really want from Varrow? (42)
-- **ostrander_agent/terms**: We'll work for the bank. (78) · We'll take your jobs case by case. (63) · Not today. (52)
-- **coster_interest/root**: We'll pay on time. (194) · What's the job? (206)
-- **hobbs_arrive/root**: What's in it for me, exactly? (202) · Refuse politely (198)
-- **hobbs_arrive/details**: Sell her the share (62) · Refuse politely (66) · Humiliate her in front of her daughters (74)
-- **bread_riot/root**: Take the Treasury's purse and clear the square (107) · Pay the bakers to open their ovens (98) · Bar the doors (101) · Feed them from the guild stores (94)
-- **bread_riot/square**: Break them up (57) · Hold the line without drawing blood (50)
-- **silver_summons/root**: "Who knows the route?" (110) · Accept the commission (102) · Decline (88) · "What does it pay?" (91) · Tell him what Vorn let slip about the next treaty (8)
-- **silver_summons/route**: Decline (51) · Accept the commission (42) · "What does it pay?" (38) · Haggle (8) · Tell him what Vorn let slip about the next treaty (3)
-- **pask_chain/root**: Ask why she picked your guild (207) · Take the tea (191)
-- **pask_chain/why**: Just this once. Sell us a cartload. (51) · We'll buy through you. (49) · Report her to the toll-men (51) · Not for us (56)
-- **quarter_day/root**: Let it go (160) · Offer the bank your services (32) · Accept a purse from the Crown (28) · Ask for a seat at the Treasury's table (13) · Accept a Crown writ of good conduct (18) · Swear to the Lower Town (43) · Stay out of it (32) · Prove that Hobb skimmed the silver (29)
-- **brune_salts/root**: We'll fetch the salts. (99) · Ask how the almshouse pays for its firewood (98) · Give her the money instead (84) · We can't spare anyone. (115)
-- **orme_visit/root**: Offer him the posted rate, like anyone else (33) · Give him first call on your people (27) · Tell him the license bought him nothing more (28)
-- **mayne_offer/root**: Let Hild decide (3) · Match his offer (87) · Remind them they are under contract (97) · Ask what happened to the Ninth after the war (96) · Let Jutta decide (3) · Let Ulla decide (3) · Let Cora decide (4) · Let Kit decide (3) · Let Edda decide (2) · Let Orla decide (5) · Let Nell decide (1) · Let Sabine decide (3) · Let Lowri decide (1) · Let Wynn decide (1) · Let Dunstan decide (4) · Let Idris decide (3) · Let Hesper decide (1) · Let Garrick decide (4) · Let Jem decide (3) · Let Colm decide (4) · Let Freya decide (3) · Let Hamo decide (2) · Let Tilde decide (5) · Let Quentin decide (2) · Let Godwin decide (3) · Let Leofric decide (5) · Let Ros decide (1) · Let Isolde decide (2) · Let Bram decide (3) · Let Elric decide (3) · Let Ursel decide (2) · Let Ash decide (2) · Let Wat decide (2) · Let Yvette decide (1) · Let Aldo decide (1) · Let Bertil decide (3) · Let Tam decide (1) · Let Lise decide (1) · Let Greta decide (1) · Let Brenna decide (1) · Let Dace decide (2) · Let Agnes decide (1) · Let Maud decide (1) · Let Kester decide (1) · Let Ewan decide (1) · Let Rosamund decide (1) · Let Nils decide (1) · Let Cass decide (1) · Let Petra decide (1) · Let Simeon decide (1)
-- **plaice_inspection/root**: Buy the license (65) · We'll take our chances. (108) · Have the Treasury stay the matter (112) · Slip him something to forget your name (71)
-- **dagny_brother/root**: Pay his fine (107) · We can't. (149) · Get him out, and ask Wenna Pask about the chain-house (22) · We'll get him out. (102)
-- **orme_debt/root**: Agree a payment plan with her (26) · Refuse the job (20) · Collect all of it (31)
-- **isbet_kettle/root**: No arrangement (87) · Does your mother know you are here? (96) · Tell Marta about this (84) · Agreed (105)
-- **fenn_tapestry/root**: We can't help this time. (134) · We'll take it. (120) · Pay the Crown 150 and hang the tapestry here (69)
-- **orme_board/root**: Let the board decide (25) · Pay Orme 60 silver to speak for you (14) · Take a seat at the wool merchants' table (16) · Ask him to cut your loan (15)
-- **aske_plate/root**: We'll do it. (74) · Tell the bank's assessors (89) · Why not sell it and pay the bank? (72) · Not our business (73)
-- **act1_slice_end/root**: Continue (259)
-- **fenn_numbers/root**: We'll count the stores for you. (104) · The guild will speak when the Council votes. (96) · Which answer do you lean toward? (119)
+- **ostrander_agent/root**: Hear her out (194) · Show her the door (206)
+- **ostrander_agent/pitch**: Let's talk terms. (48) · Why not hire Hobb & Daughters? They do this already. (47) · What happens to the people you collect from? (56) · What does the bank really want from Varrow? (43)
+- **ostrander_agent/terms**: We'll work for the bank. (78) · We'll take your jobs case by case. (63) · Not today. (53)
+- **coster_interest/root**: We'll pay on time. (190) · What's the job? (210)
+- **hobbs_arrive/root**: What's in it for me, exactly? (204) · Refuse politely (196)
+- **hobbs_arrive/details**: Sell her the share (62) · Refuse politely (68) · Humiliate her in front of her daughters (74)
+- **bread_riot/root**: Take the Treasury's purse and clear the square (113) · Pay the bakers to open their ovens (89) · Bar the doors (101) · Feed them from the guild stores (97)
+- **bread_riot/square**: Break them up (58) · Hold the line without drawing blood (55)
+- **silver_summons/root**: "Who knows the route?" (118) · Accept the commission (102) · Decline (87) · "What does it pay?" (86) · Tell him about the bank's draft of the next treaty (5)
+- **silver_summons/route**: Decline (57) · Accept the commission (40) · "What does it pay?" (39) · Haggle (4) · Tell him about the bank's draft of the next treaty (4)
+- **pask_chain/root**: Ask why she picked your guild (205) · Take the tea (193)
+- **pask_chain/why**: Just this once. Sell us a cartload. (54) · Report her to the toll-men (46) · Not for us (57) · We'll buy through you. (48)
+- **quarter_day/root**: Let it go (164) · Swear to the Lower Town (42) · Offer the bank your services (46) · Accept a purse from the Crown (27) · Ask for a seat at the Treasury's table (12) · Accept a Crown writ of good conduct (23) · Stay out of it (31) · Prove that Hobb skimmed the silver (27)
+- **brune_salts/root**: We'll fetch the salts. (100) · Ask how the almshouse pays for its firewood (103) · Give her the money instead (77) · We can't spare anyone. (116)
+- **orme_visit/root**: Offer him the posted rate, like anyone else (35) · Give him first call on your people (30) · Tell him the license bought him nothing more (27)
+- **mayne_offer/root**: Let Hild decide (3) · Ask what happened to the Ninth after the war (91) · Remind them they are under contract (100) · Let Jutta decide (4) · Let Isolde decide (2) · Let Cora decide (4) · Let Kit decide (2) · Let Edda decide (2) · Let Ursel decide (2) · Match his offer (92) · Let Orla decide (4) · Let Fulke decide (3) · Let Yvette decide (2) · Let Ulla decide (3) · Let Dunstan decide (3) · Let Lise decide (2) · Let Hesper decide (5) · Let Garrick decide (3) · Let Jem decide (3) · Let Colm decide (3) · Let Hamo decide (1) · Let Tilde decide (4) · Let Quentin decide (2) · Let Leofric decide (4) · Let Ros decide (2) · Let Agnes decide (3) · Let Elric decide (3) · Let Ivo decide (1) · Let Aldo decide (2) · Let Bram decide (2) · Let Sabine decide (3) · Let Wat decide (2) · Let Simeon decide (2) · Let Petra decide (1) · Let Idris decide (2) · Let Greta decide (2) · Let Bertil decide (4) · Let Freya decide (4) · Let Dace decide (2) · Let Maud decide (2) · Let Tam decide (1) · Let Godwin decide (1) · Let Brenna decide (1) · Let Rosamund decide (1) · Let Nils decide (1)
+- **plaice_inspection/root**: Buy the license (74) · Have the Treasury stay the matter (111) · We'll take our chances. (113) · Slip him something to forget your name (66)
+- **dagny_brother/root**: Pay his fine (101) · We can't. (146) · We'll get him out. (114) · Get him out, and ask Wenna Pask about the chain-house (23)
+- **orme_debt/root**: Agree a payment plan with her (24) · Refuse the job (23) · Collect all of it (36)
+- **isbet_kettle/root**: No arrangement (74) · Agreed (109) · Does your mother know you are here? (97) · Tell Marta about this (100)
+- **orme_board/root**: Let the board decide (26) · Pay Orme 60 silver to speak for you (14) · Ask him to cut your loan (21) · Take a seat at the wool merchants' table (16)
+- **aske_plate/root**: Tell the bank's assessors (88) · We'll do it. (69) · Not our business (84) · Why not sell it and pay the bank? (83)
+- **fenn_tapestry/root**: We can't help this time. (142) · We'll take it. (119) · Pay the Crown 150 and hang the tapestry here (82)
 - **charter/people**: On to the strongbox (105) · That's enough for now (95)
 - **charter/loan**: On to the notice board (50) · That's enough for now (55)
 - **charter/board**: That's the hall, then (50)
 - **ostrander_agent/hobbs**: What happens to the people you collect from? (22) · What does the bank really want from Varrow? (34) · Let's talk terms. (45)
-- **ostrander_agent/people**: Let's talk terms. (49) · Why not hire Hobb & Daughters? They do this already. (27) · What does the bank really want from Varrow? (24)
-- **vorn_board/root**: Tell her it's guild business (30) · Give her the wrong date (33) · Tell her when the wagons leave (32) · Ask her straight out whether the bank wants the silver to fail (6)
-- **college_note/root**: Pay for the tests (45) · Ask her to brew for the guild instead (54)
-- **isbet_kettle/mother**: Agreed (37) · Tell Marta about this (35) · No arrangement (24)
-- **college_surety/root**: Speak for him to Master Assayer Plaice (30) · Pay his bond (17) · Leave him to the Office (27)
-- **college_proof/root**: Sell the proof to the college (19) · Pay the Office's fine (10) · Refuse to pay (20) · Give the proof to Master Assayer Plaice (16) · Send her back to her tests (4) · Keep her brewing under your license (1)
-- **pask_chain/pitch**: Just this once. Sell us a cartload. (42) · We'll buy through you. (52) · Not for us (54) · Report her to the toll-men (43)
-- **coster_interest/job**: Take the job (54) · Decline (56) · Ask for something now as well (53) · Who buys from Hesketh? (43)
-- **bread_riot/dagny**: "Nothing. Eat." (98) · "Your ears on the docks." (94)
-- **brune_salts/bank**: We'll fetch the salts. (37) · Give her the money instead (26) · We can't spare anyone. (35)
-- **fenn_numbers/lean**: The guild will speak when the Council votes. (65) · We'll count the stores for you. (54)
-- **mayne_offer/ford**: Match his offer (32) · Remind them they are under contract (38) · Let Wat decide (2) · Let Osric decide (1) · Let Simeon decide (1) · Let Kit decide (1) · Let Hamo decide (1) · Let Colm decide (1) · Let Dunstan decide (2) · Let Bertil decide (1) · Let Edda decide (1) · Let Ulla decide (1) · Let Yvette decide (1) · Let Greta decide (1) · Let Cora decide (2) · Let Lise decide (1) · Let Leofric decide (1) · Let Tam decide (1) · Let Jem decide (1) · Let Elric decide (1) · Let Sabine decide (2) · Let Kester decide (1) · Let Brenna decide (1) · Let Agnes decide (1)
-- **coop_box/root**: Tell her the money was a gift to the guild (37) · Promise their families first place when you hire (40) · Pay something back now (24)
-- **coop_cart/root**: Stay out of it (35) · Stand in the collectors' way (41) · Pay the porters' tolls (12)
-- **coop_meeting/root**: Leave the meeting (18) · Ask the porters to watch the river for you (25) · Ask them to carry for the guild (22) · Pay back 80 silver (3) · Tell them what the guild has done with the money (9) · Take on a co-op member, as you promised (3) · Pay back 50 silver (2)
-- **aske_plate/why**: Tell the bank's assessors (19) · Not our business (28) · We'll do it. (25)
-- **ostrander_agent/want_fail**: Let's talk terms. (32) · What happens to the people you collect from? (13) · Why not hire Hobb & Daughters? They do this already. (18)
-- **vets_books/root**: Tell him the guild is yours to run (34) · Show him the ledger (39) · Promise the four of them a share of the profits (29)
-- **vets_pensions/root**: Take the job (51) · Say the guild is too busy (36)
-- **vets_comrade/root**: Pay the debt at the Kettle (26) · Send them to Captain Mayne (30) · Turn them away (20) · Take them on (4)
-- **vets_year/root**: Refuse (16) · Pay back 80 silver (9) · Ask them to speak for the guild at the Treasury (20) · Tell them the guild has no silver to spare (13) · Pay them the 100 silver (9) · Take their 60 silver off the loan (10)
-- **silver_summons/pay**: Decline (34) · Haggle (38) · "Who knows the route?" (22) · Tell him what Vorn let slip about the next treaty (2) · Accept the commission (35)
-- **silver_summons/pay_ok**: "Who knows the route?" (4) · Decline (5) · Accept the commission (8)
+- **ostrander_agent/people**: Let's talk terms. (50) · Why not hire Hobb & Daughters? They do this already. (27) · What does the bank really want from Varrow? (24)
+- **college_note/root**: Ask her to brew for the guild instead (61) · Pay for the tests (38)
+- **brune_salts/bank**: We'll fetch the salts. (34) · Give her the money instead (30) · We can't spare anyone. (39)
+- **mayne_offer/ford**: Let Rosamund decide (1) · Remind them they are under contract (38) · Match his offer (28) · Let Osric decide (1) · Let Simeon decide (1) · Let Idris decide (1) · Let Lowri decide (1) · Let Orla decide (1) · Let Colm decide (1) · Let Dunstan decide (4) · Let Edda decide (1) · Let Garrick decide (1) · Let Ulla decide (1) · Let Ivo decide (1) · Let Cora decide (2) · Let Yvette decide (1) · Let Greta decide (1) · Let Lise decide (1) · Let Wat decide (1) · Let Elric decide (1) · Let Sabine decide (1) · Let Brenna decide (1) · Let Godwin decide (1)
+- **vorn_board/root**: Tell her it's guild business (33) · Give her the wrong date (33) · Tell her when the wagons leave (31) · Ask her straight out whether the bank wants the silver to fail (8)
+- **college_surety/root**: Leave him to the Office (33) · Pay his bond (21) · Speak for him to Master Assayer Plaice (26)
+- **college_proof/root**: Keep her brewing under your license (2) · Refuse to pay (24) · Pay the Office's fine (13) · Send her back to her tests (6) · Give the proof to Master Assayer Plaice (18) · Sell the proof to the college (13)
+- **act1_slice_end/root**: Continue (280)
+- **pask_chain/pitch**: Just this once. Sell us a cartload. (45) · We'll buy through you. (52) · Not for us (54) · Report her to the toll-men (42)
+- **isbet_kettle/mother**: Agreed (35) · Tell Marta about this (33) · No arrangement (29)
+- **coster_interest/job**: Take the job (51) · Decline (58) · Ask for something now as well (56) · Who buys from Hesketh? (45)
+- **bread_riot/dagny**: "Nothing. Eat." (94) · "Your ears on the docks." (92)
+- **coop_box/root**: Pay something back now (21) · Promise their families first place when you hire (43) · Tell her the money was a gift to the guild (37)
+- **coop_cart/root**: Stay out of it (35) · Stand in the collectors' way (39) · Pay the porters' tolls (19)
+- **coop_meeting/root**: Tell them what the guild has done with the money (11) · Leave the meeting (16) · Ask them to carry for the guild (24) · Ask the porters to watch the river for you (28) · Pay back 80 silver (4) · Take on a co-op member, as you promised (2) · Pay back 50 silver (1)
+- **ostrander_agent/want_fail**: Let's talk terms. (32) · What happens to the people you collect from? (14) · Why not hire Hobb & Daughters? They do this already. (18)
+- **fenn_numbers/root**: The guild will speak when the Council votes. (107) · We'll count the stores for you. (108) · Which answer do you lean toward? (138)
+- **vets_books/root**: Tell him the guild is yours to run (34) · Show him the ledger (39) · Promise the four of them a share of the profits (30)
+- **vets_pensions/root**: Say the guild is too busy (41) · Take the job (51)
+- **vets_comrade/root**: Pay the debt at the Kettle (26) · Take them on (10) · Send them to Captain Mayne (30) · Turn them away (19)
+- **vets_year/root**: Refuse (16) · Take their 60 silver off the loan (13) · Pay back 80 silver (10) · Ask them to speak for the guild at the Treasury (18) · Tell them the guild has no silver to spare (15) · Pay them the 100 silver (8)
+- **aske_plate/why**: Tell the bank's assessors (29) · Not our business (28) · We'll do it. (26)
+- **silver_summons/pay**: Decline (33) · "Who knows the route?" (18) · Tell him about the bank's draft of the next treaty (2) · Accept the commission (34) · Haggle (39)
+- **fenn_numbers/lean**: We'll count the stores for you. (72) · The guild will speak when the Council votes. (66)
 - **ostrander_agent/want**: Let's talk terms. (19) · What happens to the people you collect from? (9) · Why not hire Hobb & Daughters? They do this already. (9)
-- **coster_interest/who**: Ask for something now as well (12) · Decline (21) · Take the job (10)
-- **silver_summons/stakes**: Decline (6) · "Who knows the route?" (2) · Accept the commission (3) · "What does it pay?" (2) · Haggle (1)
-- **silver_summons/pay_fail**: Accept the commission (13) · Decline (12) · "Who knows the route?" (4) · Tell him what Vorn let slip about the next treaty (1)
-- **vorn_treaty/root**: Agreed. We'll keep it quiet. (5) · We'll argue for the sale. (25) · The guild will decide for itself. (28) · The Council should hear it. (7) · Keep your silver. We'll decide later what to say. (2) · We'll decide later what to say. (5)
-- **marta_succession/root**: Wren. (63) · That's for your family to decide. (56) · Isbet. (56) · Continue (10)
-- **coop_fund/root**: Ask them to call it off (27) · Lend them the hall for meetings (9) · Put in 60 silver (16)
-- **fourteen_split/root**: Lord Ferrers has the better plan. (35) · The guild stays out of the families' business. (39) · We'll put in 300 silver and carry the money. (24) · We'll vouch for you. (18) · No. (22) · We'll back you and carry the silver. (11)
-- **dagny_strike/root**: The guild stays out. (55) · We'll stand with you. (50) · We'll open the quays for the lender. (24)
-- **coster_votes/root**: Take it to the lender's board. (50) · Leave it. (47) · Tell Coster the lender votes our way now. (44)
-- **fenn_choice/root**: Hear us out first. (53) · Put less silver in the penny. (10) · Understood. (55) · Tax every household. (6) · Stop paying the bank. (6) · Sell what the Crown still owns. (6) · That's the Crown's decision. (6)
-- **college_penny/root**: Keep the proof (16) · Sell the proof to Fenn so it stays quiet (23)
-- **orme_votes/root**: Done. (15) · No. (22)
-- **vets_muster/root**: Tell them to stay home (20) · Ask them to be ready (30)
-- **chain_house_sold/root**: We'll guard the chain house. (16) · Send her to Hobb & Daughters. (19) · No. (25)
-- **hobbs_sisters/root**: Congratulate her. (77) · Continue (30) · Propose a truce for sixteen weeks. (37) · Tell her the guild is sorry about Isbet. (10) · Offer Wren a pact for next year. (8) · Wish her well. (6)
-- **aske_foreclosure/root**: We'll help you leave with what you can carry. (14) · We'll help you hold it. (8) · Continue (6) · We'll help the assessors. (14)
-- **mayne_sides/root**: We'll match it. (42) · Ask him to sit it out. (48) · Tell him to take the bank's money. (44) · Continue (40)
-- **pask_ships/root**: No. (45) · We'll buy the count for the guild. (44) · We'll buy it for Lord Treasurer Fenn. (43)
+- **coster_interest/who**: Ask for something now as well (14) · Decline (23) · Take the job (8)
+- **silver_summons/stakes**: Decline (5) · "Who knows the route?" (2) · Accept the commission (3) · "What does it pay?" (1) · Haggle (1)
+- **silver_summons/pay_ok**: Decline (6) · Accept the commission (8) · "Who knows the route?" (3)
+- **silver_summons/pay_fail**: Accept the commission (13) · Decline (10) · "Who knows the route?" (3) · Tell him about the bank's draft of the next treaty (1)
+- **vorn_treaty/root**: Agreed. We'll keep it quiet. (12) · We'll argue for the sale. (40) · The guild will decide for itself. (33) · Keep your silver. We'll decide later what to say. (6) · The Council should hear it. (11) · We'll decide later what to say. (1)
+- **marta_succession/root**: Isbet. (76) · That's for your family to decide. (72) · Wren. (76) · Continue (10)
+- **coop_fund/root**: Ask them to call it off (33) · Put in 60 silver (20) · Lend them the hall for meetings (25)
+- **fourteen_split/root**: We'll back you and carry the silver. (8) · Lord Ferrers has the better plan. (39) · The guild stays out of the families' business. (47) · No. (28) · We'll vouch for you. (37) · We'll put in 300 silver and carry the money. (23)
+- **coster_votes/root**: Take it to the lender's board. (57) · Leave it. (50) · Tell Coster the lender votes our way now. (49)
+- **dagny_strike/root**: We'll stand with you. (62) · We'll open the quays for the lender. (48) · The guild stays out. (53)
+- **fenn_choice/root**: Hear us out first. (59) · Understood. (81) · Stop paying the bank. (11) · Tax every household. (8) · Put less silver in the penny. (10) · Sell what the Crown still owns. (6) · That's the Crown's decision. (2)
+- **college_penny/root**: Sell the proof to Fenn so it stays quiet (20) · Keep the proof (22)
+- **orme_votes/root**: Done. (17) · No. (24)
+- **vets_muster/root**: Tell them to stay home (29) · Ask them to be ready (34)
+- **chain_house_sold/root**: Send her to Hobb & Daughters. (19) · We'll guard the chain house. (19) · No. (22)
+- **hobbs_sisters/root**: Congratulate her. (77) · Continue (30) · Propose a truce for sixteen weeks. (37) · Tell her the guild is sorry about Isbet. (7) · Offer Wren a pact for next year. (14) · Wish her well. (3)
+- **aske_foreclosure/root**: We'll help you leave with what you can carry. (10) · We'll help the assessors. (12) · Continue (6) · We'll help you hold it. (14)
+- **mayne_sides/root**: We'll match it. (34) · Ask him to sit it out. (46) · Tell him to take the bank's money. (53) · Continue (41)
+- **pask_ships/root**: We'll buy the count for the guild. (43) · We'll buy it for Lord Treasurer Fenn. (44) · No. (45)
 - **act2_end/root**: Continue (240)
-- **almoner_seat/root**: Take the seat. (19) · Refuse it. (13) · Take the seat and preach against the tax anyway. (16)
-- **levy_riot/root**: Stay out. (24) · Guard the collectors. (28) · Shelter the families in the hall. (8)
-- **plaice_penny/root**: We'll guard you. (19) · Continue (12) · Sell the figures to the lender. (17) · Ask him to wait until next summer. (6)
-- **scales_fight/root**: Stay out. (21) · Take pennies by count at the hall. (21) · Guard the scales. (18)
-- **notice_of_collection/root**: No. (22) · We'll take the retainer. (23) · Give us until the spring. (15)
-- **seats_walk/root**: Leave them empty. (39) · The Fourteen. (7) · The Lower Town. (8)
+- **almoner_seat/root**: Take the seat and preach against the tax anyway. (16) · Refuse it. (14) · Take the seat. (18)
+- **levy_riot/root**: Stay out. (22) · Shelter the families in the hall. (8) · Guard the collectors. (30)
+- **plaice_penny/root**: Sell the figures to the lender. (14) · Continue (12) · We'll guard you. (24) · Ask him to wait until next summer. (4)
+- **scales_fight/root**: Guard the scales. (14) · Stay out. (25) · Take pennies by count at the hall. (21)
+- **notice_of_collection/root**: We'll take the retainer. (19) · Give us until the spring. (17) · No. (24)
+- **seats_walk/root**: Leave them empty. (43) · The Fourteen. (4) · The Lower Town. (7)
 
 ## Facts
 
 | Fact | Set in % of games | Meaning |
 |---|---|---|
 | start_arms | 32% | Chose to arm the guild at founding (grants gear). |
-| ostranders_open | 40% | The bank sends work: Ostrander's contracts can appear. |
+| ostranders_open | 43% | The bank sends work: Ostrander's contracts can appear. |
 | vorn_q_people | 25% | Asked Vorn what happens to the people the bank collects from. |
 | vorn_q_hobbs | 25% | Asked Vorn why the bank does not just use Hobb & Daughters. |
 | vorn_q_want | 16% | Asked Vorn what the bank really wants, and learned nothing. |
-| vorn_slip | 9% | Vorn let slip that the bank wants to draft the next treaty. |
+| vorn_slip | 9% | Saw the bank's draft of the next treaty in Vorn's papers. |
 | hobbs_share | 16% | Sold Marta Hobb a quarter share of contract income. |
-| dagny_contact | 24% | Dagny Fell feeds the guild dock gossip. |
-| dagny_friend | 25% | Dagny Fell respects the guild for feeding the Lower Town for nothing. |
+| dagny_contact | 23% | Dagny Fell feeds the guild dock gossip. |
+| dagny_friend | 24% | Dagny Fell respects the guild for feeding the Lower Town for nothing. |
 | fenn_route | 36% | Asked Fenn who knows the convoy route (reveals a danger on accepting). |
-| fenn_stakes | 4% | Told Fenn the bank's real aim; Fenn now trusts the guild. |
-| fenn_pay | 33% | Asked Fenn what the commission pays. |
-| fenn_haggled | 8% | Haggled with Fenn and failed. |
+| fenn_stakes | 3% | Told Fenn the bank's real aim; Fenn now trusts the guild. |
+| fenn_pay | 32% | Asked Fenn what the commission pays. |
+| fenn_haggled | 7% | Haggled with Fenn and failed. |
 | silver_bonus | 4% | Haggled with Fenn and won +60 silver on the convoy. |
-| silver_accepted | 51% | Accepted the commission for the Crown's silver. |
-| silver_declined | 49% | Declined the commission; Hobb & Daughters carried the silver. |
-| silver_delivered | 15% | The guild delivered the Crown's silver: the payment was made. |
-| silver_lost | 30% | The Crown's silver was lost or never sent: the Crown defaulted. |
-| silver_abandoned | 5% | Accepted the commission but never sent the convoy. |
+| silver_accepted | 50% | Accepted the commission for the Crown's silver. |
+| silver_declined | 50% | Declined the commission; Hobb & Daughters carried the silver. |
+| silver_delivered | 16% | The guild delivered the Crown's silver: the payment was made. |
+| silver_lost | 31% | The Crown's silver was lost or never sent: the Crown defaulted. |
+| silver_abandoned | 7% | Accepted the commission but never sent the convoy. |
 | fenn_ally | 3% | Took a seat at the Treasury table after the payment. |
-| bank_paid_loan | 2% | Let Ostrander's pay 200 silver of the guild's loan to the lender, for first call on the guild's time. |
+| bank_paid_loan | 4% | Let Ostrander's pay 200 silver of the guild's loan to the lender, for first call on the guild's time. |
 | vorn_told | 8% | Told Vorn when the silver wagons would leave. |
-| vorn_misled | 4% | Gave Vorn the wrong date for the silver wagons, and she believed it. |
+| vorn_misled | 3% | Gave Vorn the wrong date for the silver wagons, and she believed it. |
 | hobbs_skim_proved | 7% | Proved that Hobb & Daughters skimmed the Crown's silver; the firm paid it back. |
 | vorn_honest | 2% | Asked Vorn straight out whether the bank wants the silver to fail. |
-| riot_fed | 48% | Fed the bread riot (supplies or bakers). |
+| riot_fed | 47% | Fed the bread riot (supplies or bakers). |
 | riot_held | 8% | Held the line in the bread market without drawing blood. |
-| riot_broken | 19% | Broke up the bread riot for the Treasury. |
+| riot_broken | 20% | Broke up the bread riot for the Treasury. |
 | riot_barred | 25% | Barred the hall doors during the bread riot. |
 | dagny_refused | 37% | Turned Dagny down when she asked for help with her brother; Ansel went to the galleys. |
-| met_dagny | 98% | Met Dagny Fell, at the bread riot or when she came to ask about her brother. |
+| met_dagny | 99% | Met Dagny Fell, at the bread riot or when she came to ask about her brother. |
 | coster_job | 32% | Took Coster's job checking the weights at Hesketh's grain store. |
 | coster_terms | 9% | Haggled better terms on the loan from Coster. |
-| weights_exposed | 24% | Proved Hesketh's grain store was using short weights. |
+| weights_exposed | 25% | Proved Hesketh's grain store was using short weights. |
 | weights_failed | 8% | Failed to prove the short weights at Hesketh's. |
 | coster_ledger | 7% | Bought the page from the river strongbox that ties Coster to an insurance fraud. |
-| coster_exposed | 1% | Handed Coster's page to the lender's masters. |
+| coster_exposed | 0% | Handed Coster's page to the lender's masters. |
 | coster_squeezed | 1% | Used Coster's page against him: leaned on him for the loan, or sold it to Vorn. |
 | pask_deal | 25% | Buys through Wenna Pask's low-tide market. |
-| pask_reported | 24% | Reported Wenna Pask to the toll-men. |
-| brune_q_bank | 25% | Asked Sister Brune about the bank's donations. |
-| salts_delivered | 12% | Brought the fever salts back to Saint Oda's. |
-| salts_failed | 18% | Failed to bring back the fever salts. |
-| mayne_q_ford | 24% | Asked Mayne what happened to the Ninth after Cassel Ford. |
-| isbet_pact | 36% | Agreed to Isbet's private split of the river work. |
-| isbet_betrayed | 30% | Told Marta about Isbet's offer. |
+| pask_reported | 22% | Reported Wenna Pask to the toll-men. |
+| brune_q_bank | 26% | Asked Sister Brune about the bank's donations. |
+| salts_delivered | 11% | Brought the fever salts back to Saint Oda's. |
+| salts_failed | 20% | Failed to bring back the fever salts. |
+| mayne_q_ford | 23% | Asked Mayne what happened to the Ninth after Cassel Ford. |
+| isbet_pact | 36% | Agreed to Isbet's private split of the work: the Hobbs contest fewer of the guild's contracts. |
+| isbet_betrayed | 33% | Told Marta about Isbet's offer. |
 | ansel_freed | 42% | Freed Dagny's brother Ansel from the river chain. |
-| ansel_lost | 50% | Ansel Fell was sent to the galleys at Anselm. |
+| ansel_lost | 51% | Ansel Fell was sent to the galleys at Anselm. |
 | tapestry_sold | 12% | Sold the Treasury's last tapestry quietly in Harrowmere. |
 | tapestry_lost | 13% | Lost the Treasury's last tapestry on the road. |
-| tapestry_bought | 17% | Bought the Treasury's last tapestry yourself. |
-| aske_plate_saved | 9% | Got the Aske family silver out before the assessors came. |
-| aske_plate_lost | 11% | Lost the Aske family silver on the way out. |
-| aske_betrayed | 27% | Told the bank's assessors about the Aske family silver. |
+| tapestry_bought | 21% | Bought the Treasury's last tapestry yourself. |
+| aske_plate_saved | 12% | Got the Aske family silver out before the assessors came. |
+| aske_plate_lost | 9% | Lost the Aske family silver on the way out. |
+| aske_betrayed | 29% | Told the bank's assessors about the Aske family silver. |
 | met_oda | 99% | Met Sister Agathe Brune: Saint Oda's is known to the guild. |
-| met_fourteen | 77% | Met Lady Honora Aske: the Fourteen are known to the guild. |
+| met_fourteen | 81% | Met Lady Honora Aske: the Fourteen are known to the guild. |
 | met_mudlarks | 100% | Met Wenna Pask: the Mudlarks are known to the guild. |
-| ninth_active | 96% | Captain Mayne has come to Varrow: the Ninth compete for work. |
-| assay_licensed | 24% | Paid for an Assay Office license: the stillroom and foci are no longer fined. |
-| assay_active | 89% | Master Assayer Plaice has taken notice: the Assay Office watches the guild. |
+| ninth_active | 97% | Captain Mayne has come to Varrow: the Ninth compete for work. |
+| assay_licensed | 23% | Paid for an Assay Office license: the stillroom and foci are no longer fined. |
+| assay_active | 91% | Master Assayer Plaice has taken notice: the Assay Office watches the guild. |
 | vets_books | 10% | Showed Gil Hendry the ledger; the old soldiers trust the guild. |
-| vets_share | 7% | Promised the four old soldiers a share of the profits (100 silver, due at the half year). |
+| vets_share | 8% | Promised the four old soldiers a share of the profits (100 silver, due at the half year). |
 | vets_shut | 9% | Told Gil Hendry the guild is yours to run; the old soldiers want their money back. |
-| vets_pensions_skipped | 9% | Turned down or let lapse the pension job; the Treasury guard carried the pensions. |
-| vets_pensions_paid | 8% | Carried the Cassel Ford pensions to the Copper Kettle and paid them out. |
+| vets_pensions_skipped | 11% | Turned down or let lapse the pension job; the Treasury guard carried the pensions. |
+| vets_pensions_paid | 7% | Carried the Cassel Ford pensions to the Copper Kettle and paid them out. |
 | vets_pensions_lost | 4% | Lost the Cassel Ford pension chest on the way to the Copper Kettle. |
-| vets_comrade_hired | 1% | Took on Tobin Moss's old comrade from the Copper Kettle. |
+| vets_comrade_hired | 3% | Took on Tobin Moss's old comrade from the Copper Kettle. |
 | vets_debt_paid | 7% | Paid Tobin Moss's comrade's debt at the Copper Kettle. |
 | vets_turned_away | 5% | Turned Tobin Moss's comrade away; they went to Hobb & Daughters (or the docks, if the firm has closed). |
-| orme_first_call | 7% | Gave Matthias Orme first call on the guild. |
-| orme_fair | 8% | Offered Matthias Orme the posted rate, like anyone else. |
+| orme_first_call | 8% | Gave Matthias Orme first call on the guild. |
+| orme_fair | 9% | Offered Matthias Orme the posted rate, like anyone else. |
 | orme_refused | 7% | Told Matthias Orme the license bought him nothing more. |
-| orme_dyer_squeezed | 8% | Collected all of Elsie Varley's debt for Orme; she lost her shop. |
-| orme_dyer_plan | 4% | Agreed a payment plan with Elsie Varley for Orme. |
-| orme_job_refused | 8% | Orme's debt job went to the Hobbs, or another firm if they have closed (refused, or the plan failed). |
-| coop_repaid | 6% | Paid the co-op 30 silver back through Nan Tolley. |
-| coop_hire | 10% | Promised co-op families first place when the guild hires. |
+| orme_dyer_squeezed | 9% | Collected all of Elsie Varley's debt for Orme; she lost her shop. |
+| orme_dyer_plan | 3% | Agreed a payment plan with Elsie Varley for Orme. |
+| orme_job_refused | 9% | Orme's debt job went to the Hobbs, or another firm if they have closed (refused, or the plan failed). |
+| coop_repaid | 5% | Paid the co-op 30 silver back through Nan Tolley. |
+| coop_hire | 11% | Promised co-op families first place when the guild hires. |
 | coop_snub | 9% | Told Nan Tolley the co-op's money was a gift. |
 | coop_stood | 10% | Stood in the bank's collectors' way on the river steps. |
-| coop_paid | 3% | Paid the co-op porters' river tolls. |
+| coop_paid | 5% | Paid the co-op porters' river tolls. |
 | coop_stayed_out | 9% | Stayed out while the bank took the co-op porters' carts. |
-| college_tests | 11% | Paid for Mirela Dask's tests on the college fire. |
-| college_brew | 14% | Mirela Dask brews in the guild cellar. |
-| college_bond | 4% | Paid Amos Kettering's bond to the Assay Office. |
+| college_tests | 10% | Paid for Mirela Dask's tests on the college fire. |
+| college_brew | 15% | Mirela Dask brews in the guild cellar. |
+| college_bond | 5% | Paid Amos Kettering's bond to the Assay Office. |
 | college_spoke | 4% | Spoke for Amos Kettering to Plaice, and the charge was dropped. |
-| college_amos_fined | 10% | Amos Kettering was fined by the Assay Office and left for Port Anselm. |
+| college_amos_fined | 11% | Amos Kettering was fined by the Assay Office and left for Port Anselm. |
 | vets_comrade_ninth | 8% | Sent Tobin Moss's old comrade to Captain Mayne's Ninth. |
 | roll_names_hung | 5% | Hung the names of the dead on a board in the hall (A Page in the Roll). |
-| roll_struck | 5% | Had Jory strike the pages of the dead through (A Page in the Roll). |
-| count_done | 26% | Did the Treasury's count of the Crown's stores. |
-| penny_sold_fenn | 8% | Sold Mirela Dask's proof about the penny to Fenn. |
-| coop_fund_paid | 5% | Put 60 silver into the co-op's strike fund. |
-| fenn_heard | 18% | Fenn heard the guild out without trusting it: the Treasury needs one lobby step fewer on the Answer. |
+| roll_struck | 6% | Had Jory strike the pages of the dead through (A Page in the Roll). |
+| count_done | 33% | Did the Treasury's count of the Crown's stores. |
+| penny_sold_fenn | 7% | Sold Mirela Dask's proof about the penny to Fenn. |
+| coop_fund_paid | 7% | Put 60 silver into the co-op's strike fund. |
+| fenn_heard | 20% | Fenn heard the guild out without trusting it: the Treasury needs one lobby step fewer on the Answer. |
 | advice_sell | 2% | Advised Fenn to sell what the Crown still owns: the Treasury's seats vote for it. |
-| advice_tax | 2% | Advised Fenn to tax every household: the Treasury's seats vote for it. |
+| advice_tax | 3% | Advised Fenn to tax every household: the Treasury's seats vote for it. |
 | advice_debase | 3% | Advised Fenn to put less silver in the penny: the Treasury's seats vote for it. |
-| advice_default | 2% | Advised Fenn to stop paying the bank: the Treasury's seats vote for it. |
-| advice_none | 20% | Left the Answer to Fenn: the Treasury votes his own way. |
-| seats_bought | 7% | The Fourteen bought Ostrander's two Council seats. |
-| seat_audit_passed | 20% | The Council passed An Audit of the Bought Seats: Ostrander's seats abstain on the Crown's debt. |
-| treaty_exposed | 2% | Told the Council the bank wants to write the next treaty: the lender is undecided on the Answer. |
-| coster_ruined | 17% | Took Coster's vote-selling to the lender's board: the lender is undecided on the Answer. |
-| coster_owned | 15% | Told Coster the lender votes the guild's way now. |
-| coster_left | 16% | Left Coster's vote-selling alone: the lender votes to sell. |
-| orme_votes_bought | 5% | Orme delivers the lender's votes on the Answer to the guild's side (except the penny). |
-| strike_joined | 17% | Stood with the porters' strike: the Lower Town votes the guild's way (except a household tax). |
-| strike_broken | 8% | Opened the quays for the lender: the Lower Town won't hear the guild, and the lender leans to a tax. |
-| vorn_carry | 8% | Promised Vorn to argue for the sale at the Council. |
-| vorn_promise_broken | 9% | Promised Vorn the sale, then backed another answer. |
-| answer_sell | 21% | The Council answered the bank: sell what the Crown still owns. |
-| answer_tax | 7% | The Council answered the bank: tax every household in Varrow. |
+| advice_default | 4% | Advised Fenn to stop paying the bank: the Treasury's seats vote for it. |
+| advice_none | 28% | Left the Answer to Fenn: the Treasury votes his own way. |
+| seats_bought | 13% | The Fourteen bought Ostrander's two Council seats. |
+| seat_audit_passed | 26% | The Council passed An Audit of the Bought Seats: Ostrander's seats abstain on the Crown's debt. |
+| treaty_exposed | 4% | Told the Council the bank wants to write the next treaty: the lender is undecided on the Answer. |
+| coster_ruined | 19% | Took Coster's vote-selling to the lender's board: the lender is undecided on the Answer. |
+| coster_owned | 16% | Told Coster the lender votes the guild's way now. |
+| coster_left | 17% | Left Coster's vote-selling alone: the lender votes to sell. |
+| orme_votes_bought | 6% | Orme delivers the lender's votes on the Answer to the guild's side (except the penny). |
+| strike_joined | 21% | Stood with the porters' strike: the Lower Town votes the guild's way (except a household tax). |
+| strike_broken | 16% | Opened the quays for the lender: the Lower Town won't hear the guild, and the lender leans to a tax. |
+| vorn_carry | 13% | Promised Vorn to argue for the sale at the Council. |
+| vorn_promise_broken | 11% | Promised Vorn the sale, then backed another answer. |
+| answer_sell | 27% | The Council answered the bank: sell what the Crown still owns. |
+| answer_tax | 12% | The Council answered the bank: tax every household in Varrow. |
 | answer_debase | 12% | The Council answered the bank: put less silver in the penny. |
-| answer_default | 7% | The Council answered the bank: the Crown stops paying. |
-| answer_guild_won | 27% | The answer the guild declared won the vote. |
-| answer_guild_lost | 20% | The answer the guild declared lost the vote. |
+| answer_default | 8% | The Council answered the bank: the Crown stops paying. |
+| answer_guild_won | 26% | The answer the guild declared won the vote. |
+| answer_guild_lost | 32% | The answer the guild declared lost the vote. |
 | count_failed | 1% | Failed or let lapse the Treasury's count of the Crown's stores. |
-| fenn_q_lean | 10% | Asked Fenn which answer to the bank he leans toward. |
-| vorn_silence | 2% | Took Vorn's silver (or settled the bank's first call) to keep the bank's aim for the next treaty from the Council. |
-| vorn_first_look | 10% | Vorn promised to show the guild anything the bank sells before anyone else sees it. |
+| fenn_q_lean | 9% | Asked Fenn which answer to the bank he leans toward. |
+| vorn_silence | 4% | Took Vorn's silver (or settled the bank's first call) to keep the bank's aim for the next treaty from the Council. |
+| vorn_first_look | 17% | Vorn promised to show the guild anything the bank sells before anyone else sees it. |
 | vorn_refused | 2% | Refused Vorn's offer and kept what she said about the treaty to use later. |
-| vorn_declined | 9% | Told Vorn the guild decides for itself which answer it backs. |
-| heir_isbet | 19% | Told Marta that Isbet should run Hobb & Daughters after her. |
-| heir_wren | 24% | Told Marta that Wren should run Hobb & Daughters after her (or Isbet is dead, so Wren will). |
-| heir_none | 19% | Told Marta her heir is for her family to decide: she will choose Isbet. |
-| vets_owed | 7% | Refused the old soldiers their money at the half year (the promised share, or the 80 silver back). |
-| vets_ready | 10% | Asked the Cassel Ford men in the Lower Town to be ready to turn out for the guild. |
-| vets_home | 7% | Told the old soldiers to stay home if it comes to fighting. |
-| orme_votes_refused | 7% | Turned down Orme's offer of the lender's votes on the Crown's Answer. |
-| coop_hall | 3% | Lent the hall to the co-op for its strike-fund meetings. |
-| coop_fund_refused | 9% | Asked the co-op to call off its strike fund. |
-| penny_proof | 5% | Kept Mirela Dask's proof that the Treasury's new pennies are already light. |
-| first_call_refused | 6% | Refused the bank's first call on the guild's time after the bank paid 200 silver of the loan for it. |
-| seat_silver_lost | 5% | The Fourteen's seat money was lost on the road, or never sent: the bank keeps its two Council seats. |
-| fourteen_ferrers | 18% | Backed Lord Ferrers: the Fourteen pay the bank each year to keep their castles instead of buying its seats. |
-| aske_plate_lapsed | 2% | Took Lady Aske's silver job and never sent anyone: the bank's assessors listed the silver. |
-| fourteen_out | 20% | Stayed out of the Fourteen's quarrel over the bank's seats. |
+| vorn_declined | 11% | Told Vorn the guild decides for itself which answer it backs. |
+| heir_isbet | 25% | Told Marta that Isbet should run Hobb & Daughters after her. |
+| heir_wren | 29% | Told Marta that Wren should run Hobb & Daughters after her (or Isbet is dead, so Wren will). |
+| heir_none | 24% | Told Marta her heir is for her family to decide: she will choose Isbet. |
+| vets_owed | 8% | Refused the old soldiers their money at the half year (the promised share, or the 80 silver back). |
+| vets_ready | 11% | Asked the Cassel Ford men in the Lower Town to be ready to turn out for the guild. |
+| vets_home | 10% | Told the old soldiers to stay home if it comes to fighting. |
+| orme_votes_refused | 8% | Turned down Orme's offer of the lender's votes on the Crown's Answer. |
+| coop_hall | 8% | Lent the hall to the co-op for its strike-fund meetings. |
+| coop_fund_refused | 11% | Asked the co-op to call off its strike fund. |
+| penny_proof | 7% | Kept Mirela Dask's proof that the Treasury's new pennies are already light. |
+| first_call_refused | 3% | Refused the bank's first call on the guild's time after the bank paid 200 silver of the loan for it. |
+| seat_silver_lost | 2% | The Fourteen's seat money was lost on the road, or never sent: the bank keeps its two Council seats. |
+| fourteen_ferrers | 25% | Backed Lord Ferrers: the Fourteen pay the bank each year to keep their castles instead of buying its seats. |
+| aske_plate_lapsed | 1% | Took Lady Aske's silver job and never sent anyone: the bank's assessors listed the silver. |
+| fourteen_out | 25% | Stayed out of the Fourteen's quarrel over the bank's seats. |
 | strike_out | 18% | Stayed out of the porters' strike when Dagny asked the guild onto the picket. |
-| gallery_porters | 0% | At the vote on the Crown's Answer, Dagny's porters filled the gallery: the Lower Town voted the guild's way. |
+| gallery_porters | 1% | At the vote on the Crown's Answer, Dagny's porters filled the gallery: the Lower Town voted the guild's way. |
 | brune_spoke | 2% | At the vote on the Crown's Answer, Sister Brune spoke against selling the Crown's property to the bank: the lender's seats didn't vote. |
 | aske_spoke | 1% | At the vote on the Crown's Answer, Lady Aske spoke for the families: the Fourteen voted the guild's way. |
 | vorn_words_read | 1% | At the vote on the Crown's Answer, the guild read what Vorn said about the next treaty into the record: Ostrander's seats didn't vote. |
-| aldermen_paid | 3% | At the vote on the Crown's Answer, the guild paid the lender's aldermen 300 silver to vote its way. |
-| chain_guard | 7% | Guards the chain house for the bank after the sale, at 10 silver a week through the winter. |
+| aldermen_paid | 5% | At the vote on the Crown's Answer, the guild paid the lender's aldermen 300 silver to vote its way. |
+| chain_guard | 8% | Guards the chain house for the bank after the sale, at 10 silver a week through the winter. |
 | chain_hobbs | 8% | Sent Vorn to Hobb & Daughters to guard the chain house after the sale. |
-| aske_castle_held | 3% | Held Lady Aske's castle against the bank's assessors after the sale. |
-| aske_castle_lost | 15% | Lady Aske's castle was lost to the bank. |
-| aske_evicted | 6% | The guild helped the bank's assessors put Lady Aske out of her castle. |
+| aske_castle_held | 5% | Held Lady Aske's castle against the bank's assessors after the sale. |
+| aske_castle_lost | 13% | Lady Aske's castle was lost to the bank. |
+| aske_evicted | 5% | The guild helped the bank's assessors put Lady Aske out of her castle. |
 | oda_seat | 14% | Saint Oda's took one of the Treasury's Council seats after the household tax passed. |
 | oda_defiant | 7% | Sister Brune took the Council seat and preached against the household tax anyway. |
 | oda_refused | 6% | Saint Oda's refused the Treasury's Council seat on the guild's advice. |
-| collectors_guarded | 12% | Guarded the Treasury's tax collectors on Tallow Street. |
+| collectors_guarded | 13% | Guarded the Treasury's tax collectors on Tallow Street. |
 | hall_shelter | 3% | Sheltered families who lost their beds to the tax collectors in the hall. |
-| levy_out | 10% | Stayed out when the tax collectors met a crowd on Tallow Street. |
-| penny_published | 13% | The weights of the new, thinner penny were published at the Assay Office door. |
-| penny_delayed | 3% | Asked Plaice to wait until next summer before publishing the weights of the new penny; they come out in week 110. |
-| penny_sold_lender | 7% | Sold the weights of the new penny to the lender before they were published. |
-| scales_guarded | 8% | Guarded the lender's city scales while its moneychangers weighed every penny. |
+| levy_out | 9% | Stayed out when the tax collectors met a crowd on Tallow Street. |
+| penny_published | 15% | The weights of the new, thinner penny were published at the Assay Office door. |
+| penny_delayed | 2% | Asked Plaice to wait until next summer before publishing the weights of the new penny; they come out in week 110. |
+| penny_sold_lender | 6% | Sold the weights of the new penny to the lender before they were published. |
+| scales_guarded | 6% | Guarded the lender's city scales while its moneychangers weighed every penny. |
 | pennies_by_count | 9% | The guild pays and takes pennies by count while the lender weighs them. |
-| scales_out | 9% | Stayed out when the lender's moneychangers weighed every penny. |
-| bank_side | 10% | Took Ostrander's retainer after the Crown stopped paying: the guild has promised the bank its work next year. |
-| bank_refused | 13% | Turned down Ostrander's retainer after the Crown stopped paying. |
+| scales_out | 11% | Stayed out when the lender's moneychangers weighed every penny. |
+| bank_side | 8% | Took Ostrander's retainer after the Crown stopped paying: the guild has promised the bank its work next year. |
+| bank_refused | 14% | Turned down Ostrander's retainer after the Crown stopped paying. |
 | bank_undecided | 3% | Asked Vorn for time to decide on the bank's retainer, and got it. |
-| seats_fourteen | 3% | Backed the Fourteen for Ostrander's empty Council seats after the Crown stopped paying. |
+| seats_fourteen | 2% | Backed the Fourteen for Ostrander's empty Council seats after the Crown stopped paying. |
 | seats_lowertown | 3% | Backed the Lower Town for Ostrander's empty Council seats after the Crown stopped paying. |
-| seats_empty | 16% | Left Ostrander's Council seats empty after the Crown stopped paying. |
-| chain_declined | 11% | Turned down Vorn's offer to guard the chain house after the sale. |
+| seats_empty | 18% | Left Ostrander's Council seats empty after the Crown stopped paying. |
+| chain_declined | 9% | Turned down Vorn's offer to guard the chain house after the sale. |
 | hobbs_isbet | 55% | Isbet Hobb runs Hobb & Daughters after Marta, and the firm keeps working for the bank. |
 | hobbs_wren | 15% | Wren Hobb runs Hobb & Daughters after Marta. The firm has stopped working for the bank, and Isbet collects for Ostrander's herself. |
 | isbet_truce | 16% | Agreed a sixteen-week truce with Isbet Hobb when she took over Hobb & Daughters. |
-| wren_pact | 3% | Agreed with Wren Hobb that Hobb & Daughters stand with the guild against whoever the bank hires to collect next year. |
-| ninth_ours | 18% | Matched the bank's offer to Captain Mayne: the Ninth take the guild's pay next year. |
-| ninth_neutral | 11% | Talked Captain Mayne into keeping the Ninth out of next year's fighting. |
-| ninth_bank | 44% | The Ninth took the bank's pay to march with its hired company next year. |
+| wren_pact | 6% | Agreed with Wren Hobb that Hobb & Daughters stand with the guild against whoever the bank hires to collect next year. |
+| ninth_ours | 14% | Matched the bank's offer to Captain Mayne: the Ninth take the guild's pay next year. |
+| ninth_neutral | 5% | Talked Captain Mayne into keeping the Ninth out of next year's fighting. |
+| ninth_bank | 54% | The Ninth took the bank's pay to march with its hired company next year. |
 | pask_warned | 18% | Bought Wenna Pask's count of the ships the bank has hired, so the guild can buy in supplies before the river closes. |
 | fenn_warned | 18% | Bought Wenna Pask's count of the bank's ships for Fenn, so the Treasury can buy in grain before the river closes. |
 
@@ -350,55 +350,55 @@ Every conversation node in every story beat was reached.
 | Guild licenses (Common knowledge) | 100% |
 | Cassel Ford (History) | 100% |
 | The Treaty of Cassel (History) | 60% |
-| The Crown plate (History) | 100% |
+| The royal silver (History) | 100% |
 | The Lower Town (Places) | 100% |
-| Drover's Road (Places) | 93% |
-| Harrowmere (Places) | 71% |
+| Drover's Road (Places) | 94% |
+| Harrowmere (Places) | 73% |
 | Kell Mines (Places) | 60% |
-| The Saltfens (Places) | 70% |
+| The Saltfens (Places) | 75% |
 | Port Anselm (Places) | 60% |
 | Factor Maelis Vorn (People) | 100% |
 | Marta Hobb (People) | 100% |
 | Wren Hobb (People) | 60% |
-| Dagny Fell (People) | 98% |
+| Dagny Fell (People) | 99% |
 | Lord Treasurer Aubrey Fenn (People) | 100% |
 | Jory Abbot (People) | 100% |
 | Alderman Piet Coster (People) | 100% |
 | Sister Agathe Brune (People) | 99% |
 | Wenna Pask (People) | 100% |
-| Captain Rufus Mayne (People) | 96% |
-| Master Assayer Corwin Plaice (People) | 93% |
+| Captain Rufus Mayne (People) | 97% |
+| Master Assayer Corwin Plaice (People) | 94% |
 | Lord Simon Ferrers (People) | 60% |
-| Lady Honora Aske (People) | 77% |
-| Hill trolls (Foes) | 60% |
-| Fireborn (Foes) | 60% |
-| Hedge-wards (Foes) | 60% |
+| Lady Honora Aske (People) | 81% |
+| Hill trolls (Foes) | 54% |
+| Fireborn (Foes) | 29% |
+| Protective Spells (Foes) | 42% |
 | Swarms (Foes) | 60% |
-| Sell-swords (Foes) | 74% |
+| Sell-swords (Foes) | 73% |
 | The Assay Office (Powers & trades) | 100% |
-| Saint Oda's (Powers & trades) | 99% |
-| The Mudlarks (Powers & trades) | 98% |
+| Saint Oda's (Powers & trades) | 100% |
+| The Mudlarks (Powers & trades) | 99% |
 | The Council of Varrow (Powers & trades) | 100% |
 
 ## Random events fired
 
-- petition: 147
-- informant: 126
-- peddler: 104
-- brawl: 101
+- petition: 143
+- informant: 128
+- brawl: 109
+- peddler: 95
 - fenn_letter: 82
 - lead: 76
 - pask_strongbox: 68
-- marta_cake: 59
-- festival: 50
-- dagny_tip: 48
-- raise: 46
+- festival: 62
+- homesick: 59
+- marta_cake: 52
+- raise: 50
+- dagny_tip: 47
 - jory_page: 46
-- homesick: 44
-- brune_donation: 35
-- nightmares: 23
-- bank_offer: 19
-- volunteer: 18
-- hobbs_audit: 11
-- coster_bank: 5
+- brune_donation: 38
+- bank_offer: 23
+- nightmares: 22
+- hobbs_audit: 14
+- volunteer: 13
 - coster_page: 4
+- coster_bank: 1

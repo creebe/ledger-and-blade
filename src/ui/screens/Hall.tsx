@@ -41,7 +41,7 @@ function aheadLine(l: Loan, n: number) {
   const now = loanStillDue(l);
   if (now === 0) return 'The next payment is already covered, so this counts toward the one after.';
   const left = Math.max(0, now - n);
-  return left === 0 ? `This covers the next payment of ${crowns(now)}, so the lender takes nothing on the day.` : `The next payment falls from ${crowns(now)} to ${crowns(left)}.`;
+  return left === 0 ? `This covers the next payment of ${crowns(now)}, so the lender takes nothing in week ${l.dueWeek}.` : `The next payment falls from ${crowns(now)} to ${crowns(left)}.`;
 }
 
 export function HallScreen() {
@@ -148,8 +148,8 @@ export function HallScreen() {
             Costs include the Treasury's license dues: each week, {Math.round(DUES_RATE * 1000)} silver in every 1,000 the guild holds above {DUES_FLOOR.toLocaleString('en-US')}, counting unsold loot. The dues are a quarter less while Treasury standing is {DUES_FRIENDLY_STANDING} or more.
           </p>
         )}
-        {proj.some((p) => p.loanStatus === 'waits') && <p className="tiny muted">"Waits": the coin will be short on the day, but a squad is still away, so the lender holds off until it's home, for up to three weeks.</p>}
-        {proj.some((p) => p.loanStatus === 'missed') && <p className="tiny bad">"Missed": the coin will be short on the day. A missed payment adds 20 silver to the debt, and a third missed payment means ruin.</p>}
+        {proj.some((p) => p.loanStatus === 'waits') && <p className="tiny muted">"Waits": the coin will be short in the week the payment is due, but a squad is still away, so the lender holds off until it's home, for up to three weeks.</p>}
+        {proj.some((p) => p.loanStatus === 'missed') && <p className="tiny bad">"Missed": the coin will be short in the week the payment is due. A missed payment adds 20 silver to the debt, and a third missed payment means ruin.</p>}
         {proj.find((p) => p.hungry) && (
           <p className="tiny warn">
             Supplies run out {proj.find((p) => p.hungry)!.week === g.week ? 'this week' : `in ${weeks(proj.find((p) => p.hungry)!.week - g.week)}`}. Then people at home go hungry. Buy more at the Armory.
@@ -195,7 +195,7 @@ export function HallScreen() {
               <p className="small muted loan-ahead">
                 {loanStillDue(loan) > 0
                   ? `You've paid ${crowns(Math.floor(loan.paidAhead!))} early, which comes off the ${crowns(Math.min(loan.paymentDue, Math.ceil(loan.principal)))} due.`
-                  : `You've paid ${crowns(Math.floor(loan.paidAhead!))} early. The lender counts it toward the next payment, so nothing is owed on the day.`}
+                  : `You've paid ${crowns(Math.floor(loan.paidAhead!))} early. The lender counts it toward the next payment, so nothing is owed in week ${loan.dueWeek}.`}
               </p>
             )}
             <div className="row wrap gap">

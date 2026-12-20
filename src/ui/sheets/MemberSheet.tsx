@@ -99,7 +99,7 @@ export function MemberSheet({ id }: { id: string }) {
         <label><span className="meta"><Icon name="smile" size={14} />Morale</span> <Meter value={m.morale} tone={m.morale < 35 ? 'bad' : 'good'} /> <span>{Math.round(m.morale)}</span></label>
         <label><span className="meta"><Icon name="link" size={14} />Loyalty</span> <Meter value={m.loyalty} tone={m.loyalty < 35 ? 'bad' : 'good'} /> <span>{m.loyalty}</span></label>
         {(m.exposure ?? 0) > 0 && (
-          <label title="Runoff and fever in the body. At 40, 70 and 95 it brings a Sink change.">
+          <label title="Runoff and fever in the body. At 40, 70 and 95 it brings a Sink change, which alters the body for good.">
             <span className="meta"><Icon name="flask" size={14} />Exposure</span> <Meter value={m.exposure} tone="mid" /> <span>{m.exposure}</span>
           </label>
         )}
@@ -113,7 +113,7 @@ export function MemberSheet({ id }: { id: string }) {
           onClick={() =>
             useStore.getState().confirm({
               title: `Send ${m.name.split(' ')[0]} to Saint Oda's?`,
-              body: [`A night in the fever beds at Saint Oda's, the hospital church by the river gate, draws ${EXP_TUNING.exposure.treat} Exposure out of them. It delays the next Sink change. Changes they already have stay.`],
+              body: [`Exposure is the runoff and fever that work underground leaves in the body. At ${EXP_TUNING.exposure.thresholds.join(", ").replace(/, (\d+)$/, " and $1")} it brings a Sink change: a lasting change to the body, such as violet skin or a thick hide.`, `A night in the fever beds at Saint Oda's, the hospital church by the river gate, draws ${EXP_TUNING.exposure.treat} Exposure out of them. The next change comes later. Changes they already have stay.`],
               cost: `Costs ${crowns(EXP_TUNING.exposure.treatCost)} · your silver ${game.crowns}\u00a0→\u00a0${game.crowns - EXP_TUNING.exposure.treatCost}`,
               confirmLabel: 'Send them',
               onConfirm: () =>

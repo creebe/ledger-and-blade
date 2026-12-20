@@ -6,7 +6,14 @@
 
 // ---- Economy ----
 /** Multiplier on every contract's base pay. */
-export const REWARD_SCALE = 1.65;
+export const REWARD_SCALE = 1.55;
+
+/**
+ * Pay for each week a contract's squad spends on the road (out and back), on top of the job's own pay.
+ * It covers a small squad's wages and food for that week, so a far job pays more than a near one of the
+ * same threat (playtest note 42: a 3-week Drover's Road job paid less than a 2-week Pellam one).
+ */
+export const ROAD_WEEK_PAY = 40;
 /** Weekly upkeep of the hall before buildings. */
 export const BASE_UPKEEP = 15;
 /** Base price of one supply before season, market and decrees. */

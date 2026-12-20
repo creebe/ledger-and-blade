@@ -20,7 +20,7 @@ export function signed(n: number) {
 export const num = (n: number) => (n < 0 ? `${MINUS}${Math.abs(n)}` : `${n}`);
 
 /** Silver in text: "106 silver", "−217 silver". */
-export const crowns = (n: number) => `${num(n)} silver`;
+export const crowns = (n: number) => `${num(Math.abs(n) >= 10 ? Math.round(n) : Math.round(n * 10) / 10)} silver`;
 
 /** A change in silver: "+500 silver", "−106 silver". */
 export const crownsDelta = (n: number) => `${n > 0 ? '+' : ''}${num(n)} silver`;

@@ -50,7 +50,7 @@ const ENEMY_SETUP: Record<string, Line[]> = {
   ],
   warded: [
     { t: 'Every door had pale marks scratched into it. Somebody had paid a hedge-wizard well.' },
-    { t: 'The air near the doors tasted of copper. The wards were fresh.' },
+    { t: 'The air near the doors tasted of copper. The spells on them were fresh.' },
   ],
   trolls: [
     { t: 'The troll stood up from under the bridge, and kept standing up for longer than seemed reasonable.' },
@@ -108,7 +108,7 @@ const ACTION: Record<Approach, { ok: string[]; bad: string[] }> = {
   },
   arcana: {
     ok: ['{lead} drew a sign in the air{element}, and the problem went away.', "{lead}'s spellwork{element} did what the blades couldn't."],
-    bad: ["{lead}'s spell fizzled out halfway.", 'Either the reagents were bad or the wards were better. The working failed.'],
+    bad: ["{lead}'s spell fizzled out halfway.", 'Either the reagents were bad or the protective spells were better. The working failed.'],
   },
 };
 
@@ -122,7 +122,7 @@ const ADVICE: Record<string, string> = {
   swarm: 'fire and blunt force work far better than points on a swarm',
   fireborn: 'frost salts would have made short work of them',
   trolls: 'only fire stops a troll healing',
-  warded: 'a wardstone or storm-keyed weapon would cut through those wards',
+  warded: 'a spell breaker or storm-keyed weapon would cut through those spells',
   beasts: 'arrows, spears and fire serve best against beasts',
 };
 

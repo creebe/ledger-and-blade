@@ -8,6 +8,7 @@ import { ACT2_COUNCIL_STORY } from './act2-council';
 import { ACT2_ANSWER_STORY } from './act2-answer';
 import { ACT2_CLOSE_STORY } from './act2-close';
 import { rosterCap } from '../economy/buildings';
+import { storyPay } from '../economy/board';
 
 type Txt = string | ((s: GameState, m?: Member) => string);
 type Choices = EventChoice[] | ((s: GameState, m?: Member) => EventChoice[]);
@@ -84,7 +85,7 @@ const vornQuestions = (s: GameState): EventChoice[] =>
     !s.flags.vorn_q_want &&
       !s.flags.vorn_slip && {
       label: 'What does the bank really want from Varrow?',
-      detail: 'Guile check: read between her lines',
+      detail: 'Guile check: see what she is keeping back',
       check: { approach: 'guile', difficulty: 14 },
       effects: { flag: 'vorn_slip' },
       failEffects: { flag: 'vorn_q_want' },
@@ -145,7 +146,7 @@ const CORE_STORY: EventDef[] = [
       board: {
         speaker: 'Jory Abbot',
         text:
-          'By the door there is a notice board with nothing on it but a nail. "Work gets pinned there," Jory says. "Debts to chase and wagons to guard, mostly. Now and then something in the tunnels under the Lower Town that needs clearing out."\n\n' +
+          'By the door there is a notice board. "Work gets pinned there," Jory says. "Debts to chase and wagons to guard, mostly. Now and then something in the tunnels under the Lower Town that needs clearing out."\n\n' +
           'You pick a job and the people for it.\n\n' +
           '"Try to get them ready so they all make it back home."',
         choices: [{ label: "That's the hall, then", detail: 'Jobs are on Contracts, and squads that are out are on the Field', effects: {}, next: 'start', resultText: '' }],
@@ -156,7 +157,7 @@ const CORE_STORY: EventDef[] = [
         choices: (s) => [
           {
             label: 'Arm the guild',
-            detail: 'Gain a Mail Hauberk and 2 Fire Oils',
+            detail: "Another Mail Hauberk (protection 4, like your Vanguard's, against 1 or 2 for your other people's armor) and 2 Fire Oils (each gives one member a fire weapon for one trip). Fire is strong against trolls and swarms. Shop value 91 silver. No weekly cost.",
             effects: { flag: 'start_arms' },
             resultText: 'You buy a mail hauberk and two flasks of fire oil.',
           },
@@ -164,19 +165,19 @@ const CORE_STORY: EventDef[] = [
           s.start?.backer === 'college'
             ? {
                 label: 'Hire a second Arcanist',
-                detail: 'Another college-trained Arcanist joins for free',
+                detail: `Another college-trained Arcanist joins with no sign-on fee. Arcanists are trained in Arcana, which is spellwork. Their wage is at least ${PROFESSIONS.arcanist.wage} silver a week, paid from week 1.`,
                 effects: { freeRecruit: true },
                 resultText: 'Word gets round the college that one of its own is hiring. A second Arcanist turns up the next morning with a sack of books.',
               }
             : {
                 label: 'Hire an Arcanist',
-                detail: 'A college-trained Arcanist joins for free',
+                detail: `A college-trained Arcanist joins with no sign-on fee. Arcanists are trained in Arcana, which is spellwork. Their wage is at least ${PROFESSIONS.arcanist.wage} silver a week, paid from week 1.`,
                 effects: { freeRecruit: true },
                 resultText: 'A young Arcanist from the college signs on for the work and the wage.',
               },
           {
             label: 'Keep the coin',
-            detail: '+80 silver',
+            detail: ((wages: number) => `+80 silver now. Your people's wages are ${wages} silver a week, so this pays ${wages > 80 ? 'part of one week' : `${Math.floor(80 / wages)} full week${Math.floor(80 / wages) === 1 ? '' : 's'}`} of wages.`)(s.members.filter((m) => m.status !== 'dead' && m.status !== 'left').reduce((n, m) => n + m.wage, 0)),
             effects: { crowns: 80 },
             resultText: 'You put the eighty silver in the strongbox under the stairs.',
           },
@@ -209,28 +210,30 @@ const CORE_STORY: EventDef[] = [
         speaker: 'Factor Vorn',
         text:
           '"We\'re owed money all over this city. Three hundred debts at last count, and I have four clerks to chase them."\n\n' +
-          '"Most of the work is knocking on doors and carrying things out. We pay when the job\'s done, and we pay better than the Treasury."',
+          '"You\'d mostly be knocking on doors and carrying things out. We pay when the job\'s done, and we pay better than the Treasury."',
         choices: vornQuestions,
       },
       people: {
         speaker: 'Factor Vorn',
         text:
           '"I keep people from getting hurt where I can. They lose whatever they put up against the loan. Sometimes that\'s a loom. Sometimes it\'s the house."\n\n' +
-          '"If the Crown stops paying, the treaty lets the bank close the river. Then everyone down there loses something. I\'d rather they lost looms."',
+          '"If the Crown stops paying, the treaty lets the bank close the river. Then everyone down there loses something. I\'d rather it not come to that."',
         choices: vornQuestions,
       },
       hobbs: {
         speaker: 'Factor Vorn',
         text:
-          '"We use them. Marta Hobb charges what she likes and her girls are rough with people. When a street riots, it\'s the bank\'s name on the stones. I\'d like someone else on the list."\n\n' +
-          '"Marta will be angry about it. Better you hear that from me."',
+          '"We use them. Marta Hobb charges too much and her girls are rough with people."\n\n' +
+          '"She will be angry about it. Better you hear that from me."',
         choices: (s) => [...vornQuestions(s)],
       },
       want: {
         speaker: 'Factor Vorn',
         text:
-          '"Getting paid. And something to hold in case we aren\'t: the tolls at Port Anselm and the rights to the Kell mines\' silver."\n\n' +
-          '"If the Crown misses a payment, the treaty lets us write the next one." Then she moves on to rates.',
+          '"To get paid."\n\n' +
+          'You wait a moment expecting her to elaborate, but that\'s all she has to say.\n\n' + // the owner's wording (playtest note 49)
+          // the Guile check's result: vorn_slip says the guild learned this, so the node must say it
+          'Her papers are open on the table. One page is the bank\'s own draft of a new treaty, for the day the Crown misses a payment.',
         choices: vornQuestions,
       },
       want_fail: {
@@ -410,7 +413,7 @@ const CORE_STORY: EventDef[] = [
     speaker: 'Lord Treasurer Aubrey Fenn',
     text:
       'Lord Treasurer Aubrey Fenn sees you in a cold and bare office.\n\n' +
-      '"The Crown\'s payment day is coming, and for once we have it: three wagons of silver, most of what\'s left of the Crown plate. I\'m sorry to ask, but I need someone to see it safely to Port Anselm and the bank\'s ships."',
+      '"The Crown\'s payment day is coming, and for once we have it: three wagons of silver, most of the silver dishes and candlesticks the palaces have left. I\'m sorry to ask, but I need someone to see it safely to Port Anselm and the bank\'s ships."',
     choices: (s) => summonsChoices(s),
     nodes: {
       route: {
@@ -422,23 +425,24 @@ const CORE_STORY: EventDef[] = [
       stakes: {
         speaker: 'Lord Treasurer Fenn',
         text:
-          'You tell him what Vorn said about the bank writing the next treaty.\n\n' +
+          'You tell him about the bank\'s draft of the next treaty that you saw in Vorn\'s papers.\n\n' +
           '"That explains a few things," Fenn says. "Thank you. I won\'t forget that."',
         choices: (s) => summonsChoices(s),
       },
       pay: {
         speaker: 'Lord Treasurer Fenn',
-        text: '"Two hundred and twenty silver. It comes out of what\'s left after the payment, and there isn\'t much left."',
+        // the convoy's real posted pay (playtest note 42; story-summary §8.5), not a hand-written figure
+        text: (s) => `"${storyPay(s, 'silver_convoy')} silver. It comes out of what's left after the payment, and there isn't much left."`,
         choices: (s) => summonsChoices(s),
       },
       pay_ok: {
         speaker: 'Lord Treasurer Fenn',
-        text: '"All right, two hundred and eighty. Please don\'t mention it to the guard captain."',
+        text: (s) => `"All right, ${storyPay(s, 'silver_convoy') + 60}. Please don't mention it to the guard captain."`,
         choices: (s) => summonsChoices(s),
       },
       pay_fail: {
         speaker: 'Lord Treasurer Fenn',
-        text: '"Everyone is being squeezed this year, including me. Two hundred and twenty."',
+        text: (s) => `"Everyone is being squeezed this year, including me. ${storyPay(s, 'silver_convoy')} silver."`,
         choices: (s) => summonsChoices(s),
       },
     },
@@ -552,8 +556,8 @@ function summonsChoices(s: GameState): EventChoice[] {
     !s.flags.fenn_route && { label: '"Who knows the route?"', effects: { flag: 'fenn_route' }, next: 'route', resultText: '' },
     !!s.flags.vorn_slip &&
       !s.flags.fenn_stakes && {
-        label: 'Tell him what Vorn let slip about the next treaty',
-        detail: 'Treasury +4, Influence +2',
+        label: "Tell him about the bank's draft of the next treaty",
+        detail: 'Treasury +4, Influence +2, Fenn +15',
         effects: { flag: 'fenn_stakes', standing: { exchequer: 4 }, influence: 2, npc: { id: 'fenn', attitude: 15 } },
         next: 'stakes',
         resultText: '',

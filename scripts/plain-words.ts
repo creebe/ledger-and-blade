@@ -15,6 +15,7 @@ export const BANNED: { id: string; re: RegExp; use: string }[] = [
   { id: 'kell', re: /\bthe Kell\b(?! [Mm]ines)/, use: 'the Kell mines' },
   { id: 'guild-treasury', re: /\b(?:guild's|your|our|the guild) treasury\b/, use: 'your silver (the Treasury is the Crown office)' },
   { id: 'callings', re: /\bCallings?\b/, use: 'Professions' },
+  { id: 'ward', re: /\b[Ww]ard(?:s|ed|ing|stones?)?\b/, use: 'protected, guarded or protective spells (playtest note 38). A hospital ward is the fever beds.' },
   {
     id: 'british-spelling',
     re: /\b\w*(?:colour|honour|armour|harbour|favour|labour|neighbour|rumour|vapour|odour|valour|splendour|behaviour)\w*|\b(?:centres?|defences?|offences?|licences?|licenced|travell(?:ed|ing|ers?)|cancell(?:ed|ing)|jewellery|draughts?|greys?|grey(?:ed|ing|ish)|catalogue[sd]?|ploughs?|kerbs?|cheques?|metres?|litres?|theatres?|programmes?|sceptic\w*|tyres?|storeys?|moulds?|mouldy|smoulder\w*|whilst|amongst|learnt|spelt|dreamt|gaols?|(?:real|organ|recogn|apolog|critic|emphas|special|minim|maxim|categor|memor|summar|util|author|prior|symbol|sympath|agon|patron|civil|theor|fertil|steril|stabil|mobil|neutral|central|formal|normal|legal|equal|final|scrutin|harmon|jeopard)is(?:e|ed|es|ing|ation))\b/i,

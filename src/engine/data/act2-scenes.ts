@@ -97,7 +97,7 @@ const FENN_NUMBERS: EventDef = {
 const FIRST_LOOK = "Vorn will show the guild anything the bank sells before anyone else sees it.";
 const BROKEN = "If you back any other answer at the Council, or none, the promise breaks: Ostrander's −25, Vorn −30.";
 const EXPOSED = "The lender's two seats will start undecided on the Crown's Answer instead of voting to sell.";
-const EXPOSED_TEXT = "You tell the Council's aldermen what Vorn said. The lender's aldermen say they will want to see the bank's terms for the next treaty before they vote to sell it anything. Vorn writes it down in her small book.";
+const EXPOSED_TEXT = "You tell the Council's aldermen what you saw in Vorn's papers. The lender's aldermen say they will want to see the bank's terms for the next treaty before they vote to sell it anything. Vorn writes it down in her small book.";
 
 // written out per version so the path tools see every fact each choice sets
 const vornTreatyChoices = (s: GameState): EventChoice[] => {
